@@ -21,9 +21,18 @@ window.FD = (() => {
         "slug": "hr-module",
         "heroVisual": true,
         "prices": {
-          "basic": { "monthly": 29, "annual_monthly": 23 },
-          "standard": { "monthly": 79, "annual_monthly": 63 },
-          "premium": { "monthly": 199, "annual_monthly": 159 }
+          "basic": {
+            "monthly": 29,
+            "annual_monthly": 23
+          },
+          "standard": {
+            "monthly": 79,
+            "annual_monthly": 63
+          },
+          "premium": {
+            "monthly": 199,
+            "annual_monthly": 159
+          }
         },
         "name": "HR Module",
         "short": "HR Module",
@@ -49,50 +58,50 @@ window.FD = (() => {
         ],
         "page": {
           "journey": {
-          "type": "flow",
-          "title": "One flow, from headcount to training.",
-          "steps": [
-            [
-              "Plan headcount",
-              "Set departments, teams and positions, and how many people each still needs.",
+            "type": "flow",
+            "title": "One flow, from headcount to training.",
+            "steps": [
               [
-                "Departments"
-              ]
-            ],
-            [
-              "Hire",
-              "Post jobs, screen applicants with AI and send offers.",
+                "Plan headcount",
+                "Set departments, teams and positions, and how many people each still needs.",
+                [
+                  "Departments"
+                ]
+              ],
               [
-                "Jobs",
-                "Talent pool"
-              ]
-            ],
-            [
-              "Bring them on board",
-              "When a contract is accepted, the new hire moves into your staff records in one step.",
+                "Hire",
+                "Post jobs, screen applicants with AI and send offers.",
+                [
+                  "Jobs",
+                  "Talent pool"
+                ]
+              ],
               [
-                "Move to Staff"
-              ]
-            ],
-            [
-              "Manage",
-              "Approvals, shifts, attendance and HR documents in one place.",
+                "Bring them on board",
+                "When a contract is accepted, the new hire moves into your staff records in one step.",
+                [
+                  "Move to Staff"
+                ]
+              ],
               [
-                "Approvals",
-                "Work shifts",
-                "Documents"
-              ]
-            ],
-            [
-              "Develop",
-              "Training events with sessions, attendees and required documents.",
+                "Manage",
+                "Approvals, shifts, attendance and HR documents in one place.",
+                [
+                  "Approvals",
+                  "Work shifts",
+                  "Documents"
+                ]
+              ],
               [
-                "Events"
+                "Develop",
+                "Training events with sessions, attendees and required documents.",
+                [
+                  "Events"
+                ]
               ]
             ]
-          ]
-        },
-        "features": [
+          },
+          "features": [
             {
               "title": "Hire with AI screening",
               "text": "Every application gets an AI match score and a short analysis of fit, strengths and risks, so your team reviews the strongest candidates first.",
@@ -167,19 +176,22 @@ window.FD = (() => {
                 "school",
                 "Staff to student ratio",
                 "Staff to student ratios worked out by campus and discipline for regulator reporting, with the share of casual staff checked.",
-          "Photo: university campus", "assets/tools/hr-edu-campus.jpg"
+                "Photo: university campus",
+                "assets/tools/hr-edu-campus.jpg"
               ],
               [
                 "id-card",
                 "Academic staff types",
                 "Tag staff as academic teaching, academic non-teaching or general staff.",
-          "Photo: lecturer with students", "assets/tools/hr-edu-lecturer.jpg"
+                "Photo: lecturer with students",
+                "assets/tools/hr-edu-lecturer.jpg"
               ],
               [
                 "clipboard-check",
                 "Reporting data",
                 "Collect the staff details your reporting needs in the same record.",
-          "Photo: staff member at a desk", "assets/tools/hr-edu-reporting.jpg"
+                "Photo: staff member at a desk",
+                "assets/tools/hr-edu-reporting.jpg"
               ]
             ]
           },
@@ -207,9 +219,18 @@ window.FD = (() => {
         "slug": "crew-os",
         "heroVisual": true,
         "prices": {
-          "basic": { "monthly": 29, "annual_monthly": 23 },
-          "standard": { "monthly": 79, "annual_monthly": 63 },
-          "premium": { "monthly": 199, "annual_monthly": 159 }
+          "basic": {
+            "monthly": 29,
+            "annual_monthly": 23
+          },
+          "standard": {
+            "monthly": 79,
+            "annual_monthly": 63
+          },
+          "premium": {
+            "monthly": 199,
+            "annual_monthly": 159
+          }
         },
         "name": "Crew OS",
         "short": "Crew OS",
@@ -388,63 +409,792 @@ window.FD = (() => {
     "icon": "graduation-cap",
     "name": "Education",
     "headline": "AI tools for Education.",
-    "tagline": "From school admin to young learners.",
-    "desc": "From school admin to young learners: five AI tools for education, in one place.",
+    "tagline": "From young learners to higher education.",
+    "desc": "From a kids learning app to the systems that run a higher education provider: five AI tools for learning, teaching and student administration.",
     "comingSoon": false,
     "products": [
       {
         "slug": "lms",
         "name": "Learning Management System",
         "short": "LMS",
-        "scene": "lms",
-        "summary": "Learning management system.",
-        "desc": "Deliver courses, track progress and keep every learner on the same page.",
+        "scene": "lmHero",
+        "summary": "Courses, marking and student support in one place.",
+        "desc": "A learning management system for higher education that brings unit content, assessments, marking, student support and quality evidence together, with AI drafts for staff to review.",
         "highlights": [
           [
-            "Learning management",
-            "A learning management system built into the Formee education range."
+            "AI drafting",
+            "Content, marking and letters start as drafts that staff review.",
+            "circle-check"
           ],
           [
-            "Works with Course Design and Grading",
-            "Sits alongside Formee’s other education tools in one place."
+            "Early support",
+            "Log-in, attendance and results signals flag students who may need help.",
+            "heart-pulse"
+          ],
+          [
+            "Evidence ready",
+            "Reports link to an evidence register for quality reviews.",
+            "clipboard-check"
           ]
-        ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO LMS, SMS and Kids builds (docs/all-products-summary.md).",
+            "scene": "lms",
+            "summary": "Learning management system.",
+            "desc": "Deliver courses, track progress and keep every learner on the same page.",
+            "highlights": [
+              [
+                "Learning management",
+                "A learning management system built into the Formee education range."
+              ],
+              [
+                "Works with Course Design and Grading",
+                "Sits alongside Formee’s other education tools in one place."
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.ai.title": "AI drafts, staff decide."
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.principles.title": "Decisions only people make."
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" lines (user 11/28)",
+            "highlights.0": [
+              "Human-approved AI",
+              "AI drafts content, marks and letters; staff approve before anything reaches students.",
+              "circle-check"
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" lines (user 11/28)",
+            "desc": "A learning management system for higher education that brings unit content, assessments, marking, student support and quality evidence together. AI helps staff draft and review, and people make every call that matters."
+          }
+        ],
+        "heroVisual": true,
+        "page": {
+          "journey": {
+            "type": "flow",
+            "title": "One semester, start to finish.",
+            "steps": [
+              [
+                "Build the unit",
+                "Turn a unit outline into a 13-week draft that academics review and publish.",
+                [
+                  "Unit editor",
+                  "AI draft"
+                ]
+              ],
+              [
+                "Set assessments",
+                "Draft tasks, rubrics and marking guides, then approve them.",
+                [
+                  "Assessment editor",
+                  "Rubric"
+                ]
+              ],
+              [
+                "Submit and mark",
+                "Students submit with an AI-use declaration, and markers work from a clear queue.",
+                [
+                  "Submissions",
+                  "Marking queue"
+                ]
+              ],
+              [
+                "Support students",
+                "Signals point to students who may need a check-in.",
+                [
+                  "Students",
+                  "Interventions"
+                ]
+              ],
+              [
+                "Report and review",
+                "Reports and an evidence register for quality reviews.",
+                [
+                  "Reports",
+                  "Evidence register"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "AI unit drafting",
+              "text": "Turn a unit outline into a 13-week draft that academics review and publish.",
+              "points": [
+                "Weekly items and a unit guide",
+                "A plain-language check with a suggested rewrite",
+                "Review and approval before anything is published"
+              ],
+              "visual": "scene:lmDraft"
+            },
+            {
+              "title": "Marking assist",
+              "text": "An AI draft for each rubric criterion gives markers a starting point, never a final grade.",
+              "points": [
+                "Accept, edit or reject each criterion",
+                "Uncertain drafts go to the top of the queue",
+                "Results released by the unit coordinator"
+              ],
+              "visual": "scene:lmMark"
+            },
+            {
+              "title": "Student support signals",
+              "text": "Daily signals from log-ins, attendance and results help coordinators reach out early.",
+              "points": [
+                "Clear reasons behind each flag",
+                "Check-in messages drafted to edit and send",
+                "Formal letters wait for an officer to approve"
+              ],
+              "visual": "scene:lmSupport"
+            },
+            {
+              "title": "Student portal and study tutor",
+              "text": "Students see units, deadlines and grades, plus a study tutor that answers only from published course material.",
+              "points": [
+                "Answers point to the unit and week",
+                "Each assessment’s AI-use rules are respected",
+                "Support contacts shown when a student is struggling"
+              ],
+              "visual": "scene:lmPortal"
+            }
+          ],
+          "ai": {
+            "title": "Drafts that save staff hours.",
+            "items": [
+              [
+                "sparkles",
+                "Draft units and assessments",
+                "Outlines become editable drafts for review."
+              ],
+              [
+                "pencil-ruler",
+                "Marking drafts",
+                "Suggestions for each criterion, for markers to check."
+              ],
+              [
+                "bot",
+                "Study tutor",
+                "Answers from published unit material, asking questions instead of handing over answers."
+              ],
+              [
+                "shield-check",
+                "Guardrails built in",
+                "Personal details are masked before any AI request."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for higher education teams.",
+            "text": "From the lecture theatre to the registrar’s office.",
+            "items": [
+              [
+                "users",
+                "Registrars and student services",
+                "Appeals, extensions and academic progress cases in clear queues.",
+                "Photo: student services desk"
+              ],
+              [
+                "clipboard-check",
+                "Quality and compliance teams",
+                "An evidence register and reports for quality reviews.",
+                "Photo: team reviewing documents"
+              ],
+              [
+                "globe",
+                "International student advisers",
+                "Attendance checks with notices that wait for a person to approve.",
+                "Photo: adviser with students",
+                "assets/industries/education.jpg"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does AI decide grades?",
+              "No. AI drafts marks for markers to review, and the unit coordinator releases results."
+            ],
+            [
+              "Does it work on its own?",
+              "The LMS is built to run alongside the Student Management System, which holds enrolments, timetables and official results."
+            ],
+            [
+              "What can the study tutor do?",
+              "It answers from published course material, points to the unit and week, and follows each assessment’s AI-use rules."
+            ],
+            [
+              "Where are AI requests processed?",
+              "AI requests can be limited to approved regions, and student details are masked first."
+            ],
+            [
+              "Can we keep our current LMS links?",
+              "Yes. Units can link out to other systems you already use."
+            ]
+          ],
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "principles": {
+            "title": "Where staff sign off.",
+            "text": "AI can draft, but these always need a member of staff.",
+            "items": [
+              [
+                "circle-check",
+                "Grades and results",
+                "Markers confirm every mark, and the unit coordinator releases results."
+              ],
+              [
+                "scale",
+                "Appeals and extensions",
+                "Each request is decided by a person, with the reason recorded."
+              ],
+              [
+                "mail",
+                "Letters and publishing",
+                "Formal letters and course content go out only after approval."
+              ]
+            ]
+          },
+          "builtWith": "Built with Southern Cross Institute of Higher Education (SCEI-HE), part of the Formee group."
+        }
       },
       {
         "slug": "sms",
         "name": "Student Management System",
         "short": "SMS",
-        "scene": "sms",
-        "summary": "Student management system.",
-        "desc": "Enrolments, attendance and student records for running a school or college.",
+        "scene": "smHero",
+        "summary": "One student record from first enquiry to placement.",
+        "desc": "Run admissions, enrolment, classes, fees and placements from one student record, with a staff portal and a student portal that share the same data.",
         "highlights": [
           [
-            "Student management",
-            "A student management system for school and college administration."
+            "Admissions pipeline",
+            "Track enquiries and agents through to a signed offer.",
+            "megaphone"
           ],
           [
-            "Part of the education range",
-            "One of five Formee AI tools for education."
+            "Classes and attendance",
+            "Build timetables and mark attendance by session.",
+            "calendar-clock"
+          ],
+          [
+            "Student finance",
+            "Issue fee invoices and verify payments in one place.",
+            "receipt"
           ]
-        ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+            "summary": "Student management system.",
+            "desc": "Enrolments, attendance and student records for running a school or college.",
+            "highlights": [
+              [
+                "Student management",
+                "A student management system for school and college administration."
+              ],
+              [
+                "Part of the education range",
+                "One of five Formee AI tools for education."
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO LMS, SMS and Kids builds (docs/all-products-summary.md).",
+            "scene": "sms",
+            "desc": "Admissions, enrolments, timetables, attendance, fees and student documents for higher education providers."
+          }
+        ],
+        "heroVisual": true,
+        "page": {
+          "journey": {
+            "type": "flow",
+            "title": "From first enquiry to placement.",
+            "steps": [
+              [
+                "Enquiry",
+                "Every enquiry becomes a lead, from agents or direct.",
+                [
+                  "Student leads"
+                ]
+              ],
+              [
+                "Offer",
+                "Applicants review, sign and accept their offer online.",
+                [
+                  "Offer letters"
+                ]
+              ],
+              [
+                "Enrolment",
+                "One student record, with courses and units.",
+                [
+                  "Students",
+                  "Courses and units"
+                ]
+              ],
+              [
+                "Classes",
+                "Timetables and attendance for every session.",
+                [
+                  "Timetable",
+                  "Academic calendars"
+                ]
+              ],
+              [
+                "Fees and placement",
+                "Invoices, letters and work placements.",
+                [
+                  "Student finance",
+                  "Placements"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "Admissions pipeline",
+              "text": "Every enquiry becomes a lead you can assign, follow up and move through clear stages.",
+              "points": [
+                "Agent and direct enquiries in one list",
+                "Documents requested by secure upload link",
+                "Time spent in each stage at a glance"
+              ],
+              "visual": "scene:smLeads"
+            },
+            {
+              "title": "Offers signed online",
+              "text": "Send offer letters as PDFs that applicants review, sign and accept from one link.",
+              "points": [
+                "Draft, send, extend or withdraw",
+                "Typed or drawn signature",
+                "Reminders before an offer expires"
+              ],
+              "visual": "scene:smOffer"
+            },
+            {
+              "title": "Timetables and attendance",
+              "text": "Set up calendars and classes once, and sessions are created for the whole semester.",
+              "points": [
+                "Room and teacher clash checks",
+                "Attendance marked for each session",
+                "Students below the attendance threshold flagged"
+              ],
+              "visual": "scene:smTimetable"
+            },
+            {
+              "title": "Fees, documents and placements",
+              "text": "Issue invoices, track payments, issue letters from templates and manage work placements.",
+              "points": [
+                "Fee structures, payment plans and scholarships",
+                "Document templates with expiry dates",
+                "Placement hosts and logged hours"
+              ],
+              "visual": "scene:smFees"
+            }
+          ],
+          "ai": {
+            "title": "Busywork that runs itself.",
+            "items": [
+              [
+                "calendar-clock",
+                "Sessions created for you",
+                "Classes turn into a full semester of sessions automatically."
+              ],
+              [
+                "shield-alert",
+                "Expiry alerts",
+                "Visa, passport and document expiry flagged before it is due."
+              ],
+              [
+                "list-checks",
+                "Profile readiness",
+                "See which student profiles are missing required details."
+              ],
+              [
+                "clock",
+                "Scheduled reports",
+                "Reports and reminders run on a schedule and land in the inbox."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for everyone who touches a student record.",
+            "text": "One record, three views.",
+            "items": [
+              [
+                "megaphone",
+                "Admissions teams",
+                "Work agent and direct leads from first contact to accepted offer.",
+                "Photo: admissions officer at a laptop"
+              ],
+              [
+                "school",
+                "Teaching staff",
+                "See your timetable and mark attendance for each class.",
+                "Photo: lecturer taking attendance",
+                "assets/industries/education.jpg"
+              ],
+              [
+                "graduation-cap",
+                "Students",
+                "Check classes, attendance, fees and requests in their own portal.",
+                "Photo: student on a phone on campus"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Is SMS a text messaging tool?",
+              "No. Here SMS stands for Student Management System."
+            ],
+            [
+              "Who is it built for?",
+              "Higher education providers that manage domestic and international students, admissions and placements."
+            ],
+            [
+              "Is there a student portal?",
+              "Yes. Students can view their units, timetable, attendance, fees and documents, and raise requests."
+            ],
+            [
+              "Does it work with the LMS?",
+              "Yes. It is designed to share sign-in and student data with the Learning Management System."
+            ],
+            [
+              "Does it handle government reporting?",
+              "It holds the data fields reporting needs. Talk to the Formee team about direct submission for your provider."
+            ]
+          ],
+          "order": [
+            "journey",
+            "features",
+            "extra",
+            "ai",
+            "pricing",
+            "faq"
+          ],
+          "builtWith": "Built with Southern Cross Institute of Higher Education (SCEI-HE), part of the Formee group."
+        }
       },
       {
         "slug": "lumina-for-kids",
         "name": "Lumina for Kids",
         "short": "Lumina for Kids",
-        "scene": "lumina",
+        "scene": "luHero",
         "summary": "AI learning companion for children.",
-        "desc": "An AI learning companion designed for children, private by design.",
+        "desc": "Lumina is an AI learning buddy for children. Little ones tap and listen, older kids read and ask questions, and every grown-up stays in the loop.",
         "highlights": [
           [
-            "Made for young learners",
-            "An AI learning companion designed for children."
+            "Grows with the child",
+            "Big tiles and read-aloud for little ones, more tools as they get older.",
+            "baby"
           ],
           [
-            "Private by design",
-            "Privacy and compliance are built in from the start."
+            "Parents stay in control",
+            "Consent, AI on or off, and full data export or delete.",
+            "shield-check"
+          ],
+          [
+            "Built for classrooms",
+            "Class codes, picture sign-in, tasks and progress for teachers.",
+            "school"
           ]
-        ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO LMS, SMS and Kids builds (docs/all-products-summary.md).",
+            "scene": "lumina",
+            "desc": "An AI learning companion designed for children, private by design.",
+            "highlights": [
+              [
+                "Made for young learners",
+                "An AI learning companion designed for children."
+              ],
+              [
+                "Private by design",
+                "Privacy and compliance are built in from the start."
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Real product screen (user 11/28)",
+            "page.features.1.visual": "scene:luAsk"
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Real product screen (user 11/28)",
+            "page.features.2.visual": "scene:luLibrary"
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Real product screen (user 11/28)",
+            "page.features.3.visual": "scene:luViews"
+          }
+        ],
+        "heroVisual": true,
+        "page": {
+          "journey": {
+            "type": "flow",
+            "title": "Grown-ups set up, children explore.",
+            "steps": [
+              [
+                "Set up",
+                "A parent or school creates each child’s profile. Children never set a password.",
+                [
+                  "Sign up",
+                  "Child profiles"
+                ]
+              ],
+              [
+                "Consent and plan",
+                "Grown-ups choose what is on, including AI questions.",
+                [
+                  "Consent",
+                  "Plans"
+                ]
+              ],
+              [
+                "Learn",
+                "Children read, listen and ask questions in a mode that fits their age.",
+                [
+                  "Read",
+                  "Ask Lumi"
+                ]
+              ],
+              [
+                "Assign",
+                "Teachers set a book or a question for the class.",
+                [
+                  "Class tasks"
+                ]
+              ],
+              [
+                "Review",
+                "Grown-ups see progress and the questions children asked.",
+                [
+                  "Progress",
+                  "Questions"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "A mode for every age",
+              "text": "The screen changes with the child’s year, from picture tiles to a full keyboard.",
+              "points": [
+                "Larger tap targets for younger children",
+                "Read-aloud on every page",
+                "One app from early years to Year 12"
+              ],
+              "visual": "scene:luModes"
+            },
+            {
+              "title": "Ask Lumi",
+              "text": "Children ask questions and get short, age-fit answers from an AI that always says it is an AI.",
+              "points": [
+                "Personal details removed before any AI request",
+                "Safety checks on questions and answers",
+                "Parents can read and delete questions"
+              ],
+              "visual": "shot:assets/shots/lumina-ask.png",
+              "fit": true
+            },
+            {
+              "title": "Library and reader",
+              "text": "Open-licence picture books, read page by page, with Read to me.",
+              "points": [
+                "Books in the app language",
+                "Credits shown for every book",
+                "Stars for finishing a book"
+              ],
+              "visual": "shot:assets/shots/lumina-reader.png",
+              "fit": true
+            },
+            {
+              "title": "Teacher and parent views",
+              "text": "Teachers set tasks and see class progress; parents manage consent and data.",
+              "points": [
+                "Class code and picture sign-in",
+                "Tasks and a progress table",
+                "Reports shared by private link"
+              ],
+              "visual": "shot:assets/shots/lumina-class-progress.png",
+              "fit": true
+            }
+          ],
+          "ai": {
+            "title": "AI made for children.",
+            "items": [
+              [
+                "sparkles",
+                "Age-fit answers",
+                "Reply length and words match the child’s year."
+              ],
+              [
+                "shield-alert",
+                "Two safety checks",
+                "Questions and answers are screened before a child sees them."
+              ],
+              [
+                "lock",
+                "Privacy first",
+                "Names, emails and phone numbers are removed before any AI request."
+              ],
+              [
+                "book-open",
+                "Library-grounded",
+                "Answers can point to approved books in the library."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for families and schools.",
+            "text": "At home and in the classroom.",
+            "items": [
+              [
+                "house",
+                "Families",
+                "One plan for several children, with each child’s settings in one place.",
+                "Photo: parent and child with a tablet"
+              ],
+              [
+                "school",
+                "Schools",
+                "Classroom sign-in without emails or passwords for students.",
+                "Photo: primary classroom",
+                "assets/industries/childcare.jpg"
+              ],
+              [
+                "graduation-cap",
+                "Teachers",
+                "Assign a book or a question and see who finished it.",
+                "Photo: teacher with a tablet"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "What ages is Lumina for?",
+              "It is designed for early years through Year 12, with a simpler mode for the youngest children."
+            ],
+            [
+              "Do children need their own account?",
+              "No. A parent or school creates each child profile, and children never set a password."
+            ],
+            [
+              "Can I turn the AI off?",
+              "Yes. AI questions need a separate parent opt-in and can be switched off at any time."
+            ],
+            [
+              "Which languages does it use?",
+              "English, Simplified Chinese, Japanese and Korean."
+            ],
+            [
+              "Can I delete my child’s data?",
+              "Yes. Parents can export or delete a child’s data from the grown-ups area."
+            ],
+            [
+              "How much does Lumina cost?",
+              "Families pay $129 a year for up to five children, or $59 for one child. Teachers start free, and schools are priced by the number of teachers."
+            ]
+          ],
+          "order": [
+            "statement",
+            "features",
+            "journey",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "statement": {
+            "title": "Made for children. Run by grown-ups.",
+            "items": [
+              [
+                "baby",
+                "Early years to Year 12"
+              ],
+              [
+                "shield-check",
+                "Parent consent"
+              ],
+              [
+                "lock",
+                "No passwords for children"
+              ],
+              [
+                "book-open",
+                "Read to me"
+              ]
+            ]
+          },
+          "plans": {
+            "sub": "Plans for families, teachers and schools, billed once a year.",
+            "foot": "Prices in US dollars per year, before tax. Suggested prices, pending Formee confirmation.",
+            "items": [
+              {
+                "name": "Family",
+                "lead": "For parents with up to five children at home.",
+                "price": "$129",
+                "unit": "/year",
+                "note": "Or $59 a year for one child.",
+                "rec": true,
+                "checks": [
+                  "Up to five child profiles",
+                  "Parent dashboard and controls",
+                  "Read-aloud and library"
+                ]
+              },
+              {
+                "name": "Teacher",
+                "lead": "For one teacher and their class.",
+                "price": "Free",
+                "note": "Teacher Pro is $79 a year.",
+                "ctaLabel": "Start free",
+                "checks": [
+                  "Class code sign-in for students",
+                  "Tasks and class progress",
+                  "Pro adds reports and more classes"
+                ]
+              },
+              {
+                "name": "School",
+                "lead": "For schools with several classes.",
+                "price": "$2,990",
+                "unit": "/year",
+                "note": "For 10 teachers. Larger plans on request.",
+                "cta": "contact",
+                "checks": [
+                  "About 30 students per teacher",
+                  "School-wide reports",
+                  "Help with set-up"
+                ]
+              }
+            ]
+          }
+        },
+        "heroShot": "assets/shots/lumina-home.png"
       },
       {
         "slug": "grading",
@@ -484,15 +1234,23 @@ window.FD = (() => {
       }
     ],
     "c1": "var(--color-scale-blue-300)",
-    "c2": "var(--color-brand-primary)"
+    "c2": "var(--color-brand-primary)",
+    "archived": [
+      {
+        "date": "2026-11-28",
+        "reason": "Rebuilt from the CEO LMS, SMS and Kids builds (docs/all-products-summary.md).",
+        "tagline": "From school admin to young learners.",
+        "desc": "From school admin to young learners: five AI tools for education, in one place."
+      }
+    ]
   },
   {
     "id": "security",
     "icon": "shield-check",
     "name": "Security",
     "headline": "AI tools for Security.",
-    "tagline": "AI video security and monitoring.",
-    "desc": "BigBrother watches every camera for you, and Security Watchdog keeps an eye on your whole security setup. Two AI tools that work together.",
+    "tagline": "Camera safety, robot guards and AI agent oversight.",
+    "desc": "AI camera safety for service stations with BigBrother, robot guards watched by people with Aegis, and oversight for the AI agents running your business with Security Watchdog.",
     "comingSoon": false,
     "products": [
       {
@@ -500,427 +1258,1695 @@ window.FD = (() => {
         "heroVisual": true,
         "name": "BigBrother",
         "short": "BigBrother",
-        "scene": "bbHero",
-        "summary": "AI video security and monitoring.",
-        "desc": "BigBrother watches every camera for you, spots what matters and sends the right person a clip, so your team stops watching screens and starts responding.",
+        "scene": "bsHero",
+        "summary": "AI camera safety for service stations.",
+        "desc": "An AI camera platform for multi-site service-station networks. Cameras and an on-site AI box watch the store and forecourt, rank each event by priority and send it to the store manager, the owner or a licensed monitoring centre.",
         "highlights": [
           [
-            "Every camera in one view",
-            "See all your sites and cameras live in one place, on any device.",
+            "Staff duress alerts",
+            "A silent code word or hold-up button reaches a monitoring centre.",
+            "shield-alert"
+          ],
+          [
+            "Forecourt watch",
+            "Flags vehicles with no plates and watchlist matches at the pumps.",
             "cctv"
           ],
           [
-            "AI spots what matters",
-            "Set zones and hours, and BigBrother flags people, vehicles or open doors where they should not be.",
-            "radar"
-          ],
-          [
-            "Alerts with the clip attached",
-            "The right person gets an alert with a short clip, so they can act in seconds.",
-            "shield-alert"
+            "Switch on what you need",
+            "Every feature turns on or off per owner and per site.",
+            "list-checks"
           ]
         ],
         "page": {
+          "salesNote": "BigBrother is set up for each site with its cameras and on-site AI box, so the Formee team prices it with you after a short demo.",
           "journey": {
             "type": "flow",
             "title": "From camera to the right person.",
             "steps": [
               [
-                "Connect cameras",
-                "Add the cameras you already have, across every site.",
-                []
+                "See and hear",
+                "Cameras and the on-site AI box analyse video in the store, so footage stays on site.",
+                [
+                  "Live cameras",
+                  "Health"
+                ]
               ],
               [
-                "Set zones and rules",
-                "Choose areas, hours and what counts as unusual.",
-                []
+                "Detect",
+                "Only the features you switch on raise events.",
+                [
+                  "Features"
+                ]
               ],
               [
-                "AI watches every feed",
-                "BigBrother checks every camera around the clock.",
-                []
+                "Rank",
+                "Rules score each event from P1 to P4 and group related events into one incident.",
+                [
+                  "Alerts and escalations"
+                ]
               ],
               [
-                "Alert with a clip",
-                "The right person gets a short clip of what happened.",
-                []
+                "Act",
+                "The right person is alerted, and snapshots are saved under legal hold.",
+                [
+                  "Incidents",
+                  "Saved evidence"
+                ]
               ],
               [
-                "Review and report",
-                "Every alert is logged, with what was done about it.",
-                []
+                "Review",
+                "Timelines, playback and summaries across every site.",
+                [
+                  "Timeline",
+                  "Analytics"
+                ]
               ]
             ]
           },
           "features": [
             {
-              "title": "Every camera in one view",
-              "text": "See every site and camera live in one place, and jump straight to the one that needs attention.",
+              "title": "Alerts by priority",
+              "text": "Four priority levels send each event to the right person, and move it up if nobody responds.",
               "points": [
-                "Cameras from every site in one view",
-                "Works with the cameras you already have",
-                "Open on a laptop, tablet or phone"
+                "A licensed monitoring centre verifies P1 events before police are called",
+                "Automatic escalation when an alert is not acknowledged",
+                "It never dials emergency services on its own"
               ],
-              "visual": "scene:bbWall"
+              "visual": "shot:assets/shots/bigbrother-incidents.png"
             },
             {
-              "title": "AI spots what matters",
-              "text": "Tell BigBrother what matters at each spot and when, and it flags only that, not every passing shadow.",
+              "title": "Incident timeline and evidence",
+              "text": "Every incident gathers snapshots, clips, transcripts and notes in one place.",
               "points": [
-                "Rules by area and time of day",
-                "People, vehicles and doors left open",
-                "Fewer false alarms over time"
+                "Snapshots from before, during and after",
+                "Frame-by-frame playback",
+                "Legal hold, with every view logged"
               ],
-              "visual": "scene:bbDetect"
+              "visual": "shot:assets/shots/bigbrother-timeline.png"
             },
             {
-              "title": "Alerts with the clip attached",
-              "text": "Each alert comes with a short clip and goes to the person on shift, then up the line if nobody responds.",
+              "title": "Switch features on per site",
+              "text": "Owners choose which detections run at each site, and changes apply without a restart.",
               "points": [
-                "A short clip with every alert",
-                "Sent to the person on shift",
-                "Logged with who responded and when"
+                "On or off per owner or per site",
+                "A warning when one feature depends on another",
+                "Every change saved to the audit log"
               ],
-              "visual": "scene:bbAlert"
+              "visual": "shot:assets/shots/bigbrother-features.png"
             },
             {
-              "title": "Privacy built in",
-              "text": "Decide what is recorded, how long it is kept and who can see it.",
+              "title": "Forecourt and vehicle watch",
+              "text": "Plate reads, vehicles with no plates and a local watchlist with reasons and expiry dates.",
               "points": [
-                "Face blurring where you need it",
-                "Footage kept only as long as you choose",
-                "Access limited to the people you name"
+                "Alerts for covered or unreadable plates",
+                "A watchlist where every entry expires",
+                "Plate searches are logged"
               ],
-              "visual": "scene:bbPrivacy"
+              "visual": "shot:assets/shots/bigbrother-watchlist.png"
             }
           ],
           "ai": {
-            "title": "AI where it saves time.",
+            "title": "Detection that runs on site.",
             "items": [
               [
+                "bot",
+                "Detection on site",
+                "Video is analysed on the site box, so detection keeps running if the internet drops."
+              ],
+              [
+                "megaphone",
+                "Code-word listening",
+                "A secret staff phrase raises a silent alert, without the audio being kept."
+              ],
+              [
                 "radar",
-                "Rules that fit your site",
-                "Set areas and hours once, and AI ignores everyday movement."
-              ],
-              [
-                "clock",
-                "Alerts in seconds",
-                "Something happens, and the right person knows straight away."
-              ],
-              [
-                "list-checks",
-                "Fewer false alarms",
-                "Alerts you dismiss teach BigBrother what to ignore."
+                "Blind-spot map",
+                "See what each camera covers, and get a warning when a key area goes unwatched."
               ],
               [
                 "file-text",
-                "Shift reports written for you",
-                "A short summary of every alert and what was done."
+                "Daily summary",
+                "Each morning, yesterday’s incidents across every site in one email."
               ]
             ]
           },
           "extra": {
-            "title": "Built for sites like yours.",
-            "text": "From a single shop to campuses with many buildings.",
+            "title": "Built for service-station networks.",
+            "text": "One platform, from the forecourt to head office.",
             "items": [
               [
                 "building-2",
-                "Shops and warehouses",
-                "Loading docks, store rooms and car parks watched after hours.",
-                "Photo: warehouse",
+                "Owners and directors",
+                "One view of risk across the network, and the features each site runs.",
+                "Photo: owner at a dashboard"
+              ],
+              [
+                "users",
+                "Store and area managers",
+                "Alerts on the phone for the issues their sites need to act on.",
+                "Photo: night shift at the counter",
                 "assets/industries/security.jpg"
               ],
               [
-                "school",
-                "Schools and campuses",
-                "Gates and grounds watched, with privacy settings for students and staff.",
-                "Photo: campus",
-                "assets/industries/education.jpg"
-              ],
-              [
-                "baby",
-                "Childcare centres",
-                "Entrances watched and visitors checked, with footage kept private.",
-                "Photo: childcare centre",
-                "assets/industries/childcare.jpg"
+                "headset",
+                "Monitoring centres",
+                "Verified P1 events with live context, ready for a call to police.",
+                "Photo: monitoring centre"
               ]
             ]
           },
           "faq": [
             [
-              "Do I need new cameras?",
-              "No. BigBrother is designed to work with the cameras you already have. The Formee team checks your setup with you first."
+              "Does BigBrother use face recognition?",
+              "No. Detections use movement and appearance, not identity."
             ],
             [
-              "Who sees the footage?",
-              "Only the people you choose. You also decide how long footage is kept and where faces are blurred."
+              "Will it call the police automatically?",
+              "No. P1 alerts go to a licensed monitoring centre, where a person checks what is happening and makes the call."
             ],
             [
-              "What happens when nobody responds to an alert?",
-              "It goes to the next person on your list, and everything is logged."
+              "Where is footage kept?",
+              "On the recorder at each site. Only events and short clips go to the cloud, and clips are deleted after a set time unless they are on legal hold."
             ],
             [
-              "How can I try BigBrother?",
-              "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+              "Can it listen for a code word?",
+              "Yes, where state surveillance laws allow it, and only after staff are told and signs are in place."
+            ],
+            [
+              "How do we start?",
+              "With a short demo, then a pilot at a few sites, where each detection is tuned before sites rely on it."
             ]
-          ]
-        }
+          ],
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "principles": {
+            "title": "Rules BigBrother always keeps.",
+            "items": [
+              [
+                "shield",
+                "No face recognition",
+                "Detections use movement and appearance, never identity."
+              ],
+              [
+                "headset",
+                "People call the police",
+                "A licensed monitoring centre checks P1 events and makes the call."
+              ],
+              [
+                "lock",
+                "Footage stays on site",
+                "Only events and short clips leave the store, and evidence is locked when needed."
+              ]
+            ]
+          }
+        },
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+            "summary": "AI video security and monitoring.",
+            "desc": "BigBrother watches every camera for you, spots what matters and sends the right person a clip, so your team stops watching screens and starts responding.",
+            "highlights": [
+              [
+                "Every camera in one view",
+                "See all your sites and cameras live in one place, on any device.",
+                "cctv"
+              ],
+              [
+                "AI spots what matters",
+                "Set zones and hours, and BigBrother flags people, vehicles or open doors where they should not be.",
+                "radar"
+              ],
+              [
+                "Alerts with the clip attached",
+                "The right person gets an alert with a short clip, so they can act in seconds.",
+                "shield-alert"
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO BigBrother Build (service stations); the earlier page was generic camera security.",
+            "scene": "bbHero",
+            "desc": "Turns existing CCTV into live safety sensors that alert the right person by priority, with one dashboard for every site.",
+            "page": {
+              "journey": {
+                "type": "flow",
+                "title": "From camera to the right person.",
+                "steps": [
+                  [
+                    "Connect cameras",
+                    "Add the cameras you already have, across every site.",
+                    []
+                  ],
+                  [
+                    "Set zones and rules",
+                    "Choose areas, hours and what counts as unusual.",
+                    []
+                  ],
+                  [
+                    "AI watches every feed",
+                    "BigBrother checks every camera around the clock.",
+                    []
+                  ],
+                  [
+                    "Alert with a clip",
+                    "The right person gets a short clip of what happened.",
+                    []
+                  ],
+                  [
+                    "Review and report",
+                    "Every alert is logged, with what was done about it.",
+                    []
+                  ]
+                ]
+              },
+              "features": [
+                {
+                  "title": "Every camera in one view",
+                  "text": "See every site and camera live in one place, and jump straight to the one that needs attention.",
+                  "points": [
+                    "Cameras from every site in one view",
+                    "Works with the cameras you already have",
+                    "Open on a laptop, tablet or phone"
+                  ],
+                  "visual": "scene:bbWall"
+                },
+                {
+                  "title": "AI spots what matters",
+                  "text": "Tell BigBrother what matters at each spot and when, and it flags only that, not every passing shadow.",
+                  "points": [
+                    "Rules by area and time of day",
+                    "People, vehicles and doors left open",
+                    "Fewer false alarms over time"
+                  ],
+                  "visual": "scene:bbDetect"
+                },
+                {
+                  "title": "Alerts with the clip attached",
+                  "text": "Each alert comes with a short clip and goes to the person on shift, then up the line if nobody responds.",
+                  "points": [
+                    "A short clip with every alert",
+                    "Sent to the person on shift",
+                    "Logged with who responded and when"
+                  ],
+                  "visual": "scene:bbAlert"
+                },
+                {
+                  "title": "Privacy built in",
+                  "text": "Decide what is recorded, how long it is kept and who can see it.",
+                  "points": [
+                    "Face blurring where you need it",
+                    "Footage kept only as long as you choose",
+                    "Access limited to the people you name"
+                  ],
+                  "visual": "scene:bbPrivacy"
+                }
+              ],
+              "ai": {
+                "title": "AI where it saves time.",
+                "items": [
+                  [
+                    "radar",
+                    "Rules that fit your site",
+                    "Set areas and hours once, and AI ignores everyday movement."
+                  ],
+                  [
+                    "clock",
+                    "Alerts in seconds",
+                    "Something happens, and the right person knows straight away."
+                  ],
+                  [
+                    "list-checks",
+                    "Fewer false alarms",
+                    "Alerts you dismiss teach BigBrother what to ignore."
+                  ],
+                  [
+                    "file-text",
+                    "Shift reports written for you",
+                    "A short summary of every alert and what was done."
+                  ]
+                ]
+              },
+              "extra": {
+                "title": "Built for sites like yours.",
+                "text": "From a single shop to campuses with many buildings.",
+                "items": [
+                  [
+                    "building-2",
+                    "Shops and warehouses",
+                    "Loading docks, store rooms and car parks watched after hours.",
+                    "Photo: warehouse",
+                    "assets/industries/security.jpg"
+                  ],
+                  [
+                    "school",
+                    "Schools and campuses",
+                    "Gates and grounds watched, with privacy settings for students and staff.",
+                    "Photo: campus",
+                    "assets/industries/education.jpg"
+                  ],
+                  [
+                    "baby",
+                    "Childcare centres",
+                    "Entrances watched and visitors checked, with footage kept private.",
+                    "Photo: childcare centre",
+                    "assets/industries/childcare.jpg"
+                  ]
+                ]
+              },
+              "faq": [
+                [
+                  "Do I need new cameras?",
+                  "No. BigBrother is designed to work with the cameras you already have. The Formee team checks your setup with you first."
+                ],
+                [
+                  "Who sees the footage?",
+                  "Only the people you choose. You also decide how long footage is kept and where faces are blurred."
+                ],
+                [
+                  "What happens when nobody responds to an alert?",
+                  "It goes to the next person on your list, and everything is logged."
+                ],
+                [
+                  "How can I try BigBrother?",
+                  "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+                ]
+              ]
+            }
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Real product screen (user 11/28)",
+            "page.features.0.visual": "scene:bsRoute"
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Real product screen (user 11/28)",
+            "page.features.1.visual": "scene:bsIncident"
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Real product screen (user 11/28)",
+            "page.features.2.visual": "scene:bsSwitch"
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Real product screen (user 11/28)",
+            "page.features.3.visual": "scene:bsForecourt"
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.ai.title": "AI on site, people in charge."
+          }
+        ],
+        "pricing": "contact",
+        "heroShot": "assets/shots/bigbrother-overview.png"
       },
       {
         "slug": "security-watchdog",
         "heroVisual": true,
         "name": "Security Watchdog",
         "short": "Security Watchdog",
-        "scene": "swHero",
-        "summary": "AI watchdog for your security.",
-        "desc": "Security Watchdog keeps an eye on your whole security setup: it checks cameras, doors and alarms are working, flags unusual activity and makes sure every alert reaches someone.",
+        "scene": "wdHero",
+        "summary": "Oversight for the AI agents running your business.",
+        "desc": "Your AI agents are fast. Security Watchdog keeps them in check: it routes their model and tool calls through one checkpoint, holds anything that touches money, staff records or personal data, and alerts the right person to decide.",
         "highlights": [
           [
-            "Your setup, always checked",
-            "Cameras, doors, alarms and recorders checked around the clock, with a warning the moment something stops working.",
-            "activity"
-          ],
-          [
-            "Unusual activity flagged",
-            "AI learns what normal looks like at each site and tells you when something is different.",
+            "Hold before it happens",
+            "Risky tool calls wait for a person to approve.",
             "shield-alert"
           ],
           [
-            "Nothing left unanswered",
-            "Alerts move up your list until someone responds, and every incident is recorded.",
-            "list-checks"
+            "One switch to stop",
+            "Pause one agent or every agent from the dashboard.",
+            "shield-x"
+          ],
+          [
+            "Tamper-evident record",
+            "Every event, alert and decision in a chained audit log.",
+            "file-check"
           ]
         ],
         "page": {
           "journey": {
             "type": "flow",
-            "title": "Keep watch over your whole setup.",
+            "title": "From set-up to a morning report.",
             "steps": [
               [
-                "Connect your systems",
-                "Cameras, doors, alarms and recorders across every site.",
-                []
+                "Pick your software",
+                "Choose an industry template and tick the software and devices your agents use.",
+                [
+                  "Set up"
+                ]
               ],
               [
-                "Check health",
-                "Every device is checked around the clock.",
-                []
+                "Set what agents may do",
+                "For each agent, list what is allowed, what needs approval and what it must never do.",
+                [
+                  "Agents",
+                  "Severity rules"
+                ]
               ],
               [
-                "Spot the unusual",
-                "AI learns what normal looks like and flags what is not.",
-                []
+                "Watch quietly first",
+                "New rules start in shadow mode, which records activity and learns what normal looks like.",
+                [
+                  "Watchdogs"
+                ]
               ],
               [
-                "Escalate",
-                "Alerts move up your list until someone responds.",
-                []
+                "Hold and alert",
+                "When an agent steps outside its checklist, it is paused and the right person is told.",
+                [
+                  "Approvals",
+                  "Alert people"
+                ]
               ],
               [
-                "Report",
-                "Weekly reports for the owner, with every incident.",
-                []
+                "Review every morning",
+                "A daily report sums up what your agents did, with a record that cannot be quietly edited.",
+                [
+                  "Daily reports",
+                  "Audit log"
+                ]
               ]
             ]
           },
           "features": [
             {
-              "title": "Your security setup, always checked",
-              "text": "Security Watchdog checks every camera, door, alarm and recorder, and tells you as soon as something stops working.",
+              "title": "A checklist for every agent",
+              "text": "Write down what each agent may do, what needs a person and what it must never do.",
               "points": [
-                "Health of every device on every site",
-                "A warning when a camera goes offline",
-                "Recording time checked, so footage is there when you need it"
+                "Allowed, needs approval and never, per action",
+                "Limits on spending and exports",
+                "Every change versioned and logged"
               ],
-              "visual": "scene:swHealth"
+              "visual": "scene:wdChecklist"
             },
             {
-              "title": "Unusual activity flagged",
-              "text": "It learns the normal pattern at each site and flags what stands out, like a door opening far more often than usual.",
+              "title": "Approvals and a kill switch",
+              "text": "When an agent steps outside its checklist, it is paused and a person chooses what happens next.",
               "points": [
-                "A normal pattern for each site",
-                "Alerts when activity is out of the ordinary",
-                "Works alongside BigBrother's camera alerts"
+                "Approve once, resume or keep paused",
+                "Kill revokes all of an agent’s access",
+                "Pause every agent in one click"
               ],
-              "visual": "scene:swPattern"
+              "visual": "scene:wdApprove"
             },
             {
-              "title": "The right person, every time",
-              "text": "Set who hears about what, and when. If nobody responds, the alert moves to the next person.",
+              "title": "Alerts that move up the chain",
+              "text": "The right people hear about it by SMS, push, email or chat, and it escalates if no one answers.",
               "points": [
-                "Escalation rules by site and time",
-                "Each step timed and logged",
-                "The owner told only when it matters"
+                "Four severity levels, from P1 to P4",
+                "Escalation timers for each level",
+                "Critical alerts ignore quiet hours"
               ],
-              "visual": "scene:swEscalate"
+              "visual": "scene:wdEscalate"
             },
             {
-              "title": "Incident records and reports",
-              "text": "Every alert and what was done about it, kept in one record, with a weekly report for the owner.",
+              "title": "Daily report and audit log",
+              "text": "A morning summary of what your agents did, with a record that shows if anything was changed.",
               "points": [
-                "One record for every incident",
-                "Response times for each site",
-                "A weekly report by email"
+                "A report every morning",
+                "A chained audit log you can verify",
+                "Export to CSV for your auditors"
               ],
-              "visual": "scene:swReport"
+              "visual": "scene:wdReport"
             }
           ],
           "ai": {
-            "title": "AI where it saves time.",
+            "title": "Checks that run before agents act.",
             "items": [
               [
-                "activity",
-                "Learns what normal looks like",
-                "Each site gets its own pattern, so alerts are about real changes."
+                "bot",
+                "One checkpoint",
+                "Every model call and tool call passes through one place before it goes ahead."
               ],
               [
-                "shield-check",
-                "Problems found before they matter",
-                "An offline camera is found today, not after an incident."
+                "lock",
+                "Personal data masked",
+                "Names, phone numbers and ID numbers are masked in alerts and evidence."
               ],
               [
-                "users",
-                "Alerts that find a person",
-                "Nobody has to watch a dashboard to know something is wrong."
+                "radar",
+                "Learns what is normal",
+                "Shadow mode builds a baseline before anything is blocked."
               ],
               [
-                "file-text",
-                "Reports written for you",
-                "A weekly summary of incidents and response times."
+                "scale",
+                "A second opinion",
+                "An optional AI reviewer can flag unclear cases for a person, but never clear them."
               ]
             ]
           },
           "extra": {
-            "title": "Built for sites like yours.",
-            "text": "For organisations with more than one site to look after.",
+            "title": "Built for the people who answer for AI.",
+            "text": "Whoever owns the risk sees it first.",
             "items": [
               [
-                "building-2",
-                "Offices and warehouses",
-                "Doors, alarms and cameras checked across every building.",
-                "Photo: warehouse",
-                "assets/industries/security.jpg"
+                "shield-check",
+                "IT and security leads",
+                "See every AI agent in one place, and stop any of them fast.",
+                "Photo: IT lead at a dashboard"
               ],
               [
-                "school",
-                "Schools and campuses",
-                "Every building on campus checked, with the right staff told.",
-                "Photo: campus",
-                "assets/industries/education.jpg"
+                "coins",
+                "Finance and HR owners",
+                "Payments, bank details and payroll changes wait for your approval.",
+                "Photo: finance manager approving on a phone"
               ],
               [
-                "heart-pulse",
-                "Aged care and health",
-                "Entrances and alarms checked day and night.",
-                "Photo: aged care",
-                "assets/industries/health.jpg"
+                "network",
+                "IT service providers",
+                "Set up oversight for each client from an industry template.",
+                "Photo: service desk team"
               ]
             ]
           },
           "faq": [
             [
-              "How is it different from BigBrother?",
-              "BigBrother watches camera footage. Security Watchdog watches your whole security setup: whether devices work, what is unusual and whether alerts are answered. They work well together."
+              "What does Security Watchdog watch?",
+              "AI agents that call models or tools through its checkpoint, plus activity reported by the systems you connect, such as accounting and HR software."
             ],
             [
-              "Does it work with our existing systems?",
-              "It is designed to connect to the cameras, doors and alarms you already have. The Formee team checks your setup with you first."
+              "Can it stop an action before it happens?",
+              "Yes, for actions that pass through its checkpoint. For changes it only sees in another system’s log, it pauses the agent and alerts you straight after."
             ],
             [
-              "Who gets told when something happens?",
-              "You decide, by site and time of day. If someone does not respond, the alert moves to the next person."
+              "Will it block things on day one?",
+              "No. New rules start in shadow mode, which only records, until you switch them on."
             ],
             [
-              "How can I try Security Watchdog?",
-              "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+              "What happens if Security Watchdog itself goes down?",
+              "High-risk agents are paused rather than left running unwatched."
+            ],
+            [
+              "Does a person stay in charge?",
+              "Yes. An optional AI reviewer can only flag cases for a person. Approving, resuming or killing an agent is always a human decision."
             ]
+          ],
+          "order": [
+            "features",
+            "statement",
+            "journey",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "statement": {
+            "title": "Every agent action, checked and on the record.",
+            "items": [
+              [
+                "shield-alert",
+                "Hold before it happens"
+              ],
+              [
+                "shield-x",
+                "Kill switch"
+              ],
+              [
+                "radar",
+                "Shadow mode first"
+              ],
+              [
+                "file-check",
+                "Chained audit log"
+              ]
+            ]
+          }
+        },
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+            "summary": "AI watchdog for your security.",
+            "desc": "Security Watchdog keeps an eye on your whole security setup: it checks cameras, doors and alarms are working, flags unusual activity and makes sure every alert reaches someone.",
+            "highlights": [
+              [
+                "Your setup, always checked",
+                "Cameras, doors, alarms and recorders checked around the clock, with a warning the moment something stops working.",
+                "activity"
+              ],
+              [
+                "Unusual activity flagged",
+                "AI learns what normal looks like at each site and tells you when something is different.",
+                "shield-alert"
+              ],
+              [
+                "Nothing left unanswered",
+                "Alerts move up your list until someone responds, and every incident is recorded.",
+                "list-checks"
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO watchdog folder (AI agent oversight); the earlier page described camera and door monitoring.",
+            "scene": "swHero",
+            "desc": "Watches every AI agent you use, holds risky actions for a person to approve, and can pause or stop an agent at any time.",
+            "page": {
+              "journey": {
+                "type": "flow",
+                "title": "Keep watch over your whole setup.",
+                "steps": [
+                  [
+                    "Connect your systems",
+                    "Cameras, doors, alarms and recorders across every site.",
+                    []
+                  ],
+                  [
+                    "Check health",
+                    "Every device is checked around the clock.",
+                    []
+                  ],
+                  [
+                    "Spot the unusual",
+                    "AI learns what normal looks like and flags what is not.",
+                    []
+                  ],
+                  [
+                    "Escalate",
+                    "Alerts move up your list until someone responds.",
+                    []
+                  ],
+                  [
+                    "Report",
+                    "Weekly reports for the owner, with every incident.",
+                    []
+                  ]
+                ]
+              },
+              "features": [
+                {
+                  "title": "Your security setup, always checked",
+                  "text": "Security Watchdog checks every camera, door, alarm and recorder, and tells you as soon as something stops working.",
+                  "points": [
+                    "Health of every device on every site",
+                    "A warning when a camera goes offline",
+                    "Recording time checked, so footage is there when you need it"
+                  ],
+                  "visual": "scene:swHealth"
+                },
+                {
+                  "title": "Unusual activity flagged",
+                  "text": "It learns the normal pattern at each site and flags what stands out, like a door opening far more often than usual.",
+                  "points": [
+                    "A normal pattern for each site",
+                    "Alerts when activity is out of the ordinary",
+                    "Works alongside BigBrother's camera alerts"
+                  ],
+                  "visual": "scene:swPattern"
+                },
+                {
+                  "title": "The right person, every time",
+                  "text": "Set who hears about what, and when. If nobody responds, the alert moves to the next person.",
+                  "points": [
+                    "Escalation rules by site and time",
+                    "Each step timed and logged",
+                    "The owner told only when it matters"
+                  ],
+                  "visual": "scene:swEscalate"
+                },
+                {
+                  "title": "Incident records and reports",
+                  "text": "Every alert and what was done about it, kept in one record, with a weekly report for the owner.",
+                  "points": [
+                    "One record for every incident",
+                    "Response times for each site",
+                    "A weekly report by email"
+                  ],
+                  "visual": "scene:swReport"
+                }
+              ],
+              "ai": {
+                "title": "AI where it saves time.",
+                "items": [
+                  [
+                    "activity",
+                    "Learns what normal looks like",
+                    "Each site gets its own pattern, so alerts are about real changes."
+                  ],
+                  [
+                    "shield-check",
+                    "Problems found before they matter",
+                    "An offline camera is found today, not after an incident."
+                  ],
+                  [
+                    "users",
+                    "Alerts that find a person",
+                    "Nobody has to watch a dashboard to know something is wrong."
+                  ],
+                  [
+                    "file-text",
+                    "Reports written for you",
+                    "A weekly summary of incidents and response times."
+                  ]
+                ]
+              },
+              "extra": {
+                "title": "Built for sites like yours.",
+                "text": "For organisations with more than one site to look after.",
+                "items": [
+                  [
+                    "building-2",
+                    "Offices and warehouses",
+                    "Doors, alarms and cameras checked across every building.",
+                    "Photo: warehouse",
+                    "assets/industries/security.jpg"
+                  ],
+                  [
+                    "school",
+                    "Schools and campuses",
+                    "Every building on campus checked, with the right staff told.",
+                    "Photo: campus",
+                    "assets/industries/education.jpg"
+                  ],
+                  [
+                    "heart-pulse",
+                    "Aged care and health",
+                    "Entrances and alarms checked day and night.",
+                    "Photo: aged care",
+                    "assets/industries/health.jpg"
+                  ]
+                ]
+              },
+              "faq": [
+                [
+                  "How is it different from BigBrother?",
+                  "BigBrother watches camera footage. Security Watchdog watches your whole security setup: whether devices work, what is unusual and whether alerts are answered. They work well together."
+                ],
+                [
+                  "Does it work with our existing systems?",
+                  "It is designed to connect to the cameras, doors and alarms you already have. The Formee team checks your setup with you first."
+                ],
+                [
+                  "Who gets told when something happens?",
+                  "You decide, by site and time of day. If someone does not respond, the alert moves to the next person."
+                ],
+                [
+                  "How can I try Security Watchdog?",
+                  "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+                ]
+              ]
+            }
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.statement": {
+              "title": "Your agents do the work. You keep the final say.",
+              "items": [
+                [
+                  "shield-alert",
+                  "Hold before it happens"
+                ],
+                [
+                  "shield-x",
+                  "Kill switch"
+                ],
+                [
+                  "radar",
+                  "Shadow mode first"
+                ],
+                [
+                  "file-check",
+                  "Chained audit log"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "slug": "aegis",
+        "name": "Aegis",
+        "short": "Aegis",
+        "scene": "agHero",
+        "heroVisual": true,
+        "pricing": "contact",
+        "summary": "Robot security guards, watched by people.",
+        "desc": "Aegis puts a robot at your front desk and patrol robots around your site. A remote operations team watches over them, checks each alert and writes up what happened, so your own team responds only to real events.",
+        "highlights": [
+          [
+            "Robot patrols",
+            "Scheduled and random routes, with checkpoints and a patrol log.",
+            "radar"
+          ],
+          [
+            "24/7 operations team",
+            "Trained operators check every alert before anyone acts.",
+            "headset"
+          ],
+          [
+            "Exam support",
+            "Flags for the chief invigilator, who always decides.",
+            "school"
           ]
-        }
+        ],
+        "page": {
+          "salesNote": "Aegis is a monthly service that includes the robots, the software and the operations team. The Formee team surveys your site and prices it with you.",
+          "journey": {
+            "type": "flow",
+            "title": "From site survey to a morning report.",
+            "steps": [
+              [
+                "Survey and map",
+                "The Formee team walks the site and maps routes, checkpoints, lifts and doors.",
+                [
+                  "Sites",
+                  "Maps"
+                ]
+              ],
+              [
+                "Patrol on schedule",
+                "Robots follow scheduled and random routes and check in at each point.",
+                [
+                  "Patrols",
+                  "Checkpoints"
+                ]
+              ],
+              [
+                "Detect and check",
+                "Alerts are checked again, then reviewed by an operator with live video.",
+                [
+                  "Alerts",
+                  "Live view"
+                ]
+              ],
+              [
+                "Respond",
+                "The operator talks down, sends a guard or escalates, depending on the event.",
+                [
+                  "Escalation",
+                  "Guard app"
+                ]
+              ],
+              [
+                "Report",
+                "Every incident gets a timeline, clips and a report the operator approves.",
+                [
+                  "Incidents",
+                  "Patrol log"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "Robot patrols",
+              "text": "Robots follow scheduled and random routes, pass through lifts and doors, and log every checkpoint.",
+              "points": [
+                "Scheduled and random routes",
+                "Lift and door passage",
+                "A patrol log you can export"
+              ],
+              "visual": "scene:agPatrol"
+            },
+            {
+              "title": "Front desk and visitors",
+              "text": "A robot at reception checks visitors in and lets their host know.",
+              "points": [
+                "QR code and badge check-in",
+                "Visitors registered ahead of time",
+                "Hosts told when guests arrive"
+              ],
+              "visual": "scene:agVisitor"
+            },
+            {
+              "title": "One operations console",
+              "text": "One screen for robots, alerts and live video, with a trained operator in charge.",
+              "points": [
+                "An alert queue by severity",
+                "Live video and talk-down",
+                "Every action logged"
+              ],
+              "visual": "scene:agConsole"
+            },
+            {
+              "title": "Exam invigilation",
+              "text": "Robots move through the exam hall and send flags with clips to the chief invigilator.",
+              "points": [
+                "Rounds that follow the seat plan",
+                "Clips sent to staff",
+                "A person always decides"
+              ],
+              "visual": "scene:agExam"
+            }
+          ],
+          "ai": {
+            "title": "What the AI picks up on patrol.",
+            "items": [
+              [
+                "radar",
+                "Detection on site",
+                "Spots people in restricted areas, doors left open and signs of heat or smoke."
+              ],
+              [
+                "circle-check",
+                "A second check",
+                "Alerts are checked again before they reach an operator."
+              ],
+              [
+                "file-text",
+                "Report drafts",
+                "The incident timeline is drafted for an operator to approve."
+              ],
+              [
+                "shield",
+                "Privacy first",
+                "Faces are blurred by default, and facial recognition is off."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for busy sites.",
+            "text": "Where people come and go, day and night.",
+            "items": [
+              [
+                "school",
+                "Campuses",
+                "Cover libraries, lobbies and car parks after hours.",
+                "Photo: campus lobby at night",
+                "assets/industries/education.jpg"
+              ],
+              [
+                "clipboard-check",
+                "Exam centres",
+                "Give invigilators an extra set of eyes in large halls.",
+                "Photo: exam hall"
+              ],
+              [
+                "building-2",
+                "Offices and towers",
+                "Welcome visitors and patrol floors after hours.",
+                "Photo: office lobby"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does the robot act on its own?",
+              "No. It observes and reports. A trained operator checks each alert and decides what happens next."
+            ],
+            [
+              "Does Aegis use facial recognition?",
+              "It is off by default. Faces are blurred unless a site has a documented legal basis and turns it on."
+            ],
+            [
+              "Will a robot accuse a student in an exam?",
+              "No. It sends flags and clips to the chief invigilator, who makes every decision."
+            ],
+            [
+              "Which robots does it work with?",
+              "Aegis is built to run robots from several makers in one console. The models for your site are confirmed during the survey."
+            ],
+            [
+              "Where is our data kept?",
+              "Aegis is designed to keep each client’s data in its home country. Hosting is confirmed during set-up."
+            ]
+          ],
+          "order": [
+            "statement",
+            "features",
+            "journey",
+            "extra",
+            "ai",
+            "pricing",
+            "faq"
+          ],
+          "statement": {
+            "title": "A guard service watched around the clock.",
+            "text": "Every alert is checked by a trained operator before anyone acts.",
+            "items": [
+              [
+                "radar",
+                "Patrols"
+              ],
+              [
+                "id-card",
+                "Front desk"
+              ],
+              [
+                "headset",
+                "Operations team"
+              ],
+              [
+                "school",
+                "Exam support"
+              ]
+            ]
+          }
+        },
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.ai.title": "AI that spots, people who decide."
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.statement": {
+              "title": "Robots on patrol. People in charge.",
+              "text": "Every alert is checked by a trained operator before anyone acts.",
+              "items": [
+                [
+                  "radar",
+                  "Patrols"
+                ],
+                [
+                  "id-card",
+                  "Front desk"
+                ],
+                [
+                  "headset",
+                  "Operations team"
+                ],
+                [
+                  "school",
+                  "Exam support"
+                ]
+              ]
+            }
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" lines (user 11/28)",
+            "highlights.1": [
+              "People decide",
+              "Operators check every alert before anyone acts.",
+              "headset"
+            ]
+          }
+        ]
       }
     ],
     "c1": "var(--color-scale-red-300)",
-    "c2": "var(--color-scale-rose-400)"
+    "c2": "var(--color-scale-rose-400)",
+    "archived": [
+      {
+        "date": "2026-11-28",
+        "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+        "tagline": "AI video security and monitoring.",
+        "desc": "BigBrother watches every camera for you, and Security Watchdog keeps an eye on your whole security setup. Two AI tools that work together."
+      },
+      {
+        "date": "2026-11-28",
+        "reason": "Industry copy updated after adding Aegis (docs/all-products-summary.md).",
+        "tagline": "Camera safety and AI agent oversight.",
+        "desc": "AI camera safety for service stations with BigBrother, and oversight for your AI agents with Security Watchdog."
+      }
+    ]
   },
   {
     "id": "childcare",
     "icon": "baby",
     "name": "Childcare",
     "headline": "AI tools for Childcare.",
-    "tagline": "Humanoid robot software for childcare centres.",
-    "desc": "Childcare Humanoid Robotics brings AI humanoid robotics to childcare centres: humanoid robot software, built for the way childcare works.",
+    "tagline": "A supervised support robot for childcare centres.",
+    "desc": "A managed humanoid support service for Australian childcare centres: tidy-up, fetching and routine reminders, always with an educator present, so educators can stay with the children.",
     "comingSoon": false,
     "products": [
       {
         "slug": "childcare-humanoid-robotics",
         "name": "Childcare Humanoid Robotics",
         "short": "Humanoid Robotics",
-        "scene": "robotics",
-        "summary": "AI humanoid robotics for childcare centres.",
-        "desc": "Humanoid robot software that helps children learn and play, designed around childcare routines.",
+        "scene": "ccHero",
+        "summary": "A supervised support robot for non-teaching jobs in childcare centres.",
+        "desc": "A managed humanoid support service for Australian childcare centres. It helps with tidy-up, fetching and routine reminders, always with an educator present, and it never counts as staff.",
         "highlights": [
           [
-            "Humanoid robot software",
-            "Software for humanoid robots, built for childcare settings."
+            "Educators stay in charge",
+            "The robot never supervises children or counts toward ratios.",
+            "users"
           ],
           [
-            "Built for childcare centres",
-            "Designed around the way childcare centres work."
+            "Safety-first design",
+            "Slow movement, a staff stop button and a separate safety controller.",
+            "shield-check"
+          ],
+          [
+            "Data stays local",
+            "Processed on site, with backups only in Australia.",
+            "lock"
           ]
-        ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO Property, BlueGen and Childcare builds (docs/all-products-summary.md).",
+            "scene": "robotics",
+            "summary": "AI humanoid robotics for childcare centres.",
+            "desc": "Humanoid robot software that helps children learn and play, designed around childcare routines.",
+            "highlights": [
+              [
+                "Humanoid robot software",
+                "Software for humanoid robots, built for childcare settings."
+              ],
+              [
+                "Built for childcare centres",
+                "Designed around the way childcare centres work."
+              ]
+            ]
+          }
+        ],
+        "heroVisual": true,
+        "pricing": "contact",
+        "page": {
+          "order": [
+            "statement",
+            "features",
+            "journey",
+            "principles",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "salesNote": "The support robot is a managed service: the Formee team sources, sets up and looks after it. We plan it with your centre after a walk-through.",
+          "statement": {
+            "title": "A helper for the jobs around the children.",
+            "text": "So educators can stay with the children.",
+            "items": [
+              [
+                "list-checks",
+                "Approved task list"
+              ],
+              [
+                "shield-check",
+                "Staff stop button"
+              ],
+              [
+                "users",
+                "Never counts as staff"
+              ],
+              [
+                "lock",
+                "Data stays local"
+              ]
+            ]
+          },
+          "journey": {
+            "type": "flow",
+            "title": "From walk-through to review.",
+            "steps": [
+              [
+                "Walk-through",
+                "We visit your centre and agree a task list with your team.",
+                [
+                  "Task list",
+                  "Site review"
+                ]
+              ],
+              [
+                "Set up and safety check",
+                "The robot is safety-checked for your rooms, and privacy settings are agreed.",
+                [
+                  "Safety checklist",
+                  "Privacy set-up"
+                ]
+              ],
+              [
+                "Staff training",
+                "Every staff member learns how to stop the robot.",
+                [
+                  "Stop button training"
+                ]
+              ],
+              [
+                "Supervised trial",
+                "The robot works alongside educators, with a daily report.",
+                [
+                  "Daily report",
+                  "Staff feedback"
+                ]
+              ],
+              [
+                "Review together",
+                "Staff and management decide what happens next.",
+                [
+                  "Trial review"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "Support jobs, not teaching",
+              "text": "The robot works through a task list your team approves, from tidy-up to fetching supplies.",
+              "points": [
+                "A task list your team approves",
+                "Staff can override it at any time",
+                "It refuses direct care tasks"
+              ],
+              "visual": "scene:ccTasks"
+            },
+            {
+              "title": "Safety you can see",
+              "text": "A separate safety controller owns motor power, so any staff member can stop the robot at once.",
+              "points": [
+                "A slow speed limit",
+                "A stop button for every staff member",
+                "Restart only on site"
+              ],
+              "visual": "scene:ccSafety"
+            },
+            {
+              "title": "Learning prompts, educators in charge",
+              "text": "The robot can read out practice prompts and show picture cards, while educators judge every answer.",
+              "points": [
+                "Guardian consent first",
+                "No names or scores on screen",
+                "Educators record how children went"
+              ],
+              "visual": "scene:ccPrompts"
+            },
+            {
+              "title": "Local data, Australian backup",
+              "text": "Camera and audio are processed in the centre, and any backup stays in an Australian cloud region.",
+              "points": [
+                "Processed on site",
+                "Access logs",
+                "Data erased on request"
+              ],
+              "visual": "scene:ccData"
+            }
+          ],
+          "principles": {
+            "title": "What the robot never does.",
+            "items": [
+              [
+                "users",
+                "Never counts as staff",
+                "Only educators working with children count toward ratios, and this is written into the agreement."
+              ],
+              [
+                "hand-heart",
+                "Never gives direct care",
+                "It does not supervise, settle, change, feed or give first aid."
+              ],
+              [
+                "shield",
+                "Never alone with children",
+                "An educator is always present while it works."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built with your team.",
+            "text": "Educators shape what the robot does.",
+            "items": [
+              [
+                "building-2",
+                "Centre owners",
+                "Try a managed robot service without becoming a robotics expert.",
+                "Photo: centre owner at the door",
+                "assets/industries/childcare.jpg"
+              ],
+              [
+                "graduation-cap",
+                "Educational leaders",
+                "Shape the task list and keep teaching decisions with your team.",
+                "Photo: educators planning"
+              ],
+              [
+                "users",
+                "Staff representatives",
+                "Be part of the walk-through and the trial review.",
+                "Photo: staff meeting"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does the robot count toward educator-to-child ratios?",
+              "No. Only educators working directly with children count, and this is written into the agreement."
+            ],
+            [
+              "Will it supervise or care for children?",
+              "No. It does not supervise, settle, change, feed or give first aid, and it is never left alone with children."
+            ],
+            [
+              "Which robot do you use?",
+              "The robot is chosen and safety-checked for your rooms before any trial."
+            ],
+            [
+              "What about safety standards?",
+              "We only claim a safety standard after the installed system has been assessed."
+            ],
+            [
+              "What happens to photos and video?",
+              "Camera and audio are processed on site and not kept by default. A privacy impact assessment comes before any trial."
+            ]
+          ]
+        }
       }
     ],
     "c1": "var(--color-scale-yellow-300)",
-    "c2": "var(--color-scale-orange-300)"
+    "c2": "var(--color-scale-orange-300)",
+    "archived": [
+      {
+        "date": "2026-11-28",
+        "reason": "Rebuilt from the CEO Property, BlueGen and Childcare builds (docs/all-products-summary.md).",
+        "tagline": "Humanoid robot software for childcare centres.",
+        "desc": "Childcare Humanoid Robotics brings AI humanoid robotics to childcare centres: humanoid robot software, built for the way childcare works."
+      }
+    ]
   },
   {
     "id": "health",
     "icon": "heart-pulse",
     "name": "Health",
     "headline": "AI tools for Health.",
-    "tagline": "Aged care, hospitals and dental.",
-    "desc": "Two AI tools for care: one platform for aged care, and a human rights stack for aged care, hospitals and dental.",
+    "tagline": "Rights-first AI for aged care, hospitals and dental.",
+    "desc": "Rights-first AI for aged care homes, hospitals and dental clinics: alerts, care notes and translation, with consent, privacy and human judgement checked before every action.",
     "comingSoon": false,
     "products": [
-      {
-        "slug": "aged-care-platform",
-        "name": "Aged Care platform",
-        "short": "Aged Care",
-        "scene": "agedcare",
-        "summary": "AI platform for aged care.",
-        "desc": "An AI platform designed for aged care providers, private by design.",
-        "highlights": [
-          [
-            "Built for aged care",
-            "An AI platform designed for aged care providers."
-          ],
-          [
-            "Private by design",
-            "Privacy and compliance are built in from the start."
-          ]
-        ]
-      },
       {
         "slug": "ai-human-rights-stack",
         "name": "AI Human Rights Stack",
         "short": "Human Rights Stack",
-        "scene": "rights",
-        "summary": "For aged care, hospitals and dental.",
-        "desc": "A human rights stack for aged care, hospitals and dental. Currently in design.",
+        "scene": "hrsHero",
+        "summary": "Rights-first AI for aged care, hospitals and dental.",
+        "desc": "One platform that lets care teams use AI for alerts, care notes and translation, with consent, privacy, dignity and human judgement checked before every action.",
         "highlights": [
           [
-            "Three care settings",
-            "Designed for aged care, hospitals and dental."
+            "Consent first",
+            "Each person chooses what AI may do for them, one purpose at a time. No consent means no action.",
+            "hand-heart"
           ],
           [
-            "Currently in design",
-            "Talk to the Formee team to follow its progress."
+            "Private by design",
+            "No cameras in bedrooms or bathrooms. Faces and bodies are blurred on site, and video never leaves the building.",
+            "lock"
+          ],
+          [
+            "A stop button for everyone",
+            "Staff confirm, change or reject every suggestion, and anyone can pause the AI.",
+            "shield-check"
           ]
         ],
-        "status": "In design"
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+            "status": "In design",
+            "summary": "For aged care, hospitals and dental.",
+            "desc": "A human rights stack for aged care, hospitals and dental. Currently in design.",
+            "highlights": [
+              [
+                "Three care settings",
+                "Designed for aged care, hospitals and dental."
+              ],
+              [
+                "Currently in design",
+                "Talk to the Formee team to follow its progress."
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Health rebuilt from the Aged Care Build documents (docs/all-products-summary.md); restore from here if needed.",
+            "scene": "rights"
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.statement": {
+              "title": "AI suggests. People decide.",
+              "text": "Four protections are locked on and can never be switched off.",
+              "items": [
+                [
+                  "hand-heart",
+                  "Consent first"
+                ],
+                [
+                  "lock",
+                  "Privacy by default"
+                ],
+                [
+                  "users",
+                  "Human oversight"
+                ],
+                [
+                  "file-check",
+                  "Audit trail"
+                ]
+              ]
+            }
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" lines (user 11/28)",
+            "highlights.2": [
+              "People decide",
+              "AI only suggests. Staff confirm, change or reject every suggestion, and anyone can press stop.",
+              "shield-check"
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" lines (user 11/28)",
+            "page.features.2.title": "AI suggests, staff decide"
+          }
+        ],
+        "page": {
+          "journey": {
+            "type": "flow",
+            "title": "How every AI action is checked.",
+            "steps": [
+              [
+                "Choose your setting",
+                "Start from a ready-made profile for aged care, a hospital or a dental clinic, then adjust it with a second approver.",
+                [
+                  "Sector profiles"
+                ]
+              ],
+              [
+                "Record consent",
+                "Each person, or the person who decides for them, says yes or no to each AI use separately.",
+                [
+                  "Consent register"
+                ]
+              ],
+              [
+                "AI checks the rules",
+                "Before anything runs, the system checks consent, the location, the model and the stop button.",
+                [
+                  "Policy check"
+                ]
+              ],
+              [
+                "Staff decide",
+                "Suggestions wait in a review queue. Staff confirm, change or reject them with a reason.",
+                [
+                  "Review queue",
+                  "Stop"
+                ]
+              ],
+              [
+                "Everything recorded",
+                "Every AI action and every staff decision is written to a record that cannot be secretly changed.",
+                [
+                  "Audit trail",
+                  "Rights dashboard"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "Alerts in shared areas, never private spaces",
+              "text": "Cameras and microphones in approved shared areas notice events that need a person, and tell staff.",
+              "points": [
+                "Possible falls, calls for help and wandering in shared areas",
+                "Faces and bodies blurred on the device before anything else happens",
+                "Only short event messages leave the site, never video"
+              ],
+              "visual": "scene:hrsAlert"
+            },
+            {
+              "title": "Consent, one purpose at a time",
+              "text": "Consent is never all or nothing. People choose each AI use separately and can change their mind whenever they like.",
+              "points": [
+                "Yes or no for each purpose, recorded with the date",
+                "Guardians and substitute decision-makers can decide, and the record shows who did",
+                "Withdraw at any time, and related AI processing stops within about a minute"
+              ],
+              "visual": "scene:hrsConsent"
+            },
+            {
+              "title": "Every suggestion reviewed",
+              "text": "The system never makes care, diagnosis or treatment decisions. A person reviews what the AI suggests.",
+              "points": [
+                "Confirm, change or reject each suggestion, with a reason",
+                "High-risk matters always go to a person",
+                "Any staff member can stop the AI, and the stop is recorded"
+              ],
+              "visual": "scene:hrsReview"
+            },
+            {
+              "title": "One rights dashboard, three views",
+              "text": "Managers, regulators and families each see what matters to them, on one secure page.",
+              "points": [
+                "Managers: incidents, consent coverage and settings changes",
+                "Regulators and auditors: the audit trail and evidence downloads",
+                "Families and residents: their own consent, notices and a way to object or appeal"
+              ],
+              "visual": "scene:hrsDashboard"
+            }
+          ],
+          "ai": {
+            "title": "AI that helps, inside the rules.",
+            "items": [
+              [
+                "file-text",
+                "Care-note drafts",
+                "AI drafts notes and summaries from staff observations, for staff to check and approve."
+              ],
+              [
+                "lightbulb",
+                "Why did the AI say this?",
+                "Every suggestion comes with a plain-language explanation."
+              ],
+              [
+                "globe",
+                "Speech and translation",
+                "On-site speech, translation and large text help people understand each other."
+              ],
+              [
+                "hand-heart",
+                "Respectful language",
+                "Messages are checked for respectful wording before anyone sees them."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for every care setting.",
+            "text": "One platform, with a ready-made profile for each setting.",
+            "items": [
+              [
+                "house",
+                "Aged care",
+                "Ongoing consent with substitute decision-makers, family views, and larger text and easy-read notices by default.",
+                "Photo: aged care lounge",
+                "assets/industries/health.jpg"
+              ],
+              [
+                "building-2",
+                "Hospitals",
+                "Consent per episode of care, clinical suggestions always reviewed by a clinician, and microphones off by default.",
+                "Photo: hospital ward"
+              ],
+              [
+                "heart-pulse",
+                "Dental clinics",
+                "Consent per course of treatment, with cameras and microphones off by default.",
+                "Photo: dental clinic"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Is the AI watching people all the time?",
+              "No. Cameras are only in approved shared areas, never in bedrooms or bathrooms, and faces and bodies are blurred on the spot. AI only runs for purposes a person has agreed to."
+            ],
+            [
+              "Can the AI make decisions about care?",
+              "No. It can only make suggestions. A staff member always decides, and high-risk matters always go to a person."
+            ],
+            [
+              "What happens if someone says no?",
+              "Nothing bad. That AI use stops for them, and staff do the task the usual way."
+            ],
+            [
+              "Does any video go to the cloud?",
+              "No. Raw video never leaves the building. Only short event messages, such as a possible fall in the lounge, are sent."
+            ],
+            [
+              "Does it work for hospitals and dental clinics too?",
+              "Yes. There are ready-made profiles for aged care, hospitals and dental clinics."
+            ]
+          ],
+          "order": [
+            "statement",
+            "journey",
+            "features",
+            "extra",
+            "ai",
+            "pricing",
+            "faq"
+          ],
+          "statement": {
+            "title": "Four protections, always on.",
+            "text": "Consent, privacy, oversight and an audit trail are locked on and can never be switched off.",
+            "items": [
+              [
+                "hand-heart",
+                "Consent first"
+              ],
+              [
+                "lock",
+                "Privacy by default"
+              ],
+              [
+                "users",
+                "Human oversight"
+              ],
+              [
+                "file-check",
+                "Audit trail"
+              ]
+            ]
+          }
+        },
+        "heroVisual": true
       }
     ],
     "c1": "var(--color-scale-teal-300)",
-    "c2": "var(--color-scale-teal-500)"
+    "c2": "var(--color-scale-teal-500)",
+    "archived": [
+      {
+        "date": "2026-11-28",
+        "reason": "Health rebuilt from the Aged Care Build documents (docs/all-products-summary.md); restore from here if needed.",
+        "desc": "Two AI tools for care: one platform for aged care, and a human rights stack for aged care, hospitals and dental.",
+        "tagline": "Aged care, hospitals and dental."
+      }
+    ],
+    "archivedProducts": [
+      {
+        "date": "2026-11-28",
+        "reason": "Health rebuilt from the Aged Care Build documents (docs/all-products-summary.md); restore from here if needed.",
+        "product": {
+          "slug": "aged-care-platform",
+          "name": "Aged Care platform",
+          "short": "Aged Care",
+          "scene": "agedcare",
+          "summary": "AI platform for aged care.",
+          "desc": "An AI platform designed for aged care providers, private by design.",
+          "highlights": [
+            [
+              "Built for aged care",
+              "An AI platform designed for aged care providers."
+            ],
+            [
+              "Private by design",
+              "Privacy and compliance are built in from the start."
+            ]
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "real-estate",
@@ -928,31 +2954,290 @@ window.FD = (() => {
     "artIcon": "building-complex",
     "name": "Real Estate",
     "headline": "AI tools for Real Estate.",
-    "tagline": "An AI platform for real estate.",
-    "desc": "Plotara is Formee’s AI platform for the real estate industry.",
+    "tagline": "Property research, finance and renovation.",
+    "desc": "Plotara brings property research, finance and renovation together, for buyers, owners and investors.",
     "comingSoon": false,
     "products": [
       {
         "slug": "plotara",
         "name": "Plotara",
         "short": "Plotara",
-        "scene": "plotara",
-        "summary": "AI platform for the real estate industry.",
-        "desc": "Analyse a site, see what can be built on it and spot the risks before you commit.",
+        "scene": "plHero",
+        "summary": "Property research, finance and renovation in one place.",
+        "desc": "Plotara brings the facts about a property together, from sales history and building details to running costs, so buyers, owners and investors can decide with more context, then move on to finance, insurance and renovation without switching sites.",
         "highlights": [
           [
-            "Made for real estate",
-            "Built for the real estate industry."
+            "Property file",
+            "Sales history, building details, records and zoning on one page.",
+            "file-text"
           ],
           [
-            "Part of Formee",
-            "One of 15 AI tools across eight industries."
+            "Value estimate",
+            "An indicative price range from comparable sales, with its sources.",
+            "chart-scatter"
+          ],
+          [
+            "Finance and trades",
+            "Compare loans and get renovation quotes in the same place.",
+            "calculator"
           ]
-        ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+            "summary": "AI platform for the real estate industry.",
+            "desc": "Analyse a site, see what can be built on it and spot the risks before you commit.",
+            "highlights": [
+              [
+                "Made for real estate",
+                "Built for the real estate industry."
+              ],
+              [
+                "Part of Formee",
+                "One of 15 AI tools across eight industries."
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO Property, BlueGen and Childcare builds (docs/all-products-summary.md).",
+            "scene": "plotara",
+            "desc": "Research any property, see what it may be worth and what it costs to own, then compare loans and get quotes from trades."
+          }
+        ],
+        "heroVisual": true,
+        "page": {
+          "order": [
+            "features",
+            "journey",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "flow",
+            "title": "Find, finance, insure and improve.",
+            "steps": [
+              [
+                "Search",
+                "Describe what you need, or search by address.",
+                [
+                  "Search",
+                  "Listings"
+                ]
+              ],
+              [
+                "Research",
+                "One page of facts for each property, each with its source.",
+                [
+                  "Property",
+                  "Records"
+                ]
+              ],
+              [
+                "Check the numbers",
+                "Value range, rent and the yearly cost of owning.",
+                [
+                  "Valuation",
+                  "Finance"
+                ]
+              ],
+              [
+                "Finance and insure",
+                "Compare loans and insurance, with forms filled in for you to check.",
+                [
+                  "Loans",
+                  "Insurance"
+                ]
+              ],
+              [
+                "Improve",
+                "Ask trades for quotes and compare them side by side.",
+                [
+                  "Trades",
+                  "Quotes"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "One file for every property",
+              "text": "Sales history, building details, council records and zoning on one page, each fact labelled with its source.",
+              "points": [
+                "A sales and listing timeline",
+                "Building age, size and roof details where data exists",
+                "Permits and drawings kept in one file"
+              ],
+              "visual": "scene:plFile"
+            },
+            {
+              "title": "Value and cost estimates",
+              "text": "An indicative value range from comparable sales, likely rent and the yearly cost of owning, clearly marked as estimates.",
+              "points": [
+                "A low, likely and high range",
+                "Rent and gross yield",
+                "Rates and outgoings in one figure"
+              ],
+              "visual": "scene:plValue"
+            },
+            {
+              "title": "Portfolio and equity",
+              "text": "Track every property you own, at home or abroad, with its loans, and see estimated equity in your own currency.",
+              "points": [
+                "Loans tracked for each property",
+                "Totals in your currency",
+                "Lenders listed by fit and cost, not by who pays"
+              ],
+              "visual": "scene:plPortfolio"
+            },
+            {
+              "title": "Quotes from trades",
+              "text": "Ask builders, architects and engineers for quotes, share only the details you choose and compare offers side by side.",
+              "points": [
+                "You choose what to share",
+                "Reviews only from finished jobs",
+                "Free for customers"
+              ],
+              "visual": "scene:plTrades"
+            }
+          ],
+          "ai": {
+            "title": "AI that does the paperwork.",
+            "items": [
+              [
+                "sparkles",
+                "Plain-language search",
+                "Describe what you need and get matching properties."
+              ],
+              [
+                "file-check",
+                "Forms filled in",
+                "Loan and insurance forms are filled in, and you confirm every field."
+              ],
+              [
+                "mail",
+                "Drafting help",
+                "Draft messages to agents, lenders and trades."
+              ],
+              [
+                "shield-check",
+                "Data stays local",
+                "Personal data is processed in your own country’s region."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for everyone in the deal.",
+            "text": "Buyers and owners use it free of fees to the professionals they choose.",
+            "items": [
+              [
+                "users",
+                "Agents and agencies",
+                "Buyer and seller leads, branded reports and one inbox for calls and email.",
+                "Photo: agent with clients",
+                "assets/industries/real-estate.jpg"
+              ],
+              [
+                "pencil-ruler",
+                "Trades and professionals",
+                "Quote requests that come with the floor area, age and plans.",
+                "Photo: builder reading plans"
+              ],
+              [
+                "building-2",
+                "Banks and insurers",
+                "Pre-filled applications and quote requests through a partner portal.",
+                "Photo: bank appointment"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Is the value estimate a formal valuation?",
+              "No. It is an indicative range from comparable sales, not a formal valuation or financial advice."
+            ],
+            [
+              "Where does the property data come from?",
+              "From licensed data providers, partners and public records where available. Each fact shows its source."
+            ],
+            [
+              "How are lenders ranked?",
+              "By fit and total cost. Partners cannot pay to rank higher."
+            ],
+            [
+              "Which countries are covered?",
+              "Plotara is built for several markets. Coverage and data depth differ by country."
+            ],
+            [
+              "Can I contact an owner directly?",
+              "Only where the owner has agreed, through a masked number or their agent."
+            ],
+            [
+              "How much does Plotara cost?",
+              "Owners and buyers pay $15 a month or $150 a year after a 30-day free trial. Agents and trades have their own plans."
+            ]
+          ],
+          "plans": {
+            "sub": "Home owners and buyers subscribe. Agents and trades pay for their own seats.",
+            "foot": "Prices in US dollars before tax, shown in local currency at checkout.",
+            "items": [
+              {
+                "name": "Owners and buyers",
+                "lead": "For buyers, owners and investors.",
+                "price": "$15",
+                "unit": "/month",
+                "note": "Or $150 a year. 30-day free trial.",
+                "rec": true,
+                "checks": [
+                  "Property files for every home you track",
+                  "Value and cost estimates",
+                  "Portfolio and equity view"
+                ]
+              },
+              {
+                "name": "Agent Professional",
+                "lead": "For agents working with Plotara buyers.",
+                "price": "$149",
+                "unit": "/month per seat",
+                "note": "Or $1,490 a year. Agency seat prices on request.",
+                "cta": "contact",
+                "checks": [
+                  "Buyer leads from Plotara",
+                  "Listing and client tools",
+                  "Team seats for agencies"
+                ]
+              },
+              {
+                "name": "Trades",
+                "lead": "For builders and trades quoting on jobs.",
+                "price": "$500",
+                "unit": "/year",
+                "note": "Priority listing is $1,000 a year. A fee applies to jobs won.",
+                "cta": "contact",
+                "checks": [
+                  "Quote requests from owners",
+                  "Profile and reviews",
+                  "Priority listing option"
+                ]
+              }
+            ]
+          }
+        }
       }
     ],
     "c1": "var(--color-scale-orange-300)",
-    "c2": "var(--color-scale-rose-300)"
+    "c2": "var(--color-scale-rose-300)",
+    "archived": [
+      {
+        "date": "2026-11-28",
+        "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+        "tagline": "An AI platform for real estate.",
+        "desc": "Plotara is Formee’s AI platform for the real estate industry."
+      }
+    ]
   },
   {
     "id": "sports",
@@ -960,43 +3245,582 @@ window.FD = (() => {
     "artIcon": "sport-shoe",
     "name": "Sports",
     "headline": "AI tools for Sports.",
-    "tagline": "One performance platform, 30 sports.",
-    "desc": "Primeform is an all-in-one AI sports app: one performance platform covering 30 sports.",
+    "tagline": "Clubs, athletes and the venues they play at.",
+    "desc": "Primeform for clubs and athletes, from first junior session to senior squad, and Sportsman for the community venues they train and play at.",
     "comingSoon": false,
     "products": [
       {
         "slug": "primeform",
         "name": "Primeform",
         "short": "Primeform",
-        "scene": "primeform",
-        "summary": "All-in-one AI sports app covering 30 sports.",
-        "desc": "Training load, recovery and performance in one AI sports app, across 30 sports.",
+        "scene": "pfHero",
+        "summary": "AI sports club platform, from first junior session to senior squad.",
+        "desc": "Primeform brings each athlete’s training load, wellbeing, video and availability into one record, then helps coaches plan sessions, pick the squad and keep families informed. Built for 30 sports, each through its own Sport Pack.",
         "highlights": [
           [
-            "All-in-one",
-            "Everything in one AI sports app."
+            "Youth to senior pathway",
+            "Plans by age and growth stage, with load capped during growth spurts.",
+            "graduation-cap"
           ],
           [
-            "30 sports",
-            "One platform covers 30 different sports."
+            "Explained match-day picks",
+            "Line-up and bench suggestions, with a reason for every player.",
+            "list-checks"
           ],
           [
-            "AI performance",
-            "An AI platform built for sports performance."
+            "One club suite",
+            "Members, fees, a branded site, kit store and sponsors for every academy.",
+            "building-2"
           ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Rebuilt from the CEO Primeform and Sportsman folders (docs/all-products-summary.md).",
+            "scene": "primeform",
+            "summary": "All-in-one AI sports app covering 30 sports.",
+            "desc": "Training load, recovery and performance in one AI sports app, across 30 sports.",
+            "highlights": [
+              [
+                "All-in-one",
+                "Everything in one AI sports app."
+              ],
+              [
+                "30 sports",
+                "One platform covers 30 different sports."
+              ],
+              [
+                "AI performance",
+                "An AI platform built for sports performance."
+              ]
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" lines (user 11/28)",
+            "page.faq.finalCall": [
+              "Who makes the final call on selection or rest?",
+              "The coach and qualified staff. Primeform suggests and explains; people decide."
+            ]
+          },
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.ai.title": "AI that explains, coaches who decide."
+          }
+        ],
+        "heroVisual": true,
+        "page": {
+          "order": [
+            "features",
+            "ai",
+            "journey",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "flow",
+            "title": "From sign-up to match day.",
+            "steps": [
+              [
+                "Set up your club",
+                "Your academy’s own portal, seasons and membership types.",
+                [
+                  "Tenant suite",
+                  "Membership"
+                ]
+              ],
+              [
+                "Add athletes",
+                "Rosters, families and parental consent for every minor.",
+                [
+                  "Roster",
+                  "Family and consent"
+                ]
+              ],
+              [
+                "Track load and wellbeing",
+                "Sessions and daily check-ins build each athlete’s picture.",
+                [
+                  "Load dashboard",
+                  "Wellness check-in"
+                ]
+              ],
+              [
+                "Plan and pick",
+                "Youth schedules and explained squad suggestions.",
+                [
+                  "Youth schedule",
+                  "Squad selection"
+                ]
+              ],
+              [
+                "Run the club",
+                "Kit, fees and sponsors in the same place.",
+                [
+                  "Kit store",
+                  "Sponsors"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "Youth and junior schedule",
+              "text": "Plans by age and growth stage, with weekly load caps across every team a child plays for.",
+              "points": [
+                "A growth-phase badge for each athlete",
+                "Combined load across school, club and academy",
+                "Separate parent and coach views"
+              ],
+              "visual": "scene:pfYouth"
+            },
+            {
+              "title": "Match-day squad selection",
+              "text": "Suggests a starting line-up and bench for each fixture and explains every pick.",
+              "points": [
+                "Availability and injuries built in",
+                "A plain-language reason for each player",
+                "The coach can swap any pick"
+              ],
+              "visual": "scene:pfSquad"
+            },
+            {
+              "title": "Load, readiness and return to play",
+              "text": "Daily load and wellbeing turn into clear rest, modify or play suggestions for staff to review.",
+              "points": [
+                "Workload trends for each athlete",
+                "Staged return after injury",
+                "Clinical notes limited to medical staff"
+              ],
+              "visual": "scene:pfLoad"
+            },
+            {
+              "title": "Club suite and kit store",
+              "text": "Each academy gets its own branded portal for members, fees, kit and sponsors.",
+              "points": [
+                "Membership types, seasons and fees",
+                "Children request kit, parents approve and pay",
+                "Sponsor placements with reports"
+              ],
+              "visual": "scene:pfClub"
+            }
+          ],
+          "ai": {
+            "title": "Insights a coach can check.",
+            "items": [
+              [
+                "sparkles",
+                "Coach assistant",
+                "Ask about your squad in plain words and get answers that show where they came from."
+              ],
+              [
+                "activity",
+                "Load insights",
+                "Spots workload spikes and flags who may need a lighter session."
+              ],
+              [
+                "image",
+                "Video review",
+                "Tag clips, and blur players without consent before anything is shared."
+              ],
+              [
+                "megaphone",
+                "Safe club messages",
+                "Drafts updates for parents, and keeps a parent copied on youth chats."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for everyone around the athlete.",
+            "text": "One record, shared with the right people.",
+            "items": [
+              [
+                "users",
+                "Parents and guardians",
+                "One view of your child’s schedule, load and consents across every team.",
+                "Photo: parent checking a phone at training"
+              ],
+              [
+                "trophy",
+                "Leagues",
+                "Combined views across affiliated academies, while each academy keeps its own data.",
+                "Photo: league staff at a dashboard",
+                "assets/industries/sports.jpg"
+              ],
+              [
+                "heart-pulse",
+                "Medical and performance staff",
+                "Injury records, return-to-play steps and availability in one secure place.",
+                "Photo: physio on the sideline"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Which sports does Primeform support?",
+              "It is built for 30 sports through Sport Packs, starting with the football codes, basketball, cricket and netball."
+            ],
+            [
+              "Does it work without wearables?",
+              "Yes. Teams can log sessions and wellbeing by phone or spreadsheet, and wearable connections are added over time."
+            ],
+            [
+              "Who makes the final call on selection or rest?",
+              "The coach and qualified staff. Primeform shows the reasons behind each suggestion, so they can check it."
+            ],
+            [
+              "How are children’s data protected?",
+              "Parental consent is required for minors, data stays with the club, and youth messaging always includes a parent."
+            ],
+            [
+              "Can a league use it across academies?",
+              "Yes. Each academy keeps its own space, and the league sees combined views."
+            ]
+          ],
+          "plans": {
+            "toggle": true,
+            "sub": "One subscription per club or academy, sized by how many teams and athletes you run.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing is two months free.",
+            "items": [
+              {
+                "name": "Grassroots",
+                "lead": "For a small community club.",
+                "m": 29,
+                "a": 24.17,
+                "checks": [
+                  "Athlete records and availability",
+                  "Session plans",
+                  "Family messages"
+                ]
+              },
+              {
+                "name": "Club",
+                "lead": "For clubs with several teams.",
+                "m": 79,
+                "a": 65.83,
+                "rec": true,
+                "checks": [
+                  "Everything in Grassroots",
+                  "Squad selection",
+                  "Training load and wellbeing"
+                ]
+              },
+              {
+                "name": "Pro / Academy",
+                "lead": "For academies and pathway programmes.",
+                "m": 199,
+                "a": 165.83,
+                "checks": [
+                  "Everything in Club",
+                  "Video review",
+                  "Youth load caps across teams"
+                ]
+              },
+              {
+                "name": "Elite / League",
+                "lead": "For leagues and elite programmes.",
+                "m": 999,
+                "a": 832.5,
+                "cta": "contact",
+                "checks": [
+                  "Everything in Pro",
+                  "Many academies in one league",
+                  "Priority support"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "slug": "sportsman",
+        "name": "Sportsman",
+        "short": "Sportsman",
+        "scene": "spHero",
+        "heroVisual": true,
+        "pricing": "contact",
+        "summary": "AI field operations for community sports venues.",
+        "desc": "Sportsman gives a community venue extra eyes on every zone. Cameras and field stations watch each session, sideline humanoids demonstrate and guide, and coaches, medics and officials stay in charge of every decision.",
+        "highlights": [
+          [
+            "Coaching cues",
+            "One clear cue for every player, with progress cards.",
+            "pencil-ruler"
+          ],
+          [
+            "Medical alerts",
+            "Fatigue signals and staged alerts to the right person.",
+            "heart-pulse"
+          ],
+          [
+            "Evidence for officials",
+            "Review packs from several angles, with a person making the call.",
+            "cctv"
+          ]
+        ],
+        "page": {
+          "order": [
+            "statement",
+            "journey",
+            "features",
+            "principles",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "salesNote": "Sportsman is installed at each venue with its cameras, field stations and sideline humanoids, so the Formee team plans and prices it with you.",
+          "statement": {
+            "title": "Six zones, one view of every player.",
+            "items": [
+              [
+                "map-pin",
+                "Six zones"
+              ],
+              [
+                "pencil-ruler",
+                "Coaching cues"
+              ],
+              [
+                "heart-pulse",
+                "Medical alerts"
+              ],
+              [
+                "scale",
+                "Evidence for officials"
+              ]
+            ]
+          },
+          "journey": {
+            "type": "flow",
+            "title": "A day at the venue.",
+            "steps": [
+              [
+                "Set up the field",
+                "Choose the zones and switch on a sport module for each.",
+                [
+                  "Zones",
+                  "Sport modules"
+                ]
+              ],
+              [
+                "Coach the session",
+                "Live cues and demonstrations at each station.",
+                [
+                  "Coach app",
+                  "Progress cards"
+                ]
+              ],
+              [
+                "Watch wellbeing",
+                "Fatigue and heat signals, sent to the medical crew.",
+                [
+                  "Fatigue signal",
+                  "Medical app"
+                ]
+              ],
+              [
+                "Review close calls",
+                "An evidence pack goes to the official.",
+                [
+                  "Referee console",
+                  "Scoreboard"
+                ]
+              ],
+              [
+                "Review the day",
+                "Use, alerts and every decision, in one log.",
+                [
+                  "Venue console",
+                  "Audit log"
+                ]
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "A field in six zones",
+              "text": "Split one field into six zones, each with its own sport module and station.",
+              "points": [
+                "Six groups training at once",
+                "A station with a signal light in each zone",
+                "Zone states for play, drills, stoppages and medical"
+              ],
+              "visual": "scene:spZones"
+            },
+            {
+              "title": "Coaching that stays positive",
+              "text": "Skill checks turn into one short cue, a safe demonstration and a progress card.",
+              "points": [
+                "A drill library by age group",
+                "The coach can override any cue",
+                "Progress cards parents can read"
+              ],
+              "visual": "scene:spCoach"
+            },
+            {
+              "title": "Wellbeing and medical alerts",
+              "text": "Movement, workload and optional wearables feed a fatigue signal, and staged alerts reach the right person.",
+              "points": [
+                "Staged alert levels",
+                "Every reading shows how confident it is",
+                "Only a medic can remove a player"
+              ],
+              "visual": "scene:spMedical"
+            },
+            {
+              "title": "Evidence for officials",
+              "text": "Angles in sync, with a confidence value, go to the official, who makes the final call.",
+              "points": [
+                "Several sensors must agree",
+                "A person confirms before the score changes",
+                "A decision log that shows any edit"
+              ],
+              "visual": "scene:spEvidence"
+            }
+          ],
+          "principles": {
+            "title": "How Sportsman behaves on the field.",
+            "items": [
+              [
+                "shield",
+                "No robots in live play",
+                "During play, humanoids stay at their stations or on the sideline. Cameras do the watching."
+              ],
+              [
+                "users",
+                "People make every call",
+                "Coaches, medics and officials decide. Sportsman suggests and gathers evidence."
+              ],
+              [
+                "lock",
+                "Wearables are optional",
+                "Players never have to wear a device, and consent comes first."
+              ]
+            ]
+          },
+          "ai": {
+            "title": "Sensors that help people see more.",
+            "items": [
+              [
+                "activity",
+                "Movement analysis",
+                "Reads body position frame by frame against good technique."
+              ],
+              [
+                "heart-pulse",
+                "Fatigue signal",
+                "Compares speed, strides and workload with each player’s own normal."
+              ],
+              [
+                "radar",
+                "Contactless checks",
+                "Heat and breathing checks when a player is still."
+              ],
+              [
+                "scale",
+                "Sensor agreement",
+                "When sensors disagree, a close call goes to a person."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for community sport.",
+            "text": "Where many groups share one field.",
+            "items": [
+              [
+                "map-pin",
+                "Venue operators",
+                "One console for zones, stations and every sport on site.",
+                "Photo: community ground at dusk",
+                "assets/industries/sports.jpg"
+              ],
+              [
+                "school",
+                "Schools and junior academies",
+                "Patient, safeguarded coaching support for large groups.",
+                "Photo: children at passing practice"
+              ],
+              [
+                "scale",
+                "Leagues and officials",
+                "Consistent review evidence for community competitions.",
+                "Photo: official with a tablet"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Do the robots play during matches?",
+              "No. During live play, humanoids stay at their stations or on the sideline, and cameras do the watching."
+            ],
+            [
+              "Does Sportsman replace coaches, medics or referees?",
+              "No. It suggests and gathers evidence. People make every call."
+            ],
+            [
+              "Do players need to wear devices?",
+              "No. Wearables are optional and need consent; they help with heart-rate readings in hard play."
+            ],
+            [
+              "Which sports does it support?",
+              "Sport modules start with the football codes, with more field, court and athletics sports to follow."
+            ],
+            [
+              "Can it be used for official competition calls?",
+              "Only with each league’s approval and any certification that competition requires."
+            ]
+          ]
+        },
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Fewer \"people decide\" titles (user 11/28)",
+            "page.statement": {
+              "title": "Extra eyes on every zone. People on every call.",
+              "items": [
+                [
+                  "map-pin",
+                  "Six zones"
+                ],
+                [
+                  "pencil-ruler",
+                  "Coaching cues"
+                ],
+                [
+                  "heart-pulse",
+                  "Medical alerts"
+                ],
+                [
+                  "scale",
+                  "Evidence for officials"
+                ]
+              ]
+            }
+          }
         ]
       }
     ],
     "c1": "var(--color-scale-rose-300)",
-    "c2": "var(--color-brand-accent)"
+    "c2": "var(--color-brand-accent)",
+    "archived": [
+      {
+        "date": "2026-11-28",
+        "reason": "Rebuilt from the CEO Primeform and Sportsman folders (docs/all-products-summary.md).",
+        "tagline": "One performance platform, 30 sports.",
+        "desc": "Primeform is an all-in-one AI sports app: one performance platform covering 30 sports."
+      }
+    ]
   },
   {
     "id": "sales-marketing",
     "icon": "trending-up",
     "name": "Sales and Marketing",
     "headline": "AI tools for Sales and Marketing.",
-    "tagline": "Verified lead data for sales and marketing.",
-    "desc": "Lead data you can trust with BlueGen, and on-brand social content with Pulse. Two tools for teams that sell and market.",
+    "tagline": "Lead data and on-brand social content.",
+    "desc": "Lead data checking and approved outreach with BlueGen, and on-brand social content with Pulse. Two tools for teams that sell and market.",
     "comingSoon": false,
     "products": [
       {
@@ -1005,22 +3829,22 @@ window.FD = (() => {
         "name": "BlueGen",
         "short": "BlueGen",
         "scene": "bgHero",
-        "summary": "AI lead data verification.",
-        "desc": "BlueGen checks and enriches the lead records you already hold, builds a targeted audience for each campaign, and delivers a fresh batch every day, with every message approved by a person.",
+        "summary": "Lead data checking and outreach with human approval.",
+        "desc": "Checks and organises the lead records you already hold, builds audiences for each client, and prepares outreach that a second person approves before anything is sent.",
         "highlights": [
           [
-            "Clean, checked lead data",
-            "Import CRM exports or lead files. BlueGen tidies them, merges duplicates and checks every record against your own reference data.",
+            "Check your lead data",
+            "Clean, de-duplicate and score the records you already have.",
             "list-checks"
           ],
           [
-            "A targeted batch every day",
-            "Save an audience by industry, area and need, and get a ranked batch of leads each morning.",
+            "Audiences per client",
+            "Industry filters for childcare, aged care, retail, dental and education.",
             "radar"
           ],
           [
-            "Outreach a person approves",
-            "Prepare email, SMS or WhatsApp messages from templates. A second person approves every message before it goes.",
+            "Approval before sending",
+            "Every message needs a second person's sign-off.",
             "shield-check"
           ]
         ],
@@ -1117,9 +3941,9 @@ window.FD = (() => {
                 "AI never sees email addresses, phone numbers or consent details."
               ],
               [
-                "trending-up",
-                "Results for every campaign",
-                "Dashboards show leads delivered, replies and positive outcomes."
+                "clipboard-check",
+                "Review briefs",
+                "A short note and suggested decision for each record in the review queue."
               ]
             ]
           },
@@ -1164,11 +3988,69 @@ window.FD = (() => {
               "Only what it needs. Email addresses, phone numbers and consent details are removed before any AI step."
             ],
             [
-              "How can I try BlueGen?",
-              "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+              "Does it confirm that an email or phone number is live?",
+              "No. It checks format and consistency and scores each record, but it does not test whether a mailbox or number is active."
+            ],
+            [
+              "Who is responsible for consent?",
+              "You import the lawful basis and channel consent with each record. BlueGen blocks outreach when they are missing."
             ]
-          ]
-        }
+          ],
+          "order": [
+            "journey",
+            "principles",
+            "features",
+            "extra",
+            "ai",
+            "pricing",
+            "faq"
+          ],
+          "principles": {
+            "title": "What BlueGen never does.",
+            "items": [
+              [
+                "link-2-off",
+                "No scraping",
+                "It works only on lead records you import, never on websites or social media."
+              ],
+              [
+                "shield-check",
+                "No message without approval",
+                "A second person approves every message, and opt-outs are checked again at send time."
+              ],
+              [
+                "lock",
+                "No sensitive targeting",
+                "Audiences are never built from health, cultural background or social media likes."
+              ]
+            ]
+          }
+        },
+        "archived": [
+          {
+            "date": "2026-11-28",
+            "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+            "summary": "AI lead data verification.",
+            "desc": "BlueGen checks and enriches the lead records you already hold, builds a targeted audience for each campaign, and delivers a fresh batch every day, with every message approved by a person.",
+            "highlights": [
+              [
+                "Clean, checked lead data",
+                "Import CRM exports or lead files. BlueGen tidies them, merges duplicates and checks every record against your own reference data.",
+                "list-checks"
+              ],
+              [
+                "A targeted batch every day",
+                "Save an audience by industry, area and need, and get a ranked batch of leads each morning.",
+                "radar"
+              ],
+              [
+                "Outreach a person approves",
+                "Prepare email, SMS or WhatsApp messages from templates. A second person approves every message before it goes.",
+                "shield-check"
+              ]
+            ]
+          }
+        ]
       },
       {
         "slug": "pulse",
@@ -1193,7 +4075,15 @@ window.FD = (() => {
       }
     ],
     "c1": "var(--color-scale-cyan-300)",
-    "c2": "var(--color-scale-blue-400)"
+    "c2": "var(--color-scale-blue-400)",
+    "archived": [
+      {
+        "date": "2026-11-28",
+        "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
+        "tagline": "Verified lead data for sales and marketing.",
+        "desc": "Lead data you can trust with BlueGen, and on-brand social content with Pulse. Two tools for teams that sell and market."
+      }
+    ]
   }
 ];
   BUSINESSES.forEach(b => b.products.forEach(p => { if (p.external) p.href = PULSE_URL; }));
@@ -1248,12 +4138,23 @@ window.FD = (() => {
       "tools": [
         "lms",
         "sms",
-        "lumina-for-kids",
         "grading",
         "course-design"
       ]
+    }
+  ],
+  "archivedBundles": [
+    {
+      "date": "2026-11-28",
+      "reason": "Lumina now shows its own family, teacher and school plans (user 11/28), so it left the Education bundle. Put lumina-for-kids back into education-bundle tools to restore.",
+      "id": "education-bundle",
+      "industry": "education",
+      "name": "Education bundle",
+      "tools": ["lms", "sms", "lumina-for-kids", "grading", "course-design"]
     },
     {
+      "date": "2026-11-28",
+      "reason": "BigBrother and Aegis are priced per site by the Formee team, so Security has one self-serve tool left. Move back into bundles to restore.",
       "id": "security-bundle",
       "industry": "security",
       "name": "Security bundle",

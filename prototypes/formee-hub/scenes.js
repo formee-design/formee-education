@@ -62,7 +62,7 @@ window.FS = (() => {
       </div>`,
     plotara: () => `
       <div class="ui-card" style="--k:0;--l:0%;--t:2%;--wd:70%">
-        <div class="ui-head"><span><b>Lot 14, Maple St</b><small>612 m² · corner block</small></span><span class="ui-chip ui-chip--blue">R2 Residential</span></div>
+        <div class="ui-head"><span><b>14 Maple St</b><small>3 bed · 2 bath · 612 m²</small></span><span class="ui-chip ui-chip--blue">House</span></div>
         <svg class="ui-map" viewBox="0 0 240 110" aria-hidden="true">
           <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".6"/></pattern></defs>
           <rect width="240" height="110" fill="url(#g)"/>
@@ -71,11 +71,11 @@ window.FS = (() => {
         </svg>
       </div>
       <div class="ui-card" style="--k:1;--l:44%;--t:56%;--wd:56%">
-        <div class="ui-ai-label">${SPARK}Site check</div>
+        <div class="ui-ai-label">${SPARK}Property file</div>
         <ol class="ui-list ui-list--tight">
-          <li>Flood overlay<span class="ui-chip ui-chip--green">Low</span></li>
-          <li>Max height<span class="ui-chip">9 m</span></li>
-          <li>Heritage<span class="ui-chip ui-chip--green">None</span></li>
+          <li>Est. value<span class="ui-chip ui-chip--green">$1.15M</span></li>
+          <li>Last sold<span class="ui-chip">2019</span></li>
+          <li>Loan options<span class="ui-chip ui-chip--blue">Compare</span></li>
         </ol>
       </div>`,
     pulse: () => `
@@ -393,17 +393,17 @@ window.FS = (() => {
       <div class="ui-card ui-card--pill" style="--k:1;--l:36%;--t:84%;--wd:auto"><span class="ui-dot"></span>Loading dock · motion after hours</div>`,
     secwatch: () => `
       <div class="ui-card" style="--k:0;--l:0%;--t:2%;--wd:88%">
-        <div class="ui-head"><b>Security events</b><span class="ui-chip">Tonight</span></div>
+        <div class="ui-head"><b>AI agent activity</b><span class="ui-chip">Today</span></div>
         <ol class="ui-list ui-list--tight">
-          <li><span class="ui-ok">${CHECK}</span>Main gate locked on schedule<span class="ui-chip ui-chip--green">OK</span></li>
-          <li><span class="ui-ok">${CHECK}</span>Patrol check-in, Level 2<span class="ui-chip ui-chip--green">OK</span></li>
-          <li><span class="ui-warn">!</span>Badge used at two doors in 1 min<span class="ui-chip ui-chip--red">Flagged</span></li>
+          <li><span class="ui-ok">${CHECK}</span>Accounts agent drafted 12 invoices<span class="ui-chip ui-chip--green">OK</span></li>
+          <li><span class="ui-ok">${CHECK}</span>HR agent updated the roster<span class="ui-chip ui-chip--green">OK</span></li>
+          <li><span class="ui-warn">!</span>Payments agent: new payee<span class="ui-chip ui-chip--red">Held</span></li>
         </ol>
       </div>
       <div class="ui-card ui-card--alert" style="--k:1;--l:34%;--t:62%;--wd:62%">
-        <div class="ui-ai-label ui-ai-label--red">Needs review</div>
-        <p>Badge 0418 opened Door 3 and Door 9 within 40 seconds.</p>
-        <div class="ui-actions"><span class="ui-btn ui-btn--dark">Lock badge</span><span class="ui-btn">Dismiss</span></div>
+        <div class="ui-ai-label ui-ai-label--red">Needs approval</div>
+        <p>Pay $4,800 to a new supplier?</p>
+        <div class="ui-actions"><span class="ui-btn ui-btn--dark">Approve</span><span class="ui-btn">Stop agent</span></div>
       </div>`,
     robotics: () => `
       <div class="ui-card" style="--k:0;--l:2%;--t:2%;--wd:84%">
@@ -429,11 +429,11 @@ window.FS = (() => {
       <div class="ui-card ui-card--pill" style="--k:1;--l:40%;--t:82%;--wd:auto"><span class="ui-dot"></span>Family update sent</div>`,
     rights: () => `
       <div class="ui-card" style="--k:0;--l:2%;--t:2%;--wd:84%">
-        <div class="ui-head"><b>Resident rights check</b><span class="ui-chip ui-chip--violet">In design</span></div>
+        <div class="ui-head"><b>AI rights check</b><span class="ui-chip ui-chip--violet">Lounge 1</span></div>
         <ol class="ui-list ui-list--tight">
-          <li><span class="ui-ok">${CHECK}</span>Consent recorded for care plan</li>
-          <li><span class="ui-ok">${CHECK}</span>Language and culture needs noted</li>
-          <li><span class="ui-warn">!</span>Restrictive practice review due<span class="ui-chip ui-chip--orange">7 days</span></li>
+          <li><span class="ui-ok">${CHECK}</span>Consent active: falls alerts</li>
+          <li><span class="ui-ok">${CHECK}</span>Shared area, faces blurred on site</li>
+          <li><span class="ui-warn">!</span>Possible fall: staff to confirm<span class="ui-chip ui-chip--orange">Review</span></li>
         </ol>
       </div>
       <div class="ui-card ui-card--pill" style="--k:1;--l:34%;--t:80%;--wd:auto">Aged care · Hospitals · Dental</div>`,
@@ -448,17 +448,503 @@ window.FS = (() => {
       <div class="ui-card ui-card--chips" style="--k:1;--l:20%;--t:70%;--wd:auto">${['Football', 'Tennis', 'Swimming', 'Basketball', '+26'].map((t, i) => `<span class="ui-chip${i === 0 ? ' ui-chip--blue' : ''}">${t}</span>`).join('')}</div>`,
     leads: () => `
       <div class="ui-card" style="--k:0;--l:0%;--t:2%;--wd:90%">
-        <div class="ui-head"><b>Lead list · 1,240</b><span class="ui-chip ui-chip--violet">${SPARK}Verifying</span></div>
+        <div class="ui-head"><b>Lead list · 1,240</b><span class="ui-chip ui-chip--violet">${SPARK}Checking</span></div>
         <div class="ui-table">
-          <div class="ui-tr ui-th"><span>Contact</span><span>Email</span><span>Phone</span></div>
-          <div class="ui-tr"><span class="ui-who">${avatar('SR', 'mint')}Sara Reid</span><span class="ui-chip ui-chip--green">Valid</span><span>OK</span></div>
-          <div class="ui-tr"><span class="ui-who">${avatar('TB', 'amber')}Tom Byrne</span><span class="ui-chip ui-chip--red">Bounced</span><span>-</span></div>
-          <div class="ui-tr"><span class="ui-who">${avatar('AL', 'rose')}Amy Lee</span><span class="ui-chip ui-chip--green">Valid</span><span>OK</span></div>
+          <div class="ui-tr ui-th"><span>Contact</span><span>Quality</span><span>Status</span></div>
+          <div class="ui-tr"><span class="ui-who">${avatar('SR', 'mint')}Sara Reid</span><span class="ui-chip ui-chip--green">High</span><span>Ready</span></div>
+          <div class="ui-tr"><span class="ui-who">${avatar('TB', 'amber')}Tom Byrne</span><span class="ui-chip ui-chip--orange">Duplicate</span><span>Merged</span></div>
+          <div class="ui-tr"><span class="ui-who">${avatar('AL', 'rose')}Amy Lee</span><span class="ui-chip ui-chip--red">Missing</span><span>Fix</span></div>
         </div>
       </div>
-      <div class="ui-card" style="--k:1;--l:52%;--t:68%;--wd:46%">
-        <div class="ui-stat"><small>Reachable leads</small><b>87%</b></div>
-        ${bar(87, 0)}
+      <div class="ui-card ui-card--pill" style="--k:1;--l:30%;--t:84%;--wd:auto"><span class="ui-dot"></span>12 messages waiting for approval</div>`,
+    // AI Human Rights Stack visuals (2026-11-28), from the CEO's Aged Care Build documents. Names and times are made up.
+    hrsHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('shield-check', 18)}<span><b>Before the AI acts</b><small>Lounge 1 · falls alerts</small></span></div>
+        <ul>${[['hand-heart', 'Consent', 'Active'], ['map-pin', 'Location', 'Shared area'], ['clipboard-check', 'Model', 'Approved']].map(([ic, n, d]) => `
+          <li>${window.FI.icon(ic, 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip ui-chip--green">Pass</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:44%;--t:60%;--wd:52%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Possible fall</span>
+        <b>Lounge 1 · 10:42</b>
+        <small>A staff member confirms before anything else</small>
+        <div class="bx-decide__btns"><span class="bx-btn">On my way</span><span class="bx-decide__alt">Not a fall</span></div>
+      </div>`,
+    hrsAlert: () => `
+      <div class="bx bx-cam bx-cam--big" style="--k:0;--l:4%;--t:6%;--wd:64%"><i></i><span class="bx-cam__blur"></span><small>Lounge 1 · faces and bodies blurred on site</small></div>
+      <div class="bx bx-docs" style="--k:1;--l:44%;--t:52%;--wd:52%">
+        <div class="bx-docs__head">${window.FI.icon('mail', 18)}<span><b>Sent to staff</b><small>An event, not footage</small></span></div>
+        <ul><li>${window.FI.icon('check', 16)}<span>Possible fall · Lounge 1</span></li><li>${window.FI.icon('check', 16)}<span>No video left the building</span></li></ul>
+      </div>`,
+    hrsConsent: () => `
+      <div class="bx bx-auto" style="--k:0;--l:5%;--t:6%;--wd:72%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('hand-heart', 16)}</span><span><b>Consent · Margaret T.</b><small class="bx-sub">Decided by her daughter, as guardian</small></span></div>
+        <div class="bx-auto__pause"><span>Falls alerts in shared areas</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Help drafting care notes</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Speech translation</span><i class="bx-toggle"></i></div>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:30%;--t:80%">${window.FI.icon('rotate-ccw', 14)}Change any choice at any time</div>`,
+    hrsReview: () => `
+      <div class="bx bx-win bx-win--draft" style="--k:0;--l:4%;--t:5%;--wd:72%">
+        <div class="bx-win__title">${window.FI.icon('file-text', 18)}<b>Care-note draft</b><span class="ui-chip ui-chip--violet">Needs review</span></div>
+        <div class="bx-win__body"><p>Ate most of lunch and walked to the garden with a frame.</p></div>
+        <div class="bx-win__foot bx-win__foot--split"><small>Why: summed up two staff notes</small><small>No clinical advice</small></div>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:44%;--t:56%;--wd:52%">
+        <span class="bx-decide__tag bx-decide__tag--ok">${window.FI.icon('check', 14)}Changed by a nurse</span>
+        <b>Went to the garden by wheelchair</b>
+        <small>Reason and change saved to the record</small>
+      </div>`,
+    hrsDashboard: () => `
+      <div class="bx bx-daily" style="--k:0;--l:6%;--t:14%;--wd:86%">
+        <div class="bx-daily__head">${window.FI.icon('users', 18)}<span><b>Rights dashboard</b><small>Family view · Margaret T.</small></span><span class="ui-chip ui-chip--violet">Large text</span></div>
+        <div class="bx-chips"><span>Manager</span><span>Regulator</span><span class="is-on">Family</span></div>
+        <ul class="bx-daily__list">
+          <li>${window.FI.icon('hand-heart', 14)}<span>Consent choices</span><b>2 on, 1 off</b></li>
+          <li>${window.FI.icon('activity', 14)}<span>AI activity this week</span><b>3 alerts, all confirmed</b></li>
+          <li>${window.FI.icon('scale', 14)}<span>Object or appeal</span><b>Ask a person to review</b></li>
+        </ul>
+      </div>`,
+    // Security Watchdog visuals (2026-11-28), from the CEO's watchdog folder (AI agent oversight). Agent names and amounts are made up.
+    wdHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('bot', 18)}<span><b>Your AI agents</b><small>Watched through one checkpoint</small></span><span class="ui-chip ui-chip--green">Enforce</span></div>
+        <ul>${[['Invoice agent', 'Finance', 'Running', 'green'], ['HR assistant', 'People', 'Shadow', 'violet'], ['Payments agent', 'Finance', 'Paused', 'red']].map(([n, d, c, k]) => `
+          <li>${window.FI.icon('bot', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:44%;--t:60%;--wd:52%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Held for approval</span>
+        <b>Change a supplier's bank details</b>
+        <small>Payments agent · needs a person</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Approve once</span><span class="bx-decide__alt">Keep paused</span></div>
+      </div>`,
+    wdChecklist: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:14%;--wd:78%">
+        <div class="bx-docs__head">${window.FI.icon('list-checks', 18)}<span><b>Checklist · Invoice agent</b><small>Version 3 · changes logged</small></span></div>
+        <ul>${[['Read invoices and match payments', 'Allowed', 'green'], ['Pay a bill over $5,000', 'Needs approval', 'orange'], ['Change bank details', 'Needs approval', 'orange'], ['Export the full contact list', 'Never', 'red']].map(([n, c, k]) => `
+          <li>${window.FI.icon('check', 16)}<span>${n}</span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>`,
+    wdApprove: () => `
+      <div class="bx bx-decide" style="--k:0;--l:5%;--t:8%;--wd:60%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Outside its checklist</span>
+        <b>HR assistant wants to export payroll</b>
+        <small>Agent paused · waiting for you</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Approve once</span><span class="bx-decide__alt">Resume</span></div>
+      </div>
+      <div class="bx bx-auto" style="--k:1;--l:44%;--t:52%;--wd:52%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('shield-x', 16)}</span><b>Controls</b></div>
+        <div class="bx-auto__pause"><span>Pause all agents</span><i class="bx-toggle"></i></div>
+        <div class="bx-auto__pause"><span>Kill HR assistant</span><b class="bx-strong">Revokes all access</b></div>
+      </div>`,
+    wdEscalate: () => `
+      <div class="bx bx-plan" style="--k:0;--l:7%;--t:16%;--wd:80%">
+        <div class="bx-plan__head">${window.FI.icon('shield-alert', 22)}<span><b>P1 · Bank details changed</b><span class="ui-chip ui-chip--red">Critical</span></span></div>
+        <ol class="bx-plan__steps">${[['Finance manager', 'SMS and push · 08:02'], ['Director', 'If no answer in 10 minutes'], ['IT lead', 'Phone call · ignores quiet hours']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
+      </div>`,
+    wdReport: () => `
+      <div class="bx bx-daily" style="--k:0;--l:8%;--t:14%;--wd:84%">
+        <div class="bx-daily__head">${window.FI.icon('file-text', 18)}<span><b>Daily report</b><small>7:00 am · yesterday's agent activity</small></span><span class="ui-chip ui-chip--green">Chain verified</span></div>
+        <div class="bx-daily__kpis"><div><b>1,240</b><small>actions</small></div><div><b>3</b><small>held</small></div><div><b>0</b><small>killed</small></div></div>
+        <ul class="bx-daily__list">
+          <li>${window.FI.icon('check', 14)}<span>Invoice agent</span><b>2 bills approved</b></li>
+          <li>${window.FI.icon('shield-alert', 14)}<span>Payments agent</span><b>Kept paused</b></li>
+          <li>${window.FI.icon('download', 14)}<span>Audit log</span><b>CSV ready</b></li>
+        </ul>
+      </div>`,
+    // BigBrother visuals (2026-11-28), from the CEO's BigBrother Build (service-station networks). Sites, times and plates are made up.
+    bsHero: () => `
+      <div class="bx bx-wall" style="--k:0;--l:4%;--t:5%;--wd:62%">
+        <div class="bx-docs__head">${window.FI.icon('cctv', 18)}<span><b>Riverside service station</b><small>Store and forecourt · live</small></span><span class="ui-chip ui-chip--green">8 online</span></div>
+        <div class="bx-wall__grid">${['Counter', 'Pumps 1 to 4', 'Store entry', 'Car wash'].map((c, i) => `<span class="bx-cam${i === 0 ? ' is-hit' : ''}"><i></i><small>${c}</small></span>`).join('')}</div>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:46%;--t:52%;--wd:50%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>P1 · Staff duress</span>
+        <b>Counter · hold-up button</b>
+        <small>Sent to the monitoring centre and the owner</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Open incident</span><span class="bx-decide__alt">Call site</span></div>
+      </div>`,
+    bsRoute: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:78%">
+        <div class="bx-docs__head">${window.FI.icon('shield-alert', 18)}<span><b>Alerts by priority</b><small>All sites · tonight</small></span></div>
+        <ul>${[['P1', 'Duress code word · Northgate', 'Monitoring centre', 'red'], ['P2', 'Loitering at pump 3 · Riverside', 'Area manager', 'orange'], ['P3', 'Camera view blocked · Bayside', 'Store manager', 'violet'], ['P4', 'Queue over 5 people · Riverside', 'Daily summary', '']].map(([p, n, w, k]) => `
+          <li><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${p}</span><span>${n}<small> · ${w}</small></span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:34%;--t:80%">${window.FI.icon('rotate-ccw', 14)}Not acknowledged in 2 minutes · moved up</div>`,
+    bsIncident: () => `
+      <div class="bx bx-plan" style="--k:0;--l:6%;--t:5%;--wd:72%">
+        <div class="bx-plan__head">${window.FI.icon('file-check', 22)}<span><b>Incident · Northgate counter</b><span class="ui-chip ui-chip--violet">Legal hold</span></span></div>
+        <ol class="bx-plan__steps">${[['Before', 'Snapshot · 22:14:05'], ['During', 'Clip and code-word transcript'], ['After', 'Snapshot · notes from the operator']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:40%;--t:82%">${window.FI.icon('lock', 14)}Evidence locked · every view logged</div>`,
+    bsSwitch: () => `
+      <div class="bx bx-auto" style="--k:0;--l:6%;--t:6%;--wd:70%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('list-checks', 16)}</span><span><b>Features · Riverside</b><small class="bx-sub">Applied without a restart</small></span></div>
+        <div class="bx-auto__pause"><span>Duress button and code word</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>After-hours intrusion</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Camera tamper</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Queue length</span><i class="bx-toggle"></i></div>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:40%;--t:84%">${window.FI.icon('file-text', 14)}Change saved to the audit log</div>`,
+    bsForecourt: () => `
+      <div class="bx bx-cam bx-cam--big is-hit" style="--k:0;--l:4%;--t:6%;--wd:64%"><i></i><span class="bx-cam__box"><em>No plate</em></span><small>Pump 2 · 21:36</small></div>
+      <div class="bx bx-docs" style="--k:1;--l:46%;--t:46%;--wd:50%">
+        <div class="bx-docs__head">${window.FI.icon('list-checks', 18)}<span><b>Local watchlist</b><small>Each entry has a reason and expiry</small></span></div>
+        <ul><li>${window.FI.icon('check', 16)}<span>ABC 123 · until 30 Jan</span></li><li>${window.FI.icon('check', 16)}<span>XYZ 789 · until 14 Feb</span></li></ul>
+      </div>`,
+    // Aegis visuals (2026-11-28), from the CEO's robot security folder (codename not shown). Robots are drawn as status rows, no maker names.
+    agHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('bot', 18)}<span><b>Campus north · tonight</b><small>Robots and the operations team</small></span><span class="ui-chip ui-chip--green">On patrol</span></div>
+        <ul>${[['Front desk robot', 'Lobby', 'Check-in', 'green'], ['Patrol robot 1', 'Library', 'Patrol', 'violet'], ['Patrol robot 2', 'Car park', 'Charging', '']].map(([n, d, c, k]) => `
+          <li>${window.FI.icon('bot', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:44%;--t:60%;--wd:52%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Checked by an operator</span>
+        <b>Door held open · Library east</b>
+        <small>Guard sent · 23:18</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Live view</span><span class="bx-decide__alt">Talk down</span></div>
+      </div>`,
+    agPatrol: () => `
+      <div class="bx bx-plan" style="--k:0;--l:7%;--t:6%;--wd:80%">
+        <div class="bx-plan__head">${window.FI.icon('radar', 22)}<span><b>Library route · random order</b><span class="ui-chip ui-chip--violet">Patrol robot 1</span></span></div>
+        <ol class="bx-plan__steps">${[['Main entrance', 'Checkpoint · 22:40'], ['Lift to level 2', 'Door and lift passage · 22:46'], ['Study rooms', 'Checkpoint · next']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:40%;--t:82%">${window.FI.icon('file-check', 14)}Every checkpoint saved to the patrol log</div>`,
+    agVisitor: () => `
+      <div class="bx bx-win bx-win--draft" style="--k:0;--l:5%;--t:6%;--wd:70%">
+        <div class="bx-win__title">${window.FI.icon('id-card', 18)}<b>Visitor check-in</b><span class="ui-chip ui-chip--green">Pre-registered</span></div>
+        <div class="bx-win__row"><small>Visitor</small><b>Jordan Lee</b></div>
+        <div class="bx-win__row"><small>Meeting</small><b>Finance office · 10:00</b></div>
+        <div class="bx-win__foot bx-win__foot--split"><small>QR code scanned</small><small>Badge printed</small></div>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:38%;--t:80%">${window.FI.icon('mail', 14)}Host told that Jordan has arrived</div>`,
+    agConsole: () => `
+      <div class="bx bx-wall" style="--k:0;--l:4%;--t:5%;--wd:58%">
+        <div class="bx-docs__head">${window.FI.icon('cctv', 18)}<span><b>Live view</b><small>Robots and site cameras</small></span></div>
+        <div class="bx-wall__grid">${['Lobby', 'Library east', 'Car park', 'Level 2'].map((c, i) => `<span class="bx-cam${i === 1 ? ' is-hit' : ''}"><i></i><small>${c}</small></span>`).join('')}</div>
+      </div>
+      <div class="bx bx-docs bx-docs--table" style="--k:1;--l:44%;--t:44%;--wd:52%">
+        <div class="bx-docs__head">${window.FI.icon('headset', 18)}<span><b>Alert queue</b><small>Each one checked by a person</small></span></div>
+        <ul><li><span class="ui-chip ui-chip--red">High</span><span>Door held open</span></li><li><span class="ui-chip ui-chip--orange">Medium</span><span>Person after hours</span></li></ul>
+      </div>`,
+    agExam: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:74%">
+        <div class="bx-docs__head">${window.FI.icon('school', 18)}<span><b>Exam hall B · 120 seats</b><small>Rounds follow the seat plan</small></span></div>
+        <ul>${[['Seat 14', 'Phone on the desk', 'Flag'], ['Seat 52', 'Left the seat for 6 minutes', 'Flag'], ['Row F', 'Round complete', 'Clear']].map(([n, d, c]) => `
+          <li>${window.FI.icon('map-pin', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip${c === 'Flag' ? ' ui-chip--orange' : ' ui-chip--green'}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:30%;--t:82%">${window.FI.icon('users', 14)}Clips sent to the chief invigilator, who decides</div>`,
+    // Education visuals (2026-11-28), from the CEO's LMS, SMS and Kids builds. Names, units and books are made up.
+    lmHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('book-open', 18)}<span><b>Unit · Business Analytics</b><small>13 weeks · AI draft from the unit outline</small></span></div>
+        <ul>${[['Week 1', 'Why data matters', 'Published', 'green'], ['Week 2', 'Collecting data', 'Approved', 'green'], ['Week 3', 'Cleaning data', 'In review', 'orange']].map(([w, t, c, k]) => `
+          <li>${window.FI.icon('file-text', 16)}<span>${w}<small> · ${t}</small></span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:44%;--t:60%;--wd:52%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Waiting for an academic</span>
+        <b>Week 3 is ready for review</b>
+        <small>Nothing reaches students until it is approved</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Review</span><span class="bx-decide__alt">Edit</span></div>
+      </div>`,
+    lmDraft: () => `
+      <div class="bx bx-plan" style="--k:0;--l:7%;--t:16%;--wd:80%">
+        <div class="bx-plan__head">${SPARK}<span><b>From unit outline to a 13-week draft</b><span class="ui-chip ui-chip--violet">AI draft</span></span></div>
+        <ol class="bx-plan__steps">${[['Weekly topics and readings', '13 weeks, linked to the learning outcomes'], ['Unit guide', 'Assessments, dates and policies'], ['Plain-language check', 'Long sentences flagged, with a rewrite']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
+      </div>`,
+    lmMark: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:76%">
+        <div class="bx-docs__head">${window.FI.icon('pencil-ruler', 18)}<span><b>Marking queue · Report 1</b><small>AI draft per criterion, for the marker</small></span></div>
+        <ul>${[['Analysis', '8 of 10', 'Accept', 'green'], ['Evidence', '6.5 of 10', 'Edit', 'orange'], ['Writing', '7 of 10', 'Accept', 'green']].map(([n, s, c, k]) => `
+          <li>${window.FI.icon('check', 16)}<span>${n}<small> · ${s}</small></span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:34%;--t:80%">${window.FI.icon('users', 14)}Results released by the unit coordinator</div>`,
+    lmSupport: () => `
+      <div class="bx bx-review" style="--k:0;--l:6%;--t:6%;--wd:64%">
+        <div class="bx-review__label">${SPARK}Student support signal</div>
+        <div class="bx-review__who">${avatar('ML', 'mint')}<span><b>Mei Lin</b><small>Bachelor of Business · Year 1</small></span><span class="ui-chip ui-chip--orange">Check in</span></div>
+        <ul class="bx-review__list">
+          <li class="is-warn"><span class="ui-warn">!</span>No log-in for 9 days</li>
+          <li class="is-warn"><span class="ui-warn">!</span>Missed 3 classes this month</li>
+          <li><span class="ui-ok">${CHECK}</span>Assessments submitted on time</li>
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:40%;--t:82%">${window.FI.icon('mail', 14)}Check-in message drafted for the coordinator</div>`,
+    lmPortal: () => `
+      <div class="bx bx-chat bx-chat--q" style="--k:0;--l:36%;--t:10%;--wd:56%">What is the difference between a mean and a median?</div>
+      <div class="bx bx-chat bx-chat--a" style="--k:1;--l:8%;--t:36%;--wd:66%">${SPARK}What happens to each one if you add a very large number to the list? Try it with the week 2 example.</div>
+      <div class="bx bx-say" style="--k:2;--l:30%;--t:78%">${window.FI.icon('book-open', 14)}From Business Analytics · Week 2</div>`,
+    smHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:72%">
+        <div class="bx-docs__head">${window.FI.icon('id-card', 18)}<span><b>Student record · Arjun Patel</b><small>Bachelor of IT · international</small></span></div>
+        <ul>${[['megaphone', 'Enquiry', 'Through an agent', 'Done'], ['file-check', 'Offer', 'Signed online', 'Done'], ['calendar-clock', 'Classes', '4 units this semester', 'Active'], ['receipt', 'Fees', 'Payment plan', 'On track']].map(([ic, n, d, c]) => `
+          <li>${window.FI.icon(ic, 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip ui-chip--green">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:36%;--t:82%">${window.FI.icon('shield-alert', 14)}Passport expires in 60 days · reminder set</div>`,
+    smLeads: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:76%">
+        <div class="bx-docs__head">${window.FI.icon('megaphone', 18)}<span><b>Student leads</b><small>Agent and direct enquiries</small></span></div>
+        <ul>${[['AP', 'blue', 'Arjun Patel', 'Offer sent', 'violet'], ['SN', 'rose', 'Sofia Nguyen', 'Documents requested', 'orange'], ['LK', 'mint', 'Leo Kim', 'New enquiry', '']].map(([i, t, n, c, k]) => `
+          <li>${avatar(i, t)}<span>${n}</span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:38%;--t:80%">${window.FI.icon('link-2-off', 14)}Secure upload link sent to Sofia</div>`,
+    smOffer: () => `
+      <div class="bx bx-win bx-win--draft" style="--k:0;--l:5%;--t:24%;--wd:70%">
+        <div class="bx-win__title">${window.FI.icon('file-check', 18)}<b>Offer letter</b><span class="ui-chip ui-chip--green">Signed</span></div>
+        <div class="bx-win__row"><small>Course</small><b>Bachelor of IT · Semester 1</b></div>
+        <div class="bx-win__row"><small>Signed by</small><b>Arjun Patel · typed signature</b></div>
+        <div class="bx-win__foot bx-win__foot--split"><small>Accepted from one link</small><small>Expiry reminder sent</small></div>
+      </div>`,
+    smTimetable: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:76%">
+        <div class="bx-docs__head">${window.FI.icon('calendar-clock', 18)}<span><b>Databases · Tuesday 10:00</b><small>Room 2.04 · 24 students</small></span></div>
+        <ul>${[['AP', 'blue', 'Arjun Patel', 'Present', 'green'], ['SN', 'rose', 'Sofia Nguyen', 'Present', 'green'], ['TB', 'amber', 'Tom Brown', 'Absent', 'red']].map(([i, t, n, c, k]) => `
+          <li>${avatar(i, t)}<span>${n}</span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:34%;--t:80%">${window.FI.icon('shield-alert', 14)}Tom is below the attendance threshold</div>`,
+    smFees: () => `
+      <div class="bx bx-daily" style="--k:0;--l:7%;--t:20%;--wd:84%">
+        <div class="bx-daily__head">${window.FI.icon('receipt', 18)}<span><b>Statement · Arjun Patel</b><small>Semester 1 · payment plan</small></span><span class="ui-chip ui-chip--green">On track</span></div>
+        <ul class="bx-daily__list">
+          <li>${window.FI.icon('receipt', 14)}<span>Tuition, instalment 2</span><b>Paid · verified</b></li>
+          <li>${window.FI.icon('file-text', 14)}<span>Enrolment letter</span><b>Issued from a template</b></li>
+          <li>${window.FI.icon('briefcase', 14)}<span>Work placement</span><b>48 of 120 hours</b></li>
+        </ul>
+      </div>`,
+    luHero: () => `
+      <div class="bx bx-auto" style="--k:0;--l:5%;--t:6%;--wd:62%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('sparkles', 16)}</span><span><b>Hi Mia</b><small class="bx-sub">What shall we do today?</small></span></div>
+        <div class="bx-chips"><span>Read a book</span><span>Ask Lumi</span><span>My tasks</span><span>My stars</span></div>
+      </div>
+      <div class="bx bx-chat bx-chat--a" style="--k:1;--l:38%;--t:46%;--wd:56%">${SPARK}Bees make honey from flower nectar. Shall we read a book about bees?</div>`,
+    luModes: () => `
+      <div class="bx bx-auto" style="--k:0;--l:5%;--t:6%;--wd:56%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('baby', 16)}</span><span><b>Early years</b><small class="bx-sub">Big tiles, read-aloud</small></span></div>
+        <div class="bx-chips"><span>Read to me</span><span>Pictures</span></div>
+      </div>
+      <div class="bx bx-auto" style="--k:1;--l:40%;--t:46%;--wd:56%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('graduation-cap', 16)}</span><span><b>Year 9</b><small class="bx-sub">Full keyboard, more tools</small></span></div>
+        <div class="bx-chips"><span>Ask Lumi</span><span>Library</span><span>Tasks</span></div>
+      </div>`,
+    luAsk: () => `
+      <div class="bx bx-chat bx-chat--q" style="--k:0;--l:44%;--t:10%;--wd:46%">Why is the sky blue?</div>
+      <div class="bx bx-chat bx-chat--a" style="--k:1;--l:8%;--t:34%;--wd:64%">${SPARK}I am an AI. Sunlight has every colour, and the air bends blue light the most, so we see blue everywhere.</div>
+      <div class="bx bx-say" style="--k:2;--l:34%;--t:78%">${window.FI.icon('shield-check', 14)}Checked for safety before Mia sees it</div>`,
+    luLibrary: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:72%">
+        <div class="bx-docs__head">${window.FI.icon('book-open', 18)}<span><b>Library</b><small>Open-licence picture books</small></span></div>
+        <ul>${[['The Busy Bee', 'Read to me', 'Finished', 'green'], ['Rain on the Roof', 'Page 6 of 12', 'Reading', 'violet'], ['Big Red Truck', 'New', 'Start', '']].map(([n, d, c, k]) => `
+          <li>${window.FI.icon('book-open', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:40%;--t:80%">${window.FI.icon('trophy', 14)}A star for finishing a book</div>`,
+    luViews: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:66%">
+        <div class="bx-docs__head">${window.FI.icon('school', 18)}<span><b>Class 3B · this week</b><small>Teacher view</small></span></div>
+        <ul>${[['MT', 'rose', 'Mia T.', 'Done', 'green'], ['OJ', 'blue', 'Oliver J.', 'Done', 'green'], ['AS', 'mint', 'Ava S.', 'Not yet', 'orange']].map(([i, t, n, c, k]) => `
+          <li>${avatar(i, t)}<span>${n}</span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-auto" style="--k:1;--l:48%;--t:52%;--wd:48%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('lock', 16)}</span><b>Parent settings</b></div>
+        <div class="bx-auto__pause"><span>Ask Lumi</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Export or delete data</span><b class="bx-strong">Any time</b></div>
+      </div>`,
+    // Sports visuals (2026-11-28), from the CEO's Primeform and Sportsman folders. Players, clubs and readings are made up.
+    pfHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('trophy', 18)}<span><b>Under 15s · Saturday</b><small>Squad suggestion, explained</small></span></div>
+        <ul>${[['LM', 'blue', 'Liam M. · midfield', 'Starts', 'green'], ['NO', 'mint', 'Noah O. · defence', 'Starts', 'green'], ['JR', 'rose', 'Jack R. · forward', 'Bench', 'orange'], ['EW', 'amber', 'Eli W. · keeper', 'Rest', 'red']].map(([i, t, n, c, k]) => `
+          <li>${avatar(i, t)}<span>${n}</span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-chat bx-chat--a" style="--k:1;--l:40%;--t:74%;--wd:56%">${SPARK}Eli rests: three games in eight days during a growth spurt. The coach decides.</div>`,
+    pfYouth: () => `
+      <div class="bx bx-review" style="--k:0;--l:6%;--t:6%;--wd:66%">
+        <div class="bx-review__label">${window.FI.icon('calendar-clock', 14)}This week · all teams</div>
+        <div class="bx-review__who">${avatar('EW', 'amber')}<span><b>Eli W.</b><small>Age 14 · school, club and academy</small></span><span class="ui-chip ui-chip--violet">Growth phase</span></div>
+        <ul class="bx-review__list">
+          <li><span class="ui-ok">${CHECK}</span>Club training · Tuesday</li>
+          <li><span class="ui-ok">${CHECK}</span>School match · Wednesday</li>
+          <li class="is-warn"><span class="ui-warn">!</span>Weekly load cap reached</li>
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:40%;--t:82%">${window.FI.icon('users', 14)}Parent and coach see the same plan</div>`,
+    pfSquad: () => `
+      <div class="bx bx-plan" style="--k:0;--l:7%;--t:16%;--wd:78%">
+        <div class="bx-plan__head">${window.FI.icon('list-checks', 22)}<span><b>Starting line-up · Round 6</b><span class="ui-chip ui-chip--violet">Suggested</span></span></div>
+        <ol class="bx-plan__steps">${[['Liam M. starts', 'Fresh, and strong in the last two games'], ['Jack R. on the bench', 'Back from injury, 30 minutes advised'], ['Coach swapped one pick', 'Noah moves to left back']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
+      </div>`,
+    pfLoad: () => `
+      <div class="bx bx-trend" style="--k:0;--l:5%;--t:6%;--wd:76%">
+        <div class="bx-docs__head">${window.FI.icon('activity', 18)}<span><b>Training load · Jack R.</b><small>Last 7 days</small></span></div>
+        <div class="bx-trend__bars">${[3, 4, 2, 5, 4, 3, 8].map((v, i) => `<span class="${i === 6 ? 'is-hit' : ''}" style="--v:${v / 8}"><i></i><small>${['M', 'T', 'W', 'T', 'F', 'S', 'S'][i]}</small></span>`).join('')}</div>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:46%;--t:58%;--wd:50%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Suggestion for staff</span>
+        <b>Modify today’s session</b>
+        <small>Load spike after return to play</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Accept</span><span class="bx-decide__alt">Keep plan</span></div>
+      </div>`,
+    pfClub: () => `
+      <div class="bx bx-daily" style="--k:0;--l:7%;--t:20%;--wd:84%">
+        <div class="bx-daily__head">${window.FI.icon('building-2', 18)}<span><b>Riverside Academy</b><small>Members, fees, kit and sponsors</small></span><span class="ui-chip ui-chip--green">Season open</span></div>
+        <ul class="bx-daily__list">
+          <li>${window.FI.icon('users', 14)}<span>Members</span><b>212 registered</b></li>
+          <li>${window.FI.icon('receipt', 14)}<span>Kit request · Eli W.</span><b>Parent approved</b></li>
+          <li>${window.FI.icon('megaphone', 14)}<span>Sponsor placement</span><b>Report sent</b></li>
+        </ul>
+      </div>`,
+    spHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('map-pin', 18)}<span><b>Main field · six zones</b><small>Saturday morning session</small></span></div>
+        <ul>${[['Zone 1 · Football', 'Passing drill', 'Play', 'green'], ['Zone 2 · Rugby', 'Tackles', 'Drill', 'violet'], ['Zone 3 · Football', 'Small game', 'Play', 'green']].map(([n, d, c, k]) => `
+          <li>${window.FI.icon('map-pin', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:44%;--t:60%;--wd:52%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Level 2 · fatigue</span>
+        <b>Player 7 · Zone 3</b>
+        <small>Sent to the medical crew to check</small>
+        <div class="bx-decide__btns"><span class="bx-btn">On my way</span><span class="bx-decide__alt">Dismiss</span></div>
+      </div>`,
+    spZones: () => `
+      <div class="bx bx-auto" style="--k:0;--l:5%;--t:6%;--wd:80%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('map-pin', 16)}</span><span><b>Field set-up</b><small class="bx-sub">One station per zone, with a signal light</small></span></div>
+        <div class="bx-chips"><span>Zone 1 · Football</span><span>Zone 2 · Rugby</span><span>Zone 3 · Football</span><span>Zone 4 · Athletics</span><span>Zone 5 · Netball</span><span>Zone 6 · Cricket</span></div>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:36%;--t:76%">${window.FI.icon('users', 14)}Six groups training at once</div>`,
+    spCoach: () => `
+      <div class="bx bx-review" style="--k:0;--l:6%;--t:6%;--wd:64%">
+        <div class="bx-review__label">${SPARK}Coaching cue</div>
+        <div class="bx-review__who">${avatar('AK', 'mint')}<span><b>Ava K.</b><small>Under 10s · passing drill</small></span><span class="ui-chip ui-chip--green">Improving</span></div>
+        <ul class="bx-review__list">
+          <li><span class="ui-ok">${CHECK}</span>Plant your foot closer to the ball</li>
+          <li><span class="ui-ok">${CHECK}</span>Demo shown at station 1</li>
+          <li><span class="ui-ok">${CHECK}</span>Progress card for parents</li>
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:40%;--t:82%">${window.FI.icon('pencil-ruler', 14)}The coach can change any cue</div>`,
+    spMedical: () => `
+      <div class="bx bx-plan" style="--k:0;--l:7%;--t:16%;--wd:78%">
+        <div class="bx-plan__head">${window.FI.icon('heart-pulse', 22)}<span><b>Player 7 · fatigue alert</b><span class="ui-chip ui-chip--orange">Level 2 of 4</span></span></div>
+        <ol class="bx-plan__steps">${[['Signal', 'Slower strides than usual · medium confidence'], ['Medical crew told', 'Trainer at Zone 3 · 10:42'], ['Decision', 'Only a medic can remove a player']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
+      </div>`,
+    spEvidence: () => `
+      <div class="bx bx-wall" style="--k:0;--l:4%;--t:5%;--wd:60%">
+        <div class="bx-docs__head">${window.FI.icon('cctv', 18)}<span><b>Run-out review</b><small>Four angles, in sync</small></span></div>
+        <div class="bx-wall__grid">${['Angle 1', 'Angle 2', 'Angle 3', 'Angle 4'].map((c, i) => `<span class="bx-cam${i === 2 ? ' is-hit' : ''}"><i></i><small>${c}</small></span>`).join('')}</div>
+      </div>
+      <div class="bx bx-decide" style="--k:1;--l:46%;--t:54%;--wd:50%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Sensors agree</span>
+        <b>The official makes the call</b>
+        <small>The score changes only after a person confirms</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Confirm</span><span class="bx-decide__alt">Overturn</span></div>
+      </div>`,
+    // Plotara visuals (2026-11-28), from the CEO's Property Build. Addresses and figures are made up and marked as estimates.
+    plHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('house', 18)}<span><b>14 Maple Street</b><small>3 bed · 2 bath · 612 m² · house</small></span></div>
+        <ul>${[['chart-scatter', 'Estimated value', '$1.10M to $1.24M', 'Estimate'], ['file-text', 'Last sold', '2019 · public record', 'Source'], ['calculator', 'Yearly costs', 'Rates and outgoings', 'Estimate'], ['map-pin', 'Zoning', 'Residential', 'Source']].map(([ic, n, d, c]) => `
+          <li>${window.FI.icon(ic, 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip${c === 'Estimate' ? ' ui-chip--orange' : ''}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:32%;--t:80%">${window.FI.icon('scale', 14)}An estimate, not a valuation or financial advice</div>`,
+    plFile: () => `
+      <div class="bx bx-plan" style="--k:0;--l:7%;--t:18%;--wd:78%">
+        <div class="bx-plan__head">${window.FI.icon('file-text', 22)}<span><b>Property timeline</b><span class="ui-chip ui-chip--violet">Every fact sourced</span></span></div>
+        <ol class="bx-plan__steps">${[['Built 1998', 'Council record'], ['Sold 2019', 'Public sales record'], ['Deck added 2022', 'Building permit and drawings']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
+      </div>`,
+    plValue: () => `
+      <div class="bx bx-daily" style="--k:0;--l:7%;--t:14%;--wd:84%">
+        <div class="bx-daily__head">${window.FI.icon('chart-scatter', 18)}<span><b>Estimates · 14 Maple Street</b><small>From 6 comparable sales nearby</small></span><span class="ui-chip ui-chip--orange">Estimate</span></div>
+        <div class="bx-daily__kpis"><div><b>$1.10M</b><small>low</small></div><div><b>$1.17M</b><small>likely</small></div><div><b>$1.24M</b><small>high</small></div></div>
+        <ul class="bx-daily__list">
+          <li>${window.FI.icon('house', 14)}<span>Likely rent</span><b>$780 a week</b></li>
+          <li>${window.FI.icon('calculator', 14)}<span>Yearly costs</span><b>Rates, insurance, strata</b></li>
+        </ul>
+      </div>`,
+    plPortfolio: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:76%">
+        <div class="bx-docs__head">${window.FI.icon('building-2', 18)}<span><b>My properties</b><small>Shown in AUD</small></span></div>
+        <ul>${[['14 Maple Street', 'Home · 1 loan', 'Equity est.'], ['Unit 3, 8 Bay Road', 'Investment · 1 loan', 'Equity est.'], ['Flat in Auckland', 'Investment · NZD', 'Equity est.']].map(([n, d, c]) => `
+          <li>${window.FI.icon('house', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:30%;--t:80%">${window.FI.icon('scale', 14)}Lenders listed by fit and cost, not by who pays</div>`,
+    plTrades: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:18%;--wd:76%">
+        <div class="bx-docs__head">${window.FI.icon('pencil-ruler', 18)}<span><b>Quotes · kitchen renovation</b><small>You chose what to share</small></span></div>
+        <ul>${[['Builder A', '3 weeks · reviews from finished jobs', '$38,400'], ['Builder B', '5 weeks · reviews from finished jobs', '$34,900'], ['Builder C', '4 weeks · new on Plotara', '$41,200']].map(([n, d, c]) => `
+          <li>${window.FI.icon('briefcase', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip">${c}</span></li>`).join('')}
+        </ul>
+      </div>`,
+    // Childcare robot visuals (2026-11-28), from the CEO's Childcare Build. No robot photos: no hardware is confirmed.
+    ccHero: () => `
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:4%;--t:5%;--wd:70%">
+        <div class="bx-docs__head">${window.FI.icon('bot', 18)}<span><b>Support robot · Room 2</b><small>Educator present · approved task list</small></span><span class="ui-chip ui-chip--green">Running</span></div>
+        <ul>${[['Tidy the block corner', 'After play', 'Done', 'green'], ['Fetch art supplies', 'For the 10:30 activity', 'Done', 'green'], ['Lunch reminder', 'Shown at 11:45', 'Next', 'violet'], ['Help with feeding', 'Direct care', 'Refused', 'red']].map(([n, d, c, k]) => `
+          <li>${window.FI.icon('check', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}
+        </ul>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:36%;--t:82%">${window.FI.icon('users', 14)}Never counts toward educator ratios</div>`,
+    ccTasks: () => `
+      <div class="bx bx-auto" style="--k:0;--l:6%;--t:6%;--wd:70%">
+        <div class="bx-auto__head"><span class="bx-auto__ico">${window.FI.icon('list-checks', 16)}</span><span><b>Task list · approved by your team</b><small class="bx-sub">Changes need two approvals</small></span></div>
+        <div class="bx-auto__pause"><span>Tidy-up after play</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Fetch supplies</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Routine reminders</span><i class="bx-toggle is-on"></i></div>
+        <div class="bx-auto__pause"><span>Direct care</span><b class="bx-strong">Always refused</b></div>
+      </div>`,
+    ccSafety: () => `
+      <div class="bx bx-decide" style="--k:0;--l:6%;--t:8%;--wd:60%">
+        <span class="bx-decide__tag"><span class="ui-warn">!</span>Stopped by staff</span>
+        <b>Emergency stop pressed · Room 2</b>
+        <small>Motor power cut by the safety controller</small>
+        <div class="bx-decide__btns"><span class="bx-btn">Restart on site</span></div>
+      </div>
+      <div class="bx bx-docs" style="--k:1;--l:40%;--t:52%;--wd:56%">
+        <div class="bx-docs__head">${window.FI.icon('shield-check', 18)}<span><b>Safety</b><small>Separate from the AI computer</small></span></div>
+        <ul><li>${window.FI.icon('check', 16)}<span>Slow speed limit</span></li><li>${window.FI.icon('check', 16)}<span>Any staff member can stop it</span></li></ul>
+      </div>`,
+    ccPrompts: () => `
+      <div class="bx bx-win bx-win--draft" style="--k:0;--l:5%;--t:6%;--wd:66%">
+        <div class="bx-win__title">${window.FI.icon('image', 18)}<b>Picture card</b><span class="ui-chip ui-chip--violet">Learning prompt</span></div>
+        <div class="bx-win__body"><p>A is for apple. Can you find something red in the room?</p></div>
+        <div class="bx-win__foot bx-win__foot--split"><small>No names or scores on screen</small><small>Guardian consent first</small></div>
+      </div>
+      <div class="bx bx-say" style="--k:1;--l:36%;--t:80%">${window.FI.icon('users', 14)}The educator notes how children went</div>`,
+    ccData: () => `
+      <div class="bx bx-plan" style="--k:0;--l:7%;--t:18%;--wd:78%">
+        <div class="bx-plan__head">${window.FI.icon('lock', 22)}<span><b>Where data goes</b><span class="ui-chip ui-chip--green">Processed on site</span></span></div>
+        <ol class="bx-plan__steps">${[['In the centre', 'Camera and audio processed on the robot, not kept by default'], ['Backup', 'Only in an Australian cloud region'], ['On request', 'Access logs, and data erased when asked']].map(([t, o], i) => `
+          <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
+        </ol>
       </div>`
   };
 

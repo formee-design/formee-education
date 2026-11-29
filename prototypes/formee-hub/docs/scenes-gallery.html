@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scene gallery · Formee hub (local QA)</title>
+  <!-- Local QA page (2026-11-28): every product illustration in a feature-row stage, in the industry colour, without page animation. Not linked from the site. -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../hub.css">
+  <link rel="stylesheet" href="../store.css">
+  <style>
+    body { padding: var(--spacing-3xl); background: var(--color-neutral-0); }
+    .g { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-2xl); }
+    .g h2 { grid-column: 1 / -1; margin-top: var(--spacing-3xl); font-size: var(--font-size-display-xs); }
+    .g figure { margin: 0; }
+    .g figcaption { margin-top: var(--spacing-xs); font-size: var(--font-size-text-sm); color: var(--color-neutral-600); }
+    .g .tp-row__stage .scene { inset: 0; }
+    .g .tp-row__stage .scene * { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+  </style>
+</head>
+<body>
+  <div class="g" id="g"></div>
+  <script src="../icons.js"></script>
+  <script src="../data.js"></script>
+  <script src="../scenes.js"></script>
+  <script>
+    const { BUSINESSES } = window.FD, { SCENES } = window.FS;
+    const vars = b => `--c1:${b.c1};--c2:${b.c2}`;
+    const out = [];
+    for (const b of BUSINESSES) for (const p of b.products) {
+      if (p.external) continue;
+      const names = [p.scene, ...((p.page && p.page.features) || []).map(f => (f.visual || '').replace(/^scene:/, ''))].filter(n => SCENES[n]);
+      if (!names.length) continue;
+      out.push(`<h2>${b.name} · ${p.name}</h2>`);
+      names.forEach((n, i) => out.push(`<figure><div class="tp-row__stage" style="${vars(b)}"><div class="scene is-active" aria-hidden="true">${SCENES[n]()}</div></div><figcaption>${i ? 'Feature ' + i : 'Hero'} · ${n}</figcaption></figure>`));
+    }
+    document.getElementById('g').innerHTML = out.join('');
+  </script>
+</body>
+</html>

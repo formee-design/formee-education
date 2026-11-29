@@ -130,7 +130,8 @@ window.FSite = (() => {
     <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 
   // Gradient band used as the closing call to action on every page
-  const ctaBand = (title, sub, ind, tool, { full = false } = {}) => `
+  // { contact: true } (2026-11-28): for tools sold through the Formee team (pricing: 'contact'), the first button is Request a demo instead of Start free.
+  const ctaBand = (title, sub, ind, tool, { full = false, contact = false } = {}) => `
     <section class="cta-band${full ? ' cta-band--full' : ''}">
       <div class="container">
         <div class="cta-band__box r up">
@@ -138,7 +139,7 @@ window.FSite = (() => {
           <h2>${title}</h2>
           <p>${sub}</p>
           <div class="cta-band__btns">
-            <a class="btn btn--md btn--white" href="${URL_.pricing}"><span>Start free</span></a>
+            ${contact ? `<a class="btn btn--md btn--white" href="${URL_.demo}"><span>Request a demo</span></a>` : `<a class="btn btn--md btn--white" href="${URL_.pricing}"><span>Start free</span></a>`}
             <a class="btn btn--md btn--glass-light" href="${URL_.contact(ind, tool)}"><span>Contact us</span></a>
           </div>
         </div>

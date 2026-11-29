@@ -744,21 +744,21 @@ ol, ul { list-style: none; }
 .contact-form__body { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl) var(--spacing-lg); transition: opacity .3s; }
 .field { display: flex; flex-direction: column; gap: var(--spacing-sm); }
 .field--full { grid-column: 1 / -1; }
-.field label { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); }
+.field label { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); }
 .field input, .field select, .field textarea {
   width: 100%;
-  height: var(--hub-btn-h-md);
+  height: var(--spacing-5xl); /* 48, same as Figma Landing / Form Field (2026-11-27) */
   padding: 0 var(--spacing-md);
   border-radius: var(--radius-lg);
   border: var(--border-width-1) solid var(--color-neutral-400);
   background: var(--color-neutral-0);
-  font-size: var(--font-size-text-lg);
-  line-height: var(--line-height-text-lg);
+  font-size: var(--font-size-text-md); /* label 16 Medium, input 14 Regular: Pulse Landing / Form Field (2026-11-27) */
+  line-height: var(--line-height-text-md);
   color: var(--color-neutral-900);
   outline: none;
   transition: border-color .2s, box-shadow .2s;
 }
-.field textarea { height: auto; min-height: 140px; padding: var(--spacing-md); resize: vertical; }
+.field textarea { height: auto; min-height: 160px; padding: var(--spacing-md); resize: vertical; }
 .field select {
   appearance: none;
   padding-right: var(--spacing-4xl);

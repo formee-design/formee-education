@@ -24,6 +24,7 @@
       ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to the team</span></a>`
       : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Contact us</span></a>${view ? `<a class="link-arrow" href="${U.tool(p)}">View tool ${ARROW}</a>` : ''}`;
   const bundleFor = id => PRICING.bundles.find(x => x.industry === id);
+  const isContact = p => p.pricing === 'contact';
   const paid = PRICING.tiers.filter(t => !t.contact_sales);
   // Per-tool prices (data.js "prices"), falling back to the shared tiers; bundles add up the tools' own prices
   const toolPrice = (p, t, key) => { const o = p.prices && p.prices[t.id]; const k = key === 'a' ? 'annual_monthly' : 'monthly'; return o && o[k] != null ? o[k] : t[k]; };
@@ -75,6 +76,34 @@
     </section>`;
   };
 
+  // A tool's own plans from its product docs (2026-11-28: Plotara, Primeform, Lumina), in place of the shared tiers.
+  // data.js page.plans = { sub, foot, toggle, items: [{ name, lead, m, a | price, unit, note, rec, cta, checks }] }.
+  // With toggle, m / a are monthly and annual-per-month numbers wired to the billing switch; otherwise price is plain text.
+  const planTable = (p, b) => {
+    const pl = p.page.plans;
+    const cta = (it) => it.cta === 'demo' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.demo}"><span>Request a demo</span></a>`
+      : it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to sales</span></a>`
+      : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
+    const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
+    return `
+    <section class="section ind-pricing tp-sec--band">
+      <div class="container">
+        <div class="pr-head r up"><h2 class="tp-title">${p.name} pricing</h2><p class="tp-sub">${pl.sub}</p></div>
+        ${pl.toggle ? '<div class="pr-controls r up"></div>' : ''}
+        <div class="pr-cards pr-cards--plans${pl.items.length === 4 ? ' pr-cards--4' : ''} r up">${pl.items.map(it => `
+          <article class="pr-card${it.rec ? ' is-rec' : ''}">
+            <h3>${it.name}${it.rec ? '<span class="pr-card__badge">Popular</span>' : ''}</h3><p>${it.lead}</p>
+            <div class="pr-card__price">${price(it)}</div>
+            ${it.note ? `<p class="pr-card__note">${it.note}</p>` : ''}
+            ${cta(it)}
+            ${it.checks && it.checks.length ? `<ul class="pr-card__checks">${it.checks.map(c => `<li>${S.I('check', 16)}${c}</li>`).join('')}</ul>` : ''}
+          </article>`).join('')}
+        </div>
+        <div class="pr-foot r up"><span>${pl.foot}</span>${pl.toggle ? '' : `<a class="btn btn--lg btn--outline" href="${U.contact(b.id, p.name)}"><span>Ask about plans</span></a>`}</div>
+      </div>
+    </section>`;
+  };
+
   const R = {};
 
   /* ---------- Industries ---------- */
@@ -118,12 +147,15 @@
     const b = BUSINESSES.find(x => x.id === q.get('id')) || BUSINESSES[0];
     document.title = `AI tools for ${b.name} · Formee`;
     const n = b.products.length;
+    // Tools sold through the Formee team (pricing: 'contact', 2026-11-28) have no free trial, so the trial line only counts the others.
+    const nTrial = b.products.filter(p => !isContact(p)).length;
+    const trialLine = nTrial === n ? 'Every tool comes with a 14-day free trial.' : nTrial ? 'Software tools come with a 14-day free trial; the others start with a demo.' : 'Each one starts with a demo from the Formee team.';
     return `
     ${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
       extra: `<div class="ind-hero-photo fade-in"><img src="${b.banner || `assets/industries/${b.id}.jpg`}" alt="" width="2560" height="800"></div>` })}
     <section class="section">
       <div class="container">
-        ${head('', `${b.name} tools`, `${n} ${n > 1 ? 'tools' : 'tool'}${b.comingSoon ? ' today, with more on the way' : ''}. Every tool comes with a 14-day free trial.`)}
+        ${head('', `${b.name} tools`, `${n} ${n > 1 ? 'tools' : 'tool'}${b.comingSoon ? ' today, with more on the way' : ''}. ${trialLine}`)}
         <div class="tool-rows">${b.products.map((p, i) => `
           <article class="tool-row r up${i % 2 ? ' tool-row--flip' : ''}" data-ind="${b.id}" style="${vars(b)}">
             <div class="tool-row__copy">
@@ -155,7 +187,7 @@
         </div>
       </div>
     </section>
-    ${S.ctaBand(`Try the ${b.name} tools free for 14 days.`, 'Start a free trial, or talk to the Formee team.', b.id)}`;
+    ${nTrial ? S.ctaBand(`Try the ${b.name} tools free for 14 days.`, 'Start a free trial, or talk to the Formee team.', b.id) : S.ctaBand(`See the ${b.name} tools in action.`, 'Request a demo, or talk to the Formee team about your site.', b.id, '', { contact: true })}`;
   };
 
   /* ---------- Products ---------- */
@@ -202,24 +234,15 @@
           <article class="tp-item r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
     const features = pg.features || p.highlights.map(([t, d]) => ({ title: t, text: d, points: [] }));
     const isScene = v => !!(v && v.startsWith('scene:') && SCENES[v.slice(6)]);
+    // Real product screens (2026-11-28): visual "shot:<path>" shows a capture from the product's own build, peeking out of the stage.
+    const isShot = v => !!(v && v.startsWith('shot:'));
+    // f.fit: app screens (tablet, phone) are shown whole and centred instead of peeking out.
+    const shot = (src, alt, fit) => `<div class="tp-row__stage tp-row__stage--shot${fit ? ' tp-row__stage--fit' : ''}" style="${vars(b)}"><img src="${src}" alt="${alt}" loading="lazy"></div>`;
     const minPrice = Math.min(...paid.map(t => toolPrice(p, t, 'm')));
-    return `
-    <section class="hero page-hero tool-hero">
-      <div class="container tool-hero__grid">
-        <div class="page-hero__inner">
-          <nav class="crumbs fade-in" aria-label="Breadcrumb"><a href="${U.industries}">Industries</a><i>›</i><a href="${U.industry(b.id)}">${b.name}</a><i>›</i><span>${p.short}</span></nav>
-          <h1 class="page-hero__title fade-in">${p.name}</h1>
-          <p class="page-hero__sub fade-in">${p.desc}</p>
-          <div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to the team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.demo}"><span>Request a demo</span></a>`)}</div>
-          ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
-        </div>
-        <div class="tp-frame fade-in" style="${vars(b)}">
-          <div class="tp-frame__bar"><i></i><i></i><i></i><span>${p.name}</span></div>
-          <div class="tp-frame__body">${p.heroVisual ? scene(p) : `<div class="tp-frame__soon">${S.I('image', 20)}<span>Product preview coming soon</span></div>`}</div>
-        </div>
-      </div>
-    </section>
-    ${pg.journey ? `
+    // Sections are built first, then placed in pg.order (2026-11-28): tool pages may order them differently per product.
+    // Default order = the HR Module page. Unknown or empty keys are skipped; hero, More for <industry> and the CTA stay fixed.
+    const SEC = {
+      journey: pg.journey ? `
     <section class="tp-sec">
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
@@ -231,18 +254,19 @@
           <article class="tp-inside__card r up" style="--rd:${i * .06}s"><h3>${t}</h3><p>${d}</p></article>`).join('')}
         </div>`}
       </div>
-    </section>` : ''}
+    </section>` : '',
+      features: `
     <section class="tp-sec">
       <div class="container">
         ${pg.features ? '' : `<h2 class="tp-title r up">What ${p.name} brings</h2>`}
-        ${features.some(f => isScene(f.visual)) ? `<div class="tp-rows">${features.map((f, i) => `
+        ${features.some(f => isScene(f.visual) || isShot(f.visual)) ? `<div class="tp-rows">${features.map((f, i) => `
           <article class="tp-row r up${i % 2 ? ' tp-row--flip' : ''}">
             <div class="tp-row__copy">
               <h2>${f.title}</h2>
               <p>${f.text}</p>
               ${f.points && f.points.length ? `<ul class="tp-points">${f.points.map(x => `<li>${S.I('check', 16)}<span>${x}</span></li>`).join('')}</ul>` : ''}
             </div>
-            ${isScene(f.visual) ? `<div class="tp-row__stage" style="${vars(b)}"><div class="scene" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : ph(f.visual || f.title)}
+            ${isScene(f.visual) ? `<div class="tp-row__stage" style="${vars(b)}"><div class="scene" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
           </article>`).join('')}
         </div>` : `<div class="tp-cards">${features.map((f, i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s">
@@ -252,8 +276,8 @@
           </article>`).join('')}
         </div>`}
       </div>
-    </section>
-    ${pg.ai ? `
+    </section>`,
+      ai: pg.ai ? `
     <section class="tp-sec tp-sec--band">
       <div class="container">
         <h2 class="tp-title r up">${pg.ai.title}</h2>
@@ -264,8 +288,8 @@
           </article>`).join('')}
         </div>
       </div>
-    </section>` : ''}
-    ${pg.extra ? `
+    </section>` : '',
+      extra: pg.extra ? `
     <section class="tp-sec">
       <div class="container">
         <h2 class="tp-title r up">${pg.extra.title}</h2>
@@ -277,15 +301,63 @@
           </article>`).join('')}
         </div>
       </div>
-    </section>` : ''}
-    ${p.external || p.status ? '' : bundleTable(b, p)}
-    ${pg.faq ? `
+    </section>` : '',
+      pricing: p.external || p.status ? '' : isContact(p) ? `
+    <section class="section ind-pricing tp-sec--band">
+      <div class="container">
+        <div class="pr-head">
+          <h2 class="tp-title r up">${p.name} pricing</h2>
+          <p class="tp-sub r up">${pg.salesNote || `${p.name} is set up for each site, so the Formee team prices it with you after a short demo.`}</p>
+        </div>
+        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.demo}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to sales</span></a></div>
+      </div>
+    </section>` : pg.plans ? planTable(p, b) : bundleTable(b, p),
+      faq: pg.faq ? `
     <section class="faq">
       <div class="container faq__grid">
         <div class="faq__head"><h2 class="r up">${p.short} questions</h2></div>
         <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(pg.faq)}</div>
       </div>
-    </section>` : ''}
+    </section>` : '',
+      // Optional sections (2026-11-28): a one-line promise with pills, and plain principle cards.
+      statement: pg.statement ? `
+    <section class="tp-sec tp-statement" style="${vars(b)}">
+      <div class="container">
+        <h2 class="tp-statement__title r up">${pg.statement.title}</h2>
+        ${pg.statement.text ? `<p class="tp-sub r up">${pg.statement.text}</p>` : ''}
+        ${pg.statement.items ? `<ul class="tp-statement__pills r up">${pg.statement.items.map(([ic, t]) => `<li>${S.I(ic, 18)}<span>${t}</span></li>`).join('')}</ul>` : ''}
+      </div>
+    </section>` : '',
+      principles: pg.principles ? `
+    <section class="tp-sec">
+      <div class="container">
+        <h2 class="tp-title r up">${pg.principles.title}</h2>
+        ${pg.principles.text ? `<p class="tp-sub r up">${pg.principles.text}</p>` : ''}
+        <div class="tp-cards tp-cards--3">${pg.principles.items.map(([ic, t, d], i) => `
+          <article class="tp-card r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h2>${t}</h2><p>${d}</p></article>`).join('')}
+        </div>
+      </div>
+    </section>` : '',
+    };
+    const ORDER = pg.order || ['journey', 'features', 'ai', 'extra', 'pricing', 'faq'];
+    return `
+    <section class="hero page-hero tool-hero">
+      <div class="container tool-hero__grid">
+        <div class="page-hero__inner">
+          <nav class="crumbs fade-in" aria-label="Breadcrumb"><a href="${U.industries}">Industries</a><i>›</i><a href="${U.industry(b.id)}">${b.name}</a><i>›</i><span>${p.short}</span></nav>
+          <h1 class="page-hero__title fade-in">${p.name}</h1>
+          <p class="page-hero__sub fade-in">${p.desc}</p>
+          ${pg.builtWith ? `<p class="tp-built fade-in">${S.I('building-2', 16)}<span>${pg.builtWith}</span></p>` : ''}
+          <div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to the team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.demo}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to sales</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.demo}"><span>Request a demo</span></a>`)}</div>
+          ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
+        </div>
+        <div class="tp-frame fade-in" style="${vars(b)}">
+          <div class="tp-frame__bar"><i></i><i></i><i></i><span>${p.name}</span></div>
+          <div class="tp-frame__body${p.heroShot ? ' tp-frame__body--shot' : ''}">${p.heroShot ? `<img src="${p.heroShot}" alt="${p.name} screen">` : p.heroVisual ? scene(p) : `<div class="tp-frame__soon">${S.I('image', 20)}<span>Product preview coming soon</span></div>`}</div>
+        </div>
+      </div>
+    </section>
+    ${ORDER.map(k => SEC[k] || '').join('')}
     ${others.length ? `
     <section class="tp-sec tp-sec--more">
       <div class="container">
@@ -298,7 +370,7 @@
         </ul>
       </div>
     </section>` : ''}
-    ${S.ctaBand(`Ready to try ${p.name}?`, 'Start a free trial, or request a demo from the Formee team.', b.id, p.name)}`;
+    ${isContact(p) ? S.ctaBand(`See ${p.name} in action.`, 'Request a demo, or talk to the Formee team about your site.', b.id, p.name, { contact: true }) : S.ctaBand(`Ready to try ${p.name}?`, 'Start a free trial, or request a demo from the Formee team.', b.id, p.name)}`;
   };
 
   /* ---------- Pricing ---------- */
@@ -541,7 +613,7 @@
         </ul>
 
         <h2>Content</h2>
-        <p>The text, design and logos on this website belong to Formee or its licensors. Product descriptions are for general information and may change as tools develop. A tool marked “In design” is not yet available to buy.</p>
+        <p>The text, design and logos on this website belong to Formee or its licensors. Product descriptions are for general information and may change as tools develop.</p>
 
         <h2>Links</h2>
         <p>This website may link to other websites. We are not responsible for their content.</p>
