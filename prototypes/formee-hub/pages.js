@@ -46,7 +46,7 @@
     const lead = { basic: 'For trying it with a small team.', standard: 'For teams using it every day.', premium: 'For larger teams and heavier use.' };
     const line = (label, m, a) => `<li><span>${label}</span><b>${priceSpan(m, a, '$')}</b></li>`;
     const title = focus ? `${focus.name} pricing` : `${b.name} pricing`;
-    const sub = bd ? `Buy ${focus ? focus.name : 'each tool'} on its own, or get every ${b.name} tool together in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : `Every plan starts with a ${PRICING.trialDays}-day free trial.`;
+    const sub = bd ? `Buy ${focus ? focus.name : 'each tool'} on its own, or get every ${b.name} tool together in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : `Software tools start with a ${PRICING.trialDays}-day free trial. Robot and on-site services start with a demo.`;
     const card = t => {
       const rec = t.id === 'standard';
       const head = focus
@@ -149,7 +149,7 @@
     const n = b.products.length;
     // Tools sold through the Formee team (pricing: 'contact', 2026-11-28) have no free trial, so the trial line only counts the others.
     const nTrial = b.products.filter(p => !isContact(p)).length;
-    const trialLine = nTrial === n ? 'Every tool comes with a 14-day free trial.' : nTrial ? 'Software tools come with a 14-day free trial; the others start with a demo.' : 'Each one starts with a demo from the Formee team.';
+    const trialLine = nTrial === n ? 'Each tool here is software and starts with a 14-day free trial.' : nTrial ? 'Software tools start with a 14-day free trial. Robot and on-site services start with a demo.' : 'Each one starts with a demo from the Formee team.';
     return `
     ${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
       extra: `<div class="ind-hero-photo fade-in"><img src="${b.banner || `assets/industries/${b.id}.jpg`}" alt="" width="2560" height="800"></div>` })}
@@ -165,7 +165,7 @@
               <ul class="tool-row__list">${p.highlights.map(([t, d, ic]) => `<li><span class="tool-row__ico">${S.I(ic || 'sparkles', 18)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ul>
               <div class="tool-row__btns">${p.external ? toolBtns(b, p) : p.status ? toolBtns(b, p) : `<a class="btn btn--md tool-row__go" href="${U.tool(p)}"><span>View ${p.short}</span>${ARROW}</a>`}</div>
             </div>
-            <div class="tool-row__visual">${scene(p)}</div>
+            <div class="tool-row__visual">${p.rowScene ? `<div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[p.rowScene]()}</div>` : scene(p)}</div>
           </article>`).join('')}
         </div>
       </div>
@@ -191,28 +191,46 @@
   };
 
   /* ---------- Products ---------- */
-  R.products = () => `
-    ${S.pageHero({ title: 'Every tool, by industry.', sub: `${TOOLS} AI tools, grouped the way you work. Every tool comes with a 14-day free trial.`, crumbs: [['Home', U.home], ['Products']], actions: S.heroActions() })}
-    <section class="section">
+  // Products page (2026-11-30 v2): a plain list. Industry chips filter the list; each industry is a row with its name on the left and its tools as cards.
+  R.products = () => {
+    const list = S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !S.IND_ORDER.includes(b.id)));
+    const attrs = p => `href="${U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}`;
+    return `
+    ${S.pageHero({ title: 'Every tool, by industry.', sub: `${TOOLS} AI tools, grouped by the industry they are built for. Pick your industry, or open any tool to see how it works.` })}
+    <section class="pl-sec">
       <div class="container">
-        <div class="filter-row r up" id="filters" role="tablist" aria-label="Filter by industry">
-          <button class="filter-chip is-on" data-f="all">All <span>${TOOLS}</span></button>
-          ${BUSINESSES.map(b => `<button class="filter-chip" data-f="${b.id}" style="${vars(b)}"><i></i>${b.name} <span>${b.products.length}</span></button>`).join('')}
+        <div class="tool-filter pl-filter r up" id="plFilter" role="toolbar" aria-label="Filter by industry">
+          <button class="tool-chip is-on" type="button" data-f="all" aria-pressed="true">All industries<span>${TOOLS}</span></button>${list.map(b => `
+          <button class="tool-chip" type="button" data-f="${b.id}" aria-pressed="false">${b.name}<span>${b.products.length}</span></button>`).join('')}
         </div>
-        <div class="tool-grid" id="toolGrid">${BUSINESSES.flatMap(b => b.products.map(p => `
-          <article class="tool-card r up" data-ind="${b.id}" style="${vars(b)}">
-            <a class="tool-card__visual" href="${U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${scene(p)}</a>
-            <div class="tool-card__body">
-              <span class="tool-card__ind">${b.name}</span>
-              <h3>${p.name} ${tag(p)}</h3>
-              <p>${p.desc}</p>
-              <div class="tool-card__btns">${p.external ? `<a class="link-arrow" href="${p.href}" target="_blank" rel="noopener">Visit ${p.name} ${ARROW}</a>` : `<a class="link-arrow" href="${U.tool(p)}">View tool ${ARROW}</a><a class="link-arrow link-arrow--muted" href="${U.contact(b.id, p.name)}">Contact us</a>`}</div>
+        <div class="pl-groups">${list.map(b => `
+          <article class="pl-group r up" data-ind="${b.id}">
+            <div class="pl-group__head">
+              <span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 20)}</span>
+              <h2 class="pl-group__name"><a href="${U.industry(b.id)}">${b.name}</a></h2>
+              <p class="pl-group__desc">${b.products.length} ${b.products.length > 1 ? 'tools' : 'tool'}. ${b.tagline}</p>
+              <a class="pl-group__more" href="${U.industry(b.id)}"><span>${b.name} overview</span>${ARROW}</a>
             </div>
-          </article>`)).join('')}
+            <div class="pl-group__tools">${b.products.map(p => `
+              <a class="tool-card" ${attrs(p)} data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}">
+                <span class="tool-card__top">${S.appIcon(p, b)}</span>
+                <b class="tool-card__name">${p.name}${tag(p)}</b>
+                <span class="tool-card__desc">${p.summary}</span>
+                <span class="tool-card__go">${p.external ? 'Visit site' : 'View tool'} ${p.external ? EXT : ARROW}</span>
+              </a>`).join('')}${b.comingSoon ? `
+              <a class="tool-card pl-soon" href="${U.contact(b.id)}">
+                <span class="tool-card__top"><span class="pl-soon__icon">${S.I('plus', 22)}</span></span>
+                <b class="tool-card__name">More tools on the way</b>
+                <span class="tool-card__desc">New ${b.name} tools are coming. Tell us what your team needs.</span>
+                <span class="tool-card__go">Tell us what you need ${ARROW}</span>
+              </a>` : ''}
+            </div>
+          </article>`).join('')}
         </div>
       </div>
     </section>
     ${S.ctaBand('Not sure where to start?', 'Tell us about your organisation and the Formee team will suggest the right tools.')}`;
+  };
 
   /* ---------- Tool (tool.html?id=hr-module) ---------- */
   R.tool = () => {
@@ -241,12 +259,107 @@
     const minPrice = Math.min(...paid.map(t => toolPrice(p, t, 'm')));
     // Sections are built first, then placed in pg.order (2026-11-28): tool pages may order them differently per product.
     // Default order = the HR Module page. Unknown or empty keys are skipped; hero, More for <industry> and the CTA stay fixed.
+    // Semester timeline (LMS, 2026-11-30): rows are the parts of the tool, columns are the weeks; bars show when each part is in use.
+    // steps: { t, d, who, bars: [[firstCol, lastCol, label?]], live: true for a bar that runs all semester }
+    const semester = j => {
+      const n = j.cols.length;
+      return `
+        <div class="sem r up" style="--tpl:minmax(0, 1.8fr) repeat(${n - 2}, minmax(0, 1fr)) minmax(0, 1.8fr);${vars(b)}">
+          <div class="sem__row sem__row--head"><span></span><div class="sem__track">${j.cols.map((c, i) => `<span class="sem__col${j.teach && i >= j.teach[0] && i <= j.teach[1] ? ' is-teach' : ' is-edge'}">${c}</span>`).join('')}</div></div>
+          ${j.teach ? `<div class="sem__row sem__row--band"><span></span><div class="sem__track"><span class="sem__band" style="grid-column:${j.teach[0] + 1} / ${j.teach[1] + 2}">Teaching weeks</span></div></div>` : ''}
+          ${j.steps.map(st => `
+          <div class="sem__row">
+            <div class="sem__label"><h3>${st.t}</h3><p>${st.d}</p><span class="sem__who">${S.I('users', 14)}${st.who}</span></div>
+            <div class="sem__track">${j.cols.map((_, i) => `<i class="sem__grid${i === 0 || i === n - 1 ? ' is-edge' : ''}" style="grid-column:${i + 1}"></i>`).join('')}${st.bars.map(([a, z, l]) => `<span class="sem__bar${st.live ? ' sem__bar--live' : ''}" style="grid-column:${a + 1} / ${z + 2}">${l ? `<span>${l}</span>` : ''}</span>`).join('')}</div>
+          </div>`).join('')}
+        </div>`;
+    };
+    // Hero frame (2026-11-30): every tool shows a 'Product film coming soon' placeholder until real product films exist.
+    // A dimmed dashboard sketch in the industry colour sits behind the badge. The old hero scene/shot data stays in data.js for later.
+    const filmSoon = `
+          <div class="tp-film" aria-hidden="true">
+            <div class="tp-film__side"><i class="is-accent"></i><i></i><i></i><i></i><i></i></div>
+            <div class="tp-film__main"><div class="tp-film__cards"><i></i><i></i><i></i></div><div class="tp-film__chart"><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <span class="tp-film__badge"><span class="tp-film__play">${S.I('play', 22)}</span>Product film coming soon</span>`;
+    // One record (SMS, 2026-11-30 v2): a single student record whose sections are filled stage by stage, each by its own team.
+    // j.base = record title, j.sub = record subtitle; steps: { t, d, who, fields: [[label, value], ...] }
+    const record = j => `
+        <div class="rec r up" style="--n:${j.steps.length};${vars(b)}">
+          <div class="rec__top"><b>${j.base}</b>${j.sub ? `<small>${j.sub}</small>` : ''}</div>
+          <ol class="rec__cols">${j.steps.map(st => `
+            <li class="rec__col">
+              <span class="rec__dot" aria-hidden="true"></span>
+              <h3>${st.t}</h3>
+              <span class="sem__who">${S.I('users', 14)}${st.who}</span>
+              <p>${st.d}</p>
+              <dl class="rec__fields">${st.fields.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
+            </li>`).join('')}
+          </ol>
+        </div>`;
+    // Automation log (AI section type 'feed'): what runs on its own, as dated log lines instead of icon cards.
+    const feed = a => `
+        <div class="feed r up" style="${vars(b)}">${a.items.map(([when, t, d, tagTxt, ic]) => `
+          <div class="feed__row"><span class="feed__when"><span class="feed__ico">${S.I(ic || 'clock', 20)}</span>${when}</span><div class="feed__body"><b>${t}</b><p>${d}</p></div><span class="feed__tag">${tagTxt}</span></div>`).join('')}
+        </div>`;
+    // Two lanes (Lumina, 2026-11-30): who does each step. lanes: [[name, sub, icon]]; steps: { t, d, lane }
+    const lanes = j => `
+        <div class="lanes r up" style="--n:${j.steps.length};${vars(b)}">${j.lanes.map(([nm, sub, ic], li) => `
+          <div class="lanes__row lanes__row--${li}">
+            <div class="lanes__name"><span class="lanes__ico">${S.I(ic, 20)}</span><span><b>${nm}</b><small>${sub}</small></span></div>
+            <div class="lanes__track">${j.steps.map((st, i) => st.lane === li ? `
+              <div class="lanes__step" style="grid-column:${i + 1}"><b>${st.t}</b><p>${st.d}</p></div>` : '').join('')}
+            </div>
+          </div>`).join('')}
+        </div>`;
+    // Answer anatomy (AI section type 'specimen'): one real-looking question and answer, with what keeps it safe pinned around it.
+    const specimen = a => `
+        <div class="spec r up" style="${vars(b)}">
+          <ul class="spec__notes spec__notes--l">${a.notes.slice(0, 3).map(([ic, t, d]) => `<li><span class="spec__ico">${S.I(ic, 18)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
+          <div class="spec__chat">
+            <div class="spec__head"><span class="spec__lumi">${S.I('sparkles', 16)}</span><span><b>Ask Lumi</b><small>${a.who}</small></span></div>
+            <p class="spec__q">${a.q}</p>
+            <span class="spec__check">${S.I('shield-check', 14)}Checked</span>
+            <p class="spec__a"><span class="spec__ai">AI</span>${a.a}</p>
+            ${a.book ? `<span class="spec__book">${S.I('book-open', 14)}${a.book}</span>` : ''}
+          </div>
+          <ul class="spec__notes spec__notes--r">${a.notes.slice(3).map(([ic, t, d]) => `<li><span class="spec__ico">${S.I(ic, 18)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
+        </div>`;
+    // Zones (BigBrother, 2026-11-30): where each step happens, with what crosses between zones written on the arrow.
+    // zones: [{ t, sub, icon, steps: [[t, d]] }], links: [label between zone 1 and 2, label between 2 and 3]
+    const zones = j => `
+        <div class="zones r up" style="${vars(b)}">${j.zones.map((z, i) => `
+          ${i ? `<div class="zones__link"><span>${S.I('arrow-right', 18)}</span><small>${j.links[i - 1]}</small></div>` : ''}
+          <div class="zones__zone zones__zone--${i}">
+            <div class="zones__head"><span class="zones__ico">${S.I(z.icon, 20)}</span><span><b>${z.t}</b><small>${z.sub}</small></span></div>
+            <ol class="zones__steps">${z.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
+          </div>`).join('')}
+        </div>`;
+    // Mini visuals (AI section type 'minis'): bento cards whose top is a small drawing instead of an icon. items: [title, text, scene]
+    const minis = a => `
+        <div class="minis" style="${vars(b)}">${a.items.map(([t, d, sc], i) => `
+          <article class="mini r up" style="--rd:${i * .06}s">
+            <div class="mini__art"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc] ? SCENES[sc]() : ''}</div></div>
+            <h3>${t}</h3><p>${d}</p>
+          </article>`).join('')}
+        </div>`;
+    // Modes (Watchdog, 2026-11-30): set-up, then shadow mode, then enforce mode, with the switch between the two drawn on the track.
+    // segments: [{ t, sub, tone: 'base' | 'shadow' | 'live', steps: [[t, d]] }], switchAt: index of the segment the switch sits before, switchLabel
+    const modes = j => `
+        <div class="modes r up" style="${vars(b)}">${j.segments.map((sg, i) => `
+          ${i === j.switchAt ? `<div class="modes__switch"><span class="modes__toggle"><i></i></span><small>${j.switchLabel}</small></div>` : ''}
+          <div class="modes__seg modes__seg--${sg.tone}" style="--k:${sg.steps.length}">
+            <div class="modes__band"><b>${sg.t}</b><small>${sg.sub}</small></div>
+            <ol class="modes__steps">${sg.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
+          </div>`).join('')}
+        </div>`;
     const SEC = {
       journey: pg.journey ? `
     <section class="tp-sec">
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
-        ${pg.journey.type === 'flow' ? `
+        ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
+        ${pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         <ol class="tp-flow r up" style="--n:${pg.journey.steps.length}">${pg.journey.steps.map(([t, d], i) => `
           <li style="--i:${i}"><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
@@ -266,7 +379,7 @@
               <p>${f.text}</p>
               ${f.points && f.points.length ? `<ul class="tp-points">${f.points.map(x => `<li>${S.I('check', 16)}<span>${x}</span></li>`).join('')}</ul>` : ''}
             </div>
-            ${isScene(f.visual) ? `<div class="tp-row__stage" style="${vars(b)}"><div class="scene" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
+            ${isScene(f.visual) ? `<div class="tp-row__stage${f.photo ? ' tp-row__stage--photo' : ''}" style="${vars(b)}">${f.photo ? `<img class="tp-row__photo" src="${f.photo}" alt="" loading="lazy">` : ''}<div class="scene is-active scene--still${f.still ? ' scene--free' : ''}" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
           </article>`).join('')}
         </div>` : `<div class="tp-cards">${features.map((f, i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s">
@@ -281,12 +394,13 @@
     <section class="tp-sec tp-sec--band">
       <div class="container">
         <h2 class="tp-title r up">${pg.ai.title}</h2>
-        <div class="tp-bento tp-bento--type" style="${vars(b)}">${pg.ai.items.map(([ic, t, d], i) => `
+        ${pg.ai.text ? `<p class="tp-sub r up">${pg.ai.text}</p>` : ''}
+        ${pg.ai.type === 'minis' ? minis(pg.ai) : pg.ai.type === 'specimen' ? specimen(pg.ai) : pg.ai.type === 'feed' ? feed(pg.ai) : `<div class="tp-bento tp-bento--type" style="${vars(b)}">${pg.ai.items.map(([ic, t, d], i) => `
           <article class="tp-type r up${i === 0 || i === 3 ? ' is-wide' : ''}" style="--rd:${i * .06}s">
             <span class="tool-row__ico tp-type__ico">${S.I(ic, 20)}</span>
             <div><h3>${t}</h3><p>${d}</p></div>
           </article>`).join('')}
-        </div>
+        </div>`}
       </div>
     </section>` : '',
       extra: pg.extra ? `
@@ -294,12 +408,29 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.extra.title}</h2>
         ${pg.extra.text ? `<p class="tp-sub r up">${pg.extra.text}</p>` : ''}
-        <div class="tp-photos">${pg.extra.items.map(([ic, t, d, v, img], i) => `
+        ${pg.extra.type === 'views' ? `
+        <div class="tp-views">${pg.extra.items.map(([t, d, sc, chip], i) => `
+          <article class="tp-view r up" style="--rd:${i * .06}s">
+            ${SCENES[sc] ? `<div class="tp-view__stage" style="${vars(b)}"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc]()}</div></div>` : `<div class="tp-view__stage tp-view__stage--photo">${ph(sc, 'ph-visual--photo')}${chip ? `<span class="tp-view__chip">${chip}</span>` : ''}</div>`}
+            <h3>${t}</h3><p>${d}</p>
+          </article>`).join('')}
+        </div>` : pg.extra.type === 'handoff' ? `
+        <div class="hand r up">
+          <div class="hand__row hand__row--head"><span>${pg.extra.cols[0]}</span><span>${S.I('sparkles', 14)}${pg.extra.cols[1]}</span><span>${S.I('circle-check', 14)}${pg.extra.cols[2]}</span></div>${pg.extra.items.map(([t, ai, ok]) => `
+          <div class="hand__row">
+            <h3 class="hand__team">${t}</h3>
+            <p class="hand__draft"><span class="hand__tag">${S.I('sparkles', 12)}AI draft</span>${ai}</p>
+            <span class="hand__arrow" aria-hidden="true">${S.I('arrow-right', 18)}</span>
+            <p class="hand__ok"><span class="hand__tag">${S.I('check', 12)}Signed off</span>${ok}</p>
+          </div>`).join('')}
+        </div>` : pg.extra.type === 'roles' ? `<div class="tp-roles">${pg.extra.items.map(([ic, t, d], i) => `
+          <article class="tp-role r up" style="--rd:${(i % 3) * .06}s"><span class="tp-role__ico">${S.I(ic, 22)}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}
+        </div>` : `<div class="tp-photos">${pg.extra.items.map(([ic, t, d, v, img], i) => `
           <article class="tp-photo r up" style="--rd:${i * .06}s">
             <div class="tp-photo__media">${img ? `<img src="${img}" alt="${(v || t).replace(/^Photo: /, '')}" loading="lazy" width="822" height="616">` : ph(v || t, 'ph-visual--photo')}<span class="tp-photo__badge">${S.I(ic, 22)}</span></div>
             <h3>${t}</h3><p>${d}</p>
           </article>`).join('')}
-        </div>
+        </div>`}
       </div>
     </section>` : '',
       pricing: p.external || p.status ? '' : isContact(p) ? `
@@ -329,13 +460,13 @@
       </div>
     </section>` : '',
       principles: pg.principles ? `
-    <section class="tp-sec">
+    <section class="tp-sec${(pg.order || [])[(pg.order || []).indexOf('principles') - 1] === 'ai' ? ' tp-sec--after-ai' : ''}">
       <div class="container">
         <h2 class="tp-title r up">${pg.principles.title}</h2>
         ${pg.principles.text ? `<p class="tp-sub r up">${pg.principles.text}</p>` : ''}
-        <div class="tp-cards tp-cards--3">${pg.principles.items.map(([ic, t, d], i) => `
+        ${pg.principles.type === 'rules' ? `<ol class="rules r up">${pg.principles.items.map(([ic, t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>` : `<div class="tp-cards tp-cards--3">${pg.principles.items.map(([ic, t, d], i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h2>${t}</h2><p>${d}</p></article>`).join('')}
-        </div>
+        </div>`}
       </div>
     </section>` : '',
     };
@@ -351,9 +482,9 @@
           <div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to the team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.demo}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to sales</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.demo}"><span>Request a demo</span></a>`)}</div>
           ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
         </div>
-        <div class="tp-frame fade-in" style="${vars(b)}">
-          <div class="tp-frame__bar"><i></i><i></i><i></i><span>${p.name}</span></div>
-          <div class="tp-frame__body${p.heroShot ? ' tp-frame__body--shot' : ''}">${p.heroShot ? `<img src="${p.heroShot}" alt="${p.name} screen">` : p.heroVisual ? scene(p) : `<div class="tp-frame__soon">${S.I('image', 20)}<span>Product preview coming soon</span></div>`}</div>
+        <div class="tp-frame tp-frame--light fade-in" data-ind="${b.id}" style="${vars(b)}">
+          <div class="tp-frame__bar"><i></i><i></i><i></i><span>${p.short}</span></div>
+          <div class="tp-frame__body tp-frame__body--film">${filmSoon}</div>
         </div>
       </div>
     </section>
@@ -377,7 +508,7 @@
   R.pricing = () => {
     const cell = v => v === true ? `<span class="cmp-yes" aria-label="Included">${S.I('check', 18)}</span>` : v === false ? '<span class="cmp-no">-</span>' : v;
     return `
-    ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Every plan starts with a ${PRICING.trialDays}-day free trial. Save ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
+    ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Software tools start with a ${PRICING.trialDays}-day free trial, and robot and on-site services start with a demo. Save ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
     <section class="section">
       <div class="container">
         <div class="pricing-controls r up">
@@ -459,7 +590,7 @@
     </section>
     <section class="section">
       <div class="container">
-        ${head('How we build', 'Every Formee tool sits on the same secure foundation.', 'Privacy and compliance are built into every tool from the start, every tool runs on a modern, secure cloud, and hosting options are available across multiple countries on Microsoft Azure.')}
+        ${head('How we build', 'Every Formee tool sits on the same secure foundation.', 'Every Formee tool is designed with privacy in mind from the start. Every tool runs on a modern, secure cloud, with hosting options across multiple countries on Microsoft Azure.')}
         <div class="trust__grid">${S.trustHTML()}</div>
       </div>
     </section>
@@ -591,7 +722,7 @@
 
         <h2 id="trial">Free trial</h2>
         <ul>
-          <li>Every Basic, Standard and Premium plan starts with a 14-day free trial, once per tool per account.</li>
+          <li>Software tools on a Basic, Standard or Premium plan start with a 14-day free trial, once per tool per account. Robot and on-site services start with a demo.</li>
           <li>Basic and Standard trials need no card. Add a payment method before the trial ends to keep your plan; if you do not, the subscription ends when the trial ends and you are not charged.</li>
           <li>Premium trials need a card at the start. You are charged when the trial ends unless you cancel before then.</li>
           <li>If you cancel during the free trial, you are not charged.</li>
@@ -633,6 +764,7 @@
   document.body.classList.add('page-light');
   main.innerHTML = (R[page] || R.industries)();
   S.init({ active: { industries: 'industries', industry: 'industries', products: 'products', tool: 'products', pricing: 'pricing', about: 'about', contact: 'contact' }[page] });
+  S.initToolExplore(); // Products page explorer (no-op elsewhere)
 
   /* ---------- Page behaviours ---------- */
   S.initBilling($('#billingTool') || $('#billingPage'));
@@ -647,11 +779,7 @@
     btns.forEach(bt => bt.addEventListener('click', () => tr.scrollBy({ left: step() * +bt.dataset.dir, behavior: S.reduce ? 'auto' : 'smooth' })));
     tr.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   } }
-  // Tool page feature visuals (2026-11-27): each scene plays its build-in when its row scrolls into view, not on page load
-  { const st = $$('.tp-row__stage .scene'); if (st.length) {
-    if (S.reduce || !('IntersectionObserver' in window)) st.forEach(x => x.classList.add('is-active'));
-    else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-active'); io.unobserve(e.target); } }), { threshold: .35 }); st.forEach(x => io.observe(x)); }
-  } }
+  // Tool page feature visuals are still pictures (2026-11-30): rendered already active, no build-in or hover.
   // Tool page flow line fills from left to right when it comes into view
   { const fl = $('.tp-flow'); if (fl) { if (S.reduce || !('IntersectionObserver' in window)) fl.classList.add('is-drawn'); else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { fl.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .4 }).observe(fl); } }
   // Monthly / annual toggle on the industry or tool pricing table
@@ -676,12 +804,12 @@
     document.fonts && document.fonts.ready.then(move);
   }
 
-  // Products filter
-  const filters = $('#filters');
-  if (filters) filters.addEventListener('click', e => {
-    const f = e.target.closest('.filter-chip');
+  // Products page: industry chips show one industry's row, or all of them
+  const plf = $('#plFilter');
+  if (plf) plf.addEventListener('click', e => {
+    const f = e.target.closest('.tool-chip');
     if (!f) return;
-    $$('.filter-chip', filters).forEach(x => x.classList.toggle('is-on', x === f));
-    $$('#toolGrid .tool-card').forEach(c => { c.hidden = f.dataset.f !== 'all' && c.dataset.ind !== f.dataset.f; if (!c.hidden) c.classList.add('in'); });
+    $$('.tool-chip', plf).forEach(x => { x.classList.toggle('is-on', x === f); x.setAttribute('aria-pressed', String(x === f)); });
+    $$('.pl-group').forEach(g => { g.hidden = f.dataset.f !== 'all' && g.dataset.ind !== f.dataset.f; if (!g.hidden) g.classList.add('in'); });
   });
 })();

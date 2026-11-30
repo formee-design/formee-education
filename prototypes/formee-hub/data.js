@@ -19,6 +19,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "hr-module",
+        "rowScene": "hrJourney",
         "heroVisual": true,
         "prices": {
           "basic": {
@@ -217,6 +218,7 @@ window.FD = (() => {
       },
       {
         "slug": "crew-os",
+        "rowScene": "crewOrg",
         "heroVisual": true,
         "prices": {
           "basic": {
@@ -410,16 +412,17 @@ window.FD = (() => {
     "name": "Education",
     "headline": "AI tools for Education.",
     "tagline": "From young learners to higher education.",
-    "desc": "From a kids learning app to the systems that run a higher education provider: five AI tools for learning, teaching and student administration.",
+    "desc": "From a kids learning app to the systems that run a higher education provider: tools for learning, teaching and student administration.",
     "comingSoon": false,
     "products": [
       {
         "slug": "lms",
+        "rowScene": "edLms",
         "name": "Learning Management System",
         "short": "LMS",
         "scene": "lmHero",
         "summary": "Courses, marking and student support in one place.",
-        "desc": "A learning management system for higher education that brings unit content, assessments, marking, student support and quality evidence together, with AI drafts for staff to review.",
+        "desc": "A learning management system for higher education that brings unit content, assessments, marking, student support and quality evidence together, with AI drafts for staff to review, working alongside the Student Management System.",
         "highlights": [
           [
             "AI drafting",
@@ -478,54 +481,275 @@ window.FD = (() => {
             "date": "2026-11-28",
             "reason": "Fewer \"people decide\" lines (user 11/28)",
             "desc": "A learning management system for higher education that brings unit content, assessments, marking, student support and quality evidence together. AI helps staff draft and review, and people make every call that matters."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "page.faq.3.1": "AI requests can be limited to approved regions, and student details are masked first.",
+            "page.features.3.points.2": "Support contacts shown when a student is struggling",
+            "desc": "A learning management system for higher education that brings unit content, assessments, marking, student support and quality evidence together, with AI drafts for staff to review."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "LMS page reworked (user 11/30): semester timeline instead of numbered steps, new feature visuals, roles instead of photo cards, sign-off moved under AI.",
+            "page.journey": {
+              "type": "flow",
+              "title": "One semester, start to finish.",
+              "steps": [
+                [
+                  "Build the unit",
+                  "Turn a unit outline into a 13-week draft that academics review and publish.",
+                  [
+                    "Unit editor",
+                    "AI draft"
+                  ]
+                ],
+                [
+                  "Set assessments",
+                  "Draft tasks, rubrics and marking guides, then approve them.",
+                  [
+                    "Assessment editor",
+                    "Rubric"
+                  ]
+                ],
+                [
+                  "Submit and mark",
+                  "Students submit with an AI-use declaration, and markers work from a clear queue.",
+                  [
+                    "Submissions",
+                    "Marking queue"
+                  ]
+                ],
+                [
+                  "Support students",
+                  "Signals point to students who may need a check-in.",
+                  [
+                    "Students",
+                    "Interventions"
+                  ]
+                ],
+                [
+                  "Report and review",
+                  "Reports and an evidence register for quality reviews.",
+                  [
+                    "Reports",
+                    "Evidence register"
+                  ]
+                ]
+              ]
+            },
+            "page.extra": {
+              "title": "Built for higher education teams.",
+              "text": "From the lecture theatre to the registrar’s office.",
+              "items": [
+                [
+                  "users",
+                  "Registrars and student services",
+                  "Appeals, extensions and academic progress cases in clear queues.",
+                  "Photo: student services desk"
+                ],
+                [
+                  "clipboard-check",
+                  "Quality and compliance teams",
+                  "An evidence register and reports for quality reviews.",
+                  "Photo: team reviewing documents"
+                ],
+                [
+                  "globe",
+                  "International student advisers",
+                  "Attendance checks with notices that wait for a person to approve.",
+                  "Photo: adviser with students",
+                  "assets/industries/education.jpg"
+                ]
+              ]
+            },
+            "page.order": [
+              "journey",
+              "features",
+              "principles",
+              "ai",
+              "extra",
+              "pricing",
+              "faq"
+            ],
+            "page.features.visuals": [
+              "scene:lmDraft",
+              "scene:lmMark",
+              "scene:lmSupport",
+              "scene:lmPortal"
+            ]
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Sign-off principles and the roles list merged into one handoff table (user 11/30: icon lists did not land).",
+            "page.principles": {
+              "title": "Where staff sign off.",
+              "text": "AI can draft, but these always need a member of staff.",
+              "items": [
+                [
+                  "circle-check",
+                  "Grades and results",
+                  "Markers confirm every mark, and the unit coordinator releases results."
+                ],
+                [
+                  "scale",
+                  "Appeals and extensions",
+                  "Each request is decided by a person, with the reason recorded."
+                ],
+                [
+                  "mail",
+                  "Letters and publishing",
+                  "Formal letters and course content go out only after approval."
+                ]
+              ]
+            },
+            "page.extra": {
+              "type": "roles",
+              "title": "Built for higher education teams.",
+              "text": "From the lecture theatre to the registrar’s office, each team sees the part that is theirs.",
+              "items": [
+                [
+                  "presentation",
+                  "Academics",
+                  "Turn an outline into a unit draft, then review and publish it week by week."
+                ],
+                [
+                  "pencil-ruler",
+                  "Markers",
+                  "Work from one queue, with a starting draft for each rubric criterion."
+                ],
+                [
+                  "clipboard-list",
+                  "Unit coordinators",
+                  "Approve assessments, follow support signals and release results."
+                ],
+                [
+                  "users",
+                  "Registrars and student services",
+                  "Appeals, extensions and academic progress cases in clear queues."
+                ],
+                [
+                  "clipboard-check",
+                  "Quality teams",
+                  "An evidence register and reports, ready for quality reviews."
+                ],
+                [
+                  "globe",
+                  "International student advisers",
+                  "Attendance checks with notices that wait for a person to approve."
+                ]
+              ]
+            },
+            "page.order": [
+              "journey",
+              "features",
+              "ai",
+              "principles",
+              "extra",
+              "pricing",
+              "faq"
+            ]
           }
         ],
         "heroVisual": true,
         "page": {
           "journey": {
-            "type": "flow",
+            "type": "semester",
             "title": "One semester, start to finish.",
+            "text": "Each part of the LMS has its moment in the term, and student support runs the whole way through.",
+            "cols": [
+              "Prep",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "After"
+            ],
+            "teach": [
+              1,
+              13
+            ],
             "steps": [
-              [
-                "Build the unit",
-                "Turn a unit outline into a 13-week draft that academics review and publish.",
-                [
-                  "Unit editor",
-                  "AI draft"
+              {
+                "t": "Build the unit",
+                "d": "A unit outline becomes a 13-week draft that academics review and publish.",
+                "who": "Academics",
+                "bars": [
+                  [
+                    0,
+                    0,
+                    "Draft"
+                  ]
                 ]
-              ],
-              [
-                "Set assessments",
-                "Draft tasks, rubrics and marking guides, then approve them.",
-                [
-                  "Assessment editor",
-                  "Rubric"
+              },
+              {
+                "t": "Set assessments",
+                "d": "Tasks, rubrics and marking guides, drafted and then approved.",
+                "who": "Unit coordinator",
+                "bars": [
+                  [
+                    0,
+                    1,
+                    "Rubrics"
+                  ]
                 ]
-              ],
-              [
-                "Submit and mark",
-                "Students submit with an AI-use declaration, and markers work from a clear queue.",
-                [
-                  "Submissions",
-                  "Marking queue"
+              },
+              {
+                "t": "Submit and mark",
+                "d": "Students submit with an AI-use declaration, and markers work from one queue.",
+                "who": "Students and markers",
+                "bars": [
+                  [
+                    4,
+                    5,
+                    "Task 1"
+                  ],
+                  [
+                    8,
+                    9,
+                    "Task 2"
+                  ],
+                  [
+                    13,
+                    14,
+                    "Final"
+                  ]
                 ]
-              ],
-              [
-                "Support students",
-                "Signals point to students who may need a check-in.",
-                [
-                  "Students",
-                  "Interventions"
+              },
+              {
+                "t": "Support students",
+                "d": "Daily signals point to students who may need a check-in.",
+                "who": "Coordinators",
+                "bars": [
+                  [
+                    1,
+                    13,
+                    "Daily signals"
+                  ]
+                ],
+                "live": true
+              },
+              {
+                "t": "Report and review",
+                "d": "Results released, with reports and an evidence register for quality reviews.",
+                "who": "Quality team",
+                "bars": [
+                  [
+                    14,
+                    14,
+                    "Review"
+                  ]
                 ]
-              ],
-              [
-                "Report and review",
-                "Reports and an evidence register for quality reviews.",
-                [
-                  "Reports",
-                  "Evidence register"
-                ]
-              ]
+              }
             ]
           },
           "features": [
@@ -537,7 +761,8 @@ window.FD = (() => {
                 "A plain-language check with a suggested rewrite",
                 "Review and approval before anything is published"
               ],
-              "visual": "scene:lmDraft"
+              "visual": "scene:lmOutline",
+              "still": true
             },
             {
               "title": "Marking assist",
@@ -547,7 +772,8 @@ window.FD = (() => {
                 "Uncertain drafts go to the top of the queue",
                 "Results released by the unit coordinator"
               ],
-              "visual": "scene:lmMark"
+              "visual": "scene:lmRubric",
+              "still": true
             },
             {
               "title": "Student support signals",
@@ -557,7 +783,8 @@ window.FD = (() => {
                 "Check-in messages drafted to edit and send",
                 "Formal letters wait for an officer to approve"
               ],
-              "visual": "scene:lmSupport"
+              "visual": "scene:lmSignal",
+              "still": true
             },
             {
               "title": "Student portal and study tutor",
@@ -565,9 +792,11 @@ window.FD = (() => {
               "points": [
                 "Answers point to the unit and week",
                 "Each assessment’s AI-use rules are respected",
-                "Support contacts shown when a student is struggling"
+                "Support contacts shown when a student is in distress"
               ],
-              "visual": "scene:lmPortal"
+              "visual": "scene:lmTutor",
+              "still": true,
+              "photo": "assets/industries/education.jpg"
             }
           ],
           "ai": {
@@ -596,27 +825,44 @@ window.FD = (() => {
             ]
           },
           "extra": {
+            "type": "handoff",
             "title": "Built for higher education teams.",
-            "text": "From the lecture theatre to the registrar’s office.",
+            "text": "AI prepares the first draft for each team. The sign-off stays with them.",
+            "cols": [
+              "Team",
+              "AI drafts",
+              "The team signs off"
+            ],
             "items": [
               [
-                "users",
-                "Registrars and student services",
-                "Appeals, extensions and academic progress cases in clear queues.",
-                "Photo: student services desk"
+                "Academics",
+                "A 13-week unit draft, a unit guide and practice quizzes from the outline.",
+                "Each week before it is published to students."
               ],
               [
-                "clipboard-check",
-                "Quality and compliance teams",
-                "An evidence register and reports for quality reviews.",
-                "Photo: team reviewing documents"
+                "Markers",
+                "A starting mark and comment for each rubric criterion.",
+                "Every mark, by accepting, editing or rejecting the draft."
               ],
               [
-                "globe",
+                "Unit coordinators",
+                "Assessment tasks, rubrics and marking guides.",
+                "The final assessment, and when results are released."
+              ],
+              [
+                "Student services",
+                "Check-in messages and academic progress letters.",
+                "Appeals, extensions and every formal letter, with the reason recorded."
+              ],
+              [
                 "International student advisers",
-                "Attendance checks with notices that wait for a person to approve.",
-                "Photo: adviser with students",
-                "assets/industries/education.jpg"
+                "Attendance notices when a student falls behind.",
+                "Each notice before it is sent."
+              ],
+              [
+                "Quality teams",
+                "A first read of the evidence register for a quality review.",
+                "When a review is complete."
               ]
             ]
           },
@@ -635,7 +881,7 @@ window.FD = (() => {
             ],
             [
               "Where are AI requests processed?",
-              "AI requests can be limited to approved regions, and student details are masked first."
+              "AI requests can be limited to approved Australian regions, and student details are masked first."
             ],
             [
               "Can we keep our current LMS links?",
@@ -645,43 +891,22 @@ window.FD = (() => {
           "order": [
             "journey",
             "features",
-            "principles",
             "ai",
             "extra",
             "pricing",
             "faq"
           ],
-          "principles": {
-            "title": "Where staff sign off.",
-            "text": "AI can draft, but these always need a member of staff.",
-            "items": [
-              [
-                "circle-check",
-                "Grades and results",
-                "Markers confirm every mark, and the unit coordinator releases results."
-              ],
-              [
-                "scale",
-                "Appeals and extensions",
-                "Each request is decided by a person, with the reason recorded."
-              ],
-              [
-                "mail",
-                "Letters and publishing",
-                "Formal letters and course content go out only after approval."
-              ]
-            ]
-          },
           "builtWith": "Built with Southern Cross Institute of Higher Education (SCEI-HE), part of the Formee group."
         }
       },
       {
         "slug": "sms",
+        "rowScene": "edSms",
         "name": "Student Management System",
         "short": "SMS",
         "scene": "smHero",
         "summary": "One student record from first enquiry to placement.",
-        "desc": "Run admissions, enrolment, classes, fees and placements from one student record, with a staff portal and a student portal that share the same data.",
+        "desc": "Admissions, enrolment, classes, fees and placements for higher education providers, from one student record shared by a staff portal and a student portal.",
         "highlights": [
           [
             "Admissions pipeline",
@@ -721,53 +946,210 @@ window.FD = (() => {
             "reason": "Rebuilt from the CEO LMS, SMS and Kids builds (docs/all-products-summary.md).",
             "scene": "sms",
             "desc": "Admissions, enrolments, timetables, attendance, fees and student documents for higher education providers."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "desc": "Run admissions, enrolment, classes, fees and placements from one student record, with a staff portal and a student portal that share the same data."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "SMS page reworked like LMS (user 11/30): record staircase instead of numbered steps, new still feature visuals, automation log instead of icon bento, three views of one record instead of photo cards.",
+            "page.journey": {
+              "type": "flow",
+              "title": "From first enquiry to placement.",
+              "steps": [
+                [
+                  "Enquiry",
+                  "Every enquiry becomes a lead, from agents or direct.",
+                  [
+                    "Student leads"
+                  ]
+                ],
+                [
+                  "Offer",
+                  "Applicants review, sign and accept their offer online.",
+                  [
+                    "Offer letters"
+                  ]
+                ],
+                [
+                  "Enrolment",
+                  "One student record, with courses and units.",
+                  [
+                    "Students",
+                    "Courses and units"
+                  ]
+                ],
+                [
+                  "Classes",
+                  "Timetables and attendance for every session.",
+                  [
+                    "Timetable",
+                    "Academic calendars"
+                  ]
+                ],
+                [
+                  "Fees and placement",
+                  "Invoices, letters and work placements.",
+                  [
+                    "Student finance",
+                    "Placements"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "Busywork that runs itself.",
+              "items": [
+                [
+                  "calendar-clock",
+                  "Sessions created for you",
+                  "Classes turn into a full semester of sessions automatically."
+                ],
+                [
+                  "shield-alert",
+                  "Expiry alerts",
+                  "Visa, passport and document expiry flagged before it is due."
+                ],
+                [
+                  "list-checks",
+                  "Profile readiness",
+                  "See which student profiles are missing required details."
+                ],
+                [
+                  "clock",
+                  "Scheduled reports",
+                  "Reports and reminders run on a schedule and land in the inbox."
+                ]
+              ]
+            },
+            "page.extra": {
+              "title": "Built for everyone who touches a student record.",
+              "text": "One record, three views.",
+              "items": [
+                [
+                  "megaphone",
+                  "Admissions teams",
+                  "Work agent and direct leads from first contact to accepted offer.",
+                  "Photo: admissions officer at a laptop"
+                ],
+                [
+                  "school",
+                  "Teaching staff",
+                  "See your timetable and mark attendance for each class.",
+                  "Photo: lecturer taking attendance",
+                  "assets/industries/education.jpg"
+                ],
+                [
+                  "graduation-cap",
+                  "Students",
+                  "Check classes, attendance, fees and requests in their own portal.",
+                  "Photo: student on a phone on campus"
+                ]
+              ]
+            },
+            "page.order": [
+              "journey",
+              "features",
+              "extra",
+              "ai",
+              "pricing",
+              "faq"
+            ],
+            "page.features.visuals": [
+              "scene:smLeads",
+              "scene:smOffer",
+              "scene:smTimetable",
+              "scene:smFees"
+            ]
           }
         ],
         "heroVisual": true,
         "page": {
           "journey": {
-            "type": "flow",
-            "title": "From first enquiry to placement.",
+            "type": "record",
+            "title": "One record, from first enquiry to placement.",
+            "text": "Each stage adds to the same student record, so no team re-enters what the last one already has.",
+            "base": "Arjun Patel",
             "steps": [
-              [
-                "Enquiry",
-                "Every enquiry becomes a lead, from agents or direct.",
-                [
-                  "Student leads"
+              {
+                "t": "Enquiry",
+                "who": "Admissions",
+                "d": "An enquiry from an agent or the website becomes a lead.",
+                "fields": [
+                  [
+                    "Lead source",
+                    "Agent"
+                  ],
+                  [
+                    "Contact details",
+                    "Added"
+                  ]
                 ]
-              ],
-              [
-                "Offer",
-                "Applicants review, sign and accept their offer online.",
-                [
-                  "Offer letters"
+              },
+              {
+                "t": "Offer",
+                "who": "Admissions",
+                "d": "The applicant reviews, signs and accepts online.",
+                "fields": [
+                  [
+                    "Offer",
+                    "Signed 4 Mar"
+                  ],
+                  [
+                    "Passport and visa",
+                    "Checked"
+                  ]
                 ]
-              ],
-              [
-                "Enrolment",
-                "One student record, with courses and units.",
-                [
-                  "Students",
-                  "Courses and units"
+              },
+              {
+                "t": "Enrolment",
+                "who": "Student services",
+                "d": "Course, units and a fee plan are set on the record.",
+                "fields": [
+                  [
+                    "Course",
+                    "4 units"
+                  ],
+                  [
+                    "Fee plan",
+                    "2 instalments"
+                  ]
                 ]
-              ],
-              [
-                "Classes",
-                "Timetables and attendance for every session.",
-                [
-                  "Timetable",
-                  "Academic calendars"
+              },
+              {
+                "t": "Classes",
+                "who": "Teaching staff",
+                "d": "Sessions run from the timetable and attendance is marked.",
+                "fields": [
+                  [
+                    "Timetable",
+                    "Thu 13:00 tutorial"
+                  ],
+                  [
+                    "Attendance",
+                    "92%"
+                  ]
                 ]
-              ],
-              [
-                "Fees and placement",
-                "Invoices, letters and work placements.",
-                [
-                  "Student finance",
-                  "Placements"
+              },
+              {
+                "t": "Fees and placement",
+                "who": "Finance and placements",
+                "d": "Payments, letters and work placement hours.",
+                "fields": [
+                  [
+                    "Payments",
+                    "1 of 2 paid"
+                  ],
+                  [
+                    "Placement",
+                    "120 of 160 hours"
+                  ]
                 ]
-              ]
-            ]
+              }
+            ],
+            "sub": "Student record · Bachelor of Information Technology"
           },
           "features": [
             {
@@ -776,9 +1158,11 @@ window.FD = (() => {
               "points": [
                 "Agent and direct enquiries in one list",
                 "Documents requested by secure upload link",
-                "Time spent in each stage at a glance"
+                "Time spent in each stage at a glance",
+                "Domestic and international students, with passport, visa and health cover documents in one record"
               ],
-              "visual": "scene:smLeads"
+              "visual": "scene:smBoard",
+              "still": true
             },
             {
               "title": "Offers signed online",
@@ -788,7 +1172,8 @@ window.FD = (() => {
                 "Typed or drawn signature",
                 "Reminders before an offer expires"
               ],
-              "visual": "scene:smOffer"
+              "visual": "scene:smLetter",
+              "still": true
             },
             {
               "title": "Timetables and attendance",
@@ -798,7 +1183,8 @@ window.FD = (() => {
                 "Attendance marked for each session",
                 "Students below the attendance threshold flagged"
               ],
-              "visual": "scene:smTimetable"
+              "visual": "scene:smWeek",
+              "still": true
             },
             {
               "title": "Fees, documents and placements",
@@ -806,58 +1192,77 @@ window.FD = (() => {
               "points": [
                 "Fee structures, payment plans and scholarships",
                 "Document templates with expiry dates",
-                "Placement hosts and logged hours"
+                "Placement hosts and logged hours",
+                "Tax file and passport numbers stored encrypted, with every change kept in an audit log"
               ],
-              "visual": "scene:smFees"
+              "visual": "scene:smLedger",
+              "still": true
             }
           ],
           "ai": {
+            "type": "feed",
             "title": "Busywork that runs itself.",
+            "text": "Set it up once. These run on their own, and staff see the result where they work.",
             "items": [
               [
-                "calendar-clock",
-                "Sessions created for you",
-                "Classes turn into a full semester of sessions automatically."
+                "Semester setup",
+                "Sessions created for the whole semester",
+                "Each class becomes a full set of sessions, with room and teacher clashes checked.",
+                "Timetable",
+                "calendar-clock"
               ],
               [
-                "shield-alert",
+                "Every morning",
                 "Expiry alerts",
-                "Visa, passport and document expiry flagged before it is due."
+                "A passport due to expire in 60 days is flagged to student services.",
+                "Documents",
+                "shield-alert"
               ],
               [
-                "list-checks",
+                "On every record",
                 "Profile readiness",
-                "See which student profiles are missing required details."
+                "Records show Ready or Missing information, with the missing details listed.",
+                "Students",
+                "list-checks"
               ],
               [
-                "clock",
+                "3 days before",
+                "Offer reminders",
+                "Applicants are reminded before their offer expires.",
+                "Offers",
+                "mail"
+              ],
+              [
+                "Every Monday",
                 "Scheduled reports",
-                "Reports and reminders run on a schedule and land in the inbox."
+                "Attendance and expiry reports arrive on schedule.",
+                "Reports",
+                "clock"
               ]
             ]
           },
           "extra": {
-            "title": "Built for everyone who touches a student record.",
-            "text": "One record, three views.",
+            "type": "views",
+            "title": "One record, three views.",
+            "text": "Admissions, teaching staff and students each see the part of the same record they need.",
             "items": [
               [
-                "megaphone",
                 "Admissions teams",
                 "Work agent and direct leads from first contact to accepted offer.",
-                "Photo: admissions officer at a laptop"
+                "Photo: admissions officer with an applicant",
+                "Offer sent · Arjun Patel"
               ],
               [
-                "school",
                 "Teaching staff",
                 "See your timetable and mark attendance for each class.",
-                "Photo: lecturer taking attendance",
-                "assets/industries/education.jpg"
+                "Photo: lecturer in a classroom",
+                "ICT101 · attendance marked"
               ],
               [
-                "graduation-cap",
                 "Students",
                 "Check classes, attendance, fees and requests in their own portal.",
-                "Photo: student on a phone on campus"
+                "Photo: student with a laptop on campus",
+                "Next class · Thu 13:00"
               ]
             ]
           },
@@ -886,8 +1291,8 @@ window.FD = (() => {
           "order": [
             "journey",
             "features",
-            "extra",
             "ai",
+            "extra",
             "pricing",
             "faq"
           ],
@@ -896,6 +1301,7 @@ window.FD = (() => {
       },
       {
         "slug": "lumina-for-kids",
+        "rowScene": "edLumina",
         "name": "Lumina for Kids",
         "short": "Lumina for Kids",
         "scene": "luHero",
@@ -949,53 +1355,198 @@ window.FD = (() => {
             "date": "2026-11-28",
             "reason": "Real product screen (user 11/28)",
             "page.features.3.visual": "scene:luViews"
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "page.features.1.visual": "shot:assets/shots/lumina-ask.png",
+            "page.features.1.fit": true,
+            "page.faq.5.1": "Families pay $129 a year for up to five children, or $59 for one child. Teachers start free, and schools are priced by the number of teachers.",
+            "page.plans.items.2.checks.1": "School-wide reports",
+            "page.plans.items.1.checks.2": "Pro adds reports and more classes",
+            "page.plans.items.2.checks.2": "Help with set-up",
+            "page.extra.items.1.4": "assets/industries/childcare.jpg"
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Lumina page reworked like LMS/SMS (user 11/30): two-lane journey, new still feature visuals (screenshots replaced), answer anatomy instead of icon bento, photo cards as grey placeholders.",
+            "page.journey": {
+              "type": "flow",
+              "title": "Grown-ups set up, children explore.",
+              "steps": [
+                [
+                  "Set up",
+                  "A parent or school creates each child’s profile. Children never set a password.",
+                  [
+                    "Sign up",
+                    "Child profiles"
+                  ]
+                ],
+                [
+                  "Consent and plan",
+                  "Grown-ups choose what is on, including AI questions.",
+                  [
+                    "Consent",
+                    "Plans"
+                  ]
+                ],
+                [
+                  "Learn",
+                  "Children read, listen and ask questions in a mode that fits their age.",
+                  [
+                    "Read",
+                    "Ask Lumi"
+                  ]
+                ],
+                [
+                  "Assign",
+                  "Teachers set a book or a question for the class.",
+                  [
+                    "Class tasks"
+                  ]
+                ],
+                [
+                  "Review",
+                  "Grown-ups see progress and the questions children asked.",
+                  [
+                    "Progress",
+                    "Questions"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "AI made for children.",
+              "items": [
+                [
+                  "sparkles",
+                  "Age-fit answers",
+                  "Reply length and words match the child’s year."
+                ],
+                [
+                  "shield-alert",
+                  "Two safety checks",
+                  "Questions and answers are screened before a child sees them."
+                ],
+                [
+                  "lock",
+                  "Privacy first",
+                  "Names, emails and phone numbers are removed before any AI request."
+                ],
+                [
+                  "book-open",
+                  "Library-grounded",
+                  "Answers can point to approved books in the library."
+                ],
+                [
+                  "shield-alert",
+                  "Help when it matters",
+                  "Worrying messages show helpline details and alert a grown-up."
+                ]
+              ]
+            },
+            "page.extra": {
+              "title": "Built for families and schools.",
+              "text": "At home and in the classroom.",
+              "items": [
+                [
+                  "house",
+                  "Families",
+                  "One plan for several children, with each child’s settings in one place.",
+                  "Photo: parent and child with a tablet"
+                ],
+                [
+                  "school",
+                  "Schools",
+                  "Classroom sign-in without emails or passwords for students.",
+                  "Photo: primary classroom"
+                ],
+                [
+                  "graduation-cap",
+                  "Teachers",
+                  "Assign a book or a question and see who finished it.",
+                  "Photo: teacher with a tablet"
+                ]
+              ]
+            },
+            "page.order": [
+              "statement",
+              "features",
+              "journey",
+              "ai",
+              "extra",
+              "pricing",
+              "faq"
+            ],
+            "page.features": [
+              {
+                "visual": "scene:luModes",
+                "fit": null
+              },
+              {
+                "visual": "scene:luAsk",
+                "fit": null
+              },
+              {
+                "visual": "shot:assets/shots/lumina-reader.png",
+                "fit": true
+              },
+              {
+                "visual": "shot:assets/shots/lumina-class-progress.png",
+                "fit": true
+              }
+            ]
           }
         ],
         "heroVisual": true,
         "page": {
           "journey": {
-            "type": "flow",
+            "type": "lanes",
             "title": "Grown-ups set up, children explore.",
-            "steps": [
+            "text": "Parents and teachers do the setting up and checking. Children just read, listen and ask.",
+            "lanes": [
               [
-                "Set up",
-                "A parent or school creates each child’s profile. Children never set a password.",
-                [
-                  "Sign up",
-                  "Child profiles"
-                ]
+                "Grown-ups",
+                "Parents and teachers",
+                "users"
               ],
               [
-                "Consent and plan",
-                "Grown-ups choose what is on, including AI questions.",
-                [
-                  "Consent",
-                  "Plans"
-                ]
-              ],
-              [
-                "Learn",
-                "Children read, listen and ask questions in a mode that fits their age.",
-                [
-                  "Read",
-                  "Ask Lumi"
-                ]
-              ],
-              [
-                "Assign",
-                "Teachers set a book or a question for the class.",
-                [
-                  "Class tasks"
-                ]
-              ],
-              [
-                "Review",
-                "Grown-ups see progress and the questions children asked.",
-                [
-                  "Progress",
-                  "Questions"
-                ]
+                "Children",
+                "Early years to Year 12",
+                "baby"
               ]
+            ],
+            "steps": [
+              {
+                "t": "Set up",
+                "d": "A parent or school creates each child’s profile. Children never set a password.",
+                "lane": 0
+              },
+              {
+                "t": "Choose what is on",
+                "d": "Grown-ups give consent, including a separate opt-in for AI questions.",
+                "lane": 0
+              },
+              {
+                "t": "Read and listen",
+                "d": "Picture books read page by page, with Read to me.",
+                "lane": 1
+              },
+              {
+                "t": "Ask Lumi",
+                "d": "Short, age-fit answers to their own questions.",
+                "lane": 1
+              },
+              {
+                "t": "Set a task",
+                "d": "Teachers assign a book or a question to the class.",
+                "lane": 0
+              },
+              {
+                "t": "Review",
+                "d": "Grown-ups see progress and the questions children asked.",
+                "lane": 0
+              }
             ]
           },
           "features": [
@@ -1007,7 +1558,8 @@ window.FD = (() => {
                 "Read-aloud on every page",
                 "One app from early years to Year 12"
               ],
-              "visual": "scene:luModes"
+              "visual": "scene:luBands",
+              "still": true
             },
             {
               "title": "Ask Lumi",
@@ -1017,8 +1569,8 @@ window.FD = (() => {
                 "Safety checks on questions and answers",
                 "Parents can read and delete questions"
               ],
-              "visual": "shot:assets/shots/lumina-ask.png",
-              "fit": true
+              "visual": "scene:luSafe",
+              "still": true
             },
             {
               "title": "Library and reader",
@@ -1028,8 +1580,8 @@ window.FD = (() => {
                 "Credits shown for every book",
                 "Stars for finishing a book"
               ],
-              "visual": "shot:assets/shots/lumina-reader.png",
-              "fit": true
+              "visual": "scene:luBook",
+              "still": true
             },
             {
               "title": "Teacher and parent views",
@@ -1039,17 +1591,23 @@ window.FD = (() => {
                 "Tasks and a progress table",
                 "Reports shared by private link"
               ],
-              "visual": "shot:assets/shots/lumina-class-progress.png",
-              "fit": true
+              "visual": "scene:luClass",
+              "still": true
             }
           ],
           "ai": {
+            "type": "specimen",
             "title": "AI made for children.",
-            "items": [
+            "text": "One question from a Year 2 child, and what happens around it.",
+            "who": "Mia · Year 2",
+            "q": "Hi, I am <mark>[name removed]</mark>. Why do leaves change colour?",
+            "a": "Good question! In autumn, trees stop making their green colour, so the yellow and orange that were hiding can show.",
+            "book": "Read next: How a Seed Grows",
+            "notes": [
               [
-                "sparkles",
-                "Age-fit answers",
-                "Reply length and words match the child’s year."
+                "lock",
+                "Privacy first",
+                "Names, emails and phone numbers are removed before any AI request."
               ],
               [
                 "shield-alert",
@@ -1057,9 +1615,19 @@ window.FD = (() => {
                 "Questions and answers are screened before a child sees them."
               ],
               [
-                "lock",
-                "Privacy first",
-                "Names, emails and phone numbers are removed before any AI request."
+                "heart",
+                "Help when it matters",
+                "Worrying messages show helpline details and alert a grown-up."
+              ],
+              [
+                "sparkles",
+                "Age-fit answers",
+                "Reply length and words match the child’s year."
+              ],
+              [
+                "message-circle",
+                "Always says it is an AI",
+                "Lumi never pretends to be a person."
               ],
               [
                 "book-open",
@@ -1082,8 +1650,7 @@ window.FD = (() => {
                 "school",
                 "Schools",
                 "Classroom sign-in without emails or passwords for students.",
-                "Photo: primary classroom",
-                "assets/industries/childcare.jpg"
+                "Photo: primary classroom"
               ],
               [
                 "graduation-cap",
@@ -1116,15 +1683,15 @@ window.FD = (() => {
             ],
             [
               "How much does Lumina cost?",
-              "Families pay $129 a year for up to five children, or $59 for one child. Teachers start free, and schools are priced by the number of teachers."
+              "Families pay $129 a year for up to five children, or $59 for one child. Teachers start free, and schools are priced by the number of teachers. Prices are suggested and may change."
             ]
           ],
           "order": [
             "statement",
-            "features",
             "journey",
-            "ai",
+            "features",
             "extra",
+            "ai",
             "pricing",
             "faq"
           ],
@@ -1175,7 +1742,7 @@ window.FD = (() => {
                 "checks": [
                   "Class code sign-in for students",
                   "Tasks and class progress",
-                  "Pro adds reports and more classes"
+                  "Pro adds more classes"
                 ]
               },
               {
@@ -1187,8 +1754,8 @@ window.FD = (() => {
                 "cta": "contact",
                 "checks": [
                   "About 30 students per teacher",
-                  "School-wide reports",
-                  "Help with set-up"
+                  "Class progress for every teacher",
+                  "Report sharing by private link"
                 ]
               }
             ]
@@ -1198,10 +1765,11 @@ window.FD = (() => {
       },
       {
         "slug": "grading",
+        "rowScene": "edGrade",
         "name": "Marking & Grading Tool",
         "short": "Marking & Grading",
         "scene": "marking",
-        "summary": "AI-assisted grading.",
+        "summary": "AI marking drafts, checked by teachers.",
         "desc": "AI-assisted grading, with feedback teachers can review and edit.",
         "highlights": [
           [
@@ -1212,15 +1780,23 @@ window.FD = (() => {
             "Part of the education range",
             "Sits alongside LMS and Course Design in one place."
           ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "summary": "AI-assisted grading."
+          }
         ]
       },
       {
         "slug": "course-design",
+        "rowScene": "edCourse",
         "name": "Course Design",
         "short": "Course Design",
         "scene": "course",
         "summary": "AI-assisted course design.",
-        "desc": "AI-assisted course design for schools, colleges and course providers.",
+        "desc": "AI-assisted course design, with drafts that staff review and approve.",
         "highlights": [
           [
             "AI-assisted course design",
@@ -1230,6 +1806,13 @@ window.FD = (() => {
             "Part of the education range",
             "Works alongside LMS and Grading in one place."
           ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "desc": "AI-assisted course design for schools, colleges and course providers."
+          }
         ]
       }
     ],
@@ -1241,6 +1824,11 @@ window.FD = (() => {
         "reason": "Rebuilt from the CEO LMS, SMS and Kids builds (docs/all-products-summary.md).",
         "tagline": "From school admin to young learners.",
         "desc": "From school admin to young learners: five AI tools for education, in one place."
+      },
+      {
+        "date": "2026-11-30",
+        "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+        "desc": "From a kids learning app to the systems that run a higher education provider: five AI tools for learning, teaching and student administration."
       }
     ]
   },
@@ -1250,17 +1838,18 @@ window.FD = (() => {
     "name": "Security",
     "headline": "AI tools for Security.",
     "tagline": "Camera safety, robot guards and AI agent oversight.",
-    "desc": "AI camera safety for service stations with BigBrother, robot guards watched by people with Aegis, and oversight for the AI agents running your business with Security Watchdog.",
+    "desc": "AI camera safety for service stations with BigBrother, robot guards watched by people with Aegis, and oversight for the AI agents running your business with Watchdog.",
     "comingSoon": false,
     "products": [
       {
         "slug": "bigbrother",
+        "rowScene": "bbSite",
         "heroVisual": true,
         "name": "BigBrother",
         "short": "BigBrother",
         "scene": "bsHero",
         "summary": "AI camera safety for service stations.",
-        "desc": "An AI camera platform for multi-site service-station networks. Cameras and an on-site AI box watch the store and forecourt, rank each event by priority and send it to the store manager, the owner or a licensed monitoring centre.",
+        "desc": "An AI camera platform for multi-site service-station networks. Cameras and an on-site AI box watch the store and forecourt, rank each event by priority and send it to the store manager, the owner or a licensed monitoring centre, with evidence kept in Australia.",
         "highlights": [
           [
             "Staff duress alerts",
@@ -1281,47 +1870,59 @@ window.FD = (() => {
         "page": {
           "salesNote": "BigBrother is set up for each site with its cameras and on-site AI box, so the Formee team prices it with you after a short demo.",
           "journey": {
-            "type": "flow",
+            "type": "zones",
             "title": "From camera to the right person.",
-            "steps": [
-              [
-                "See and hear",
-                "Cameras and the on-site AI box analyse video in the store, so footage stays on site.",
-                [
-                  "Live cameras",
-                  "Health"
+            "text": "Video is analysed in the store. Only events and short clips leave the site, and each one reaches the person who should act.",
+            "links": [
+              "Events and short clips only",
+              "Sent by priority"
+            ],
+            "zones": [
+              {
+                "t": "In the store",
+                "sub": "Cameras, on-site AI box and recorder",
+                "icon": "store",
+                "steps": [
+                  [
+                    "See and hear",
+                    "Cameras and the on-site AI box analyse video in the store."
+                  ],
+                  [
+                    "Detect",
+                    "Only the features you switch on raise events."
+                  ]
                 ]
-              ],
-              [
-                "Detect",
-                "Only the features you switch on raise events.",
-                [
-                  "Features"
+              },
+              {
+                "t": "Cloud in Australia",
+                "sub": "Rules, incidents and evidence",
+                "icon": "cloud",
+                "steps": [
+                  [
+                    "Rank",
+                    "Each event is scored from P1 to P4, and related events join one incident."
+                  ],
+                  [
+                    "Keep",
+                    "Snapshots and clips are saved, and locked under legal hold when needed."
+                  ]
                 ]
-              ],
-              [
-                "Rank",
-                "Rules score each event from P1 to P4 and group related events into one incident.",
-                [
-                  "Alerts and escalations"
+              },
+              {
+                "t": "People",
+                "sub": "Store, area, owner and monitoring centre",
+                "icon": "users",
+                "steps": [
+                  [
+                    "Act",
+                    "The right person is alerted, and alerts move up if nobody responds."
+                  ],
+                  [
+                    "Review",
+                    "Timelines, playback and summaries across every site."
+                  ]
                 ]
-              ],
-              [
-                "Act",
-                "The right person is alerted, and snapshots are saved under legal hold.",
-                [
-                  "Incidents",
-                  "Saved evidence"
-                ]
-              ],
-              [
-                "Review",
-                "Timelines, playback and summaries across every site.",
-                [
-                  "Timeline",
-                  "Analytics"
-                ]
-              ]
+              }
             ]
           },
           "features": [
@@ -1333,7 +1934,8 @@ window.FD = (() => {
                 "Automatic escalation when an alert is not acknowledged",
                 "It never dials emergency services on its own"
               ],
-              "visual": "shot:assets/shots/bigbrother-incidents.png"
+              "visual": "scene:bsLadder",
+              "still": true
             },
             {
               "title": "Incident timeline and evidence",
@@ -1343,7 +1945,8 @@ window.FD = (() => {
                 "Frame-by-frame playback",
                 "Legal hold, with every view logged"
               ],
-              "visual": "shot:assets/shots/bigbrother-timeline.png"
+              "visual": "scene:bsFilm",
+              "still": true
             },
             {
               "title": "Switch features on per site",
@@ -1353,7 +1956,8 @@ window.FD = (() => {
                 "A warning when one feature depends on another",
                 "Every change saved to the audit log"
               ],
-              "visual": "shot:assets/shots/bigbrother-features.png"
+              "visual": "scene:bsMatrix",
+              "still": true
             },
             {
               "title": "Forecourt and vehicle watch",
@@ -1363,31 +1967,33 @@ window.FD = (() => {
                 "A watchlist where every entry expires",
                 "Plate searches are logged"
               ],
-              "visual": "shot:assets/shots/bigbrother-watchlist.png"
+              "visual": "scene:bsPlan",
+              "still": true
             }
           ],
           "ai": {
+            "type": "minis",
             "title": "Detection that runs on site.",
             "items": [
               [
-                "bot",
                 "Detection on site",
-                "Video is analysed on the site box, so detection keeps running if the internet drops."
+                "Video is analysed on the site box, so detection keeps running if the internet drops.",
+                "bsMiniOffline"
               ],
               [
-                "megaphone",
                 "Code-word listening",
-                "A secret staff phrase raises a silent alert, without the audio being kept."
+                "A secret staff phrase raises a silent alert, without the audio being kept.",
+                "bsMiniVoice"
               ],
               [
-                "radar",
                 "Blind-spot map",
-                "See what each camera covers, and get a warning when a key area goes unwatched."
+                "See what each camera covers, and get a warning when a key area goes unwatched.",
+                "bsMiniCover"
               ],
               [
-                "file-text",
                 "Daily summary",
-                "Each morning, yesterday’s incidents across every site in one email."
+                "Each morning, yesterday’s incidents across every site in one email.",
+                "bsMiniDaily"
               ]
             ]
           },
@@ -1405,8 +2011,7 @@ window.FD = (() => {
                 "users",
                 "Store and area managers",
                 "Alerts on the phone for the issues their sites need to act on.",
-                "Photo: night shift at the counter",
-                "assets/industries/security.jpg"
+                "Photo: night shift at the counter"
               ],
               [
                 "headset",
@@ -1427,7 +2032,7 @@ window.FD = (() => {
             ],
             [
               "Where is footage kept?",
-              "On the recorder at each site. Only events and short clips go to the cloud, and clips are deleted after a set time unless they are on legal hold."
+              "On the recorder at each site and in Microsoft Azure Australia regions. Only events and short clips go to the cloud, and clips are deleted after a set time unless they are on legal hold."
             ],
             [
               "Can it listen for a code word?",
@@ -1448,22 +2053,23 @@ window.FD = (() => {
             "faq"
           ],
           "principles": {
+            "type": "rules",
             "title": "Rules BigBrother always keeps.",
             "items": [
               [
                 "shield",
-                "No face recognition",
+                "No face recognition.",
                 "Detections use movement and appearance, never identity."
               ],
               [
                 "headset",
-                "People call the police",
-                "A licensed monitoring centre checks P1 events and makes the call."
+                "No automatic police calls.",
+                "A licensed monitoring centre checks P1 events, and a person makes the call."
               ],
               [
                 "lock",
-                "Footage stays on site",
-                "Only events and short clips leave the store, and evidence is locked when needed."
+                "Full footage stays in the store.",
+                "Only events and short clips go to the cloud, and evidence is locked when needed."
               ]
             ]
           }
@@ -1667,19 +2273,162 @@ window.FD = (() => {
             "date": "2026-11-28",
             "reason": "Fewer \"people decide\" titles (user 11/28)",
             "page.ai.title": "AI on site, people in charge."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "heroShot": "assets/shots/bigbrother-overview.png",
+            "page.features.0.visual": "shot:assets/shots/bigbrother-incidents.png",
+            "page.features.1.visual": "shot:assets/shots/bigbrother-timeline.png",
+            "page.features.2.visual": "shot:assets/shots/bigbrother-features.png",
+            "page.features.3.visual": "shot:assets/shots/bigbrother-watchlist.png",
+            "desc": "An AI camera platform for multi-site service-station networks. Cameras and an on-site AI box watch the store and forecourt, rank each event by priority and send it to the store manager, the owner or a licensed monitoring centre.",
+            "page.faq.2.1": "On the recorder at each site. Only events and short clips go to the cloud, and clips are deleted after a set time unless they are on legal hold."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "BigBrother page reworked like LMS/SMS/Lumina (user 11/30): zones journey, new still feature visuals, mini-visual bento, typographic rules, photo placeholders.",
+            "page.journey": {
+              "type": "flow",
+              "title": "From camera to the right person.",
+              "steps": [
+                [
+                  "See and hear",
+                  "Cameras and the on-site AI box analyse video in the store, so footage stays on site.",
+                  [
+                    "Live cameras",
+                    "Health"
+                  ]
+                ],
+                [
+                  "Detect",
+                  "Only the features you switch on raise events.",
+                  [
+                    "Features"
+                  ]
+                ],
+                [
+                  "Rank",
+                  "Rules score each event from P1 to P4 and group related events into one incident.",
+                  [
+                    "Alerts and escalations"
+                  ]
+                ],
+                [
+                  "Act",
+                  "The right person is alerted, and snapshots are saved under legal hold.",
+                  [
+                    "Incidents",
+                    "Saved evidence"
+                  ]
+                ],
+                [
+                  "Review",
+                  "Timelines, playback and summaries across every site.",
+                  [
+                    "Timeline",
+                    "Analytics"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "Detection that runs on site.",
+              "items": [
+                [
+                  "bot",
+                  "Detection on site",
+                  "Video is analysed on the site box, so detection keeps running if the internet drops."
+                ],
+                [
+                  "megaphone",
+                  "Code-word listening",
+                  "A secret staff phrase raises a silent alert, without the audio being kept."
+                ],
+                [
+                  "radar",
+                  "Blind-spot map",
+                  "See what each camera covers, and get a warning when a key area goes unwatched."
+                ],
+                [
+                  "file-text",
+                  "Daily summary",
+                  "Each morning, yesterday’s incidents across every site in one email."
+                ]
+              ]
+            },
+            "page.extra": {
+              "title": "Built for service-station networks.",
+              "text": "One platform, from the forecourt to head office.",
+              "items": [
+                [
+                  "building-2",
+                  "Owners and directors",
+                  "One view of risk across the network, and the features each site runs.",
+                  "Photo: owner at a dashboard"
+                ],
+                [
+                  "users",
+                  "Store and area managers",
+                  "Alerts on the phone for the issues their sites need to act on.",
+                  "Photo: night shift at the counter"
+                ],
+                [
+                  "headset",
+                  "Monitoring centres",
+                  "Verified P1 events with live context, ready for a call to police.",
+                  "Photo: monitoring centre"
+                ]
+              ]
+            },
+            "page.principles": {
+              "title": "Rules BigBrother always keeps.",
+              "items": [
+                [
+                  "shield",
+                  "No face recognition",
+                  "Detections use movement and appearance, never identity."
+                ],
+                [
+                  "headset",
+                  "People call the police",
+                  "A licensed monitoring centre checks P1 events and makes the call."
+                ],
+                [
+                  "lock",
+                  "Footage stays on site",
+                  "Only events and short clips leave the store, and evidence is locked when needed."
+                ]
+              ]
+            },
+            "page.order": [
+              "journey",
+              "features",
+              "principles",
+              "ai",
+              "extra",
+              "pricing",
+              "faq"
+            ],
+            "page.features.visuals": [
+              "scene:bsRoute",
+              "scene:bsIncident",
+              "scene:bsSwitch",
+              "scene:bsForecourt"
+            ]
           }
         ],
-        "pricing": "contact",
-        "heroShot": "assets/shots/bigbrother-overview.png"
+        "pricing": "contact"
       },
       {
         "slug": "security-watchdog",
+        "rowScene": "wdGateRow",
         "heroVisual": true,
-        "name": "Security Watchdog",
-        "short": "Security Watchdog",
+        "name": "Watchdog",
+        "short": "Watchdog",
         "scene": "wdHero",
         "summary": "Oversight for the AI agents running your business.",
-        "desc": "Your AI agents are fast. Security Watchdog keeps them in check: it routes their model and tool calls through one checkpoint, holds anything that touches money, staff records or personal data, and alerts the right person to decide.",
+        "desc": "Your AI agents are fast. Watchdog keeps them in check: it routes their model and tool calls through one checkpoint, holds anything that touches money, staff records or personal data, and alerts the right person to decide.",
         "highlights": [
           [
             "Hold before it happens",
@@ -1699,47 +2448,53 @@ window.FD = (() => {
         ],
         "page": {
           "journey": {
-            "type": "flow",
+            "type": "modes",
             "title": "From set-up to a morning report.",
-            "steps": [
-              [
-                "Pick your software",
-                "Choose an industry template and tick the software and devices your agents use.",
-                [
-                  "Set up"
+            "text": "Nothing is blocked on day one. Watchdog records first, and holds risky actions only once you switch a rule on.",
+            "switchAt": 2,
+            "switchLabel": "Switch on when ready",
+            "segments": [
+              {
+                "t": "Set up",
+                "sub": "Once",
+                "tone": "base",
+                "steps": [
+                  [
+                    "Pick your software",
+                    "Choose an industry template and tick the software and devices your agents use."
+                  ],
+                  [
+                    "Set what agents may do",
+                    "For each agent: what is allowed, what needs approval and what it must never do."
+                  ]
                 ]
-              ],
-              [
-                "Set what agents may do",
-                "For each agent, list what is allowed, what needs approval and what it must never do.",
-                [
-                  "Agents",
-                  "Severity rules"
+              },
+              {
+                "t": "Shadow mode",
+                "sub": "Records only",
+                "tone": "shadow",
+                "steps": [
+                  [
+                    "Watch quietly first",
+                    "New rules only record, and learn what normal looks like."
+                  ]
                 ]
-              ],
-              [
-                "Watch quietly first",
-                "New rules start in shadow mode, which records activity and learns what normal looks like.",
-                [
-                  "Watchdogs"
+              },
+              {
+                "t": "Enforce mode",
+                "sub": "Holds risky actions",
+                "tone": "live",
+                "steps": [
+                  [
+                    "Hold and alert",
+                    "An agent outside its checklist is paused, and the right person is told."
+                  ],
+                  [
+                    "Review every morning",
+                    "A daily report, and a record that cannot be quietly edited."
+                  ]
                 ]
-              ],
-              [
-                "Hold and alert",
-                "When an agent steps outside its checklist, it is paused and the right person is told.",
-                [
-                  "Approvals",
-                  "Alert people"
-                ]
-              ],
-              [
-                "Review every morning",
-                "A daily report sums up what your agents did, with a record that cannot be quietly edited.",
-                [
-                  "Daily reports",
-                  "Audit log"
-                ]
-              ]
+              }
             ]
           },
           "features": [
@@ -1751,7 +2506,8 @@ window.FD = (() => {
                 "Limits on spending and exports",
                 "Every change versioned and logged"
               ],
-              "visual": "scene:wdChecklist"
+              "visual": "scene:wdRules",
+              "still": true
             },
             {
               "title": "Approvals and a kill switch",
@@ -1761,7 +2517,8 @@ window.FD = (() => {
                 "Kill revokes all of an agent’s access",
                 "Pause every agent in one click"
               ],
-              "visual": "scene:wdApprove"
+              "visual": "scene:wdHold",
+              "still": true
             },
             {
               "title": "Alerts that move up the chain",
@@ -1771,7 +2528,8 @@ window.FD = (() => {
                 "Escalation timers for each level",
                 "Critical alerts ignore quiet hours"
               ],
-              "visual": "scene:wdEscalate"
+              "visual": "scene:wdLadder",
+              "still": true
             },
             {
               "title": "Daily report and audit log",
@@ -1781,31 +2539,33 @@ window.FD = (() => {
                 "A chained audit log you can verify",
                 "Export to CSV for your auditors"
               ],
-              "visual": "scene:wdReport"
+              "visual": "scene:wdChain",
+              "still": true
             }
           ],
           "ai": {
+            "type": "minis",
             "title": "Checks that run before agents act.",
             "items": [
               [
-                "bot",
                 "One checkpoint",
-                "Every model call and tool call passes through one place before it goes ahead."
+                "Every model call and tool call passes through one place before it goes ahead.",
+                "wdMiniGate"
               ],
               [
-                "lock",
                 "Personal data masked",
-                "Names, phone numbers and ID numbers are masked in alerts and evidence."
+                "Names, phone numbers and ID numbers are masked in alerts and evidence.",
+                "wdMiniMask"
               ],
               [
-                "radar",
                 "Learns what is normal",
-                "Shadow mode builds a baseline before anything is blocked."
+                "Shadow mode builds a baseline before anything is blocked.",
+                "wdMiniBase"
               ],
               [
-                "scale",
                 "A second opinion",
-                "An optional AI reviewer can flag unclear cases for a person, but never clear them."
+                "An optional AI reviewer can flag unclear cases for a person, but never clear them.",
+                "wdMiniReview"
               ]
             ]
           },
@@ -1835,7 +2595,7 @@ window.FD = (() => {
           },
           "faq": [
             [
-              "What does Security Watchdog watch?",
+              "What does Watchdog watch?",
               "AI agents that call models or tools through its checkpoint, plus activity reported by the systems you connect, such as accounting and HR software."
             ],
             [
@@ -1847,25 +2607,29 @@ window.FD = (() => {
               "No. New rules start in shadow mode, which only records, until you switch them on."
             ],
             [
-              "What happens if Security Watchdog itself goes down?",
+              "What happens if Watchdog itself goes down?",
               "High-risk agents are paused rather than left running unwatched."
             ],
             [
               "Does a person stay in charge?",
               "Yes. An optional AI reviewer can only flag cases for a person. Approving, resuming or killing an agent is always a human decision."
+            ],
+            [
+              "Which systems does it connect to?",
+              "Accounting software, HR systems, Microsoft 365 and endpoint tools connect directly. Other systems connect through the event API."
             ]
           ],
           "order": [
-            "features",
             "statement",
             "journey",
+            "features",
             "ai",
             "extra",
             "pricing",
             "faq"
           ],
           "statement": {
-            "title": "Every agent action, checked and on the record.",
+            "title": "Risky agent actions, held and on the record.",
             "items": [
               [
                 "shield-alert",
@@ -2085,11 +2849,110 @@ window.FD = (() => {
                 ]
               ]
             }
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "name": "Security Watchdog",
+            "short": "Security Watchdog",
+            "desc": "Your AI agents are fast. Security Watchdog keeps them in check: it routes their model and tool calls through one checkpoint, holds anything that touches money, staff records or personal data, and alerts the right person to decide.",
+            "page.faq.0.0": "What does Security Watchdog watch?",
+            "page.faq.3.0": "What happens if Security Watchdog itself goes down?",
+            "page.statement.title": "Every agent action, checked and on the record."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Watchdog page reworked like the other tool pages (user 11/30): shadow/enforce mode track, new still feature visuals, mini-visual AI cards.",
+            "page.journey": {
+              "type": "flow",
+              "title": "From set-up to a morning report.",
+              "steps": [
+                [
+                  "Pick your software",
+                  "Choose an industry template and tick the software and devices your agents use.",
+                  [
+                    "Set up"
+                  ]
+                ],
+                [
+                  "Set what agents may do",
+                  "For each agent, list what is allowed, what needs approval and what it must never do.",
+                  [
+                    "Agents",
+                    "Severity rules"
+                  ]
+                ],
+                [
+                  "Watch quietly first",
+                  "New rules start in shadow mode, which records activity and learns what normal looks like.",
+                  [
+                    "Watchdogs"
+                  ]
+                ],
+                [
+                  "Hold and alert",
+                  "When an agent steps outside its checklist, it is paused and the right person is told.",
+                  [
+                    "Approvals",
+                    "Alert people"
+                  ]
+                ],
+                [
+                  "Review every morning",
+                  "A daily report sums up what your agents did, with a record that cannot be quietly edited.",
+                  [
+                    "Daily reports",
+                    "Audit log"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "Checks that run before agents act.",
+              "items": [
+                [
+                  "bot",
+                  "One checkpoint",
+                  "Every model call and tool call passes through one place before it goes ahead."
+                ],
+                [
+                  "lock",
+                  "Personal data masked",
+                  "Names, phone numbers and ID numbers are masked in alerts and evidence."
+                ],
+                [
+                  "radar",
+                  "Learns what is normal",
+                  "Shadow mode builds a baseline before anything is blocked."
+                ],
+                [
+                  "scale",
+                  "A second opinion",
+                  "An optional AI reviewer can flag unclear cases for a person, but never clear them."
+                ]
+              ]
+            },
+            "page.order": [
+              "features",
+              "statement",
+              "journey",
+              "ai",
+              "extra",
+              "pricing",
+              "faq"
+            ],
+            "page.features.visuals": [
+              "scene:wdChecklist",
+              "scene:wdApprove",
+              "scene:wdEscalate",
+              "scene:wdReport"
+            ]
           }
         ]
       },
       {
         "slug": "aegis",
+        "rowScene": "agPatrol",
         "name": "Aegis",
         "short": "Aegis",
         "scene": "agHero",
@@ -2366,6 +3229,11 @@ window.FD = (() => {
         "reason": "Industry copy updated after adding Aegis (docs/all-products-summary.md).",
         "tagline": "Camera safety and AI agent oversight.",
         "desc": "AI camera safety for service stations with BigBrother, and oversight for your AI agents with Security Watchdog."
+      },
+      {
+        "date": "2026-11-30",
+        "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+        "desc": "AI camera safety for service stations with BigBrother, robot guards watched by people with Aegis, and oversight for the AI agents running your business with Security Watchdog."
       }
     ]
   },
@@ -2419,6 +3287,19 @@ window.FD = (() => {
                 "Designed around the way childcare centres work."
               ]
             ]
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "page.order": [
+              "statement",
+              "features",
+              "journey",
+              "principles",
+              "extra",
+              "pricing",
+              "faq"
+            ]
           }
         ],
         "heroVisual": true,
@@ -2427,6 +3308,7 @@ window.FD = (() => {
           "order": [
             "statement",
             "features",
+            "ai",
             "journey",
             "principles",
             "extra",
@@ -2608,7 +3490,32 @@ window.FD = (() => {
               "What happens to photos and video?",
               "Camera and audio are processed on site and not kept by default. A privacy impact assessment comes before any trial."
             ]
-          ]
+          ],
+          "ai": {
+            "title": "AI that stays in your team's hands.",
+            "items": [
+              [
+                "bot",
+                "Task helper",
+                "Runs approved support routines on your timetable."
+              ],
+              [
+                "list-checks",
+                "Feedback loop",
+                "Staff mark actions right or wrong, and changes need two approvals."
+              ],
+              [
+                "file-text",
+                "Daily report",
+                "A short summary for the lead educator each day."
+              ],
+              [
+                "rotate-ccw",
+                "One-step rollback",
+                "Any update can be undone straight away."
+              ]
+            ]
+          }
         }
       }
     ],
@@ -2647,7 +3554,7 @@ window.FD = (() => {
           ],
           [
             "Private by design",
-            "No cameras in bedrooms or bathrooms. Faces and bodies are blurred on site, and video never leaves the building.",
+            "No cameras in bedrooms or bathrooms. Faces and bodies are blurred on site, and the system is designed so raw video stays in the building.",
             "lock"
           ],
           [
@@ -2718,6 +3625,16 @@ window.FD = (() => {
             "date": "2026-11-28",
             "reason": "Fewer \"people decide\" lines (user 11/28)",
             "page.features.2.title": "AI suggests, staff decide"
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "highlights.1.1": "No cameras in bedrooms or bathrooms. Faces and bodies are blurred on site, and video never leaves the building.",
+            "page.faq.3.1": "No. Raw video never leaves the building. Only short event messages, such as a possible fall in the lounge, are sent.",
+            "page.features.0.points.2": "Only short event messages leave the site, never video",
+            "page.statement.text": "Consent, privacy, oversight and an audit trail are locked on and can never be switched off.",
+            "page.journey.steps.4.1": "Every AI action and every staff decision is written to a record that cannot be secretly changed.",
+            "page.features.1.points.2": "Withdraw at any time, and related AI processing stops within about a minute"
           }
         ],
         "page": {
@@ -2756,7 +3673,7 @@ window.FD = (() => {
               ],
               [
                 "Everything recorded",
-                "Every AI action and every staff decision is written to a record that cannot be secretly changed.",
+                "Every AI action and every staff decision is written to a record that shows any change.",
                 [
                   "Audit trail",
                   "Rights dashboard"
@@ -2771,7 +3688,7 @@ window.FD = (() => {
               "points": [
                 "Possible falls, calls for help and wandering in shared areas",
                 "Faces and bodies blurred on the device before anything else happens",
-                "Only short event messages leave the site, never video"
+                "Designed so only short event messages leave the site, not video"
               ],
               "visual": "scene:hrsAlert"
             },
@@ -2781,7 +3698,7 @@ window.FD = (() => {
               "points": [
                 "Yes or no for each purpose, recorded with the date",
                 "Guardians and substitute decision-makers can decide, and the record shows who did",
-                "Withdraw at any time, and related AI processing stops within about a minute"
+                "Withdraw at any time, and related AI processing stops quickly"
               ],
               "visual": "scene:hrsConsent"
             },
@@ -2871,7 +3788,7 @@ window.FD = (() => {
             ],
             [
               "Does any video go to the cloud?",
-              "No. Raw video never leaves the building. Only short event messages, such as a possible fall in the lounge, are sent."
+              "No. It is designed so raw video stays on site and only short event messages, such as a possible fall in the lounge, are sent."
             ],
             [
               "Does it work for hospitals and dental clinics too?",
@@ -2889,7 +3806,7 @@ window.FD = (() => {
           ],
           "statement": {
             "title": "Four protections, always on.",
-            "text": "Consent, privacy, oversight and an audit trail are locked on and can never be switched off.",
+            "text": "Consent, privacy, oversight and an audit trail are locked on and cannot be turned off in settings.",
             "items": [
               [
                 "hand-heart",
@@ -3004,6 +3921,11 @@ window.FD = (() => {
             "reason": "Rebuilt from the CEO Property, BlueGen and Childcare builds (docs/all-products-summary.md).",
             "scene": "plotara",
             "desc": "Research any property, see what it may be worth and what it costs to own, then compare loans and get quotes from trades."
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "page.extra.text": "Buyers and owners use it free of fees to the professionals they choose."
           }
         ],
         "heroVisual": true,
@@ -3131,7 +4053,7 @@ window.FD = (() => {
           },
           "extra": {
             "title": "Built for everyone in the deal.",
-            "text": "Buyers and owners use it free of fees to the professionals they choose.",
+            "text": "Buyers and owners subscribe. Agents, trades, lenders and insurers join to serve them.",
             "items": [
               [
                 "users",
@@ -3573,7 +4495,7 @@ window.FD = (() => {
           ],
           "salesNote": "Sportsman is installed at each venue with its cameras, field stations and sideline humanoids, so the Formee team plans and prices it with you.",
           "statement": {
-            "title": "Six zones, one view of every player.",
+            "title": "Extra eyes on every zone of the field.",
             "items": [
               [
                 "map-pin",
@@ -3666,7 +4588,7 @@ window.FD = (() => {
               "points": [
                 "Staged alert levels",
                 "Every reading shows how confident it is",
-                "Only a medic can remove a player"
+                "A player comes off only after medical sign-off"
               ],
               "visual": "scene:spMedical"
             },
@@ -3698,6 +4620,16 @@ window.FD = (() => {
                 "lock",
                 "Wearables are optional",
                 "Players never have to wear a device, and consent comes first."
+              ],
+              [
+                "lock",
+                "Faces blurred by default",
+                "Children's faces are blurred unless families have agreed."
+              ],
+              [
+                "users",
+                "A checked coach in charge",
+                "A checked coach is always in charge of junior groups."
               ]
             ]
           },
@@ -3717,7 +4649,7 @@ window.FD = (() => {
               [
                 "radar",
                 "Contactless checks",
-                "Heat and breathing checks when a player is still."
+                "Radar and thermal screening when a player is still."
               ],
               [
                 "scale",
@@ -3799,6 +4731,13 @@ window.FD = (() => {
                 ]
               ]
             }
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "page.statement.title": "Six zones, one view of every player.",
+            "page.features.2.points.2": "Only a medic can remove a player",
+            "page.ai.items.2.2": "Heat and breathing checks when a player is still."
           }
         ]
       }
@@ -3825,6 +4764,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "bluegen",
+        "rowScene": "bgFlow",
         "heroVisual": true,
         "name": "BlueGen",
         "short": "BlueGen",
@@ -3864,13 +4804,13 @@ window.FD = (() => {
                 []
               ],
               [
-                "Enrich",
-                "AI fills in missing details from what is already on each record.",
+                "Score",
+                "Rules and AI checks flag missing or inconsistent records and give each a quality score.",
                 []
               ],
               [
                 "Target",
-                "Save an audience for each campaign and get a ranked batch every day.",
+                "Save an audience for each client and get a ranked batch every day, never the same lead twice.",
                 []
               ],
               [
@@ -3887,7 +4827,7 @@ window.FD = (() => {
               "points": [
                 "Names, phone numbers and addresses put into one format",
                 "Duplicates merged, never overwritten",
-                "Do-not-contact and suppression lists applied on import"
+                "Your opt-out and suppression lists applied on import"
               ],
               "visual": "scene:bgImport"
             },
@@ -3903,7 +4843,7 @@ window.FD = (() => {
             },
             {
               "title": "A targeted batch every day",
-              "text": "Save an audience for each campaign and BlueGen delivers the best-matched leads every morning.",
+              "text": "Save an audience for each client and BlueGen delivers the best-matched leads every morning.",
               "points": [
                 "Filters by industry, area and the details that matter to you",
                 "Leads ranked by a quality score",
@@ -3948,7 +4888,7 @@ window.FD = (() => {
             ]
           },
           "extra": {
-            "title": "Built for five industries.",
+            "title": "Built for the industries BlueGen serves.",
             "text": "Audiences shaped for the industries BlueGen serves, including childcare, aged care, retail, health and education.",
             "items": [
               [
@@ -3993,7 +4933,7 @@ window.FD = (() => {
             ],
             [
               "Who is responsible for consent?",
-              "You import the lawful basis and channel consent with each record. BlueGen blocks outreach when they are missing."
+              "You import the lawful basis and channel consent with each record. BlueGen blocks outreach when they are missing, but it cannot confirm how they were collected."
             ]
           ],
           "order": [
@@ -4017,11 +4957,6 @@ window.FD = (() => {
                 "shield-check",
                 "No message without approval",
                 "A second person approves every message, and opt-outs are checked again at send time."
-              ],
-              [
-                "lock",
-                "No sensitive targeting",
-                "Audiences are never built from health, cultural background or social media likes."
               ]
             ]
           }
@@ -4049,11 +4984,28 @@ window.FD = (() => {
                 "shield-check"
               ]
             ]
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "page.principles.items.2": [
+              "lock",
+              "No sensitive targeting",
+              "Audiences are never built from health, cultural background or social media likes."
+            ],
+            "page.features.0.points.2": "Do-not-contact and suppression lists applied on import",
+            "page.faq.4.1": "You import the lawful basis and channel consent with each record. BlueGen blocks outreach when they are missing.",
+            "page.journey.steps.2.0": "Enrich",
+            "page.journey.steps.2.1": "AI fills in missing details from what is already on each record.",
+            "page.journey.steps.3.1": "Save an audience for each campaign and get a ranked batch every day.",
+            "page.features.2.text": "Save an audience for each campaign and BlueGen delivers the best-matched leads every morning.",
+            "page.extra.title": "Built for five industries."
           }
         ]
       },
       {
         "slug": "pulse",
+        "rowScene": "puStudio",
         "name": "Pulse",
         "short": "Pulse",
         "scene": "pulse",
@@ -4068,9 +5020,16 @@ window.FD = (() => {
           ],
           [
             "Plan and publish",
-            "Schedule posts to every channel from one place.",
+            "Plan and schedule posts from one place.",
             "calendar-clock"
           ]
+        ],
+        "archived": [
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "highlights.1.1": "Schedule posts to every channel from one place."
+          }
         ]
       }
     ],
@@ -4265,12 +5224,12 @@ window.FD = (() => {
 };
   const FAQ = [
     ['What is Formee?', 'Formee offers {tools} AI tools across 8 industries: HR, Education, Security, Childcare, Health, Real Estate, Sports, and Sales and Marketing. Every tool sits on one secure platform.'],
-    ['How do I try a tool?', 'Every tool starts with a 14-day free trial. For questions, use Contact us and the Formee team will get back to you.'],
+    ['How do I try a tool?', 'Software tools start with a 14-day free trial. Robot and on-site services, such as BigBrother, Aegis, Childcare Humanoid Robotics and Sportsman, start with a demo. For questions, use Contact us and the Formee team will get back to you.'],
     ['Can I use more than one Formee tool?', 'Yes. All Formee tools share the same platform, so you can choose the tools that fit your industry and use them together.'],
     ['Where is my data hosted?', 'Formee runs on Microsoft Azure, with hosting options across multiple countries.'],
-    ['How does Formee handle privacy?', 'Privacy and compliance are built into every Formee tool from the start.'],
+    ['How does Formee handle privacy?', 'Every Formee tool is designed with privacy in mind from the start.'],
     ['How much does Formee cost?', 'Basic is US$29, Standard US$79 and Premium US$199 per tool per month, with 20% off on annual billing and 25% off industry bundles. Enterprise is arranged with sales.'],
-    ['Is there a free trial?', 'Yes. Every plan starts with a 14-day free trial. Basic and Standard need no card for the trial; Premium asks for a card and charges only when the trial ends.'],
+    ['Is there a free trial?', 'Yes. Software tools start with a 14-day free trial, and robot and on-site services start with a demo. Basic and Standard need no card for the trial; Premium asks for a card and charges only when the trial ends.'],
     ['Can I get my money back?', 'Yes. Your first payment is covered by a 30-day money-back guarantee.'],
     ['How do the tools connect?', 'One Formee account holds every tool you choose, on one invoice. You can add or remove tools from your account at any time.']
   ];

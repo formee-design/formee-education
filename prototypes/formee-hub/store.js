@@ -300,68 +300,8 @@
     });
   }
 
-  if ($('#toolExplore')) {
-    $('#toolExplore').innerHTML = `
-      <div class="tool-explore__nav" role="tablist" aria-label="Industries">${tilesInOrder.map((b, i) => `
-        <button class="tool-explore__ind${i ? '' : ' is-on'}" type="button" role="tab" aria-selected="${!i}" data-i="${i}" data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}">
-          <span class="tool-explore__ind-icon">${S.I(b.icon, 18)}</span>
-          <span class="tool-explore__ind-name">${b.name}</span>
-          <span class="tool-explore__ind-count">${b.products.length}</span>
-          <span class="tool-explore__bar"><i></i></span>
-        </button>`).join('')}
-      </div>
-      <div class="tool-explore__stage">${tilesInOrder.map((b, i) => `
-        <div class="tool-explore__panel${i ? '' : ' is-on'}" role="tabpanel" data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}"${i ? ' hidden' : ''}>
-          <span class="tool-explore__art" aria-hidden="true">${S.I(b.artIcon || b.icon, 220)}</span>
-          <div class="tool-explore__head">
-            <h3>${b.headline}</h3>
-            <p>${b.desc}</p>
-          </div>
-          <div class="tool-explore__list${b.products.length > 2 ? ' tool-explore__list--many' : ''}">${b.products.map((p, k) => `
-            <a class="tool-explore__tool" ${toolAttrs(p)} style="--k:${k}">
-              ${appIcon(p, b, 22)}
-              <span class="tool-explore__tool-text"><b>${p.name}${tag(p)}</b><small>${p.summary}</small></span>
-              <span class="tool-explore__go">${p.external ? EXT : ARROW}</span>
-            </a>`).join('')}
-          </div>
-        </div>`).join('')}
-      </div>`;
-    const inds = $$('#toolExplore .tool-explore__ind'), panels = $$('#toolExplore .tool-explore__panel');
-    let cur = 0;
-    const show = i => {
-      if (i === cur) return;
-      inds[cur].classList.remove('is-on'); inds[cur].setAttribute('aria-selected', false);
-      panels[cur].classList.remove('is-on'); panels[cur].hidden = true;
-      cur = i;
-      inds[cur].classList.add('is-on'); inds[cur].setAttribute('aria-selected', true);
-      panels[cur].hidden = false;
-      void panels[cur].offsetWidth;
-      panels[cur].classList.add('is-on');
-    };
-    // Scroll-driven: the pinned block steps through the industries as the page scrolls;
-    // the bar under the active industry fills with the scroll progress of that step.
-    // Clicking an industry scrolls to its step. Without room to pin (small screens) it falls back to click to switch.
-    const scroller = $('#toolExploreScroll');
-    const N = inds.length;
-    const pinned = () => getComputedStyle(scroller).getPropertyValue('--pinned').trim() === '1';
-    const span = () => scroller.offsetHeight - innerHeight;
-    const update = () => {
-      if (!pinned()) return;
-      const top = scroller.getBoundingClientRect().top;
-      const p = clamp(-top / Math.max(1, span()), 0, .9999);
-      const f = p * N, i = Math.floor(f);
-      show(i);
-      inds.forEach((b, k) => b.style.setProperty('--fill', k < i ? 1 : k === i ? (f - i).toFixed(3) : 0));
-    };
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    update();
-    inds.forEach((b, i) => b.addEventListener('click', () => {
-      if (!pinned()) return show(i);
-      const y = scroller.getBoundingClientRect().top + scrollY + span() * (i + .5) / N;
-      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-    }));
-  }
+  // Every tool, by industry: shared with the Products page (site.js initToolExplore, 2026-11-30)
+  S.initToolExplore();
 
   /* ---------- Pricing teaser, FAQ, closing call to action ---------- */
   $('#billingSlot').innerHTML = S.billingToggleHTML('billingToggle');

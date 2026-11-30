@@ -67,7 +67,7 @@ window.FSite = (() => {
 
       <div class="mega-menu mega-menu--rows" id="mega-industries">
         <div class="container">
-          <div class="mega-rows">${BUSINESSES.map((b, i) => `
+          <div class="mega-rows">${byOrder().map((b, i) => `
             <a class="mega-row mega-col" href="${URL_.industry(b.id)}" style="--i:${i}">
               <span class="mega-row__icon">${I(b.icon, 22)}</span>
               <span class="mega-row__text"><b>${b.name}</b><small>${b.tagline}</small></span>
@@ -82,9 +82,9 @@ window.FSite = (() => {
 
       <div class="mega-menu" id="mega-products">
         <div class="container">
-          <div class="mega-menu__grid">${BUSINESSES.map((b, i) => `
+          <div class="mega-menu__grid">${byOrder().map((b, i) => `
             <div class="mega-col" style="--i:${i}">
-              <a class="mega-cat mega-cat--row" href="${URL_.industry(b.id)}"><span class="mega-row__icon mega-row__icon--sm">${I(b.icon, 18)}</span><span class="mega-cat__name">${b.name}</span></a>
+              <span class="mega-cat mega-cat--label">${b.name}</span>
               <ul class="mega-list">${b.products.map(p => `<li><a href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}${tag(p)}</a></li>`).join('')}</ul>
             </div>`).join('')}
           </div>
@@ -121,7 +121,7 @@ window.FSite = (() => {
             <a href="#" aria-label="Facebook"><img src="assets/so-fb.svg" alt=""></a>
           </div>
         </div>
-        <div class="footer__col"><h5>Industries</h5>${BUSINESSES.map(b => `<a href="${URL_.industry(b.id)}">${b.name}</a>`).join('')}</div>
+        <div class="footer__col"><h5>Industries</h5>${byOrder().map(b => `<a href="${URL_.industry(b.id)}">${b.name}</a>`).join('')}</div>
         <div class="footer__col"><h5>Buy</h5><a href="${URL_.pricing}">Pricing</a><a href="${URL_.products}">All tools</a><a href="${URL_.pricing}">Start free</a></div>
         <div class="footer__col"><h5>Company</h5><a href="${URL_.home}#faq">FAQ</a><a href="${URL_.contact()}">Contact</a><a href="${URL_.terms}">Terms of Use</a><a href="${URL_.privacy}">Privacy</a></div>
         <div class="footer__bottom"><small>© 2026 Formee Holdings</small></div>
@@ -191,7 +191,7 @@ window.FSite = (() => {
 
   // Safe AI by design: three cards shared by home, industry and about pages
   const TRUST = [
-    ['Privacy and compliance by design', 'Privacy and compliance are built into every tool from the start.', 'shield-check'],
+    ['Privacy by design', 'Every Formee tool is designed with privacy in mind from the start.', 'shield-check'],
     ['Multi-country hosting', 'Hosting options across multiple countries, on Microsoft Azure.', 'globe'],
     ['Modern secure cloud', 'Every tool runs on a modern, secure cloud foundation.', 'cloud']
   ];
@@ -415,7 +415,7 @@ window.FSite = (() => {
   const TOOL_ICON = {
     'hr-module': 'id-card', 'crew-os': 'network',
     lms: 'book-open', sms: 'school', 'lumina-for-kids': 'lightbulb', grading: 'clipboard-check', 'course-design': 'pencil-ruler',
-    bigbrother: 'cctv', 'security-watchdog': 'radar',
+    bigbrother: 'cctv', 'security-watchdog': 'radar', aegis: 'shield',
     'childcare-humanoid-robotics': 'bot',
     'aged-care-platform': 'hand-heart', 'ai-human-rights-stack': 'scale',
     plotara: 'building-2', primeform: 'activity',
@@ -423,7 +423,77 @@ window.FSite = (() => {
   };
   const appIcon = (p, b, size = 24, cls = '') => `<span class="app-icon${cls ? ' ' + cls : ''}" style="--c1:${b.c1};--c2:${b.c2}">${I(TOOL_ICON[p.slug] || b.icon, size)}</span>`;
   const IND_ORDER = ['hr', 'sales-marketing', 'security', 'education', 'health', 'childcare', 'real-estate', 'sports'];
+  // Industries in the site order (2026-11-30): mega menus and footer follow the same order as the home explorer and the Industries page.
+  function byOrder() { return IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !IND_ORDER.includes(b.id))); }
 
-  return { TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
+  // Home 'Every tool, by industry' explorer, also the Products page (moved here from store.js on 2026-11-30)
+  function initToolExplore() {
+    if (!$('#toolExplore')) return;
+    const tilesInOrder = IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !IND_ORDER.includes(b.id)));
+    const toolAttrs = p => `href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}`;
+    $('#toolExplore').innerHTML = `
+      <div class="tool-explore__nav" role="tablist" aria-label="Industries">${tilesInOrder.map((b, i) => `
+        <button class="tool-explore__ind${i ? '' : ' is-on'}" type="button" role="tab" aria-selected="${!i}" data-i="${i}" data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}">
+          <span class="tool-explore__ind-icon">${I(b.icon, 18)}</span>
+          <span class="tool-explore__ind-name">${b.name}</span>
+          <span class="tool-explore__ind-count">${b.products.length}</span>
+          <span class="tool-explore__bar"><i></i></span>
+        </button>`).join('')}
+      </div>
+      <div class="tool-explore__stage">${tilesInOrder.map((b, i) => `
+        <div class="tool-explore__panel${i ? '' : ' is-on'}" role="tabpanel" data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}"${i ? ' hidden' : ''}>
+          <span class="tool-explore__art" aria-hidden="true">${I(b.artIcon || b.icon, 220)}</span>
+          <div class="tool-explore__head">
+            <h3>${b.headline}</h3>
+            <p>${b.desc}</p>
+          </div>
+          <div class="tool-explore__list${b.products.length > 2 ? ' tool-explore__list--many' : ''}">${b.products.map((p, k) => `
+            <a class="tool-explore__tool" ${toolAttrs(p)} style="--k:${k}">
+              ${appIcon(p, b, 22)}
+              <span class="tool-explore__tool-text"><b>${p.name}${tag(p)}</b><small>${p.summary}</small></span>
+              <span class="tool-explore__go">${p.external ? EXT : ARROW}</span>
+            </a>`).join('')}
+          </div>
+        </div>`).join('')}
+      </div>`;
+    const inds = $$('#toolExplore .tool-explore__ind'), panels = $$('#toolExplore .tool-explore__panel');
+    let cur = 0;
+    const show = i => {
+      if (i === cur) return;
+      inds[cur].classList.remove('is-on'); inds[cur].setAttribute('aria-selected', false);
+      panels[cur].classList.remove('is-on'); panels[cur].hidden = true;
+      cur = i;
+      inds[cur].classList.add('is-on'); inds[cur].setAttribute('aria-selected', true);
+      panels[cur].hidden = false;
+      void panels[cur].offsetWidth;
+      panels[cur].classList.add('is-on');
+    };
+    // Scroll-driven: the pinned block steps through the industries as the page scrolls;
+    // the bar under the active industry fills with the scroll progress of that step.
+    // Clicking an industry scrolls to its step. Without room to pin (small screens) it falls back to click to switch.
+    const scroller = $('#toolExploreScroll');
+    const N = inds.length;
+    const pinned = () => getComputedStyle(scroller).getPropertyValue('--pinned').trim() === '1';
+    const span = () => scroller.offsetHeight - innerHeight;
+    const update = () => {
+      if (!pinned()) return;
+      const top = scroller.getBoundingClientRect().top;
+      const p = clamp(-top / Math.max(1, span()), 0, .9999);
+      const f = p * N, i = Math.floor(f);
+      show(i);
+      inds.forEach((b, k) => b.style.setProperty('--fill', k < i ? 1 : k === i ? (f - i).toFixed(3) : 0));
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+    inds.forEach((b, i) => b.addEventListener('click', () => {
+      if (!pinned()) return show(i);
+      const y = scroller.getBoundingClientRect().top + scrollY + span() * (i + .5) / N;
+      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+  }
+
+
+  return { initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
     ctaBand, pageHero, heroActions, contactFormHTML, faqHTML, tiersHTML, billingToggleHTML, trustHTML, I };
 })();
