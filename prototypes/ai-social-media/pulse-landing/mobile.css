@@ -232,3 +232,5 @@ html.is-m .pricing-page .thumb{left:3px}
 /* Text to button 24, the same as the footnote to Compare all plans */
 html.is-m .row .copy .get-started{margin-top:0}
 html.is-m .row .copy h3+p,html.is-m .row .copy p{margin-bottom:24px}
+/* 12/01 phone logo 22 tall (78 x 22) instead of 26, so it sits lighter next to the 38 Get started button */
+html.is-m .nav-wordmark{width:78px;height:22px}
