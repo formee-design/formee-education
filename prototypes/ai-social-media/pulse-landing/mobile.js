@@ -1,0 +1,40 @@
+/* Mobile behaviour (12/01), Figma 390 section 17455:27566. Only acts below 768 on pages marked .m-ok. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const isM = () => document.documentElement.classList.contains('is-m');
+
+  /* Menu button opens a sheet under the nav with the links and Log in */
+  const btn = $('#mMenuBtn'), menu = $('#mMenu'), nav = $('#nav');
+  if (btn && menu) {
+    const set = open => {
+      nav.classList.toggle('m-open', open);
+      btn.setAttribute('aria-expanded', open);
+    };
+    btn.addEventListener('click', () => set(!nav.classList.contains('m-open')));
+    $$('a', menu).forEach(a => a.addEventListener('click', () => set(false)));
+  }
+
+  /* Home pricing: cards scroll sideways, Standard starts in the middle, DS Page Indicator (Count=4) below */
+  const plans = $('#plans');
+  if (!plans || $('.pricing-page')) return;
+  const cards = $$('.plan', plans);
+  const dots = document.createElement('div');
+  dots.className = 'm-dots';
+  dots.innerHTML = cards.map(() => '<i></i>').join('');
+  plans.after(dots);
+  const dotEls = $$('i', dots);
+  const current = () => {
+    const mid = plans.scrollLeft + plans.clientWidth / 2;
+    let best = 0, d = Infinity;
+    cards.forEach((c, i) => { const x = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (x < d) { d = x; best = i; } });
+    return best;
+  };
+  const paint = () => { const k = current(); dotEls.forEach((el, i) => el.classList.toggle('on', i === k)); };
+  const centre = i => { const c = cards[i]; plans.scrollLeft = c.offsetLeft + c.offsetWidth / 2 - plans.clientWidth / 2; };
+  dotEls.forEach((el, i) => el.addEventListener('click', () => plans.scrollTo({ left: cards[i].offsetLeft + cards[i].offsetWidth / 2 - plans.clientWidth / 2, behavior: 'smooth' })));
+  plans.addEventListener('scroll', paint, { passive: true });
+  const init = () => { if (!isM()) return; centre(cards.findIndex(c => c.classList.contains('best'))); paint(); };
+  requestAnimationFrame(() => requestAnimationFrame(init));
+  addEventListener('load', init);
+})();

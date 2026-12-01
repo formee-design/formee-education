@@ -9,14 +9,18 @@
   const cards = [...strip.querySelectorAll('.cf-card')];
   const N = cards.length;
   // Eight slots: the original six plus a smaller one on each side.
-  const SLOTS = [
+  // Mobile (12/01): one row of equal cards, the middle two centred on screen and the outer ones peeking (Figma 390).
+  const MOB = innerWidth < 768 && strip.closest('.m-ok');
+  const mw = 128, mh = 228, mg = 12, mc = innerWidth / 2;
+  const mx = k => Math.round(mc - mg / 2 - mw - (3 - k) * (mw + mg));
+  const SLOTS = MOB ? [0, 1, 2, 3, 4, 5, 6, 7].map(k => [k < 3 ? mx(k) : k === 3 ? mx(3) : Math.round(mc + mg / 2 + (k - 4) * (mw + mg)), 0, mw, mh]) : [
     [48, 152, 176, 313],
     [240, 130, 200, 356], [456, 109, 224, 398], [696, 80, 256, 455],
     [968, 80, 256, 455], [1240, 109, 224, 398], [1480, 130, 200, 356],
     [1696, 152, 176, 313],
   ];
-  const OUT_LEFT = [-140, 170, 156, 277];
-  const OUT_RIGHT = [1904, 170, 156, 277];
+  const OUT_LEFT = MOB ? [mx(0) - mw - mg, 0, mw, mh] : [-140, 170, 156, 277];
+  const OUT_RIGHT = MOB ? [Math.round(mc + mg / 2 + 4 * (mw + mg)), 0, mw, mh] : [1904, 170, 156, 277];
   const STEP_MS = 4500; // 11/23: slowed from 2000
   const DRAG_PX = 90, RESUME_MS = 3000;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

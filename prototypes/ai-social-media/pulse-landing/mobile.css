@@ -1,0 +1,172 @@
+/* Mobile layout (12/01) for index.html and pricing.html.
+   Source: Figma "390 모바일" section 17455:27566 (01 Home · 390 17455:27567, 02 Pricing · 390 17457:28424).
+   main.js / pages.js add html.is-m below 768 on pages marked #page.m-ok and stop the 1920 canvas zoom.
+   Rules: sides 20, sections 40 top and bottom, section titles 32/38, feature titles 28/34, body 16/24. */
+
+/* Desktop: mobile-only bits stay hidden */
+.m-menu-btn,.m-menu,.m-dots,.m-only,.p-feats li.see-all{display:none}
+.m-br{display:none}
+
+html.is-m .m-br{display:inline}
+html.is-m .m-only{display:inline}
+html.is-m .d-only{display:none}
+html.is-m #page{width:100%;overflow:clip}
+html.is-m .bg-wash{width:100%;height:640px}
+html.is-m .glow-a{left:auto;right:-120px;top:-80px;width:360px;height:240px}
+html.is-m .glow-b{left:-120px;top:120px;width:300px;height:200px}
+html.is-m h2,html.is-m h3{text-wrap:balance}
+
+/* Type */
+html.is-m .d4{font-size:36px;line-height:40px;letter-spacing:-.9px}
+html.is-m .d3{font-size:32px;line-height:38px;letter-spacing:-.8px}
+html.is-m .d2{font-size:28px;line-height:34px;letter-spacing:-.6px}
+html.is-m .d1,html.is-m .copy h3.d1{font-size:28px;line-height:34px;letter-spacing:-.6px}
+html.is-m .body18,html.is-m .body16,html.is-m .head p{font-size:16px;line-height:24px;max-width:none;width:auto}
+html.is-m .w720,html.is-m .w640{width:auto}
+
+/* Nav: wordmark, Get started (DS button default 38) and the menu icon */
+html.is-m .nav-wrap{width:100%;padding:0 20px}
+html.is-m .nav{height:64px}
+html.is-m .nav-left,html.is-m .nav-right{width:auto}
+html.is-m .nav-links,html.is-m .nav-right .btn.ghost{display:none}
+html.is-m .nav-right{gap:12px}
+html.is-m .nav-right .btn:not(.ghost){height:38px;padding:9px 14px;border-radius:8px;font-size:13px;line-height:20px;font-weight:600}
+html.is-m .m-menu-btn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin-right:-4px;color:var(--n700)}
+html.is-m .m-menu{display:flex;flex-direction:column;max-height:0;overflow:hidden;margin:0 -20px;padding:0 20px;background:#fff;transition:max-height .35s var(--ease),padding .35s var(--ease)}
+html.is-m .m-menu a{padding:12px 0;font-size:18px;line-height:28px;color:var(--n700);border-top:1px solid var(--n200)}
+html.is-m .nav-wrap.m-open{background:#fff;box-shadow:0 2px 16px rgba(16,24,40,.08)}
+html.is-m .nav-wrap.m-open .m-menu{max-height:360px;padding-bottom:12px}
+
+/* Hero: prompt box B (two lines of copy, no control icons, Brief doc hidden, controls and Generate on one row), chips under Try, left aligned */
+html.is-m .hero{padding:104px 20px 0;gap:32px}
+/* The split-word masks add a little width, so the 36px headline gets 12px more each side to keep "Your brand. Every post." on one line as in Figma */
+html.is-m .hero h1{margin:0 -12px}
+html.is-m .prompt-group{width:100%;align-items:stretch;gap:16px}
+html.is-m .prompt{width:100%;padding:18px;gap:20px}
+html.is-m .prompt-text{min-height:48px}
+html.is-m .controls{gap:6px}
+html.is-m .ctl{height:36px;padding:7px 10px;font-size:14px}
+html.is-m .ctl img,html.is-m .ctl .ratio{display:none}
+html.is-m .ctl:nth-child(4){display:none}
+html.is-m .btn.gen{height:36px;padding:8px 12px}
+html.is-m .suggest{flex-wrap:wrap;justify-content:flex-start;gap:8px;text-align:left}
+html.is-m .try{flex-basis:100%;margin-bottom:4px}
+
+/* Showcase strip and logos (logos: two rows 4 + 3 at 60%, no marquee) */
+html.is-m .made{padding-top:40px}
+html.is-m .strip{height:228px;overflow:visible}
+html.is-m .card img,html.is-m .card video{border-radius:10px}
+html.is-m .trust{height:auto;padding:48px 20px 40px;gap:20px}
+html.is-m .marquee{width:100%;-webkit-mask:none;mask:none;padding:0;margin:0}
+html.is-m .marquee-track{animation:none;width:auto;height:auto;flex-wrap:wrap;justify-content:center;gap:16px 24px;zoom:.6}
+html.is-m .marquee-track img:nth-child(n+8){display:none}
+html.is-m .marquee-track img:nth-child(-n+4){margin-bottom:4px}
+html.is-m .marquee-track{max-width:calc(350px / .6)}
+
+/* Stats 2 x 2 */
+html.is-m .stats{display:grid;grid-template-columns:1fr 1fr;row-gap:48px;padding:48px 20px}
+html.is-m .stat{border-left:0;padding:0;gap:8px}
+html.is-m .stat strong{font-size:40px;line-height:44px;letter-spacing:-1px}
+html.is-m .stat span{font-size:14px;line-height:20px}
+
+/* Demo */
+html.is-m .perf{padding:40px 20px;gap:32px}
+html.is-m .head{gap:16px}
+html.is-m .demo-stage,html.is-m .demo{width:100%;height:auto;aspect-ratio:1100/619}
+html.is-m .demo{border-radius:14px}
+
+/* Feature rows: copy on top, the 804 x 600 panel scaled to the column (--pz from main.js), no Get started buttons */
+html.is-m .features{padding:40px 20px;gap:48px}
+html.is-m .features .head{margin-bottom:0}
+html.is-m .row{flex-direction:column;align-items:stretch;height:auto;gap:24px}
+html.is-m .row .copy{order:-1;width:100%;gap:12px}
+html.is-m .copy small{font-size:16px;line-height:22px}
+html.is-m .copy h3+p{margin-top:4px}
+html.is-m .copy .get-started{display:none}
+html.is-m .panel{zoom:var(--pz,.4353);border-radius:32px}
+
+/* How to */
+html.is-m .how{flex-direction:column;gap:40px;padding:40px 20px}
+html.is-m .how-left{position:static;width:100%;gap:16px}
+html.is-m .how-left p{font-size:16px;line-height:24px}
+html.is-m .how-left .btn{margin-top:16px;height:48px;padding:0 24px;border-radius:10px;font-size:16px;line-height:24px}
+html.is-m .steps{width:100%}
+html.is-m .steps li{gap:20px}
+html.is-m .txt{padding:0 0 32px;gap:8px}
+html.is-m .txt h4{font-size:16px;line-height:24px}
+html.is-m .txt p{font-size:16px;line-height:24px}
+
+/* Pricing */
+html.is-m .pricing{padding:40px 20px;gap:32px}
+html.is-m .toggle{height:36px;padding:3px;border-radius:8px}
+html.is-m .toggle button{width:auto;height:30px;padding:0 12px;font-size:13px;line-height:20px;border-radius:6px}
+html.is-m .toggle button.on{font-weight:600}
+html.is-m .toggle button+button{width:auto}
+html.is-m .thumb{top:3px;left:3px;height:30px;border-radius:6px}
+html.is-m .save{height:auto;padding:3px 8px;font-size:11px;line-height:13px}
+html.is-m .plans{width:100%;flex-direction:column;gap:16px}
+html.is-m .plan{min-height:0;padding:20px;gap:16px}
+html.is-m .plan.in:hover{transform:none}
+html.is-m .p-desc{height:auto}
+html.is-m .p-price{height:auto}
+html.is-m .p-price strong{font-size:32px;line-height:38px}
+html.is-m .annual .p-price s{display:none}
+html.is-m .plan .btn{height:44px}
+html.is-m .p-feats{gap:8px;padding-top:4px}
+html.is-m .p-feats li.off,html.is-m .p-feats li.m-more{display:none}
+html.is-m .p-feats li.see-all{display:flex}
+html.is-m .see-all a{font-size:14px;line-height:24px;font-weight:600;color:var(--n900);text-decoration:underline;text-underline-offset:3px}
+html.is-m .foot{font-size:16px;line-height:24px;text-align:center}
+html.is-m .pricing .more{gap:24px}
+html.is-m .more .btn{height:48px;padding:0 24px;border-radius:10px;font-size:16px;line-height:24px}
+
+/* Home pricing only: cards scroll sideways, 290 wide, Standard in the middle, page indicator under them */
+html.is-m #page:not(.pricing-page) .plans{flex-direction:row;gap:12px;margin:0 -20px;width:calc(100% + 40px);padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.is-m #page:not(.pricing-page) .plans::-webkit-scrollbar{display:none}
+html.is-m #page:not(.pricing-page) .plan{flex:none;width:290px;scroll-snap-align:center}
+/* Side cards only peek in, so the scroll reveal would leave them hidden: show all cards as soon as the row is there */
+html.is-m #page:not(.pricing-page) .plan.r{opacity:1;transform:none}
+html.is-m #page:not(.pricing-page) .plan:first-child{margin-left:calc(50% - 145px)}
+html.is-m #page:not(.pricing-page) .plan:last-child{margin-right:calc(50% - 145px)}
+/* DS Controls / Page Indicator, Count=4 */
+html.is-m .m-dots{display:flex;gap:6px;align-items:center;padding:6px 8px;margin-top:-16px;border-radius:999px;background:rgba(15,23,41,.6)}
+html.is-m .m-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:background .25s}
+html.is-m .m-dots i.on{background:#fff}
+
+/* FAQ */
+html.is-m .faq{flex-direction:column;gap:32px;padding:40px 20px}
+html.is-m .faq-left{position:static;width:100%}
+html.is-m .faq-list{width:100%}
+html.is-m .q button{padding:20px 0;gap:16px;font-size:16px;line-height:24px}
+html.is-m .q button:hover{padding-left:0}
+html.is-m .q img{width:20px;height:20px}
+html.is-m .a p{padding-bottom:20px;font-size:16px;line-height:24px}
+
+/* Final CTA, image wall 300 */
+html.is-m .cta{padding:64px 20px 0}
+html.is-m .cta-head p{margin-top:16px;font-size:16px;line-height:24px}
+html.is-m .cta-btns{margin-top:32px}
+html.is-m .cta-btn{height:56px;padding:0 24px;font-size:18px;line-height:28px}
+html.is-m .wall{zoom:.62;height:484px;margin-top:64px;margin-left:calc((100vw / .62 - 2100px) / 2 - 20px / .62)}
+
+/* Footer */
+html.is-m .footer{flex-wrap:wrap;padding:40px 20px;gap:40px 0}
+html.is-m .f-brand{width:100%;padding-right:40px;gap:16px}
+html.is-m .f-col{flex:0 0 50%;gap:12px}
+html.is-m .f-bottom{margin-top:0}
+
+/* Pricing page: compare table scrolls sideways, credit cards stack */
+html.is-m .first{padding-top:104px!important}
+html.is-m .compare,html.is-m .credits{padding:40px 20px;gap:32px}
+html.is-m .ctable{align-self:stretch;max-width:none;width:auto;margin-right:-20px;border-radius:12px 0 0 12px;border-right:0;overflow-x:auto;scrollbar-width:none}
+html.is-m .ctable::-webkit-scrollbar{display:none}
+html.is-m .crow{grid-template-columns:150px repeat(4,120px);width:max-content}
+html.is-m .crow>div{padding:10px 12px;min-height:0;font-size:14px}
+html.is-m .crow.chead>div{padding:16px 12px}
+html.is-m .crow.chead .cp{font-size:20px}
+html.is-m .crow.chead .btn{height:32px;padding:0 8px;font-size:13px}
+html.is-m .ccards{width:100%;flex-direction:column;gap:16px}
+html.is-m .ccard{padding:20px}
+html.is-m .cta.short{padding:64px 20px}
+html.is-m .p-note{display:none}
+html.is-m .vrow{grid-template-columns:1.1fr 1fr 1fr 1fr}

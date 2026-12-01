@@ -17,6 +17,15 @@
   function fit() {
     const cw = document.documentElement.clientWidth;
     zoom = cw > 1920 ? cw / 1920 : cw < 1600 ? (cw - 160) / 1440 : 1;
+    /* Mobile (12/01): below 768 the page lays out at real size from mobile.css (Figma 390 section 17455:27566), no canvas zoom */
+    const mob = cw < 768 && page.classList.contains('m-ok');
+    document.documentElement.classList.toggle('is-m', mob);
+    if (mob) {
+      zoom = 1; page.style.zoom = ''; page.style.marginLeft = page.style.marginRight = '';
+      if (navWrap) navWrap.style.left = '';
+      document.documentElement.style.setProperty('--pz', ((cw - 40) / 804).toFixed(4));
+      rectK = 1; return;
+    }
     page.style.zoom = zoom;
     const off = Math.min(0, (cw / zoom - 1920) / 2);
     page.style.marginLeft = page.style.marginRight = off + 'px';
@@ -44,11 +53,11 @@
         <p class="p-desc">${p.desc}</p>
         <div class="p-credit"><b>${p.cr}<span>${p.per}</span></b><small>${p.up}</small></div>
         <div class="p-block">
-          <div class="p-price">${p.m ? `<s>$${p.m}</s>` : ''}<strong data-m="${p.m}" data-a="${p.a}">$${p.a}</strong><span>${p.unit}</span></div>
+          <div class="p-price">${p.m ? `<s>$${p.m}</s>` : ''}<strong data-m="${p.m}" data-a="${p.a}">$${p.m}</strong><span>${p.unit}</span></div>
           <p class="p-note">${p.m ? `<span class="yr">Billed ${p.year} a year. <em>Save ${p.save}.</em></span><span class="mo">Billed monthly. Cancel anytime.</span>` : p.note}</p>
         </div>
         <a class="btn${p.outline ? ' outline' : ''}" href="https://ai.formeeholdings.com/sign-up?plan=${p.name.toLowerCase().replace(' ', '-')}"><span>${p.cta}</span></a>
-        <ul class="p-feats">${[...F, ...p.rest].map((t, k) => `<li class="${p.off.includes(k) ? 'off' : ''}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('')}</ul>
+        <ul class="p-feats">${(() => { let on = 0; const all = [...F, ...p.rest]; const n = all.length - p.off.length; return all.map((t, k) => { const off = p.off.includes(k); const cls = off ? 'off' : (++on > (p.m ? 3 : 4) ? 'm-more' : ''); return { t, k, cls }; }).map(({ t, k, cls }) => `<li class="${cls}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('') + (p.m ? `<li class="see-all"><a href="pricing.html#compare">See all ${n} features</a></li>` : ''); })()}</ul>
       </article>`).join('');
   }
 
@@ -140,11 +149,11 @@
     $$('button', g).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
   })));
 
-  /* Pricing toggle (Annual is the default, as in Figma) */
+  /* Pricing toggle (Monthly is the default, Figma 11/30) */
   const toggle = $('#toggle');
   if (toggle) {
     const thumb = $('.thumb', toggle);
-    let mode = 'annual';
+    let mode = 'monthly';
     const place = b => { thumb.style.width = b.offsetWidth + 'px'; thumb.style.transform = `translateX(${b.offsetLeft - 3}px)`; };
     addEventListener('load', () => place($('button.on', toggle)));
     $$('button', toggle).forEach(b => b.addEventListener('click', () => {
