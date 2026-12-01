@@ -98,12 +98,14 @@ html.is-m .txt p{font-size:16px;line-height:24px}
 
 /* Pricing */
 html.is-m .pricing{padding:40px 20px;gap:32px}
-html.is-m .toggle{height:36px;padding:3px;border-radius:8px}
-html.is-m .toggle button{width:auto;height:30px;padding:0 12px;font-size:13px;line-height:20px;border-radius:6px}
+/* DS Editor / Segmented Toggle (Options=2) in the 390 frames: 40 tall, padding 3, radius 8, items 34 tall with 7/12 padding and radius 8,
+   label 13/20 (on SemiBold n900, off Medium n500), no shadow on the white item; Save chip 12 to the right */
+html.is-m .toggle{height:40px;padding:3px;border-radius:8px}
+html.is-m .toggle button{width:auto;height:34px;padding:7px 12px;font-size:13px;line-height:20px;border-radius:8px}
 html.is-m .toggle button.on{font-weight:600}
 html.is-m .toggle button+button{width:auto}
-html.is-m .thumb{top:3px;left:4px;height:30px;border-radius:6px}
-html.is-m .save{height:auto;padding:3px 8px;font-size:11px;line-height:13px}
+html.is-m .thumb{top:3px;left:4px;height:34px;border-radius:8px;box-shadow:none}
+html.is-m .save{height:auto;padding:2px 8px;font-size:11px;line-height:13px}
 html.is-m .plans{width:100%;flex-direction:column;gap:16px}
 html.is-m .plan{min-height:0;padding:20px;gap:16px}
 html.is-m .plan.in:hover{transform:none}
@@ -128,9 +130,10 @@ html.is-m #page:not(.pricing-page) .plan{flex:none;width:290px;scroll-snap-align
 html.is-m #page:not(.pricing-page) .plan.r{opacity:1;transform:none}
 html.is-m #page:not(.pricing-page) .plan:first-child{margin-left:calc(50% - 145px)}
 html.is-m #page:not(.pricing-page) .plan:last-child{margin-right:calc(50% - 145px)}
-/* DS Controls / Page Indicator, Count=4 */
-html.is-m .m-dots{display:flex;gap:6px;align-items:center;padding:6px 8px;margin-top:-16px;border-radius:999px;background:rgba(15,23,41,.6)}
-html.is-m .m-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:background .25s}
+/* DS Controls / Page Indicator, Count=4 (Figma 17495:28576): 62 x 20, padding 7/10, gap 6, dot 6,
+   fill #0F1729 at 70%, dots white 45% and 100% on; 32 below the cards (the row has 12 bottom padding) */
+html.is-m .m-dots{display:flex;gap:6px;align-items:center;height:20px;padding:7px 10px;margin-top:-12px;border-radius:9999px;background:rgba(15,23,41,.7)}
+html.is-m .m-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background .25s}
 html.is-m .m-dots i.on{background:#fff}
 
 /* FAQ */
@@ -170,3 +173,58 @@ html.is-m .ccard{padding:20px}
 html.is-m .cta.short{padding:64px 20px}
 html.is-m .p-note{display:none}
 html.is-m .vrow{grid-template-columns:1.1fr 1fr 1fr 1fr}
+
+/* 12/01 pass 2, after comparing with Synthesia at 390:
+   centre only section titles and their short intros (two lines at most), everything else reads from the left,
+   body copy 16/22 instead of 16/24 */
+html.is-m .m-only{display:inline}
+html.is-m .body18,html.is-m .body16,html.is-m .head p,html.is-m .copy p,html.is-m .txt p,html.is-m .a p,html.is-m .how-left p,
+html.is-m .p-desc,html.is-m .foot,html.is-m .cta-head p,html.is-m .f-brand p,html.is-m .prompt-text{line-height:22px}
+html.is-m .p-feats li{line-height:22px}
+html.is-m .txt h4{line-height:22px}
+html.is-m .q button{line-height:22px}
+html.is-m .steps li .txt{padding-bottom:24px}
+
+/* 12/01 pass 3, more from Synthesia at 390 (section padding 56, a full-width 48 button per feature, one row of logos that scrolls, chips in one row, a fixed CTA bar) */
+html.is-m .perf,html.is-m .features,html.is-m .how,html.is-m .pricing,html.is-m .faq,
+html.is-m .compare,html.is-m .credits{padding-top:56px;padding-bottom:56px}
+html.is-m .made{padding-top:56px}
+html.is-m .stats{padding:56px 20px}
+html.is-m .features{gap:64px}
+
+/* Hero chips: one row that scrolls sideways, Try sits in the row */
+html.is-m .suggest{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+html.is-m .suggest::-webkit-scrollbar{display:none}
+html.is-m .suggest>*{flex:none}
+html.is-m .try{flex-basis:auto;margin:0 4px 0 0}
+
+/* Logos: one row, moving, like the desktop marquee */
+html.is-m .marquee{margin:0 -20px;width:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+html.is-m .marquee-track{animation:marq 30s linear infinite;flex-wrap:nowrap;width:max-content;max-width:none;height:46px;gap:64px}
+html.is-m .marquee-track img:nth-child(n+8){display:block}
+html.is-m .marquee-track img:nth-child(-n+4){margin-bottom:0}
+
+/* Feature block order: label (grey caps, as designed), title, picture, text, Get started across the full width */
+html.is-m .row{gap:0}
+html.is-m .row .copy{display:contents}
+html.is-m .row .copy small{order:1;margin-bottom:12px}
+html.is-m .row .copy h3{order:2;margin-bottom:24px}
+html.is-m .row .panel{order:3;margin-bottom:24px}
+html.is-m .row .copy h3+p,html.is-m .row .copy p{order:4;margin:0 0 20px}
+html.is-m .row .copy .get-started{order:5;display:flex;width:100%;height:48px;padding:0 18px;justify-content:center;border-radius:10px;font-size:16px;line-height:24px;font-weight:600}
+
+/* Fixed CTA bar (mobile.js shows it after the hero and hides it at the final CTA and footer) */
+.m-cta{display:none}
+html.is-m .m-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--n200);transform:translateY(110%);transition:transform .35s var(--ease)}
+html.is-m .m-cta.on{transform:none}
+html.is-m .m-cta .btn{display:flex;width:100%;height:48px;justify-content:center;align-items:center;border-radius:10px;font-size:16px;line-height:24px;font-weight:600}
+html.is-m .proto-ctrl{transition:bottom .35s var(--ease)}
+html.is-m.m-cta-on .proto-ctrl{bottom:84px}
+
+/* 12/01 hero headline: on phones it ran to four centred lines. Now "Your brand. / Every post." at 40/44, centred on two lines (most peers centre a two-line headline),
+   and "Made in minutes, not weeks." drops to a 20/28 subline under it */
+html.is-m .hero h1{margin:0;width:100%;text-align:center;font-size:40px;line-height:44px;letter-spacing:-1px;text-wrap:wrap}
+html.is-m .hero h1 .muted{display:block;margin-top:12px;font-size:20px;line-height:28px;letter-spacing:-.2px}
+html.is-m .hero h1 .muted .m-br{display:none}
+/* pages.js places the thumb at offsetLeft - 3, so on the Pricing page it starts at 3 to sit exactly on the button */
+html.is-m .pricing-page .thumb{left:3px}

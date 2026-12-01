@@ -340,8 +340,10 @@
     /* Word by word fill */
     if (fillHead) {
       const fp = clamp((vh * .86 - top(fillHead)) / (vh * .42));
-      const lit = Math.round(fp * fills.length);
-      fills.forEach((w, i) => w.classList.toggle('lit', i < lit));
+      /* Count only the words on screen: phones show a shorter heading (12/01) */
+      const shown = fills.filter(w => w.getClientRects().length);
+      const lit = Math.round(fp * shown.length);
+      shown.forEach((w, i) => w.classList.toggle('lit', i < lit));
     }
 
     /* Steps timeline */

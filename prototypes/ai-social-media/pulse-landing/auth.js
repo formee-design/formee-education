@@ -50,7 +50,9 @@
     const on = isLoggedIn(), plan = currentPlan();
     const plans = [['free-trial', 'Free trial'], ['basic', 'Basic'], ['standard', 'Standard'], ['premium', 'Premium']];
     const el = document.createElement('div');
-    el.className = 'proto-ctrl' + (store.get('pulseDemoCtrl') === 'min' ? ' is-min' : '');
+    /* Phones start with the panel folded so it does not cover a third of the screen (12/01) */
+    const ctrlPref = store.get('pulseDemoCtrl');
+    el.className = 'proto-ctrl' + (ctrlPref === 'min' || (ctrlPref !== 'max' && innerWidth < 768) ? ' is-min' : '');
     el.setAttribute('role', 'region');
     el.setAttribute('aria-label', 'Prototype control');
     el.innerHTML =
@@ -66,7 +68,7 @@
     const head = el.querySelector('.proto-head');
     const sync = () => head.setAttribute('aria-expanded', String(!el.classList.contains('is-min')));
     sync();
-    head.addEventListener('click', () => { el.classList.toggle('is-min'); store.set('pulseDemoCtrl', el.classList.contains('is-min') ? 'min' : null); sync(); });
+    head.addEventListener('click', () => { el.classList.toggle('is-min'); store.set('pulseDemoCtrl', el.classList.contains('is-min') ? 'min' : 'max'); sync(); });
     el.addEventListener('click', e => {
       const b = e.target.closest('button[data-login], button[data-plan]');
       if (!b || b.classList.contains('on') || b.disabled) return;

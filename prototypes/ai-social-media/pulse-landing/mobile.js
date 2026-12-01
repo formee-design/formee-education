@@ -15,6 +15,24 @@
     $$('a', menu).forEach(a => a.addEventListener('click', () => set(false)));
   }
 
+  /* Fixed CTA bar (Synthesia keeps one at the bottom): same label and link as the final CTA, shown between the hero and the final CTA */
+  const finalBtn = $('.cta-btn'), hero = $('.hero'), endZone = $('.cta') || $('.footer');
+  if (finalBtn && hero && !$('.pricing-page')) {
+    const bar = document.createElement('div');
+    bar.className = 'm-cta';
+    bar.innerHTML = `<a class="btn" href="${finalBtn.getAttribute('href')}">${finalBtn.textContent.trim()}</a>`;
+    document.body.appendChild(bar);
+    const upd = () => {
+      const on = isM() && hero.getBoundingClientRect().bottom < 0 && (!endZone || endZone.getBoundingClientRect().top > innerHeight - 40);
+      bar.classList.toggle('on', on);
+      document.documentElement.classList.toggle('m-cta-on', on);
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); addEventListener('load', () => {
+      bar.querySelector('a').textContent = finalBtn.textContent.trim(); bar.querySelector('a').href = finalBtn.href; upd();
+    });
+    upd();
+  }
+
   /* Home pricing: cards scroll sideways, Standard starts in the middle, DS Page Indicator (Count=4) below */
   const plans = $('#plans');
   if (!plans || $('.pricing-page')) return;
