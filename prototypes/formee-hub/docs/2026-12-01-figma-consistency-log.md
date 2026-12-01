@@ -16,7 +16,8 @@ Rule used: layout, spacing and type values follow Figma. Copy, icons and graphic
 - All 8 frames already use the same numbers in Figma (hero 126/64, tools section 96, row padding 48, column gap 56, text gap 32, Explore 96). No auto-layout rule differed between industries.
 - Figma fixes: HR pricing cards fixed height (25px empty space) now hug; Security Aegis text column fixed height now hug; section layer names of 7 frames now follow the HR frame (Main, Section / AI tools for X, Section / X tools, Section / Explore other industries).
 - HTML fixes: see CLAUDE.md log (2026-12-01 night entries) and the block at the end of `store.css`.
-- Open (needs a decision): Education has a pricing section on the web but not in Figma. Figma copy for Security Watchdog / Aegis features differs from web. Button height 46 (Figma) vs 48 (web). Shared CTA 546 vs 540, footer 531 vs 528.
+- Open (needs a decision): Figma copy for Security Watchdog / Aegis features differs from web. Button height 46 (Figma) vs 48 (web).
+- Resolved 2026-12-02: Education pricing drawn in Figma (see "Update 3"). Shared CTA and footer differences found and fixed on the web side (see "Update 3").
 
 ## Task 3 (tool pages), findings so far
 
@@ -84,3 +85,10 @@ Section heights after the changes, Figma (hero first, CTA left out) vs web (hero
 
 Reading it: most sections are within a few px. The remaining gaps are (1) 40 to 48 px in Journey / Day / Sign-off / Rules / AI blocks (Figma frames built later use 80 between header and content, web uses 40; some Figma containers also carry 24 to 48 of extra bottom room), (2) pricing sections, which depend on how many tool rows each plan card lists, (3) statement and roles blocks where the web copy wraps to a different number of lines than Figma (432 vs 380 on Childcare/Aegis, 500 vs 442).
 Next steps if continuing: pick one header-to-content rule (40 or 80), then align the Figma containers with the extra bottom room, then compare pricing card rows and the FAQ item spacing.
+
+### Update 3 (2026-12-02, laptop)
+- Education pricing section added to the Figma Education frame (1270:3481): `Section / Education pricing` (1479:428) sits between Education tools and Explore other industries, copied from the HR pricing section. Copy and numbers follow the web: header "Education pricing" (880 wide so the description stays on one line), four tool rows per card (Learning Management System, Student Management System, Marking & Grading Tool, Course Design) at $29 / $79 / $199 each, Education bundle at $87 / $237 / $597 with US$116 / US$316 / US$796 struck through, Premium "card required". The three plan cards are detached from the Bundle Pricing Card component in this copy because the component only has two tool rows. Section 1242 high, frame 6751.75. Web section 1241, page 6753.
+- HR Premium card in Figma now says "$199" (was "US$199") and "14-day free trial, card required" to match the web.
+- Web `.pr-head` description max width 720/800 to 880.
+- Shared CTA and footer: Figma CTA 540 (title 36/42, buttons 46), web was 546 (title 40/46, buttons 48). Web industry and tool pages now use title 36/42, CTA is 542 (the last 2 px is the 48 vs 46 button height). Footer: web was 531 because the inline copyright text added line height (bottom row 45); `.footer__bottom small` is block now, footer 528 like Figma.
+- Copies of Formee / CTA and Formee / Footer plus a spec note were placed in Figma "Section 1" (1476:23014) so the differences can be looked at in one place.
