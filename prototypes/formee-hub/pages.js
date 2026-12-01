@@ -159,8 +159,7 @@
         <div class="tool-rows">${b.products.map((p, i) => `
           <article class="tool-row r up${i % 2 ? ' tool-row--flip' : ''}" data-ind="${b.id}" style="${vars(b)}">
             <div class="tool-row__copy">
-              <div class="v2-caption__top">${shortPill(p)}${tag(p)}</div>
-              <h3>${p.name}</h3>
+              <h3>${p.name}${tag(p)}</h3>
               <p>${p.desc}</p>
               <ul class="tool-row__list">${p.highlights.map(([t, d, ic]) => `<li><span class="tool-row__ico">${S.I(ic || 'sparkles', 18)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ul>
               <div class="tool-row__btns">${p.external ? toolBtns(b, p) : p.status ? toolBtns(b, p) : `<a class="btn btn--md tool-row__go" href="${U.tool(p)}"><span>View ${p.short}</span>${ARROW}</a>`}</div>
@@ -685,7 +684,7 @@
           <div class="contact-info fade-in">
             <div class="contact-info__row"><h3>Email</h3><a href="mailto:contact@formeeeducation.com">contact@formeeeducation.com</a></div>
             <div class="contact-info__row"><h3>Phone</h3><ul class="contact-phones">${OFFICES.map(([c, n]) => `<li><span>${c}</span>${n ? `<a href="tel:${n.replace(/[^+\d]/g, '')}">${n}</a>` : '<em>Number coming soon</em>'}</li>`).join('')}</ul></div>
-            <a class="contact-info__demo" href="${U.demo}">Want a walkthrough? Request a demo ${ARROW}</a>
+            <div class="contact-info__demo"><span>Want a walkthrough?</span><a class="btn btn--md btn--outline" href="${U.demo}"><span>Request a demo</span></a></div>
           </div>
         </div>
         ${S.contactFormHTML({ title: 'Send a message', sub: 'Fields marked optional can be left blank.' })}

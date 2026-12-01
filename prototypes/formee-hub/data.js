@@ -408,6 +408,7 @@ window.FD = (() => {
   },
   {
     "id": "education",
+    "banner": "assets/industries/education-banner.jpg",
     "icon": "graduation-cap",
     "name": "Education",
     "headline": "AI tools for Education.",
@@ -1846,6 +1847,7 @@ window.FD = (() => {
   },
   {
     "id": "security",
+    "banner": "assets/industries/security-banner.jpg",
     "icon": "shield-check",
     "name": "Security",
     "headline": "AI tools for Security.",
@@ -3251,6 +3253,7 @@ window.FD = (() => {
   },
   {
     "id": "childcare",
+    "banner": "assets/industries/childcare-banner.jpg",
     "icon": "baby",
     "name": "Childcare",
     "headline": "AI tools for Childcare.",
@@ -3722,6 +3725,7 @@ window.FD = (() => {
   },
   {
     "id": "health",
+    "banner": "assets/industries/health-banner.jpg",
     "icon": "heart-pulse",
     "name": "Health",
     "headline": "AI tools for Health.",
@@ -4172,6 +4176,7 @@ window.FD = (() => {
   },
   {
     "id": "real-estate",
+    "banner": "assets/industries/real-estate-banner.jpg",
     "icon": "house",
     "artIcon": "building-complex",
     "name": "Real Estate",
@@ -5350,6 +5355,7 @@ window.FD = (() => {
   },
   {
     "id": "sales-marketing",
+    "banner": "assets/industries/sales-marketing-banner.jpg",
     "icon": "trending-up",
     "name": "Sales and Marketing",
     "headline": "AI tools for Sales and Marketing.",
