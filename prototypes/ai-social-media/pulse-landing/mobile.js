@@ -34,7 +34,12 @@
   const centre = i => { const c = cards[i]; plans.scrollLeft = c.offsetLeft + c.offsetWidth / 2 - plans.clientWidth / 2; };
   dotEls.forEach((el, i) => el.addEventListener('click', () => plans.scrollTo({ left: cards[i].offsetLeft + cards[i].offsetWidth / 2 - plans.clientWidth / 2, behavior: 'smooth' })));
   plans.addEventListener('scroll', paint, { passive: true });
-  const init = () => { if (!isM()) return; centre(cards.findIndex(c => c.classList.contains('best'))); paint(); };
+  /* The toggle thumb is sized for desktop buttons; match it to the smaller mobile Monthly button */
+  const fitThumb = () => {
+    const on = $('#toggle button.on'), thumb = $('#toggle .thumb');
+    if (on && thumb) { thumb.style.width = on.offsetWidth + 'px'; thumb.style.transform = `translateX(${on.offsetLeft - 4}px)`; }
+  };
+  const init = () => { if (!isM()) return; fitThumb(); centre(cards.findIndex(c => c.classList.contains('best'))); paint(); };
   requestAnimationFrame(() => requestAnimationFrame(init));
   addEventListener('load', init);
 })();
