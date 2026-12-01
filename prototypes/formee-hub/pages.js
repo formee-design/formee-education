@@ -343,6 +343,55 @@
             <h3>${t}</h3><p>${d}</p>
           </article>`).join('')}
         </div>`;
+    // Gates (AI Human Rights Stack, 2026-12-01 v2): the same four checks as columns, and two real requests as rows; one passes every check and reaches staff, the other stops at the first failed check.
+    // j.cols: [[icon, label]]; j.cases: [{ ask, sub, checks: [[state 'ok' | 'no' | 'skip', text]], out: [tone 'ok' | 'no', title, text] }]; j.foot
+    const gates = j => `
+        <div class="gates r up" style="${vars(b)}">
+          <div class="gates__head"><span>AI wants to</span>${j.cols.map(([ic, t]) => `<span>${S.I(ic, 16)}${t}</span>`).join('')}<span>Result</span></div>
+          ${j.cases.map(c => `<div class="gates__case gates__case--${c.out[0]}">
+            <div class="gates__ask">${S.I('sparkles', 16)}<span><b>${c.ask}</b><small>${c.sub}</small></span></div>
+            ${c.checks.map(([st, t]) => `<div class="gates__chk is-${st}">${st === 'ok' ? S.I('circle-check', 18) : st === 'no' ? S.I('circle-x', 18) : '<i></i>'}<span>${t}</span></div>`).join('')}
+            <div class="gates__out">${S.I(c.out[0] === 'ok' ? 'arrow-right' : 'octagon-x', 18)}<span><b>${c.out[1]}</b><small>${c.out[2]}</small></span></div>
+          </div>`).join('')}
+          ${j.foot ? `<p class="gates__foot">${S.I('file-check', 16)}${j.foot}</p>` : ''}
+        </div>`;
+    // Sign-off steps (Childcare robotics, 2026-12-01): each rollout step is a short checklist, with who signs it off. steps: { t, d, checks: [], who }
+    const signoff = j => `
+        <ol class="signoff r up" style="--n:${j.steps.length}">${j.steps.map((st, i) => `
+          <li class="signoff__step"><span class="signoff__num">Step ${i + 1}</span><h3>${st.t}</h3><p>${st.d}</p>
+            <ul class="signoff__list">${st.checks.map(c => `<li>${S.I('circle-check', 16)}${c}</li>`).join('')}</ul>
+            <span class="signoff__who">Signed off by <b>${st.who}</b></span></li>`).join('')}
+        </ol>`;
+    // Day timeline (AI section type 'day', Childcare robotics): one day on a shared clock. tracks: { name, sub, icon, items: [[from, to, label, sub, kind]] }, notes: [[icon, title, text]]
+    const day = a => {
+      const span = a.end - a.start; const pos = h => `${((h - a.start) / span * 100).toFixed(2)}%`;
+      const hrs = []; for (let h = a.start; h <= a.end; h += 2) hrs.push(h);
+      return `
+        <div class="day r up" style="${vars(b)}">
+          <div class="day__hours"><i></i><div>${hrs.map(h => `<span style="left:${pos(h)}">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</span>`).join('')}</div></div>
+          ${a.tracks.map(t => `<div class="day__track"><div class="day__name"><span class="day__ico">${S.I(t.icon, 18)}</span><span><b>${t.name}</b><small>${t.sub}</small></span></div>
+            <div class="day__lane">${t.items.map(([f, to, l, sub, k]) => `<span class="day__item is-${k}" style="left:${pos(f)};width:calc(${pos(to)} - ${pos(f)} - 4px)">${l}${sub ? `<small>${sub}</small>` : ''}</span>`).join('')}</div></div>`).join('')}
+          ${a.notes ? `<div class="day__notes" style="--n:${a.notes.length}">${a.notes.map(([ic, t, d]) => `<p class="day__note">${S.I(ic, 18)}<span><b>${t}</b>${d}</span></p>`).join('')}</div>` : ''}
+        </div>`;
+    };
+    // Stages (Plotara, 2026-12-01): one address through each stage, with what you get at each step. steps: { t, d, out, outSub }
+    const stages = j => `
+        <ol class="stages r up" style="--n:${j.steps.length}">${j.steps.map((st, i) => `
+          <li class="stages__step"><span class="stages__num">${String(i + 1).padStart(2, '0')}</span><h3>${st.t}</h3><p>${st.d}</p>
+            <span class="stages__out"><b>${st.out}</b><small>${st.outSub}</small></span></li>`).join('')}
+        </ol>`;
+    // Ask (AI section type, Primeform 2026-12-01): one real coach question with a sourced answer, and the other AI helpers listed beside it.
+    // a.who, a.q, a.a, a.sources: [], a.side: [[icon, title, text]]
+    const ask = a => `
+        <div class="ask r up" style="${vars(b)}">
+          <div class="ask__chat">
+            <div class="ask__head"><span class="ask__ico">${S.I('sparkles', 18)}</span><span><b>${a.label}</b><small>${a.who}</small></span></div>
+            <p class="ask__q">${a.q}</p>
+            <p class="ask__a">${a.a}</p>
+            <div class="ask__src">${a.sources.map(x => `<span>${S.I('file-text', 12)}${x}</span>`).join('')}</div>
+          </div>
+          <ul class="ask__side">${a.side.map(([ic, t, d]) => `<li><span class="ask__ico">${S.I(ic, 18)}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ul>
+        </div>`;
     // Modes (Watchdog, 2026-11-30): set-up, then shadow mode, then enforce mode, with the switch between the two drawn on the track.
     // segments: [{ t, sub, tone: 'base' | 'shadow' | 'live', steps: [[t, d]] }], switchAt: index of the segment the switch sits before, switchLabel
     const modes = j => `
@@ -359,7 +408,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
-        ${pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
+        ${pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         <ol class="tp-flow r up" style="--n:${pg.journey.steps.length}">${pg.journey.steps.map(([t, d], i) => `
           <li style="--i:${i}"><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
@@ -395,7 +444,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.ai.title}</h2>
         ${pg.ai.text ? `<p class="tp-sub r up">${pg.ai.text}</p>` : ''}
-        ${pg.ai.type === 'minis' ? minis(pg.ai) : pg.ai.type === 'specimen' ? specimen(pg.ai) : pg.ai.type === 'feed' ? feed(pg.ai) : `<div class="tp-bento tp-bento--type" style="${vars(b)}">${pg.ai.items.map(([ic, t, d], i) => `
+        ${pg.ai.type === 'ask' ? ask(pg.ai) : pg.ai.type === 'day' ? day(pg.ai) : pg.ai.type === 'minis' ? minis(pg.ai) : pg.ai.type === 'specimen' ? specimen(pg.ai) : pg.ai.type === 'feed' ? feed(pg.ai) : `<div class="tp-bento tp-bento--type" style="${vars(b)}">${pg.ai.items.map(([ic, t, d], i) => `
           <article class="tp-type r up${i === 0 || i === 3 ? ' is-wide' : ''}" style="--rd:${i * .06}s">
             <span class="tool-row__ico tp-type__ico">${S.I(ic, 20)}</span>
             <div><h3>${t}</h3><p>${d}</p></div>
@@ -506,6 +555,30 @@
 
   /* ---------- Pricing ---------- */
   R.pricing = () => {
+    // Compare table (2026-12-01, after the Pulse "Compare plans" Figma): plan header row with price and button, grouped rows, recommended column tinted.
+    const REC = 'standard';
+    const cmpRow = id => PRICING.comparison.find(r => r.label === id);
+    const annualRow = { label: `Annual billing, ${PRICING.annualDiscount}% off`, values: Object.fromEntries(PRICING.tiers.map(t => [t.id, t.contact_sales ? 'By arrangement' : true])) };
+    const CMP_GROUPS = [
+      ['Trial and billing', [cmpRow('Free trial'), cmpRow('30-day money-back guarantee'), annualRow, cmpRow('Industry bundles at 25% off')]],
+      ['Account and data', [cmpRow('One Formee account and one invoice'), cmpRow('Choice of Azure data region')]],
+      ['Usage and support', [cmpRow('Credits and usage'), cmpRow('Features included'), cmpRow('Support')]]
+    ];
+    const cmpCell = v => v === true ? `<span class="cmp2-yes" aria-label="Included">${S.I('check', 18)}</span>` : v === false ? '<span class="cmp2-no">-</span>' : /^To be set/.test(v) ? '<span class="cmp2-tbd">To be set</span>' : `<b>${v}</b>`;
+    const cmpTable = () => `
+        <div class="cmp2 r up">
+          <table class="cmp2-table">
+            <thead><tr><th class="cmp2-note">All prices in US dollars, per tool per month. Rows marked To be set are still being decided by Formee.</th>${PRICING.tiers.map(t => `
+              <th class="${t.id === REC ? 'is-rec' : ''}"><span class="cmp2-name">${t.name}</span>
+                <span class="cmp2-price">${t.contact_sales ? '<b>Custom</b>' : `<b>${priceSpan(t.monthly, t.annual_monthly)}</b><small>/month</small>`}</span>
+                <a class="btn btn--md${t.id === REC ? '' : ' btn--outline'}" href="${t.contact_sales ? U.contact() : '#'}"${t.contact_sales ? '' : ' data-placeholder="Checkout"'}><span>${t.contact_sales ? 'Contact sales' : 'Start free'}</span></a>
+              </th>`).join('')}</tr></thead>
+            ${CMP_GROUPS.map(([g, rows]) => `<tbody>
+              <tr class="cmp2-group"><th>${g}</th>${PRICING.tiers.map(t => `<td class="${t.id === REC ? 'is-rec' : ''}"></td>`).join('')}</tr>
+              ${rows.filter(Boolean).map(r => `<tr><th>${r.label}</th>${PRICING.tiers.map(t => `<td class="${t.id === REC ? 'is-rec' : ''}">${cmpCell(r.values[t.id])}</td>`).join('')}</tr>`).join('')}
+            </tbody>`).join('')}
+          </table>
+        </div>`;
     const cell = v => v === true ? `<span class="cmp-yes" aria-label="Included">${S.I('check', 18)}</span>` : v === false ? '<span class="cmp-no">-</span>' : v;
     return `
     ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Software tools start with a ${PRICING.trialDays}-day free trial, and robot and on-site services start with a demo. Save ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
@@ -530,18 +603,13 @@
         <p class="pricing__note r up">${PRICING.pending}.</p>
       </div>
     </section>
-    <section class="section section--tint">
+    <section class="section">
       <div class="container">
-        ${head('Compare', 'Compare plans', 'What every plan includes today. Rows marked "To be set by Formee" are still being decided.', true)}
-        <div class="cmp-wrap r up">
-          <table class="cmp-table">
-            <thead><tr><th></th>${PRICING.tiers.map(t => `<th>${t.name}</th>`).join('')}</tr></thead>
-            <tbody>${PRICING.comparison.map(row => `<tr><th>${row.label}</th>${PRICING.tiers.map(t => `<td>${cell(row.values[t.id])}</td>`).join('')}</tr>`).join('')}</tbody>
-          </table>
-        </div>
+        ${head('', 'Compare plans', 'Every plan includes one Formee account, one invoice and your choice of data region.', true)}
+        ${cmpTable()}
       </div>
     </section>
-    <section class="section">
+    <section class="section section--tint">
       <div class="container">
         ${head('Payment, tax and trust', 'Everything you need to know before checkout.')}
         <div class="pay-grid">

@@ -1770,18 +1770,24 @@ window.FD = (() => {
         "short": "Marking & Grading",
         "scene": "marking",
         "summary": "AI marking drafts, checked by teachers.",
-        "desc": "AI-assisted grading, with feedback teachers can review and edit.",
+        "desc": "AI drafts a mark and feedback for every rubric criterion. Markers make the call.",
         "highlights": [
           [
-            "AI-assisted grading",
-            "AI support for the grading work educators do every week."
+            "Marked by criterion",
+            "A draft score and comment for each rubric criterion, checked twice before a marker sees it."
           ],
           [
-            "Part of the education range",
-            "Sits alongside LMS and Course Design in one place."
+            "Markers stay in charge",
+            "Accept, edit or reject each draft. Results go out only when the coordinator releases them."
           ]
         ],
         "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Education row upgrade: copy from the LMS marking build (docs/all-products-summary.md), new edGrade graphic (old one kept as edGradeV1).",
+            "desc": "AI-assisted grading, with feedback teachers can review and edit.",
+            "highlights": [["AI-assisted grading", "AI support for the grading work educators do every week."], ["Part of the education range", "Sits alongside LMS and Course Design in one place."]]
+          },
           {
             "date": "2026-11-30",
             "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
@@ -1796,18 +1802,24 @@ window.FD = (() => {
         "short": "Course Design",
         "scene": "course",
         "summary": "AI-assisted course design.",
-        "desc": "AI-assisted course design, with drafts that staff review and approve.",
+        "desc": "From business case to accreditation: AI drafts each phase of a new course, and staff approve it.",
         "highlights": [
           [
-            "AI-assisted course design",
-            "AI support for planning and building courses."
+            "Four phases, gated by approval",
+            "Business case, course, units, then teaching. Each phase opens only when the last one is approved."
           ],
           [
-            "Part of the education range",
-            "Works alongside LMS and Grading in one place."
+            "Mapped to accreditation",
+            "Outcomes and assessments are mapped against the standards your course must meet, with gaps flagged."
           ]
         ],
         "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Education row upgrade: copy from the Course Design build (FME_Course guide/Formee_Education_Course_Design_V3_17.html), new edCourse graphic (old one kept as edCourseV1).",
+            "desc": "AI-assisted course design, with drafts that staff review and approve.",
+            "highlights": [["AI-assisted course design", "AI support for planning and building courses."], ["Part of the education range", "Works alongside LMS and Grading in one place."]]
+          },
           {
             "date": "2026-11-30",
             "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
@@ -3248,6 +3260,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "childcare-humanoid-robotics",
+        "rowScene": "ccRow",
         "name": "Childcare Humanoid Robotics",
         "short": "Humanoid Robotics",
         "scene": "ccHero",
@@ -3271,6 +3284,79 @@ window.FD = (() => {
           ]
         ],
         "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Tool page upgrade (like LMS 2026-11-30): signoff journey, day timeline AI section, still feature visuals cc3*, principles as rules. Old feature visuals were scene:ccTasks, ccSafety, ccPrompts, ccData.",
+            "page.journey": {
+              "type": "flow",
+              "title": "From walk-through to review.",
+              "steps": [
+                [
+                  "Walk-through",
+                  "We visit your centre and agree a task list with your team.",
+                  [
+                    "Task list",
+                    "Site review"
+                  ]
+                ],
+                [
+                  "Set up and safety check",
+                  "The robot is safety-checked for your rooms, and privacy settings are agreed.",
+                  [
+                    "Safety checklist",
+                    "Privacy set-up"
+                  ]
+                ],
+                [
+                  "Staff training",
+                  "Every staff member learns how to stop the robot.",
+                  [
+                    "Stop button training"
+                  ]
+                ],
+                [
+                  "Supervised trial",
+                  "The robot works alongside educators, with a daily report.",
+                  [
+                    "Daily report",
+                    "Staff feedback"
+                  ]
+                ],
+                [
+                  "Review together",
+                  "Staff and management decide what happens next.",
+                  [
+                    "Trial review"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "AI that stays in your team's hands.",
+              "items": [
+                [
+                  "bot",
+                  "Task helper",
+                  "Runs approved support routines on your timetable."
+                ],
+                [
+                  "list-checks",
+                  "Feedback loop",
+                  "Staff mark actions right or wrong, and changes need two approvals."
+                ],
+                [
+                  "file-text",
+                  "Daily report",
+                  "A short summary for the lead educator each day."
+                ],
+                [
+                  "rotate-ccw",
+                  "One-step rollback",
+                  "Any update can be undone straight away."
+                ]
+              ]
+            }
+          },
           {
             "date": "2026-11-28",
             "reason": "Rebuilt from the CEO Property, BlueGen and Childcare builds (docs/all-products-summary.md).",
@@ -3339,47 +3425,54 @@ window.FD = (() => {
             ]
           },
           "journey": {
-            "type": "flow",
+            "type": "signoff",
             "title": "From walk-through to review.",
+            "text": "Nothing starts until each step is checked and signed off.",
             "steps": [
-              [
-                "Walk-through",
-                "We visit your centre and agree a task list with your team.",
-                [
-                  "Task list",
+              {
+                "t": "Walk-through",
+                "d": "We visit your centre and agree a task list with your team.",
+                "checks": [
+                  "Task list agreed",
                   "Site review"
-                ]
-              ],
-              [
-                "Set up and safety check",
-                "The robot is safety-checked for your rooms, and privacy settings are agreed.",
-                [
+                ],
+                "who": "Formee team and centre director"
+              },
+              {
+                "t": "Set up and safety check",
+                "d": "The robot is safety-checked for your rooms, and privacy settings are agreed.",
+                "checks": [
                   "Safety checklist",
                   "Privacy set-up"
-                ]
-              ],
-              [
-                "Staff training",
-                "Every staff member learns how to stop the robot.",
-                [
-                  "Stop button training"
-                ]
-              ],
-              [
-                "Supervised trial",
-                "The robot works alongside educators, with a daily report.",
-                [
+                ],
+                "who": "Formee team"
+              },
+              {
+                "t": "Staff training",
+                "d": "Every staff member learns how to stop the robot.",
+                "checks": [
+                  "Every staff member trained",
+                  "Stop button practised"
+                ],
+                "who": "Lead educator"
+              },
+              {
+                "t": "Supervised trial",
+                "d": "The robot works alongside educators, with a daily report.",
+                "checks": [
                   "Daily report",
                   "Staff feedback"
-                ]
-              ],
-              [
-                "Review together",
-                "Staff and management decide what happens next.",
-                [
+                ],
+                "who": "Educators"
+              },
+              {
+                "t": "Review together",
+                "d": "Staff and management decide what happens next.",
+                "checks": [
                   "Trial review"
-                ]
-              ]
+                ],
+                "who": "Staff and management"
+              }
             ]
           },
           "features": [
@@ -3391,7 +3484,8 @@ window.FD = (() => {
                 "Staff can override it at any time",
                 "It refuses direct care tasks"
               ],
-              "visual": "scene:ccTasks"
+              "visual": "scene:cc4Tasks",
+            "still": true
             },
             {
               "title": "Safety you can see",
@@ -3401,7 +3495,8 @@ window.FD = (() => {
                 "A stop button for every staff member",
                 "Restart only on site"
               ],
-              "visual": "scene:ccSafety"
+              "visual": "scene:cc3Safety",
+            "still": true
             },
             {
               "title": "Learning prompts, educators in charge",
@@ -3411,7 +3506,8 @@ window.FD = (() => {
                 "No names or scores on screen",
                 "Educators record how children went"
               ],
-              "visual": "scene:ccPrompts"
+              "visual": "scene:cc3Prompts",
+            "still": true
             },
             {
               "title": "Local data, Australian backup",
@@ -3421,10 +3517,12 @@ window.FD = (() => {
                 "Access logs",
                 "Data erased on request"
               ],
-              "visual": "scene:ccData"
+              "visual": "scene:cc3Data",
+            "still": true
             }
           ],
           "principles": {
+            "type": "rules",
             "title": "What the robot never does.",
             "items": [
               [
@@ -3492,17 +3590,109 @@ window.FD = (() => {
             ]
           ],
           "ai": {
-            "title": "AI that stays in your team's hands.",
-            "items": [
-              [
-                "bot",
-                "Task helper",
-                "Runs approved support routines on your timetable."
-              ],
+            "type": "day",
+            "title": "AI that stays in your team’s hands.",
+            "text": "One day in the Wombat Room. The robot does the support jobs around the children, and parks during rest time.",
+            "start": 7,
+            "end": 18,
+            "tracks": [
+              {
+                "name": "Children and educators",
+                "sub": "Educators stay with the children",
+                "icon": "users",
+                "items": [
+                  [
+                    7,
+                    9,
+                    "Arrival and free play",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    9,
+                    11.5,
+                    "Group play",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    11.5,
+                    12.5,
+                    "Lunch",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    12.5,
+                    14.5,
+                    "Rest time",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    15,
+                    17,
+                    "Outdoor play",
+                    "",
+                    "kids"
+                  ]
+                ]
+              },
+              {
+                "name": "Support robot",
+                "sub": "Approved routines only",
+                "icon": "bot",
+                "items": [
+                  [
+                    9,
+                    10,
+                    "Pack away",
+                    "",
+                    "bot"
+                  ],
+                  [
+                    10,
+                    11,
+                    "Fetch paint",
+                    "",
+                    "bot"
+                  ],
+                  [
+                    11,
+                    12,
+                    "Set up lunch",
+                    "",
+                    "bot"
+                  ],
+                  [
+                    12.5,
+                    14.5,
+                    "Parked for rest time",
+                    "",
+                    "park"
+                  ],
+                  [
+                    15,
+                    16,
+                    "Tidy books",
+                    "",
+                    "bot"
+                  ],
+                  [
+                    17,
+                    18,
+                    "Daily report",
+                    "",
+                    "report"
+                  ]
+                ]
+              }
+            ],
+            "notes": [
               [
                 "list-checks",
-                "Feedback loop",
-                "Staff mark actions right or wrong, and changes need two approvals."
+                "Staff mark right or wrong",
+                "Changes to a routine need two approvals."
               ],
               [
                 "file-text",
@@ -3541,6 +3731,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "ai-human-rights-stack",
+        "rowScene": "hsRights",
         "name": "AI Human Rights Stack",
         "short": "Human Rights Stack",
         "scene": "hrsHero",
@@ -3564,6 +3755,78 @@ window.FD = (() => {
           ]
         ],
         "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Tool page upgrade (like LMS 2026-11-30): gates journey, new still feature visuals hr2*, minis AI section. Old feature visuals were scene:hrsAlert, hrsConsent, hrsReview, hrsDashboard.",
+            "page.journey": {
+              "type": "flow",
+              "title": "How every AI action is checked.",
+              "steps": [
+                [
+                  "Choose your setting",
+                  "Start from a ready-made profile for aged care, a hospital or a dental clinic, then adjust it with a second approver.",
+                  [
+                    "Sector profiles"
+                  ]
+                ],
+                [
+                  "Record consent",
+                  "Each person, or the person who decides for them, says yes or no to each AI use separately.",
+                  [
+                    "Consent register"
+                  ]
+                ],
+                [
+                  "AI checks the rules",
+                  "Before anything runs, the system checks consent, the location, the model and the stop button.",
+                  [
+                    "Policy check"
+                  ]
+                ],
+                [
+                  "Staff decide",
+                  "Suggestions wait in a review queue. Staff confirm, change or reject them with a reason.",
+                  [
+                    "Review queue",
+                    "Stop"
+                  ]
+                ],
+                [
+                  "Everything recorded",
+                  "Every AI action and every staff decision is written to a record that shows any change.",
+                  [
+                    "Audit trail",
+                    "Rights dashboard"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "AI that helps, inside the rules.",
+              "items": [
+                [
+                  "file-text",
+                  "Care-note drafts",
+                  "AI drafts notes and summaries from staff observations, for staff to check and approve."
+                ],
+                [
+                  "lightbulb",
+                  "Why did the AI say this?",
+                  "Every suggestion comes with a plain-language explanation."
+                ],
+                [
+                  "globe",
+                  "Speech and translation",
+                  "On-site speech, translation and large text help people understand each other."
+                ],
+                [
+                  "hand-heart",
+                  "Respectful language",
+                  "Messages are checked for respectful wording before anyone sees them."
+                ]
+              ]
+            }
+          },
           {
             "date": "2026-11-28",
             "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
@@ -3639,47 +3902,84 @@ window.FD = (() => {
         ],
         "page": {
           "journey": {
-            "type": "flow",
+            "type": "gates",
             "title": "How every AI action is checked.",
-            "steps": [
+            "text": "Before anything runs, the same four checks happen every time. If all four pass, staff decide. If one fails, nothing runs.",
+            "cols": [
               [
-                "Choose your setting",
-                "Start from a ready-made profile for aged care, a hospital or a dental clinic, then adjust it with a second approver.",
-                [
-                  "Sector profiles"
-                ]
+                "hand-heart",
+                "Consent"
               ],
               [
-                "Record consent",
-                "Each person, or the person who decides for them, says yes or no to each AI use separately.",
-                [
-                  "Consent register"
-                ]
+                "map-pin",
+                "Location"
               ],
               [
-                "AI checks the rules",
-                "Before anything runs, the system checks consent, the location, the model and the stop button.",
-                [
-                  "Policy check"
-                ]
+                "bot",
+                "AI model"
               ],
               [
-                "Staff decide",
-                "Suggestions wait in a review queue. Staff confirm, change or reject them with a reason.",
-                [
-                  "Review queue",
-                  "Stop"
-                ]
-              ],
-              [
-                "Everything recorded",
-                "Every AI action and every staff decision is written to a record that shows any change.",
-                [
-                  "Audit trail",
-                  "Rights dashboard"
-                ]
+                "octagon-x",
+                "Stop button"
               ]
-            ]
+            ],
+            "cases": [
+              {
+                "ask": "Alert staff about a possible fall",
+                "sub": "Lounge · Margaret, Room 12",
+                "checks": [
+                  [
+                    "ok",
+                    "Said yes to fall alerts"
+                  ],
+                  [
+                    "ok",
+                    "Lounge is a shared area"
+                  ],
+                  [
+                    "ok",
+                    "Approved for falls"
+                  ],
+                  [
+                    "ok",
+                    "Not paused"
+                  ]
+                ],
+                "out": [
+                  "ok",
+                  "Sent to staff",
+                  "Lee checks and decides"
+                ]
+              },
+              {
+                "ask": "Translate a phone call",
+                "sub": "Margaret, Room 12",
+                "checks": [
+                  [
+                    "no",
+                    "Withdrawn on 12 Nov"
+                  ],
+                  [
+                    "skip",
+                    "Not checked"
+                  ],
+                  [
+                    "skip",
+                    "Not checked"
+                  ],
+                  [
+                    "skip",
+                    "Not checked"
+                  ]
+                ],
+                "out": [
+                  "no",
+                  "Nothing runs",
+                  "Staff help the usual way"
+                ]
+              }
+            ],
+            "foot": "Each setting starts from a ready-made profile, and every check and staff decision is written to a record that shows any change."
           },
           "features": [
             {
@@ -3690,7 +3990,8 @@ window.FD = (() => {
                 "Faces and bodies blurred on the device before anything else happens",
                 "Designed so only short event messages leave the site, not video"
               ],
-              "visual": "scene:hrsAlert"
+              "visual": "scene:hr2Alert",
+            "still": true
             },
             {
               "title": "Consent, one purpose at a time",
@@ -3700,7 +4001,8 @@ window.FD = (() => {
                 "Guardians and substitute decision-makers can decide, and the record shows who did",
                 "Withdraw at any time, and related AI processing stops quickly"
               ],
-              "visual": "scene:hrsConsent"
+              "visual": "scene:hr2Consent",
+            "still": true
             },
             {
               "title": "Every suggestion reviewed",
@@ -3710,7 +4012,8 @@ window.FD = (() => {
                 "High-risk matters always go to a person",
                 "Any staff member can stop the AI, and the stop is recorded"
               ],
-              "visual": "scene:hrsReview"
+              "visual": "scene:hr2Review",
+            "still": true
             },
             {
               "title": "One rights dashboard, three views",
@@ -3720,31 +4023,33 @@ window.FD = (() => {
                 "Regulators and auditors: the audit trail and evidence downloads",
                 "Families and residents: their own consent, notices and a way to object or appeal"
               ],
-              "visual": "scene:hrsDashboard"
+              "visual": "scene:hr2Views",
+            "still": true
             }
           ],
           "ai": {
+            "type": "minis",
             "title": "AI that helps, inside the rules.",
             "items": [
               [
-                "file-text",
                 "Care-note drafts",
-                "AI drafts notes and summaries from staff observations, for staff to check and approve."
+                "AI drafts notes and summaries from staff observations, for staff to check and approve.",
+                "hr2MiniNote"
               ],
               [
-                "lightbulb",
                 "Why did the AI say this?",
-                "Every suggestion comes with a plain-language explanation."
+                "Every suggestion comes with a plain-language explanation.",
+                "hr2MiniWhy"
               ],
               [
-                "globe",
                 "Speech and translation",
-                "On-site speech, translation and large text help people understand each other."
+                "On-site speech, translation and large text help people understand each other.",
+                "hr2MiniLang"
               ],
               [
-                "hand-heart",
                 "Respectful language",
-                "Messages are checked for respectful wording before anyone sees them."
+                "Messages are checked for respectful wording before anyone sees them.",
+                "hr2MiniTone"
               ]
             ]
           },
@@ -3877,6 +4182,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "plotara",
+        "rowScene": "plRow",
         "name": "Plotara",
         "short": "Plotara",
         "scene": "plHero",
@@ -3900,6 +4206,81 @@ window.FD = (() => {
           ]
         ],
         "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Tool page upgrade (like LMS 2026-11-30): stages journey, mixed still feature visuals pl3*, minis AI section. Old feature visuals were scene:plFile, plValue, plPortfolio, plTrades.",
+            "page.journey": {
+              "type": "flow",
+              "title": "Find, finance, insure and improve.",
+              "steps": [
+                [
+                  "Search",
+                  "Describe what you need, or search by address.",
+                  [
+                    "Search",
+                    "Listings"
+                  ]
+                ],
+                [
+                  "Research",
+                  "One page of facts for each property, each with its source.",
+                  [
+                    "Property",
+                    "Records"
+                  ]
+                ],
+                [
+                  "Check the numbers",
+                  "Value range, rent and the yearly cost of owning.",
+                  [
+                    "Valuation",
+                    "Finance"
+                  ]
+                ],
+                [
+                  "Finance and insure",
+                  "Compare loans and insurance, with forms filled in for you to check.",
+                  [
+                    "Loans",
+                    "Insurance"
+                  ]
+                ],
+                [
+                  "Improve",
+                  "Ask trades for quotes and compare them side by side.",
+                  [
+                    "Trades",
+                    "Quotes"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "AI that does the paperwork.",
+              "items": [
+                [
+                  "sparkles",
+                  "Plain-language search",
+                  "Describe what you need and get matching properties."
+                ],
+                [
+                  "file-check",
+                  "Forms filled in",
+                  "Loan and insurance forms are filled in, and you confirm every field."
+                ],
+                [
+                  "mail",
+                  "Drafting help",
+                  "Draft messages to agents, lenders and trades."
+                ],
+                [
+                  "shield-check",
+                  "Data stays local",
+                  "Personal data is processed in your own country’s region."
+                ]
+              ]
+            }
+          },
           {
             "date": "2026-11-28",
             "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
@@ -3939,49 +4320,40 @@ window.FD = (() => {
             "faq"
           ],
           "journey": {
-            "type": "flow",
+            "type": "stages",
             "title": "Find, finance, insure and improve.",
+            "text": "One address, from the first search to the renovation, with what you get at each step.",
             "steps": [
-              [
-                "Search",
-                "Describe what you need, or search by address.",
-                [
-                  "Search",
-                  "Listings"
-                ]
-              ],
-              [
-                "Research",
-                "One page of facts for each property, each with its source.",
-                [
-                  "Property",
-                  "Records"
-                ]
-              ],
-              [
-                "Check the numbers",
-                "Value range, rent and the yearly cost of owning.",
-                [
-                  "Valuation",
-                  "Finance"
-                ]
-              ],
-              [
-                "Finance and insure",
-                "Compare loans and insurance, with forms filled in for you to check.",
-                [
-                  "Loans",
-                  "Insurance"
-                ]
-              ],
-              [
-                "Improve",
-                "Ask trades for quotes and compare them side by side.",
-                [
-                  "Trades",
-                  "Quotes"
-                ]
-              ]
+              {
+                "t": "Search",
+                "d": "Describe what you need, or search by address.",
+                "out": "12 homes",
+                "outSub": "match your search"
+              },
+              {
+                "t": "Research",
+                "d": "One page of facts for each property, each with its source.",
+                "out": "18 facts",
+                "outSub": "each with its source"
+              },
+              {
+                "t": "Check the numbers",
+                "d": "Value range, rent and the yearly cost of owning.",
+                "out": "$1.31M",
+                "outSub": "likely value, an estimate"
+              },
+              {
+                "t": "Finance and insure",
+                "d": "Compare loans and insurance, with forms filled in for you to check.",
+                "out": "3 loans",
+                "outSub": "compared by fit and cost"
+              },
+              {
+                "t": "Improve",
+                "d": "Ask trades for quotes and compare them side by side.",
+                "out": "3 quotes",
+                "outSub": "side by side"
+              }
             ]
           },
           "features": [
@@ -3993,7 +4365,8 @@ window.FD = (() => {
                 "Building age, size and roof details where data exists",
                 "Permits and drawings kept in one file"
               ],
-              "visual": "scene:plFile"
+              "visual": "scene:pl4File",
+            "still": true
             },
             {
               "title": "Value and cost estimates",
@@ -4003,7 +4376,8 @@ window.FD = (() => {
                 "Rent and gross yield",
                 "Rates and outgoings in one figure"
               ],
-              "visual": "scene:plValue"
+              "visual": "scene:pl3Value",
+            "still": true
             },
             {
               "title": "Portfolio and equity",
@@ -4013,7 +4387,8 @@ window.FD = (() => {
                 "Totals in your currency",
                 "Lenders listed by fit and cost, not by who pays"
               ],
-              "visual": "scene:plPortfolio"
+              "visual": "scene:pl3Portfolio",
+            "still": true
             },
             {
               "title": "Quotes from trades",
@@ -4023,31 +4398,33 @@ window.FD = (() => {
                 "Reviews only from finished jobs",
                 "Free for customers"
               ],
-              "visual": "scene:plTrades"
+              "visual": "scene:pl3Quotes",
+            "still": true
             }
           ],
           "ai": {
+            "type": "minis",
             "title": "AI that does the paperwork.",
             "items": [
               [
-                "sparkles",
                 "Plain-language search",
-                "Describe what you need and get matching properties."
+                "Describe what you need and get matching properties.",
+                "pl3MiniSearch"
               ],
               [
-                "file-check",
                 "Forms filled in",
-                "Loan and insurance forms are filled in, and you confirm every field."
+                "Loan and insurance forms are filled in, and you confirm every field.",
+                "pl3MiniForm"
               ],
               [
-                "mail",
                 "Drafting help",
-                "Draft messages to agents, lenders and trades."
+                "Draft messages to agents, lenders and trades.",
+                "pl3MiniDraft"
               ],
               [
-                "shield-check",
                 "Data stays local",
-                "Personal data is processed in your own country’s region."
+                "Personal data is processed in your own country’s region.",
+                "pl3MiniRegion"
               ]
             ]
           },
@@ -4163,6 +4540,7 @@ window.FD = (() => {
   },
   {
     "id": "sports",
+    "banner": "assets/industries/sports-banner.jpg",
     "icon": "trophy",
     "artIcon": "sport-shoe",
     "name": "Sports",
@@ -4173,6 +4551,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "primeform",
+        "rowScene": "pfRow",
         "name": "Primeform",
         "short": "Primeform",
         "scene": "pfHero",
@@ -4196,6 +4575,81 @@ window.FD = (() => {
           ]
         ],
         "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Tool page upgrade (like LMS 2026-11-30): three-lane journey, ask AI section, mixed still feature visuals pf3*. Old feature visuals were scene:pfYouth, pfSquad, pfLoad, pfClub.",
+            "page.journey": {
+              "type": "flow",
+              "title": "From sign-up to match day.",
+              "steps": [
+                [
+                  "Set up your club",
+                  "Your academy’s own portal, seasons and membership types.",
+                  [
+                    "Tenant suite",
+                    "Membership"
+                  ]
+                ],
+                [
+                  "Add athletes",
+                  "Rosters, families and parental consent for every minor.",
+                  [
+                    "Roster",
+                    "Family and consent"
+                  ]
+                ],
+                [
+                  "Track load and wellbeing",
+                  "Sessions and daily check-ins build each athlete’s picture.",
+                  [
+                    "Load dashboard",
+                    "Wellness check-in"
+                  ]
+                ],
+                [
+                  "Plan and pick",
+                  "Youth schedules and explained squad suggestions.",
+                  [
+                    "Youth schedule",
+                    "Squad selection"
+                  ]
+                ],
+                [
+                  "Run the club",
+                  "Kit, fees and sponsors in the same place.",
+                  [
+                    "Kit store",
+                    "Sponsors"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "Insights a coach can check.",
+              "items": [
+                [
+                  "sparkles",
+                  "Coach assistant",
+                  "Ask about your squad in plain words and get answers that show where they came from."
+                ],
+                [
+                  "activity",
+                  "Load insights",
+                  "Spots workload spikes and flags who may need a lighter session."
+                ],
+                [
+                  "image",
+                  "Video review",
+                  "Tag clips, and blur players without consent before anything is shared."
+                ],
+                [
+                  "megaphone",
+                  "Safe club messages",
+                  "Drafts updates for parents, and keeps a parent copied on youth chats."
+                ]
+              ]
+            }
+          },
           {
             "date": "2026-11-28",
             "reason": "Rebuilt from the CEO Primeform and Sportsman folders (docs/all-products-summary.md).",
@@ -4242,49 +4696,52 @@ window.FD = (() => {
             "faq"
           ],
           "journey": {
-            "type": "flow",
+            "type": "lanes",
             "title": "From sign-up to match day.",
-            "steps": [
+            "text": "Who does each step, from setting up the club to match day.",
+            "lanes": [
               [
-                "Set up your club",
-                "Your academy’s own portal, seasons and membership types.",
-                [
-                  "Tenant suite",
-                  "Membership"
-                ]
+                "Club admin",
+                "Sets up and runs the club",
+                "building-2"
               ],
               [
-                "Add athletes",
-                "Rosters, families and parental consent for every minor.",
-                [
-                  "Roster",
-                  "Family and consent"
-                ]
+                "Coaches",
+                "Track, plan and pick",
+                "clipboard-check"
               ],
               [
-                "Track load and wellbeing",
-                "Sessions and daily check-ins build each athlete’s picture.",
-                [
-                  "Load dashboard",
-                  "Wellness check-in"
-                ]
-              ],
-              [
-                "Plan and pick",
-                "Youth schedules and explained squad suggestions.",
-                [
-                  "Youth schedule",
-                  "Squad selection"
-                ]
-              ],
-              [
-                "Run the club",
-                "Kit, fees and sponsors in the same place.",
-                [
-                  "Kit store",
-                  "Sponsors"
-                ]
+                "Families",
+                "Consent and kit",
+                "users"
               ]
+            ],
+            "steps": [
+              {
+                "t": "Set up your club",
+                "d": "Your academy’s own portal, seasons and membership types.",
+                "lane": 0
+              },
+              {
+                "t": "Add athletes",
+                "d": "Rosters, families and parental consent for every minor.",
+                "lane": 2
+              },
+              {
+                "t": "Track load and wellbeing",
+                "d": "Sessions and daily check-ins build each athlete’s picture.",
+                "lane": 1
+              },
+              {
+                "t": "Plan and pick",
+                "d": "Youth schedules and explained squad suggestions.",
+                "lane": 1
+              },
+              {
+                "t": "Run the club",
+                "d": "Kit, fees and sponsors in the same place.",
+                "lane": 0
+              }
             ]
           },
           "features": [
@@ -4296,7 +4753,8 @@ window.FD = (() => {
                 "Combined load across school, club and academy",
                 "Separate parent and coach views"
               ],
-              "visual": "scene:pfYouth"
+              "visual": "scene:pf3Week",
+            "still": true
             },
             {
               "title": "Match-day squad selection",
@@ -4306,7 +4764,8 @@ window.FD = (() => {
                 "A plain-language reason for each player",
                 "The coach can swap any pick"
               ],
-              "visual": "scene:pfSquad"
+              "visual": "scene:pf3Pitch",
+            "still": true
             },
             {
               "title": "Load, readiness and return to play",
@@ -4316,7 +4775,8 @@ window.FD = (() => {
                 "Staged return after injury",
                 "Clinical notes limited to medical staff"
               ],
-              "visual": "scene:pfLoad"
+              "visual": "scene:pf3Ready",
+            "still": true
             },
             {
               "title": "Club suite and kit store",
@@ -4326,24 +4786,29 @@ window.FD = (() => {
                 "Children request kit, parents approve and pay",
                 "Sponsor placements with reports"
               ],
-              "visual": "scene:pfClub"
+              "visual": "scene:pf3Kit",
+            "still": true
             }
           ],
           "ai": {
+            "type": "ask",
             "title": "Insights a coach can check.",
-            "items": [
-              [
-                "sparkles",
-                "Coach assistant",
-                "Ask about your squad in plain words and get answers that show where they came from."
-              ],
+            "label": "Coach assistant",
+            "who": "Coach Lee · U14 Lions",
+            "q": "Who needs a lighter session on Thursday?",
+            "a": "Leo Park and Jordan Hale. Both are above their usual load this week, and Jordan reported poor sleep twice.",
+            "sources": [
+              "Load dashboard · last 7 days",
+              "Wellness check-ins · Mon to Wed"
+            ],
+            "side": [
               [
                 "activity",
                 "Load insights",
                 "Spots workload spikes and flags who may need a lighter session."
               ],
               [
-                "image",
+                "video",
                 "Video review",
                 "Tag clips, and blur players without consent before anything is shared."
               ],
@@ -4458,6 +4923,7 @@ window.FD = (() => {
       },
       {
         "slug": "sportsman",
+        "rowScene": "spRow",
         "name": "Sportsman",
         "short": "Sportsman",
         "scene": "spHero",
@@ -4516,49 +4982,89 @@ window.FD = (() => {
             ]
           },
           "journey": {
-            "type": "flow",
+            "type": "day",
             "title": "A day at the venue.",
-            "steps": [
-              [
-                "Set up the field",
-                "Choose the zones and switch on a sport module for each.",
-                [
-                  "Zones",
-                  "Sport modules"
+            "text": "One weekday at a community ground: junior sessions in the afternoon, a match in the evening, and people in charge at every step.",
+            "start": 15,
+            "end": 22,
+            "tracks": [
+              {
+                "name": "Venue team",
+                "sub": "Sets up and reviews",
+                "icon": "map-pin",
+                "items": [
+                  [
+                    15,
+                    15.9,
+                    "Set up zones",
+                    "",
+                    "park"
+                  ],
+                  [
+                    21,
+                    22,
+                    "Review the day",
+                    "",
+                    "report"
+                  ]
                 ]
-              ],
-              [
-                "Coach the session",
-                "Live cues and demonstrations at each station.",
-                [
-                  "Coach app",
-                  "Progress cards"
+              },
+              {
+                "name": "Coaches and stations",
+                "sub": "Cues and demonstrations",
+                "icon": "pencil-ruler",
+                "items": [
+                  [
+                    16,
+                    18,
+                    "Junior sessions · six zones",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    19,
+                    21,
+                    "Evening match",
+                    "",
+                    "kids"
+                  ]
                 ]
-              ],
-              [
-                "Watch wellbeing",
-                "Fatigue and heat signals, sent to the medical crew.",
-                [
-                  "Fatigue signal",
-                  "Medical app"
+              },
+              {
+                "name": "Medical crew",
+                "sub": "Fatigue and heat signals",
+                "icon": "heart-pulse",
+                "items": [
+                  [
+                    17,
+                    17.9,
+                    "Fatigue alert Z5",
+                    "",
+                    "bot"
+                  ],
+                  [
+                    19.6,
+                    20.4,
+                    "Heat check",
+                    "",
+                    "bot"
+                  ]
                 ]
-              ],
-              [
-                "Review close calls",
-                "An evidence pack goes to the official.",
-                [
-                  "Referee console",
-                  "Scoreboard"
+              },
+              {
+                "name": "Officials",
+                "sub": "Evidence for close calls",
+                "icon": "scale",
+                "items": [
+                  [
+                    20,
+                    20.9,
+                    "Close call review",
+                    "",
+                    "report"
+                  ]
                 ]
-              ],
-              [
-                "Review the day",
-                "Use, alerts and every decision, in one log.",
-                [
-                  "Venue console",
-                  "Audit log"
-                ]
-              ]
+              }
             ]
           },
           "features": [
@@ -4570,7 +5076,8 @@ window.FD = (() => {
                 "A station with a signal light in each zone",
                 "Zone states for play, drills, stoppages and medical"
               ],
-              "visual": "scene:spZones"
+              "visual": "scene:sp3Console",
+            "still": true
             },
             {
               "title": "Coaching that stays positive",
@@ -4580,7 +5087,8 @@ window.FD = (() => {
                 "The coach can override any cue",
                 "Progress cards parents can read"
               ],
-              "visual": "scene:spCoach"
+              "visual": "scene:sp3Cue",
+            "still": true
             },
             {
               "title": "Wellbeing and medical alerts",
@@ -4590,7 +5098,8 @@ window.FD = (() => {
                 "Every reading shows how confident it is",
                 "A player comes off only after medical sign-off"
               ],
-              "visual": "scene:spMedical"
+              "visual": "scene:sp4Alert",
+            "still": true
             },
             {
               "title": "Evidence for officials",
@@ -4600,10 +5109,12 @@ window.FD = (() => {
                 "A person confirms before the score changes",
                 "A decision log that shows any edit"
               ],
-              "visual": "scene:spEvidence"
+              "visual": "scene:sp3Evidence",
+            "still": true
             }
           ],
           "principles": {
+            "type": "rules",
             "title": "How Sportsman behaves on the field.",
             "items": [
               [
@@ -4634,27 +5145,36 @@ window.FD = (() => {
             ]
           },
           "ai": {
+            "type": "feed",
             "title": "Sensors that help people see more.",
             "items": [
               [
-                "activity",
+                "5:12 pm",
                 "Movement analysis",
-                "Reads body position frame by frame against good technique."
+                "Knee over toe in Z2. One short cue goes to the station.",
+                "Cue sent",
+                "activity"
               ],
               [
-                "heart-pulse",
+                "5:20 pm",
                 "Fatigue signal",
-                "Compares speed, strides and workload with each player’s own normal."
+                "Player 7 is slower than their own normal. The medic is told.",
+                "78% confident",
+                "heart-pulse"
               ],
               [
-                "radar",
-                "Contactless checks",
-                "Radar and thermal screening when a player is still."
+                "5:31 pm",
+                "Contactless check",
+                "Radar and thermal reading while the player rests.",
+                "Normal",
+                "radar"
               ],
               [
-                "scale",
+                "8:15 pm",
                 "Sensor agreement",
-                "When sensors disagree, a close call goes to a person."
+                "Two sensors disagree on a close call, so it goes to the official.",
+                "To a person",
+                "scale"
               ]
             ]
           },
@@ -4707,6 +5227,81 @@ window.FD = (() => {
           ]
         },
         "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Tool page upgrade (like LMS 2026-11-30): venue day timeline, still feature visuals sp3*, sensor log AI section, principles as rules. Old feature visuals were scene:spZones, spCoach, spMedical, spEvidence.",
+            "page.journey": {
+              "type": "flow",
+              "title": "A day at the venue.",
+              "steps": [
+                [
+                  "Set up the field",
+                  "Choose the zones and switch on a sport module for each.",
+                  [
+                    "Zones",
+                    "Sport modules"
+                  ]
+                ],
+                [
+                  "Coach the session",
+                  "Live cues and demonstrations at each station.",
+                  [
+                    "Coach app",
+                    "Progress cards"
+                  ]
+                ],
+                [
+                  "Watch wellbeing",
+                  "Fatigue and heat signals, sent to the medical crew.",
+                  [
+                    "Fatigue signal",
+                    "Medical app"
+                  ]
+                ],
+                [
+                  "Review close calls",
+                  "An evidence pack goes to the official.",
+                  [
+                    "Referee console",
+                    "Scoreboard"
+                  ]
+                ],
+                [
+                  "Review the day",
+                  "Use, alerts and every decision, in one log.",
+                  [
+                    "Venue console",
+                    "Audit log"
+                  ]
+                ]
+              ]
+            },
+            "page.ai": {
+              "title": "Sensors that help people see more.",
+              "items": [
+                [
+                  "activity",
+                  "Movement analysis",
+                  "Reads body position frame by frame against good technique."
+                ],
+                [
+                  "heart-pulse",
+                  "Fatigue signal",
+                  "Compares speed, strides and workload with each player’s own normal."
+                ],
+                [
+                  "radar",
+                  "Contactless checks",
+                  "Radar and thermal screening when a player is still."
+                ],
+                [
+                  "scale",
+                  "Sensor agreement",
+                  "When sensors disagree, a close call goes to a person."
+                ]
+              ]
+            }
+          },
           {
             "date": "2026-11-28",
             "reason": "Fewer \"people decide\" titles (user 11/28)",

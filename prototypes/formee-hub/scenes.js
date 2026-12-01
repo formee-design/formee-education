@@ -1021,7 +1021,7 @@ window.FS = (() => {
       </div>`;
     },
     // Grading: a rubric with AI drafts per criterion and the teacher's marks.
-    edGrade: () => {
+    edGradeV1: () => {
       const I = window.FI.icon;
       const lv = ['P', 'C', 'D', 'HD'];
       const rows = [['Structure', 2, 2], ['Evidence', 1, 2], ['Clarity', 2, 2]];
@@ -1042,7 +1042,7 @@ window.FS = (() => {
       </div>`;
     },
     // Course Design: a one-line brief becomes a draft course plan for staff to review.
-    edCourse: () => {
+    edCourseV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed ed-cd">
@@ -1051,6 +1051,680 @@ window.FS = (() => {
           <div class="ed-h">${I('book-open', 16)}<span><b>Unit plan</b><small>Workplace Communication</small></span><span class="ui-chip ui-chip--blue">Draft for review</span></div>
           <ol class="ed-cd__weeks">${[['Week 1', 'Communication basics', 'done'], ['Week 2', 'Writing for the workplace', 'done'], ['Week 3', 'Presenting ideas', 'gen'], ['Week 4', '', 'skel']].map(([w, t, k]) => `<li class="is-${k}"><b>${w}</b>${k === 'skel' ? '<span class="lx-skel" style="--w:60%"></span>' : `<span>${t}</span>`}${k === 'done' ? `<i>${I('check', 12)}</i>` : k === 'gen' ? `<em>${SPARK}Writing</em>` : ''}</li>`).join('')}</ol>
           <div class="ed-cd__lo">${['LO1 Write clearly', 'LO2 Present ideas', 'LO3 Give feedback'].map(t => `<span>${t}</span>`).join('')}</div>
+        </div>
+      </div>`;
+    },
+    // Education row v2 (2026-12-01). Marking & Grading: a submitted report with marked passages, an AI draft mark per rubric criterion (checked twice) and the marker's call on each; results wait for the coordinator.
+    edGrade: () => {
+      const I = window.FI.icon;
+      const rows = [[1, 'Analysis', '7.5', 'Accepted', 'green'], [2, 'Evidence', '6', '6.5 · Edited', 'orange'], [0, 'Writing', '8', 'Accepted', 'green']];
+      return `
+      <div class="lx ed ed-gr2">
+        <div class="ed-card ed-gr2__paper">
+          <div class="ed-h">${I('file-text', 16)}<span><b>Business report</b><small>Noah Park · Assessment 2</small></span></div>
+          <div class="ed-gr2__lines">
+            <span class="lx-skel" style="--w:94%"></span><span class="lx-skel" style="--w:86%"></span>
+            <span class="ed-gr2__hl"><i>1</i><span class="lx-skel" style="--w:78%"></span></span>
+            <span class="lx-skel" style="--w:90%"></span><span class="lx-skel" style="--w:64%"></span>
+            <span class="ed-gr2__hl"><i>2</i><span class="lx-skel" style="--w:72%"></span></span>
+            <span class="lx-skel" style="--w:84%"></span><span class="lx-skel" style="--w:92%"></span>
+            <span class="lx-skel" style="--w:76%"></span><span class="lx-skel" style="--w:88%"></span><span class="lx-skel" style="--w:52%"></span>
+          </div>
+        </div>
+        <div class="ed-card ed-gr2__marks">
+          <div class="ed-h">${SPARK}<span><b>Marking by criterion</b><small>AI draft, checked twice</small></span></div>
+          <div class="ed-gr2__tbl">
+            <small></small><small>Criterion</small><small>AI draft</small><small>Marker</small>
+            ${rows.map(([n, c, ai, m, k]) => `<span class="ed-gr2__pin">${n ? `<i>${n}</i>` : ''}</span><span>${c}</span><span class="ed-gr2__ai${k === 'orange' ? ' is-edited' : ''}">${ai}<small>/10</small></span><span class="ui-chip ui-chip--${k}">${m}</span>`).join('')}
+          </div>
+          <div class="ed-gr2__total"><span>Total</span><span class="ed-gr2__bar"><i></i></span><b>22 / 30</b></div>
+        </div>
+        <div class="ed-gr2__hold">${I('lock', 14)}Results held until the coordinator releases them</div>
+      </div>`;
+    },
+    // Course Design: four phases gated by approval; phase 2 maps the course against accreditation standards, with the one gap flagged for the director's review.
+    edCourse: () => {
+      const I = window.FI.icon;
+      const ph = [['Business case', 'done'], ['Course', 'now'], ['Units', ''], ['Teaching', '']];
+      const cols = ['Written', 'Practical', 'Placement'];
+      const rows = [['Professionalism', ['A1', 'P2', 'PL1']], ['OT process', ['A2', 'P1', 'PL2']], ['Communication', ['A3', 'P1', 'PL1']], ['Knowledge', ['A1 A4', 'P3', '']]];
+      return `
+      <div class="lx ed ed-cd2">
+        <ol class="ed-cd2__phases">${ph.map(([t, k], i) => `<li class="${k ? `is-${k}` : ''}"><i>${k === 'done' ? I('check', 12) : i + 1}</i><span><small>Phase ${i + 1}</small>${t}</span></li>`).join('')}</ol>
+        <div class="ed-card ed-cd2__map">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Accreditation mapping</b><small>Master of Occupational Therapy · OT Council standards</small></span></div>
+          <div class="ed-cd2__grid">
+            <small></small>${cols.map(c => `<small>${c}</small>`).join('')}
+            ${rows.map(([n, v]) => `<span class="ed-cd2__std">${n}</span>${v.map(x => x ? `<i>${x}</i>` : `<i class="is-gap"><span class="ui-warn">!</span>Gap</i>`).join('')}`).join('')}
+          </div>
+          <div class="ed-cd2__foot"><span class="ed-cd2__cov"><i></i></span><small>11 of 12 covered</small></div>
+        </div>
+        <div class="ed-card ed-cd2__gate">
+          <span class="ed-flag ed-flag--ai">${SPARK}Placement task suggested</span>
+          <b>Director review · Phase 2</b>
+          <small>Units open once this phase is approved</small>
+          <span class="ed-btns"><i class="is-dark">Approve</i><i>Comment</i></span>
+        </div>
+      </div>`;
+    },
+    // Health row (2026-12-01). AI Human Rights Stack: a possible fall in a shared lounge (no cameras in bedrooms or bathrooms, person blurred on site) passes the four checks before staff are alerted; staff decide, video stays on site.
+    hsRights: () => {
+      const I = window.FI.icon;
+      const checks = [['Consent', 'Margaret said yes'], ['Location', 'Shared area'], ['Model', 'Approved for falls'], ['Stop button', 'Not paused']];
+      return `
+      <div class="lx hs">
+        <div class="ed-card hs-plan">
+          <div class="ed-h">${I('map-pin', 16)}<span><b>Wattle House</b><small>Level 1</small></span></div>
+          <div class="hs-plan__map">
+            <div class="hs-room hs-room--lounge"><img class="hs-room__img" src="assets/health/lounge.jpg" alt=""><span class="hs-room__n">${I('camera', 12)}Lounge</span><span class="hs-fall"></span></div>
+            <div class="hs-room hs-room--off"><span class="hs-room__n">Room 12</span><span class="hs-off">${I('camera-off', 14)}No cameras</span></div>
+            <div class="hs-room hs-room--dining"><img class="hs-room__img" src="assets/health/dining.jpg" alt=""><span class="hs-room__n">${I('camera', 12)}Dining</span></div>
+            <div class="hs-room hs-room--off"><span class="hs-room__n">Bathroom</span><span class="hs-off">${I('camera-off', 14)}No cameras</span></div>
+          </div>
+          <span class="hs-plan__note">${I('eye-off', 12)}Faces and bodies blurred on site</span>
+        </div>
+        <div class="ed-card hs-check">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Rights check</b><small>Before the AI acts</small></span><span class="ui-chip ui-chip--orange">Possible fall · Lounge</span></div>
+          <ul class="hs-check__list">${checks.map(([t, d]) => `<li><span class="ui-ok">${CHECK}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
+          <div class="hs-check__out">${I('bell', 14)}<span>Alert sent to staff on duty</span><span class="ed-btns"><i class="is-dark">Confirm</i><i>Change</i><i>Reject</i></span></div>
+        </div>
+        <div class="hs-site">${I('lock', 14)}Video stays on site. Only the alert is sent.</div>
+      </div>`;
+    },
+    // Childcare row (2026-12-01). Childcare Humanoid Robotics: the robot works through a task list the room approved (support jobs only, direct care refused), an educator is always present, any staff member can stop it, and it never counts toward ratios.
+    ccRowV1: () => {
+      const I = window.FI.icon;
+      const tasks = [['done', 'Pack away the block corner', '9:40'], ['now', 'Fetch paint and aprons', 'Now'], ['next', 'Lunch set-up reminder', '11:30']];
+      return `
+      <div class="lx cc">
+        <div class="ed-card cc-list">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Today’s task list</b><small>Wombat Room · approved by the room lead</small></span></div>
+          <ul class="cc-list__tasks">${tasks.map(([k, t, w]) => `<li class="is-${k}"><i>${k === 'done' ? I('check', 12) : k === 'now' ? I('bot', 12) : ''}</i><span>${t}</span><small>${w}</small></li>`).join('')}</ul>
+          <div class="cc-list__no">${I('ban', 14)}<span><b>Change a nappy</b><small>Refused · direct care stays with educators</small></span></div>
+        </div>
+        <div class="ed-card cc-bot">
+          <div class="ed-h">${I('bot', 16)}<span><b>Support robot</b><small>Working in Wombat Room</small></span></div>
+          <div class="cc-bot__with"><span class="ui-avatar ui-avatar--mint">SL</span><span><b>Sam Lee</b><small>Educator present</small></span><span class="ui-ok">${CHECK}</span></div>
+          <div class="cc-bot__stop"><span class="cc-stop">Stop</span><small>Any staff member can stop it at once</small></div>
+        </div>
+        <div class="cc-ratio">${I('users', 14)}<span>Ratio: <b>2 educators</b> for 8 children</span><span class="cc-ratio__bot">${I('bot', 12)}Robot not counted</span></div>
+      </div>`;
+    },
+    // Childcare row v2 (2026-12-01): one classroom photo (robot doing a support job, educator with the children) with the task list on top and two pins. Drop the photo at assets/childcare/room.jpg and set CC_PHOTO.
+    ccRow: () => {
+      const I = window.FI.icon;
+      const CC_PHOTO = 'assets/childcare/room.jpg';
+      const tasks = [['now', 'Pack away the block corner', 'Now']];
+      return `
+      <div class="lx cc cc2">
+        ${CC_PHOTO ? `<img class="cc2-photo" src="${CC_PHOTO}" alt="">` : `<div class="cc2-photo photo-ph">${I('image', 22)}<small>Photo: classroom, robot tidying, educator with children</small></div>`}
+        <div class="ed-card cc-list cc2-list">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Today’s task list</b><small>Approved by the room lead</small></span></div>
+          <ul class="cc-list__tasks">${tasks.map(([k, t, w]) => `<li class="is-${k}"><i>${k === 'done' ? I('check', 12) : I('bot', 12)}</i><span>${t}</span><small>${w}</small></li>`).join('')}</ul>
+          <div class="cc-list__no">${I('ban', 14)}<span><b>Change a nappy</b><small>Refused · direct care stays with educators</small></span></div>
+        </div>
+        <span class="cc2-pin cc2-pin--bot">${I('bot', 12)}Support robot · not counted toward ratios</span>
+        <span class="cc2-pin cc2-pin--edu">${I('users', 12)}Educator present</span>
+      </div>`;
+    },
+    // Real Estate row (2026-12-01). Plotara: a property file (facts with their sources) over a sales timeline drawn on the stage, ending in an estimate range; yearly cost and next steps (loans, quotes). Address and figures are made up. Drop a house photo at assets/real-estate/house.jpg and set PL_PHOTO.
+    plRowV1: () => {
+      const I = window.FI.icon;
+      const PL_PHOTO = '';
+      const facts = [['Built 1962', 'Council records'], ['Land 412 m²', 'Title'], ['General residential', 'Zoning']];
+      const pts = [['2009', '$612k', 0, 88.8], ['2016', '$845k', 41.2, 65.5], ['2021', '$1.12M', 70.6, 38]];
+      return `
+      <div class="lx pl">
+        <div class="pl-chart">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,88.8 41.2,65.5 70.6,38" /><polyline class="is-est" points="70.6,38 100,19" /></svg>
+          ${pts.map(([y, v, x, t]) => `<span class="pl-pt" style="left:${x}%;top:${t}%"><i></i><small><b>${v}</b> Sold ${y}</small></span>`).join('')}
+          <span class="pl-band"></span>
+          <span class="pl-est"><small>Estimate today</small><b>$1.31M</b><small>Range $1.22M to $1.40M</small></span>
+        </div>
+        <div class="ed-card pl-file">
+          <div class="pl-file__h">${PL_PHOTO ? `<img src="${PL_PHOTO}" alt="">` : `<span class="pl-file__ph">${I('house', 18)}</span>`}<span><b>14 Banksia Street</b><small>Property file</small></span></div>
+          <ul class="pl-file__facts">${facts.map(([f, s]) => `<li><span>${f}</span><em>${s}</em></li>`).join('')}</ul>
+        </div>
+        <div class="pl-cost">${I('calculator', 14)}<span>Yearly cost to own <b>$8,940</b></span><span class="pl-cost__next">Compare loans</span><span class="pl-cost__next">Get trade quotes</span></div>
+      </div>`;
+    },
+    // Real Estate row v2 (2026-12-01): a large property file card with the house photo, next to a small white sales-history chart card ending in today's estimate range. Drop the photo at assets/real-estate/house.jpg and set PL_PHOTO.
+    plRow: () => {
+      const I = window.FI.icon;
+      const PL_PHOTO = 'assets/real-estate/house.jpg';
+      const facts = [['Built 1962', 'Council records'], ['Land 412 m²', 'Title'], ['General residential', 'Zoning']];
+      const pts = [['2009', '$612k', 8, 88.8], ['2016', '$845k', 36, 65.5], ['2021', '$1.12M', 64, 38], ['Today', '', 92, 19]];
+      const line = pts.map(p => `${p[2]},${p[3]}`).join(' ');
+      return `
+      <div class="lx pl pl2">
+        <div class="ed-card pl2-file">
+          ${PL_PHOTO ? `<img class="pl2-file__photo" src="${PL_PHOTO}" alt="">` : `<div class="pl2-file__photo photo-ph">${I('house', 22)}<small>Photo: house front</small></div>`}
+          <div class="pl2-file__body">
+            <div class="pl-file__h"><span><b>14 Banksia Street</b><small>Property file · every fact with its source</small></span></div>
+            <ul class="pl-file__facts">${facts.map(([f, s]) => `<li><span>${f}</span><em>${s}</em></li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="ed-card pl2-chart">
+          <div class="ed-h">${I('chart-scatter', 16)}<span><b>Sales history</b><small>Sold prices and today’s estimate</small></span></div>
+          <div class="pl2-plot">
+            ${pts.map(p => `<span class="pl2-grid" style="left:${p[2]}%"></span>`).join('')}
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="8,100 ${pts.slice(0, 3).map(p => `${p[2]},${p[3]}`).join(' ')} 64,100" />
+              <polyline points="${pts.slice(0, 3).map(p => `${p[2]},${p[3]}`).join(' ')}" /><polyline class="is-est" points="64,38 92,19" />
+            </svg>
+            <span class="pl2-band" style="left:92%"></span>
+            ${pts.slice(0, 3).map(([y, v, x, t]) => `<span class="pl-pt" style="left:${x}%;top:${t}%"><i></i><small><b>${v}</b></small></span>`).join('')}
+            <span class="pl2-flag">Estimate $1.31M<small>$1.22M to $1.40M</small></span>
+          </div>
+          <div class="pl2-axis">${pts.map(p => `<span style="left:${p[2]}%">${p[0]}</span>`).join('')}</div>
+          <div class="pl2-next"><span class="pl2-next__cost"><b>$8,940</b>/yr to own</span><span class="pl-cost__next">Compare loans</span><span class="pl-cost__next">Get quotes</span></div>
+        </div>
+      </div>`;
+    },
+    // Sports rows (2026-12-01). Names and numbers are made up.
+    // Primeform: one junior's weekly load across school, club and academy against a growth-phase cap, next to the explained Saturday squad.
+    pfRow: () => {
+      const I = window.FI.icon;
+      const wk = [[30, 35, 20], [30, 40, 20], [25, 35, 25], [30, 40, 25], [30, 42, 26], [35, 45, 32]];
+      const squad = [['AR', 'Ava Ross', 'Starts', 'green', 'Ready, full week of training', 'mint'], ['LP', 'Leo Park', 'Bench', 'orange', 'Over his load cap this week', 'rose'], ['SO', 'Sam Ortiz', 'Starts', 'green', 'Cleared after a staged return', 'blue']];
+      return `
+      <div class="lx sp">
+        <div class="ed-card pf-load">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--rose">LP</span><span><b>Leo Park</b><small>U14 · school, club and academy</small></span><span class="ui-chip ui-chip--orange">Growth phase</span></div>
+          <div class="pf-plot">
+            <span class="pf-cap"><small>Growth-phase cap</small></span>
+            ${wk.map((v, i) => `<span class="pf-bar${i === 5 ? ' is-over' : ''}">${v.map((h, k) => `<i class="k${k}" style="height:${(h / 120 * 100).toFixed(1)}%"></i>`).join('')}</span>`).join('')}
+          </div>
+          <div class="pf-axis">${wk.map((_, i) => `<span>${i === 5 ? 'This week' : `W${i + 1}`}</span>`).join('')}</div>
+          <ul class="ed-legend pf-legend"><li class="k0">School</li><li class="k1">Club</li><li class="k2">Academy</li></ul>
+        </div>
+        <div class="ed-card pf-squad">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Saturday squad</b><small>Suggested, with a reason for each pick</small></span></div>
+          <ul class="pf-squad__list">${squad.map(([a, n, c, k, r, av]) => `<li><span class="ui-avatar ui-avatar--${av}">${a}</span><span><b>${n}</b><small>${r}</small></span><span class="ui-chip ui-chip--${k}">${c}</span></li>`).join('')}</ul>
+          <span class="pf-squad__swap">${I('pencil-ruler', 12)}The coach can swap any pick</span>
+        </div>
+      </div>`;
+    },
+    // Sportsman: one community field split into six zones, each with its own module and signal light; a fatigue signal goes to the medic, and a multi-angle review pack goes to the official.
+    spRow: () => {
+      const I = window.FI.icon;
+      const DOTS = [[[20, 30], [45, 55], [70, 25], [60, 70]], [[25, 60], [50, 30], [75, 55], [40, 75]], [[15, 40], [35, 65], [55, 30], [75, 60], [85, 35], [45, 45]], [[20, 50], [50, 50], [80, 50]], [[25, 35], [55, 65], [70, 35], [40, 50]], [[50, 45], [30, 70]]];
+      const zones = [['Z1', 'Passing', 'Drills', 'drill'], ['Z2', 'Shooting', 'Drills', 'drill'], ['Z3', 'Small-sided game', 'Play', 'play'], ['Z4', 'Agility', 'Drills', 'drill'], ['Z5', 'Conditioning', 'Medical', 'med'], ['Z6', 'Goalkeeping', 'Stoppage', 'stop']];
+      return `
+      <div class="lx sp sp--field">
+        <div class="sp-field">
+          ${zones.map(([z, m, st, k], zi) => `<div class="sp-zone is-${k}"><span class="sp-zone__n"><b>${z}</b> ${m}</span><span class="sp-dots">${DOTS[zi].map(([x, y], di) => `<i style="left:${x}%;top:${y}%"${k === 'med' && di === 2 ? ' class="is-flag"' : ''}></i>`).join('')}</span><span class="sp-zone__st"><i></i>${st}</span></div>`).join('')}
+          ${['tl', 'tr', 'bl'].map(p => `<span class="sp-cam sp-cam--${p}">${I('cctv', 12)}</span>`).join('')}
+        </div>
+        <div class="ed-card sp-alert">
+          <div class="ed-h">${I('heart-pulse', 16)}<span><b>Fatigue signal · Zone 5</b><small>Sent to the medic on duty</small></span><span class="ui-chip ui-chip--orange">78% confident</span></div>
+          <p>The player comes off only after medical sign-off.</p>
+          <span class="ed-btns"><i class="is-dark">Sign off</i><i>Keep watching</i></span>
+        </div>
+        <div class="sp-ref">${I('flag', 14)}Review pack · 3 angles in sync · the official decides</div>
+      </div>`;
+    },
+    // AI Human Rights Stack feature visuals v2 (2026-12-01): still drawings, each in its own form. Names and times are made up.
+    // Alerts in shared areas: the camera view is blurred on the device and stays inside the site; only a short event message crosses the boundary.
+    hr2Alert: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx hr2">
+        <div class="hr2-site">
+          <span class="hr2-site__tag">${I('house', 14)}On site · Wattle House</span>
+          <div class="hr2-cam"><img src="assets/health/lounge.jpg" alt=""><span class="hr2-cam__blur"></span><span class="hr2-cam__lbl">${I('camera', 12)}Lounge · shared area</span><span class="hr2-cam__chip">${I('eye-off', 12)}Blurred on the device</span></div>
+          <span class="hr2-site__keep">${I('lock', 12)}Video stays here</span>
+        </div>
+        <span class="hr2-wire"></span>
+        <div class="ed-card hr2-msg">
+          <span class="ed-flag">${I('bell', 12)}Possible fall</span>
+          <b>Lounge · 2:04 pm</b>
+          <small>Sent to staff on duty</small>
+          <span class="hr2-msg__only">Only this message leaves the site</span>
+        </div>
+      </div>`;
+    },
+    // Consent, one purpose at a time: one resident's consent card, decided by a substitute decision-maker, with one purpose withdrawn.
+    hr2Consent: () => {
+      const I = window.FI.icon;
+      const rows = [['Fall alerts', 'Yes', 'green', '3 Mar'], ['Care-note drafts', 'Yes', 'green', '3 Mar'], ['Translation', 'Withdrawn', 'orange', '12 Nov'], ['Photos to family', 'No', 'gray', '3 Mar']];
+      return `
+      <div class="lx hr2">
+        <div class="ed-card hr2-con">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--rose">MW</span><span><b>Margaret Wills</b><small>Room 12 · consent record</small></span></div>
+          <p class="hr2-con__by">${I('hand-heart', 12)}Decided by Anna, her daughter and substitute decision-maker</p>
+          <ul class="hr2-con__list">${rows.map(([p, v, k, d]) => `<li><span>${p}</span><span class="ui-chip ui-chip--${k}">${v}</span><small>${d}</small></li>`).join('')}</ul>
+        </div>
+        <div class="ed-card hr2-stop">
+          <small>12 Nov · 9:40 am</small>
+          <b>Translation withdrawn</b>
+          <span class="ed-check">${CHECK}Related AI processing stopped</span>
+        </div>
+      </div>`;
+    },
+    // Every suggestion reviewed: an AI suggestion with its plain-language reason, the staff decision with a required reason, and the stop button any staff member can press.
+    hr2Review: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx hr2">
+        <div class="ed-card hr2-rev">
+          <span class="ed-flag ed-flag--ai">${SPARK}AI suggestion · Room 12</span>
+          <b class="hr2-rev__t">Add a night check at 2 am</b>
+          <p class="hr2-rev__why">${I('lightbulb', 12)}<span><b>Why?</b> Two possible falls near the bed this week.</span></p>
+          <span class="ed-btns"><i>Confirm</i><i>Change</i><i class="is-dark">Reject</i></span>
+          <span class="hr2-rev__reason"><small>Reason (required)</small>Her son is staying overnight this week.</span>
+        </div>
+        <div class="ed-card hr2-kill">
+          <span class="hr2-kill__btn">${I('octagon-x', 20)}</span>
+          <b>Stop the AI</b>
+          <small>Any staff member, any time</small>
+          <span class="hr2-kill__log">Stopped by Lee · 3:12 am · recorded</span>
+        </div>
+        <span class="hr2-risk">${I('bell', 12)}High risk goes to the nurse on duty</span>
+      </div>`;
+    },
+    // One rights dashboard, three views: the same page seen by a manager, a regulator and a family member.
+    hr2Views: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx hr2">
+        <div class="ed-card hr2-v hr2-v--m"><span class="hr2-v__who">Manager</span>
+          <span class="hr2-v__kpi"><small>Consent coverage</small><b>92%</b><span class="hr2-v__bar"><i></i></span></span>
+          <span class="hr2-v__row"><span>Incidents this week</span><b>3</b></span><span class="hr2-v__row"><span>Settings changes</span><b>1</b></span></div>
+        <div class="ed-card hr2-v hr2-v--r"><span class="hr2-v__who">Regulator</span>
+          <ul class="hr2-v__log">${[['2:04 pm', 'Alert sent · consent checked'], ['2:06 pm', 'Staff confirmed · reason given'], ['2:30 pm', 'Record unchanged']].map(([t, d]) => `<li><small>${t}</small><span>${d}</span></li>`).join('')}</ul>
+          <span class="hr2-v__btn">${I('download', 12)}Download evidence</span></div>
+        <div class="ed-card hr2-v hr2-v--f"><span class="hr2-v__who">Family</span>
+          <b class="hr2-v__name">Margaret’s consent</b>
+          <span class="hr2-v__row"><span>Fall alerts</span><span class="ui-chip ui-chip--green">Yes</span></span>
+          <span class="hr2-v__row"><span>Translation</span><span class="ui-chip ui-chip--orange">Withdrawn</span></span>
+          <span class="hr2-v__btn is-dark">Object or appeal</span></div>
+      </div>`;
+    },
+    // Minis v2 (2026-12-01): each mini is one small screen with the input and what the AI made of it, not loose chips.
+    hr2MiniNote: () => `
+      <div class="lx hr2 hr2-mini"><div class="hr2-mc">
+        <div class="hr2-mc__in"><small>${window.FI.icon('mic', 11)}From staff</small><span>“Ate half her lunch, quiet afternoon.”</span></div>
+        <div class="hr2-mc__out"><small>${SPARK}Care-note draft</small><span>Lunch: about half. Calm, rested in the afternoon.</span>
+          <span class="hr2-mc__btns"><i class="is-dark">Approve</i><i>Edit</i></span></div>
+      </div></div>`,
+    hr2MiniWhy: () => `
+      <div class="lx hr2 hr2-mini"><div class="hr2-mc">
+        <div class="hr2-mc__in"><small>${SPARK}Suggestion · Room 12</small><span><b>Add a night check at 2 am</b></span></div>
+        <div class="hr2-mc__out hr2-mc__out--why"><small>${window.FI.icon('lightbulb', 11)}Why the AI suggests this</small>
+          <ul><li>Two possible falls near the bed</li><li>Both between 1 and 3 am</li></ul></div>
+      </div></div>`,
+    hr2MiniLang: () => `
+      <div class="lx hr2 hr2-mini"><div class="hr2-mc">
+        <div class="hr2-mc__line"><em>EN</em><span>Your daughter is here.</span></div>
+        <span class="hr2-mc__tr">${window.FI.icon('languages', 12)}Translated on site</span>
+        <div class="hr2-mc__line is-big"><em>IT</em><span>Sua figlia è qui.</span></div>
+      </div></div>`,
+    hr2MiniTone: () => `
+      <div class="lx hr2 hr2-mini"><div class="hr2-mc">
+        <div class="hr2-mc__in"><small>${window.FI.icon('message-square', 11)}Message to the team</small><span>Margaret <s>refused meds again</s> <ins>chose not to take her 9 am dose</ins>.</span></div>
+        <div class="hr2-mc__foot"><span class="ed-check">${CHECK}Respectful wording</span><span class="hr2-mc__btns"><i class="is-dark">Use suggestion</i></span></div>
+      </div></div>`,
+    // Childcare Humanoid Robotics feature visuals v2 (2026-12-01): still drawings. Names are made up.
+    // Support jobs: a room plan where the robot only works the shelf and art table side; the play mat, nappy room and sleep room are no-go areas.
+    cc3Room: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx cc3">
+        <div class="cc3-room">
+          <span class="cc3-room__tag">Wombat Room</span>
+          <div class="cc3-zone cc3-zone--mat"><small>Play mat</small><span class="cc3-dots"><i class="is-edu"></i><i></i><i></i><i></i></span><em>${I('ban', 12)}Robot keeps clear</em></div>
+          <div class="cc3-zone cc3-zone--shelf"><small>Block shelf</small></div>
+          <div class="cc3-zone cc3-zone--art"><small>Art table</small></div>
+          <div class="cc3-zone cc3-zone--no cc3-zone--nap"><small>${I('bed', 12)}Sleep room</small><em>No entry</em></div>
+          <div class="cc3-zone cc3-zone--no cc3-zone--nappy"><small>Nappy change</small><em>No entry</em></div>
+          <svg class="cc3-path" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="68,56 68,30 78,30"/><polyline points="68,56 84,56 84,74"/></svg>
+          <span class="cc3-bot" style="--x:68%;--y:56%">${I('bot', 14)}</span>
+        </div>
+        <div class="ed-card cc3-jobs">
+          <b>Today’s jobs</b>
+          <ul>${[['done', 'Pack away blocks'], ['now', 'Fetch paint and aprons'], ['next', 'Lunch set-up reminder']].map(([k, t]) => `<li class="is-${k}"><i>${k === 'done' ? CHECK : k === 'now' ? I('bot', 11) : ''}</i>${t}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+    },
+    // Safety you can see: any staff member's stop button goes to a separate safety controller that cuts motor power; restart only on site.
+    cc3Safety: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx cc3">
+        <div class="cc3-stops">${[['SL', 'Sam', 'Lead educator', 'mint'], ['PR', 'Priya', 'Educator', 'blue'], ['JO', 'Jo', 'Cook', 'amber']].map(([a, n, r, c]) => `<div class="ed-card cc3-stop"><span class="ui-avatar ui-avatar--${c}">${a}</span><span><b>${n}</b><small>${r}</small></span><span class="cc3-stop__btn">Stop</span></div>`).join('')}</div>
+        <span class="cc3-wire"></span>
+        <div class="ed-card cc3-ctrl">
+          <span class="cc3-ctrl__ico">${I('cpu', 18)}</span>
+          <b>Safety controller</b><small>Separate from the robot’s software</small>
+          <span class="cc3-ctrl__off">${I('power', 14)}Motor power off</span>
+        </div>
+        <div class="cc3-lock">${I('lock', 14)}<span><b>Restart only on site</b><small>Never remotely</small></span></div>
+      </div>`;
+    },
+    // Learning prompts: a picture card on the robot's screen with no names or scores, guardian consent first, and the educator records how the child went.
+    cc3Prompts: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx cc3">
+        <div class="cc3-screen">
+          <span class="cc3-screen__q">What is this?</span>
+          <span class="cc3-screen__pic">${I('apple', 40)}</span>
+          <span class="cc3-screen__note">No names or scores on screen</span>
+        </div>
+        <div class="ed-card cc3-rec">
+          <span class="ed-check">${CHECK}Guardian consent on file</span>
+          <b>Educator notes</b>
+          <ul>${[['Named the fruit', 'ok'], ['Counted to five', 'ok'], ['Try colours again', 'next']].map(([t, k]) => `<li class="is-${k}"><i>${k === 'ok' ? CHECK : ''}</i>${t}</li>`).join('')}</ul>
+          <small>Recorded by Sam, not the robot</small>
+        </div>
+      </div>`;
+    },
+    // Local data: camera and audio processed inside the centre; only backups leave, to an Australian cloud region; access is logged and data is erased on request.
+    cc3Data: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx cc3">
+        <div class="cc3-site">
+          <span class="cc3-site__tag">${I('house', 14)}In the centre</span>
+          <div class="cc3-proc">${I('camera', 16)}<span><b>Camera and audio</b><small>Processed on site</small></span></div>
+          <div class="ed-card cc3-log"><b>Access log</b>${[['9:02 am', 'Sam viewed the daily report'], ['2:15 pm', 'Priya exported tasks']].map(([t, d]) => `<span><small>${t}</small>${d}</span>`).join('')}</div>
+        </div>
+        <span class="cc3-wire cc3-wire--data"></span>
+        <div class="ed-card cc3-cloud">${I('cloud', 18)}<b>Backup</b><small>Australian cloud region only</small><span class="cc3-erase">${I('trash-2', 12)}Erase on request</span></div>
+      </div>`;
+    },
+    // Childcare feature visuals v3 (2026-12-01): one calm panel per feature (title + a plain table or list), bleeding off the stage like a product window.
+    cc4Tasks: () => {
+      const rows = [['Pack away blocks', 'Support', 'Approved', 'green'], ['Fetch paint and aprons', 'Support', 'Approved', 'green'], ['Lunch set-up reminder', 'Reminder', 'Approved', 'green'], ['Change a nappy', 'Direct care', 'Refused', 'red']];
+      return `
+      <div class="lx cc3 pnl">
+        <span class="pnl__layer"></span>
+        <div class="pnl__card">
+          <b class="pnl__title">Task list</b>
+          <div class="pnl__table pnl__table--3"><span>Task</span><span>Type</span><span>Status</span>
+            ${rows.map(([t, k, s, c]) => `<b>${t}</b><span><i class="pnl__pill">${k}</i></span><span><span class="ui-chip ui-chip--${c}">${s}</span></span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
+    cc4Safety: () => {
+      const I = window.FI.icon;
+      const rows = [['gauge', 'Speed', 'Slow limit, always on'], ['octagon-x', 'Stop button', 'Every staff member'], ['cpu', 'Motor power', 'Separate safety controller'], ['lock', 'Restart', 'On site only']];
+      return `
+      <div class="lx cc3 pnl">
+        <span class="pnl__layer"></span>
+        <div class="pnl__card">
+          <b class="pnl__title">Safety</b>
+          <ul class="pnl__list">${rows.map(([ic, t, v]) => `<li><span class="pnl__ico">${I(ic, 16)}</span><b>${t}</b><span>${v}</span></li>`).join('')}</ul>
+        </div>
+      </div>`;
+    },
+    cc4Prompts: () => {
+      const I = window.FI.icon;
+      const rows = [['image', 'What is this?', 'Picture card'], ['volume-2', 'Count to five', 'Read aloud'], ['image', 'Which colour?', 'Picture card']];
+      return `
+      <div class="lx cc3 pnl">
+        <span class="pnl__layer"></span>
+        <div class="pnl__card">
+          <b class="pnl__title">Picture prompts</b>
+          <ul class="pnl__list pnl__list--play">${rows.map(([ic, t, k]) => `<li><span class="pnl__play">${I(ic, 14)}</span><b>${t}</b><span><i class="pnl__pill">${k}</i></span></li>`).join('')}
+            <li class="is-fade"><span class="pnl__play"></span><i class="lx-skel" style="--w:40%"></i><span></span></li></ul>
+          <p class="pnl__foot">No names or scores on screen. Educators record how children went.</p>
+        </div>
+      </div>`;
+    },
+    // Plotara tool page visuals v2 (2026-12-01). Address, figures and names are made up; estimates are marked as estimates.
+    // One file for every property: a calm panel, every fact with its source.
+    pl3File: () => {
+      const rows = [['Last sold', '$1.12M · 2021', 'Sales records'], ['Built', '1962', 'Council records'], ['Land', '412 m²', 'Title'], ['Zoning', 'General residential', 'Planning scheme'], ['Roof', 'Terracotta tile', 'Listing photos']];
+      return `
+      <div class="lx pl3 pnl">
+        <span class="pnl__layer"></span>
+        <div class="pnl__card">
+          <b class="pnl__title">14 Banksia Street</b>
+          <div class="pnl__table"><span>Fact</span><span>Value</span><span>Source</span>
+            ${rows.map(([f, v, s]) => `<b>${f}</b><span>${v}</span><span><span class="pnl__pill">${s}</span></span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
+    // Value and cost estimates: comparable sales as dots on a price scale, the estimate range over them, and the yearly cost of owning.
+    pl3Value: () => {
+      const comps = [[18, 80], [26, 62], [34, 86], [41, 70], [45, 90], [56, 76], [63, 64], [72, 84], [80, 60]];
+      return `
+      <div class="lx pl3">
+        <div class="ed-card pl3-val">
+          <div class="ed-h"><span><b>Value estimate</b><small>From 9 comparable sales nearby</small></span><span class="ui-chip ui-chip--orange">Estimate</span></div>
+          <div class="pl3-scale">
+            <span class="pl3-band" style="left:30%;width:40%"></span>
+            ${comps.map(([x, y]) => `<i class="pl3-dot" style="left:${x}%;top:${y}%"></i>`).join('')}
+            <span class="pl3-likely" style="left:50%"><b>$1.31M</b><small>Likely</small></span>
+          </div>
+          <div class="pl3-axis"><span>$1.22M<small>Low</small></span><span>$1.40M<small>High</small></span></div>
+          <small class="pl3-note">Not a formal valuation</small>
+        </div>
+        <div class="ed-card pl3-cost">
+          <b>Yearly cost to own</b><span class="pl3-cost__big">$8,940</span>
+          ${[['Rates', '$2,610'], ['Insurance', '$1,980'], ['Water and upkeep', '$4,350']].map(([k, v]) => `<span class="pl3-cost__row"><span>${k}</span><b>${v}</b></span>`).join('')}
+          <span class="pl3-cost__rent">Likely rent $620 a week</span>
+        </div>
+      </div>`;
+    },
+    // Portfolio and equity: three homes in three countries, loan and equity per home, totals in your own currency.
+    pl3Portfolio: () => {
+      const homes = [['Sydney', 'AUD', '$1.31M', 62, 'Loan 38%'], ['Auckland', 'NZD', '$980k', 45, 'Loan 55%'], ['London', 'GBP', '£640k', 80, 'Loan 20%']];
+      return `
+      <div class="lx pl3">
+        <div class="ed-card pl3-port">
+          <div class="ed-h"><span><b>Your portfolio</b><small>3 homes · totals in AUD</small></span></div>
+          <ul>${homes.map(([c, cur, v, eq, ln]) => `<li><span class="pl3-port__c"><b>${c}</b><small>${cur} · ${v}</small></span><span class="pl3-port__bar"><i style="width:${eq}%"></i></span><small>${ln}</small></li>`).join('')}</ul>
+          <div class="pl3-port__tot"><span>Estimated equity</span><b>A$2.04M</b></div>
+          <span class="pl3-legend"><i></i>Equity<i class="is-loan"></i>Loan</span>
+        </div>
+      </div>`;
+    },
+    // Quotes from trades: three builder quotes side by side, with what the owner chose to share.
+    pl3Quotes: () => {
+      const I = window.FI.icon;
+      const q = [['Harbour Builds', '$38,400', '3 weeks', '4.8', 12], ['North Line Co', '$41,900', '2 weeks', '4.6', 8], ['Oak and Iron', '$36,750', '5 weeks', '4.9', 21]];
+      return `
+      <div class="lx pl3">
+        <div class="pl3-share">${I('eye', 12)}Shared: floor area, age and plans <span>${I('eye-off', 12)}Not shared: name and phone</span></div>
+        <div class="pl3-quotes">${q.map(([n, p, w, r, j], i) => `<div class="ed-card pl3-q${i === 2 ? ' is-pick' : ''}"><b>${n}</b><span class="pl3-q__p">${p}</span><span class="pl3-q__row"><small>Start</small>${w}</span><span class="pl3-q__row"><small>Reviews</small>${I('star', 11)} ${r} · ${j} jobs</span></div>`).join('')}</div>
+        <small class="pl3-quotes__foot">Reviews only from finished jobs</small>
+      </div>`;
+    },
+    pl3MiniSearch: () => `
+      <div class="lx pl3 hr2-mini"><div class="hr2-mc">
+        <div class="hr2-mc__in"><small>${window.FI.icon('search', 11)}You type</small><span>“3 bedrooms near a good school, under $1.4M”</span></div>
+        <div class="hr2-mc__out"><small>${SPARK}12 matching homes</small><span>Sorted by fit, each with its property file</span></div>
+      </div></div>`,
+    pl3MiniForm: () => `
+      <div class="lx pl3 hr2-mini"><div class="hr2-mc">
+        <small>${window.FI.icon('file-check', 11)}Loan application · filled in for you</small>
+        ${[['Property', '14 Banksia Street'], ['Purchase price', '$1,310,000'], ['Deposit', '20%']].map(([k, v]) => `<span class="pl3-mf"><span>${k}</span><b>${v}</b><i>${CHECK}</i></span>`).join('')}
+        <span class="pl3-mf__note">You confirm every field</span>
+      </div></div>`,
+    pl3MiniDraft: () => `
+      <div class="lx pl3 hr2-mini"><div class="hr2-mc">
+        <small>${window.FI.icon('mail', 11)}To the agent · draft</small>
+        <span class="pl3-md">Hi Sam, could we see 14 Banksia Street on Saturday morning?</span>
+        <span class="hr2-mc__btns"><i class="is-dark">Send</i><i>Edit</i></span>
+      </div></div>`,
+    pl3MiniRegion: () => `
+      <div class="lx pl3 hr2-mini"><div class="hr2-mc">
+        <small>${window.FI.icon('lock', 11)}Your personal data</small>
+        <span class="pl3-mr">${window.FI.icon('map-pin', 14)}<span><b>Processed in Australia</b>Your own country’s region</span></span>
+      </div></div>`,
+    // Primeform tool page visuals v2 (2026-12-01). Names and numbers are made up.
+    // Youth and junior schedule: one junior's week across school, club and academy, against a growth-phase load cap.
+    pf3Week: () => {
+      const days = [['Mon', [['School PE', 's']]], ['Tue', [['Club training', 'c']]], ['Wed', [['Academy', 'a']]], ['Thu', [['Club training', 'c'], ['Academy', 'x']]], ['Fri', []], ['Sat', [['Club match', 'c']]], ['Sun', []]];
+      return `
+      <div class="lx pf3">
+        <div class="ed-card pf3-week">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--rose">LP</span><span><b>Leo Park · U14</b><small>School, club and academy</small></span><span class="ui-chip ui-chip--orange">Growth phase</span></div>
+          <div class="pf3-days">${days.map(([d, s]) => `<div class="pf3-day"><small>${d}</small>${s.map(([t, k]) => `<span class="pf3-ses is-${k}">${k === 'x' ? `<s>${t}</s><em>Over cap</em>` : t}</span>`).join('') || '<span class="pf3-rest">Rest</span>'}</div>`).join('')}</div>
+          <span class="ed-legend pf3-legend"><i class="k-s"></i>School<i class="k-c"></i>Club<i class="k-a"></i>Academy</span>
+        </div>
+        <div class="ed-card pf3-cap">
+          <b>Weekly load</b>
+          <span class="pf3-cap__n">312<small> / 340 cap</small></span>
+          <span class="pf3-cap__bar"><i style="width:92%"></i><em style="left:100%"></em></span>
+          <small>Adding Thursday’s academy session would go over</small>
+          <span class="pf3-views"><i class="is-on">Coach view</i><i>Parent view</i></span>
+        </div>
+      </div>`;
+    },
+    // Match-day squad selection: a formation on a half pitch, one pick explained, and the bench.
+    pf3Pitch: () => {
+      const I = window.FI.icon;
+      const xi = [['GK', 50, 88], ['DL', 18, 68], ['DC', 38, 72], ['DC', 62, 72], ['DR', 82, 68], ['MC', 30, 46], ['MC', 50, 50, 1], ['MC', 70, 46], ['FW', 50, 22]];
+      return `
+      <div class="lx pf3">
+        <div class="pf3-pitch">
+          <span class="pf3-pitch__box"></span><span class="pf3-pitch__arc"></span>
+          ${xi.map(([p, x, y, sel]) => `<span class="pf3-pl${sel ? ' is-sel' : ''}" style="left:${x}%;top:${y}%">${p}</span>`).join('')}
+        </div>
+        <div class="ed-card pf3-why">
+          <span class="ed-flag ed-flag--ai">${SPARK}Why Ava starts</span>
+          <b>Ava Ross · midfield</b>
+          <ul>${['Full week of training', 'No injury flags', 'Readiness 92'].map(t => `<li>${CHECK}${t}</li>`).join('')}</ul>
+        </div>
+        <div class="pf3-bench">${I('users', 14)}<span><b>Bench</b> Leo Park (load cap) · Sam Ortiz</span><span class="pf3-bench__swap">${I('rotate-ccw', 12)}Coach can swap any pick</span></div>
+      </div>`;
+    },
+    // Load, readiness and return to play: a calm panel, one row per athlete with a suggestion for staff to review.
+    pf3Ready: () => {
+      const I = window.FI.icon;
+      const rows = [['Ava Ross', '92', 'Play', 'green', 'Coach'], ['Sam Ortiz', '80', 'Play', 'green', 'Coach'], ['Leo Park', '61', 'Modify', 'orange', 'Coach'], ['Jordan Hale', '38', 'Rest', 'red', 'Physio']];
+      return `
+      <div class="lx pf3 pnl">
+        <span class="pnl__layer"></span>
+        <div class="pnl__card">
+          <b class="pnl__title">Readiness today</b>
+          <div class="pnl__table pf3-rt"><span>Athlete</span><span>Readiness</span><span>Suggestion</span><span>Reviewed by</span>
+            ${rows.map(([n, r, s, c, w]) => `<b>${n}</b><span>${r}</span><span><span class="ui-chip ui-chip--${c}">${s}</span></span><span>${w}</span>`).join('')}
+          </div>
+          <span class="pf3-lockrow">${I('lock', 12)}Clinical notes: medical staff only</span>
+        </div>
+      </div>`;
+    },
+    // Club suite and kit store: a child asks for kit, a parent approves and pays, and a sponsor sees its report.
+    pf3Kit: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx pf3">
+        <div class="ed-card pf3-req">
+          <small>Kit request from Noah · U12</small>
+          <div class="pf3-item"><span class="pf3-item__ico">${I('shirt', 22)}</span><span><b>Training jersey</b><small>Size 12 · $45</small></span></div>
+          <span class="pf3-req__state">Waiting for a parent</span>
+        </div>
+        <span class="pf3-arrow">${I('arrow-right', 16)}</span>
+        <div class="ed-card pf3-pay">
+          <small>Parent · approve and pay</small>
+          <b>Training jersey for Noah</b>
+          <span class="pf3-pay__sum"><span>Total</span><b>$45.00</b></span>
+          <span class="ed-btns"><i class="is-dark">Approve and pay</i><i>Decline</i></span>
+        </div>
+      </div>`;
+    },
+    // Plotara "One file" v2 (2026-12-01): a tabbed property file (Facts open, each with its source) and the permits and drawings kept in the same file. Not the bleeding panel, so pages don't all open the same way.
+    pl4File: () => {
+      const I = window.FI.icon;
+      const rows = [['Last sold', '$1.12M · 2021', 'Sales records'], ['Built', '1962', 'Council'], ['Land', '412 m²', 'Title'], ['Zoning', 'General residential', 'Planning']];
+      return `
+      <div class="lx pl3">
+        <div class="ed-card pl4-file">
+          <div class="pl4-photo"><img src="assets/real-estate/house.jpg" alt=""><span class="pl4-photo__tag"><b>14 Banksia Street</b><small>Property file</small></span></div>
+          <div class="pl4-tabs"><span class="is-on">Facts</span><span>Sales history</span><span>Permits</span></div>
+          <ul class="pl4-facts">${rows.map(([f, v, s]) => `<li><small>${f}</small><b>${v}</b><span class="pl4-src">${I('file-text', 11)}${s}</span></li>`).join('')}</ul>
+        </div>
+        <div class="ed-card pl4-docs">
+          <b>Permits and drawings</b>
+          ${[['Deck extension permit', '2015 · PDF'], ['Floor plan', '1962 · PDF']].map(([t, m]) => `<span class="pl4-doc"><span class="pl4-doc__ico">${I('file-text', 14)}</span><span><b>${t}</b><small>${m}</small></span></span>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Sportsman tool page visuals v2 (2026-12-01). Names and numbers are made up.
+    // A field in six zones: a venue console with a field minimap, and each zone's module, group and signal light.
+    sp3Console: () => {
+      const z = [['Z1', 'Passing', 'U10 · 12', 'Drills', 'g'], ['Z2', 'Shooting', 'U12 · 10', 'Drills', 'g'], ['Z3', 'Small-sided game', 'U14 · 14', 'Play', 'b'], ['Z4', 'Agility', 'U10 · 8', 'Drills', 'g'], ['Z5', 'Conditioning', 'U16 · 12', 'Medical', 'o'], ['Z6', 'Goalkeeping', 'U14 · 4', 'Stoppage', 'n']];
+      return `
+      <div class="lx sp3">
+        <div class="ed-card sp3-con">
+          <div class="ed-h"><span><b>Venue console</b><small>Riverside Park · field 1</small></span></div>
+          <div class="sp3-con__body">
+            <div class="sp3-mini">${z.map(([id, , , , k]) => `<span class="is-${k}">${id}</span>`).join('')}</div>
+            <ul class="sp3-zl">${z.map(([id, m, g, st, k]) => `<li><b>${id}</b><span>${m}<small>${g}</small></span><span class="sp3-st is-${k}"><i></i>${st}</span></li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>`;
+    },
+    // Coaching that stays positive: one short cue at the station, a safe demonstration, and a progress card parents can read.
+    sp3Cue: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx sp3">
+        <div class="sp3-station">
+          <small>Station Z1 · Passing</small>
+          <b class="sp3-cue">Plant your standing foot beside the ball.</b>
+          <span class="sp3-demo">${I('bot', 14)}Humanoid demonstrating at the station</span>
+          <span class="sp3-over">${I('rotate-ccw', 12)}Coach can override</span>
+        </div>
+        <div class="ed-card sp3-prog">
+          <small>Progress card · for parents</small>
+          <b>Passing · Noah, U10</b>
+          <ul>${[['Standing foot', 'ok'], ['Follow-through', 'ok'], ['Weight of pass', 'next']].map(([t, k]) => `<li class="is-${k}"><i>${k === 'ok' ? CHECK : ''}</i>${t}</li>`).join('')}</ul>
+          <span class="sp3-prog__bar"><i style="width:66%"></i></span>
+        </div>
+      </div>`;
+    },
+    // Wellbeing and medical alerts: staged levels, the current signal with its confidence, and medical sign-off before a player comes off.
+    sp3Alert: () => {
+      const I = window.FI.icon;
+      const lv = [['Watch', 'Coach keeps an eye', ''], ['Check', 'Medic checks the player', 'is-now'], ['Come off', 'Only after medical sign-off', 'is-lock']];
+      return `
+      <div class="lx sp3">
+        <ol class="sp3-lv">${lv.map(([t, d, k], i) => `<li class="${k}"><span class="sp3-lv__n">${i + 1}</span><span><b>${t}</b><small>${d}</small></span>${k === 'is-lock' ? `<span class="sp3-lv__lock">${I('lock', 12)}</span>` : ''}</li>`).join('')}</ol>
+        <div class="ed-card sp3-sig">
+          <span class="ed-flag">${I('heart-pulse', 12)}Fatigue signal · Z5</span>
+          <b>Player 7 · U16</b>
+          <span class="sp3-conf"><span>Confidence</span><b>78%</b></span>
+          <span class="sp3-conf__bar"><i style="width:78%"></i></span>
+          <small>Sent to the medic on duty</small>
+        </div>
+      </div>`;
+    },
+    // Evidence for officials: three synced angles, sensors that agree, and the official's call written to a log.
+    sp3Evidence: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx sp3">
+        <div class="ed-card sp3-ev">
+          <div class="ed-h"><span><b>Review pack · Close call</b><small>Evening match · 72 min</small></span><span class="ui-chip ui-chip--green">Sensors agree</span></div>
+          <div class="sp3-angles">${['Goal line', 'Behind goal', 'Side'].map((t, i) => `<span class="sp3-ang sp3-ang--${i}"><i></i><small>${t}</small></span>`).join('')}</div>
+          <span class="sp3-sync">${I('clock', 12)}All three angles in sync · 20:15:42</span>
+        </div>
+        <div class="ed-card sp3-call">
+          <b>Official decides</b>
+          <span class="ed-btns"><i class="is-dark">Goal</i><i>No goal</i></span>
+          <small>${I('file-text', 11)}Written to the decision log</small>
+        </div>
+      </div>`;
+    },
+    // Sportsman medical alerts v2 (2026-12-01): one alert card read top to bottom (signal, what it is based on, staged levels, who decides), instead of loose cards.
+    sp4Alert: () => {
+      const I = window.FI.icon;
+      const steps = [['Watch', 'Coach', 'done'], ['Check', 'Medic', 'now'], ['Come off', 'After medical sign-off', 'lock']];
+      return `
+      <div class="lx sp3">
+        <div class="ed-card sp4">
+          <div class="ed-h"><span class="sp4__ico">${I('heart-pulse', 18)}</span><span><b>Fatigue signal · Zone 5</b><small>Player 7 · U16</small></span><span class="ui-chip ui-chip--orange">78% confident</span></div>
+          <div class="sp4__from"><small>Based on</small>${['Movement', 'Workload', 'Wearable (optional)'].map(t => `<span>${t}</span>`).join('')}</div>
+          <ol class="sp4__steps">${steps.map(([t, w, k], i) => `<li class="is-${k}"><span class="sp4__dot">${k === 'done' ? CHECK : k === 'lock' ? I('lock', 12) : i + 1}</span><b>${t}</b><small>${w}</small></li>`).join('')}</ol>
+          <div class="sp4__foot"><small>Sent to the medic on duty</small><span class="ed-btns"><i class="is-dark">Sign off</i><i>Keep watching</i></span></div>
         </div>
       </div>`;
     },
