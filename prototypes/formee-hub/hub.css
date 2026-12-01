@@ -5,16 +5,16 @@
   /* Landing-scale values that tokens/tokens.css does not have yet (app UI tops out at 48px type, 64px spacing).
      Values mirror the Pulse landing type scale (d4 80, d3 64, d1 40). Kept here until we decide which to promote. */
   --hub-container: 1280px;
-  --hub-gutter: clamp(16px, 4vw, 48px);
+  --hub-gutter: clamp(16px, calc(4vw / var(--zv, 1)), 48px);
   --hub-nav-h: 86px;
-  --hub-section-space: clamp(88px, 10vw, 160px);
-  --hub-font-size-d4: clamp(44px, 5.6vw, 80px);
-  --hub-font-size-d3: clamp(36px, 4.4vw, 64px);
-  --hub-font-size-d1: clamp(28px, 2.8vw, 40px);
-  --hub-font-size-statement: clamp(26px, 3vw, 44px);
-  --hub-font-size-stat: clamp(56px, 6.5vw, 88px);
+  --hub-section-space: clamp(88px, calc(10vw / var(--zv, 1)), 160px);
+  --hub-font-size-d4: clamp(44px, calc(5.6vw / var(--zv, 1)), 80px);
+  --hub-font-size-d3: clamp(36px, calc(4.4vw / var(--zv, 1)), 64px);
+  --hub-font-size-d1: clamp(28px, calc(2.8vw / var(--zv, 1)), 40px);
+  --hub-font-size-statement: clamp(26px, calc(3vw / var(--zv, 1)), 44px);
+  --hub-font-size-stat: clamp(56px, calc(6.5vw / var(--zv, 1)), 88px);
   --hub-btn-h-sm: 38px;   /* Pulse .btn */
-  --hub-btn-h-md: 46px;   /* Pulse nav buttons */
+  --hub-btn-h-md: 48px;   /* Pulse nav buttons (46 → 48 to match ai.formeeholdings.com, 2026-12-01) */
   --hub-btn-pad-sm: 14px;
   --hub-btn-h-lg: 48px;   /* plan card buttons (Figma 1177:472) */
   --hub-btn-h-xl: 56px;   /* Compare all plans */
@@ -282,7 +282,7 @@ ol, ul { list-style: none; }
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: max(calc(100svh - 96px), 820px);
+  min-height: max(calc(calc(100svh / var(--zv, 1)) - 96px), 820px);
   padding: calc(var(--hub-nav-h) + var(--spacing-5xl)) 0 var(--spacing-7xl);
   overflow: hidden;
   color: var(--color-neutral-0);
@@ -815,12 +815,12 @@ ol, ul { list-style: none; }
 .footer__bottom small { font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); font-weight: var(--font-weight-medium); color: var(--color-neutral-500); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 767px) {
   .biz-body { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
   .mega-menu__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--spacing-3xl); }
   .hub-nav { gap: var(--spacing-2xl); }
 }
-@media (max-width: 960px) {
+@media (max-width: 767px) {
   .about__grid { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
   .biz__layout { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2xl); }
   .biz-index {

@@ -80,9 +80,10 @@
     const h = hero.getBoundingClientRect();
     const rs = ['.hero__title', '.hero__sub', '#heroCard'].map(q => hero.querySelector(q)).filter(Boolean).map(e => e.getBoundingClientRect());
     const L = Math.min(...rs.map(r => r.left)), R = Math.max(...rs.map(r => r.right)), T = Math.min(...rs.map(r => r.top)), B = Math.max(...rs.map(r => r.bottom));
-    cx = (L + R) / 2 - h.left; cy = (T + B) / 2 - h.top;
+    const z = window.FSite ? FSite.zoom() : 1; // rects are in zoomed screen px, the canvas in layout px
+    cx = ((L + R) / 2 - h.left) / z; cy = ((T + B) / 2 - h.top) / z;
     // Rings start on a circle that already clears the copy block, not from the middle of the text
-    r0 = (Math.max(R - L, B - T) / 2 + 32) * .8; // 80% of a circle that fully clears the copy
+    r0 = (Math.max(R - L, B - T) / 2 / z + 32) * .8; // 80% of a circle that fully clears the copy
     navB = (document.querySelector('.hub-header') || { offsetHeight: 86 }).offsetHeight; // keep the nav labels clean
     calm = r0; // quiet zone behind the copy
     // Sparkles: a random tenth of the grid squares, each with its own phase and tempo
@@ -187,7 +188,8 @@
     hero.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       const h = hero.getBoundingClientRect();
-      spot.tx = e.clientX - h.left; spot.ty = e.clientY - h.top;
+      const z = window.FSite ? FSite.zoom() : 1;
+      spot.tx = (e.clientX - h.left) / z; spot.ty = (e.clientY - h.top) / z;
       if (!spot.on && spot.a < .02) { spot.x = spot.tx; spot.y = spot.ty; }
       spot.on = true;
     });

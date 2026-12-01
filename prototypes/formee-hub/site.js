@@ -5,6 +5,24 @@ window.FSite = (() => {
   'use strict';
   const { BUSINESSES, TOOLS, PRICING } = window.FD;
 
+  /* ---------- Page scale (2026-12-01): same rule as the Pulse site (ai.formeeholdings.com, pulse-landing/main.js) ----------
+     About 1730 to 1920 wide: real size (zoom 1). Narrower: the whole page scales down so it keeps the 1920 Figma proportions.
+     Wider: scales up. Below 768 there is no zoom and the mobile CSS takes over. Desktop-only breakpoints (900 to 1240) were
+     moved to 767 for this, because a zoomed page always lays out wider than 1700 CSS px. */
+  const fitZoom = () => {
+    const cw = window.innerWidth;
+    let z = 1;
+    if (cw >= 768) { const col = Math.min(1459, cw - 2 * (48 + 0.055 * cw)); z = cw > 1920 ? cw / 1920 : Math.min(1, col / 1440); }
+    document.documentElement.style.zoom = z === 1 ? '' : String(z);
+    // vh / vw units ignore zoom, so the CSS divides them by --zv; scroll maths uses getBoundingClientRect (already zoomed)
+    document.documentElement.style.setProperty('--zv', z);
+    // Pinned Products scroll needs about 780 CSS px of height (was a max-height: 760px media query, which ignores zoom)
+    document.documentElement.classList.toggle('is-short-view', innerHeight / z < 780);
+    return z;
+  };
+  let ZOOM = fitZoom();
+  addEventListener('resize', () => { ZOOM = fitZoom(); });
+
   /* ---------- Helpers ---------- */
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -17,12 +35,20 @@ window.FSite = (() => {
   const ARROW = I('arrow-right', 16, 'arrow');
   const EXT = I('arrow-up-right', 16);
   const CHEV = I('chevron-down', 16, 'hub-nav__chev');
+  // Prototype sign-in (2026-12-01): account.js saves formeeUser in localStorage. Logged in, the header shows the account menu.
+  const USER = (() => { try { return JSON.parse(localStorage.getItem('formeeUser')); } catch (e) { return null; } })();
+  const initial = u => (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+  const firstName = u => (u.name || '').trim().split(' ')[0] || 'Account';
   const tag = p => p.status ? `<span class="tag tag--soon">${p.status}</span>` : '';
   const money = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
 
   // Page addresses (all pages sit in this folder)
   const URL_ = {
     home: 'v3-store.html',
+    login: 'login.html',
+    signup: 'signup.html',
+    account: (tab) => `account.html${tab ? '#' + tab : ''}`,
+    cart: (tier, add) => `cart.html${tier || add ? '?' + [tier && `tier=${tier}`, add && `add=${add}`].filter(Boolean).join('&') : ''}`,
     industries: 'industries.html',
     industry: id => `industry.html?id=${id}`,
     products: 'products.html',
@@ -58,9 +84,18 @@ window.FSite = (() => {
           <a class="hub-nav__item${on('contact')}" href="${URL_.contact()}">Contact</a>
         </nav>
         <div class="hub-header__right store-actions">
-          <a class="store-login" href="#" data-placeholder="Log in">Log in</a>
+          ${USER ? `<div class="acct-menu" id="acctMenu">
+            <button class="acct-menu__btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="acct-menu__avatar">${initial(USER)}</span><span class="acct-menu__name">${firstName(USER)}</span>${I('chevron-down', 16, 'acct-menu__chev')}</button>
+            <div class="acct-menu__pop" role="menu">
+              <div class="acct-menu__who"><b>${USER.name || 'Formee customer'}</b><small>${USER.email || ''}</small></div>
+              <a role="menuitem" href="${URL_.account('subscriptions')}">${I('layers', 18)}Subscriptions</a>
+              <a role="menuitem" href="${URL_.account('billing')}">${I('credit-card', 18)}Billing</a>
+              <a role="menuitem" href="${URL_.account('profile')}">${I('circle-user-round', 18)}Profile</a>
+              <button role="menuitem" type="button" data-logout>${I('log-out', 18)}Log out</button>
+            </div>
+          </div>` : `<a class="store-login" href="${URL_.login}">Log in</a>`}
           <a class="btn btn--md btn--outline store-demo" href="${URL_.demo}"><span>Request a demo</span></a>
-          <a class="btn btn--md store-start" href="${URL_.pricing}"><span>Start free</span></a>
+          <a class="btn btn--md store-start" href="${URL_.pricing}"><span>${USER ? 'Add tools' : 'Start free'}</span></a>
           <button class="hub-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
         </div>
       </div>
@@ -100,7 +135,8 @@ window.FSite = (() => {
           <a class="mobile-menu__page" href="${URL_.products}">Products</a>
           <a class="mobile-menu__page" href="${URL_.pricing}">Pricing</a>
           <a class="mobile-menu__page" href="${URL_.contact()}">Contact</a>
-          <a class="btn btn--md" href="${URL_.pricing}">Start free</a>
+          ${USER ? `<a class="mobile-menu__page" href="${URL_.account()}">Account</a>` : `<a class="mobile-menu__page" href="${URL_.login}">Log in</a>`}
+          <a class="btn btn--md" href="${URL_.pricing}">${USER ? 'Add tools' : 'Start free'}</a>
         </div>
       </div>
     </header>
@@ -122,7 +158,7 @@ window.FSite = (() => {
           </div>
         </div>
         <div class="footer__col"><h5>Industries</h5>${byOrder().map(b => `<a href="${URL_.industry(b.id)}">${b.name}</a>`).join('')}</div>
-        <div class="footer__col"><h5>Buy</h5><a href="${URL_.pricing}">Pricing</a><a href="${URL_.products}">All tools</a><a href="${URL_.pricing}">Start free</a></div>
+        <div class="footer__col"><h5>Buy</h5><a href="${URL_.pricing}">Pricing</a><a href="${URL_.cart()}">Cart</a>${USER ? `<a href="${URL_.account()}">Account</a><a href="#" data-logout>Log out</a>` : `<a href="${URL_.login}">Log in</a><a href="${URL_.signup}">Create account</a>`}</div>
         <div class="footer__col"><h5>Company</h5><a href="${URL_.home}#faq">FAQ</a><a href="${URL_.contact()}">Contact</a><a href="${URL_.terms}">Terms of Use</a><a href="${URL_.privacy}">Privacy</a></div>
         <div class="footer__bottom"><small>© 2026 Formee Holdings</small></div>
       </div>
@@ -223,7 +259,7 @@ window.FSite = (() => {
       <p class="plan__lead">${{ basic: 'For trying one tool with a small team.', standard: 'For teams using Formee every day.', premium: 'For larger teams and heavier use.' }[t.id]}</p>
       <div class="plan__price"><small>from</small><b>US$<span data-m="${t.monthly}" data-a="${t.annual_monthly}">${t.monthly}</span></b><small>${unit}</small></div>
       <ul class="plan__list plan__list--check"><li>${t.trial_card_required ? '14-day free trial, card required' : '14-day free trial, no card'}</li><li>30-day money-back guarantee</li><li>Credits and usage: to be set by Formee</li></ul>
-      <a class="btn btn--md${t.id === recommended ? '' : ' btn--outline'}" href="#" data-placeholder="Checkout"><span>Start free</span></a>
+      <a class="btn btn--md${t.id === recommended ? '' : ' btn--outline'}" href="${URL_.cart(t.id)}"><span>Start free</span></a>
     </article>`).join('');
 
   const billingToggleHTML = id => `
@@ -374,6 +410,46 @@ window.FSite = (() => {
     $('#contactReset').addEventListener('click', () => { form.reset(); fill(''); form.classList.remove('is-sent'); });
   }
 
+  // Account menu in the header (logged in) and Log out links anywhere on the page
+  function initAccountMenu() {
+    const m = $('#acctMenu');
+    if (m) {
+      const btn = $('.acct-menu__btn', m);
+      const set = open => { m.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+      btn.addEventListener('click', e => { e.stopPropagation(); set(!m.classList.contains('is-open')); });
+      document.addEventListener('click', e => { if (!m.contains(e.target)) set(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest('[data-logout]')) return;
+      e.preventDefault();
+      localStorage.removeItem('formeeUser');
+      location.href = document.body.dataset.page === 'account' ? URL_.home : location.href.split('#')[0];
+    });
+  }
+
+  // Prototype only: chip at the bottom left to see every page logged out or logged in
+  const DEMO_USER = { name: 'Alex Morgan', email: 'alex.morgan@northside.edu.au', company: 'Northside College' };
+  function initAuthSwitch() {
+    const sw = document.createElement('div');
+    sw.className = 'hero-switch auth-switch';
+    sw.setAttribute('role', 'group');
+    sw.setAttribute('aria-label', 'Prototype: login state');
+    sw.innerHTML = '<span class="hero-switch__label">Screen</span>' + [['out', 'Logged out'], ['in', 'Logged in']]
+      .map(([k, l]) => `<button type="button" data-auth="${k}" aria-pressed="${(k === 'in') === !!USER}">${l}</button>`).join('');
+    document.body.appendChild(sw);
+    sw.addEventListener('click', e => {
+      const b = e.target.closest('[data-auth]');
+      if (!b || (b.dataset.auth === 'in') === !!USER) return;
+      if (b.dataset.auth === 'in') localStorage.setItem('formeeUser', JSON.stringify(DEMO_USER));
+      else localStorage.removeItem('formeeUser');
+      const pg = document.body.dataset.page, nx = new URLSearchParams(location.search).get('next');
+      // Logging in from the Log in / Create account pages goes where the form would have gone
+      if (b.dataset.auth === 'in' && (pg === 'login' || pg === 'signup')) location.href = nx === 'checkout' ? 'cart.html?step=payment' : nx === 'account' || !nx ? URL_.account() : URL_.home;
+      else location.reload();
+    });
+  }
+
   function initToast() {
     const toast = $('#toast');
     let t;
@@ -395,6 +471,8 @@ window.FSite = (() => {
     document.body.insertAdjacentHTML('afterbegin', SYMBOL + headerHTML(active));
     document.body.insertAdjacentHTML('beforeend', footerHTML());
     initHeader();
+    initAccountMenu();
+    initAuthSwitch();
     initToast();
     initFaq();
     initContactForm();
@@ -474,7 +552,7 @@ window.FSite = (() => {
     const scroller = $('#toolExploreScroll');
     const N = inds.length;
     const pinned = () => getComputedStyle(scroller).getPropertyValue('--pinned').trim() === '1';
-    const span = () => scroller.offsetHeight - innerHeight;
+    const span = () => scroller.getBoundingClientRect().height - innerHeight; // both in zoomed screen px
     const update = () => {
       if (!pinned()) return;
       const top = scroller.getBoundingClientRect().top;
@@ -494,6 +572,6 @@ window.FSite = (() => {
   }
 
 
-  return { initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
+  return { zoom: () => ZOOM, USER, initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
     ctaBand, pageHero, heroActions, contactFormHTML, faqHTML, tiersHTML, billingToggleHTML, trustHTML, I };
 })();

@@ -60,7 +60,7 @@
           <article class="pr-card${rec ? ' is-rec' : ''}">
             <h3>${t.name}${rec ? '<span class="pr-card__badge">Recommended</span>' : ''}</h3><p>${lead[t.id]}</p>
             ${head}
-            <a class="btn btn--md${rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>Start free trial</span></a>
+            <a class="btn btn--md${rec ? '' : ' btn--outline'}" href="${U.cart(t.id, focus ? focus.slug : bd && bd.id)}"><span>Start free trial</span></a>
             <ul class="pr-card__checks"><li>${S.I('check', 16)}${PRICING.trialDays}-day free trial${t.trial_card_required ? ', card required' : ', no card'}</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
           </article>`;
     };
@@ -571,7 +571,7 @@
             <thead><tr><th class="cmp2-note">All prices in US dollars, per tool per month. Rows marked To be set are still being decided by Formee.</th>${PRICING.tiers.map(t => `
               <th class="${t.id === REC ? 'is-rec' : ''}"><span class="cmp2-name">${t.name}</span>
                 <span class="cmp2-price">${t.contact_sales ? '<b>Custom</b>' : `<b>${priceSpan(t.monthly, t.annual_monthly)}</b><small>/month</small>`}</span>
-                <a class="btn btn--md${t.id === REC ? '' : ' btn--outline'}" href="${t.contact_sales ? U.contact() : '#'}"${t.contact_sales ? '' : ' data-placeholder="Checkout"'}><span>${t.contact_sales ? 'Contact sales' : 'Start free'}</span></a>
+                <a class="btn btn--md${t.id === REC ? '' : ' btn--outline'}" href="${t.contact_sales ? U.contact() : U.cart(t.id)}"><span>${t.contact_sales ? 'Contact sales' : 'Start free'}</span></a>
               </th>`).join('')}</tr></thead>
             ${CMP_GROUPS.map(([g, rows]) => `<tbody>
               <tr class="cmp2-group"><th>${g}</th>${PRICING.tiers.map(t => `<td class="${t.id === REC ? 'is-rec' : ''}"></td>`).join('')}</tr>
@@ -830,8 +830,10 @@
 
   // Inner pages use a light top area (no dark gradient); the header switches to dark text to match
   document.body.classList.add('page-light');
-  main.innerHTML = (R[page] || R.industries)();
+  const FA = window.FAccount; // Buy flow pages (login, signup, cart) live in account.js
+  main.innerHTML = (R[page] || (FA && FA[page]) || R.industries)();
   S.init({ active: { industries: 'industries', industry: 'industries', products: 'products', tool: 'products', pricing: 'pricing', about: 'about', contact: 'contact' }[page] });
+  if (FA && FA[page]) FA.init(page);
   S.initToolExplore(); // Products page explorer (no-op elsewhere)
 
   /* ---------- Page behaviours ---------- */

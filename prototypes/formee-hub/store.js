@@ -55,8 +55,9 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // The circle hugs the copy block: centred on it, radius from the title width
       const c = $('.hero__content', hero).getBoundingClientRect(), tt = $('.hero__title', hero).getBoundingClientRect(), h = hero.getBoundingClientRect();
-      cx = c.left - h.left + c.width / 2; cy = c.top - h.top + c.height / 2;
-      R = tt.width * .7;
+      const z = window.FSite ? FSite.zoom() : 1; // rects are in zoomed screen px, the canvas in layout px
+      cx = (c.left - h.left + c.width / 2) / z; cy = (c.top - h.top + c.height / 2) / z;
+      R = tt.width * .7 / z;
     };
     const paths = Array.from({ length: BUCKETS }, () => []);
     const draw = now => {
@@ -294,7 +295,7 @@
         const wasHidden = !a.width;
         c.animate(wasHidden
           ? [{ opacity: 0, transform: 'translateY(12px) scale(.97)' }, { opacity: 1, transform: 'none' }]
-          : [{ transform: `translate(${a.left - r.left}px, ${a.top - r.top}px)` }, { transform: 'none' }],
+          : [{ transform: `translate(${(a.left - r.left) / FSite.zoom()}px, ${(a.top - r.top) / FSite.zoom()}px)` }, { transform: 'none' }],
           { duration: 420, delay: wasHidden ? i * 30 : 0, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
       });
     });
