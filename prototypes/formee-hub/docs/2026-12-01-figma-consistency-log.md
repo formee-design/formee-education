@@ -57,3 +57,30 @@ HTML (store.css, last block, desktop only):
 - AI Human Rights Stack (1302:5236) was not in your list, audited anyway.
 - Not yet compared one by one against the web: features row graphics (2259 high everywhere, so the spacing matches), pricing card internals, FAQ item spacing, the Numbered List / Bento / Photos blocks, CTA.
 - Shared: web CTA 546 vs Figma 540, footer 531 vs 528.
+
+### Update 2 (2026-12-02, after the first tool push)
+- Header to description gap: Figma Section Header has 20 between title and description in every tool frame (header 104 with one line, 132 with two), web had 12. Web tool pages now use 20 (statement too). Role photo row: Figma Row is the 416 cards + 24, web `.tp-photos` now has 24 bottom padding.
+- Pricing header description max width 800 (Figma fits the line in 720, browser text is a little wider, it left one orphan word on Primeform).
+- Contact page rules for hero padding and title size are desktop only now (mobile keeps 36px title, checked at 375: no horizontal overflow on contact, industry, tool pages).
+
+Section heights after the changes, Figma (hero first, CTA left out) vs web (hero is nav + hero in the web; 756 in the web equals nav 86 + 670 so compare to Figma 86 + hero):
+
+| Tool | Figma | Web |
+|------|-------|-----|
+| HR Module | 672, 510, 2256, 764, 768, 1105, 661, 380 | 756, 512, 2259, 764, 802, 1106, 661, 380 |
+| Crew OS | 672, 538, 2256, 764, 744, 1105, 661, 380 | 756, 538, 2259, 764, 778, 1106, 661, 380 |
+| BlueGen | 672, 534, 498, 2256, 744, 764, 1005, 784, 380 | 756, 534, 450, 2259, 806, 764, 1004, 784, 380 |
+| BigBrother | 672, 700, 2259, 394, 530, 752, 442, 728, 402 | 756, 700, 2259, 394, 530, 778, 432, 728, 402 |
+| Watchdog | 672, 392, 624, 2259, 530, 776, 1033, 851, 380 | 756, 392, 576, 2259, 530, 778, 1004, 851, 380 |
+| Aegis | 672, 380, 2259, 512, 722, 764, 442, 756, 402 | 756, 432, 2259, 512, 754, 764, 432, 756, 402 |
+| LMS | 704, 1097, 2259, 764, 904, 1157, 728, 540 | 808, 1102, 2259, 764, 904, 1250, 728, 536 |
+| SMS | 580, 833, 2256, 804, 752, 1157, 728, 540 | 780, 833, 2259, 832, 815, 1250, 728, 536 |
+| Lumina | 574, 332, 710, 2256, 752, 688, 1113, 851, 540 | 756, 332, 710, 2259, 778, 688, 992, 851, 536 |
+| Childcare | 619, 380, 2259, 710, 613, 434, 776, 442, 756 | 756, 432, 2259, 666, 573, 394, 778, 500, 756 |
+| Human Rights Stack | 619, 380, 678, 2259, 776, 530, 1033, 784 | 756, 400, 585, 2259, 802, 530, 1072, 784 |
+| Plotara | 619, 2259, 586, 570, 804, 994, 851 | 756, 2259, 546, 530, 806, 1016, 851 |
+| Primeform | 619, 2259, 576, 856, 776, 1018, 756, 402 | 756, 2259, 536, 816, 778, 1012, 756, 402 |
+| Sportsman | 619, 332, 782, 2259, 550, 707, 776, 442, 756, 402 | 756, 332, 734, 2259, 510, 667, 778, 432, 756, 402 |
+
+Reading it: most sections are within a few px. The remaining gaps are (1) 40 to 48 px in Journey / Day / Sign-off / Rules / AI blocks (Figma frames built later use 80 between header and content, web uses 40; some Figma containers also carry 24 to 48 of extra bottom room), (2) pricing sections, which depend on how many tool rows each plan card lists, (3) statement and roles blocks where the web copy wraps to a different number of lines than Figma (432 vs 380 on Childcare/Aegis, 500 vs 442).
+Next steps if continuing: pick one header-to-content rule (40 or 80), then align the Figma containers with the extra bottom room, then compare pricing card rows and the FAQ item spacing.

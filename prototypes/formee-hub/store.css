@@ -622,10 +622,12 @@
 .contact-hero { background: var(--color-neutral-0); }
 .contact-hero .hero__bg { display: none; }
 /* Figma 'Formee contact · 1920' (1229:227): section on white, 96 above (below the 86 nav) and 96 below; the card is the neutral-50 block. */
-.contact-hero.page-hero { padding: calc(var(--hub-nav-h) + var(--spacing-7xl) + var(--spacing-3xl)) 0 calc(var(--spacing-7xl) + var(--spacing-3xl)); }
 .contact-split .contact-form { background: var(--color-neutral-50); box-shadow: none; }
-.contact-split__intro .page-hero__title { font-size: 64px; line-height: 68px; letter-spacing: -0.025em; }
 .contact-split__intro .page-hero__sub { max-width: 560px; margin-top: var(--spacing-2xl); font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); color: var(--color-neutral-600); }
+@media (min-width: 768px) {
+  .contact-hero.page-hero { padding: calc(var(--hub-nav-h) + var(--spacing-7xl) + var(--spacing-3xl)) 0 calc(var(--spacing-7xl) + var(--spacing-3xl)); }
+  .contact-split__intro .page-hero__title { font-size: 64px; line-height: 68px; letter-spacing: -0.025em; }
+}
 .contact-form .field select:has(option[value=""]:checked) { color: var(--color-neutral-500); } /* empty Tool select reads like a placeholder (Figma 1244:1886) */
 .contact-form .field--check { margin-top: 0; }
 .contact-form .check { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); }
@@ -5171,8 +5173,13 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
   body[data-page="tool"] .crumbs span { font-weight: var(--font-weight-semibold); }
   body[data-page="tool"] .crumbs i { color: var(--color-neutral-300); }
   .tp-statement__title { font-size: 56px; line-height: 60px; letter-spacing: -0.025em; text-wrap: balance; }
-  .tp-statement .tp-sub { margin-top: var(--spacing-lg); }
+  /* Figma Formee / Section Header: title 56 then description with 20 between (header 104 with a one-line description, 132 with two lines); web had 12 */
+  body[data-page="tool"] .tp-title + .tp-sub, .tp-statement .tp-sub { margin-top: var(--spacing-xl); }
+  /* role photo cards: Figma Row is the 416 cards plus 24 below (440) */
+  body[data-page="tool"] .tp-photos { padding-bottom: var(--spacing-2xl); }
   .pr-head .tp-title { line-height: 68px; }
+  /* Figma fits this one-line description in 720; browser text runs a little wider, so give it room instead of leaving a one-word second line */
+  .pr-head, .pr-head .tp-sub { max-width: 800px; }
   /* Hero: Figma build A (HR Module, the reference frame): 86 nav above, then 96 section padding + 48 container padding on both sides of the film, so the film starts 144 under the nav and 144 above the next section. Web had 54 / 96. Builds B and C in Figma differ (see log), A is used because it is the HR Module reference frame. */
   body[data-page="tool"] .tool-hero { padding-top: calc(var(--hub-nav-h) + var(--spacing-7xl) + var(--spacing-3xl) + var(--spacing-5xl)); padding-bottom: calc(var(--spacing-7xl) + var(--spacing-3xl) + var(--spacing-5xl)); }
   /* "More for X": 96 below the cards before the CTA band (Figma has 96 here, the web had 0) */
