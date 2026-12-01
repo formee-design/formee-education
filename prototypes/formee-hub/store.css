@@ -5160,3 +5160,21 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
   /* Explore other industries: slide photo 228.75 high so the slide is 360.75 like Figma 1244:2179 (band stays 96 above, 96 + the carousel's 32 shadow room below) */
   body[data-page="industry"] .ind-slide__photo { aspect-ratio: auto; height: 228.75px; }
 }
+
+/* =====================================================================
+   Tool pages synced to the Figma tool frames (2026-12-02), part 1 of the tool audit (docs/2026-12-01-figma-consistency-log.md).
+   Statement title is Display 56/60 -2.5% in all Figma tool frames (web had 64/1.06), breadcrumb is the plain 14/22 Figma component,
+   pricing title is 64/68. Desktop only.
+   ===================================================================== */
+@media (min-width: 768px) {
+  body[data-page="tool"] .crumbs { letter-spacing: 0; text-transform: none; }
+  body[data-page="tool"] .crumbs span { font-weight: var(--font-weight-semibold); }
+  body[data-page="tool"] .crumbs i { color: var(--color-neutral-300); }
+  .tp-statement__title { font-size: 56px; line-height: 60px; letter-spacing: -0.025em; text-wrap: balance; }
+  .tp-statement .tp-sub { margin-top: var(--spacing-lg); }
+  .pr-head .tp-title { line-height: 68px; }
+  /* Hero: Figma build A (HR Module, the reference frame): 86 nav above, then 96 section padding + 48 container padding on both sides of the film, so the film starts 144 under the nav and 144 above the next section. Web had 54 / 96. Builds B and C in Figma differ (see log), A is used because it is the HR Module reference frame. */
+  body[data-page="tool"] .tool-hero { padding-top: calc(var(--hub-nav-h) + var(--spacing-7xl) + var(--spacing-3xl) + var(--spacing-5xl)); padding-bottom: calc(var(--spacing-7xl) + var(--spacing-3xl) + var(--spacing-5xl)); }
+  /* "More for X": 96 below the cards before the CTA band (Figma has 96 here, the web had 0) */
+  body[data-page="tool"] .tp-sec--more { padding-bottom: calc(var(--spacing-7xl) + var(--spacing-3xl)); }
+}
