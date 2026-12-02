@@ -1,4 +1,5 @@
-/* Home hero variants (prototype, 2026-11-26)
+/* Home hero (2026-12-02: B · Ripple is the main and only hero; the switcher below is gone, notes kept for history)
+   Home hero variants (prototype, 2026-11-26)
    1. Version switcher pill at the bottom right (2026-11-27): A = Orbit (the former C · Orbit+, hero-orbit-plus.js, default), B = water-drop dot ripple.
       The original orbit hero is archived (?hero=old, no button). Picks reload the page with ?hero=a|b (also remembered in localStorage; the inline script at the top of <body> applies it before store.js).
    2. Hero B (internally data-hero="d"): a canvas dot grid (small squares, digital look) behind the centred copy. Every 12s a drop sends a train of
@@ -14,20 +15,7 @@
   const body = document.body;
   const cur = body.dataset.hero === 'd' ? 'b' : body.dataset.hv === 'e' ? 'a' : 'old';
 
-  // ---------- switcher ----------
-  const sw = document.createElement('div');
-  sw.className = 'hero-switch';
-  sw.setAttribute('role', 'group');
-  sw.setAttribute('aria-label', 'Hero version');
-  sw.innerHTML = '<span class="hero-switch__label">Hero</span>' + [['a', 'A · Orbit'], ['b', 'B · Ripple']]
-    .map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}">${l}</button>`).join('');
-  sw.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b || b.dataset.v === cur) return;
-    try { localStorage.setItem('formeeHero', b.dataset.v); } catch (x) { /* storage unavailable */ }
-    const u = new URL(location.href); u.searchParams.set('hero', b.dataset.v); location.href = u.toString();
-  });
-  body.appendChild(sw);
+  // Version switcher removed 2026-12-02: B · Ripple is the only home hero now (see v3-store.html).
   if (cur !== 'b') return;
 
   // ---------- hero D ripple ----------

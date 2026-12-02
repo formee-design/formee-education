@@ -211,13 +211,16 @@ window.FD = (() => {
             ],
             [
               "How can I try HR Module?",
-              "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+              "Use Get notified on this page to hear when HR Module launches, or contact the Formee team with any questions."
             ]
           ]
         }
       },
       {
         "slug": "crew-os",
+        "archived": [
+          {"date": "2026-12-02", "reason": "Crew OS page upgrade (tool-page recipe): new orgchart journey, cr* visuals, feed AI section and a template table. Old page values kept here.", "page.journey": {"type": "flow", "title": "From one description to a working team.", "steps": [["Describe your business", "Tell Crew OS what you do and how you work, in your own words.", []], ["Design the team", "Crew OS proposes roles, responsibilities and an org chart for you to edit.", []], ["Train", "Agents learn your procedures and documents, then pass a role check.", []], ["Practice week", "Each agent works through test cases before it touches real work.", []], ["Go live step by step", "Agents start by suggesting, and take on more as they prove themselves.", []]]}, "page.features.visuals": ["scene:crewDesign", "scene:crewTrain", "scene:crewControl", "scene:crewSummary"], "page.ai": {"title": "Work your AI team takes on.", "items": [["headset", "Reception", "Answers enquiries and books tours and appointments."], ["calculator", "Accounts", "Matches payments and follows up overdue invoices."], ["users", "HR", "Fills relief shifts and keeps staff records up to date."], ["layers", "A CEO agent", "Hands work between agents and sends you a summary every day."]]}, "page.extra": {"title": "Ready for your industry.", "text": "Start from a template for your industry, then shape it to the way you work.", "items": [["baby", "Childcare", "Enrolments, room ratios and family messages, with anything about child safety sent to a person.", "Photo: childcare centre", "assets/industries/childcare.jpg"], ["heart-pulse", "Aged care", "Rosters, family updates and daily records, with care decisions kept with your staff.", "Photo: aged care", "assets/industries/health.jpg"], ["graduation-cap", "Colleges", "Enquiries, enrolments and timetables handled day to day, with lecturers kept in the loop.", "Photo: college", "assets/industries/education.jpg"]]}}
+        ],
         "rowScene": "crewOrg",
         "heroVisual": true,
         "prices": {
@@ -258,127 +261,160 @@ window.FD = (() => {
         ],
         "page": {
           "journey": {
-            "type": "flow",
-            "title": "From one description to a working team.",
-            "steps": [
+            "type": "orgchart",
+            "title": "One description, a whole team.",
+            "text": "Tell Crew OS how your business runs. It proposes a team of AI roles for you to edit before anything goes live.",
+            "prompt": "We run a childcare centre with three rooms, 40 families and a small office team.",
+            "lead": [
+              "CEO agent",
+              "Hands out the work and reports to you"
+            ],
+            "roles": [
               [
-                "Describe your business",
-                "Tell Crew OS what you do and how you work, in your own words.",
-                []
+                "headset",
+                "Receptionist",
+                "Live",
+                "green"
               ],
               [
-                "Design the team",
-                "Crew OS proposes roles, responsibilities and an org chart for you to edit.",
-                []
+                "calculator",
+                "Accountant",
+                "Live",
+                "green"
               ],
               [
-                "Train",
-                "Agents learn your procedures and documents, then pass a role check.",
-                []
-              ],
-              [
+                "users",
+                "HR Manager",
                 "Practice week",
-                "Each agent works through test cases before it touches real work.",
-                []
+                "blue"
               ],
               [
-                "Go live step by step",
-                "Agents start by suggesting, and take on more as they prove themselves.",
-                []
+                "clipboard-check",
+                "Compliance",
+                "Training",
+                "orange"
+              ],
+              [
+                "baby",
+                "Room leader",
+                "Training",
+                "orange"
               ]
-            ]
+            ],
+            "note": "Roles from a library of 22 · Templates for 20 industries"
           },
           "features": [
-            {
-              "title": "A team from one description",
-              "text": "Describe your business in plain language. Crew OS works out which roles you need and sets each one up with responsibilities, tools and a reporting line.",
-              "points": [
-                "Roles from a library of 22, plus your own custom roles",
-                "Templates for 20 industries, from childcare to aged care and retail",
-                "An org chart you can edit before anything goes live"
-              ],
-              "visual": "scene:crewDesign"
-            },
             {
               "title": "Trained on your own rules",
               "text": "Agents learn from your procedures, documents and worked examples, then prove they are ready before they start.",
               "points": [
-                "Upload your procedures and documents",
                 "Role checks with a pass mark of 90 out of 100",
-                "A practice week of test cases before any real work"
+                "Weak areas retrained before go-live",
+                "A practice week of test cases, never real customers"
               ],
-              "visual": "scene:crewTrain"
+              "visual": "scene:crTrain",
+              "still": true
             },
             {
-              "title": "You stay in control",
-              "text": "Agents start by suggesting and earn more freedom one step at a time. Anything risky comes to a person.",
+              "title": "You set how far each agent goes",
+              "text": "Agents start by suggesting and earn more freedom one step at a time.",
               "points": [
                 "Three levels: Suggest only, Act and report, Full auto",
-                "Payments above your limit and safety issues always go to a person",
+                "Limits per agent, such as payments over $500",
+                "Safety issues always go to a person"
+              ],
+              "visual": "scene:crLevels",
+              "still": true
+            },
+            {
+              "title": "Exceptions come to you",
+              "text": "When an agent is unsure or a task is above its limit, it stops and waits for you.",
+              "points": [
+                "One queue for every open exception",
+                "Approve or reject in a tap",
                 "Pause one agent or the whole team at any time"
               ],
-              "visual": "scene:crewControl"
+              "visual": "scene:crQueue",
+              "still": true
             },
             {
               "title": "See what your team did",
               "text": "A daily summary for the owner, with each agent's work and every open exception in one place.",
               "points": [
-                "A daily summary of completed work and open exceptions",
-                "Results for each agent, with a sample of tasks reviewed",
+                "Share of tasks done without a person",
+                "Results for each agent",
                 "A full log of every action"
               ],
-              "visual": "scene:crewSummary"
+              "visual": "scene:crDaily",
+              "still": true
             }
           ],
           "ai": {
-            "title": "Work your AI team takes on.",
+            "type": "feed",
+            "title": "A day with your AI team.",
+            "text": "Routine work runs on its own. Anything outside the rules comes to you.",
             "items": [
               [
-                "headset",
-                "Reception",
-                "Answers enquiries and books tours and appointments."
+                "08:02",
+                "Receptionist",
+                "Answered 14 enquiries and booked 3 tours.",
+                "Done",
+                "headset"
               ],
               [
-                "calculator",
-                "Accounts",
-                "Matches payments and follows up overdue invoices."
+                "09:30",
+                "Accountant",
+                "Matched 42 payments and sent 6 overdue reminders.",
+                "Done",
+                "calculator"
               ],
               [
-                "users",
-                "HR",
-                "Fills relief shifts and keeps staff records up to date."
+                "11:15",
+                "HR Manager",
+                "Found a relief educator for the Possums room.",
+                "Suggested",
+                "users"
               ],
               [
-                "layers",
-                "A CEO agent",
-                "Hands work between agents and sends you a summary every day."
+                "14:40",
+                "Accountant",
+                "A refund of $620 is above your limit.",
+                "Sent to you",
+                "circle-alert"
+              ],
+              [
+                "17:00",
+                "CEO agent",
+                "Sent your daily summary.",
+                "Done",
+                "layers"
               ]
             ]
           },
           "extra": {
+            "type": "handoff",
             "title": "Ready for your industry.",
-            "text": "Start from a template for your industry, then shape it to the way you work.",
+            "text": "Start from a template, then shape it to the way you work.",
+            "cols": [
+              "Template",
+              "AI roles to start with",
+              "Always comes to a person"
+            ],
             "items": [
               [
-                "baby",
                 "Childcare",
-                "Enrolments, room ratios and family messages, with anything about child safety sent to a person.",
-                "Photo: childcare centre",
-                "assets/industries/childcare.jpg"
+                "Receptionist, Room leader, Accountant and Compliance for enrolments, room ratios and family messages.",
+                "Anything about child safety."
               ],
               [
-                "heart-pulse",
                 "Aged care",
-                "Rosters, family updates and daily records, with care decisions kept with your staff.",
-                "Photo: aged care",
-                "assets/industries/health.jpg"
+                "Rostering, Family updates and Accountant for rosters, family news and daily records.",
+                "Every care decision."
               ],
               [
-                "graduation-cap",
                 "Colleges",
-                "Enquiries, enrolments and timetables handled day to day, with lecturers kept in the loop.",
-                "Photo: college",
-                "assets/industries/education.jpg"
+                "Admissions, Timetabling and Accountant for enquiries, enrolments and timetables.",
+                "Anything a lecturer needs to decide."
               ]
             ]
           },
@@ -397,8 +433,16 @@ window.FD = (() => {
             ],
             [
               "How can I try Crew OS?",
-              "Start a 14-day free trial, or request a demo and the Formee team will set up a sample team for your business."
+              "Use Get notified on this page to hear when Crew OS launches, or contact the Formee team to talk through a team for your business."
             ]
+          ],
+          "order": [
+            "journey",
+            "features",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
           ]
         }
       }
@@ -1765,6 +1809,235 @@ window.FD = (() => {
         "heroShot": "assets/shots/lumina-home.png"
       },
       {
+        "slug": "course-design",
+        "rowScene": "edCourse",
+        "name": "Course Design",
+        "short": "Course Design",
+        "scene": "course",
+        "summary": "AI-assisted course design.",
+        "desc": "From business case to accreditation: AI drafts each phase of a new course, and staff approve it.",
+        "highlights": [
+          [
+            "Four phases, gated by approval",
+            "Business case, course, units, then teaching. Each phase opens only when the last one is approved."
+          ],
+          [
+            "Mapped to accreditation",
+            "Outcomes and assessments are mapped against the standards your course must meet, with gaps flagged."
+          ]
+        ],
+        "page": {
+          "journey": {
+            "type": "phases",
+            "title": "Four phases, each opened by approval.",
+            "steps": [
+              {
+                "t": "Business proposal",
+                "icon": "briefcase",
+                "d": "A case for the academic board.",
+                "items": [
+                  "Industry scan",
+                  "Environmental scan",
+                  "Consultation log",
+                  "Business proposal"
+                ],
+                "gate": "Approved, so the Course Builder opens"
+              },
+              {
+                "t": "Course Builder",
+                "icon": "layers",
+                "d": "Outcomes, mapping and benchmarks.",
+                "items": [
+                  "Course overview",
+                  "Course learning outcomes",
+                  "Graduate attributes",
+                  "Unit configuration",
+                  "Accreditation mapping",
+                  "Benchmarking report"
+                ],
+                "gate": "Approved, so the Unit Builder opens"
+              },
+              {
+                "t": "Unit Builder",
+                "icon": "book-open",
+                "d": "Every unit, week by week.",
+                "items": [
+                  "Unit overviews",
+                  "Unit learning outcomes",
+                  "Unit content",
+                  "Weekly teaching schedule",
+                  "Assessments"
+                ],
+                "gate": "Approved, so Teaching and delivery opens"
+              },
+              {
+                "t": "Teaching and delivery",
+                "icon": "presentation",
+                "d": "Ready for the first class.",
+                "items": [
+                  "Assessment tasks and rubrics",
+                  "Marker guide",
+                  "Study guide",
+                  "Lecture decks"
+                ],
+                "gate": "Accreditation package ready to submit"
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "Industry and market scans",
+              "text": "Job ads and workforce reports show which skills employers want, and AI groups them into graduate attributes.",
+              "points": [
+                "Skills found in live job ads",
+                "Comparable providers, fees and market gaps",
+                "Attributes carried into the Course Builder"
+              ],
+              "visual": "scene:cdScan",
+              "still": true
+            },
+            {
+              "title": "A business proposal for the board",
+              "text": "Scans and every stakeholder meeting come together in one proposal that reviewers can comment on.",
+              "points": [
+                "Meeting notes turned into consultation log entries",
+                "Comments anchored to the exact sentence",
+                "Rewrites at the right AQF level on request"
+              ],
+              "visual": "scene:cdProposal",
+              "still": true
+            },
+            {
+              "title": "Accreditation mapping",
+              "text": "Map the course against every framework it must meet, unit by unit, and see the gaps before you submit.",
+              "points": [
+                "Standards from bodies such as TEQSA, OTC and AASW",
+                "Upload your own accreditation template",
+                "Evidence codes in each cell"
+              ],
+              "visual": "scene:cdMatrix",
+              "still": true
+            },
+            {
+              "title": "Benchmarking",
+              "text": "Compare the course with three to five similar programs, with a short reason for each result.",
+              "points": [
+                "Credit points, outcomes, placement hours and fees",
+                "The sector median on every measure",
+                "Your points of difference called out"
+              ],
+              "visual": "scene:cdBench",
+              "still": true
+            }
+          ],
+          "ai": {
+            "type": "ask",
+            "title": "Ask Formee, inside every phase.",
+            "label": "Ask Formee",
+            "who": "Business proposal · Phase 1",
+            "q": "Rewrite the selected passage at AQF Level 9 depth.",
+            "a": "SCEI-HE proposes this Master of Occupational Therapy as a two-year, AQF Level 9 coursework qualification, accredited by the Occupational Therapy Council of Australia and New Zealand.",
+            "sources": [
+              "Course profile",
+              "Industry scan",
+              "OTC standards"
+            ],
+            "side": [
+              [
+                "file-text",
+                "Course profile first",
+                "Every draft reads the course name, AQF level, delivery mode and fees."
+              ],
+              [
+                "users",
+                "Notes into log entries",
+                "Paste meeting notes and get consultation rows to check."
+              ],
+              [
+                "scale",
+                "Benchmarks with reasons",
+                "Each comparison says how the course sits against the sector."
+              ]
+            ]
+          },
+          "extra": {
+            "type": "handoff",
+            "title": "Who signs off what.",
+            "text": "AI drafts each section. The people responsible for the course approve it.",
+            "cols": [
+              "Team",
+              "AI drafts",
+              "The team signs off"
+            ],
+            "items": [
+              [
+                "Course director",
+                "The business proposal and the course structure.",
+                "Each phase before the next one opens."
+              ],
+              [
+                "Academic staff",
+                "Unit outcomes, weekly content, assessments and rubrics.",
+                "Each unit before it moves to delivery."
+              ],
+              [
+                "Academic board",
+                "A proposal ready for review, with comments in place.",
+                "The proposal, before the course is built."
+              ],
+              [
+                "Quality and accreditation",
+                "The mapping matrix and the benchmarking report.",
+                "The evidence, before the package is submitted."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does AI design the course?",
+              "No. AI drafts each section, and staff approve each phase before the next one opens."
+            ],
+            [
+              "Which accreditation frameworks can we map to?",
+              "Frameworks your course must meet, such as TEQSA and the AQF, and professional bodies such as OTC and AASW. You can also upload your own template."
+            ],
+            [
+              "Where does the market data come from?",
+              "Industry scans draw on job ads and workforce reports. The skills found feed the graduate attributes in Phase 2."
+            ],
+            [
+              "What do we need to start?",
+              "A course profile: name, AQF level, delivery mode, field of education and fees. Every AI draft reads it."
+            ],
+            [
+              "Can we export the documents?",
+              "Yes. Unit outlines export as Word documents, and Phase 4 produces study guides, marker guides and lecture decks."
+            ]
+          ],
+          "order": [
+            "journey",
+            "features",
+            "ai",
+            "extra",
+            "pricing",
+            "faq"
+          ]
+        },
+        "archived": [
+          {
+            "date": "2026-12-01",
+            "reason": "Education row upgrade: copy from the Course Design build (FME_Course guide/Formee_Education_Course_Design_V3_17.html), new edCourse graphic (old one kept as edCourseV1).",
+            "desc": "AI-assisted course design, with drafts that staff review and approve.",
+            "highlights": [["AI-assisted course design", "AI support for planning and building courses."], ["Part of the education range", "Works alongside LMS and Grading in one place."]]
+          },
+          {
+            "date": "2026-11-30",
+            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
+            "desc": "AI-assisted course design for schools, colleges and course providers."
+          }
+        ]
+      },
+      {
         "slug": "grading",
         "rowScene": "edGrade",
         "name": "Marking & Grading Tool",
@@ -1793,38 +2066,6 @@ window.FD = (() => {
             "date": "2026-11-30",
             "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
             "summary": "AI-assisted grading."
-          }
-        ]
-      },
-      {
-        "slug": "course-design",
-        "rowScene": "edCourse",
-        "name": "Course Design",
-        "short": "Course Design",
-        "scene": "course",
-        "summary": "AI-assisted course design.",
-        "desc": "From business case to accreditation: AI drafts each phase of a new course, and staff approve it.",
-        "highlights": [
-          [
-            "Four phases, gated by approval",
-            "Business case, course, units, then teaching. Each phase opens only when the last one is approved."
-          ],
-          [
-            "Mapped to accreditation",
-            "Outcomes and assessments are mapped against the standards your course must meet, with gaps flagged."
-          ]
-        ],
-        "archived": [
-          {
-            "date": "2026-12-01",
-            "reason": "Education row upgrade: copy from the Course Design build (FME_Course guide/Formee_Education_Course_Design_V3_17.html), new edCourse graphic (old one kept as edCourseV1).",
-            "desc": "AI-assisted course design, with drafts that staff review and approve.",
-            "highlights": [["AI-assisted course design", "AI support for planning and building courses."], ["Part of the education range", "Works alongside LMS and Grading in one place."]]
-          },
-          {
-            "date": "2026-11-30",
-            "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
-            "desc": "AI-assisted course design for schools, colleges and course providers."
           }
         ]
       }
@@ -1882,7 +2123,7 @@ window.FD = (() => {
           ]
         ],
         "page": {
-          "salesNote": "BigBrother is set up for each site with its cameras and on-site AI box, so the Formee team prices it with you after a short demo.",
+          "salesNote": "BigBrother is set up for each site with its cameras and on-site AI box, so the Formee team prices it with you.",
           "journey": {
             "type": "zones",
             "title": "From camera to the right person.",
@@ -2054,7 +2295,7 @@ window.FD = (() => {
             ],
             [
               "How do we start?",
-              "With a short demo, then a pilot at a few sites, where each detection is tuned before sites rely on it."
+              "With a conversation with the Formee team, then a pilot at a few sites, where each detection is tuned before sites rely on it."
             ]
           ],
           "order": [
@@ -2258,7 +2499,7 @@ window.FD = (() => {
                 ],
                 [
                   "How can I try BigBrother?",
-                  "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+                  "Start a 14-day free trial, or contact the Formee team with any questions."
                 ]
               ]
             }
@@ -2834,7 +3075,7 @@ window.FD = (() => {
                 ],
                 [
                   "How can I try Security Watchdog?",
-                  "Start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+                  "Start a 14-day free trial, or contact the Formee team with any questions."
                 ]
               ]
             }
@@ -5698,8 +5939,8 @@ window.FD = (() => {
       "tools": [
         "lms",
         "sms",
-        "grading",
-        "course-design"
+        "course-design",
+        "grading"
       ]
     }
   ],
@@ -5825,12 +6066,12 @@ window.FD = (() => {
 };
   const FAQ = [
     ['What is Formee?', 'Formee offers {tools} AI tools across 8 industries: HR, Education, Security, Childcare, Health, Real Estate, Sports, and Sales and Marketing. Every tool sits on one secure platform.'],
-    ['How do I try a tool?', 'Software tools start with a 14-day free trial. Robot and on-site services, such as BigBrother, Aegis, Childcare Humanoid Robotics and Sportsman, start with a demo. For questions, use Contact us and the Formee team will get back to you.'],
+    ['How do I try a tool?', 'Formee tools are not open for sign-up yet. Use Get notified on a tool page to hear when it launches, or use Contact us and the Formee team will get back to you. Robot and on-site services, such as BigBrother, Aegis, Childcare Humanoid Robotics and Sportsman, are planned with the Formee team, and demos will be available later.'],
     ['Can I use more than one Formee tool?', 'Yes. All Formee tools share the same platform, so you can choose the tools that fit your industry and use them together.'],
     ['Where is my data hosted?', 'Formee runs on Microsoft Azure, with hosting options across multiple countries.'],
     ['How does Formee handle privacy?', 'Every Formee tool is designed with privacy in mind from the start.'],
-    ['How much does Formee cost?', 'Basic is US$29, Standard US$79 and Premium US$199 per tool per month, with 20% off on annual billing and 25% off industry bundles. Enterprise is arranged with sales.'],
-    ['Is there a free trial?', 'Yes. Software tools start with a 14-day free trial, and robot and on-site services start with a demo. Basic and Standard need no card for the trial; Premium asks for a card and charges only when the trial ends.'],
+    ['How much does Formee cost?', 'Basic is US$29, Standard US$79 and Premium US$199 per tool per month, with 20% off on annual billing and 25% off industry bundles. Enterprise is arranged with the Formee team.'],
+    ['Is there a free trial?', 'Yes, once tools open for sign-up. Software tools will start with a 14-day free trial, and robot and on-site services are planned with the Formee team. Basic and Standard will need no card for the trial; Premium will ask for a card and charge only when the trial ends.'],
     ['Can I get my money back?', 'Yes. Your first payment is covered by a 30-day money-back guarantee.'],
     ['How do the tools connect?', 'One Formee account holds every tool you choose, on one invoice. You can add or remove tools from your account at any time.']
   ];

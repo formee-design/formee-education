@@ -202,7 +202,7 @@
   // Safe AI cards with the Figma graphics (node 1121:13450, 2026-11-26): an illustration panel on top, title and line below.
   // Graphics exported from Figma as SVG (assets/safe-ai); width is the share of the 411px Figma panel each one takes.
   $('#trustGrid').innerHTML = S.trustArtHTML();
-  $('#toolsLine').textContent = `${TOOLS} AI tools, grouped the way you work. Every tool has a demo on request.`;
+  $('#toolsLine').textContent = `${TOOLS} AI tools, grouped the way you work.`;
 
   /* ---------- Start with your industry. (8 photo tiles) + Every tool, by industry. (full list) ----------
      Option 2 chosen 2026-11-24: each industry has one photo, shown big on its tile and as a thumbnail in the tool list.
@@ -308,7 +308,7 @@
   $('#billingSlot').innerHTML = S.billingToggleHTML('billingToggle');
   $('#plans').innerHTML = S.tiersHTML();
   $('#faqList').innerHTML = S.faqHTML(FAQ);
-  $('#closingCta').outerHTML = S.ctaBand('Find the right tools for your team.', 'Start a 14-day free trial, or talk to the Formee team about your industry.', null, null);
+  $('#closingCta').outerHTML = S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.', null, null);
 
   /* ---------- Why Formee statement: words fill in on scroll, *wrapped* words get the brand gradient ---------- */
   const statement = $('#statement');
@@ -346,4 +346,11 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update);
   update();
+  // Start free buttons are inactive for now (2026-12-02), same as pages.js.
+  document.querySelectorAll('main a.btn, .cta-band a.btn, section a.btn').forEach(a => {
+    if (!/^Start (free|free trial|\d+-day free trial)$/.test(a.textContent.trim())) return;
+    const s = document.createElement('span');
+    s.className = a.className.replace(/\bbtn--(outline|white|glass-light)\b/g, '').trim() + ' btn--inactive';
+    s.setAttribute('aria-disabled', 'true'); s.innerHTML = a.innerHTML; a.replaceWith(s);
+  });
 })();

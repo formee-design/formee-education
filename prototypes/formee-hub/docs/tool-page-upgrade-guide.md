@@ -15,6 +15,8 @@
 | Lumina for Kids | tool.html?id=lumina-for-kids | 1296:4291 |
 | BigBrother | tool.html?id=bigbrother | 1297:4291 |
 | Security Watchdog | tool.html?id=security-watchdog | (아직 Figma 미반영) |
+| Crew OS | tool.html?id=crew-os | 1293:4291 |
+| Course Design | tool.html?id=course-design | (아직 Figma 미반영, 업그레이드 전 버전은 1506:97426) |
 
 - 사이트: https://formee-design.github.io/formee-education/prototypes/formee-hub/ (unlisted, 루트 index에서 링크 금지)
 - Figma 파일: https://www.figma.com/design/mbVD7hkDkQGb0wU8NsmOKX
@@ -37,7 +39,7 @@
 
 ## 3. 섹션 타입 (pages.js)
 
-- journey: `semester`, `record`, `lanes`, `zones`, `modes`
+- journey: `semester`, `record`, `lanes`, `zones`, `modes`, `phases`(Course Design: 승인으로 열리는 4단계), `orgchart`(Crew OS: 설명 한 줄 → AI 팀 조직도)
 - AI: `feed`, `specimen`, `minis`
 - extra: `handoff`, `roles`, `views`
 - principles: `rules`

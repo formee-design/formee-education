@@ -21,7 +21,7 @@
   const toolBtns = (b, p, { view = true } = {}) => p.external
     ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`
     : p.status
-      ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to the team</span></a>`
+      ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>`
       : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Contact us</span></a>${view ? `<a class="link-arrow" href="${U.tool(p)}">View tool ${ARROW}</a>` : ''}`;
   const bundleFor = id => PRICING.bundles.find(x => x.industry === id);
   const isContact = p => p.pricing === 'contact';
@@ -46,7 +46,7 @@
     const lead = { basic: 'For trying it with a small team.', standard: 'For teams using it every day.', premium: 'For larger teams and heavier use.' };
     const line = (label, m, a) => `<li><span>${label}</span><b>${priceSpan(m, a, '$')}</b></li>`;
     const title = focus ? `${focus.name} pricing` : `${b.name} pricing`;
-    const sub = bd ? `Buy ${focus ? focus.name : 'each tool'} on its own, or get every ${b.name} tool together in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : `Software tools start with a ${PRICING.trialDays}-day free trial. Robot and on-site services start with a demo.`;
+    const sub = bd ? `Buy ${focus ? focus.name : 'each tool'} on its own, or get every ${b.name} tool together in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : `Software tools start with a ${PRICING.trialDays}-day free trial. Robot and on-site services are planned with the Formee team.`;
     const card = t => {
       const rec = t.id === 'standard';
       const head = focus
@@ -81,8 +81,7 @@
   // With toggle, m / a are monthly and annual-per-month numbers wired to the billing switch; otherwise price is plain text.
   const planTable = (p, b) => {
     const pl = p.page.plans;
-    const cta = (it) => it.cta === 'demo' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.demo}"><span>Request a demo</span></a>`
-      : it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to sales</span></a>`
+    const cta = (it) => it.cta === 'demo' || it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>`
       : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
     const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
     return `
@@ -139,7 +138,7 @@
         </div>
       </div>
     </section>
-    ${S.ctaBand('Find the right tools for your team.', 'Start a free trial, or talk to the Formee team about your industry.')}`;
+    ${S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.')}`;
   };
 
   /* ---------- Industry (industry.html?id=hr) ---------- */
@@ -149,7 +148,7 @@
     const n = b.products.length;
     // Tools sold through the Formee team (pricing: 'contact', 2026-11-28) have no free trial, so the trial line only counts the others.
     const nTrial = b.products.filter(p => !isContact(p)).length;
-    const trialLine = nTrial === n ? 'Each tool here is software and starts with a 14-day free trial.' : nTrial ? 'Software tools start with a 14-day free trial. Robot and on-site services start with a demo.' : 'Each one starts with a demo from the Formee team.';
+    const trialLine = nTrial === n ? 'Each tool here is software and starts with a 14-day free trial.' : nTrial ? 'Software tools start with a 14-day free trial. Robot and on-site services are planned with the Formee team.' : 'Each one is planned with the Formee team for your site.';
     return `
     ${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
       extra: `<div class="ind-hero-photo fade-in"><img src="${b.banner || `assets/industries/${b.id}.jpg`}" alt="" width="2560" height="800"></div>` })}
@@ -186,7 +185,7 @@
         </div>
       </div>
     </section>
-    ${nTrial ? S.ctaBand(`Try the ${b.name} tools free for 14 days.`, 'Start a free trial, or talk to the Formee team.', b.id) : S.ctaBand(`See the ${b.name} tools in action.`, 'Request a demo, or talk to the Formee team about your site.', b.id, '', { contact: true })}`;
+    ${S.ctaBand(`Interested in the ${b.name} tools?`, 'Contact us and the Formee team will help you find the right fit.', b.id)}`;
   };
 
   /* ---------- Products ---------- */
@@ -232,6 +231,24 @@
   };
 
   /* ---------- Tool (tool.html?id=hr-module) ---------- */
+  // Launch updates (2026-12-02): no login yet, so a tool page can collect an email for its launch instead of Start free.
+  // Now on every self-serve tool page (2026-12-02), in place of Start free. A "Get notified" button opens the email field in place. Prototype only: nothing is sent or stored.
+  const NOTIFY = ['grading'];
+  const notifyHTML = p => `
+          <div class="page-hero__actions" id="notifyStart">
+            <button class="btn btn--md" type="button" id="notifyOpen">${S.I('bell', 18)}<span>Get notified</span></button>
+            <span class="btn btn--md notify-on" id="notifyOn" hidden>${S.I('circle-check', 18)}<span>You will be notified</span></span>
+          </div>
+          <form class="notify" id="notifyForm" novalidate hidden>
+            <div class="notify__row">
+              <label class="sr-only" for="notifyEmail">Work email</label>
+              <span class="notify__field"><input id="notifyEmail" type="email" autocomplete="email" placeholder="Enter your work email"><span class="notify__check" aria-hidden="true">${S.I('check', 16)}</span></span>
+              <button class="btn btn--md notify__btn" type="submit"><span>Notify me</span></button>
+            </div>
+            <p class="notify__error" id="notifyError" aria-live="polite"></p>
+          </form>
+          <p class="notify__hint" id="notifyHint" data-name="${p.name}">We will email you when ${p.name} launches.</p>`;
+
   R.tool = () => {
     /* Tool page template (2026-11-26). Every tool page follows the same frame; content comes from p.page in data.js.
        Sections, in order (each only if the tool has content for it):
@@ -401,13 +418,40 @@
             <ol class="modes__steps">${sg.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
           </div>`).join('')}
         </div>`;
+    // Gated phases (Course Design, 2026-12-02 v3): four short cards in a row, with an approval lock sitting between each pair.
+    // Each card: icon, phase number, name, one line, and how many documents AI drafts there. steps: { t, d, icon, items: [] }
+    const phases = j => `
+        <ol class="phz r up" style="--n:${j.steps.length};${vars(b)}">${j.steps.map((st, i) => `
+          <li class="phz__card">
+            <div class="phz__top"><span class="phz__ico">${S.I(st.icon || 'file-text', 22)}</span><span class="phz__num">Phase ${i + 1}</span></div>
+            <h3>${st.t}</h3>
+            <p>${st.d}</p>
+            <span class="phz__count">${S.I('sparkles', 14)}${st.items.length} drafts</span>
+            ${i < j.steps.length - 1 ? `<span class="phz__gate" aria-label="Approval opens the next phase">${S.I('lock-open', 16)}</span>` : ''}
+          </li>`).join('')}
+        </ol>`;
+    // Org chart (Crew OS, 2026-12-02): the owner's one-line description on the left, the AI team it becomes on the right.
+    // j.prompt, j.lead: [title, sub], j.roles: [[icon, title, status, tone]], j.note
+    const orgchart = j => `
+        <div class="oc r up" style="${vars(b)}">
+          <div class="oc__prompt"><span class="oc__label">${S.I('sparkles', 14)}Your description</span><p>${j.prompt}</p></div>
+          <span class="oc__arrow">${S.I('arrow-right', 20)}</span>
+          <div class="oc__tree">
+            <div class="oc__you"><span class="ui-avatar ui-avatar--blue">You</span><span><b>Owner</b><small>Gets the daily summary and every exception</small></span></div>
+            <div class="oc__lead"><span class="oc__ico">${S.I('layers', 18)}</span><span><b>${j.lead[0]}</b><small>${j.lead[1]}</small></span></div>
+            <div class="oc__roles">${j.roles.map(([ic, t, st, k]) => `
+              <div class="oc__role"><span class="oc__ico oc__ico--sm">${S.I(ic, 16)}</span><b>${t}</b><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+            </div>
+            ${j.note ? `<small class="oc__note">${j.note}</small>` : ''}
+          </div>
+        </div>`;
     const SEC = {
       journey: pg.journey ? `
     <section class="tp-sec">
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
-        ${pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
+        ${pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         <ol class="tp-flow r up" style="--n:${pg.journey.steps.length}">${pg.journey.steps.map(([t, d], i) => `
           <li style="--i:${i}"><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
@@ -486,9 +530,9 @@
       <div class="container">
         <div class="pr-head">
           <h2 class="tp-title r up">${p.name} pricing</h2>
-          <p class="tp-sub r up">${pg.salesNote || `${p.name} is set up for each site, so the Formee team prices it with you after a short demo.`}</p>
+          <p class="tp-sub r up">${pg.salesNote || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p>
         </div>
-        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.demo}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to sales</span></a></div>
+        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a></div>
       </div>
     </section>` : pg.plans ? planTable(p, b) : bundleTable(b, p),
       faq: pg.faq ? `
@@ -527,7 +571,7 @@
           <h1 class="page-hero__title fade-in">${p.name}</h1>
           <p class="page-hero__sub fade-in">${p.desc}</p>
           ${pg.builtWith ? `<p class="tp-built fade-in">${S.I('building-2', 16)}<span>${pg.builtWith}</span></p>` : ''}
-          <div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to the team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.demo}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to sales</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.demo}"><span>Request a demo</span></a>`)}</div>
+          ${(NOTIFY.includes(p.slug) || (!p.status && !isContact(p) && !p.external)) ? notifyHTML(p) : `<div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a>`)}</div>`}
           ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
         </div>
         <div class="tp-frame tp-frame--light fade-in" data-ind="${b.id}" style="${vars(b)}">
@@ -549,7 +593,7 @@
         </ul>
       </div>
     </section>` : ''}
-    ${isContact(p) ? S.ctaBand(`See ${p.name} in action.`, 'Request a demo, or talk to the Formee team about your site.', b.id, p.name, { contact: true }) : S.ctaBand(`Ready to try ${p.name}?`, 'Start a free trial, or request a demo from the Formee team.', b.id, p.name)}`;
+    ${S.ctaBand(`Interested in ${p.name}?`, 'Contact us and the Formee team will get back to you.', b.id, p.name)}`;
   };
 
   /* ---------- Pricing ---------- */
@@ -570,7 +614,7 @@
             <thead><tr><th class="cmp2-note">All prices in US dollars, per tool per month. Rows marked To be set are still being decided by Formee.</th>${PRICING.tiers.map(t => `
               <th class="${t.id === REC ? 'is-rec' : ''}"><span class="cmp2-name">${t.name}</span>
                 <span class="cmp2-price">${t.contact_sales ? '<b>Custom</b>' : `<b>${priceSpan(t.monthly, t.annual_monthly)}</b><small>/month</small>`}</span>
-                <a class="btn btn--md${t.id === REC ? '' : ' btn--outline'}" href="${t.contact_sales ? U.contact() : U.cart(t.id)}"><span>${t.contact_sales ? 'Contact sales' : 'Start free'}</span></a>
+                <a class="btn btn--md${t.id === REC ? '' : ' btn--outline'}" href="${t.contact_sales ? U.contact() : U.cart(t.id)}"><span>${t.contact_sales ? 'Talk to our team' : 'Start free'}</span></a>
               </th>`).join('')}</tr></thead>
             ${CMP_GROUPS.map(([g, rows]) => `<tbody>
               <tr class="cmp2-group"><th>${g}</th>${PRICING.tiers.map(t => `<td class="${t.id === REC ? 'is-rec' : ''}"></td>`).join('')}</tr>
@@ -580,7 +624,7 @@
         </div>`;
     const cell = v => v === true ? `<span class="cmp-yes" aria-label="Included">${S.I('check', 18)}</span>` : v === false ? '<span class="cmp-no">-</span>' : v;
     return `
-    ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Software tools start with a ${PRICING.trialDays}-day free trial, and robot and on-site services start with a demo. Save ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
+    ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Software tools start with a ${PRICING.trialDays}-day free trial, and robot and on-site services are planned with the Formee team. Save ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
     <section class="section">
       <div class="container">
         <div class="pricing-controls r up">
@@ -627,7 +671,7 @@
         <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(PRICING_FAQ)}</div>
       </div>
     </section>
-    ${S.ctaBand('Start your free trial.', `${PRICING.trialDays} days free. No card for Basic and Standard.`)}`;
+    ${S.ctaBand('Questions about pricing?', 'Contact us and the Formee team will help you choose a plan.')}`;
   };
 
   /* ---------- About ---------- */
@@ -661,7 +705,7 @@
         <div class="trust__grid">${S.trustHTML()}</div>
       </div>
     </section>
-    ${S.ctaBand('Find the right tools for your team.', 'Start a free trial, or talk to the Formee team about your industry.')}`;
+    ${S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.')}`;
 
   /* ---------- Contact ---------- */
   // Phone numbers by country (from the team, 2026-11-26). Empty = placeholder until the number arrives.
@@ -684,153 +728,151 @@
           <div class="contact-info fade-in">
             <div class="contact-info__row"><h3>Email</h3><a href="mailto:contact@formeeeducation.com">contact@formeeeducation.com</a></div>
             <div class="contact-info__row"><h3>Phone</h3><ul class="contact-phones">${OFFICES.map(([c, n]) => `<li><span>${c}</span>${n ? `<a href="tel:${n.replace(/[^+\d]/g, '')}">${n}</a>` : '<em>Number coming soon</em>'}</li>`).join('')}</ul></div>
-            <div class="contact-info__demo"><span>Want a walkthrough?</span><a class="btn btn--md btn--outline" href="${U.demo}"><span>Request a demo</span></a></div>
           </div>
         </div>
         ${S.contactFormHTML({ title: 'Send a message', sub: 'Fields marked optional can be left blank.' })}
       </div>
     </section>`;
 
-  /* ---------- Request a demo (demo.html), copy from the CEO site's demo page ---------- */
-  R.demo = () => `
-    <section class="hero page-hero contact-hero">
-      <div class="container contact-split">
-        <div class="contact-split__intro">
-          <h1 class="page-hero__title fade-in">See Formee in action.</h1>
-          <p class="page-hero__sub fade-in">Tell us about your organisation and the tools you are interested in. The Formee team will arrange a walkthrough.</p>
-          <ol class="demo-steps fade-in">
-            <li><b>Send your request</b><span>Choose your industry and, if you know it, the tool.</span></li>
-            <li><b>We get in touch</b><span>The Formee team emails you to arrange a time.</span></li>
-            <li><b>Your walkthrough</b><span>See the tools that fit your industry, and ask anything.</span></li>
-          </ol>
+  /* ---------- Legal pages (2026-12-02): title and "On this page" list on the left, sections with dividers on the right.
+     Same structure as the Pulse Terms of Use frame; plain background. Text from the CEO site, draft for legal review. ---------- */
+  const legalPage = (title, sections) => `
+    <section class="legal2">
+      <div class="container legal2__grid">
+        <aside class="legal2__side">
+          <div class="legal2__head"><h1 class="legal2__title">${title}</h1>
+          <p class="legal2__meta">Draft for legal review · Last updated: [date]</p></div>
+          <nav class="legal2__toc" aria-label="On this page"><b>On this page</b>${sections.map(([id, h], i) => `<a href="#${id}"${i ? '' : ' class="is-on"'}>${h}</a>`).join('')}</nav>
+          <p class="legal2__note">Text in [square brackets] must be completed by Formee, and the whole document should be reviewed by a qualified lawyer before launch.</p>
+        </aside>
+        <div class="legal2__sections">${sections.map(([id, h, body]) => `
+          <section class="legal2__sec" id="${id}"><h2>${h}</h2>${body}</section>`).join('')}
         </div>
-        ${S.contactFormHTML({ title: 'Request a demo', sub: 'Fields marked optional can be left blank.', demo: true })}
       </div>
     </section>`;
 
-  /* ---------- Privacy notice (text from the CEO site, draft for legal review) ---------- */
   R.privacy = () => {
     const contactLink = `<a href="${U.contact()}">contact form</a>`;
-    return `
-    ${S.pageHero({ title: 'Privacy notice', sub: 'How formee.com collects and uses your details.',
-      extra: `<p class="legal-meta fade-in">Last updated: [date of publication]</p>
-        <p class="legal-draft fade-in"><b>Draft for legal review.</b> Text in [square brackets] must be completed by Formee, and the whole document should be reviewed by a qualified lawyer before launch.</p>` })}
-    <section class="section legal">
-      <div class="container legal__body">
-        <h2>Who we are</h2>
-        <p>This website is operated by [legal company name], [registered address] (“Formee”, “we”, “us”). You can reach us through the ${contactLink}.</p>
-
-        <h2>What we collect</h2>
-        <ul>
-          <li><b>Demo requests and enquiries:</b> your name, email address, organisation, job title, country, industry, the tool you are interested in, your message, and your agreement to this notice.</li>
+    return legalPage('Privacy notice', [
+      ['who-we-are', 'Who we are', `
+          <p>This website is operated by [legal company name], [registered address] (“Formee”, “we”, “us”). You can reach us through the ${contactLink}.</p>`],
+      ['what-we-collect', 'What we collect', `
+          <ul>
+          <li><b>Enquiries:</b> your name, email address, organisation, job title, country, industry, the tool you are interested in, your message, and your agreement to this notice.</li>
           <li><b>Your Formee account:</b> your name, email address, organisation and a securely hashed version of your password. We never store your password itself.</li>
           <li><b>Orders and billing:</b> the tools, plan, billing period and Azure data region you choose; your company name, billing address and tax ID; your subscriptions, invoices and refunds.</li>
           <li><b>Payments:</b> card and wallet payments are handled by Stripe, and PayPal payments by PayPal. We never receive or store your card details. We keep the references Stripe and PayPal give us so we can match payments to your account.</li>
-        </ul>
-
-        <h2>How we use it</h2>
-        <ul>
-          <li>To respond to your demo request or enquiry.</li>
+          </ul>`],
+      ['how-we-use-it', 'How we use it', `
+          <ul>
+          <li>To respond to your enquiry.</li>
           <li>To create and secure your account, verify your email address and let you reset your password.</li>
           <li>To provide the tools you buy, bill you, send invoices, and handle trials, cancellations and refunds.</li>
           <li>To keep the website secure, for example by limiting repeated sign-in attempts and form submissions.</li>
-        </ul>
-        <p>We do not sell your details. [Describe any marketing use, and the opt-in that applies, if Formee intends to send marketing emails.]</p>
-
-        <h2>Who we share it with</h2>
-        <p>Stripe and PayPal, to take payments and calculate tax; Microsoft Azure, which hosts this website and its database; and our email provider, to send account and billing emails. [List any other processors.]</p>
-
-        <h2>Where it is stored</h2>
-        <p>formee.com is hosted on Microsoft Azure. Account and billing records are stored in Azure Database for PostgreSQL in [Azure region]. Data from the tools you buy is kept in the Azure data region you choose at checkout. Data is encrypted in transit and at rest.</p>
-
-        <h2>How long we keep it</h2>
-        <p>Enquiry and demo request records: [retention period]. Account data: while your account is open, then [retention period]. Invoices and billing records: as long as tax law requires, [period].</p>
-
-        <h2>Cookies</h2>
-        <p>When you log in we set two strictly necessary cookies: one keeps you signed in securely, and one tells the page to show “Account” instead of “Log in”. Your cart is kept in your browser’s storage. We do not use analytics or advertising cookies. If that changes, we will ask for your consent before any non-essential cookies load, and update this notice.</p>
-
-        <h2>Your rights</h2>
-        <p>Depending on where you live, data protection laws such as Malaysia’s Personal Data Protection Act 2010 and the EU General Data Protection Regulation give you rights to access, correct and request deletion of your personal data, and to withdraw consent. To use these rights, contact us through the ${contactLink}. [Add the name or role of the data protection officer, if required.]</p>
-
-        <h2>Changes</h2>
-        <p>We will post any changes to this notice on this page and update the date above.</p>
-      </div>
-    </section>`;
+          </ul>
+          <p>We do not sell your details. [Describe any marketing use, and the opt-in that applies, if Formee intends to send marketing emails.]</p>`],
+      ['who-we-share-it-with', 'Who we share it with', `
+          <p>Stripe and PayPal, to take payments and calculate tax; Microsoft Azure, which hosts this website and its database; and our email provider, to send account and billing emails. [List any other processors.]</p>`],
+      ['where-it-is-stored', 'Where it is stored', `
+          <p>formee.com is hosted on Microsoft Azure. Account and billing records are stored in Azure Database for PostgreSQL in [Azure region]. Data from the tools you buy is kept in the Azure data region you choose at checkout. Data is encrypted in transit and at rest.</p>`],
+      ['how-long-we-keep-it', 'How long we keep it', `
+          <p>Enquiry records: [retention period]. Account data: while your account is open, then [retention period]. Invoices and billing records: as long as tax law requires, [period].</p>`],
+      ['cookies', 'Cookies', `
+          <p>When you log in we set two strictly necessary cookies: one keeps you signed in securely, and one tells the page to show “Account” instead of “Log in”. Your cart is kept in your browser’s storage. We do not use analytics or advertising cookies. If that changes, we will ask for your consent before any non-essential cookies load, and update this notice.</p>`],
+      ['your-rights', 'Your rights', `
+          <p>Depending on where you live, data protection laws such as Malaysia’s Personal Data Protection Act 2010 and the EU General Data Protection Regulation give you rights to access, correct and request deletion of your personal data, and to withdraw consent. To use these rights, contact us through the ${contactLink}. [Add the name or role of the data protection officer, if required.]</p>`],
+      ['changes', 'Changes', `
+          <p>We will post any changes to this notice on this page and update the date above.</p>`]
+    ]);
   };
 
-  /* ---------- Terms of use (text from the CEO site, draft for legal review) ---------- */
-  R.terms = () => `
-    ${S.pageHero({ title: 'Terms of use', sub: 'The terms that apply when you use formee.com and buy Formee subscriptions.',
-      extra: `<p class="legal-meta fade-in">Last updated: [date of publication]</p>
-        <p class="legal-draft fade-in"><b>Draft for legal review.</b> Text in [square brackets] must be completed by Formee, and the whole document should be reviewed by a qualified lawyer before launch.</p>` })}
-    <section class="section legal">
-      <div class="container legal__body">
-        <h2>About these terms</h2>
-        <p>These terms apply to your use of the formee.com website and to subscriptions bought on it, sold by [legal company name], [registered address]. [Add or link the service terms that govern use of the Formee tools themselves.]</p>
-
-        <h2>Using this website</h2>
-        <ul>
+  R.terms = () => legalPage('Terms of Use', [
+      ['about-these-terms', 'About these terms', `
+          <p>These terms apply to your use of the formee.com website and to subscriptions bought on it, sold by [legal company name], [registered address]. [Add or link the service terms that govern use of the Formee tools themselves.]</p>`],
+      ['using-this-website', 'Using this website', `
+          <ul>
           <li>You may browse the website and use its forms for genuine enquiries.</li>
           <li>You must not misuse the website, attempt to break its security, or send automated or bulk submissions.</li>
           <li>Information you submit must be accurate and must not infringe anyone else’s rights.</li>
-        </ul>
-
-        <h2>Your account</h2>
-        <p>You need a Formee account to buy a subscription. Keep your password secret; you are responsible for activity in your account. You must verify your email address before checkout.</p>
-
-        <h2 id="subscriptions">Subscriptions, prices and billing</h2>
-        <ul>
+          </ul>`],
+      ['your-account', 'Your account', `
+          <p>You need a Formee account to buy a subscription. Keep your password secret; you are responsible for activity in your account. You must verify your email address before checkout.</p>`],
+      ['subscriptions', 'Subscriptions, prices and billing', `
+          <ul>
           <li>Prices are shown on the <a href="${U.pricing}">pricing page</a> in US dollars, per tool, and exclude tax. Tax, GST or VAT is calculated from your billing address and shown before you pay.</li>
           <li>You can pay monthly, or annually at 20% off. Industry bundles cost 25% less than the same tools bought separately.</li>
           <li>Subscriptions renew automatically at the end of each billing period until cancelled. Everything in one order is on one subscription and one invoice.</li>
           <li>Payments are processed by Stripe (cards, Apple Pay, Google Pay) or PayPal. Formee does not store card details.</li>
           <li>We may change prices for future billing periods with [notice period] notice by email.</li>
-        </ul>
-
-        <h2 id="trial">Free trial</h2>
-        <ul>
-          <li>Software tools on a Basic, Standard or Premium plan start with a 14-day free trial, once per tool per account. Robot and on-site services start with a demo.</li>
+          </ul>`],
+      ['trial', 'Free trial', `
+          <ul>
+          <li>Software tools on a Basic, Standard or Premium plan start with a 14-day free trial, once per tool per account. Robot and on-site services are planned and priced with the Formee team. Demos will be available later.</li>
           <li>Basic and Standard trials need no card. Add a payment method before the trial ends to keep your plan; if you do not, the subscription ends when the trial ends and you are not charged.</li>
           <li>Premium trials need a card at the start. You are charged when the trial ends unless you cancel before then.</li>
           <li>If you cancel during the free trial, you are not charged.</li>
-        </ul>
-
-        <h2 id="money-back">30-day money-back guarantee</h2>
-        <ul>
+          </ul>`],
+      ['money-back', '30-day money-back guarantee', `
+          <ul>
           <li>If you are not satisfied, you can ask for a full refund of your first payment on a subscription within 30 days of that payment.</li>
           <li>Request the refund from the billing area of your account. It is paid back to the original Stripe or PayPal payment method, and the subscription ends when the refund is issued.</li>
           <li>The guarantee applies to the first payment only, once per subscription. Later payments are not refundable except where the law requires.</li>
-        </ul>
-
-        <h2>Changing or cancelling</h2>
-        <ul>
+          </ul>`],
+      ['changing-or-cancelling', 'Changing or cancelling', `
+          <ul>
           <li>Upgrades (a higher plan, or more tools) take effect at once, with the difference charged pro rata.</li>
           <li>Downgrades take effect at the end of the current billing period.</li>
           <li>You can cancel from your account at any time. You keep access until the end of the period you have paid for; we do not refund partial periods, apart from the money-back guarantee above.</li>
           <li>If a payment fails, we retry it and email you. If it still cannot be collected, access may be suspended until it is paid.</li>
-        </ul>
-
-        <h2>Content</h2>
-        <p>The text, design and logos on this website belong to Formee or its licensors. Product descriptions are for general information and may change as tools develop.</p>
-
-        <h2>Links</h2>
-        <p>This website may link to other websites. We are not responsible for their content.</p>
-
-        <h2>Liability</h2>
-        <p>[Liability wording to be provided by Formee’s legal adviser.]</p>
-
-        <h2>Governing law</h2>
-        <p>These terms are governed by the laws of [jurisdiction].</p>
-
-        <h2>Contact</h2>
-        <p>Questions about these terms? Use the <a href="${U.contact()}">contact form</a>.</p>
-      </div>
-    </section>`;
+          </ul>`],
+      ['content', 'Content', `
+          <p>The text, design and logos on this website belong to Formee or its licensors. Product descriptions are for general information and may change as tools develop.</p>`],
+      ['links', 'Links', `
+          <p>This website may link to other websites. We are not responsible for their content.</p>`],
+      ['liability', 'Liability', `
+          <p>[Liability wording to be provided by Formee’s legal adviser.]</p>`],
+      ['governing-law', 'Governing law', `
+          <p>These terms are governed by the laws of [jurisdiction].</p>`],
+      ['contact', 'Contact', `
+          <p>Questions about these terms? Use the <a href="${U.contact()}">contact form</a>.</p>`]
+    ]);
 
   // Inner pages use a light top area (no dark gradient); the header switches to dark text to match
   document.body.classList.add('page-light');
   const FA = window.FAccount; // Buy flow pages (login, signup, cart) live in account.js
   main.innerHTML = (R[page] || (FA && FA[page]) || R.industries)();
+  // Start free buttons are inactive for now (2026-12-02): no self-serve trial yet. Same look as the Figma Actions / Button Style=Inactive.
+  main.querySelectorAll('a.btn').forEach(a => {
+    if (!/^Start (free|free trial|\d+-day free trial)$/.test(a.textContent.trim())) return;
+    const s = document.createElement('span');
+    s.className = a.className.replace(/\bbtn--(outline|white|glass-light)\b/g, '').trim() + ' btn--inactive';
+    s.setAttribute('aria-disabled', 'true'); s.innerHTML = a.innerHTML; a.replaceWith(s);
+  });
+  // Launch updates form on tool pages
+  const nf = main.querySelector('#notifyForm');
+  if (nf) {
+    const start = main.querySelector('#notifyStart'), open = main.querySelector('#notifyOpen'), on = main.querySelector('#notifyOn'), hint = main.querySelector('#notifyHint');
+    const input = nf.querySelector('#notifyEmail'), err = nf.querySelector('#notifyError'), name = hint.dataset.name;
+    // Signed up: the button shows "You will be notified" and the line under it names the email (prototype: resets on reload)
+    const showOn = email => { open.hidden = true; on.hidden = false; nf.hidden = true; start.hidden = false; hint.textContent = `We will email ${email} when ${name} launches.`; };
+    open.addEventListener('click', () => { start.hidden = true; nf.hidden = false; input.focus(); });
+    nf.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'Please enter a valid email.'; input.focus(); return; }
+      err.textContent = '';
+      nf.classList.add('is-sent'); input.readOnly = true; nf.querySelector('.notify__btn').disabled = true;
+      const toast = document.querySelector('#toast');
+      if (toast) { toast.textContent = `You are on the list. We will email you when ${name} launches.`; toast.classList.add('is-on'); setTimeout(() => toast.classList.remove('is-on'), 2600); }
+      setTimeout(() => showOn(v), 1600);
+    });
+  }
+  // Legal pages: highlight the section in view in the "On this page" list
+  if (main.querySelector('.legal2')) {
+    const links = [...main.querySelectorAll('.legal2__toc a')];
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+    main.querySelectorAll('.legal2__sec').forEach(s => io.observe(s));
+  }
   S.init({ active: { industries: 'industries', industry: 'industries', products: 'products', tool: 'products', pricing: 'pricing', about: 'about', contact: 'contact' }[page] });
   if (FA && FA[page]) FA.init(page);
   S.initToolExplore(); // Products page explorer (no-op elsewhere)

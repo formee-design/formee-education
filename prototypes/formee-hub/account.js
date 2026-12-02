@@ -144,7 +144,8 @@ window.FAccount = (() => {
     <section class="buy">
       <div class="container">
         ${stepsHTML(0)}
-        <div class="buy__head fade-in"><h1>Choose your plan</h1><p>Pick tools or bundles, a plan, how you want to be billed, and where your data is kept.</p></div>
+        <div class="buy__head fade-in"><h1>Choose your plan</h1><p>Pick tools or bundles, a plan, how you want to be billed, and where your data is kept.</p>
+          <p class="buy-soon">${I('info', 16)}<span>Online checkout is coming soon. You can build a cart and see prices, but orders can't be placed yet. To get started now, <a href="${S.URL.contact()}">talk to our team</a>.</span></p></div>
         <div class="buy__grid">
           <div class="buy__main">
             <section class="buy-card fade-in">
@@ -168,7 +169,7 @@ window.FAccount = (() => {
                   </span>
                 </label>`).join('')}
               </div>
-              <p class="buy-card__foot">Need Enterprise? <a href="${S.URL.contact()}">Talk to sales</a>. ${PRICING.pending}.</p>
+              <p class="buy-card__foot">Need Enterprise? <a href="${S.URL.contact()}">Talk to our team</a>. ${PRICING.pending}.</p>
             </section>
             <section class="buy-card fade-in">
               <div class="buy-card__head"><h2>Data region</h2></div>
@@ -211,8 +212,7 @@ window.FAccount = (() => {
       </dl>
       <div class="buy-summary__total"><span>Due today</span><b>US$0</b></div>
       <p class="buy-summary__then">Then ${annual ? `${usd(t.year)} a year (${usd(t.month)}/mo)` : `${usd(t.month)} a month`} after your ${PRICING.trialDays}-day free trial. Prices before tax.</p>` : `<p class="buy-summary__empty">Add a tool or bundle to see your price.</p>`}
-      <button class="btn btn--md buy-summary__cta" type="button" id="toCheckout"${ok ? '' : ' disabled'}><span>Continue to checkout</span></button>
-      ${t.ls.length && !cart.region ? '<p class="buy-summary__hint">Choose a data region to continue.</p>' : ''}
+      <span class="btn btn--md btn--inactive buy-summary__cta" aria-disabled="true"><span>Checkout coming soon</span></span>
       <ul class="buy-summary__trust">
         <li>${I('check', 16)}${PRICING.trialDays}-day free trial${tier().trial_card_required ? ', card required' : ', no card'}</li>
         <li>${I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li>
@@ -542,7 +542,7 @@ window.FAccount = (() => {
         $('#cartList').innerHTML = listHTML();
         $('#summary').innerHTML = summaryHTML();
         const n = totals().ls.length; $('#cartCount').textContent = n ? `${n} item${n > 1 ? 's' : ''}` : '';
-        $('#toCheckout').addEventListener('click', () => { location.href = user() ? 'cart.html?step=payment' : 'signup.html?next=checkout'; });
+        // Checkout is off until online orders open (2026-12-02); the summary shows an inactive "Checkout coming soon" button.
       };
       const msg = t => { $('#addMsg').textContent = t; clearTimeout(msg.t); msg.t = setTimeout(() => { $('#addMsg').textContent = ''; }, 3500); };
       $('#addBtn').addEventListener('click', () => {

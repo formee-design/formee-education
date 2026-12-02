@@ -62,6 +62,9 @@
 .buy__head { margin-bottom: var(--spacing-3xl); }
 .buy__head h1, .buy-card--center h1, .buy-done h1 { font-size: var(--font-size-display-lg); line-height: var(--line-height-display-lg); font-weight: var(--font-weight-medium); letter-spacing: -0.015em; color: var(--color-neutral-900); }
 .buy__head p { margin-top: var(--spacing-md); max-width: 640px; font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-600); }
+.buy__head .buy-soon { display: flex; gap: var(--spacing-sm); align-items: center; max-width: 640px; padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); background: var(--color-badge-blue-bg); color: var(--color-badge-blue-text); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); }
+.buy__head .buy-soon svg { flex: none; }
+.buy__head .buy-soon a { color: inherit; text-decoration: underline; }
 .buy__grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--spacing-3xl); align-items: start; }
 .buy__main { display: flex; flex-direction: column; gap: var(--spacing-xl); }
 .buy__side { position: sticky; top: calc(var(--hub-nav-h) + var(--spacing-xl)); }

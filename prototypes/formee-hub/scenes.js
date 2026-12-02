@@ -2322,7 +2322,146 @@ window.FS = (() => {
         <ol class="bx-plan__steps">${[['In the centre', 'Camera and audio processed on the robot, not kept by default'], ['Backup', 'Only in an Australian cloud region'], ['On request', 'Access logs, and data erased when asked']].map(([t, o], i) => `
           <li><span class="bx-plan__num">0${i + 1}</span><span><b>${t}</b><small>${o}</small></span></li>`).join('')}
         </ol>
-      </div>`
+      </div>`,
+    // Course Design tool page (2026-12-02), from the Course Design build (Formee_Education_Course_Design_V3_17.html). Figures are made up.
+    // Industry scan: skills found in job ads, grouped by AI into graduate attributes for Phase 2.
+    cdScan: () => {
+      const I = window.FI.icon;
+      const bars = [['Assessment and intervention', 82], ['Paediatrics', 64], ['Mental health', 58], ['NDIS and disability', 51], ['Aged care', 44]];
+      return `
+      <div class="lx cd cd-scan">
+        <div class="cd-scan__chart">
+          <div class="cd-h">${I('trending-up', 16)}<span><b>Skills in OT job ads</b><small>Last 12 months · job boards and workforce reports</small></span></div>
+          <ul class="cd-bars">${bars.map(([t, v]) => `<li><span>${t}</span><span class="cd-bars__track"><i style="width:${v}%"></i></span><b>${v}%</b></li>`).join('')}</ul>
+        </div>
+        <span class="cd-scan__arrow">${I('arrow-right', 16)}</span>
+        <div class="cd-scan__attr">
+          <span class="ui-chip ui-chip--violet">${SPARK}Grouped by AI</span>
+          <b>Graduate attributes</b>
+          <ol>${['Client-centred practice', 'Safe, ethical practice', 'Evidence-based practice'].map((t, i) => `<li><i>GA${i + 1}</i>${t}</li>`).join('')}</ol>
+          <small>Feeds Phase 2 · Course Builder</small>
+        </div>
+      </div>`;
+    },
+    // Business proposal: the draft document with a highlighted line, a reviewer comment, and the consultation log beside it.
+    cdProposal: () => {
+      const I = window.FI.icon;
+      const line = w => `<span class="cd-line" style="width:${w}%"></span>`;
+      return `
+      <div class="lx cd cd-doc">
+        <div class="cd-page">
+          <small class="cd-page__eye">Phase 1 · Business proposal</small>
+          <b class="cd-page__t">Master of Occupational Therapy</b>
+          <div class="cd-page__p">${line(96)}${line(90)}${line(72)}</div>
+          <p class="cd-page__mark"><mark>The program directly addresses the structural undersupply identified in the National Allied Health Workforce Strategy 2024.</mark></p>
+          <div class="cd-page__p">${line(94)}${line(88)}${line(60)}</div>
+        </div>
+        <div class="cd-comment"><span class="cd-av">AB</span><span><b>Academic board</b><small>Name the partner organisations. It strengthens the workforce demand argument.</small></span></div>
+        <div class="cd-log">
+          <div class="cd-h">${I('users', 14)}<span><b>Consultation log</b></span></div>
+          <ul>
+            <li><span><b>Monash Health</b><small>10 placements a year</small></span><span class="ui-chip ui-chip--green">Confirmed</span></li>
+            <li><span><b>Eastern Health</b><small>Follow-up call</small></span><span class="ui-chip ui-chip--orange">Open</span></li>
+          </ul>
+        </div>
+      </div>`;
+    },
+    // Accreditation mapping: standards against units, with evidence codes and one gap flagged (panel style).
+    cdMatrix: () => {
+      const units = ['OT501', 'OT502', 'OT503', 'OT504'];
+      const rows = [['Safe, legal, ethical practice', ['A1', '', 'A2', 'P1']], ['Profession-specific knowledge', ['A1', 'A2', 'A1', 'A3']], ['OT process across the lifespan', ['', 'A3', 'P1', 'A2']], ['Communicates effectively', ['', '', '', '']]];
+      return `
+      <div class="lx cd pnl">
+        <span class="pnl__layer"></span>
+        <div class="pnl__card">
+          <span class="cd-mx__head"><b class="pnl__title">Accreditation mapping</b><small>OT Council standards · Year 1 units</small></span>
+          <div class="cd-mx"><span></span>${units.map(u => `<span class="cd-mx__u">${u}</span>`).join('')}
+            ${rows.map(([n, v]) => { const gap = v.every(x => !x); return `<b class="cd-mx__n${gap ? ' is-gap' : ''}">${n}${gap ? '<span class="ui-chip ui-chip--orange">Gap</span>' : ''}</b>${v.map(x => `<span class="cd-mx__c${x ? ' is-on' : ''}">${x}</span>`).join('')}`; }).join('')}
+          </div>
+          <div class="cd-mx__foot"><span class="cd-cov"><i></i></span><small>3 of 4 standards covered · 1 gap flagged</small></div>
+        </div>
+      </div>`;
+    },
+    // Benchmarking: this course against five comparable programs, one row per measure, with the sector median marked.
+    cdBench: () => {
+      const rows = [['Credit points', '200', [18, 34, 46, 58, 70], 50, 50, 'Within the masters range'], ['Placement hours', '1,000', [22, 30, 38, 44, 52], 40, 40, 'Meets the OTC minimum'], ['Learning outcomes', '8', [30, 42, 50, 54, 66], 50, 52, 'Matches 4 of 5 programs'], ['Fee per year', 'A$39,800', [36, 52, 60, 68, 80], 60, 44, 'Below the sector median']];
+      return `
+      <div class="lx cd cd-bench">
+        <div class="cd-h"><span><b>Benchmarking report</b><small>Against five comparable Master of OT programs</small></span></div>
+        <div class="cd-bench__rows">${rows.map(([t, v, peers, med, me, note]) => `
+          <div class="cd-bench__row">
+            <span class="cd-bench__k"><b>${t}</b><small>${v}</small></span>
+            <span class="cd-bench__track">${peers.map(x => `<i class="cd-dot" style="left:${x}%"></i>`).join('')}<i class="cd-med" style="left:${med}%"></i><i class="cd-dot is-me" style="left:${me}%"></i></span>
+            <span class="cd-bench__note">${note}</span>
+          </div>`).join('')}
+        </div>
+        <ul class="cd-bench__legend"><li><i class="cd-dot is-me"></i>This course</li><li><i class="cd-dot"></i>Comparable programs</li><li><i class="cd-med"></i>Sector median</li></ul>
+      </div>`;
+    },
+    // Crew OS tool page v2 (2026-12-02), from the Crew OS proposal (AI workforce platform). Names and figures are made up.
+    // Training Studio: role checks scored against a pass mark of 90, then a practice week before going live.
+    crTrain: () => {
+      const I = window.FI.icon;
+      const rows = [['Fee questions', 96], ['Enrolment steps', 94], ['Refund policy', 91], ['Privacy rules', 88]];
+      return `
+      <div class="lx cr cr-train">
+        <div class="cr-card cr-train__score">
+          <div class="cr-h">${I('calculator', 16)}<span><b>Accountant agent · role check</b><small>Scored on your own procedures</small></span><span class="cr-big">92<small>/100</small></span></div>
+          <ul class="cr-bars">${rows.map(([t, v]) => `<li class="${v < 90 ? 'is-low' : ''}"><span>${t}</span><span class="cr-bars__track"><i style="width:${v}%"></i></span><b>${v}</b></li>`).join('')}</ul>
+          <div class="cr-pass"><span>Pass mark 90</span><small>Privacy rules retrained before go-live</small></div>
+        </div>
+        <div class="cr-card cr-week">
+          <b>Practice week</b>
+          <div class="cr-week__days">${['M', 'T', 'W', 'T', 'F'].map((d, i) => `<span class="${i < 4 ? 'is-done' : 'is-now'}">${i < 4 ? I('check', 12) : ''}<small>${d}</small></span>`).join('')}</div>
+          <small>34 test cases, no real customers</small>
+        </div>
+      </div>`;
+    },
+    // Autonomy levels per agent, with the limits that always send work to a person (panel style).
+    crLevels: () => {
+      const L = ['Suggest only', 'Act and report', 'Full auto'];
+      const rows = [['Receptionist', 2, 'Bookings and enquiries'], ['Accountant', 1, 'Payments over $500 to you'], ['HR Manager', 0, 'Every roster change'], ['Compliance', 0, 'Anything about child safety']];
+      return `
+      <div class="lx cr pnl">
+        <span class="pnl__layer"></span>
+        <div class="pnl__card">
+          <b class="pnl__title">Autonomy</b>
+          <div class="cr-lv"><span>Agent</span><span>Level</span><span>Comes to you</span>
+            ${rows.map(([n, k, lim]) => `<b>${n}</b><span class="cr-seg">${L.map((l, i) => `<i class="${i === k ? 'is-on' : ''}">${l}</i>`).join('')}</span><span class="cr-lv__lim">${lim}</span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
+    // Exceptions queue and the switch that pauses every agent.
+    crQueue: () => {
+      const I = window.FI.icon;
+      const items = [['Refund of $620', 'Above your $500 limit', 'Accountant'], ['Note about a child in Possums', 'Child safety always comes to you', 'Room leader'], ['Enrolment form missing a date', 'Agent was not sure', 'Receptionist']];
+      return `
+      <div class="lx cr cr-q">
+        <div class="cr-card cr-q__list">
+          <div class="cr-h">${I('circle-alert', 16)}<span><b>Exceptions</b><small>3 waiting for you</small></span></div>
+          ${items.map(([t, why, who], i) => `<div class="cr-q__item"><span><b>${t}</b><small>${why} · ${who}</small></span>${i === 0 ? '<span class="cr-btns"><i class="is-dark">Approve</i><i>Reject</i></span>' : '<span class="cr-q__open">Review</span>'}</div>`).join('')}
+        </div>
+        <div class="cr-card cr-kill">${I('pause', 18)}<span><b>Pause all agents</b><small>Every agent stops at once</small></span><i class="cr-toggle"></i></div>
+      </div>`;
+    },
+    // The owner's daily summary: share of tasks done without a person against the 90% target, and work by agent.
+    crDaily: () => {
+      const rows = [['Receptionist', 46, 2], ['Accountant', 42, 4], ['HR Manager', 18, 6], ['CEO agent', 22, 0]];
+      const max = 50;
+      return `
+      <div class="lx cr cr-day">
+        <div class="cr-card cr-day__gauge">
+          <span class="cr-ring" style="--p:94"><b>94%</b></span>
+          <span><b>Done without a person</b><small>Target 90% · 128 tasks today</small></span>
+        </div>
+        <div class="cr-card cr-day__bars">
+          <div class="cr-h"><span><b>Today by agent</b><small>Done on their own and checked by you</small></span></div>
+          <ul>${rows.map(([n, a, h]) => `<li><span>${n}</span><span class="cr-stack"><i style="width:${a / max * 100}%"></i><i class="is-h" style="width:${h / max * 100}%"></i></span><b>${a + h}</b></li>`).join('')}</ul>
+          <ul class="cr-legend"><li><i></i>On their own</li><li><i class="is-h"></i>Checked by you</li></ul>
+        </div>
+      </div>`;
+    }
   };
 
   return { SCENES, SPARK, CHECK };

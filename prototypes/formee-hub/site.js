@@ -36,7 +36,10 @@ window.FSite = (() => {
   const EXT = I('arrow-up-right', 16);
   const CHEV = I('chevron-down', 16, 'hub-nav__chev');
   // Prototype sign-in (2026-12-01): account.js saves formeeUser in localStorage. Logged in, the header shows the account menu.
-  const USER = (() => { try { return JSON.parse(localStorage.getItem('formeeUser')); } catch (e) { return null; } })();
+  // Login is hidden for the first launch (2026-12-02): no Log in links, no account menu, no login chip. The login, signup,
+  // cart and account pages stay in the code. Set AUTH to true to bring them back.
+  const AUTH = false;
+  const USER = AUTH ? (() => { try { return JSON.parse(localStorage.getItem('formeeUser')); } catch (e) { return null; } })() : null;
   const initial = u => (u.name || u.email || '?').trim().charAt(0).toUpperCase();
   const firstName = u => (u.name || '').trim().split(' ')[0] || 'Account';
   const tag = p => p.status ? `<span class="tag tag--soon">${p.status}</span>` : '';
@@ -54,7 +57,6 @@ window.FSite = (() => {
     products: 'products.html',
     tool: p => p.external ? p.href : `tool.html?id=${p.slug}`,
     pricing: 'pricing.html',
-    demo: 'demo.html',
     privacy: 'privacy.html',
     terms: 'terms.html',
     about: 'about.html', // About page is hidden for now (no links point here); about.html is kept for later
@@ -81,7 +83,6 @@ window.FSite = (() => {
           <button class="hub-nav__item${on('industries')}" data-mega="industries" aria-expanded="false">Industries ${CHEV}</button>
           <button class="hub-nav__item${on('products')}" data-mega="products" aria-expanded="false">Products ${CHEV}</button>
           <a class="hub-nav__item${on('pricing')}" href="${URL_.pricing}">Pricing</a>
-          <a class="hub-nav__item${on('contact')}" href="${URL_.contact()}">Contact</a>
         </nav>
         <div class="hub-header__right store-actions">
           ${USER ? `<div class="acct-menu" id="acctMenu">
@@ -93,9 +94,8 @@ window.FSite = (() => {
               <a role="menuitem" href="${URL_.account('profile')}">${I('circle-user-round', 18)}Profile</a>
               <button role="menuitem" type="button" data-logout>${I('log-out', 18)}Log out</button>
             </div>
-          </div>` : `<a class="store-login" href="${URL_.login}">Log in</a>`}
-          <a class="btn btn--md btn--outline store-demo" href="${URL_.demo}"><span>Request a demo</span></a>
-          <a class="btn btn--md store-start" href="${URL_.pricing}"><span>${USER ? 'Add tools' : 'Start free'}</span></a>
+          </div>` : AUTH ? `<a class="store-login" href="${URL_.login}">Log in</a>` : ''}
+          <a class="btn btn--md store-start" href="${URL_.contact()}"><span>Talk to our team</span></a>
           <button class="hub-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
         </div>
       </div>
@@ -134,9 +134,8 @@ window.FSite = (() => {
           <a class="mobile-menu__page" href="${URL_.industries}">Industries</a>
           <a class="mobile-menu__page" href="${URL_.products}">Products</a>
           <a class="mobile-menu__page" href="${URL_.pricing}">Pricing</a>
-          <a class="mobile-menu__page" href="${URL_.contact()}">Contact</a>
-          ${USER ? `<a class="mobile-menu__page" href="${URL_.account()}">Account</a>` : `<a class="mobile-menu__page" href="${URL_.login}">Log in</a>`}
-          <a class="btn btn--md" href="${URL_.pricing}">${USER ? 'Add tools' : 'Start free'}</a>
+          ${USER ? `<a class="mobile-menu__page" href="${URL_.account()}">Account</a>` : AUTH ? `<a class="mobile-menu__page" href="${URL_.login}">Log in</a>` : ''}
+          <a class="btn btn--md" href="${URL_.contact()}">Talk to our team</a>
         </div>
       </div>
     </header>
@@ -150,15 +149,9 @@ window.FSite = (() => {
           <a class="hub-logo" href="${URL_.home}" aria-label="Formee home">${LOGO_FOOT}</a>
           <p>AI tools for every industry. Practical AI, private by design.</p>
           <a class="footer__email" href="mailto:contact@formeeeducation.com">contact@formeeeducation.com</a>
-          <div class="social">
-            <a href="#" aria-label="Instagram"><img src="assets/so-ig.svg" alt=""></a>
-            <a href="#" aria-label="TikTok" class="tt"><img src="assets/so-tt.svg" alt=""></a>
-            <a href="#" aria-label="LinkedIn"><img src="assets/so-li.svg" alt=""></a>
-            <a href="#" aria-label="Facebook"><img src="assets/so-fb.svg" alt=""></a>
-          </div>
         </div>
         <div class="footer__col"><h5>Industries</h5>${byOrder().map(b => `<a href="${URL_.industry(b.id)}">${b.name}</a>`).join('')}</div>
-        <div class="footer__col"><h5>Buy</h5><a href="${URL_.pricing}">Pricing</a><a href="${URL_.cart()}">Cart</a>${USER ? `<a href="${URL_.account()}">Account</a><a href="#" data-logout>Log out</a>` : `<a href="${URL_.login}">Log in</a><a href="${URL_.signup}">Create account</a>`}</div>
+        <div class="footer__col"><h5>Explore</h5><a href="${URL_.products}">All products</a><a href="${URL_.pricing}">Pricing</a>${USER ? `<a href="${URL_.account()}">Account</a><a href="#" data-logout>Log out</a>` : AUTH ? `<a href="${URL_.login}">Log in</a>` : ''}</div>
         <div class="footer__col"><h5>Company</h5><a href="${URL_.home}#faq">FAQ</a><a href="${URL_.contact()}">Contact</a><a href="${URL_.terms}">Terms of Use</a><a href="${URL_.privacy}">Privacy</a></div>
         <div class="footer__bottom"><small>© 2026 Formee Holdings</small></div>
       </div>
@@ -166,8 +159,9 @@ window.FSite = (() => {
     <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 
   // Gradient band used as the closing call to action on every page
-  // { contact: true } (2026-11-28): for tools sold through the Formee team (pricing: 'contact'), the first button is Request a demo instead of Start free.
-  const ctaBand = (title, sub, ind, tool, { full = false, contact = false } = {}) => `
+  // { contact: true } (2026-11-28, demo removed 2026-12-02): for tools sold through the Formee team (pricing: 'contact'), the only button is Contact us.
+  // Closing CTA is Contact us only while trials and checkout are not open (2026-12-02).
+  const ctaBand = (title, sub, ind, tool, { full = false } = {}) => `
     <section class="cta-band${full ? ' cta-band--full' : ''}">
       <div class="container">
         <div class="cta-band__box r up">
@@ -175,8 +169,7 @@ window.FSite = (() => {
           <h2>${title}</h2>
           <p>${sub}</p>
           <div class="cta-band__btns">
-            ${contact ? `<a class="btn btn--md btn--white" href="${URL_.demo}"><span>Request a demo</span></a>` : `<a class="btn btn--md btn--white" href="${URL_.pricing}"><span>Start free</span></a>`}
-            <a class="btn btn--md btn--glass-light" href="${URL_.contact(ind, tool)}"><span>Contact us</span></a>
+            <a class="btn btn--md btn--white" href="${URL_.contact(ind, tool)}"><span>Contact us</span></a>
           </div>
         </div>
       </div>
@@ -200,7 +193,7 @@ window.FSite = (() => {
     <a class="btn btn--md btn--white" href="${URL_.pricing}"><span>Start free</span></a>
     <a class="btn btn--md btn--glass-light" href="${URL_.contact(ind, tool)}"><span>Contact us</span></a>`;
 
-  const contactFormHTML = ({ title, sub, demo = false } = {}) => `
+  const contactFormHTML = ({ title, sub } = {}) => `
     <form class="contact-form fade-in" id="contactForm" novalidate>
       <div class="contact-form__body">${title ? `
         <div class="field--full contact-form__head"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>` : ''}
@@ -208,20 +201,18 @@ window.FSite = (() => {
         <div class="field"><label for="cf-email">Work email</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
         <div class="field"><label for="cf-company">Company</label><input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Company or organisation" required></div>
         <div class="field"><label for="cf-industry">Industry</label><select id="cf-industry" name="industry" required><option value="" selected disabled>Choose your industry</option>${BUSINESSES.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select></div>
-        <div class="field field--full"><label for="cf-tool">Tool <span class="field__opt">optional</span></label><select id="cf-tool" name="tool"><option value="">Any tool in this industry</option></select></div>${demo ? `
-        <div class="field"><label for="cf-role">Job title <span class="field__opt">optional</span></label><input id="cf-role" name="role" type="text" autocomplete="organization-title" placeholder="Your role"></div>
-        <div class="field"><label for="cf-country">Country <span class="field__opt">optional</span></label><input id="cf-country" name="country" type="text" autocomplete="country-name" placeholder="Where your team is based"></div>` : ''}
-        <div class="field field--full"><label for="cf-enquiry">${demo ? 'What would you like to see? <span class="field__opt">optional</span>' : 'Message'}</label><textarea id="cf-enquiry" name="message" rows="4" placeholder="${demo ? 'The workflows or questions you want the walkthrough to cover' : 'Tell us a little about your team and what you need'}"></textarea></div>
+        <div class="field field--full"><label for="cf-tool">Tool <span class="field__opt">optional</span></label><select id="cf-tool" name="tool"><option value="">Any tool in this industry</option></select></div>
+        <div class="field field--full"><label for="cf-enquiry">Message</label><textarea id="cf-enquiry" name="message" rows="4" placeholder="Tell us a little about your team and what you need"></textarea></div>
         <div class="field field--full field--check">
           <label class="check"><input id="cf-consent" name="consent" type="checkbox" required><span class="check__box">${I('check', 14)}</span><span>I agree that Formee may use these details to respond to me, as described in the <a href="${URL_.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
         </div>
-        <div class="field--full contact-form__foot"><span class="contact-form__note">We only use your details to ${demo ? 'arrange your demo' : 'reply to your message'}.</span><button class="btn btn--md" type="submit"><span>${demo ? 'Request a demo' : 'Send message'}</span></button></div>
+        <div class="field--full contact-form__foot"><span class="contact-form__note">We only use your details to reply to your message.</span><button class="btn btn--md" type="submit"><span>Send message</span></button></div>
       </div>
       <div class="contact-form__done" aria-live="polite">
         <span class="contact-form__check">${I('check', 28)}</span>
-        <h3>${demo ? 'Demo requested. Thank you.' : 'Thanks, we got it.'}</h3>
-        <p>${demo ? 'The Formee team will email you to arrange your demo.' : 'The Formee team will get back to you by email.'}</p>
-        <button class="btn btn--md btn--outline" type="button" id="contactReset"><span>${demo ? 'Request another' : 'Send another'}</span></button>
+        <h3>Thanks, we got it.</h3>
+        <p>The Formee team will get back to you by email.</p>
+        <button class="btn btn--md btn--outline" type="button" id="contactReset"><span>Send another</span></button>
       </div>
     </form>`;
 
@@ -251,7 +242,7 @@ window.FSite = (() => {
       <p class="plan__lead">Custom terms for larger organisations.</p>
       <div class="plan__price"><b>Custom</b><small>talk to the Formee team</small></div>
       <ul class="plan__list plan__list--check"><li>Every tool, bundles by arrangement</li><li>Choice of Azure data region</li><li>Trial by arrangement</li></ul>
-      <a class="btn btn--md btn--outline" href="${URL_.contact()}"><span>Contact sales</span></a>
+      <a class="btn btn--md btn--outline" href="${URL_.contact()}"><span>Talk to our team</span></a>
     </article>` : `
     <article class="plan${t.id === recommended ? ' plan--rec' : ''} r up" style="--rd:${i * .06}s">
       ${t.id === recommended ? '<span class="plan__badge">Recommended</span>' : ''}
@@ -472,7 +463,7 @@ window.FSite = (() => {
     document.body.insertAdjacentHTML('beforeend', footerHTML());
     initHeader();
     initAccountMenu();
-    initAuthSwitch();
+    if (AUTH) initAuthSwitch();
     initToast();
     initFaq();
     initContactForm();
@@ -572,6 +563,6 @@ window.FSite = (() => {
   }
 
 
-  return { zoom: () => ZOOM, USER, initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
+  return { zoom: () => ZOOM, AUTH, USER, initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
     ctaBand, pageHero, heroActions, contactFormHTML, faqHTML, tiersHTML, billingToggleHTML, trustHTML, I };
 })();
