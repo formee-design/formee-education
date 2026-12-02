@@ -234,3 +234,30 @@ html.is-m .row .copy .get-started{margin-top:0}
 html.is-m .row .copy h3+p,html.is-m .row .copy p{margin-bottom:24px}
 /* 12/01 phone logo 22 tall (78 x 22) instead of 26, so it sits lighter next to the 38 Get started button */
 html.is-m .nav-wordmark{width:78px;height:22px}
+
+/* 12/02 Compare table on phones: no sideways scroll. A plan switcher (DS Segmented Toggle look) picks one plan,
+   the table shows feature | that plan. Standard is picked first (Most popular). mobile.js adds the switcher. */
+.m-plan-switch{display:none}
+html.is-m .m-plan-switch{display:flex;align-self:stretch;position:sticky;top:72px;z-index:5;height:40px;padding:3px;border-radius:8px;background:var(--n100);box-shadow:0 0 0 6px #fff}
+html.is-m .m-plan-switch button{flex:1;height:34px;padding:7px 4px;border-radius:8px;font-size:13px;line-height:20px;font-weight:500;color:var(--n500);white-space:nowrap;transition:background .2s,color .2s}
+html.is-m .m-plan-switch button.on{background:#fff;color:var(--n900);font-weight:600}
+html.is-m .ctable{align-self:stretch;width:auto;margin-right:0;border-radius:12px;border-right:1px solid var(--n200);overflow:hidden}
+html.is-m .crow{grid-template-columns:1fr 1fr;width:auto}
+html.is-m .crow>div{background:none!important}
+html.is-m .crow>div:not(:first-child){display:none}
+html.is-m .ctable[data-col="2"] .crow>div:nth-child(2),
+html.is-m .ctable[data-col="3"] .crow>div:nth-child(3),
+html.is-m .ctable[data-col="4"] .crow>div:nth-child(4),
+html.is-m .ctable[data-col="5"] .crow>div:nth-child(5){display:flex}
+html.is-m .crow.group>div:first-child{grid-column:1/-1}
+html.is-m .crow.group>div:not(:first-child){display:none!important}
+/* Header row: the chosen plan only, name and price on the left, its button on the right */
+html.is-m .crow.chead>div:first-child{display:none}
+html.is-m .crow.chead>div:not(:first-child){grid-column:1/-1;display:none;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0;padding:16px}
+html.is-m .ctable[data-col="2"] .crow.chead>div:nth-child(2),
+html.is-m .ctable[data-col="3"] .crow.chead>div:nth-child(3),
+html.is-m .ctable[data-col="4"] .crow.chead>div:nth-child(4),
+html.is-m .ctable[data-col="5"] .crow.chead>div:nth-child(5){display:flex}
+html.is-m .crow.chead b{flex-basis:100%}
+html.is-m .crow.chead .cp{font-size:20px;line-height:28px}
+html.is-m .crow.chead .btn{margin:0 0 0 auto;height:36px;padding:0 14px;font-size:13px}

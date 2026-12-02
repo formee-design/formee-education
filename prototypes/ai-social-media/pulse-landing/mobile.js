@@ -33,6 +33,23 @@
     upd();
   }
 
+  /* Pricing page compare table: one plan at a time on phones, picked with a switcher above the table (12/02) */
+  const ctable = $('.ctable');
+  if (ctable) {
+    const names = $$('.crow.chead > div', ctable).slice(1).map(d => (d.querySelector('b') || d).textContent.trim());
+    const sw = document.createElement('div');
+    sw.className = 'm-plan-switch';
+    sw.setAttribute('role', 'tablist');
+    sw.innerHTML = names.map((n, i) => `<button type="button" role="tab" data-col="${i + 2}">${n}</button>`).join('');
+    ctable.before(sw);
+    const pick = col => {
+      ctable.dataset.col = col;
+      $$('button', sw).forEach(b => { const on = b.dataset.col === String(col); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    };
+    sw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.col); });
+    pick(4);
+  }
+
   /* Home pricing: cards scroll sideways, Standard starts in the middle, DS Page Indicator (Count=4) below */
   const plans = $('#plans');
   if (!plans || $('.pricing-page')) return;

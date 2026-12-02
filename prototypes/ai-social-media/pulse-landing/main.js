@@ -88,7 +88,7 @@
       <div class="p-credit"><b>${p.cr}<span>${p.per}</span></b><small>${p.up}</small></div>
       <div class="p-price">${p.m ? `<s>$${p.m}</s>` : ''}<strong data-m="${p.m}" data-a="${p.a}">$${p.m}</strong><span>${p.unit}</span></div>
       <a class="btn${p.outline ? ' outline' : ''}" href="https://ai.formeeholdings.com/sign-up?plan=${p.name.toLowerCase().replace(' ', '-')}"><span>${p.cta}</span></a>
-      <ul class="p-feats">${(() => { let on = 0; const all = [...F, ...p.rest]; const n = all.length - p.off.length; return all.map((t, k) => { const off = p.off.includes(k); const cls = off ? 'off' : (++on > (p.m ? 3 : 4) ? 'm-more' : ''); return { t, k, cls }; }).map(({ t, k, cls }) => `<li class="${cls}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('') + (p.m ? `<li class="see-all"><a href="pricing.html#compare">See all ${n} features</a></li>` : ''); })()}</ul>
+      <ul class="p-feats">${(() => { let on = 0; const all = [...F, ...p.rest]; const n = all.length - p.off.length; return all.map((t, k) => { const off = p.off.includes(k); const cls = off ? 'off' : (++on > (p.m ? 3 : 4) ? 'm-more' : ''); return { t, k, cls }; }).map(({ t, k, cls }) => `<li class="${cls}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('') + (p.m ? `<li class="see-all"><a href="pricing.html?v=20261202b#compare">See all ${n} features</a></li>` : ''); })()}</ul>
     </article>`).join('');
 
   const faqs = [
