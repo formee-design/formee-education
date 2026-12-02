@@ -253,11 +253,12 @@ window.FSite = (() => {
       <a class="btn btn--md${t.id === recommended ? '' : ' btn--outline'}" href="${URL_.cart(t.id)}"><span>Start free</span></a>
     </article>`).join('');
 
-  const billingToggleHTML = id => `
+  // save: label on the Annual pill (default Save 20%; Primeform's own plans are two months free, 2026-12-03)
+  const billingToggleHTML = (id, save = 'Save 20%') => `
     <div class="segment pricing__toggle r up" id="${id}" role="tablist" aria-label="Billing period" style="--rd:.18s">
       <span class="segment__ind"></span>
       <button class="segment__btn" role="tab" aria-selected="true" data-period="monthly">Monthly</button>
-      <button class="segment__btn" role="tab" aria-selected="false" data-period="annual">Annual <span class="save-pill">Save 20%</span></button>
+      <button class="segment__btn" role="tab" aria-selected="false" data-period="annual">Annual <span class="save-pill">${save}</span></button>
     </div>`;
 
   /* ---------- Behaviours ---------- */

@@ -35,7 +35,7 @@
     <div class="chip-row r up">${BUSINESSES.filter(b => b.id !== id).map(b => `<a class="ind-chip" href="${U.industry(b.id)}">${b.name}</a>`).join('')}</div>`;
   // Industry pricing (2026-11-26): each tool's own price and the bundle price side by side, per plan.
   // Prices come from data.js, so only the numbers there need changing later.
-  const bundleTable = (b, focus) => {
+  const bundleTable = (b, focus, { bundleCard = false } = {}) => {
     // Pricing as plan cards (2026-11-26): only the monthly / annual switch on top, Basic / Standard / Premium side by side.
     // 2026-11-27, Figma 1177:472: centred header, card order title, lead, prices, button, then checks; bundle label 24px; "$" in the headline.
     // Industry page: each tool's price as a line, the bundle price as the headline. Tool page: that tool's price as the headline, the bundle as one line.
@@ -52,7 +52,10 @@
       const head = focus
         ? `<div class="pr-card__price"><b>${priceSpan(toolPrice(focus, t, 'm'), toolPrice(focus, t, 'a'), '$')}</b><small>/month</small></div>
             ${bd ? `<div class="pr-card__bundle"><span>${bd.name} <span class="save-pill">Save ${PRICING.bundleDiscount}%</span></span><small>With ${others.map(p => p.name).join(', ')}</small><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}/mo</b></div>` : ''}`
-        : `<ul class="pr-card__lines">${tools.map(p => line(p.name, toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}</ul>
+        : bundleCard
+          // Pricing page with one industry chosen (user 12/03): plan cards show the tools only, the bundle gets its own card on the right
+          ? `<ul class="pr-card__lines">${tools.map(p => line(p.name, toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}</ul>`
+          : `<ul class="pr-card__lines">${tools.map(p => line(p.name, toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}</ul>
             <i class="pr-card__divider"></i>
             <div class="pr-card__label"><b>${bd.name}</b><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div>
             <div class="pr-card__price pr-card__price--bundle"><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><small>/month</small><s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'))}</s></div>`;
@@ -65,13 +68,19 @@
           </article>`;
     };
     return `
-    <section class="section ind-pricing tp-sec--band">
+    <section class="section ind-pricing tp-sec--band" id="pricing">
       <div class="container">
         <div class="pr-head r up"><h2 class="tp-title">${title}</h2><p class="tp-sub">${sub}</p></div>
         <div class="pr-controls r up"></div>
-        <div class="pr-cards pr-cards--plans r up">${paid.map(card).join('')}
+        <div class="pr-cards pr-cards--plans${bundleCard && bd && !focus ? ' pr-cards--4' : ''} r up">${paid.map(card).join('')}${bundleCard && bd && !focus ? `
+          <article class="pr-card pr-card--bundle">
+            <h3>${bd.name}<span class="save-pill">Save ${PRICING.bundleDiscount}%</span></h3><p>${(n => n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0])(tools.map(p => p.short))} together, ${PRICING.bundleDiscount}% less.</p>
+            <ul class="pr-card__lines">${paid.map(t => `<li><span>${t.name}</span><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'), '$')}</s></li>`).join('')}</ul>
+            <a class="btn btn--md btn--outline" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>
+            <ul class="pr-card__checks"><li>${S.I('check', 16)}Every ${b.name} tool on one subscription</li><li>${S.I('check', 16)}${PRICING.trialDays}-day free trial</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
+          </article>` : ''}
         </div>
-        <div class="pr-foot r up"><span>Prices in US dollars per month, before tax. ${PRICING.pending}.</span><a class="btn btn--lg btn--outline" href="${U.pricing}"><span>Compare all plans</span></a></div>
+        <div class="pr-foot r up"><span>Prices in US dollars per month, before tax. ${PRICING.pending}.</span><a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>Compare all plans</span></a></div>
       </div>
     </section>`;
   };
@@ -85,10 +94,10 @@
       : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
     const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
     return `
-    <section class="section ind-pricing tp-sec--band">
+    <section class="section ind-pricing tp-sec--band" id="pricing">
       <div class="container">
         <div class="pr-head r up"><h2 class="tp-title">${p.name} pricing</h2><p class="tp-sub">${pl.sub}</p></div>
-        ${pl.toggle ? '<div class="pr-controls r up"></div>' : ''}
+        ${pl.toggle ? `<div class="pr-controls r up"${pl.saveLabel ? ` data-save="${pl.saveLabel}"` : ''}></div>` : ''}
         <div class="pr-cards pr-cards--plans${pl.items.length === 4 ? ' pr-cards--4' : ''} r up">${pl.items.map(it => `
           <article class="pr-card${it.rec ? ' is-rec' : ''}">
             <h3>${it.name}${it.rec ? '<span class="pr-card__badge">Popular</span>' : ''}</h3><p>${it.lead}</p>
@@ -101,6 +110,121 @@
         <div class="pr-foot r up"><span>${pl.foot}</span>${pl.toggle ? '' : `<a class="btn btn--lg btn--outline" href="${U.contact(b.id, p.name)}"><span>Ask about plans</span></a>`}</div>
       </div>
     </section>`;
+  };
+
+  // Contact-priced tools (pricing: 'contact'): a note and Talk to Our Team, no price cards
+  const contactPricing = (p, b) => `
+    <section class="section ind-pricing tp-sec--band" id="pricing">
+      <div class="container">
+        <div class="pr-head">
+          <h2 class="tp-title r up">${p.name} pricing</h2>
+          <p class="tp-sub r up">${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p>
+        </div>
+        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a></div>
+      </div>
+    </section>`;
+
+  // Pricing page "Your industry" (2026-12-03, after the Zubair site's industry picker, but with the real prices worked out so far):
+  // the industry bundle (same table as the industry page), then every tool that is not in the bundle with its own pricing:
+  // contact tools get the sales note, tools with their own plans get those plans, the rest get the shared tiers. External tools link out.
+  const industryPricing = b => {
+    const bd = bundleFor(b.id);
+    const blocks = [];
+    if (bd) blocks.push(bundleTable(b, null, { bundleCard: true }));
+    b.products.forEach(p => {
+      if (bd && bd.tools.includes(p.slug)) return;
+      if (p.external) blocks.push(`
+    <section class="section ind-pricing tp-sec--band" id="pricing">
+      <div class="container">
+        <div class="pr-head"><h2 class="tp-title r up">${p.name} pricing</h2><p class="tp-sub r up">${p.name} has its own plans on the ${p.name} site.</p></div>
+        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a></div>
+      </div>
+    </section>`);
+      else if (p.status) return;
+      else if (isContact(p)) blocks.push(contactPricing(p, b));
+      else if (p.page && p.page.plans) blocks.push(planTable(p, b));
+      else blocks.push(bundleTable(b, p));
+    });
+    // The page's own Monthly / Annual switch drives every block, so the blocks' own switch slots are dropped
+    // On the pricing page itself the blocks drop their "Compare all plans" button: the compare table is right below (user 12/03)
+    return blocks.join('').replace(/<div class="pr-controls r up"[^>]*><\/div>/g, '').replace(/<a class="btn btn--lg btn--outline" href="[^"]*"><span>Compare all plans<\/span><\/a>/g, '');
+  };
+
+  // Pricing page "All industries" (2026-12-03, user): every industry and every tool in one price list, grouped by industry.
+  // Shared-tier tools show Basic / Standard / Premium per month (the page switch flips monthly / annual), tools with their own
+  // plans list those plans, contact tools say they are priced with the Formee team, and each industry bundle gets its own row.
+  // Price list rows, shared by "All industries" and one chosen industry (pricing page, 2026-12-03)
+  const apCell = (m, a) => `<td class="ap-price"><b>${priceSpan(m, a, '$')}</b><small>/mo</small></td>`;
+  const apPlanList = pl => pl.items.map(it => `<span class="ap-plan"><b>${it.name}</b> ${it.m != null ? `${priceSpan(it.m, it.a ?? it.m, '$')}${it.unit || '/mo'}` : `${it.price}${it.unit || ''}`}</span>`).join('');
+  // act: add a last column with each tool's own button (one industry chosen), so a single tool can be bought on its own
+  const apRow = (b, p, { act = false, plans = true } = {}) => {
+    if (p.status) return '';
+    if (!plans && p.page && p.page.plans) return '';
+    const wide = html => `<td class="ap-wide" colspan="${paid.length}">${html}</td>`;
+    const name = `<th scope="row"><a class="ap-tool" href="${p.external ? p.href : U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}</a></th>`;
+    const btn = html => act ? `<td class="ap-act">${html}</td>` : '';
+    if (p.external) return `<tr>${name}${wide(`<span class="ap-note">Own plans on the ${p.name} site</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`)}</tr>`;
+    if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">Priced with the Formee team for your site</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
+    if (p.page && p.page.plans) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList(p.page.plans)}</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`)}</tr>`;
+    return `<tr>${name}${paid.map(t => apCell(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}${btn(`<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`)}</tr>`;
+  };
+  // Plan headers only when the industry has a tool on the shared plans (Childcare, Health: contact tools only, so no Basic / Standard / Premium)
+  const apHasTiers = b => b.products.some(p => !p.status && !p.external && !isContact(p) && !(p.page && p.page.plans));
+  const apHead = b => apHasTiers(b) ? paid.map(t => `<th>${t.name}</th>`).join('') : `<th colspan="${paid.length}"></th>`;
+  const apBundleCell = (b, rows) => {
+    const bd = bundleFor(b.id), tools = b.products.filter(p => bd.tools.includes(p.slug));
+    return `<td class="ap-bcell" rowspan="${rows}"><div class="ap-bname"><b>${bd.name}</b><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div><small>${tools.map(p => p.short).join(', ')}</small>
+                <ul>${paid.map(t => `<li><span>${t.name}</span><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><small>/mo</small></li>`).join('')}</ul></td>`;
+  };
+
+  // "All industries": every industry as a group like the Products page (icon, name, tools line, overview link), its tools on the right.
+  // The Industry bundle column only shows for industries that have a bundle (user 12/03).
+  const allPrices = () => `
+        <div class="ap-groups">${BUSINESSES.map(b => {
+          const bd = bundleFor(b.id);
+          const rows = b.products.map(p => apRow(b, p)).filter(Boolean);
+          return `
+          <article class="pl-group ap-group r up" data-ind="${b.id}">
+            <div class="pl-group__head">
+              <span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 20)}</span>
+              <h2 class="pl-group__name"><a href="${U.industry(b.id)}">${b.name}</a></h2>
+              <p class="pl-group__desc">${b.products.length} ${b.products.length > 1 ? 'tools' : 'tool'}. ${b.tagline}</p>
+              <a class="pl-group__more" href="${U.industry(b.id)}"><span>${b.name} overview</span>${ARROW}</a>
+            </div>
+            <table class="ap-table${bd ? '' : ' ap-table--nob'}">
+              <thead><tr><th>Tool</th>${apHead(b)}${bd ? '<th class="ap-bcol">Industry bundle</th>' : ''}</tr></thead>
+              <tbody style="${vars(b)}">${rows.map((r, i) => i || !bd ? r : r.replace(/<\/tr>$/, `${apBundleCell(b, rows.length)}</tr>`)).join('')}</tbody>
+            </table>
+          </article>`;
+        }).join('')}
+        </div>`;
+
+  // One industry chosen (user 12/03, recommended option): the same price list for that industry only, every tool with its own
+  // button so one tool can be bought on its own, and the bundle as a card on the right. Tools with their own plans stay in the list
+  // with their plan names and a See plans button to the tool page (12/03: a separate Lumina block stood out).
+  const industryList = b => {
+    const bd = bundleFor(b.id);
+    const rows = b.products.map(p => apRow(b, p, { act: true })).filter(Boolean);
+    const tools = bd ? b.products.filter(p => bd.tools.includes(p.slug)) : [];
+    const short = n => n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0];
+    const card = bd ? `
+          <article class="pr-card pr-card--bundle ap-bundle-card">
+            <h3>${bd.name}<span class="save-pill">Save ${PRICING.bundleDiscount}%</span></h3><p>${short(tools.map(p => p.short))} together, ${PRICING.bundleDiscount}% less.</p>
+            <ul class="pr-card__lines">${paid.map(t => `<li><span>${t.name}</span><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'), '$')}</s></li>`).join('')}</ul>
+            <a class="btn btn--md" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>
+            <ul class="pr-card__checks"><li>${S.I('check', 16)}Every ${b.name} tool on one subscription</li><li>${S.I('check', 16)}${PRICING.trialDays}-day free trial</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
+          </article>` : '';
+    return `
+    ${rows.length ? `<div class="ind-list">
+        <div class="ind-list__head"><span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 20)}</span><div><h2>${b.name} pricing</h2><p>${b.products.length} ${b.products.length > 1 ? 'tools' : 'tool'}. ${bd ? `Buy any tool on its own, or all of them in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : b.tagline}</p></div></div>
+        <div class="ind-list__body${bd ? '' : ' ind-list__body--solo'}">
+          <table class="ap-table ap-table--act">
+            <thead><tr><th>Tool</th>${apHead(b)}<th></th></tr></thead>
+            <tbody style="${vars(b)}">${rows.join('')}</tbody>
+          </table>${card}
+        </div>
+        <p class="pricing__note">Prices in US dollars per month, before tax. ${PRICING.pending}.</p>
+    </div>` : ''}`;
   };
 
   const R = {};
@@ -525,16 +649,7 @@
         </div>`}
       </div>
     </section>` : '',
-      pricing: p.external || p.status ? '' : isContact(p) ? `
-    <section class="section ind-pricing tp-sec--band">
-      <div class="container">
-        <div class="pr-head">
-          <h2 class="tp-title r up">${p.name} pricing</h2>
-          <p class="tp-sub r up">${pg.salesNote || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p>
-        </div>
-        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a></div>
-      </div>
-    </section>` : pg.plans ? planTable(p, b) : bundleTable(b, p),
+      pricing: p.external || p.status ? '' : isContact(p) ? contactPricing(p, b) : pg.plans ? planTable(p, b) : bundleTable(b, p),
       faq: pg.faq ? `
     <section class="faq">
       <div class="container faq__grid">
@@ -627,26 +742,30 @@
     ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Software tools start with a ${PRICING.trialDays}-day free trial, and robot and on-site services are planned with the Formee team. Save ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
     <section class="section">
       <div class="container">
-        <div class="pricing-controls r up">
+        <div class="pricing-controls pricing-controls--split r up">
           ${S.billingToggleHTML('billingPage')}
-          <div class="segment" id="priceTabs" role="tablist" aria-label="Pricing view"><span class="segment__ind"></span><button class="segment__btn" role="tab" aria-selected="true" data-tab="tools">Per tool</button><button class="segment__btn" role="tab" aria-selected="false" data-tab="bundles">Industry bundles</button></div>
+          <label class="ind-select"><span>Your industry</span><select id="priceIndustry"><option value="">All industries</option>${BUSINESSES.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>
         </div>
-        <div class="price-pane" data-pane="tools"><div class="plans">${S.tiersHTML()}</div></div>
-        <div class="price-pane" data-pane="bundles" hidden>
-          <div class="bundle-grid">${PRICING.bundles.map(bd => {
-            const b = BUSINESSES.find(x => x.id === bd.industry), n = bd.tools.length, tools = b.products.filter(p => bd.tools.includes(p.slug));
-            return `<article class="bundle-card" style="${vars(b)}">
-              <div class="bundle-box__head"><div><b>${bd.name}</b><span>${n} tools: ${b.products.filter(p => bd.tools.includes(p.slug)).map(p => p.short).join(', ')}</span></div><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div>
-              <table class="price-table"><tbody>${paid.map(t => `<tr><td>${t.name}</td><td><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'))}</b><small>/month</small></td></tr>`).join('')}</tbody></table>
-              <a class="btn btn--md btn--outline" href="${U.industry(b.id)}"><span>See ${b.name} tools</span></a>
-            </article>`;
-          }).join('')}</div>
-          <p class="pricing__note">Bundles for other industries are still to be confirmed by Formee. Single-tool industries are sold per tool.</p>
-        </div>
-        <p class="pricing__note r up">${PRICING.pending}.</p>
+        <div class="price-pane" data-pane="tools">${allPrices()}</div>
+        <div id="industryPricing" hidden></div>
+        <p class="pricing__note r up" id="pricingPending">${PRICING.pending}.</p>
       </div>
     </section>
-    <section class="section">
+    <section class="section" id="bundles">
+      <div class="container">
+        ${head('', 'Industry bundles', `Every tool of one industry together, ${PRICING.bundleDiscount}% less than buying them one by one.`, true)}
+        <div class="bundle-grid">${PRICING.bundles.map(bd => {
+          const b = BUSINESSES.find(x => x.id === bd.industry), n = bd.tools.length, tools = b.products.filter(p => bd.tools.includes(p.slug));
+          return `<article class="bundle-card r up" data-industry="${b.id}" style="${vars(b)}">
+            <div class="bundle-box__head"><div><b>${bd.name}</b><span>${n} tools: ${tools.map(p => p.short).join(', ')}</span></div><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div>
+            <table class="price-table"><tbody>${paid.map(t => `<tr><td>${t.name}</td><td><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'))}</b><small>/month</small></td></tr>`).join('')}</tbody></table>
+            <a class="btn btn--md btn--outline" href="${U.industry(b.id)}"><span>See ${b.name} tools</span></a>
+          </article>`;
+        }).join('')}</div>
+        <p class="pricing__note r up">Bundles for other industries are still to be confirmed by Formee. Single-tool industries are sold per tool.</p>
+      </div>
+    </section>
+    <section class="section" id="compare">
       <div class="container">
         ${head('', 'Compare plans', 'Every plan includes one Formee account, one invoice and your choice of data region.', true)}
         ${cmpTable()}
@@ -842,12 +961,25 @@
   const FA = window.FAccount; // Buy flow pages (login, signup, cart) live in account.js
   main.innerHTML = (R[page] || (FA && FA[page]) || R.industries)();
   // Start free buttons are inactive for now (2026-12-02): no self-serve trial yet. Same look as the Figma Actions / Button Style=Inactive.
-  main.querySelectorAll('a.btn').forEach(a => {
+  const inactivate = root => root.querySelectorAll('a.btn').forEach(a => {
     if (!/^Start (free|free trial|\d+-day free trial)$/.test(a.textContent.trim())) return;
     const s = document.createElement('span');
     s.className = a.className.replace(/\bbtn--(outline|white|glass-light)\b/g, '').trim() + ' btn--inactive';
     s.setAttribute('aria-disabled', 'true'); s.innerHTML = a.innerHTML; a.replaceWith(s);
   });
+  inactivate(main);
+  // Plan cards: the lead line can wrap to two lines on some cards, which pushed their buttons lower (Primeform, Plotara).
+  // Give every lead in a row the height of the tallest so prices and buttons line up (2026-12-03, same as Figma).
+  const alignLeads = (root = main) => $$('.pr-cards', root).forEach(row => {
+    // Every part above the button gets the height of the tallest in the row: lead, price, note, bundle line, tool lines
+    [':scope > .pr-card > h3', ':scope > .pr-card > p:not(.pr-card__note)', ':scope > .pr-card > .pr-card__price', ':scope > .pr-card > .pr-card__note', ':scope > .pr-card > .pr-card__bundle', ':scope > .pr-card > .pr-card__lines'].forEach(sel => {
+      const els = $$(sel, row);
+      els.forEach(el => { el.style.minHeight = ''; });
+      const h = Math.max(0, ...els.map(el => el.offsetHeight));
+      if (els.length > 1) els.forEach(el => { el.style.minHeight = h + 'px'; });
+    });
+  });
+  alignLeads(); addEventListener('resize', () => alignLeads()); document.fonts && document.fonts.ready.then(() => alignLeads());
   // Launch updates form on tool pages
   const nf = main.querySelector('#notifyForm');
   if (nf) {
@@ -895,10 +1027,52 @@
   { const fl = $('.tp-flow'); if (fl) { if (S.reduce || !('IntersectionObserver' in window)) fl.classList.add('is-drawn'); else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { fl.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .4 }).observe(fl); } }
   // Monthly / annual toggle on the industry or tool pricing table
   { const host = $('.ind-pricing .pr-controls'); if (host) {
-    host.insertAdjacentHTML('beforeend', S.billingToggleHTML('billingInd'));
+    host.insertAdjacentHTML('beforeend', S.billingToggleHTML('billingInd', host.dataset.save));
     const bill = $('#billingInd'); S.initBilling(bill); bill.classList.add('in');
   } }
 
+  // Pricing page "Your industry" picker (2026-12-03): All industries = shared tiers and bundles; one industry = its real prices
+  { const sel = $('#priceIndustry'); if (sel) {
+    const pane = $('#industryPricing'), bill = $('#billingPage'), pending = $('#pricingPending');
+    const pill = bill && $('.save-pill', bill);
+    const show = v => {
+      const b = BUSINESSES.find(x => x.id === v);
+      $$('.price-pane').forEach(pn => { pn.hidden = !!b; });
+      pending.hidden = !!b; pane.hidden = !b;
+      // The bundles section is for browsing all industries; a chosen industry already shows its bundle in its own block (user 12/03)
+      const bun = $('#bundles'); if (bun) {
+        // All industries: every bundle. One industry: only its bundle, or no section when it has none (user 12/03)
+        // One industry chosen: its bundle is the fourth card in the block above, so the section only shows for All industries (user 12/03)
+        const cards = $$('.bundle-card', bun); cards.forEach(c => { c.hidden = false; });
+        bun.hidden = !!b;
+        $('.bundle-grid', bun).classList.toggle('is-single', cards.filter(c => !c.hidden).length === 1);
+        $$('.r', bun).forEach(el => el.classList.add('in'));
+      }
+      pane.innerHTML = b ? industryList(b) : '';
+      if (b) {
+        inactivate(pane); alignLeads(pane);
+        $$('.r', pane).forEach(el => el.classList.add('in'));
+        // Same Monthly / Annual state as the page switch
+        const annual = bill && ($('[aria-selected="true"]', bill) || {}).dataset?.period === 'annual';
+        if (annual) $$('[data-m]', pane).forEach(n => { n.textContent = S.money(parseFloat(n.dataset.a)); });
+      }
+      // The switch only shows when something on screen has a monthly and an annual price; its pill follows the tool's own wording
+      // Nothing here switches between monthly and annual (contact-only or yearly plans): keep the switch in place so the
+      // industry picker never moves, but show Monthly only (user 12/03)
+      if (bill) {
+        const noAnnual = !!b && !$('[data-m]', pane);
+        const ann = $('[data-period="annual"]', bill), mon = $('[data-period="monthly"]', bill);
+        if (noAnnual && ann.getAttribute('aria-selected') === 'true') mon.click();
+        ann.hidden = noAnnual; bill.hidden = false;
+        dispatchEvent(new Event('resize')); // re-measure the sliding indicator
+      }
+      const own = b && b.products.find(p => p.page && p.page.plans && p.page.plans.saveLabel);
+      if (pill) pill.textContent = own ? own.page.plans.saveLabel : 'Save 20%';
+      const u = new URL(location.href); if (v) u.searchParams.set('industry', v); else u.searchParams.delete('industry'); history.replaceState(null, '', u);
+    };
+    const pre = q.get('industry'); if (pre && BUSINESSES.some(b => b.id === pre)) { sel.value = pre; show(pre); }
+    sel.addEventListener('change', () => show(sel.value));
+  } }
   // Pricing tabs
   const tabs = $('#priceTabs');
   if (tabs) {

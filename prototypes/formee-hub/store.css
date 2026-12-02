@@ -5394,3 +5394,123 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 body[data-page="tool"] .tp-sec .container > :is(.tp-title, .tp-sub) + :not(.tp-sub):not(.tp-more) { margin-top: var(--spacing-4xl); }
 body[data-page="tool"] .pr-sales-btns { margin-top: var(--spacing-6xl); }
 body[data-page="tool"] .tp-more { gap: var(--spacing-lg); }
+
+/* Pricing page "Your industry" picker (2026-12-03): same height and pill shape as the Monthly / Annual switch next to it */
+.pricing-controls { flex-wrap: wrap; align-items: center; }
+.pricing-controls .segment[hidden] { display: none; }
+.ind-select { position: relative; display: inline-flex; align-items: center; gap: var(--spacing-md); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-600); }
+.ind-select select {
+  appearance: none; -webkit-appearance: none; height: 44px; padding: 0 calc(var(--spacing-lg) + var(--spacing-xl)) 0 var(--spacing-lg);
+  border: var(--border-width-1) solid var(--color-neutral-200); border-radius: var(--radius-full); background: var(--color-neutral-0);
+  font: inherit; font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); cursor: pointer; transition: border-color .2s, box-shadow .2s;
+}
+.ind-select select:hover { border-color: var(--color-neutral-300); }
+.ind-select select:focus-visible { outline: none; border-color: var(--color-brand-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary) 18%, transparent); }
+.ind-select svg { position: absolute; right: var(--spacing-lg); pointer-events: none; color: var(--color-neutral-600); }
+#industryPricing .ind-pricing:first-child { margin-top: 0; }
+/* Pricing page industry blocks sit on the plain page background, not the tool page's grey band (2026-12-03) */
+#industryPricing .ind-pricing { background: none; }
+/* Pricing page layout (2026-12-03, user): left-aligned title and intro; one row of controls with Monthly / Annual on the left
+   and "Your industry" on the right (Per tool / Industry bundles tabs removed; bundles have their own section above Compare plans) */
+body[data-page="pricing"] .page-hero__inner { align-items: flex-start; text-align: left; }
+body[data-page="pricing"] .page-hero__sub { margin-left: 0; margin-right: 0; text-wrap: pretty; }
+.pricing-controls--split { justify-content: space-between; }
+.pricing-controls--split .segment { margin-bottom: 0; }
+#bundles .bundle-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+/* "Your industry" select matches the Figma Input (Type=Dropdown, 1581:43212): 272 x 48, radius 8, neutral-400 border, 14px regular, 24px chevron (2026-12-03) */
+.ind-select select { width: 272px; height: var(--hub-btn-h-md); padding: 0 calc(var(--spacing-md) + 24px + var(--spacing-md)) 0 var(--spacing-md); border-color: var(--color-neutral-400); border-radius: var(--radius-lg); font-weight: var(--font-weight-regular); }
+.ind-select select:hover { border-color: var(--color-neutral-500); }
+.ind-select svg { right: var(--spacing-md); width: 24px; height: 24px; color: var(--color-neutral-700); }
+#bundles[hidden] { display: none; }
+/* Pricing page "All industries" price list (2026-12-03) */
+.all-prices { overflow-x: auto; }
+.ap-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); }
+.ap-table thead th { padding: var(--spacing-md) var(--spacing-lg); text-align: left; font-size: var(--font-size-text-sm); font-weight: var(--font-weight-semibold); color: var(--color-neutral-500); border-bottom: var(--border-width-1) solid var(--color-neutral-200); }
+.ap-table thead th:first-child { width: 34%; }
+.ap-table tbody th, .ap-table tbody td { padding: var(--spacing-lg); text-align: left; vertical-align: middle; border-bottom: var(--border-width-1) solid var(--color-neutral-150); }
+.ap-table tbody th { font-weight: var(--font-weight-medium); color: var(--color-neutral-900); }
+.ap-table tbody th a { color: inherit; }
+.ap-table tbody th a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ap-ind th { padding-top: var(--spacing-4xl) !important; font-size: var(--font-size-text-xl); font-weight: var(--font-weight-semibold) !important; border-bottom-color: var(--color-neutral-200) !important; }
+.ap-ind .ind-icon { display: inline-grid; place-items: center; width: var(--spacing-3xl); height: var(--spacing-3xl); margin-right: var(--spacing-md); border-radius: var(--radius-lg); background: var(--ic-bg, var(--color-neutral-100)); color: var(--ic-fg, var(--color-neutral-700)); vertical-align: middle; }
+.ap-price b { font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--color-neutral-900); }
+.ap-price small, .ap-plan { color: var(--color-neutral-600); }
+.ap-price small { margin-left: var(--spacing-2); font-size: var(--font-size-text-sm); }
+.ap-note { color: var(--color-neutral-600); margin-right: var(--spacing-lg); }
+.ap-plans { display: flex; flex-wrap: wrap; gap: var(--spacing-sm) var(--spacing-2xl); }
+.ap-plan b { font-weight: var(--font-weight-medium); color: var(--color-neutral-900); }
+.ap-bundle th, .ap-bundle td { background: var(--color-neutral-50); }
+.ap-bundle th small { display: block; margin-top: var(--spacing-2); font-size: var(--font-size-text-sm); font-weight: var(--font-weight-regular); color: var(--color-neutral-500); }
+.bundle-card[hidden] { display: none; }
+#bundles .bundle-grid.is-single { grid-template-columns: minmax(0, calc((100% - var(--spacing-2xl)) / 2)); justify-content: center; }
+/* All industries price list: bundle column next to Premium (2026-12-03) */
+.ap-table thead th:first-child { width: 28%; }
+.ap-table .ap-bcol { width: 24%; }
+.ap-bcell { vertical-align: top !important; background: var(--color-neutral-50); border-left: var(--border-width-1) solid var(--color-neutral-150); }
+.ap-bname { display: flex; align-items: center; gap: var(--spacing-sm); }
+.ap-bname b { font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.ap-bcell > small { display: block; margin-top: var(--spacing-2); font-size: var(--font-size-text-sm); color: var(--color-neutral-500); }
+.ap-bcell ul { margin: var(--spacing-md) 0 0; padding: 0; list-style: none; display: grid; gap: var(--spacing-xs); }
+.ap-bcell li { display: flex; align-items: baseline; gap: var(--spacing-2); }
+.ap-bcell li span { flex: 1; color: var(--color-neutral-600); }
+.ap-bcell li b { font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--color-neutral-900); }
+.ap-bcell li small { font-size: var(--font-size-text-sm); color: var(--color-neutral-500); }
+.ap-bcell .save-pill { margin-left: 0; }
+
+/* Pricing page Monthly / Annual switch = Figma Editor / Segmented Toggle (1241:5610): 40 high, 3 inner padding, radius 8,
+   neutral-100 track, white selected item without shadow, 13/20 labels (Medium, selected SemiBold), green 11px Save chip (2026-12-03) */
+body[data-page="pricing"] .pricing__toggle { padding: 3px; border-radius: var(--radius-lg); background: var(--color-neutral-100); }
+body[data-page="pricing"] .pricing__toggle .segment__ind { top: 3px; bottom: 3px; border-radius: var(--radius-lg); background: var(--color-neutral-0); box-shadow: none; }
+body[data-page="pricing"] .pricing__toggle .segment__btn { height: 34px; padding: 0 var(--spacing-md); border-radius: var(--radius-lg); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-500); }
+body[data-page="pricing"] .pricing__toggle .segment__btn[aria-selected="true"] { font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+body[data-page="pricing"] .pricing__toggle .save-pill { margin-left: var(--spacing-xs); padding: 2px var(--spacing-sm); font-size: var(--font-size-text-2xs); line-height: var(--line-height-text-2xs); font-weight: var(--font-weight-semibold); }
+.ind-select > span { white-space: nowrap; }
+/* All industries v2 (2026-12-03): Products-page style groups, app icons, larger prices */
+.ap-groups { display: flex; flex-direction: column; }
+.ap-group { grid-template-columns: 300px minmax(0, 1fr); }
+.ap-group .ap-table thead th { padding-top: 0; }
+.ap-group .ap-table thead th:first-child { width: 30%; }
+.ap-group .ap-table .ap-bcol { width: 26%; }
+.ap-tool { display: inline-flex; align-items: center; gap: var(--spacing-md); text-decoration: none; }
+.ap-tool .app-icon { width: var(--spacing-4xl); height: var(--spacing-4xl); flex: none; }
+.ap-tool span { font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.ap-tool:hover span { color: var(--color-brand-primary); }
+.ap-table tbody th a.ap-tool:hover { text-decoration: none; }
+.ap-group .ap-price b { font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs); }
+.ap-group .ap-bcell { border-radius: var(--radius-xl); border-left: 0; }
+.ap-group .ap-bcell li b { font-size: var(--font-size-text-lg); }
+.ap-tool { font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+/* Pricing page, one industry chosen: the bundle as a fourth plan card (2026-12-03) */
+.pr-card--bundle { background: var(--color-neutral-50); }
+.pr-card--bundle h3 { display: flex; align-items: center; gap: var(--spacing-sm); }
+.pr-card--bundle h3 .save-pill { margin-left: 0; }
+.pr-card--bundle .pr-card__lines li { align-items: baseline; gap: var(--spacing-sm); }
+.pr-card--bundle .pr-card__lines li span { flex: 1; }
+.pr-card--bundle .pr-card__lines li s { font-size: var(--font-size-text-sm); color: var(--color-neutral-400); }
+/* No divider right under the price controls: only between industry groups (user 12/03) */
+.ap-groups .ap-group:first-child { border-top: 0; }
+.pr-card--bundle h3 { flex-wrap: wrap; }
+.pr-card--bundle h3 .save-pill { white-space: nowrap; }
+/* Pricing page, one industry chosen = filtered price list + bundle card (2026-12-03) */
+.ap-table--nob thead th:first-child { width: 34%; }
+.ind-list__head { display: flex; align-items: center; gap: var(--spacing-lg); margin-bottom: var(--spacing-3xl); }
+.ind-list__head h2 { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.ind-list__head p { margin-top: var(--spacing-2); font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); color: var(--color-neutral-600); }
+.ind-list__body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--spacing-3xl); align-items: start; }
+.ind-list__body--solo { grid-template-columns: minmax(0, 1fr); }
+.ap-table--act thead th:first-child { width: 30%; }
+.ap-table--act .ap-act { text-align: right; white-space: nowrap; }
+.ap-table--act .ap-price b { font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs); }
+.ap-bundle-card { position: sticky; top: calc(var(--hub-nav-h) + var(--spacing-xl)); }
+.ind-list + .ind-pricing, #industryPricing > .ind-pricing:first-child { margin-top: 0; }
+/* One industry chosen: same spacing as the All industries groups (both sit in the same section now, 2026-12-03) */
+.ind-list { padding-top: var(--spacing-5xl); }
+.ap-bundle-card { border: var(--border-width-1) solid var(--color-neutral-200); }
+/* An older .pr-card--bundle rule drew a 2px neutral-900 ring; the pricing page bundle card uses the plain 1px card line */
+.ap-bundle-card { border: 0; box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+/* Industry picker always on the right, whatever the switch shows (2026-12-03) */
+.pricing-controls--split .ind-select { margin-left: auto; }
+.pricing__toggle .segment__btn[hidden] { display: none; }
+/* All industries: contact tools get an outline Talk to Our Team button at the right end of the row (user 12/03) */
+.ap-contact { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2xl); }
+.ap-contact .ap-note { margin-right: 0; }

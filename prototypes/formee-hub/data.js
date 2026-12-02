@@ -4001,6 +4001,11 @@ window.FD = (() => {
         ],
         "archived": [
           {
+            "date": "2026-12-03",
+            "reason": "Switched to contact pricing (user 12/03: on-site cameras and AI box, priced with each site). Before, it used the shared placeholder tiers (PRICING.tiers $29 / $79 / $199) with Monthly / Annual toggle. Restore by removing pricing: contact and page.salesNote.",
+            "pricing": "shared tiers"
+          },
+          {
             "date": "2026-12-01",
             "reason": "Tool page upgrade (like LMS 2026-11-30): gates journey, new still feature visuals hr2*, minis AI section. Old feature visuals were scene:hrsAlert, hrsConsent, hrsReview, hrsDashboard.",
             "page.journey": {
@@ -4146,6 +4151,7 @@ window.FD = (() => {
           }
         ],
         "page": {
+          "salesNote": "AI Human Rights Stack is set up at each site, with cameras in approved shared areas and an on-site AI box, so the Formee team plans and prices it with you.",
           "journey": {
             "type": "gates",
             "title": "How every AI action is checked.",
@@ -4377,7 +4383,8 @@ window.FD = (() => {
             ]
           }
         },
-        "heroVisual": true
+        "heroVisual": true,
+        "pricing": "contact"
       }
     ],
     "c1": "var(--color-scale-teal-300)",
@@ -5114,6 +5121,7 @@ window.FD = (() => {
           ],
           "plans": {
             "toggle": true,
+            "saveLabel": "2 months free",
             "sub": "One subscription per club or academy, sized by how many teams and athletes you run.",
             "foot": "Prices in US dollars per month, before tax. Annual billing is two months free.",
             "items": [
