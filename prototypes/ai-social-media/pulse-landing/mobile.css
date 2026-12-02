@@ -238,6 +238,7 @@ html.is-m .nav-wordmark{width:78px;height:22px}
 /* 12/02 Compare table on phones: no sideways scroll. A plan switcher (DS Segmented Toggle look) picks one plan,
    the table shows feature | that plan. Standard is picked first (Most popular). mobile.js adds the switcher. */
 .m-plan-switch{display:none}
+@media (max-width:767px){
 html.is-m .m-plan-switch{display:flex;align-self:stretch;position:sticky;top:72px;z-index:5;height:40px;padding:3px;border-radius:8px;background:var(--n100);box-shadow:0 0 0 6px #fff}
 html.is-m .m-plan-switch button{flex:1;height:34px;padding:7px 4px;border-radius:8px;font-size:13px;line-height:20px;font-weight:500;color:var(--n500);white-space:nowrap;transition:background .2s,color .2s}
 html.is-m .m-plan-switch button.on{background:#fff;color:var(--n900);font-weight:600}
@@ -261,6 +262,9 @@ html.is-m .ctable[data-col="5"] .crow.chead>div:nth-child(5){display:flex}
 html.is-m .crow.chead b{flex-basis:100%}
 html.is-m .crow.chead .cp{font-size:20px;line-height:28px}
 html.is-m .crow.chead .btn{margin:0 0 0 auto;height:36px;padding:0 14px;font-size:13px}
+}
+/* 12/02 Tablet: the full compare table fits (no switcher, no sideways scroll), as the Figma note says for 768 and up */
+@media (min-width:768px){html.is-m .ctable{margin-right:0;border-radius:12px;border-right:1px solid var(--n200);overflow:visible}html.is-m .crow{grid-template-columns:1.4fr repeat(4,1fr);width:auto}}
 
 /* 12/02 Tablet: the same mobile layout runs up to 1023 (was 767). Gutter 20 on phones, 40 from 768, like Synthesia at 820 */
 html.is-m{--mg:20px}
