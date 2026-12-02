@@ -169,7 +169,7 @@ window.FAccount = (() => {
                   </span>
                 </label>`).join('')}
               </div>
-              <p class="buy-card__foot">Need Enterprise? <a href="${S.URL.contact()}">Talk to our team</a>. ${PRICING.pending}.</p>
+              <p class="buy-card__foot">Need Enterprise? <a href="${S.URL.contact()}">Talk to Our Team</a>. ${PRICING.pending}.</p>
             </section>
             <section class="buy-card fade-in">
               <div class="buy-card__head"><h2>Data region</h2></div>

@@ -95,7 +95,7 @@ window.FSite = (() => {
               <button role="menuitem" type="button" data-logout>${I('log-out', 18)}Log out</button>
             </div>
           </div>` : AUTH ? `<a class="store-login" href="${URL_.login}">Log in</a>` : ''}
-          <a class="btn btn--md store-start" href="${URL_.contact()}"><span>Talk to our team</span></a>
+          <a class="btn btn--md store-start" href="${URL_.contact()}"><span>Talk to Our Team</span></a>
           <button class="hub-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
         </div>
       </div>
@@ -135,7 +135,7 @@ window.FSite = (() => {
           <a class="mobile-menu__page" href="${URL_.products}">Products</a>
           <a class="mobile-menu__page" href="${URL_.pricing}">Pricing</a>
           ${USER ? `<a class="mobile-menu__page" href="${URL_.account()}">Account</a>` : AUTH ? `<a class="mobile-menu__page" href="${URL_.login}">Log in</a>` : ''}
-          <a class="btn btn--md" href="${URL_.contact()}">Talk to our team</a>
+          <a class="btn btn--md" href="${URL_.contact()}">Talk to Our Team</a>
         </div>
       </div>
     </header>
@@ -242,7 +242,7 @@ window.FSite = (() => {
       <p class="plan__lead">Custom terms for larger organisations.</p>
       <div class="plan__price"><b>Custom</b><small>talk to the Formee team</small></div>
       <ul class="plan__list plan__list--check"><li>Every tool, bundles by arrangement</li><li>Choice of Azure data region</li><li>Trial by arrangement</li></ul>
-      <a class="btn btn--md btn--outline" href="${URL_.contact()}"><span>Talk to our team</span></a>
+      <a class="btn btn--md btn--outline" href="${URL_.contact()}"><span>Talk to Our Team</span></a>
     </article>` : `
     <article class="plan${t.id === recommended ? ' plan--rec' : ''} r up" style="--rd:${i * .06}s">
       ${t.id === recommended ? '<span class="plan__badge">Recommended</span>' : ''}

@@ -21,7 +21,7 @@
   const toolBtns = (b, p, { view = true } = {}) => p.external
     ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`
     : p.status
-      ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>`
+      ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
       : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Contact us</span></a>${view ? `<a class="link-arrow" href="${U.tool(p)}">View tool ${ARROW}</a>` : ''}`;
   const bundleFor = id => PRICING.bundles.find(x => x.industry === id);
   const isContact = p => p.pricing === 'contact';
@@ -81,7 +81,7 @@
   // With toggle, m / a are monthly and annual-per-month numbers wired to the billing switch; otherwise price is plain text.
   const planTable = (p, b) => {
     const pl = p.page.plans;
-    const cta = (it) => it.cta === 'demo' || it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>`
+    const cta = (it) => it.cta === 'demo' || it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
       : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
     const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
     return `
@@ -532,7 +532,7 @@
           <h2 class="tp-title r up">${p.name} pricing</h2>
           <p class="tp-sub r up">${pg.salesNote || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p>
         </div>
-        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a></div>
+        <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a></div>
       </div>
     </section>` : pg.plans ? planTable(p, b) : bundleTable(b, p),
       faq: pg.faq ? `
@@ -571,7 +571,7 @@
           <h1 class="page-hero__title fade-in">${p.name}</h1>
           <p class="page-hero__sub fade-in">${p.desc}</p>
           ${pg.builtWith ? `<p class="tp-built fade-in">${S.I('building-2', 16)}<span>${pg.builtWith}</span></p>` : ''}
-          ${(NOTIFY.includes(p.slug) || (!p.status && !isContact(p) && !p.external)) ? notifyHTML(p) : `<div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to our team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a>`)}</div>`}
+          ${(NOTIFY.includes(p.slug) || (!p.status && !p.external)) ? notifyHTML(p) : `<div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a>`)}</div>`}
           ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
         </div>
         <div class="tp-frame tp-frame--light fade-in" data-ind="${b.id}" style="${vars(b)}">
@@ -614,7 +614,7 @@
             <thead><tr><th class="cmp2-note">All prices in US dollars, per tool per month. Rows marked To be set are still being decided by Formee.</th>${PRICING.tiers.map(t => `
               <th class="${t.id === REC ? 'is-rec' : ''}"><span class="cmp2-name">${t.name}</span>
                 <span class="cmp2-price">${t.contact_sales ? '<b>Custom</b>' : `<b>${priceSpan(t.monthly, t.annual_monthly)}</b><small>/month</small>`}</span>
-                <a class="btn btn--md${t.id === REC ? '' : ' btn--outline'}" href="${t.contact_sales ? U.contact() : U.cart(t.id)}"><span>${t.contact_sales ? 'Talk to our team' : 'Start free'}</span></a>
+                <a class="btn btn--md${t.id === REC ? '' : ' btn--outline'}" href="${t.contact_sales ? U.contact() : U.cart(t.id)}"><span>${t.contact_sales ? 'Talk to Our Team' : 'Start free'}</span></a>
               </th>`).join('')}</tr></thead>
             ${CMP_GROUPS.map(([g, rows]) => `<tbody>
               <tr class="cmp2-group"><th>${g}</th>${PRICING.tiers.map(t => `<td class="${t.id === REC ? 'is-rec' : ''}"></td>`).join('')}</tr>

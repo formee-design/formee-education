@@ -5386,3 +5386,11 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .cr-legend li { display: flex !important; align-items: center; gap: var(--spacing-xs); }
 .cr-legend i { display: inline-block; width: var(--spacing-md); height: var(--spacing-sm); border-radius: var(--radius-full); background: var(--c2); }
 .cr-legend i.is-h { background: var(--color-badge-orange-text); }
+
+/* Tool pages consistency pass (2026-12-02, Figma All products 1526:137150 is the source; see docs/2026-12-02-tool-pages-consistency.md).
+   One rule for every tool page: section header → content 40, pricing blocks 56 (contact-only sales buttons too),
+   More for list gap 16. Was: 48 on flow / semester / record / zones / modes / lanes / spec / handoff, 0 on BlueGen and Grading cards,
+   48 on the sales buttons, 12 between More for cards. */
+body[data-page="tool"] .tp-sec .container > :is(.tp-title, .tp-sub) + :not(.tp-sub):not(.tp-more) { margin-top: var(--spacing-4xl); }
+body[data-page="tool"] .pr-sales-btns { margin-top: var(--spacing-6xl); }
+body[data-page="tool"] .tp-more { gap: var(--spacing-lg); }
