@@ -1,6 +1,6 @@
 /* Mobile layout (12/01) for index.html and pricing.html.
    Source: Figma "390 모바일" section 17455:27566 (01 Home · 390 17455:27567, 02 Pricing · 390 17457:28424).
-   main.js / pages.js add html.is-m below 768 on pages marked #page.m-ok and stop the 1920 canvas zoom.
+   main.js / pages.js add html.is-m below 1024 on pages marked #page.m-ok and stop the 1920 canvas zoom.
    Rules: sides 20, sections 40 top and bottom, section titles 32/38, feature titles 28/34, body 16/24. */
 
 /* Desktop: mobile-only bits stay hidden */
@@ -25,20 +25,20 @@ html.is-m .body18,html.is-m .body16,html.is-m .head p{font-size:16px;line-height
 html.is-m .w720,html.is-m .w640{width:auto}
 
 /* Nav: wordmark, Get started (DS button default 38) and the menu icon */
-html.is-m .nav-wrap{width:100%;padding:0 20px}
+html.is-m .nav-wrap{width:100%;padding:0 var(--mg)}
 html.is-m .nav{height:64px}
 html.is-m .nav-left,html.is-m .nav-right{width:auto}
 html.is-m .nav-links,html.is-m .nav-right .btn.ghost{display:none}
 html.is-m .nav-right{gap:12px}
 html.is-m .nav-right .btn:not(.ghost){height:38px;padding:9px 14px;border-radius:8px;font-size:13px;line-height:20px;font-weight:600}
 html.is-m .m-menu-btn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin-right:-4px;color:var(--n700)}
-html.is-m .m-menu{display:flex;flex-direction:column;max-height:0;overflow:hidden;margin:0 -20px;padding:0 20px;background:#fff;transition:max-height .35s var(--ease),padding .35s var(--ease)}
+html.is-m .m-menu{display:flex;flex-direction:column;max-height:0;overflow:hidden;margin:0 calc(-1 * var(--mg));padding:0 var(--mg);background:#fff;transition:max-height .35s var(--ease),padding .35s var(--ease)}
 html.is-m .m-menu a{padding:12px 0;font-size:18px;line-height:28px;color:var(--n700);border-top:1px solid var(--n200)}
 html.is-m .nav-wrap.m-open{background:#fff;box-shadow:0 2px 16px rgba(16,24,40,.08)}
 html.is-m .nav-wrap.m-open .m-menu{max-height:360px;padding-bottom:12px}
 
 /* Hero: prompt box B (two lines of copy, no control icons, Brief doc hidden, controls and Generate on one row), chips under Try, left aligned */
-html.is-m .hero{padding:104px 20px 0;gap:32px}
+html.is-m .hero{padding:104px var(--mg) 0;gap:32px}
 /* The split-word masks add a little width, so the 36px headline gets 12px more each side to keep "Your brand. Every post." on one line as in Figma */
 html.is-m .hero h1{margin:0 -12px}
 html.is-m .prompt-group{width:100%;align-items:stretch;gap:16px}
@@ -56,7 +56,7 @@ html.is-m .try{flex-basis:100%;margin-bottom:4px}
 html.is-m .made{padding-top:40px}
 html.is-m .strip{height:228px;overflow:visible}
 html.is-m .card img,html.is-m .card video{border-radius:10px}
-html.is-m .trust{height:auto;padding:48px 20px 40px;gap:20px}
+html.is-m .trust{height:auto;padding:48px var(--mg) 40px;gap:20px}
 html.is-m .marquee{width:100%;-webkit-mask:none;mask:none;padding:0;margin:0}
 html.is-m .marquee-track{animation:none;width:auto;height:auto;flex-wrap:wrap;justify-content:center;gap:16px 24px;zoom:.6}
 html.is-m .marquee-track img:nth-child(n+8){display:none}
@@ -64,19 +64,19 @@ html.is-m .marquee-track img:nth-child(-n+4){margin-bottom:4px}
 html.is-m .marquee-track{max-width:calc(350px / .6)}
 
 /* Stats 2 x 2 */
-html.is-m .stats{display:grid;grid-template-columns:1fr 1fr;row-gap:48px;padding:48px 20px}
+html.is-m .stats{display:grid;grid-template-columns:1fr 1fr;row-gap:48px;padding:48px var(--mg)}
 html.is-m .stat{border-left:0;padding:0;gap:8px}
 html.is-m .stat strong{font-size:40px;line-height:44px;letter-spacing:-1px}
 html.is-m .stat span{font-size:14px;line-height:20px}
 
 /* Demo */
-html.is-m .perf{padding:40px 20px;gap:32px}
+html.is-m .perf{padding:40px var(--mg);gap:32px}
 html.is-m .head{gap:16px}
 html.is-m .demo-stage,html.is-m .demo{width:100%;height:auto;aspect-ratio:1100/619}
 html.is-m .demo{border-radius:14px}
 
 /* Feature rows: copy on top, the 804 x 600 panel scaled to the column (--pz from main.js), no Get started buttons */
-html.is-m .features{padding:40px 20px;gap:48px}
+html.is-m .features{padding:40px var(--mg);gap:48px}
 html.is-m .features .head{margin-bottom:0}
 html.is-m .row{flex-direction:column;align-items:stretch;height:auto;gap:24px}
 html.is-m .row .copy{order:-1;width:100%;gap:12px}
@@ -86,7 +86,7 @@ html.is-m .copy .get-started{display:none}
 html.is-m .panel{zoom:var(--pz,.4353);border-radius:32px}
 
 /* How to */
-html.is-m .how{flex-direction:column;gap:40px;padding:40px 20px}
+html.is-m .how{flex-direction:column;gap:40px;padding:40px var(--mg)}
 html.is-m .how-left{position:static;width:100%;gap:16px}
 html.is-m .how-left p{font-size:16px;line-height:24px}
 html.is-m .how-left .btn{margin-top:16px;height:48px;padding:0 24px;border-radius:10px;font-size:16px;line-height:24px}
@@ -97,7 +97,7 @@ html.is-m .txt h4{font-size:16px;line-height:24px}
 html.is-m .txt p{font-size:16px;line-height:24px}
 
 /* Pricing */
-html.is-m .pricing{padding:40px 20px;gap:32px}
+html.is-m .pricing{padding:40px var(--mg);gap:32px}
 /* DS Editor / Segmented Toggle (Options=2) in the 390 frames: 40 tall, padding 3, radius 8, items 34 tall with 7/12 padding and radius 8,
    label 13/20 (on SemiBold n900, off Medium n500), no shadow on the white item; Save chip 12 to the right */
 html.is-m .toggle{height:40px;padding:3px;border-radius:8px}
@@ -123,7 +123,7 @@ html.is-m .pricing .more{gap:24px}
 html.is-m .more .btn{height:48px;padding:0 24px;border-radius:10px;font-size:16px;line-height:24px}
 
 /* Home pricing only: cards scroll sideways, 290 wide, Standard in the middle, page indicator under them */
-html.is-m #page:not(.pricing-page) .plans{flex-direction:row;gap:12px;margin:0 -20px;width:calc(100% + 40px);padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.is-m #page:not(.pricing-page) .plans{flex-direction:row;gap:12px;margin:0 calc(-1 * var(--mg));width:calc(100% + 2 * var(--mg));padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html.is-m #page:not(.pricing-page) .plans::-webkit-scrollbar{display:none}
 html.is-m #page:not(.pricing-page) .plan{flex:none;width:290px;scroll-snap-align:center}
 /* Side cards only peek in, so the scroll reveal would leave them hidden: show all cards as soon as the row is there */
@@ -137,7 +137,7 @@ html.is-m .m-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,2
 html.is-m .m-dots i.on{background:#fff}
 
 /* FAQ */
-html.is-m .faq{flex-direction:column;gap:32px;padding:40px 20px}
+html.is-m .faq{flex-direction:column;gap:32px;padding:40px var(--mg)}
 html.is-m .faq-left{position:static;width:100%}
 html.is-m .faq-list{width:100%}
 html.is-m .q button{padding:20px 0;gap:16px;font-size:16px;line-height:24px}
@@ -146,22 +146,22 @@ html.is-m .q img{width:20px;height:20px}
 html.is-m .a p{padding-bottom:20px;font-size:16px;line-height:24px}
 
 /* Final CTA, image wall 300 */
-html.is-m .cta{padding:64px 20px 0}
+html.is-m .cta{padding:64px var(--mg) 0}
 html.is-m .cta-head p{margin-top:16px;font-size:16px;line-height:24px}
 html.is-m .cta-btns{margin-top:32px}
 html.is-m .cta-btn{height:56px;padding:0 24px;font-size:18px;line-height:28px}
-html.is-m .wall{zoom:.62;height:484px;margin-top:64px;margin-left:calc((100vw / .62 - 2100px) / 2 - 20px / .62)}
+html.is-m .wall{zoom:.62;height:484px;margin-top:64px;margin-left:calc((100vw / .62 - 2100px) / 2 - var(--mg) / .62)}
 
 /* Footer */
-html.is-m .footer{flex-wrap:wrap;padding:40px 20px;gap:40px 0}
+html.is-m .footer{flex-wrap:wrap;padding:40px var(--mg);gap:40px 0}
 html.is-m .f-brand{width:100%;padding-right:40px;gap:16px}
 html.is-m .f-col{flex:0 0 50%;gap:12px}
 html.is-m .f-bottom{margin-top:0}
 
 /* Pricing page: compare table scrolls sideways, credit cards stack */
 html.is-m .first{padding-top:104px!important}
-html.is-m .compare,html.is-m .credits{padding:40px 20px;gap:32px}
-html.is-m .ctable{align-self:stretch;max-width:none;width:auto;margin-right:-20px;border-radius:12px 0 0 12px;border-right:0;overflow-x:auto;scrollbar-width:none}
+html.is-m .compare,html.is-m .credits{padding:40px var(--mg);gap:32px}
+html.is-m .ctable{align-self:stretch;max-width:none;width:auto;margin-right:calc(-1 * var(--mg));border-radius:12px 0 0 12px;border-right:0;overflow-x:auto;scrollbar-width:none}
 html.is-m .ctable::-webkit-scrollbar{display:none}
 html.is-m .crow{grid-template-columns:150px repeat(4,120px);width:max-content}
 html.is-m .crow>div{padding:10px 12px;min-height:0;font-size:14px}
@@ -170,7 +170,7 @@ html.is-m .crow.chead .cp{font-size:20px}
 html.is-m .crow.chead .btn{height:32px;padding:0 8px;font-size:13px}
 html.is-m .ccards{width:100%;flex-direction:column;gap:16px}
 html.is-m .ccard{padding:20px}
-html.is-m .cta.short{padding:64px 20px}
+html.is-m .cta.short{padding:64px var(--mg)}
 html.is-m .p-note{display:none}
 html.is-m .vrow{grid-template-columns:1.1fr 1fr 1fr 1fr}
 
@@ -189,17 +189,17 @@ html.is-m .steps li .txt{padding-bottom:24px}
 html.is-m .perf,html.is-m .features,html.is-m .how,html.is-m .pricing,html.is-m .faq,
 html.is-m .compare,html.is-m .credits{padding-top:56px;padding-bottom:56px}
 html.is-m .made{padding-top:56px}
-html.is-m .stats{padding:56px 20px}
+html.is-m .stats{padding:56px var(--mg)}
 html.is-m .features{gap:64px}
 
 /* Hero chips: one row that scrolls sideways, Try sits in the row */
-html.is-m .suggest{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+html.is-m .suggest{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--mg));padding:0 var(--mg);scrollbar-width:none}
 html.is-m .suggest::-webkit-scrollbar{display:none}
 html.is-m .suggest>*{flex:none}
 html.is-m .try{flex-basis:auto;margin:0 4px 0 0}
 
 /* Logos: one row, moving, like the desktop marquee */
-html.is-m .marquee{margin:0 -20px;width:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+html.is-m .marquee{margin:0 calc(-1 * var(--mg));width:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 html.is-m .marquee-track{animation:marq 30s linear infinite;flex-wrap:nowrap;width:max-content;max-width:none;height:46px;gap:64px}
 html.is-m .marquee-track img:nth-child(n+8){display:block}
 html.is-m .marquee-track img:nth-child(-n+4){margin-bottom:0}
@@ -216,7 +216,7 @@ html.is-m .row .copy .get-started{order:5;display:inline-flex;align-self:flex-st
 
 /* Fixed CTA bar (mobile.js shows it after the hero and hides it at the final CTA and footer) */
 .m-cta{display:none}
-html.is-m .m-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--n200);transform:translateY(110%);transition:transform .35s var(--ease)}
+html.is-m .m-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:12px var(--mg) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--n200);transform:translateY(110%);transition:transform .35s var(--ease)}
 html.is-m .m-cta.on{transform:none}
 html.is-m .m-cta .btn{display:flex;width:100%;height:48px;justify-content:center;align-items:center;border-radius:10px;font-size:16px;line-height:24px;font-weight:600}
 html.is-m .proto-ctrl{transition:bottom .35s var(--ease)}
@@ -261,3 +261,18 @@ html.is-m .ctable[data-col="5"] .crow.chead>div:nth-child(5){display:flex}
 html.is-m .crow.chead b{flex-basis:100%}
 html.is-m .crow.chead .cp{font-size:20px;line-height:28px}
 html.is-m .crow.chead .btn{margin:0 0 0 auto;height:36px;padding:0 14px;font-size:13px}
+
+/* 12/02 Tablet: the same mobile layout runs up to 1023 (was 767). Gutter 20 on phones, 40 from 768, like Synthesia at 820 */
+html.is-m{--mg:20px}
+@media (min-width:768px){html.is-m{--mg:40px}}
+/* The sticky CTA bar stays phone only (spec: below 768). On tablet the nav Get started is enough */
+@media (min-width:768px){html.is-m .m-cta{display:none}}
+/* 12/02 Tablet hero title at Synthesia's size (their h1 at 820: 56 / 56, weight 500). 60 line height so the two lines don't touch */
+@media (min-width:768px){
+  html.is-m .hero h1{font-size:56px;line-height:60px;letter-spacing:-1.6px}
+  html.is-m .hero h1 .muted{margin-top:16px;font-size:24px;line-height:32px;letter-spacing:-.3px}
+}
+/* 12/02 Tablet showcase strip: cards 176 x 313 (coverflow.js), so the strip is 313 tall */
+@media (min-width:768px){html.is-m .strip{height:313px}}
+/* 12/02 Tablet: the title fits on one line at 56 ("Your brand. Every post."), like Synthesia's one-line h1 */
+@media (min-width:768px){html.is-m .hero h1 .m-br{display:none}}

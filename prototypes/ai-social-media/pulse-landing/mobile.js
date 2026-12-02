@@ -1,4 +1,4 @@
-/* Mobile behaviour (12/01), Figma 390 section 17455:27566. Only acts below 768 on pages marked .m-ok. */
+/* Mobile behaviour (12/01), Figma 390 section 17455:27566. Only acts below 1024 on pages marked .m-ok. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

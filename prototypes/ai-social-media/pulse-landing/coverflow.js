@@ -10,8 +10,10 @@
   const N = cards.length;
   // Eight slots: the original six plus a smaller one on each side.
   // Mobile (12/01): one row of equal cards, the middle two centred on screen and the outer ones peeking (Figma 390).
-  const MOB = innerWidth < 768 && strip.closest('.m-ok');
-  const mw = 128, mh = 228, mg = 12, mc = innerWidth / 2;
+  const MOB = innerWidth < 1024 && strip.closest('.m-ok');
+  // Tablet (12/02): from 768 the cards grow to the desktop edge-slot size, 176 x 313 with 16 gaps
+  const TAB = innerWidth >= 768;
+  const mw = TAB ? 176 : 128, mh = TAB ? 313 : 228, mg = TAB ? 16 : 12, mc = innerWidth / 2;
   const mx = k => Math.round(mc - mg / 2 - mw - (3 - k) * (mw + mg));
   const SLOTS = MOB ? [0, 1, 2, 3, 4, 5, 6, 7].map(k => [k < 3 ? mx(k) : k === 3 ? mx(3) : Math.round(mc + mg / 2 + (k - 4) * (mw + mg)), 0, mw, mh]) : [
     [48, 152, 176, 313],
