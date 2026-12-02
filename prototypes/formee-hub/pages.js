@@ -80,7 +80,7 @@
             <ul class="pr-card__checks"><li>${S.I('check', 16)}Every ${b.name} tool on one subscription</li><li>${S.I('check', 16)}${PRICING.trialDays}-day free trial</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
           </article>` : ''}
         </div>
-        <div class="pr-foot r up"><span>Prices in US dollars per month, before tax. ${PRICING.pending}.</span><a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>Compare all plans</span></a></div>
+        <div class="pr-foot r up"><span>Prices in US dollars per month, before tax. ${PRICING.pending}.</span><a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>See all pricing</span></a></div>
       </div>
     </section>`;
   };
@@ -173,7 +173,7 @@
   const apHead = b => apHasTiers(b) ? paid.map(t => `<th>${t.name}</th>`).join('') : `<th colspan="${paid.length}"></th>`;
   const apBundleCell = (b, rows) => {
     const bd = bundleFor(b.id), tools = b.products.filter(p => bd.tools.includes(p.slug));
-    return `<td class="ap-bcell" rowspan="${rows}"><div class="ap-bname"><b>${bd.name}</b><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div><small>${tools.map(p => p.short).join(', ')}</small>
+    return `<td class="ap-bcell" rowspan="${rows}"><div class="ap-bname"><b>${bd.name}</b><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div>
                 <ul>${paid.map(t => `<li><span>${t.name}</span><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><small>/mo</small></li>`).join('')}</ul></td>`;
   };
 
@@ -748,16 +748,21 @@
         </div>
         <div class="price-pane" data-pane="tools">${allPrices()}</div>
         <div id="industryPricing" hidden></div>
+        <div class="plan-foot r up">
+          <div class="plan-foot__inc">
+            <h3>Every plan includes</h3>
+            <ul>${[`${PRICING.trialDays}-day free trial (card for Premium)`, `${PRICING.moneyBackDays}-day money-back guarantee`, `Save ${PRICING.annualDiscount}% with annual billing`, 'One account, one invoice', 'Choice of Azure data region'].map(t => `<li>${S.I('check', 16)}${t}</li>`).join('')}</ul>
+          </div>
+          <div class="plan-foot__ent">
+            <div><h3>Enterprise</h3><p>Custom terms, billing and onboarding for larger organisations.</p></div>
+            <a class="btn btn--md btn--outline" href="${U.contact()}"><span>Talk to Our Team</span></a>
+          </div>
+        </div>
         <p class="pricing__note r up" id="pricingPending">${PRICING.pending}.</p>
       </div>
     </section>
     <!-- Industry bundles section removed 2026-12-03 (user): bundles show in the price list and on the chosen industry -->
-    <section class="section" id="compare">
-      <div class="container">
-        ${head('', 'Compare plans', 'Every plan includes one Formee account, one invoice and your choice of data region.', true)}
-        ${cmpTable()}
-      </div>
-    </section>
+    <!-- Compare plans removed 2026-12-03 (user): plan rows were mostly "To be set"; what every plan includes and Enterprise sit under the price list. Bring it back when plan features are set. -->
     <section class="section section--tint">
       <div class="container">
         ${head('Payment, tax and trust', 'Everything you need to know before checkout.')}
