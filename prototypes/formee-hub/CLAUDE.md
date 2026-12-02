@@ -492,3 +492,5 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-03: 산업 선택 화면 간격 수정: 별도 섹션이라 위 여백이 두 번 들어가던 것을 All industries와 같은 섹션 안 블록(.ind-list, padding-top 48)으로, 컨트롤→내용 간격 48로 통일. 번들 카드 진한 2px 테두리(예전 .pr-card--bundle 규칙)를 1px neutral-200으로.
 - 2026-12-03: 가격 페이지 Your industry 선택 상자 위치 고정(margin-left auto): 월/연 전환할 가격이 없는 산업(Childcare, Health, Real Estate)에서 스위치를 숨기던 것을 Monthly만 남기는 방식으로(Annual 버튼 숨김, 연간 선택 중이면 월간으로 되돌림). 선택 상자는 모든 산업에서 같은 위치.
 - 2026-12-03: All industries 표: 툴별 구매 버튼은 넣지 않기로(결제 오픈 전, 사용자 결정). 상담형 줄의 'Talk to Our Team →' 텍스트 링크를 아웃라인 버튼(btn--outline)으로 바꾸고 줄 오른쪽 끝에 배치(.ap-contact).
+- 2026-12-03: 가격 페이지 'Industry bundles' 섹션 삭제(사용자): 번들은 All industries 표의 번들 열과 산업 선택 시 번들 카드로만. 섹션 숨김 JS는 요소가 없으면 그냥 넘어감.
+- 2026-12-03: 산업 선택 표의 상담형 줄 Talk to Our Team 버튼도 아웃라인으로(눈에 띌 필요 없음, 사용자). All industries와 같은 모양.

@@ -164,7 +164,7 @@
     const name = `<th scope="row"><a class="ap-tool" href="${p.external ? p.href : U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}</a></th>`;
     const btn = html => act ? `<td class="ap-act">${html}</td>` : '';
     if (p.external) return `<tr>${name}${wide(`<span class="ap-note">Own plans on the ${p.name} site</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`)}</tr>`;
-    if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">Priced with the Formee team for your site</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
+    if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">Priced with the Formee team for your site</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
     if (p.page && p.page.plans) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList(p.page.plans)}</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`)}</tr>`;
     return `<tr>${name}${paid.map(t => apCell(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}${btn(`<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`)}</tr>`;
   };
@@ -751,20 +751,7 @@
         <p class="pricing__note r up" id="pricingPending">${PRICING.pending}.</p>
       </div>
     </section>
-    <section class="section" id="bundles">
-      <div class="container">
-        ${head('', 'Industry bundles', `Every tool of one industry together, ${PRICING.bundleDiscount}% less than buying them one by one.`, true)}
-        <div class="bundle-grid">${PRICING.bundles.map(bd => {
-          const b = BUSINESSES.find(x => x.id === bd.industry), n = bd.tools.length, tools = b.products.filter(p => bd.tools.includes(p.slug));
-          return `<article class="bundle-card r up" data-industry="${b.id}" style="${vars(b)}">
-            <div class="bundle-box__head"><div><b>${bd.name}</b><span>${n} tools: ${tools.map(p => p.short).join(', ')}</span></div><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div>
-            <table class="price-table"><tbody>${paid.map(t => `<tr><td>${t.name}</td><td><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'))}</b><small>/month</small></td></tr>`).join('')}</tbody></table>
-            <a class="btn btn--md btn--outline" href="${U.industry(b.id)}"><span>See ${b.name} tools</span></a>
-          </article>`;
-        }).join('')}</div>
-        <p class="pricing__note r up">Bundles for other industries are still to be confirmed by Formee. Single-tool industries are sold per tool.</p>
-      </div>
-    </section>
+    <!-- Industry bundles section removed 2026-12-03 (user): bundles show in the price list and on the chosen industry -->
     <section class="section" id="compare">
       <div class="container">
         ${head('', 'Compare plans', 'Every plan includes one Formee account, one invoice and your choice of data region.', true)}
