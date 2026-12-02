@@ -57,7 +57,7 @@
           <p class="p-note">${p.m ? `<span class="yr">Billed ${p.year} a year. <em>Save ${p.save}.</em></span><span class="mo">Billed monthly. Cancel anytime.</span>` : p.note}</p>
         </div>
         <a class="btn${p.outline ? ' outline' : ''}" href="https://ai.formeeholdings.com/sign-up?plan=${p.name.toLowerCase().replace(' ', '-')}"><span>${p.cta}</span></a>
-        <ul class="p-feats">${(() => { let on = 0; const all = [...F, ...p.rest]; const n = all.length - p.off.length; return all.map((t, k) => { const off = p.off.includes(k); const cls = off ? 'off' : (++on > (p.m ? 3 : 4) ? 'm-more' : ''); return { t, k, cls }; }).map(({ t, k, cls }) => `<li class="${cls}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('') + (p.m ? `<li class="see-all"><a href="pricing.html?v=20261202c#compare">See all ${n} features</a></li>` : ''); })()}</ul>
+        <ul class="p-feats">${(() => { let on = 0; const all = [...F, ...p.rest]; const n = all.length - p.off.length; return all.map((t, k) => { const off = p.off.includes(k); const cls = off ? 'off' : (++on > (p.m ? 3 : 4) ? 'm-more' : ''); return { t, k, cls }; }).map(({ t, k, cls }) => `<li class="${cls}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('') + (p.m ? `<li class="see-all"><a href="pricing.html?v=20261202d#compare">See all ${n} features</a></li>` : ''); })()}</ul>
       </article>`).join('');
   }
 

@@ -428,3 +428,8 @@ main :is(h1,h2,h3,h4,p,small,span,li,strong,a,div).r:not(.hero *):not(.hero):not
 
 @media (max-width:480px){.proto-ctrl{left:8px;right:8px;width:auto}.proto-ctrl.is-min{right:auto}}
 .logged-in .btn[hidden],.logged-in a[hidden]{display:none!important}
+
+/* 12/02 Wider than 1920: the page stays at 1920 and sits in the middle; only full-bleed backgrounds reach the screen edges (main.js adds html.is-wide and --off) */
+html.is-wide #page{overflow:visible}
+html.is-wide .bg-wash{left:calc(-1 * var(--off));width:calc(1920px + 2 * var(--off))}
+html.is-wide .nav-wrap{width:100%;padding:0 calc(240px + var(--off))}

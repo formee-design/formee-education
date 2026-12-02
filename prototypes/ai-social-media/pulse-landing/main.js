@@ -7,7 +7,8 @@
 
   /* The design is a 1920 canvas with a 1440 content column.
      The 1440 column sits inside Synthesia's gutter (48px + 5.5vw each side), so the left and right lines match theirs at every width.
-     About 1730–1920 wide: real size (zoom 1). Narrower: the column scales down, as Synthesia's type does. Wider: scale up so the backgrounds reach the edges. */
+     About 1730–1920 wide: real size (zoom 1). Narrower: the column scales down, as Synthesia's type does.
+     Wider (12/02, Figma note · Responsive rules): keep the 1920 sizes, center the page, and stretch only the full-bleed backgrounds (html.is-wide). */
   let zoom = 1, rectK = 1;
   const probe = document.createElement('div');
   probe.style.cssText = 'position:absolute;left:0;top:0;width:100px;height:1px;visibility:hidden';
@@ -17,7 +18,10 @@
     const cw = document.documentElement.clientWidth;
     // Side gutter follows Synthesia: 48px + 5.5% of the width each side, column capped at 1459 (= 230 each side at 1920).
     const col = Math.min(1459, cw - 2 * (48 + 0.055 * cw));
-    zoom = cw > 1920 ? cw / 1920 : Math.min(1, col / 1440);
+    const wide = cw > 1920;
+    zoom = wide ? 1 : Math.min(1, col / 1440);
+    document.documentElement.classList.toggle('is-wide', wide);
+    document.documentElement.style.setProperty('--off', (wide ? (cw - 1920) / 2 : 0) + 'px');
     /* Mobile (12/01): below 768 the page lays out at real size from mobile.css (Figma 390 section 17455:27566), no canvas zoom */
     const mob = cw < 768 && page.classList.contains('m-ok');
     document.documentElement.classList.toggle('is-m', mob);
@@ -28,9 +32,9 @@
       rectK = 1; return;
     }
     page.style.zoom = zoom;
-    const off = Math.min(0, (cw / zoom - 1920) / 2);
-    page.style.marginLeft = page.style.marginRight = off + 'px';
-    if (navWrap) navWrap.style.left = off + 'px';
+    const off = wide ? (cw - 1920) / 2 : Math.min(0, (cw / zoom - 1920) / 2);
+    page.style.marginLeft = off + 'px'; page.style.marginRight = (wide ? 0 : off) + 'px';
+    if (navWrap) navWrap.style.left = (wide ? 0 : off) + 'px';
     const w = probe.getBoundingClientRect().width;
     rectK = w ? (100 * zoom) / w : 1;
   }
@@ -88,7 +92,7 @@
       <div class="p-credit"><b>${p.cr}<span>${p.per}</span></b><small>${p.up}</small></div>
       <div class="p-price">${p.m ? `<s>$${p.m}</s>` : ''}<strong data-m="${p.m}" data-a="${p.a}">$${p.m}</strong><span>${p.unit}</span></div>
       <a class="btn${p.outline ? ' outline' : ''}" href="https://ai.formeeholdings.com/sign-up?plan=${p.name.toLowerCase().replace(' ', '-')}"><span>${p.cta}</span></a>
-      <ul class="p-feats">${(() => { let on = 0; const all = [...F, ...p.rest]; const n = all.length - p.off.length; return all.map((t, k) => { const off = p.off.includes(k); const cls = off ? 'off' : (++on > (p.m ? 3 : 4) ? 'm-more' : ''); return { t, k, cls }; }).map(({ t, k, cls }) => `<li class="${cls}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('') + (p.m ? `<li class="see-all"><a href="pricing.html?v=20261202c#compare">See all ${n} features</a></li>` : ''); })()}</ul>
+      <ul class="p-feats">${(() => { let on = 0; const all = [...F, ...p.rest]; const n = all.length - p.off.length; return all.map((t, k) => { const off = p.off.includes(k); const cls = off ? 'off' : (++on > (p.m ? 3 : 4) ? 'm-more' : ''); return { t, k, cls }; }).map(({ t, k, cls }) => `<li class="${cls}" style="--fd:${.3 + i * .08 + k * .04}s"><img src="assets/${p.off.includes(k) ? 'ic-x' : 'ic-check'}.svg" alt="">${t}</li>`).join('') + (p.m ? `<li class="see-all"><a href="pricing.html?v=20261202d#compare">See all ${n} features</a></li>` : ''); })()}</ul>
     </article>`).join('');
 
   const faqs = [
