@@ -5222,7 +5222,7 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .notify[hidden], #notifyStart[hidden], #notifyStart [hidden], .notify__hint[hidden] { display: none; }
 #notifyOpen svg { flex: none; }
 #notifyHint { margin-top: var(--spacing-md); }
-.notify__field { position: relative; flex: 1; min-width: 0; display: flex; }
+.notify__field { position: relative; flex: 0 0 320px; width: 320px; min-width: 0; display: flex; } /* email box fixed at 320 on every tool page (12/03) */
 .notify__field input { flex: 1; }
 .notify__check { position: absolute; right: var(--spacing-lg); top: 50%; display: grid; place-items: center; width: var(--spacing-xl); height: var(--spacing-xl); border-radius: var(--radius-full); background: var(--color-badge-green-text); color: var(--color-neutral-0); transform: translateY(-50%) scale(.6); opacity: 0; transition: opacity .2s, transform .3s var(--hub-ease); }
 .notify__check svg { width: var(--spacing-md); height: var(--spacing-md); }

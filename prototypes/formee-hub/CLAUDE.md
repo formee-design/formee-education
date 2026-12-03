@@ -508,3 +508,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-03 (Figma, Formee.com-website ZwCJ5s5VPOBYO1oByQRdYs): 모션 스펙 섹션(18:43180)에서 색 박스(Box · 01~10) 채우기가 복사되며 100%가 되어 홈 화면을 가리던 것을 원본처럼 5%로 복구. 화면 녹화는 넣지 않기로(HTML 같이 공유) → 설명 카드 10장의 'rec · NN' 자리 삭제.
 - 2026-12-03 (Figma, Formee.com-website ZwCJ5s5VPOBYO1oByQRdYs): For-Design-Team 파일의 로컬 디자인 토큰을 핸드오프 파일에 로컬로 복제: 변수 컬렉션 9개 182개(AI Social Media / Colors 82, Semantic 14, Spacing 31, Radius 27, Icons 5, Border 3, Opacity 6, Palette Presets 12, Modal 2 · 이름, 모드, 값, 스코프, 설명, 시맨틱 참조 그대로), 텍스트 스타일 93개, 이펙트 스타일 7개(그림자 색 변수는 새 로컬 변수에 연결). 기존 화면 레이어는 아직 라이브러리 버전에 연결된 상태.
 - 2026-12-03: 파비콘을 다듬은 심볼로 교체: assets/favicon.svg(정사각 90 뷰박스, 심볼 그라디언트 그대로) + favicon-32.png + apple-touch-icon.png(흰 배경, 여백 15%). HTML 19개 페이지의 logo-mark.svg 링크를 세 줄로 바꿈(logo-mark.svg 파일은 남겨둠).
+- 2026-12-03: 툴 페이지 히어로 알림 신청(Notify me) 이메일 입력칸 폭 320 고정(.notify__field, 모든 툴 공통 템플릿).
