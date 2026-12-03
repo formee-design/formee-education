@@ -615,7 +615,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.ai.title}</h2>
         ${pg.ai.text ? `<p class="tp-sub r up">${pg.ai.text}</p>` : ''}
-        ${pg.ai.type === 'ask' ? ask(pg.ai) : pg.ai.type === 'day' ? day(pg.ai) : pg.ai.type === 'minis' ? minis(pg.ai) : pg.ai.type === 'specimen' ? specimen(pg.ai) : pg.ai.type === 'feed' ? feed(pg.ai) : `<div class="tp-bento tp-bento--type" style="${vars(b)}">${pg.ai.items.map(([ic, t, d], i) => `
+        ${pg.ai.type === 'ask' ? ask(pg.ai) : pg.ai.type === 'day' ? day(pg.ai) : pg.ai.type === 'minis' ? minis(pg.ai) : pg.ai.type === 'specimen' ? specimen(pg.ai) : pg.ai.type === 'feed' ? feed(pg.ai) : `<div class="tp-bento tp-bento--type" data-tool="${p.slug}" style="${vars(b)}">${pg.ai.items.map(([ic, t, d], i) => `
           <article class="tp-type r up${i === 0 || i === 3 ? ' is-wide' : ''}" style="--rd:${i * .06}s">
             <span class="tool-row__ico tp-type__ico">${S.I(ic, 20)}</span>
             <div><h3>${t}</h3><p>${d}</p></div>

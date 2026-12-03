@@ -5556,3 +5556,9 @@ body[data-page="pricing"] .pricing__toggle .save-pill { margin-left: var(--spaci
 .plan-foot__ent p { margin-top: var(--spacing-xs); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
 .plan-foot__ent .btn { align-self: flex-start; }
 .plan-foot + .pricing__note { margin-top: var(--spacing-xl); }
+
+/* HR Module AI cards in the Figma purple (ZwCJ5s5VPOBYO1oByQRdYs 18:11014, 12/03): cards 2 and 3 #ebebf9
+   (= badge purple bg 70% on white), icons badge purple text #5355a0. Overrides the industry colour mix above for this tool only. */
+body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-type:nth-child(2),
+body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-type:nth-child(3) { background: color-mix(in srgb, var(--color-badge-purple-bg) 70%, var(--color-neutral-0)); }
+body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-type__ico { color: var(--color-badge-purple-text); }
