@@ -135,6 +135,23 @@
 .plan__list li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 8px; border-radius: var(--radius-full); background: var(--color-brand-primary); }
 .plan .btn { margin-top: auto; width: 100%; }
 .pricing__note { margin-top: var(--spacing-2xl); text-align: center; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+/* Home pricing summary (2026-12-03): three fact cards + a line about robot and on-site services + See all pricing */
+.price-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2xl); margin-top: var(--spacing-5xl); }
+.price-sum__card { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-3xl); border-radius: var(--radius-3xl); border: var(--border-width-1) solid var(--color-neutral-200); background: var(--color-neutral-0); }
+.price-sum__label { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.price-sum__big { display: flex; align-items: baseline; gap: var(--spacing-xs); margin-top: var(--spacing-xs); }
+.price-sum__big b { font-size: var(--font-size-display-xl); line-height: var(--line-height-display-xl); font-weight: var(--font-weight-medium); letter-spacing: -0.3px; color: var(--color-neutral-900); font-variant-numeric: tabular-nums; }
+.price-sum__big small { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-500); }
+.price-sum__card p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-600); }
+.price-sum__foot { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); margin-top: var(--spacing-4xl); text-align: center; }
+.price-sum__foot p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-600); }
+.price-sum__card { position: relative; }
+.price-sum__card.is-rec {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--color-neutral-0), var(--color-neutral-0)) padding-box, var(--hub-brand-gradient) border-box;
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--color-brand-primary) 14%, transparent);
+}
+.price-sum__card.is-rec .plan__badge { left: var(--spacing-3xl); }
 
 /* ---------- Demo form extras ---------- */
 .field__opt { margin-left: var(--spacing-xs); font-weight: var(--font-weight-regular); color: var(--color-neutral-500); }

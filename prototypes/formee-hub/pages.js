@@ -179,10 +179,14 @@
 
   // "All industries": every industry as a group like the Products page (icon, name, tools line, overview link), its tools on the right.
   // The Industry bundle column only shows for industries that have a bundle (user 12/03).
+  // Price list order (Figma 1611:673, 12/03): industries in the site order (S.IND_ORDER), and inside each table the tools
+  // priced with the Formee team go last so the priced tools lead (Security: Watchdog first)
+  const indOrdered = () => S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !S.IND_ORDER.includes(b.id)));
+  const pricedFirst = list => list.filter(p => !isContact(p)).concat(list.filter(p => isContact(p)));
   const allPrices = () => `
-        <div class="ap-groups">${BUSINESSES.map(b => {
+        <div class="ap-groups">${indOrdered().map(b => {
           const bd = bundleFor(b.id);
-          const rows = b.products.map(p => apRow(b, p)).filter(Boolean);
+          const rows = pricedFirst(b.products).map(p => apRow(b, p)).filter(Boolean);
           return `
           <article class="pl-group ap-group r up" data-ind="${b.id}">
             <div class="pl-group__head">
@@ -204,7 +208,7 @@
   // with their plan names and a See plans button to the tool page (12/03: a separate Lumina block stood out).
   const industryList = b => {
     const bd = bundleFor(b.id);
-    const rows = b.products.map(p => apRow(b, p, { act: true })).filter(Boolean);
+    const rows = pricedFirst(b.products).map(p => apRow(b, p, { act: true })).filter(Boolean);
     const tools = bd ? b.products.filter(p => bd.tools.includes(p.slug)) : [];
     const short = n => n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0];
     const card = bd ? `
@@ -223,7 +227,7 @@
             <tbody style="${vars(b)}">${rows.join('')}</tbody>
           </table>${card}
         </div>
-        <p class="pricing__note">Prices in US dollars per month, before tax. ${PRICING.pending}.</p>
+        ${b.products.some(p => !p.status && !isContact(p)) ? `<p class="pricing__note">Prices in US dollars per month, before tax. ${PRICING.pending}.</p>` : '' /* no price note when every tool is priced with the team (Health, Childcare), 12/03 */}
     </div>` : ''}`;
   };
 
@@ -744,7 +748,7 @@
       <div class="container">
         <div class="pricing-controls pricing-controls--split r up">
           ${S.billingToggleHTML('billingPage')}
-          <label class="ind-select"><span>Your industry</span><select id="priceIndustry"><option value="">All industries</option>${BUSINESSES.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>
+          <label class="ind-select"><span>Your industry</span><select id="priceIndustry"><option value="">All industries</option>${indOrdered().map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>
         </div>
         <div class="price-pane" data-pane="tools">${allPrices()}</div>
         <div id="industryPricing" hidden></div>
@@ -763,6 +767,18 @@
     </section>
     <!-- Industry bundles section removed 2026-12-03 (user): bundles show in the price list and on the chosen industry -->
     <!-- Compare plans removed 2026-12-03 (user): plan rows were mostly "To be set"; what every plan includes and Enterprise sit under the price list. Bring it back when plan features are set. -->
+    <!-- Payment, tax and trust removed 2026-12-03 (user): checkout is not live yet. paySection() below keeps it; call it here again at launch. -->
+    <section class="faq">
+      <div class="container faq__grid">
+        <div class="faq__head"><span class="eyebrow r up">FAQ</span><h2 class="r up" style="--rd:.06s">Pricing questions</h2></div>
+        <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(PRICING_FAQ)}</div>
+      </div>
+    </section>
+    ${S.ctaBand('Questions about pricing?', 'Contact us and the Formee team will help you choose a plan.')}`;
+  };
+
+  // Payment, tax and trust (pricing page), off until checkout opens at launch (2026-12-03). Put ${paySection()} back after the price list.
+  const paySection = () => `
     <section class="section section--tint">
       <div class="container">
         ${head('Payment, tax and trust', 'Everything you need to know before checkout.')}
@@ -776,14 +792,7 @@
         </div>
       </div>
     </section>
-    <section class="faq">
-      <div class="container faq__grid">
-        <div class="faq__head"><span class="eyebrow r up">FAQ</span><h2 class="r up" style="--rd:.06s">Pricing questions</h2></div>
-        <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(PRICING_FAQ)}</div>
-      </div>
-    </section>
-    ${S.ctaBand('Questions about pricing?', 'Contact us and the Formee team will help you choose a plan.')}`;
-  };
+`;
 
   /* ---------- About ---------- */
   R.about = () => `

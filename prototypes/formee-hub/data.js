@@ -6083,7 +6083,16 @@ window.FD = (() => {
     ['Can I get my money back?', 'Yes. Your first payment is covered by a 30-day money-back guarantee.'],
     ['How do the tools connect?', 'One Formee account holds every tool you choose, on one invoice. You can add or remove tools from your account at any time.']
   ];
+  // Pricing questions before launch (2026-12-03): checkout and accounts are not live yet, so only what is true today.
+  // The checkout-era questions are kept in PRICING_FAQ_LAUNCH; swap them back in when payment opens.
   const PRICING_FAQ = [
+    ['Can I buy a tool today?', 'Not yet. Online checkout opens at launch. Until then, talk to the Formee team and we will set you up.'],
+    ['Are these prices final?', 'They are starter prices and may change before launch.'],
+    ['How will billing work at launch?', 'Per tool, monthly or yearly (20% off), with 25% off an industry bundle and one invoice for every tool.'],
+    ['Will there be a free trial?', 'Yes, every software tool will start with a 14-day free trial (a card for Premium).'],
+    ['How are robot and on-site services priced?', 'With the Formee team, for your site.']
+  ];
+  const PRICING_FAQ_LAUNCH = [
     ['Do I need a card for the free trial?', 'No, not for Basic and Standard. Their 14-day free trial needs no card. Premium asks for a card at the start of the trial and charges only when the trial ends. Cancel during the trial and you are not charged.'],
     ['Can I get a refund?', 'Yes, within 30 days of your first payment. Request it from the billing area of your account; the money goes back to the card or PayPal account you paid with.'],
     ['How does billing work?', 'You pay per tool, per month, or per year with 20% off. Everything in your cart is on one subscription and one invoice.'],
@@ -6096,5 +6105,5 @@ window.FD = (() => {
   ];
   const TOOLS = BUSINESSES.reduce((n, b) => n + b.products.length, 0);
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; } return []; };
-  return { PULSE_URL, BUSINESSES, PRICING, FAQ, PRICING_FAQ, TOOLS, findTool };
+  return { PULSE_URL, BUSINESSES, PRICING, FAQ, PRICING_FAQ, PRICING_FAQ_LAUNCH, TOOLS, findTool };
 })();

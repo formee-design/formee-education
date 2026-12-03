@@ -1,7 +1,7 @@
 /* Formee store v3: home page (v3-store.html). Uses data.js (FD), scenes.js (FS) and site.js (FSite). */
 (() => {
   'use strict';
-  const { BUSINESSES, FAQ, TOOLS } = window.FD;
+  const { BUSINESSES, FAQ, TOOLS, PRICING } = window.FD;
   const S = window.FSite;
   const { $, $$, pad, clamp, reduce, vars, tag, ARROW, EXT, URL: U } = S;
 
@@ -305,8 +305,23 @@
   S.initToolExplore();
 
   /* ---------- Pricing teaser, FAQ, closing call to action ---------- */
-  $('#billingSlot').innerHTML = S.billingToggleHTML('billingToggle');
-  $('#plans').innerHTML = S.tiersHTML();
+  // Pricing summary (2026-12-03): three facts from data.js PRICING (lowest tier price, bundle and annual discounts) instead of the old tier cards
+  {
+    const bundleInds = PRICING.bundles.map(bd => (BUSINESSES.find(b => b.id === bd.industry) || {}).name).filter(Boolean);
+    const cards = [
+      ['Per tool', `From $${S.money(PRICING.tiers[0].monthly)}`, '/month', 'Basic, Standard and Premium for every software tool.'],
+      ['Industry bundles', `Save ${PRICING.bundleDiscount}%`, '', `Every tool of one industry together (${bundleInds.join(', ')}).`],
+      ['Annual billing', `Save ${PRICING.annualDiscount}%`, '', 'Pay yearly on any plan.', 'Best value']
+    ];
+    // The card with a badge is highlighted like the recommended plan card (gradient line, soft brand glow), 2026-12-03
+    $('#priceSummary').innerHTML = cards.map(([label, big, unit, text, badge], i) => `
+      <article class="price-sum__card${badge ? ' is-rec' : ''} r up" style="--rd:${i * .06}s">
+        ${badge ? `<span class="plan__badge">${badge}</span>` : ''}
+        <span class="price-sum__label">${label}</span>
+        <div class="price-sum__big"><b>${big}</b>${unit ? `<small>${unit}</small>` : ''}</div>
+        <p>${text}</p>
+      </article>`).join('');
+  }
   $('#faqList').innerHTML = S.faqHTML(FAQ);
   $('#closingCta').outerHTML = S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.', null, null);
 
@@ -322,7 +337,6 @@
 
   /* ---------- Shared chrome ---------- */
   S.init({ active: 'home' });
-  S.initBilling($('#billingToggle'));
 
   /* ---------- Scroll-driven state: Why Formee statement fill ---------- */
   const stWords = $$('.w', statement);

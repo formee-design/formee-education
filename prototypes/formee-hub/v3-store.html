@@ -150,11 +150,15 @@
         <div class="section-head section-head--center">
           <span class="eyebrow r up">Pricing</span>
           <h2 class="r up" style="--rd:.06s">Simple pricing, per tool.</h2>
-          <p class="r up" style="--rd:.12s">Start with a 14-day free trial. Save 20% with annual billing, and 25% with an industry bundle.</p>
-          <div id="billingSlot"></div>
+          <p class="r up" style="--rd:.12s">Pay per tool, save with an industry bundle or annual billing.</p>
         </div>
-        <div class="plans" id="plans"></div>
-        <p class="pricing__note r up">Illustrative starter prices, pending Formee confirmation. <a class="link-arrow" href="pricing.html">See full pricing <span data-icon="arrow-right" data-size="16" data-cls="arrow"></span></a></p>
+        <!-- Pricing summary (2026-12-03): the pricing page is now a price list by industry, so the home shows three facts instead of tier cards.
+             Cards are rendered by store.js from data.js PRICING so the numbers follow the pricing page. -->
+        <div class="price-sum" id="priceSummary"></div>
+        <div class="price-sum__foot r up">
+          <p>Robot and on-site services are priced with the Formee team.</p>
+          <a class="btn btn--md btn--outline" href="pricing.html"><span>See all pricing</span></a>
+        </div>
       </div>
     </section>
 
