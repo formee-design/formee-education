@@ -175,8 +175,16 @@
     });
     order.forEach((ci, k) => chipsIn[ci].style.setProperty('--in', (k ? .1 + k * .2 + Math.random() * .12 : .05).toFixed(2) + 's'));
   }
-  // Centre: email + Contact us, with a trial link below (no card, Firmable-style) (the email is passed to the contact form via sessionStorage, not the URL)
-  $(HERO_B ? '.hero__content' : '#heroOrbit').insertAdjacentHTML('beforeend', `
+  // Centre (2026-12-04, CEO: Request a demo like his formee.com): two buttons instead of the email box. Nothing can be started
+  // free yet, so the second button goes to pricing. Set HERO_EMAIL to true to bring back the email + Contact us card.
+  const HERO_EMAIL = false;
+  if (!HERO_EMAIL) $(HERO_B ? '.hero__content' : '#heroOrbit').insertAdjacentHTML('beforeend', `
+    <div class="hero-ctas${HERO_B ? ' hero-ctas--inline' : ''}">
+      <a class="btn btn--md" href="${U.demo()}"><span>Request a demo</span></a>
+      <a class="btn btn--md btn--outline" href="${U.pricing}"><span>See pricing</span></a>
+    </div>`);
+  // Old centre: email + Contact us, with a trial link below (the email is passed to the contact form via sessionStorage, not the URL)
+  if (HERO_EMAIL) $(HERO_B ? '.hero__content' : '#heroOrbit').insertAdjacentHTML('beforeend', `
     <form class="hero-card${HERO_B ? ' hero-card--inline' : ''}" id="heroCard" novalidate>
       <div class="hero-card__row">
         <label class="sr-only" for="heroEmail">Work email</label>
@@ -186,7 +194,7 @@
       <p class="hero-card__error" id="heroEmailError" aria-live="polite"></p>
       <a class="hero-card__alt" href="${U.pricing}">Or start a 14-day free trial ${ARROW}</a>
     </form>`);
-  $('#heroCard').addEventListener('submit', e => {
+  if ($('#heroCard')) $('#heroCard').addEventListener('submit', e => {
     e.preventDefault();
     const input = $('#heroEmail'), v = input.value.trim(), err = $('#heroEmailError');
     if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'Please enter a valid email address.'; input.focus(); return; }
@@ -322,8 +330,68 @@
         <p>${text}</p>
       </article>`).join('');
   }
+  /* ---------- Get started in three steps (2026-12-04): a small drawing per step, number + dashed line, title, text, link ---------- */
+  // Layout (2026-12-04, user: the drawings were too colourful and the Safe AI section above is also three cards):
+  // 'list' = heading and Request a demo on the left, the three steps as numbered rows on the right, no drawings.
+  // 'cards' = the first version, three cards with drawings.
+  const GS_LAYOUT = 'list';
+  if ($('#gsWrap')) {
+    const I = S.I, inds = S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean);
+    const edu = BUSINESSES.find(b => b.id === 'education'), pick = edu ? edu.products.filter(p => ['lms', 'sms'].includes(p.slug)) : [];
+    const art = [
+      // 1 Explore: the eight industries as icon tiles, one picked
+      `<div class="gs-art gs-art--ind">${inds.map(b => `<span class="gs-ind${b.id === 'education' ? ' is-on' : ''}"><span class="ind-big__icon" data-ind="${b.id}">${I(b.icon, 18)}</span><small>${b.name}</small></span>`).join('')}</div>`,
+      // 2 Request a demo: a booked walkthrough with the Formee team
+      `<div class="gs-art gs-art--demo"><div class="gs-cal">
+        <div class="gs-cal__date"><small>Tue</small><b>12</b></div>
+        <div class="gs-cal__body"><b>Demo with the Formee team</b><small>${I('clock', 12)}10:00 to 10:45 · Online</small>
+          <span class="gs-cal__tools">${pick.map(p => `<i>${p.short}</i>`).join('')}</span></div>
+        <span class="ui-chip ui-chip--green">Booked</span>
+      </div><span class="gs-cal__who"><span class="ui-avatar ui-avatar--rose">FT</span><span class="ui-avatar ui-avatar--blue">You</span></span></div>`,
+      // 3 Choose your tools: picked tools, per tool or as a bundle
+      `<div class="gs-art gs-art--pick"><div class="gs-pick">
+        ${pick.map(p => `<span class="gs-pick__row">${S.appIcon(p, edu, 16, 'app-icon--sm')}<b>${p.name}</b><i>${I('check', 12)}</i></span>`).join('')}
+        <span class="gs-pick__foot"><span>Education bundle</span><span class="ui-chip ui-chip--green">Save ${PRICING.bundleDiscount}%</span></span>
+      </div></div>`
+    ];
+    const steps = [
+      ['Explore the tools', `Browse AI tools for ${['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][inds.length] || inds.length} industries and see how each one works.`, 'Explore industries', U.industries],
+      ['Request a demo', 'The Formee team walks you through the tools you are interested in.', 'Request a demo', U.demo()],
+      ['Choose your tools', 'Pick the tools for your team, one by one or as an industry bundle.', 'See pricing', U.pricing]
+    ];
+    const head = (center) => `
+        <div class="section-head${center ? ' section-head--center' : ''}">
+          <span class="eyebrow r up">How it works</span>
+          <h2 class="r up" style="--rd:.06s">Get started in three steps.</h2>
+          <p class="r up" style="--rd:.12s">Bring Formee AI tools to your organisation.</p>
+        </div>`;
+    if (GS_LAYOUT === 'list') $('#gsWrap').innerHTML = `
+      <div class="gs-split">
+        <div class="gs-split__head">${head(false)}
+          <a class="btn btn--md r up" style="--rd:.18s" href="${U.demo()}"><span>Request a demo</span></a>
+        </div>
+        <ol class="gs-rows">${steps.map(([t, d, l, href], i) => `
+          <li class="gs-row r up" style="--rd:${i * .08}s">
+            <span class="gs-row__num">${String(i + 1).padStart(2, '0')}</span>
+            <div class="gs-row__copy"><h3>${t}</h3><p>${d}</p></div>
+            <a class="btn btn--md btn--outline" href="${href}"><span>${l}</span></a>
+          </li>`).join('')}
+        </ol>
+      </div>`;
+    else $('#gsWrap').innerHTML = `${head(true)}<ol class="gs" id="gsSteps"></ol>`;
+    if ($('#gsSteps')) $('#gsSteps').innerHTML = steps.map(([t, d, l, href], i) => `
+      <li class="gs-step r up" style="--rd:${i * .08}s">
+        ${art[i]}
+        <div class="gs-step__body">
+          <span class="gs-step__num"><b>${i + 1}</b>${i < steps.length - 1 ? '<i></i>' : ''}</span>
+          <h3>${t}</h3>
+          <p>${d}</p>
+          <a class="link-arrow" href="${href}">${l} ${ARROW}</a>
+        </div>
+      </li>`).join('');
+  }
   $('#faqList').innerHTML = S.faqHTML(FAQ);
-  $('#closingCta').outerHTML = S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.', null, null);
+  $('#closingCta').outerHTML = S.ctaBand('Interested in a tool?', 'Book a walkthrough with the Formee team, or send us a question.', null, null);
 
   /* ---------- Why Formee statement: words fill in on scroll, *wrapped* words get the brand gradient ---------- */
   const statement = $('#statement');

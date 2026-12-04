@@ -90,7 +90,9 @@
   // With toggle, m / a are monthly and annual-per-month numbers wired to the billing switch; otherwise price is plain text.
   const planTable = (p, b) => {
     const pl = p.page.plans;
-    const cta = (it) => it.cta === 'demo' || it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
+    // cta 'visit' (2026-12-04): external tools with their own plans (Pulse) link to their site
+    const cta = (it) => it.cta === 'visit' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`
+      : it.cta === 'demo' || it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
       : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
     const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
     return `
@@ -231,6 +233,66 @@
     </div>` : ''}`;
   };
 
+  // Industry page pricing for industries without a bundle (2026-12-04 v2, user: the table was hard to read):
+  // left-aligned title, Monthly / Annual on the left and a tool dropdown on the right, then that tool's pricing as cards
+  // (shared tiers = Basic / Standard / Premium cards, own plans = its plan cards, Formee team = one note card, external = link card).
+  // The v1 table (industryList) is kept in indPriceTable.
+  const indPriceTable = b => `
+    <section class="section ind-pricing ind-pricing--list tp-sec--band" id="pricing">
+      <div class="container">
+        <div class="pr-head r up"><h2 class="tp-title">${b.name} pricing</h2></div>
+        ${apHasTiers(b) ? '<div class="pr-controls r up"></div>' : ''}
+        ${industryList(b)}
+      </div>
+    </section>`;
+  // Industry pages end every pricing block with the same See all pricing button (2026-12-04, user: one button everywhere).
+  // Replaces Ask about plans and adds the button where a block had none (Formee team cards, Pulse, plans with a switch).
+  const seeAllFoot = (html, b) => {
+    const wrap = document.createElement('div'); wrap.innerHTML = html;
+    const root = wrap.querySelector('.container') || wrap;
+    const btn = `<a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>See all pricing</span></a>`;
+    let foot = root.querySelector('.pr-foot');
+    if (!foot) { root.insertAdjacentHTML('beforeend', '<div class="pr-foot r up"></div>'); foot = root.querySelector('.pr-foot'); }
+    foot.querySelectorAll('a.btn').forEach(a => a.remove());
+    foot.insertAdjacentHTML('beforeend', btn);
+    return wrap.innerHTML;
+  };
+  const blockInner = html => {
+    const tp = document.createElement('template'); tp.innerHTML = html;
+    const c = tp.content.querySelector('.container'); if (!c) return '';
+    c.querySelectorAll('.pr-head, .pr-controls').forEach(e => e.remove());
+    return c.innerHTML;
+  };
+  const noteCard = (p, text, btn, checks) => `
+        <div class="pr-note-card r up">
+          <div><h3>${p.name}</h3><p>${text}</p>${checks.length ? `<ul class="pr-card__checks">${checks.map(c => `<li>${S.I('check', 16)}${c}</li>`).join('')}</ul>` : ''}</div>
+          ${btn}
+        </div>`;
+  const indPriceList = b => {
+    const tools = pricedFirst(b.products.filter(p => !p.status));
+    const own = p => !p.external && p.page && p.page.plans;
+    const pane = p => p.external && p.page && p.page.plans ? blockInner(planTable(p, b)) : p.external ? noteCard(p, `${p.name} has its own plans and free trial on the ${p.name} site.`, `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`, [])
+      : isContact(p) ? noteCard(p, (p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`, `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`, ['Set up for your site', 'Priced with the Formee team'])
+      : own(p) ? blockInner(planTable(p, b)) : blockInner(bundleTable(b, p));
+    const bd = bundleFor(b.id);
+    // Industries with a bundle (HR, Education): the bundle is the first choice and shows the bundle cards
+    const opts = (bd ? [{ slug: bd.id, name: bd.name, bundle: true }] : []).concat(tools);
+    const anyPrice = tools.some(p => (!p.external || (p.page && p.page.plans)) && !isContact(p));
+    const controls = anyPrice || opts.length > 1 ? `
+        <div class="pricing-controls pricing-controls--split ind-pr-controls r up">
+          <span class="ind-pr-bill"${anyPrice ? '' : ' hidden'}>${S.billingToggleHTML('billingPick')}</span>
+          ${opts.length > 1 ? `<label class="ind-select"><span>${bd ? 'Show' : 'Tool'}</span><select id="indTool">${opts.map(p => `<option value="${p.slug}">${p.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>` : ''}
+        </div>` : '';
+    return `
+    <section class="section ind-pricing ind-pricing--pick tp-sec--band" id="pricing">
+      <div class="container">
+        <div class="ind-pr-head r up"><h2 class="tp-title">${b.name} pricing</h2><p class="tp-sub">${bd ? `Buy any tool on its own, or every ${b.name} tool in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : tools.length > 1 ? 'Choose a tool to see its plans.' : isContact(tools[0]) ? 'Set up for your site and priced with the Formee team.' : `Plans for ${tools[0].name}.`}</p></div>
+        ${controls}
+        ${opts.map((p, i) => `<div class="ind-pr-pane" data-tool="${p.slug}" data-save="${(!p.bundle && p.page && p.page.plans && p.page.plans.saveLabel) || ''}"${i ? ' hidden' : ''}>${seeAllFoot(p.bundle ? blockInner(bundleTable(b)) : pane(p), b)}</div>`).join('')}
+      </div>
+    </section>`;
+  };
+
   const R = {};
 
   /* ---------- Industries ---------- */
@@ -266,7 +328,7 @@
         </div>
       </div>
     </section>
-    ${S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.')}`;
+    ${S.ctaBand('Interested in a tool?', 'Book a walkthrough with the Formee team, or send us a question.')}`;
   };
 
   // Industry page tool list (2026-12-04, user): compact cards so prices are a short scroll away (Education pricing was ~3,800px down).
@@ -276,15 +338,21 @@
   const IND_LAYOUT = 'cards';
   // Thumbnail trial (2026-12-04, user: "Education only first"): the tool's row scene, scaled down, on top of each card.
   // Add an industry id to show thumbnails there too; empty the list to turn them off.
-  const IND_THUMBS = ['education', 'hr'];
+  const IND_THUMBS = ['education', 'hr', 'security', 'sales-marketing', 'sports', 'health', 'childcare', 'real-estate'];
   // Simple card drawings (scenes.js *Mini). Tools without one fall back to their row scene, scaled down.
-  const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini' };
+  // One-tool industries that keep their original row visual at full size (2026-12-04, user: the simple drawing was too plain;
+  // Figma 46:72391): Childcare and Plotara. The others use the small drawings below.
+  const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara'];
+  const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
+    'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', primeform: 'pfMini', sportsman: 'spMini',
+    'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini' };
   const toolCards = (b, { noThumbs = false } = {}) => {
     const n = b.products.length;
-    const thumbs = !noThumbs && IND_THUMBS.includes(b.id) && n > 1;
+    const thumbs = !noThumbs && IND_THUMBS.includes(b.id);
     return `<div class="ind-tools ind-tools--${n === 1 ? 'one' : n === 2 ? 'two' : 'many'}">${b.products.map((p, i) => `
           <article class="ind-tool${thumbs ? ' ind-tool--thumb' : ''} r up" data-ind="${b.id}" style="${vars(b)};--rd:${(i % 3) * .06}s">
-            ${!thumbs ? '' : IND_THUMB[p.slug] ? `<div class="ind-tool__thumb" aria-hidden="true">${SCENES[IND_THUMB[p.slug]]()}</div>`
+            ${!thumbs ? '' : IND_THUMB_ROW.includes(p.slug) && p.rowScene ? `<div class="ind-tool__thumb ind-tool__thumb--row" aria-hidden="true"><div class="scene is-active scene--still scene--free">${SCENES[p.rowScene]()}</div></div>`
+              : IND_THUMB[p.slug] ? `<div class="ind-tool__thumb" aria-hidden="true">${SCENES[IND_THUMB[p.slug]]()}</div>`
               : p.rowScene ? `<div class="ind-tool__thumb" aria-hidden="true"><div class="ind-tool__stage"><div class="scene is-active scene--still scene--free">${SCENES[p.rowScene]()}</div></div></div>` : ''}
             <div class="ind-tool__copy">
               ${S.appIcon(p, b, 22)}
@@ -317,7 +385,9 @@
     // Prototype only (2026-12-04, for design review): Education and HR compare three tool-list designs with a chip at the bottom right.
     // ?v=rows = original big rows, ?v=icons = cards with icons only (like Security and the other industries), ?v=thumbs (default) = cards with drawings.
     const VERS = [['rows', 'Original'], ['icons', 'Icons only'], ['thumbs', 'Icons + graphics']];
-    const ver = ['education', 'hr'].includes(b.id) ? (VERS.some(([k]) => k === q.get('v')) ? q.get('v') : 'thumbs') : null;
+    // Switcher hidden 2026-12-04 (user chose Icons + graphics for every industry). Add ids to VER_ON to show it (and ?v=) again.
+    const VER_ON = [];
+    const ver = VER_ON.includes(b.id) ? (VERS.some(([k]) => k === q.get('v')) ? q.get('v') : 'thumbs') : null;
     const verSwitch = ver ? `<div class="hero-switch ind-ver" role="group" aria-label="Prototype: tool list design"><span class="hero-switch__label">Tool list</span>${VERS.map(([k, l]) => `<a href="${U.industry(b.id)}&v=${k}" aria-pressed="${k === ver}">${l}</a>`).join('')}</div>` : '';
     // Trial line (2026-12-04, after the product docs): only shared-tier tools get the 14-day trial; tools with their own plans
     // name their own trial (page.plans.trialDays: Plotara 30, Primeform 14, Lumina none), external tools (Pulse) point to their site,
@@ -333,7 +403,8 @@
       nContact ? 'Robot and on-site services are planned with the Formee team.' : ''
     ].filter(Boolean).join(' ');
     return `
-    ${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
+    ${/* Hero buttons (2026-12-04, like the CEO's formee.com): Request a demo for this industry + See pricing (jumps to this page's pricing) */ ''}${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
+      actions: `<a class="btn btn--md" href="${U.demo(b.id)}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="#pricing"><span>See pricing</span></a>`,
       extra: `<div class="ind-hero-photo fade-in"><img src="${b.banner || `assets/industries/${b.id}.jpg`}" alt="" width="2560" height="800"></div>` })}
     <section class="section">
       <div class="container">
@@ -341,8 +412,14 @@
         ${(ver ? ver === 'rows' : IND_LAYOUT === 'rows') ? toolRowsLegacy(b) : toolCards(b, { noThumbs: ver === 'icons' })}
       </div>
     </section>
-    ${bundleFor(b.id) ? `<div id="billingSlotInd" class="container billing-inline"></div>${bundleTable(b)}` : ''}
-    ${/* Tools with their own plans from the product docs (2026-12-04: Plotara, Primeform, Lumina) show the same plan cards as their tool page */ ''}${b.products.filter(p => ownPlans(p) && !p.status).map(p => planTable(p, b)).join('')}
+    ${/* Pricing on every industry page (2026-12-04, CEO likes the structure):
+         - industry with a bundle (HR, Education): the bundle table above, plus own-plan tools (Lumina) as plan cards
+         - every tool has its own plans (Real Estate): those plan cards
+         - the rest (Security, Sales and Marketing, Health, Childcare, Sports): the pricing page's price list for this industry,
+           one row per tool with its own button (shared tiers, own plans, Formee team pricing, external site) */ ''}${/* 2026-12-04: HR and Education use the dropdown too: the bundle first, then each tool (tool price + bundle line, Lumina's own plans).
+         Only Real Estate (every tool on its own plans) keeps plain plan cards. */ ''}${b.products.every(ownPlans)
+      ? b.products.filter(p => ownPlans(p) && !p.status).map(p => seeAllFoot(planTable(p, b), b)).join('')
+      : indPriceList(b)}
     <section class="section ind-other">
       <div class="container">
         <div class="ind-carousel__head r up"><h2 class="tp-title">Explore other industries</h2>
@@ -359,7 +436,7 @@
         </div>
       </div>
     </section>
-    ${S.ctaBand(`Interested in the ${b.name} tools?`, 'Contact us and the Formee team will help you find the right fit.', b.id)}
+    ${S.ctaBand(`Interested in the ${b.name} tools?`, 'Book a walkthrough with the Formee team, or send us a question.', b.id)}
     ${verSwitch}`;
   };
 
@@ -409,6 +486,13 @@
   // Launch updates (2026-12-02): no login yet, so a tool page can collect an email for its launch instead of Start free.
   // Now on every self-serve tool page (2026-12-02), in place of Start free. A "Get notified" button opens the email field in place. Prototype only: nothing is sent or stored.
   const NOTIFY = ['grading'];
+  // Tool page hero (2026-12-04, CEO: Request a demo like his formee.com): Request a demo + See pricing for every tool.
+  // The Get notified email box (notifyHTML) is no longer shown; it stays below to bring back if needed.
+  const demoActions = (p, b) => `
+          <div class="page-hero__actions fade-in">
+            <a class="btn btn--md" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>
+            <a class="btn btn--md btn--outline" href="#pricing"><span>See pricing</span></a>
+          </div>`;
   const notifyHTML = p => `
           <div class="page-hero__actions" id="notifyStart">
             <button class="btn btn--md" type="button" id="notifyOpen">${S.I('bell', 18)}<span>Get notified</span></button>
@@ -737,7 +821,7 @@
           <h1 class="page-hero__title fade-in">${p.name}</h1>
           <p class="page-hero__sub fade-in">${p.desc}</p>
           ${pg.builtWith ? `<p class="tp-built fade-in">${S.I('building-2', 16)}<span>${pg.builtWith}</span></p>` : ''}
-          ${(NOTIFY.includes(p.slug) || (!p.status && !p.external)) ? notifyHTML(p) : `<div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a>`)}</div>`}
+          ${!p.external ? demoActions(p, b) : (NOTIFY.includes(p.slug) || !p.status) ? notifyHTML(p) : `<div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a>`)}</div>`}
           ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
         </div>
         <div class="tp-frame tp-frame--light fade-in" data-ind="${b.id}" style="${vars(b)}">
@@ -759,7 +843,7 @@
         </ul>
       </div>
     </section>` : ''}
-    ${S.ctaBand(`Interested in ${p.name}?`, 'Contact us and the Formee team will get back to you.', b.id, p.name)}`;
+    ${S.ctaBand(`Interested in ${p.name}?`, 'Book a walkthrough with the Formee team, or send us a question.', b.id, p.name)}`;
   };
 
   /* ---------- Pricing ---------- */
@@ -821,7 +905,7 @@
         <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(PRICING_FAQ)}</div>
       </div>
     </section>
-    ${S.ctaBand('Questions about pricing?', 'Contact us and the Formee team will help you choose a plan.')}`;
+    ${S.ctaBand('Questions about pricing?', 'The Formee team will walk you through the plans, or answer your question.')}`;
   };
 
   // Payment, tax and trust (pricing page), off until checkout opens at launch (2026-12-03). Put ${paySection()} back after the price list.
@@ -872,7 +956,7 @@
         <div class="trust__grid">${S.trustHTML()}</div>
       </div>
     </section>
-    ${S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.')}`;
+    ${S.ctaBand('Interested in a tool?', 'Book a walkthrough with the Formee team, or send us a question.')}`;
 
   /* ---------- Contact ---------- */
   // Phone numbers by country (from the team, 2026-11-26). Empty = placeholder until the number arrives.
@@ -890,8 +974,8 @@
       <div class="hero__bg" aria-hidden="true"><div class="hero__wash"></div><div class="hero__glow hero__glow--blue"></div><div class="hero__glow hero__glow--pink"></div><div class="hero__glow hero__glow--violet"></div><div class="hero__fade"></div></div>
       <div class="container contact-split">
         <div class="contact-split__intro">
-          <h1 class="page-hero__title fade-in">Contact Formee.</h1>
-          <p class="page-hero__sub fade-in">Questions about a tool, pricing or your industry? Send us a message and we will get back to you by email.</p>
+          <h1 class="page-hero__title fade-in">${q.get('topic') === 'demo' ? 'Request a demo.' : 'Contact Formee.'}</h1>
+          <p class="page-hero__sub fade-in">${q.get('topic') === 'demo' ? 'Tell us which tools you would like to see. The Formee team will walk you through them with your own use in mind.' : 'Questions about a tool, pricing or your industry? Send us a message and we will get back to you by email.'}</p>
           <div class="contact-info fade-in">
             <div class="contact-info__row"><h3>Email</h3><a href="mailto:contact@formeeeducation.com">contact@formeeeducation.com</a></div>
             <div class="contact-info__row"><h3>Phone</h3><ul class="contact-phones">${OFFICES.map(([c, n]) => `<li><span>${c}</span>${n ? `<a href="tel:${n.replace(/[^+\d]/g, '')}">${n}</a>` : '<em>Number coming soon</em>'}</li>`).join('')}</ul></div>
@@ -1053,7 +1137,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
     main.querySelectorAll('.legal2__sec').forEach(s => io.observe(s));
   }
-  S.init({ active: { industries: 'industries', industry: 'industries', products: 'products', tool: 'products', pricing: 'pricing', about: 'about', contact: 'contact' }[page] });
+  S.init({ active: { industries: 'industries', industry: 'industries', products: 'products', tool: 'products', pricing: 'pricing', about: 'about', contact: q.get('topic') === 'demo' ? '' : 'contact' }[page] });
   if (FA && FA[page]) FA.init(page);
   S.initToolExplore(); // Products page explorer (no-op elsewhere)
 
@@ -1073,6 +1157,19 @@
   // Tool page feature visuals are still pictures (2026-11-30): rendered already active, no build-in or hover.
   // Tool page flow line fills from left to right when it comes into view
   { const fl = $('.tp-flow'); if (fl) { if (S.reduce || !('IntersectionObserver' in window)) fl.classList.add('is-drawn'); else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { fl.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .4 }).observe(fl); } }
+  // Industry pricing with a tool dropdown (2026-12-04): show the chosen tool's cards; the Monthly / Annual switch hides when
+  // the tool has no monthly price, and its save label follows the tool (Primeform: 2 months free)
+  { const sel = $('#indTool'), bill = $('#billingPick'); if (bill) {
+    S.initBilling(bill); bill.classList.add('in');
+    const wrap = $('.ind-pr-bill'), pill = $('.save-pill', bill), save0 = pill ? pill.textContent : '';
+    const show = slug => {
+      let pane = null;
+      $$('.ind-pr-pane').forEach(p => { const on = !slug || p.dataset.tool === slug; if (on && !pane) pane = p; p.hidden = !(pane === p); });
+      if (pane) { wrap.style.visibility = pane.querySelector('[data-m]') ? '' : 'hidden'; if (pill) pill.textContent = pane.dataset.save || save0; }
+    };
+    if (sel) sel.addEventListener('change', () => show(sel.value));
+    show(sel ? sel.value : null);
+  } }
   // Monthly / annual toggle on the industry or tool pricing table
   { const host = $('.ind-pricing .pr-controls'); if (host) {
     host.insertAdjacentHTML('beforeend', S.billingToggleHTML('billingInd', host.dataset.save));

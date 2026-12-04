@@ -1011,13 +1011,22 @@ window.FS = (() => {
         <span class="lux-safe">${I('shield-check', 12)}Checked before Mia sees it</span>
       </div>`;
     },
+    // Course Design v3 (2026-12-04, user: re-lay it out): the four phases as a stepper on top, the accreditation map below
     edCourseMini: () => {
       const I = window.FI.icon;
       const ph = [['Business case', 'done'], ['Course', 'now'], ['Units', ''], ['Teaching', '']];
+      const rows = [['Practice', ['A1', 'P2', 'PL1']], ['Ethics', ['A2', 'P1', '']], ['Research', ['A3', 'A4', 'PL2']]];
       return `
-      <div class="lx ed cdx">
-        <div class="cdx-cov">${I('list-checks', 14)}<span><b>Accreditation</b><small>11 of 12 standards covered</small></span><span class="cdx-bar"><i></i></span></div>
-        <ol class="cdx-steps">${ph.map(([n, k], i) => `<li class="${k ? `is-${k}` : ''}" style="--h:${56 + i * 34}px"><i>${k === 'done' ? I('check', 12) : i + 1}</i><b>${n}</b>${k === 'now' ? '<span class="cdx-flag">Director review</span>' : ''}</li>`).join('')}</ol>
+      <div class="lx ed cd3">
+        <ol class="cd3-steps">${ph.map(([n, k], i) => `<li class="${k ? `is-${k}` : ''}"><i>${k === 'done' ? I('check', 12) : i + 1}</i><small>${n}</small></li>`).join('')}</ol>
+        <div class="cd3-map">
+          <span class="cd3-flag">Director review</span>
+          <div class="cd3-h">${I('list-checks', 14)}<b>Accreditation map</b><small>Phase 2</small></div>
+          <div class="cd3-grid"><small></small>${['Written', 'Practical', 'Placement'].map(c => `<small>${c}</small>`).join('')}
+            ${rows.map(([r, v]) => `<span class="cd3-std">${r}</span>${v.map(x => x ? `<i>${x}</i>` : '<i class="is-gap">Gap</i>').join('')}`).join('')}
+          </div>
+          <div class="cd3-foot"><span class="cd3-bar"><i></i></span><small>11 of 12 standards covered</small></div>
+        </div>
       </div>`;
     },
     edGradeMini: () => {
@@ -1060,19 +1069,164 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    // Crew OS v3 (2026-12-04, user: keep only the org chart)
     crewOsMini: () => {
       const I = window.FI.icon;
       return `
-      <div class="lx ed edm edm--purple crm">
-        <span class="crm-brief">${I('sparkles', 12)}Built from your description</span>
-        <div class="crew-o__tree edm-crew">
-          <div class="crew-node crew-node--lead crm-lead">${I('bot', 16)}<span><b>Lead agent</b><small>Plans the work</small></span></div>
-          <div class="crew-o__kids">${[['headset', 'Reception', 'Live', 'green'], ['coins', 'Accounts', 'Training', 'orange'], ['users', 'HR', 'Live', 'green']].map(([ic, n, s, k]) => `
-            <div class="crew-node"><span class="crm-ico">${I(ic, 16)}</span><span><b>${n}</b><span class="ui-chip ui-chip--${k}">${s}</span></span></div>`).join('')}
+      <div class="lx ed edm edm--purple"><div class="cr3">
+        <div class="cr3-lead">${I('bot', 18)}<span><b>Lead agent</b><small>Plans the work</small></span></div>
+        <span class="cr3-lines" aria-hidden="true"><i></i></span>
+        <div class="cr3-kids">${[['headset', 'Reception', 'Live', 'green'], ['coins', 'Accounts', 'Training', 'orange'], ['users', 'HR', 'Live', 'green']].map(([ic, n, s, k]) => `
+          <div class="cr3-node"><span class="cr3-ico">${I(ic, 16)}</span><b>${n}</b><span class="ui-chip ui-chip--${k}">${s}</span></div>`).join('')}
+        </div>
+      </div></div>`;
+    },
+    // Card thumbnails for the other industries (2026-12-04, user: Icons + graphics on every industry page). Same idea as Education
+    // and HR: one centred drawing per tool that shows what it does. Names, places and numbers are made up.
+    // Security
+    wdMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="wdm">
+        <span class="wdm-rule">${I('shield-check', 12)}Rule: new suppliers need a person</span>
+        <div class="ed-card wdm-card">
+          <div class="ed-h"><span class="wdm-bot">${I('bot', 16)}</span><span><b>Finance agent</b><small>wants to</small></span><span class="ui-chip ui-chip--orange">On hold</span></div>
+          <p class="wdm-act">Pay <b>$4,800</b> to a new supplier</p>
+          <span class="ed-btns"><i class="is-dark">Approve</i><i>Reject</i></span>
+        </div>
+      </div></div>`;
+    },
+    // BigBrother v3 (2026-12-04, user: re-lay it out): one site's camera wall, one feed flagged, the alert going to the manager
+    bbMini: () => {
+      const I = window.FI.icon;
+      const cams = [['CAM 01', 'Forecourt', ''], ['CAM 02', 'Pump 4', 'spill'], ['CAM 03', 'Shop', ''], ['CAM 04', 'Car wash', '']];
+      return `
+      <div class="lx ed bb3m">
+        <div class="bb3m-wall">
+          <div class="bb3m-h">${I('cctv', 14)}<b>Northside station</b><span class="ui-chip ui-chip--green">4 live</span></div>
+          <div class="bb3m-grid">${cams.map(([c, n, k]) => `
+            <span class="bb3m-feed${k ? ' is-alert' : ''}"><small>${c} · ${n}</small>${k ? '<i class="bb3m-box"><em>Spill</em></i>' : ''}<b class="bb3m-ground"></b></span>`).join('')}
           </div>
         </div>
-        <div class="crm-toast"><span class="ui-avatar ui-avatar--amber">You</span><span><b>Fee waiver request</b><small>Needs your decision</small></span></div>
+        <div class="bb3m-toast"><span class="bb3m-toast__ico">${I('bell', 14)}</span><span><b>Spill at Pump 4</b><small>Manager notified · 9:42</small></span></div>
       </div>`;
+    },
+    agMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="agm">
+        <div class="agm-map">
+          <svg viewBox="0 0 280 140" aria-hidden="true"><rect class="agm-room" x="12" y="12" width="110" height="60" rx="6" /><rect class="agm-room" x="158" y="12" width="110" height="60" rx="6" /><polyline class="agm-path" points="30,120 30,92 140,92 140,30 250,30 250,120" /></svg>
+          <span class="agm-flag" style="left:24px;top:110px">${I('flag', 10)}</span><span class="agm-flag" style="left:244px;top:110px">${I('flag', 10)}</span>
+          <span class="agm-bot" style="left:124px;top:56px">${I('bot', 16)}</span>
+        </div>
+        <div class="agm-op"><span class="ui-avatar ui-avatar--blue">OP</span><span><b>Gate B checked</b><small>Remote operator · all clear</small></span></div>
+      </div></div>`;
+    },
+    // Sales and Marketing
+    bgMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="bgm">
+        <div class="ed-card bgm-col"><b class="bgm-h">${I('list-checks', 14)}Your records</b>
+          <span class="bgm-rec">Little Steps Childcare</span><span class="bgm-rec is-dup"><s>Little Steps Child Care</s><em>Duplicate</em></span><span class="bgm-rec">Harbour Aged Care</span><span class="bgm-rec">Bright Kids Centre</span>
+        </div>
+        <span class="bgm-arrow">${I('arrow-right', 16)}</span>
+        <div class="ed-card bgm-col"><b class="bgm-h">${I('radar', 14)}Audience · Client A</b>
+          <span class="bgm-count"><b>128</b><small>checked leads</small></span>
+          <span class="bgm-tags"><i>Childcare</i><i>Aged care</i></span>
+        </div>
+        <span class="bgm-arrow">${I('arrow-right', 16)}</span>
+        <div class="ed-card bgm-col"><b class="bgm-h">${I('mail', 14)}First message</b>
+          <span class="lx-skel" style="--w:92%"></span><span class="lx-skel" style="--w:78%"></span><span class="lx-skel" style="--w:60%"></span>
+          <span class="ui-chip ui-chip--orange bgm-wait">Second person approves</span>
+        </div>
+      </div></div>`;
+    },
+    // Pulse (v2, 2026-12-04, user liked the row visual best): a small take on puStudio with the same post, week calendar and publish card
+    pulseMini: () => {
+      const I = window.FI.icon;
+      const P = 'assets/pulse/';
+      const days = [['MON', 9, 'post-1', 'ig-sm'], ['TUE', 10, 'post-2', 'tiktok-sm'], ['WED', 11, 'post-3', 'ig-sm'], ['THU', 12, '', ''], ['FRI', 13, 'post-4', 'linkedin-sm']];
+      return `
+      <div class="lx ed edm"><div class="pum2">
+        <div class="pu2-post pum2-post">
+          <div class="pu2-post__head"><span class="pu2-av">G</span><b>greenvale.college</b>${I('badge-check', 12)}</div>
+          <div class="pu2-photo"><img src="assets/industries/education.jpg" alt=""><span class="pu2-over"><b>Open day this Saturday</b><i>Book a tour</i></span></div>
+          <div class="pu2-post__foot">${I('heart', 14)}<small>1.2K</small>${I('message-circle', 14)}<small>48</small>${I('send', 14)}${I('bookmark', 14)}</div>
+        </div>
+        <div class="pum2-side">
+          <div class="ed-card pum2-cal">
+            <div class="pum2-cal__h"><b>November</b><small>Week</small></div>
+            <div class="pum2-days">${days.map(([d, n, img, ic]) => `
+              <span class="pum2-day"><small>${d}</small><b class="${n === 11 ? 'is-today' : ''}">${n}</b>${img ? `<i class="pum2-thumb"><img src="${P + img}.jpg" alt=""><img class="pum2-net" src="${P + ic}.svg" alt=""></i>` : '<i class="pum2-thumb is-empty"></i>'}</span>`).join('')}
+            </div>
+          </div>
+          <div class="ed-card pum2-pub"><b>Publish to</b><span class="pum2-acc"><img src="${P}ig.svg" alt=""><img src="${P}tiktok.svg" alt=""></span><span class="pum2-btn">Schedule</span></div>
+        </div>
+      </div></div>`;
+    },
+    // Sports
+    pfMini: () => {
+      const I = window.FI.icon;
+      const load = [40, 55, 48, 62, 70, 58, 66];
+      return `
+      <div class="lx ed edm"><div class="pfm">
+        <div class="ed-card pfm-card">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--mint">MC</span><span><b>Mia Chen</b><small>U16 Netball · Goal attack</small></span><span class="ui-chip ui-chip--green">Available</span></div>
+          <div class="pfm-chart"><small>Training load · 7 days</small><span class="pfm-bars">${load.map((h, i) => `<i style="--h:${h}%"${i === 4 ? ' class="is-hi"' : ''}></i>`).join('')}</span><small class="pfm-ok">${I('check', 12)}Within her range</small></div>
+        </div>
+        <span class="pfm-coach">${I('users', 12)}The coach picks the team</span>
+      </div></div>`;
+    },
+    spMini: () => {
+      const I = window.FI.icon;
+      const st = [[18, 28], [50, 22], [82, 28], [18, 72], [50, 78], [82, 72]];
+      return `
+      <div class="lx ed edm"><div class="spm">
+        <div class="spm-field">
+          <i class="spm-mid"></i><i class="spm-circle"></i>
+          ${st.map(([x, y], i) => `<span class="spm-st${i === 3 ? ' is-alert' : ''}" style="left:${x}%;top:${y}%">${i + 1}</span>`).join('')}
+          <span class="spm-bot">${I('bot', 14)}</span>
+        </div>
+        <div class="spm-alert"><span class="spm-alert__ico">${I('heart-pulse', 14)}</span><span><b>Medic called</b><small>Station 4 · on the way</small></span></div>
+      </div></div>`;
+    },
+    // Health, Childcare, Real Estate (one tool each: the drawing sits on the left of the wide card)
+    hrsMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm edm--teal"><div class="hsm">
+        <div class="ed-card hsm-check"><b class="hsm-h">${I('shield-check', 16)}Before any AI action</b>
+          ${['Consent on file', 'Faces blurred on camera', 'A nurse makes the call'].map(s => `<span class="hsm-row"><i>${I('check', 12)}</i>${s}</span>`).join('')}
+        </div>
+        <div class="ed-card hsm-alert"><span class="ui-chip ui-chip--orange">Fall alert · Room 12</span><span class="hsm-who"><span class="ui-avatar ui-avatar--rose">RN</span><span><b>Nurse confirming</b><small>2 min ago</small></span></span></div>
+      </div></div>`;
+    },
+    ccMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm edm--purple"><div class="ccm">
+        <span class="ccm-bot">${I('bot', 28)}</span>
+        <div class="ed-card ccm-card">
+          <div class="ed-h"><span><b>Helper robot · Room 2</b><small>Working with the educator</small></span></div>
+          <ol class="ccm-tasks">${[['Tidy the reading corner', 'done'], ['Fetch art supplies', 'now'], ['Story prompt at 2:00', '']].map(([s, k]) => `<li class="${k ? `is-${k}` : ''}"><i>${k === 'done' ? I('check', 12) : ''}</i>${s}</li>`).join('')}</ol>
+        </div>
+        <span class="ccm-ok">${I('users', 12)}Educator in charge</span>
+      </div></div>`;
+    },
+    plMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="ed-card plm">
+        <span class="plm-img">${I('house', 34)}</span>
+        <div class="plm-body">
+          <b>14 Banksia Street</b><small>3 bed · 2 bath · 620 m²</small>
+          <span class="plm-est"><b>$1.31M</b><small>Likely value</small></span>
+          <span class="plm-range"><i></i><em></em></span><span class="plm-ends"><small>$1.22M</small><small>$1.40M</small></span>
+          <span class="plm-tags"><i>Loans</i><i>Insurance</i><i>Trades</i></span>
+        </div>
+      </div></div>`;
     },
     // Industry row visuals (Education, 2026-11-30): still drawings in calm badge-blue tokens. Names and units are made up.
     // LMS: a 13-week unit drafted by AI, one week waiting for an academic.

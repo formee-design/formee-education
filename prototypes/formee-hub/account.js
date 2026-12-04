@@ -65,6 +65,22 @@ window.FAccount = (() => {
       ${extra}
     </div>`;
   const next = q.get('next') === 'checkout' ? '&next=checkout' : '';
+  // Google / Microsoft sign-in (2026-12-04): hidden for now, Pulse has no social login either (user). Set SSO to true to show it.
+  const SSO = false;
+  // Sign-up side list "With one Formee account" (2026-12-04): hidden, the card sits alone in the centre like Log in (user). true to show.
+  const SIGNUP_PERKS = false;
+  const ssoHTML = verb => !SSO ? '' : `
+      <div class="auth__sso">
+        <button class="btn btn--md btn--outline auth__sso-btn" type="button" data-placeholder="${verb} with Google"><img src="assets/brand/google.svg" alt="" width="20" height="20"><span>${verb} with Google</span></button>
+        <button class="btn btn--md btn--outline auth__sso-btn" type="button" data-placeholder="${verb} with Microsoft"><img src="assets/brand/microsoft.svg" alt="" width="18" height="18"><span>${verb} with Microsoft</span></button>
+      </div>
+      <p class="auth__or"><span>or use your email</span></p>`;
+  // Pulse is shown as part of the Formee account (2026-12-04, user: Pulse accounts link to Formee accounts; no "coming soon" note).
+  // The note below is kept but not shown: set PULSE_NOTE to true to bring it back.
+  const PULSE = BUSINESSES.flatMap(b => b.products.map(p => ({ p, b }))).find(x => x.p.slug === 'pulse');
+  const PULSE_NOTE = false;
+  const pulseNote = () => PULSE && PULSE_NOTE ? `
+      <div class="auth__note">${I('info', 18)}<span><b>Already use Pulse?</b> Keep logging in on the Pulse site for now. Your Pulse login will move to your Formee account soon.</span></div>` : '';
   const authShell = (inner, side) => `
     <section class="auth">
       <div class="auth__bg" aria-hidden="true"></div>
@@ -90,21 +106,24 @@ window.FAccount = (() => {
   /* ---------- Log in ---------- */
   const login = () => authShell(`
     <form class="auth__form" id="loginForm" novalidate>
-      <h1>Log in</h1>
-      <p class="auth__sub">Welcome back. Log in to manage your tools, plan and billing.</p>
+      <h1>Log in to Formee</h1>
+      <p class="auth__sub">One account for every Formee tool, including Pulse.</p>
+      ${ssoHTML('Continue')}
       <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
       ${pw('li-pass', 'Password')}
       <div class="auth__row"><label class="check"><input type="checkbox" name="remember" checked><span class="check__box">${I('check', 14)}</span><span>Keep me logged in</span></label><a class="auth__link" href="#" data-placeholder="Reset password">Forgot your password?</a></div>
       <p class="auth__error" role="alert" hidden>Enter your email and password.</p>
       <button class="btn btn--md auth__submit" type="submit"><span>Log in</span></button>
       <p class="auth__alt">New to Formee? <a href="signup.html${next ? '?' + next.slice(1) : ''}">Create an account</a></p>
+      ${pulseNote()}
     </form>`, next ? recapHTML() : '');
 
   /* ---------- Create account ---------- */
   const signup = () => authShell(`
     <form class="auth__form" id="signupForm" novalidate>
       <h1>Create your Formee account</h1>
-      <p class="auth__sub">One account for every Formee tool. Start a ${PRICING.trialDays}-day free trial in minutes.</p>
+      <p class="auth__sub">One account for every Formee tool, including Pulse.</p>
+      ${ssoHTML('Sign up')}
       <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
       <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
       <div class="field"><label for="su-org">Organisation <span class="field__opt">optional</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
@@ -113,6 +132,7 @@ window.FAccount = (() => {
       <p class="auth__error" role="alert" hidden>Fill in the required fields and agree to the terms.</p>
       <button class="btn btn--md auth__submit" type="submit"><span>Create account</span></button>
       <p class="auth__alt">Already have an account? <a href="login.html${next ? '?' + next.slice(1) : ''}">Log in</a></p>
+      ${pulseNote()}
     </form>
     <div class="auth__done" id="signupDone" hidden>
       <span class="auth__done-icon">${I('mail', 26)}</span>
@@ -120,13 +140,13 @@ window.FAccount = (() => {
       <p class="auth__sub">We sent a link to <b id="signupEmail"></b>. Open it to verify your address, then continue.</p>
       <a class="btn btn--md auth__submit" href="${next ? 'cart.html?step=payment' : S.URL.account()}"><span>${next ? 'Continue to payment' : 'Go to your account'}</span></a>
       <p class="auth__alt">Didn't get it? <a href="#" data-placeholder="Resend email">Send it again</a></p>
-    </div>`, next ? recapHTML() : `
+    </div>`, next ? recapHTML() : !SIGNUP_PERKS ? '' : `
     <aside class="auth__perks fade-in">
       <h3>With one Formee account</h3>
       <ul>
         <li>${I('check', 18)}<span><b>Every tool, one login</b>Add tools from any industry to the same account.</span></li>
-        <li>${I('check', 18)}<span><b>${PRICING.trialDays}-day free trial</b>No card for Basic and Standard.</span></li>
-        <li>${I('check', 18)}<span><b>${PRICING.moneyBackDays}-day money-back guarantee</b>Change or cancel your plan any time.</span></li>
+        <li>${I('check', 18)}<span><b>Works with Pulse</b>Use the same login for Pulse and every Formee tool.</span></li>
+        <li>${I('check', 18)}<span><b>Demos and plans in one place</b>Request demos, compare plans and manage billing.</span></li>
         <li>${I('check', 18)}<span><b>Your data region</b>Choose where your data is kept on Microsoft Azure.</span></li>
       </ul>
     </aside>`);
@@ -325,7 +345,7 @@ window.FAccount = (() => {
     return { st, o, t, tr, started, trialEnd, periodEnd, amount, card: st !== 'trial' || tr.trial_card_required };
   };
 
-  const acctNav = [['subscriptions', 'Subscriptions', 'layers'], ['billing', 'Billing', 'credit-card'], ['profile', 'Profile', 'circle-user-round']];
+  const acctNav = [['tools', 'Tools', 'layout-grid'], ['subscriptions', 'Subscriptions', 'layers'], ['billing', 'Billing', 'credit-card'], ['profile', 'Profile', 'circle-user-round']];
 
   const bannerHTML = d => {
     if (d.st === 'trial') return `<div class="acct-banner acct-banner--blue">${I('calendar-clock', 20)}<span><b>Your free trial ends on ${fmt(d.trialEnd, true)}.</b> ${d.card ? `Your card is charged ${usd(d.amount)} on that day.` : 'Add a card before then to keep your tools.'}</span>${d.card ? '' : '<a class="btn btn--md" href="#" data-placeholder="Add a card (Stripe)"><span>Add a card</span></a>'}</div>`;
@@ -366,6 +386,44 @@ window.FAccount = (() => {
             <span class="buy-item__price"><b>${usd(l.price)}</b><small>/month</small></span>
             <a class="btn btn--md btn--outline acct-tool__open" href="#" data-placeholder="Open ${l.name}"><span>Open</span>${I('arrow-up-right', 16)}</a>
           </div>`).join('')}
+      </section>`;
+  };
+
+  // Tools tab (2026-12-04 v3, user): "Your tools" only appears once the account has a tool, paid or trial on the Formee plan,
+  // or Pulse when the person has a Pulse plan (Pulse accounts link to Formee accounts). No tools = no section, Explore comes first.
+  // Prototype: the account-state chip drives it; every state except No plan has the sample plan plus a linked Pulse plan.
+  // Explore lists every tool not already yours, with industry chips (Pulse is a normal row, Try free on its site).
+  const toolsHTML = d => {
+    const subs = d.st === 'none' ? [] : d.t.ls.flatMap(l => l.kind === 'bundle' ? l.tools : [{ p: l.p, b: l.b }]);
+    const mine = d.st !== 'none' && PULSE ? [{ ...PULSE, pulse: true }].concat(subs) : subs;
+    const row = x => `
+          <div class="acct-tool">
+            ${appIcon(x.p, x.b, 20)}
+            <span class="buy-item__text"><b>${x.p.name}${x.pulse ? '<span class="acct-badge acct-badge--green">Pulse plan</span>' : badge(d.st)}</b><small>${x.p.summary}</small></span>
+            ${x.pulse ? `<a class="btn btn--md btn--outline acct-tool__open" href="${x.p.href}" target="_blank" rel="noopener"><span>Open</span>${I('arrow-up-right', 16)}</a>`
+              : `<a class="btn btn--md btn--outline acct-tool__open" href="#" data-placeholder="Open ${x.p.name}"><span>Open</span>${I('arrow-up-right', 16)}</a>`}
+          </div>`;
+    const inds = S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean);
+    const owned = new Set(mine.map(x => x.p.slug));
+    const all = inds.flatMap(b => b.products.filter(p => !p.status && !owned.has(p.slug)).map(p => ({ p, b })));
+    return `${mine.length ? `
+      <section class="buy-card">
+        <div class="buy-card__head"><h2>Your tools</h2><span class="buy-card__meta">${mine.length} tool${mine.length > 1 ? 's' : ''}</span></div>
+        ${mine.map(row).join('')}
+      </section>` : ''}
+      <section class="buy-card">
+        <div class="buy-card__head"><h2>${mine.length ? 'Explore more tools' : 'Explore tools'}</h2></div>
+        <div class="tool-filter acct-filter" role="toolbar" aria-label="Filter by industry">
+          <button class="tool-chip is-on" type="button" data-f="all" aria-pressed="true">All industries<span>${all.length}</span></button>${inds.map(b => [b, all.filter(x => x.b === b).length]).filter(([, n]) => n).map(([b, n]) => `
+          <button class="tool-chip" type="button" data-f="${b.id}" aria-pressed="false">${b.name}<span>${n}</span></button>`).join('')}
+        </div>
+        <div class="acct-all">${all.map(({ p, b }) => `
+          <a class="acct-tool acct-tool--explore" data-ind="${b.id}" href="${S.URL.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>
+            ${appIcon(p, b, 20)}
+            <span class="buy-item__text"><b>${p.name}</b><small>${b.name} · ${p.summary}</small></span>
+            <span class="btn btn--md btn--outline acct-tool__open">${p.external ? `<span>Try free</span>${I('arrow-up-right', 16)}` : `<span>View tool</span>${S.ARROW}`}</span>
+          </a>`).join('')}
+        </div>
       </section>`;
   };
 
@@ -449,7 +507,7 @@ window.FAccount = (() => {
         <div class="buy-card buy-card--center fade-in">
           <span class="auth__done-icon">${I('lock', 26)}</span>
           <h1>Log in to see your account</h1>
-          <p>Your plan, billing and profile are here once you log in.</p>
+          <p>Your tools, plan, billing and profile are here once you log in.</p>
           <div class="buy-done__btns"><a class="btn btn--md" href="login.html?next=account"><span>Log in</span></a><a class="btn btn--md btn--outline" href="signup.html"><span>Create account</span></a></div>
         </div>
       </div></section>`;
@@ -465,10 +523,11 @@ window.FAccount = (() => {
         <div class="acct__grid">
           <nav class="acct-nav fade-in" aria-label="Account">${acctNav.map(([k, l, ic]) => `<a href="#${k}" data-tab="${k}">${I(ic, 18)}<span>${l}</span>${k === 'billing' && d.st === 'failed' ? '<i class="acct-nav__dot" aria-label="Needs attention"></i>' : ''}</a>`).join('')}</nav>
           <div class="acct__main fade-in">
-            <div class="acct-pane" data-pane="subscriptions">${subsHTML(d)}</div>
+            <div class="acct-pane" data-pane="tools">${toolsHTML(d)}</div>
+            <div class="acct-pane" data-pane="subscriptions" hidden>${subsHTML(d)}</div>
             <div class="acct-pane" data-pane="billing" hidden>${billingHTML(d)}</div>
             <div class="acct-pane" data-pane="profile" hidden>${profileHTML()}</div>
-            <p class="buy-proto">Prototype: Stripe is not connected yet. Buttons that change your plan, card or invoices will open the Stripe customer portal.</p>
+            ${/* Prototype note removed from the account page (2026-12-04, user): "Stripe is not connected yet. Buttons that change your plan, card or invoices will open the Stripe customer portal." */ ''}
           </div>
         </div>
       </div>
@@ -478,9 +537,15 @@ window.FAccount = (() => {
   const toast = t => { const el = $('#toast'); if (!el) return; el.textContent = t; el.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('is-on'), 2200); };
   const initAccount = () => {
     if (!user()) return;
+    // Explore: industry chips filter the tool list
+    { const bar = $('.acct-filter'); if (bar) bar.addEventListener('click', e => {
+      const c = e.target.closest('.tool-chip'); if (!c) return;
+      $$('.tool-chip', bar).forEach(x => { const on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      $$('.acct-tool--explore').forEach(r => { r.hidden = c.dataset.f !== 'all' && r.dataset.ind !== c.dataset.f; });
+    }); }
     const tabs = $$('.acct-nav [data-tab]');
     const show = () => {
-      const k = (location.hash || '#subscriptions').slice(1), key = acctNav.some(x => x[0] === k) ? k : 'subscriptions';
+      const k = (location.hash || '#tools').slice(1), key = acctNav.some(x => x[0] === k) ? k : 'tools';
       tabs.forEach(t => t.toggleAttribute('aria-current', t.dataset.tab === key));
       $$('.acct-pane').forEach(p => { p.hidden = p.dataset.pane !== key; });
     };

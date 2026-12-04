@@ -278,3 +278,42 @@
 @media (max-width: 720px) {
   .acct-switch { left: var(--spacing-md); right: var(--spacing-md); bottom: calc(var(--spacing-md) + var(--spacing-5xl)); overflow-x: auto; white-space: nowrap; }
 }
+
+/* One Formee account (2026-12-04): Google / Microsoft buttons, "or use your email" divider, Pulse note */
+.auth__sso { display: grid; gap: var(--spacing-sm); }
+.auth__sso-btn { width: 100%; justify-content: center; gap: var(--spacing-sm); }
+.auth__sso-btn img { flex: none; }
+.auth__or { display: flex; align-items: center; gap: var(--spacing-md); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+.auth__or::before, .auth__or::after { content: ""; flex: 1; border-top: var(--border-width-1) solid var(--color-neutral-200); }
+.auth__note { display: flex; align-items: flex-start; gap: var(--spacing-sm); padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); background: var(--color-neutral-50); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-600); }
+.auth__note svg { flex: none; margin-top: 1px; color: var(--color-neutral-500); }
+.auth__note b { color: var(--color-neutral-900); font-weight: var(--font-weight-semibold); }
+/* Account: Your tools tab */
+.acct-tool .acct-badge { margin-left: var(--spacing-sm); vertical-align: middle; }
+.acct-inds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-sm); }
+.acct-ind { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+.acct-ind__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.acct-ind__text b { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.acct-ind__text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+.acct-ind .acct-link { flex: none; }
+
+/* Log in / Create account (2026-12-04, user): the card sits in the middle of the screen height, on a light grey page */
+.auth { display: flex; align-items: center; background: var(--color-neutral-50); padding: calc(var(--hub-nav-h) + var(--spacing-3xl)) 0 var(--spacing-3xl); }
+.auth__bg { z-index: 0; }
+.auth__wrap { position: relative; z-index: 1; width: 100%; }
+/* Optical centre (2026-12-04, user: the card read a bit low): centred on the whole screen and a touch higher, not on the area under the menu */
+.auth { padding: var(--hub-nav-h) 0 calc(var(--hub-nav-h) + var(--spacing-3xl)); }
+/* Your tools: Pulse free trial row at the top of Explore (2026-12-04) */
+.acct-try { display: flex; align-items: center; gap: var(--spacing-lg); margin-bottom: var(--spacing-lg); padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-50); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+.acct-try .acct-badge { margin-left: var(--spacing-sm); vertical-align: middle; }
+/* Explore: industry chips + every tool as a plain row (2026-12-04) */
+.acct-filter { margin-bottom: var(--spacing-md); }
+.acct-tool--explore[hidden] { display: none; }
+.acct-all .acct-tool:first-child { border-top: 0; }
+/* Explore rows are whole links (2026-12-04) */
+a.acct-tool--explore { color: inherit; text-decoration: none; transition: background-color .2s; margin: 0 calc(-1 * var(--spacing-md)); padding-left: var(--spacing-md); padding-right: var(--spacing-md); border-radius: var(--radius-lg); }
+a.acct-tool--explore:hover { background: var(--color-neutral-50); }
+a.acct-tool--explore:hover .acct-tool__open { box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-500); color: var(--color-neutral-900); }
+/* Account tool rows (2026-12-04, user: too colourful): grey icon tiles instead of the industry gradients, in Ready to use and Explore */
+.acct .acct-tool .app-icon { background: var(--color-neutral-100); color: var(--color-neutral-700); box-shadow: none; }
+.acct a.acct-tool--explore:hover .app-icon { background: var(--color-neutral-150); }

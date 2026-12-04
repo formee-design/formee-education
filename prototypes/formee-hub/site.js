@@ -36,9 +36,9 @@ window.FSite = (() => {
   const EXT = I('arrow-up-right', 16);
   const CHEV = I('chevron-down', 16, 'hub-nav__chev');
   // Prototype sign-in (2026-12-01): account.js saves formeeUser in localStorage. Logged in, the header shows the account menu.
-  // Login is hidden for the first launch (2026-12-02): no Log in links, no account menu, no login chip. The login, signup,
-  // cart and account pages stay in the code. Set AUTH to true to bring them back.
-  const AUTH = false;
+  // Login was hidden for the first launch (2026-12-02) and is back on 2026-12-04 (CEO: follow his formee.com, with Log in and
+  // Request a demo in the header). Set AUTH to false to hide Log in, the account menu and the login chip again.
+  const AUTH = true;
   const USER = AUTH ? (() => { try { return JSON.parse(localStorage.getItem('formeeUser')); } catch (e) { return null; } })() : null;
   const initial = u => (u.name || u.email || '?').trim().charAt(0).toUpperCase();
   const firstName = u => (u.name || '').trim().split(' ')[0] || 'Account';
@@ -60,7 +60,12 @@ window.FSite = (() => {
     privacy: 'privacy.html',
     terms: 'terms.html',
     about: 'about.html', // About page is hidden for now (no links point here); about.html is kept for later
-    contact: (ind, tool) => `contact.html${ind ? `?industry=${ind}${tool ? `&tool=${encodeURIComponent(tool)}` : ''}` : ''}`
+    contact: (ind, tool, topic) => {
+      const qs = [topic && `topic=${topic}`, ind && `industry=${ind}`, ind && tool && `tool=${encodeURIComponent(tool)}`].filter(Boolean).join('&');
+      return `contact.html${qs ? '?' + qs : ''}`;
+    },
+    // Request a demo (2026-12-04): the same contact form, opened on "Request a demo"
+    demo: (ind, tool) => URL_.contact(ind, tool, 'demo')
   };
 
   /* ---------- Shared markup ---------- */
@@ -83,6 +88,7 @@ window.FSite = (() => {
           <button class="hub-nav__item${on('industries')}" data-mega="industries" aria-expanded="false">Industries ${CHEV}</button>
           <button class="hub-nav__item${on('products')}" data-mega="products" aria-expanded="false">Products ${CHEV}</button>
           <a class="hub-nav__item${on('pricing')}" href="${URL_.pricing}">Pricing</a>
+          <a class="hub-nav__item${on('contact')}" href="${URL_.contact()}">Contact</a>
         </nav>
         <div class="hub-header__right store-actions">
           ${USER ? `<div class="acct-menu" id="acctMenu">
@@ -95,7 +101,7 @@ window.FSite = (() => {
               <button role="menuitem" type="button" data-logout>${I('log-out', 18)}Log out</button>
             </div>
           </div>` : AUTH ? `<a class="store-login" href="${URL_.login}">Log in</a>` : ''}
-          <a class="btn btn--md store-start" href="${URL_.contact()}"><span>Talk to Our Team</span></a>
+          <a class="btn btn--md store-start" href="${URL_.demo()}"><span>Request a demo</span></a>
           <button class="hub-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
         </div>
       </div>
@@ -134,8 +140,9 @@ window.FSite = (() => {
           <a class="mobile-menu__page" href="${URL_.industries}">Industries</a>
           <a class="mobile-menu__page" href="${URL_.products}">Products</a>
           <a class="mobile-menu__page" href="${URL_.pricing}">Pricing</a>
+          <a class="mobile-menu__page" href="${URL_.contact()}">Contact</a>
           ${USER ? `<a class="mobile-menu__page" href="${URL_.account()}">Account</a>` : AUTH ? `<a class="mobile-menu__page" href="${URL_.login}">Log in</a>` : ''}
-          <a class="btn btn--md" href="${URL_.contact()}">Talk to Our Team</a>
+          <a class="btn btn--md" href="${URL_.demo()}">Request a demo</a>
         </div>
       </div>
     </header>
@@ -161,6 +168,7 @@ window.FSite = (() => {
   // Gradient band used as the closing call to action on every page
   // { contact: true } (2026-11-28, demo removed 2026-12-02): for tools sold through the Formee team (pricing: 'contact'), the only button is Contact us.
   // Closing CTA is Contact us only while trials and checkout are not open (2026-12-02).
+  // Closing banner (2026-12-04): Request a demo (main, white) + Contact us (glass outline), both prefilled with the industry and tool
   const ctaBand = (title, sub, ind, tool, { full = false } = {}) => `
     <section class="cta-band${full ? ' cta-band--full' : ''}">
       <div class="container">
@@ -169,7 +177,8 @@ window.FSite = (() => {
           <h2>${title}</h2>
           <p>${sub}</p>
           <div class="cta-band__btns">
-            <a class="btn btn--md btn--white" href="${URL_.contact(ind, tool)}"><span>Contact us</span></a>
+            <a class="btn btn--md btn--white" href="${URL_.demo(ind, tool)}"><span>Request a demo</span></a>
+            <a class="btn btn--md btn--ghost-white" href="${URL_.contact(ind, tool)}"><span>Contact us</span></a>
           </div>
         </div>
       </div>
@@ -196,7 +205,8 @@ window.FSite = (() => {
   const contactFormHTML = ({ title, sub } = {}) => `
     <form class="contact-form fade-in" id="contactForm" novalidate>
       <div class="contact-form__body">${title ? `
-        <div class="field--full contact-form__head"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>` : ''}
+        <div class="field--full contact-form__head"><h2 id="cfTitle">${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>` : ''}
+        <input type="hidden" name="topic" id="cf-topic" value="question">
         <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
         <div class="field"><label for="cf-email">Work email</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
         <div class="field"><label for="cf-company">Company</label><input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Company or organisation" required></div>
@@ -206,12 +216,13 @@ window.FSite = (() => {
         <div class="field field--full field--check">
           <label class="check"><input id="cf-consent" name="consent" type="checkbox" required><span class="check__box">${I('check', 14)}</span><span>I agree that Formee may use these details to respond to me, as described in the <a href="${URL_.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
         </div>
-        <div class="field--full contact-form__foot"><span class="contact-form__note">We only use your details to reply to your message.</span><button class="btn btn--md" type="submit"><span>Send message</span></button></div>
+        <div class="field--full contact-form__foot"><span class="contact-form__note">We only use your details to reply to your message.</span><button class="btn btn--md" type="submit"><span id="cfSubmit">Send message</span></button></div>
+        <p class="field--full cf-switch"><a id="cfSwitch" href="${URL_.contact()}"></a></p>
       </div>
       <div class="contact-form__done" aria-live="polite">
         <span class="contact-form__check">${I('check', 28)}</span>
-        <h3>Thanks, we got it.</h3>
-        <p>The Formee team will get back to you by email.</p>
+        <h3 id="cfDoneTitle">Thanks, we got it.</h3>
+        <p id="cfDoneText">The Formee team will get back to you by email.</p>
         <button class="btn btn--md btn--outline" type="button" id="contactReset"><span>Send another</span></button>
       </div>
     </form>`;
@@ -377,6 +388,24 @@ window.FSite = (() => {
     const prefill = (id, tool) => { if (!id) return; indSel.value = id; fill(id); toolSel.value = tool || ''; };
     const q = new URLSearchParams(location.search);
     prefill(q.get('industry'), q.get('tool'));
+    // Topic (2026-12-04): set by how the visitor came in (Request a demo = ?topic=demo, Contact = a question), sent as a hidden field.
+    // No choice inside the form; a small link under it switches to the other page for anyone who changes their mind.
+    const syncTopic = () => {
+      const demo = $('#cf-topic').value === 'demo';
+      const sw = $('#cfSwitch');
+      if (sw) {
+        const ind = q.get('industry'), tool = q.get('tool');
+        sw.href = demo ? URL_.contact(ind, tool) : URL_.demo(ind, tool);
+        sw.innerHTML = demo ? `Just have a question? Send a message instead ${ARROW}` : `Want to see a tool? Request a demo instead ${ARROW}`;
+      }
+      $('#cfSubmit').textContent = demo ? 'Request a demo' : 'Send message';
+      if ($('#cfTitle')) $('#cfTitle').textContent = demo ? 'Request a demo' : 'Send a message';
+      $('#cfDoneTitle').textContent = demo ? 'Thanks, your demo request is in.' : 'Thanks, we got it.';
+      $('#cfDoneText').textContent = demo ? 'The Formee team will email you to find a time for the walkthrough.' : 'The Formee team will get back to you by email.';
+      const msg = $('#cf-enquiry'); if (msg) msg.placeholder = demo ? 'Which tools would you like to see, and how many people would join?' : 'Tell us a little about your team and what you need';
+    };
+    if (q.get('topic') === 'demo') $('#cf-topic').value = 'demo';
+    syncTopic();
     // Email typed in the home hero card is handed over through sessionStorage (never the URL)
     try { const em = sessionStorage.getItem('formeeContactEmail'); if (em) { $('#cf-email').value = em; sessionStorage.removeItem('formeeContactEmail'); } } catch (e) { /* storage unavailable */ }
     // On the home page, Contact us links with data-contact prefill the form in place
