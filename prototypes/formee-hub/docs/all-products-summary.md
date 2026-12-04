@@ -1,4 +1,4 @@
-# Formee hub 전체 제품 정리 (2026-11-28, 12-04 보강)
+# Formee hub 전체 제품 정리 (2026-11-28, 12-04 보강, 12-05 새 제품 추가)
 
 대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서 (11/28). Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
 
@@ -7,6 +7,12 @@
 - Marking & Grading Tool: 전용 폴더가 없어 `LMS Build` 안의 채점 기능(Part 3, Part 6)을 떼어 정리
 - Pulse: 대표님 폴더가 아니라 **우리 팀 제품**. 실제 서비스 가격 페이지(ai.formeeholdings.com/pricing) 기준
 - 새로 생긴 `Kids Build-scei.admin’s iMac (2)` 폴더는 Kids Build와 같은 파일의 동기화 사본 (2-6 참고)
+
+12/05 추가: 대표님이 12/04에 올린 새 폴더 `03. UI UX/Others_261204/`의 13개 폴더(제품 12개)를 2-17 ~ 2-28로 추가. 전체 29개 제품
+- 새 13개 폴더는 **허브 data.js에 아직 하나도 없음** (1장 표의 "새로 추가 필요")
+- `Hospitalitypulse`와 `CRM_Hospitalitypulse 2`는 파일 182개 md5가 모두 같은 사본이라 한 섹션(2-21)으로 정리
+- 이름이 "~Pulse"인 CRM 폴더 7개(Build, Care, Edu, Estate, Hospitality, Retail, Kinder)는 같은 틀로 만든 업종별 AI CRM 시리즈. 우리 팀 제품 **Pulse(AI 소셜미디어)와 이름이 겹치고, 7개 모두 소셜 콘텐츠 기능까지 겹침** (3-2)
+- 이번부터 각 섹션에 **"디자인 시각 자료"** 제목을 새로 둠 (로고 시안, 스크린샷, 와이어프레임, 프론트엔드 코드 등. 모아 보기는 3-7)
 
 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
@@ -42,6 +48,18 @@
 | 16 | Course Design (Course guide) | Education · `course-design` | 새 과정을 사업 제안서부터 인가 매핑, 과목, 수업 자료까지 AI 초안 + 사람 검토로 만드는 4단계 커리큘럼 설계 도구 | 호주/NZ 고등교육(일부 VET) 기관의 과정 개발 책임자, 학술 교원, 학사위원회, 품질/인가 담당 | 단일 HTML React 프로토타입. 백엔드·저장·연동 없음, AI 3곳만 Claude 아티팩트 안에서 실제 호출, 나머지 스캔·벤치마크·내보내기·승인은 목업 | 허브가 승인 게이트·실시간 구인 데이터·인가 패키지·Word 내보내기를 약속하지만 원본에선 목업이거나 삭제된 기능 |
 | 17 | Marking & Grading Tool (LMS Build 안) | Education · `grading` | 루브릭 기준별로 AI가 점수와 피드백 초안을 쓰고 채점자가 수락·수정·거절, 코디네이터가 공개하는 채점 보조 기능 | 고등교육기관의 채점자, 과목 코디네이터, 학생 | 코드 일부 동작 (LMS 안에서만, 채점 흐름 실코드 + 테스트, AI는 가짜 모델로만 테스트, 실제 제출물 UAT 0) | 단독 제품처럼 보이지만 LMS 없이 안 돎. 검증 안 된 속도·일관성 문구 |
 | 18 | Pulse (AI Social Media, 우리 제품) | Sales and Marketing · `pulse` (외부 링크) | 브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼 | 브랜드, 마케팅 담당자, 여러 브랜드 운영 팀 | 실제 운영 중 (자체 사이트에서 결제·로그인) | 허브 공통 플랜과 같은 이름, 다른 가격 (연간 15% vs 20%) |
+| 19 | BuildPulse (CRM_BuildPulse) | Construction · **새로 추가 필요** (대안 Real Estate) | 호주 건설·엔지니어링 회사용 AI CRM 백엔드 (문의 응답, 입찰·견적, 계약·대금 청구, 현장·안전, 재무, 고객 포털) + 부동산·교육·헬스·요양 설정 팩 | 주거 빌더, 전문 시공업체, 상업 원도급사, 엔지니어링 컨설팅, 개발사 | 코드 일부 동작 (테스트 154, 단계별 개수 문서와 정확히 일치. UI 0, AI는 규칙 기반 stand-in, 외부 연동 전부 stand-in, 배포·고객 0) | 완성 제품처럼 읽히지만 화면·실연동 없음. 법적 책임 큰 기능(대금 청구, WHS, BAS)을 준수처럼 보일 위험. "~Pulse" 이름이 우리 Pulse와 겹침 |
+| 20 | CarePulse (CRM_CarePulse) | Health · 새로 추가 필요 (`carepulse`) | 호주 병원·요양원·치과·GP 등을 위한 AI 우선 CRM: 문의 응대·예약·리마인더·리콜·마케팅을 동의·광고 규정 검사와 함께, 기능 141개를 지점별 스위치로 | 호주 다지점 의료 그룹, 요양원, 치과, GP·allied health, 병원 | 코드 일부 동작 (테스트 319, 문서와 정확히 일치·parametrize로 98개 함수에서 늘어남. AI·외부 연동 전부 stand-in, UI 없음, 실고객·배포 0) | 응급 감지 100%·광고 차단 100%·ISO 27001 같은 숫자가 stand-in 위 결과라 의료 과장 광고 위험. 이름과 소셜 기능이 Pulse와 겹침 |
+| 21 | EduPulse CRM (CRM_EduPulse) | Education · **새로 추가 필요** (제안 slug edupulse, 가칭) | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM | 칼리지·대학 입학·마케팅팀, 상담사 (+ 학생·유학원 포털). 파일럿 SCEI | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, React 화면 + 스크린샷 8장 있음, 배포 0) | 허브 SMS와 업무 중복, "Pulse" 이름 충돌, BuildPulse 안 EduPulse 팩과 정본 불명 |
+| 22 | EstatePulse (CRM_EstatePulse) | Real Estate · **새로 추가 필요** (slug 제안 `estatepulse`) | 호주 중개사무소용 AI CRM: 리드, 매물, 인스펙션, 계약, 임대 관리, 상업·분양, 신탁 회계 + 모든 발송에 동의·DNCR·underquoting 검사 | 호주 부동산 중개사무소(주거, 임대 관리, 상업, 분양, 구매자 대리인, 프랜차이즈) | 코드 일부 동작 (테스트 99, README와 정확히 일치. AI는 stub, 외부 연동 전부 stand-in, UI 없음, 배포·고객 0) | "176 features built"처럼 보이지만 연동은 가짜. 신탁·AML·주별 법을 준수처럼 쓰면 법적 위험. 이름·소셜 기능이 Pulse와, 중개인 고객이 Plotara와 겹침 |
+| 23 | HospitalityPulse (Hospitalitypulse · CRM_Hospitalitypulse 2는 동일 사본) | Hospitality(새 산업 제안) · **새로 추가 필요** | 호텔·레스토랑·이벤트장·여행사용 AI CRM 백엔드 (손님 통합 프로필, 다채널 AI 예약, 소셜·마케팅, 단체 영업, 예측) | 호텔·리조트, 레스토랑·바 그룹, 이벤트 장소, 투어 운영자 (7개국) | 코드 일부 동작 (테스트 170, README와 정확히 일치. UI 없음, 외부 연동은 가짜 기본값·파트너 승인 0, 배포·실고객 0) | "212/212 complete"라지만 화면 없는 API이고 연동 대부분 가짜. Pulse와 이름·소셜 기능 겹침, 파일럿 목록에 실존 회사명 |
+| 24 | RetailPulse (CRM_RetailPulse) | Retail(새 산업 제안) 또는 Sales and Marketing · **새로 추가 필요** | 리테일 브랜드용 AI CRM: 고객 프로필·동의, 이메일·SMS·WhatsApp, 소셜, AI 상담·쇼핑·협상 에이전트, 로열티, POS·마켓플레이스·B2B까지 기능 183개 토글 | DTC 브랜드, 옴니채널 리테일러, 소셜·마켓플레이스 셀러, B2B 도매, 멀티 브랜드 그룹 (미국·영국·아시아·호주) | 코드 일부 동작 (테스트 214, 문서는 개수 주장 없음. 연동 전부 Fake, UI·배포·고객 0) | "Pulse family" 이름이 우리 Pulse와 충돌하고 소셜 기능도 겹침. 큰 코드라 완성품처럼 보이지만 연동은 가짜 |
+| 25 | KinderPulse CRM (CRM_kinderpulse) | Childcare · **새로 추가 필요** (slug 제안 `kinderpulse`) | 호주 어린이집 운영 전체(문의·대기자·입학·CCS 수납·출석·비율·가족 소통·SNS)를 121개 기능 스위치로 묶은 플랫폼 백엔드 | 호주 어린이집 원장, 오너(다지점), 입학·마케팅 담당, 교사, 학부모 | 코드 일부 동작 (테스트 134, 개수 일치. 외부 연동 전부 가짜, AI 대부분 규칙 기반, 배포·앱 0, requirements·kp.js 누락) | 아동 사진·개인정보 제품인데 "Privacy Act, onshore data" 주장이 근거 없음(지역 하드코딩, 원본 사진 비암호화). Pulse와 이름·SNS 기능 중복 |
+| 26 | ClinicOS (ClinicOS) | Health · **새로 추가 필요** (slug 제안 clinicos) | 전화·WhatsApp·이메일·SMS를 24시간 받고 환자와 시간을 맞춰 바로 예약하는 클리닉용 AI 접수 + 진료 관리 시스템 | 의사 2~15명 GP·가정의학 클리닉, 다지점 의료 그룹, 전문의·allied health | 코드 일부 동작 (테스트 133, 개수 정확. AI 모델 호출 0, 규칙 파서·영어만, 실시간 음성·UI·PMS 연동·배포 0) | 의료 AI 접수를 완성 제품처럼 보이게 할 위험 + 규정 목록·자기 채점 과장, Reception 24:7과 정체 중복 |
+| 27 | Iceman (Iceman) | 새 산업 Construction and Infrastructure 제안 (임시 Security) · **새로 추가 필요** (`iceman`) | 도로공사·건설 현장에서 신호수(STOP/SLOW), 콘 설치, 자재 운반, 결빙 제거, 현장 차량 운전 5가지 역할을 바꿔 가며 하는 휴머노이드 + 클라우드 관제 플랫폼 (스키장 정설 플러그인은 장기) | 도로·건설 공사 회사 (파일럿 후보: 말레이시아 대형 건설사 6곳, 접촉 근거 없음) | 코드 일부 동작 (테스트 Python 239 + 콘솔 14, 전체 개수 주장 없음. 로봇·센서·안전 펌웨어·배포 0, 전부 시뮬레이션. 풀린 폴더는 중간본, 최신은 phase-10-sim.zip) | 생명 안전 핵심 기능인데 실제 하드웨어·안전 평가 0, 교통 통제원 자격 OPEN. "Iceman" 마블 이름, Aegis와 같은 구조라 혼동 |
+| 28 | Picker (Picker) | 새 산업 Retail and Commerce(가칭) · **새로 추가 필요** (또는 Pulse처럼 외부 링크형) | 타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인) | 가족 단위 소비자 + 도매업체 + Picker 운영 직원 (9개 시장) | 코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0) | 공급업체 0인데 "9개 시장 live" 설정. 주문 상한이 문서와 코드에서 4배 넘게 다름, 소비자 결제·미성년자·총액 표시 규정 미검토 |
+| 29 | Reception 24/7 (Reception 24:7, 코드명 Project Concierge) | 새로 추가 필요 · Sales and Marketing 또는 새 산업(고객 응대), Health cross-link | 전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크 | 클리닉·치과·미용실·현장 기술업·법률·교육 센터 등 사장이 직접 운영하는 서비스업 (1차 말레이시아) | 코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0) | "사람 없이 다 처리" 약속 + HIPAA·SOC 2·99.5% 같은 목표를 쓰는데 실연동 0. Crew OS 리셉션 에이전트와 겹치고 "사람이 결정" 메시지와 충돌. 이름 미확정 |
+| 30 | SoloPilot (SoloPilot) | Sales and Marketing · **새로 추가 필요** (slug 제안 solopilot, 내부용이면 제외) | 1인 서비스 사업자의 콘텐츠 준비, 리드 응답·예약, 견적·계약금, 성과 학습을 AI 에이전트 56개가 하고 오너는 Slack에서 승인만 하는 영업·마케팅 시스템 | 고가 서비스를 통화로 파는 1~3인 사업자(컨설턴트, 시공업체, 코치) | 코드 일부 동작 (테스트 41, 개수 정확, 13개는 Postgres 필요. 에이전트 실제 실행·외부 툴 연동·배포 0, 컨트롤 파일은 빈 템플릿) | 내부용/판매용 미정 시스템을 완성 SaaS처럼 보이게 할 위험, Pulse(콘텐츠)·Crew OS(AI 팀)와 메시지 충돌 |
 
 공통으로 보이는 것
 - 거의 모든 폴더가 **같은 방식**으로 만들어짐: AI 코딩 도구로 단계별(Phase, Part, Build, M) 코드를 만들고, 각 단계 README에 "테스트 N개 통과"를 적음. 세어 보면 개수는 대체로 맞지만, 외부 연동(AI 모델, 결제, 문자, 로봇, 카메라, 정부 시스템)은 전부 가짜이고 배포된 적이 없음.
@@ -2812,6 +2830,2318 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 #### 가장 큰 리스크
 - 같은 플랜 이름(Basic / Standard / Premium)이 허브 공통 가격과 Pulse 가격에서 다른 뜻으로 쓰여 혼동될 수 있음.
 
+**12/05 추가: Others_261204 폴더 (2-17 ~ 2-28)**
+
+대표님 새 폴더의 순서대로 정리. 섹션 형식은 위와 같고, "코드 실제 상태" 다음에 "디자인 시각 자료"를 새로 넣음.
+
+### 2-17. BuildPulse (CRM_BuildPulse)
+
+#### 읽은 파일
+- 경로: `Others_261204/CRM_BuildPulse/` (작업 사본에서 읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
+- 폴더 구성: 코드 zip 8개(맨 위) + `snapshots/` 안 zip 4개 = zip 12개, `BuildPulse_Instruction_Manual.md`(102,777바이트, 1,634줄), `Archive/`(비어 있음 확인)
+- **zip 12개의 관계 (md5와 `diff -rq`로 확인)**
+  - 단계 zip 7개는 **누적 스냅샷**. 각 단계는 앞 단계 파일을 전부 그대로 포함하고 파일을 추가·수정만 함(지운 파일 0개). 파일 수: Phase0 78 → Phase1 99 → Phase1 v1.1 114 → Phase2 123 → Phase3 130 → Phase4 137 → Phase5 144. 파이썬 줄 수: 4,293 → 8,776 → 10,470 → 12,958 → 15,217 → 17,349 → 19,022
+  - `BuildPulse_Complete_Latest.zip` = `BuildPulse_Phase5_Segments_and_Intelligence.zip` (**md5 완전히 같음**, e6c6b0ad...). 최종본
+  - `snapshots/` 4개는 전부 위 단계 zip의 **같은 파일 복사본**(md5 일치): `Complete_Latest.zip` = Phase0, `Complete_Latest(1).zip` = Phase1(v1.1 이전), `Complete_Latest(2).zip` = Phase3, `Complete_Latest(3).zip` = Phase4. Phase1 v1.1, Phase2와 같은 스냅샷은 없음. 새 내용 0
+  - Phase1 → v1.1 차이: 기능 4개 추가(A16 훅·플러그인, C15 자동 협상, C16 음성 접수, G13 매출 예측), `app/verticals/` 5개 업종 팩, 마이그레이션 0003, 테스트 13개(test_12). 카탈로그 기능 수 253 → 257
+  - Phase2: 소셜·마케팅·리드 생성 에이전트(test_13). Phase3: 입찰·견적·제안서·계약·설계(test_14). Phase4: 현장·인력·안전·하도급·재무·고객 포털(test_15). Phase5: 커스텀 객체, 오프라인 동기화, 분석, 엔지니어링, 개발사, 연동(test_16)
+- 정독: 매뉴얼 전체(1~1,634줄), 최종 README.md(452줄), 각 단계 README 머리말, docs/PHASE0~5_TEST_RESULTS.md(테스트 결과와 단계별 발견 버그), catalogue/features.json(257개 기능, 모듈 24개, 프리셋 5개, 업종 5개 구조), core/config.py, agents/templates.py, agents/guardian.py(일부), ai/gateway.py(구조), ai/standin.py(앞부분), adapters/messaging.py, services/marketing.py 랜딩 페이지 렌더 부분, services/forecasting.py·pipeline.py(구조), verticals/construction.py, pyproject.toml, .env.example
+- 테스트: tests/*.py 전부 `def test_` 개수를 단계별로 셈
+- 규모(최종본): 앱+마이그레이션 파이썬 약 16,200줄, 테스트 약 2,800줄, features.json 3,678줄, 인프라 Bicep 383줄. 라우트 데코레이터 314개(매뉴얼 주장 "API 경로 296개"와 모순 없음, 경로 단위로는 직접 세지 않음)
+- 허브 비교: `formee-hub/data.js` 산업 8개에 건설 산업 없음, BuildPulse 항목 없음 확인
+
+#### 무엇인지
+- **호주 건설·엔지니어링 회사용 AI CRM 겸 운영 시스템의 백엔드 API.** 문의 접수부터 입찰, 견적, 계약, 현장, 정산, 하자·AS까지 한 시스템으로 묶는 것을 목표로 함. 매뉴얼 표현: "AI-first CRM and operating system for Australian construction and engineering businesses"
+- 대상 세그먼트(프리셋 5개): 주거 빌더, 전문 시공업체(trade), 상업 원도급사(commercial GC), 엔지니어링 컨설팅, 개발사
+- 같은 코어를 설정 팩으로 다른 업종 4개(부동산, 교육, 헬스케어, 요양)에도 쓸 수 있게 만듦. 코드 주석에 부동산 팩 = "EstatePulse pack", 교육 = "EduPulse pack", 헬스케어·요양 = "CarePulse pack". README 첫 줄: "KinderPulse, EduPulse, CarePulse, EstatePulse와 같은 패밀리"
+- **화면(UI)이 전혀 없음.** 매뉴얼이 굵게 "there is no user interface yet"라고 명시. 직원 화면과 모바일 앱은 이 API 위에 앞으로 만들어야 함. 외부 공개 페이지(견적 서명, 고객 포털 등)도 JSON 응답이고, 유일한 HTML은 마케팅 랜딩 페이지 문자열 생성기
+- 개발 단계 6개(Phase 0~5, 모듈 A~X 24개, 기능 257개)는 **개발 단계**이지 제품 모듈 묶음이 아님
+- 용어 설명
+  - RLS(Row-level security): 데이터베이스가 직접 "이 회사 데이터만 보이게" 막는 방식. 여러 고객사를 한 DB에 두는 SaaS의 격리 장치
+  - Stand-in: 외부 서비스(문자, 이메일, SNS, 결제, 회계 등)를 실제로 부르지 않고 흉내만 내는 대체 부품. 이 폴더의 모든 외부 연동이 stand-in
+  - Compliance guardian: 문자·이메일·전화를 보내기 전에 호주 스팸법(Spam Act) 동의, 전화 거부 등록부(DNCR), 통화 가능 시간, 과장 광고 문구, 면허 번호 표기를 검사하는 규칙 엔진
+  - Security of Payment: 호주 주별 건설 대금 지급법. 청구 후 지급 일정 기한을 법으로 정함
+  - SWMS: 고위험 작업 안전 작업 절차서(호주 WHS 법)
+  - 자율 수준 Suggest / Draft / Act: 제안만 / 초안 작성 후 사람 승인 / 직접 실행
+
+#### 누구를 위한 것인지
+- 1차: 호주 주거 빌더, 전문 시공업체·하도급사, 상업 원도급사, 엔지니어링 컨설팅, 부동산 개발사(매뉴얼 1장)
+- 사용자 역할 5개: owner, admin, manager, staff, readonly
+- 외부 사용자(공개 링크): 건축주(견적 서명, 고객 포털, 결제 링크), 하도급사(입찰 포털, 하도급 포털), 분양 구매자(공정 진행 피드)
+- 업종 팩: 부동산 중개, 유학생 모집 교육기관, 클리닉, 요양 시설
+- 판매용 SaaS 전제(요금제 4단계, 멀티테넌트, Azure 배포 템플릿). 실제 고객사 이름 없음. 예시 회사 "Harbour Homes"는 가상
+- 작성자·주체 표기 없음(Formee, SCEI 이름도 없음). README가 "Concept Document", "System Architecture Document"를 근거로 들지만 그 문서는 폴더에 없음
+
+#### 핵심 특징
+- 문의 응답 자동화: 웹폼, 문자, WhatsApp, 이메일, 전화, 리드 마켓플레이스(hipages, ServiceSeeking, Oneflare, Houzz) 문의에 수십 초 안에 답하고, 현장 방문 시간 3개를 제시해 답장 번호로 예약. AI 음성 리셉션(통화 후 문자 확인)
+- 모든 발신 전 법규 검사: 스팸법 동의, DNCR, 통화 가능 시간(평일 9~20시, 토 9~17시, 일요일·공휴일 금지), 문자 조용한 시간, 과장 문구("guaranteed", "cheapest", "100%" 등) 차단. 시간 때문에 막히면 버리지 않고 다음 허용 시간으로 미룸
+- AI 안전장치: 모든 AI 호출이 한 게이트웨이를 지남(전체 킬 스위치, 회사별 일시정지, 월 AI 비용 상한, 카드번호·TFN·BSB·비밀번호 마스킹, 호출 기록). 에이전트 자율 수준은 에이전트 설정·요금제 상한·회사 상한 중 가장 낮은 값
+- 건설 업무 전 과정: 입찰 문서 읽기와 위험 조항 표시, 하도급 견적 비교(평준화), 평면도 방 목록으로 물량 산출과 견적 초안, 표준 계약서(AS 4000 등) 조항 검토, 주별 대금 청구 기한 계산, 공정표 크리티컬 패스, 음성 현장 일지, 근태 지오펜스(300m), SWMS, 세금 신고(BAS·TPAR) 보조, 고객 포털
+- 기능 스위치: 257개 기능을 회사별·지점별로 켜고 끔. 끄면 데이터는 남기고 API는 `feature_disabled`
+
+#### 주요 기능
+- 플랫폼(A, T): 멀티테넌시(RLS), 지점·사용자·역할·API 키, 수정 불가 감사 로그, 기능 카탈로그와 토글, AI 게이트웨이, 근거를 인용하는 지식 어시스턴트(출처 없으면 "모른다"), 에이전트 런타임과 승인함, MCP 엔드포인트, 커스텀 객체, 모바일 오프라인 동기화(충돌은 사람이 병합), 법인 여러 개(ABN별 BAS), 샌드박스(고객 데이터 복사 안 함, 발송 안 함), 자연어 분석(SQL을 쓰지 않고 정해진 데이터셋 6개 중 고름), 문서 분류·추출, 에이전트 빌더, 기계 번역 9개 언어
+- 연락처·리드·영업(B, C, G, S): 중복 병합, ABN 체크섬, 리드 점수(설명 가능한 점수 모델), 라우팅, 넛처 시퀀스, 현장 방문 예약(이동 시간 반영), 파이프라인, 회사별 수주 확률 로지스틱 회귀(종결 20건 이후), 견적서(GST 10%) 온라인 서명, 통합 받은편지함, 통화 요약·코칭 점수, 회의록
+- v1.1 추가: 플러그인 훅 4개, 협상 에이전트(승인된 할인·분납 범위 안에서 4턴까지, 그 이상은 사람), 음성 접수(동의 먼저, 말로 한 전화번호·이메일 해석), 매출 예측
+- 성장(D, E, F): 페이스북·인스타그램·틱톡·링크드인 게시물 작성(현장 사진 → 네트워크별 문구), 릴스 편집 계획(ffmpeg 명령), 게시 전 검사(고객 사진 동의, 과장 문구, 면허 번호), 승인과 콘텐츠 캘린더, 댓글 → 리드, 광고 오디언스(해시 처리), 이메일·문자·우편 캠페인과 A/B 테스트, 여정, 랜딩 페이지와 SEO 점검, 구글 리뷰 답글 초안, 추천 코드, 이벤트 QR 체크인, 날씨 트리거, 리드 생성 에이전트(개발 승인 신호, B2B 탐색, 재활성화, 광고 예산 조정 제안 등)
+- 사전 시공(H~L): 입찰 등록·읽기·적합도, 입찰 스카우트, 하도급 입찰 패키지와 NDA, 견적 평준화와 위험 표시, 원가 DB·조립 단가, 물량 산출, 견적 생성·검토(마진 하한 미만은 매니저 승인), good/better/best 옵션, 제안서 작성과 요건 매트릭스, 계약 조항 검토, 대금 청구(주별 기한, 크리스마스 제외 기간), 변경 계약, 유보금, 보험 만료, EOT 통지 기한, 자재 선택·허용 금액 초과 시 변경 계약, 도면 개정 비교, 인허가 조건
+- 시공·재무(M~R): 공정표와 지연 예측, 음성 현장 일지(비로 인한 지연 자동 기록), RFI 초안(프로젝트 문서 인용), 제출물 사양 대조, 하자·검사, 배차, 지오펜스 근태, 자격증 없는 작업자 투입 차단, 장비 예약, SWMS(서명 2개 필수), 신고 대상 사고 표시, 하도급 사전 심사·평가, 발주서(A$20,000 초과 매니저 승인), 원가·WIP, 세금계산서 인식, 미수금 독촉(3·10·21일), BAS·TPAR 보고, 급여 CSV, 고객 포털·주간 보고·인도 서류·NPS
+- 세그먼트·연동(U~X): 역할별 대시보드, 보고서 빌더, 멀티터치 기여 분석, 익명 벤치마크(5곳 이상일 때만), 수요 대비 인력 용량, 엔지니어링 수수료 제안·가동률·시간 청구·자격 CPD, 개발사 부지 검토·잔여 토지가 타당성·분양 로트·구매자 피드, Procore·Autodesk·Aconex·M365·Google·Bluebeam 연동, 서명된 웹훅
+- 에이전트 템플릿 26개(코드 기준): 기초 2, 프런트 도어 2(문자·웹챗, 협상), 리드 생성 12, 운영 10(견적, 입찰 평준화, 제안서, 현장 일지, RFI, 변경·청구, 컴플라이언스, 고객 보고, 공정 위험, 미수금)
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음. 요금제 이름 4개(starter < growth < pro < enterprise)와 기능별 최소 요금제만 있고 금액은 없음. 매뉴얼 8.1 "Plan prices and per-module entitlements are placeholders until pricing is final", 21장에서 "Plan prices and entitlements"를 상업 검토 항목으로 남김
+- 참고가만(판매 가격 아님)
+  - AI 토큰 단가 가정(`app/core/config.py`): large 100만 토큰당 입력 US$5 / 출력 US$25, default US$3 / US$15, small US$1 / US$5, 환율 US$1 = A$1.55
+  - 회사별 기본 월 AI 비용 상한 A$200(`BP_AI_DEFAULT_MONTHLY_CAP_CENTS=20000`)
+  - 업무 규칙 금액: 발주 승인 한도 A$20,000, 견적 기본 마크업 15%·예비비 5%·마진 하한 10%, 부동산 수수료 기본 2.0%, 교육 에이전트 수수료 15%, 헬스케어 치료 계획 평균 A$600, 금융 제안 금리 9.95%
+  - 예시·테스트 금액: A$600,000 계약, 예산 $750k, 데크 견적 A$15,000 등
+- 기능별 최소 요금제 분포(features.json): starter 122, growth 64, pro 69, enterprise 2(샌드박스 A10, 에이전트 빌더 T4). Starter는 에이전트가 Draft까지만
+- 숫자 소구점(문서 주장)
+  - 기능 257개, 모듈 24개, API 경로 296개, RLS 테이블 111개, 자동 테스트 154개 통과, 마이그레이션 0001~0007 업그레이드·다운그레이드·재업그레이드 확인
+  - 문의 응답 "within seconds", Speed-to-Lead 에이전트 목표 "60초 안에 답장", 음성 리셉션 "24/7"
+  - 데이터 저장 위치: Azure Australia East 고정(코드와 Bicep 모두 다른 지역 거부)
+  - 전부 개발 환경 기준 숫자. 실제 고객, 실제 응답 시간 측정 없음
+
+#### 규정/컴플라이언스 주장
+- 매뉴얼과 README가 **"엔지니어링 통제이지 법률·세무 자문 아님"**을 반복 명시하고, 21장에 출시 전 법률·세무·상업 검토 항목 12개를 정리: 스팸법·DNCR, 통화 시간과 2026~2027 공휴일, 개인정보(APP 8 해외 처리, 음성 접수의 건강·돌봄 정보), 주별 Security of Payment 기한과 크리스마스 제외, 표준 계약서 통지 기간, WHS(신고 대상 사고, SWMS 고위험 작업 범주, 자격증), 주별 주택 하자 보증 기간, 세금(BAS G1·1A·1B, TPAR, 분양 마진 방식 GST), 소비자법 광고 문구, 신용(금융 제안은 참고용), 엔지니어 자격 CPD 시간, 상업(AI 단가·환율, 요금제, **제품 이름 상표·도메인 확인**)
+- 인증(ISO, SOC 2 등) 주장 없음
+- 개인정보: 운영 환경에서 Anthropic(Claude) 공급자를 켜려면 `BP_AI_OFFSHORE_PROCESSING_DISCLOSED=true`가 필요하게 막아 둠(호주 개인정보 원칙 APP 8 해외 이전 고지 전제). 음성 접수는 동의 기록 전에는 개인정보 저장 안 함
+- 업종별 금지: 부동산 에이전트는 매수 제안을 수락하지 않음, 교육은 비자 결과 약속 금지, 헬스케어·요양은 임상 조언 금지와 Draft(사람 승인) 고정, 요양은 압박 문구("only one room left" 등) 차단
+- 표준 계약서(AS 4000, AS 2124, AS 4902, ABIC, HIA, Master Builders)는 라이선스 문서라 본문 미포함, 주요 조건과 조항 번호만 저장. 단가 라이브러리(Rawlinsons, Cordell)도 라이선스 필요
+- 분양 계약금은 BuildPulse가 보관하지 않고 신탁 계좌 파트너 영수증 번호만 기록
+- "NCC-style checks"(호주 건축 규정 비슷한 도면 점검)라는 표현: NCC 준수 주장으로 읽히지 않게 주의 필요
+
+#### 코드 실제 상태
+- 스택: Python 3.12, FastAPI, PostgreSQL 16(PostGIS, pgvector, pg_trgm), SQLAlchemy 2 async, Alembic, Docker Compose, Azure Bicep, GitHub Actions(CI·배포)
+- 테스트 개수: 단계별 직접 센 값 = Phase0 53, Phase1 94, v1.1 107, Phase2 122, Phase3 132, Phase4 142, Phase5 154. **각 단계 README·docs/PHASE*_TEST_RESULTS.md·매뉴얼 주장과 정확히 일치.** `@pytest.mark.parametrize` 없음(개수 늘어나지 않음). 파일별: test_01 6, 02 10, 03 9, 04 8, 05 4, 06 9, 07 7, 08 10, 09 11, 10 9, 11 11, 12 13, 13 15, 14 10, 15 10, 16 12. 테스트는 실제 PostgreSQL에 RLS를 걸고 도는 통합 테스트라고 문서가 주장. 실행은 안 함(규칙)이라 통과 여부는 문서 주장만 있음
+- 단계별 결과 문서에 "만들면서 찾고 고친 버그"를 정직하게 적음(예: 대금 청구 기한이 UTC 날짜 때문에 하루 일찍 계산되던 것, 샌드박스가 설계와 달리 메시지를 보내던 것)
+- **AI 모델은 실제로 호출된 적 없음.** 기본 공급자 `standin`은 작업마다 정규식·키워드 규칙으로 답을 만드는 결정론적 가짜. Anthropic 공급자 코드는 있지만 테스트는 요청 형식만 확인(네트워크 없이). 일부 업종 팩의 음성 접수 필드 추출은 공급자와 무관하게 정규식 함수를 직접 씀(예: construction 팩이 standin의 `extract_enquiry` 호출)
+- 임베딩: 오프라인 해싱 임베더(1,024차원). 검색 구조는 진짜지만 의미 검색 품질은 없음
+- **외부 연동 전부 stand-in**(매뉴얼 20장 표): 문자·WhatsApp·음성·통화, 이메일, DNCR, ABR·면허 등록부·주소, SNS 4개와 광고, 구글 비즈니스 프로필, 개발 승인·입찰 피드, 기상청 날씨, 항공 사진·부동산 데이터, 결제·회계 원장·금융, 신탁 계좌, Procore 등 건설 플랫폼, 캘린더·스토리지, 릴스 렌더링. 발송은 기록만 하고 아무것도 보내지 않음
+- 실제로 동작하는 로직으로 보이는 것: RLS 격리, 수정 불가 감사 로그(DB 트리거), 기능 토글 판정, 법규 검사 규칙(시간·동의·문구), 자율 수준 계산, 견적 평준화 계산, 대금 청구 영업일 계산, 크리티컬 패스, 지오펜스 거리, BAS·TPAR 집계, ABN 체크섬, 로지스틱 회귀(데이터가 쌓이면)
+- 인증: Microsoft Entra ID 토큰 검증 코드는 있지만 실제 테넌트로 시험한 적 없음(README·매뉴얼 명시). 개발 토큰은 운영에서 거부
+- 배포: Bicep 템플릿은 실제 Azure 구독에서 검증 안 됨(매뉴얼 18.5 명시). Redis는 Bicep에만 있고 코드에서 안 씀. 라이브 배포 0, 실제 고객 0
+- UI: 없음. 공개 페이지는 JSON, 랜딩 페이지만 스타일 없는 HTML 문자열
+- 판정: **코드 일부 동작** (테스트 154개 존재, 단계별 개수 문서와 정확히 일치. 데이터 격리·규칙·계산 로직은 실코드. 그러나 AI는 가짜 모델, 외부 연동 전부 stand-in, UI 0, 배포 검증 0, 실제 고객 0)
+
+#### 디자인 시각 자료
+- **없음.** zip 12개 안에 이미지(png, jpg, svg), CSS, HTML 템플릿, 프런트엔드 코드(tsx, jsx, vue), 로고, Figma 링크, 영상 모두 없음(`find`로 확인). 매뉴얼도 텍스트와 curl 예시뿐
+- 화면에 가장 가까운 것: `app/services/marketing.py`의 `render_page()`가 만드는 랜딩 페이지(`/p/{slug}`). 제목, 텍스트 섹션, 이미지 갤러리, 문의 폼, 면허 번호 푸터를 CSS 없는 순수 HTML 문자열로 출력. 실행하면 볼 수 있는 화면이지만 디자인 요소 없음
+- 매뉴얼 2장의 시스템 구성도(텍스트 상자 그림, Front Door → API·Worker → PostgreSQL)는 아키텍처 그림이지 제품 화면이 아님
+- 사이트용 그래픽은 근거 화면 없이 새로 그려야 함
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 최종 README 머리말이 갱신 안 됨: 제목은 "all phases (0-5) complete"인데 첫 문단은 "This release contains Phase 0 and Phase 1", "253 features"(실제 257), "How it fits together" 코드 구조와 "API (Phases 0-1)" 표, 마이그레이션 "0001_foundations"만 적힌 부분도 Phase 0~1 시절 그대로. Status 문장도 같은 말이 두 번 붙어 있음("against PostgreSQL 16 ... against a real PostgreSQL 16")
+- README Status가 154개 테스트 근거로 `docs/PHASE1_TEST_RESULTS.md`를 가리킴(실제 154개 결과는 PHASE5 문서). Phase2~4 README도 같은 링크 그대로
+- 에이전트 템플릿 수: README "24개(12 lead-gen, 10 operational, 2 foundation)" vs 코드 26개(문자·웹챗, 협상 에이전트 추가분이 반영 안 됨)
+- 단계별 기능 수: 매뉴얼 표는 Phase0 18개, Phase5 35개 출시. features.json의 `phase` 필드는 Phase0 27개, Phase5 26개. 매뉴얼 설명대로 Phase0 카탈로그 일부를 Phase5에 출시한 것이라 합계 257은 맞지만 숫자가 두 벌로 보임
+- README "KinderPulse와 같은 패밀리"라고 하지만 업종 팩은 건설·부동산·교육·헬스케어·요양 5개뿐, 어린이집(KinderPulse) 팩 없음. 헬스케어와 요양이 둘 다 "CarePulse pack"으로 묶임
+- 근거 문서 "Concept Document", "System Architecture Document"가 폴더에 없음. features.json의 `sources` 코드(HS, ST, PC, SF, AF, JB, BT, UN, DV, HP, JN, KN, BX, SP, NEW, ALL)는 경쟁 제품 출처로 보이지만 설명이 어디에도 없음(확인 안 함)
+- 날짜: PHASE1 결과 문서 날짜 "29 November 2026"이 zip 저장 시각(11/28)보다 뒤. 테스트 시계는 2026-12-01로 고정. 사소함
+- 매뉴얼 주장 "AI voice receptionist", "Speed-to-Lead within seconds", "answers calls 24/7": 실제 전화망·음성 인식 없음(텍스트로 받은 통화 턴만 처리). 문서 스스로 stand-in이라고 밝힘
+- "AI-first"라는 소개와 달리 AI 결과는 전부 규칙 기반 가짜 모델 위에서만 시험됨. 매뉴얼 1장의 "BuildPulse is complete as an API"는 연동·AI가 stand-in이라는 20장 내용과 함께 읽어야 함
+- 제품 이름 "BuildPulse": 매뉴얼 21장이 상표·도메인 확인을 직접 미해결로 남김. 우리 팀 제품 Pulse와 "Pulse" 이름이 겹침(아래 겹침 참고)
+
+#### 업종
+- 1차: 건설·엔지니어링(주거 빌더, 전문 시공, 상업 원도급, 엔지니어링 컨설팅, 개발사). 호주 전용(ABN, GST, BAS, 주별 법, Australia East)
+- 설정 팩으로 부동산, 교육(유학생 모집), 헬스케어(클리닉), 요양
+- 결론: 허브 8개 산업 어디에도 딱 맞지 않음. **새 산업 "Construction"(또는 "Construction and Trades") 추가**가 가장 정확. 대안은 Real Estate에 넣는 것이지만 제품의 중심(입찰, 견적, 현장, 안전, 대금 청구)은 부동산이 아니라 시공업
+
+#### 겹침
+- **Pulse(우리 제품, AI 소셜미디어):** 이름 끝 "Pulse"가 같음. BuildPulse, CarePulse, EduPulse, EstatePulse, KinderPulse, RetailPulse, HospitalityPulse가 한 패밀리로 보이는데, 허브에서 "Pulse"는 이미 실제 운영 중인 소셜미디어 제품 이름. 기능도 일부 겹침: BuildPulse 모듈 E(현장 사진으로 네트워크별 게시물 작성, 릴스, 승인, 콘텐츠 캘린더, 페이스북·인스타그램·틱톡·링크드인 게시)는 Pulse의 핵심과 같은 영역. 고객이 "BuildPulse = Pulse의 건설판"으로 오해할 수 있음
+- **같은 "~Pulse" CRM 폴더들(CRM_CarePulse, CRM_EduPulse, CRM_EstatePulse, CRM_kinderpulse, CRM_RetailPulse, Hospitalitypulse, CRM_Hospitalitypulse 2):** BuildPulse 코드 안에 EstatePulse·EduPulse·CarePulse "팩"이 이미 들어 있음(부동산, 교육, 헬스케어·요양 설정). 각 폴더는 자기 Phase zip을 따로 가진 별도 코드베이스로 보이며, BuildPulse 팩과 같은 코드인지는 확인 안 함. 업종 CRM 7개를 한 "AI CRM" 패밀리로 묶을지 결정 필요
+- BlueGen: 둘 다 리드 수집·정리, 동의 검사 후 발송, 사람 승인. BuildPulse의 리드 생성 에이전트(D)와 캠페인(F)이 BlueGen의 리드 운영과 겹침
+- Crew OS: AI 에이전트 자율 수준(Suggest/Draft/Act vs Suggest only/Act and report/Full auto), 승인함, 전체 정지, 감사 로그 개념이 거의 같음. BuildPulse 에이전트 빌더(T4)는 Crew OS의 "역할 만들기"와 비슷
+- Watchdog: AI 행동 감독(킬 스위치, 승인, 해시·수정 불가 감사 로그). BuildPulse 안에 자체 감독 장치가 있어 개념이 겹침
+- Plotara: 둘 다 부동산 데이터·시공 견적. BuildPulse 개발사 모듈(W: 부지 검토, 타당성, 분양 로트)과 부동산 팩이 Plotara의 부동산 정보·시공 견적 마켓과 일부 겹침
+- SMS, Course Design: BuildPulse 교육 팩(유학생 국적·비자·영어 점수, 장학금, CoE 단계)이 SMS의 문의·입학 흐름과 겹침
+- AI Human Rights Stack: BuildPulse 요양 팩(입소 문의, RAD/DAP 결제 선택)과 같은 업종이지만 기능은 다름(이쪽은 영업, 저쪽은 돌봄 AI 안전)
+- HR Module: 근태(지오펜스), 급여 CSV, 입사 교육·자격증 확인이 일부 겹침
+- Aegis: 건설 현장 경비 대상이 겹칠 수 있음(기능은 다름)
+- Reception 24:7: BuildPulse의 AI 음성 리셉션·부재중 전화 문자 회신과 이름상 겹칠 수 있음(확인 안 함)
+- ClinicOS: BuildPulse 헬스케어 팩(클리닉 예약·노쇼 예측)과 이름상 겹칠 수 있음(확인 안 함)
+- SoloPilot, Picker, Iceman: 이름만으로는 판단 불가(확인 안 함)
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: BuildPulse (이름 확정 전이면 "Pulse"와의 관계 정리 필요)
+- short-name chip: BuildPulse
+- summary: An AI-first CRM for builders, trades and engineering firms.
+- desc: BuildPulse answers new enquiries, books site visits, helps with tenders and estimates, and keeps projects, safety records and claims in one place, with every message checked against Australian rules before it goes out.
+- highlights
+  - [Every enquiry answered, "New enquiries get a reply and a choice of site-visit times, within your permitted hours.", message-square]
+  - [Tenders to handover, "Read tenders, level subcontractor quotes, draft estimates and track claims in one system.", clipboard-list]
+  - [Checked before it is sent, "Consent, Do Not Call, calling hours and claims are checked on every message.", shield-check]
+
+##### Tool page
+- hero desc: Builders lose work when enquiries wait and paperwork piles up. BuildPulse replies to new leads, books site visits, drafts estimates and claims, and keeps site records in order. Your team approves anything that matters.
+- journey: flow (리드 → 수주 → 시공 → 정산)
+  1. Enquiry · "A reply and site-visit times, sent within your permitted hours."
+  2. Quote · "Estimate drafted from the plans, checked against your margin floor."
+  3. Contract · "Clauses reviewed and claim deadlines worked out for your state."
+  4. On site · "Programme, voice diary, safety records and timesheets."
+  5. Paid · "Invoices, collections and reports for your accountant."
+- features
+  1. Front door for every enquiry · "Forms, texts, emails and marketplace leads land in one inbox and get a reply fast." · Site-visit times that allow for travel · Replies held until permitted hours · Hand over to a person any time · 시각: 문자 대화 + 방문 시간 3개 카드
+  2. Tenders and estimates · "Read tender documents, compare subcontractor quotes and draft a first estimate." · Risky clauses flagged · Quotes compared like for like · Low margins need a manager · 시각: 입찰 비교 표(최저가, 범위 누락 표시)
+  3. Contracts and claims · "Keep variations, retentions and notices on time." · Claim dates in business days for your state · Notice deadlines from the contract · Variations signed by the client online · 시각: 대금 청구 타임라인 + 기한 배지
+  4. Site, safety and money · "Daily records and job costs without the spreadsheet." · Voice site diary · Safety documents signed before work · Job costs against budget · 시각: 현장 일지 카드 + 원가 막대
+- ai cards
+  - [mic, "Site diary", "Turns a voice note into a daily log with weather, labour and deliveries."]
+  - [file-text, "RFIs", "Drafts a question to the designer, citing the project's own documents."]
+  - [calculator, "Estimates", "Builds a first estimate from the room schedule on the plans."]
+  - [send, "Follow-ups", "Drafts reminders for quotes and overdue invoices for you to approve."]
+- extra (대상 카드)
+  - [Residential builders, "From first enquiry to handover, with clients kept up to date.", 사진: 주택 현장의 빌더]
+  - [Trades and subcontractors, "Answer jobs fast and keep licences and insurance current.", 사진: 전기·배관 기사]
+  - [Commercial contractors, "Tenders, subcontractor bids, claims and site records in one place.", 사진: 상업 현장]
+- FAQ
+  - Q: Does BuildPulse send messages on its own? A: Only within the limits you set. Agents can suggest, draft for approval or act, and every message is checked for consent and permitted hours first.
+  - Q: Is it built for Australia? A: Yes. It uses ABNs, GST and state rules for payment claims, and data is designed to stay in Australia.
+  - Q: Does it replace legal or tax advice? A: No. Deadlines and reports are worked out for you, but your lawyer or accountant should confirm them.
+  - Q: How can I try BuildPulse? A: Request a demo and the Formee team will walk you through it.
+- 빼야 할 주장: "257 features"·"296 API paths"를 고객 소구점으로 쓰는 것, "AI voice receptionist answers 24/7"(전화망 없음), "replies within seconds/60 seconds"(실측 없음), "compliant with the Spam Act / Security of Payment / WHS"(엔지니어링 통제일 뿐, 법률 검토 전), "NCC checks", 연동 이름(Procore, Xero, MYOB, Meta 등)을 연결된 것처럼 쓰는 것, "complete"·"ready to use"(UI 없음), 화면 캡처처럼 보이는 그래픽을 실제 제품 화면으로 표기하는 것
+- 필요 아이콘(lucide): hard-hat 또는 construction(새 산업 아이콘), message-square, clipboard-list, shield-check, mic, file-text, calculator, send
+
+#### CEO에게 확인할 것
+- 제품 이름: "BuildPulse" 등 "~Pulse" 이름을 쓰면 우리 소셜미디어 제품 Pulse와 헷갈림. Pulse 브랜드 아래 패밀리로 갈지, 이름을 바꿀지 (매뉴얼도 상표·도메인 확인을 미해결로 남김)
+- 허브 산업: 새 산업 "Construction"을 만들지, Real Estate에 넣을지. "~Pulse" CRM 7개를 한 묶음(AI CRM)으로 보여줄지
+- UI 계획: API만 있고 화면이 없음. 직원 화면·모바일 앱을 누가 언제 만드는지, 그 전까지 허브에 올릴지
+- 가격: 요금제 4단계(starter, growth, pro, enterprise)만 있고 금액 없음. 허브 공통 US$29/79/199를 쓸지, 별도 가격(또는 상담)인지
+- 업종 팩과 다른 Pulse 폴더 관계: BuildPulse 안의 EstatePulse·EduPulse·CarePulse 팩이 각 폴더 제품과 같은 코드인지, 공통 코어인지
+- 실제 고객·파일럿 건설사가 있는지, AI 공급자(Claude)와 해외 처리 고지 결정
+
+#### 가장 큰 리스크
+- "AI-first CRM, 257개 기능 완료"라는 문서 표현이 완성 제품처럼 읽히지만, 실제로는 화면 0, AI는 규칙 기반 가짜 모델, 문자·전화·SNS·결제·회계 연동 전부 stand-in, 배포·고객 검증 0인 백엔드 API임. 여기에 건설 대금·안전·세금처럼 법적 책임이 큰 기능을 담고 있어 "준수"처럼 보이면 위험하고, "~Pulse" 이름이 실제 운영 중인 우리 제품 Pulse와 겹쳐 브랜드 혼선까지 생김
+
+### 2-18. CarePulse (CRM_CarePulse)
+
+#### 읽은 파일
+- 경로: `Others_261204/CRM_CarePulse/` (작업 사본에서 읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
+- 문서
+  - `CarePulse_Installation_Guide.md` (5 KB, 2026-11-28 "Last updated 28 Nov 2026", 짧은 버전)
+  - `CarePulse_Installation_Guide_Claude.md` (17 KB, 긴 버전: 환경 변수 표, 트러블슈팅 표, 운영 전 체크리스트)
+  - `docs/CarePulse_Phase0~4_test_results.md` 5개 + `docs/CarePulse_Phase2~4_test_results.md.docx` 3개
+    - md 5개는 각 zip 안 `test-results/ACCEPTANCE.md`와 **바이트 단위로 같음** (`cmp` 확인, Phase 0은 v2 zip 기준)
+    - docx 3개는 같은 md를 Word로 옮긴 것 (텍스트 동일). Phase3 docx가 226 KB로 큰 이유는 RobotoMono 글꼴 4개 내장 때문이고 이미지는 없음 (`unzip -l` 확인)
+  - `Archive/`: 비어 있음 (확인)
+- 코드 zip 6개 (각각 따로 풀어서 읽음, 모두 최상위 `carepulse/` 폴더 하나)
+  - Phase0_Foundations: 63 files · Phase0_Foundations_v2: 67 · Phase1_Core_CRM: 117 · Phase2_Growth_AI: 144 · Phase3_Revenue_Journeys: 157 · Phase4_Advanced_ISO: 175
+  - **zip끼리 관계 (diff -rq 확인): 누적 스냅샷.** 각 단계 zip은 앞 단계의 모든 파일을 담고 파일을 추가·수정만 함. 앞 단계에만 있고 뒤 단계에 없는 파일은 0개 ("Only in <이전 단계>" 줄 없음). 그래서 **Phase4 zip 하나가 전체** (설치 가이드 두 개 모두 같은 설명, 사실과 일치)
+  - Phase0 vs Phase0_v2 차이 (전부 확인): v2에 `test-results/`(ACCEPTANCE.md, TEST_RESULTS.txt, junit.xml)와 `scripts/run_tests.sh` 추가, README에 "Test results" 5줄 추가, `p_admin/setup.py`에 `iter_api_routes`(새 FastAPI의 중첩 라우트를 찾는 수정) 추가, `tests/conftest.py`가 `CP_TEST_DB` 환경 변수를 읽게 수정, `test_p0_features.py`에 assert 1줄 추가. 테스트 함수 수는 둘 다 18개로 같음. 원본 Phase0 zip에는 테스트 결과 파일이 없음
+  - 단계별 추가 내용: Phase1 = 리드·문의함·AI 컨시어지·예약·폼·캠페인·요양 입소·치과 팩 모듈 / Phase2 = MCP 서버, 리드젠 에이전트 팀, 소셜, 음성, 추천(referral)·FHIR/HL7, 평판, 케어 여정, 코파일럿 / Phase3 = 결제·자격 확인 어댑터, 수익(f_revenue), 병원 팩, 예측, 포털, 마이그레이션 `0003_phase3` / Phase4 = `app/compliance`(ISO 27001), `q_advanced`(트리아지, 사전 승인, 원격 모니터링, 스크라이브, 에이전트 빌더), `docs/iso27001/` 8개 문서
+- 정독: README.md(Phase4 최종), .env.example, pyproject.toml, docker-compose.yml 일부, app/main.py, core/feature_catalogue.py(141개 전체), core/config.py 일부, adapters 전부(register 목록, stand-in/live 구분), agents/llm.py 앞부분, agents/leadgen.py 앞부분, i_social·h_marketing의 HTML 응답, l_aged_care 가격 부분, compliance/iso27001.py 구조, docs/iso27001/01, test-results 3종(5개 단계 모두), tests 전부(함수 개수, parametrize 위치)
+- 규모: Phase4 기준 앱 파이썬 약 15,400줄 + 테스트 약 2,240줄 + ISO 문서 267줄. 라우트 데코레이터 약 260개, 모듈 폴더 18개(a_people ~ q_advanced, portal)
+
+#### 무엇인지
+- **호주 의료·요양 기관용 "AI 우선, 소셜 우선" CRM 백엔드.** README 제목 그대로 "AI-first, social-first healthcare CRM". FastAPI 모듈형 모놀리스(Python 3.12, PostgreSQL 16 + pgvector, Azure Australia East 전제).
+- 하나의 코드로 병원, 요양원(aged care), 치과, GP·전문의, allied health·NDIS, 영상·병리, 미용(cosmetic) 시술을 모두 다룸. **141개 기능(모듈 A~P 16개)이 전부 조직·지점(site) 단위로 켜고 끄는 스위치**이고, 업종별 프리셋(dental, aged care 등)이 기본 조합을 켬.
+- 핵심 흐름: 웹 폼·SNS 리드 광고·전화·문자로 문의가 들어오면 AI 컨시어지가 2분 안에 답하고 빈 예약 슬롯을 제시해 예약까지 → 리마인더, 서류(intake form), 결제·보험 자격 확인 → 리콜·후속 여정 → 리뷰·설문. 그 위에 빈 슬롯·빈 병상을 보고 광고를 켜는 "리드젠 에이전트 팀", Instagram·Facebook·TikTok·LinkedIn 게시 스튜디오, AI 음성 전화.
+- 모든 발신(문자, 이메일, 게시물, 광고, 리뷰 답글)은 하나의 outbox를 통과하고, "compliance guardian"이 동의(consent)·Spam Act·Ahpra 광고 규정·환자 여부 노출 금지 등을 보내기 직전에 다시 검사함.
+- 용어 설명
+  - RLS(row-level security): 데이터베이스가 행 단위로 "다른 기관 데이터는 안 보이게" 막는 기능. 이 제품의 테넌트 경계.
+  - Ahpra: 호주 보건의료인 규제기관. 의료 광고에서 환자 후기(testimonial), 과장 효능 주장이 금지됨.
+  - MPIR: 요양원 입소 보증금(RAD) 대신 내는 일일 이자(DAP)를 계산하는 정부 고시 최대 이율.
+  - MCP: AI 에이전트가 도구를 호출하는 표준 인터페이스. `POST /mcp`로 같은 권한·스위치·감사 규칙 아래 도구 제공.
+  - Stand-in: 실제 외부 서비스 대신 들어 있는 가짜(모의) 구현.
+
+#### 누구를 위한 것인지
+- 호주의 의료·요양 사업자: 다지점 의료 그룹, 사립 병원·데이 서저리, 요양원, 치과, GP·전문의 클리닉, allied health·NDIS 제공자, 영상·병리, 미용 클리닉 (README, 프리셋 목록)
+- 사용자: 원장·오너(owner 토큰), 접수·입소 담당, 마케팅 담당, 리에종·입소 담당 모바일(B10), 임상의(추천 긴급도 확인), 플랫폼 관리자. 환자·가족은 포털(A8)과 공개 폼·채팅으로 접촉
+- 외부 판매 SaaS 전제 (ISO 문서 scope: "CarePulse healthcare CRM software-as-a-service", 고객 = providers, 가용성 99.9% 요구사항 표기). 실제 고객은 없음
+- 예시 조직은 전부 가상 ("Harbour Health", Harbour Dental, Harbour Aged Care)
+
+#### 핵심 특징
+- 기능 스위치 141개: 끄면 해당 API가 404가 되고, 기능 목록과 AI 에이전트 도구 목록에서도 사라지고, 예약 작업도 건너뜀(4곳 동시 적용). 컴플라이언스 핵심 7개(A4 동의 원장, H8 광고 가드레일, H9 Spam Act 수신거부, O4 승인 대기열, O7 임상 조언 차단, P2 불변 감사 로그, P3 호주 데이터 보관)는 끌 수 없음
+- 발신 경로 하나 + 이중 검사: 보낼 때와 실제 전송 직전 두 번 동의 검사 → 동의 철회가 즉시 반영
+- 응급 문구 감지: "가슴이 조인다" 같은 문구를 받으면 000(호주 응급번호)·Lifeline 안내, 긴급 작업, 사람에게 인계
+- 감사 로그 해시 체인 + 앱 DB 권한에서 감사·동의·결정 테이블 수정·삭제 불가
+- 자율 수준 상한 고정: 새 광고 예산, 새 크리에이티브 게시는 사람 승인 1회(L1), 승인된 템플릿과 승인된 예산 안 이동은 자동(L2). 기본 프로필 `max_automation`(상한까지 자동)
+- 광고비 상한 보장: 플랫폼의 최대 초과 집행(Meta 1.75배 등, "verify" 표기)을 가정해 일일 예산을 정해 총액이 승인 상한을 넘지 않게
+
+#### 주요 기능
+(Phase는 개발 단계이지 제품 모듈이 아님. 아래는 기능 카탈로그 A~P 기준 묶음)
+- 환자·입소자 360 (A1~A9): 통합 프로필·타임라인, 가족·보호자·대리인, 중복 병합, 동의 원장, 통역·문화 필드, 서류 보관함(Medicare·DVA·보험 카드는 암호화), 포털, 상담 전 AI 요약
+- 리드·문의 (B1~B10): 웹 폼, 서비스별 파이프라인, 점수, 자동 배정·SLA, 2분 내 자동 응답, 육성 시퀀스, 견적·치료계획 후속, 모바일
+- AI 리드 생성 (C1~C10): 빈 슬롯·병상 기반 캠페인 계획 에이전트, 용량 연동 광고 on/off, 소셜 리스닝, Meta·TikTok·LinkedIn 리드 광고 수집, GP 등 추천인 발굴, 예약당 비용
+- 옴니채널 (D1~D10): 통합 문의함(SMS, 이메일, 웹챗, WhatsApp, DM), AI 음성·문자 에이전트, 통화 녹음·전사, 실시간 상담 보조, 간호사 트리아지 파트너 인계, 다국어, 부재중 전화 문자 회신
+- 예약·용량 (E1~E9): PMS 연동 셀프 예약, 규칙 기반 예약 검사(추천서, 사전 승인, 영상), 리마인더, 대기자 채우기, 노쇼 예측, 투어, 병상·의자 용량, 그룹 세션, 원격진료 링크
+- 접수·자격·결제 (F1~F8): 디지털 서류·전자서명, AI 문서 추출, Medicare·DVA·사보험·NDIS 자격 확인, 비용 견적 + 정보 제공 동의, 결제·분납·text-to-pay, 입원 전 절차, 사전 승인
+- 추천·의료인 관계 (G1~G8), 마케팅 자동화 (H1~H9), 소셜 스튜디오 (I1~I11), 평판 (J1~J6: 리뷰 요청, "환자임을 확인하지 않는" AI 리뷰 답글, NPS·PREM·PROM, 불만 관리, 리스팅)
+- 케어 여정 (K1~K8): 퇴원 후 후속, 케어 갭, 리콜, 원격 모니터링, 처방 반복 요청, 교육 자료, 재입원 위험(LACE 지수)
+- 요양 (L1~L9): 입소 파이프라인, 방 가용성·가격 표시, 가족 여정, My Aged Care·Support at Home 안내, 단기 보호(respite), 입소율 예측
+- 업종 팩 (M1~M8): 병원, 치과, GP(MyMedicare), allied·NDIS, 영상·병리, 미용
+- 분석 (N1~N8), AI 플랫폼 (O1~O8: 로코드 에이전트 빌더, 사전 구축 에이전트, 코파일럿, 승인 대기열, MCP, 스크라이브 인계), 보안·관리 (P1~P10: 권한, 감사, 호주 보관, ISO 27001, FHIR/HL7, PMS 마켓플레이스, REST·웹훅, 멀티 사이트, SSO·MFA, 설정 마법사)
+- PMS 연동 이름 13개(Core Practice, Dental4Windows, Praktika, Exact, Best Practice, MedicalDirector, Halaxy, Nookal, Splose, Zanda, Cliniko, 요양 RMS, stand-in): **전부 stand-in 클래스 상속**. Cliniko만 자격증명이 있으면 실제 API를 부르는 코드가 있음(테스트 안 됨)
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음 (CarePulse 판매 가격·요금제·구독 플랜 정의 없음. 설치 가이드 2개, 테스트 결과 md·docx, 6개 zip의 코드·README·.env·테스트·ISO 문서까지 grep 후 하나씩 확인)
+- 참고가만 (판매 가격 아님)
+  - `app/adapters/eligibility.py` SANDBOX_SCHEDULE: 샌드박스용 "illustrative" 진료비표 A$ (전문의 초진 180, 무릎 관절 2,400, 치과 임플란트 3,900, 병원 1박 950 등) + 사보험 보장률(top 75%, mid 55%, basic 30%). 코드 스스로 "MBS·보험사 현행 표로 교체" 표기
+  - `app/agents/leadgen.py` PRIORS: 업종별 예약당 광고비 사전값 A$ (치과 Meta 90, 요양 Meta 450, 병원 LinkedIn 600 등). 학습된 값으로 대체 예정
+  - 테스트 데이터: 치과 신환 검진 $199(`tests/conftest.py`), 광고 상한 시뮬레이션 A$150~5,000(Phase2 테스트)
+  - 요양 MPIR 7.61%: placeholder(현행 고시 이율로 바꾸라고 README·가이드 둘 다 명시)
+  - Stripe 관련 코드는 고객 병원이 환자에게 받는 결제(text-to-pay, Checkout Session)용이지 CarePulse 구독 결제가 아님
+- 문서의 숫자 (전부 테스트·시뮬레이션 수치, 실측 아님)
+  - 141개 기능 141개 구현 (카탈로그 단계별 45 / 56 / 32 / 8 = 141, 코드에서 셈. 일치)
+  - 테스트 319개 통과 (아래 "코드 실제 상태" 참고)
+  - 웹 폼 문의 → 예약까지 2분 미만 (테스트 내 stand-in PMS)
+  - 응급 문구 32/32 감지, 일반 문장 10/10 미감지
+  - 후기·효능 문구 30개 × 4개 채널 = 120/120 차단, 건강 상태 타기팅 25/25 차단, 환자 확인 답글 20/20 차단
+  - 예측 오차 주간 MAPE 15% 이내 5/5 (합성 데이터, 15%는 기본값이지 합의된 수치 아님. 문서가 스스로 경고)
+  - ISO 27001 Annex A 93개 통제 SoA 작성, Stage 1 체크리스트 22개 항목
+  - ISO 문서의 가용성 99.9%는 "고객 요구사항" 표기이지 실측 아님
+
+#### 규정/컴플라이언스 주장
+- 코드·문서에 등장하는 법·규정: Privacy Act 1988(건강정보 = 민감정보), Notifiable Data Breaches, "2026-12-10부터 자동화된 결정 투명성 의무"(ISO 문서 01), Ahpra 광고 규정(후기·효능·유인), Spam Act 2003(발신자 표시·수신거부 자동 추가), Do Not Call Register, Aged Care Act 2024, Support at Home, 플랫폼 정책(건강 상태 타기팅 금지, TikTok 18세 미만 타기팅 금지)
+- **ISO 27001: 인증 주장 아님.** "Stage 1 readiness"(심사 준비 문서·체크) 수준. 6개 항목(5.1~5.3 리더십·정책 승인, 7.1~7.3 역량 기록, 9.2 내부 심사, 9.3 경영 검토)이 코드에서도 "drafted - awaiting sign-off". 문서가 "인증은 공인 심사기관만 부여"라고 명시. 기능 카탈로그 P4 이름은 "Certifications (ISO 27001, SOC 2, HITRUST)"인데 구현은 ISO 27001 준비 체크만(SOC 2, HITRUST 없음)
+- 호주 데이터 보관: `CP_DATA_REGION`이 australiaeast/southeast가 아니면 prod에서 기동 거부(코드 규칙). 실제 Azure 배포는 없음
+- 의료 안전: "CarePulse는 직접 트리아지하지 않는다", 임상 질문은 동의 후 면허 있는 간호사 트리아지 파트너에 최소 8개 필드만 전달(파트너는 stand-in, 계약 없음). AI 답변에 임상 조언 금지 규칙
+- 개인정보: Medicare·DVA·IHI 번호 필드 암호화(KEK), 민감 조회 감사·마스킹, 광고 플랫폼으로 PHI 유출 차단 규칙
+- AI 공급자: Anthropic 사용 시 "호주 처리·학습 미사용 조건 먼저 확인"이라고 가이드가 경고 (확인 안 된 상태)
+
+#### 코드 실제 상태
+- 스택: Python 3.12, FastAPI, SQLAlchemy async + asyncpg, Alembic(마이그레이션 2개: 0000, 0003), PostgreSQL 16(pgvector, pg_trgm, pgcrypto, citext), python-jose, cryptography. Docker/compose 파일 있음. 프론트엔드 없음(API 전용)
+- **테스트 개수 (직접 셈) vs 문서 주장**
+  - 함수(`def test_` / `async def test_`) 개수: Phase0 18, Phase0_v2 18, Phase1 45, Phase2 72, Phase3 87, Phase4 98
+  - 문서 주장(통과 수): Phase0 18, Phase1 85, Phase2 278, Phase3 300, Phase4 319
+  - 차이는 `@pytest.mark.parametrize` 때문. Phase4 기준 parametrize 함수 10개가 231개 케이스로 늘어남: 후기 차단 30×4 = 120, 응급 문구 32, 건강 타기팅 25, 환자 확인 답글 20, 일반 문장 10, compliant 5, LACE 5, 트리아지 5, 예측 5, Medicare 체크섬 4. 98 - 10 + 231 = **319, 문서와 정확히 일치.** 단계별로도 18 / 85 / 278 / 300 / 319 모두 계산이 맞음
+  - 문서 Phase0 파일별 개수(5/4/4/5), Phase2 "Feature tests (19)"(test_p2_features.py 19개)도 일치
+  - 각 zip의 `TEST_RESULTS.txt` PASSED 줄 수 = junit `tests=` 값 = 문서 숫자 (18/85/278/300/319, FAILED 0). 로그의 테스트 이름 집합과 코드의 함수 이름 집합이 Phase4에서 완전히 같음
+  - 다만 실행 기록은 AI 빌드 환경(hostname "vm", 경로 `/tmp/cpbuild_7f3a`)에서 2026-11-28 06:57~08:14 UTC에 돈 것. 우리가 재현한 적 없음(규칙상 실행 안 함). 테스트는 진짜 PostgreSQL에 붙어야 돌아감
+- **실제로 동작하는 로직(코드상)**: 테넌트 RLS, 감사 해시 체인, 동의 원장과 발신 직전 재검사, 기능 스위치(라우트·도구·작업 차단), guardian 규칙(정규식·규칙 기반), 응급 문구 감지(정규식), 광고비 상한 계산, 결제·자격 확인 샌드박스 흐름, Medicare 체크섬, 예측 모델 선택(Holt-Winters, seasonal naive 등), LACE 지수, ISO 체크리스트 자동 점검, PostgreSQL 기반 작업 큐
+- **가짜(stand-in)인 것**
+  - AI 모델: 기본 `CP_LLM_PROVIDER=standin` = "standin-rules-v1" 정규식·규칙 기반 결정론적 응답. Anthropic 호출 코드는 있으나 `pragma: no cover`(테스트 안 됨)
+  - 외부 연동: SMS(Twilio)·WhatsApp Cloud·이메일(Postmark)·Meta·LinkedIn은 실제 호출 코드가 있지만 테스트는 stand-in으로만. TikTok·PMS 12개·트리아지 파트너·문서 추출·eligibility는 stand-in/샌드박스뿐. Azure Blob, Azure Document Intelligence, Tyro Health는 `NotImplementedError`. live Stripe는 "written but untested"(README)
+  - Redis: compose에서 띄우지만 코드는 연결하지 않음(주석뿐. 긴 설치 가이드가 맞게 지적)
+  - 문서 저장소: `/tmp/carepulse-blobs` 로컬 폴더
+  - "pilot data": 테스트 안에서 만든 합성 시계열
+- 배포·고객: 실제 배포 0, 실제 고객·파일럿 데이터 0, 플랫폼 API 승인(Meta, TikTok, LinkedIn, PRODA, HICAPS 등) 0. README "Items still to verify" 목록이 그대로 남아 있음
+- 판정: **코드 일부 동작** (테스트 319개, 문서 숫자와 정확히 일치하며 parametrize로 늘어난 것. 핵심 보안·동의·스위치·규칙 로직은 실코드. AI와 모든 외부 연동은 stand-in, UI 없음, 실고객·배포 검증 0)
+
+#### 디자인 시각 자료
+- **없음 (이미지·목업·로고·Figma 링크·프론트엔드 코드 모두 없음).** 폴더 전체와 6개 zip에서 png/jpg/svg/html/css/tsx/jsx/pdf 0개. docx 3개도 이미지 없음(Phase3 docx는 글꼴만 내장)
+- 실행하면 볼 수 있는 화면(코드만 확인, 실행 안 함)
+  - `http://localhost:8000/docs`: FastAPI 자동 생성 Swagger API 문서 (제목 "CarePulse Healthcare CRM API", v1.0.0)
+  - `/p/{slug}` 공개 랜딩 페이지: `app/modules/i_social/router.py`에 HTML 문자열로 박힌 최소 페이지 (system-ui 글꼴, 640px 폭, 제목·본문·이름/휴대폰/이메일 입력·개인정보 동의·마케팅 동의 체크·"Request a booking" 버튼·"응급이면 000" 문구). 디자인 시스템 없음
+  - `/u/{id}` 수신거부 페이지: `app/modules/h_marketing/router.py`의 sans-serif 한 줄짜리 HTML 폼
+- 로고, 색, 폰트, 컴포넌트 라이브러리 없음. 사이트에 쓸 시각 자료는 새로 만들어야 함
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 설치 가이드 두 개가 서로 다름
+  - zip 이름: 짧은 가이드는 실제 이름(`CarePulse_Phase4_Advanced_ISO.zip`), 긴 가이드(_Claude)는 `carepulse_phase0~4.zip`(소문자, 실제 파일명과 다름)
+  - 위치: 짧은 가이드 "Drive (healthcare > code)", 긴 가이드 "Education/healthcare/code", 문서 파일명도 소문자 `carepulse_phase0_test_results.md`라고 적음 (실제는 `CarePulse_...`)
+  - 설치 명령: README와 짧은 가이드는 `pip install -e .[dev]`, 긴 가이드는 "이 레이아웃에선 안 됨, `uv pip install -r pyproject.toml --extra dev` 쓰라"고 함 (pyproject에 패키지 지정이 없어 긴 가이드 주장이 그럴듯하지만 실행 안 해서 미확인)
+  - Redis: 짧은 가이드는 필수 전제처럼, 긴 가이드는 "코드가 Redis에 연결 안 함" (코드 확인 결과 긴 가이드가 맞음)
+  - 테스트 DB: 짧은 가이드는 "pytest -q → 319 passed"만, 긴 가이드는 확장 4개 생성과 "테스트가 모든 테이블을 지우고 다시 만든다" 경고까지
+  - Phase0 zip: 짧은 가이드는 원본·v2 두 개를 구분, 긴 가이드 표는 phase0 하나뿐
+- README 안 오래된 부분: "Tests" 절이 아직 Phase 0 수용 테스트 표만 보여 줌 (최종 Phase 4 README인데)
+- ISO 사인오프 항목: README는 "competence records (7.2)", 테스트 결과·가이드·코드는 "7.1~7.3"
+- 버전 표기: `app/main.py` VERSION "1.0.0" vs `pyproject.toml` version "0.0.0"
+- 마이그레이션 번호가 0000, 0003만 있음(0001, 0002 없음). 가이드는 "둘 다 idempotent"라고 설명, 문제는 아니지만 이름이 단계와 안 맞음
+- 문서 실행 시각 vs 로그: Phase4 문서 "Run 08:17 UTC", junit timestamp 08:14 (시작 시각과 작성 시각 차이로 보임, 사소함)
+- "141 of 141 features implemented": 카탈로그 141개가 각 단계에 배정된 것은 맞지만, 상당수(PMS 12개, 소셜 게시, 결제·자격, 트리아지, 문서 추출, 리스팅 등)는 stand-in 위에서만 동작. "구현"을 "실서비스 가능"으로 읽으면 과장
+- P4 "Certifications (ISO 27001, SOC 2, HITRUST)": SOC 2, HITRUST 관련 코드·문서 없음
+- 근거 문서 누락: 코드가 반복 인용하는 "CarePulse System Architecture §14·§15", "CarePulse Benchmarking Report", "coverage matrix"가 폴더에 없음
+- 예측 "pilot data"는 합성 데이터이고 15% 밴드도 기본값 (문서가 정직하게 경고. 마케팅에 쓰면 안 됨)
+
+#### 업종
+- 의료 전반 + 요양: 병원, 요양원, 치과, GP·전문의, allied health·NDIS, 영상·병리, 미용 시술 (프리셋 8개: 위 7개 + everything)
+- 허브 산업 · slug: **새로 추가 필요.** 제안 = **Health** 산업 (`carepulse`). 허브 Health에는 지금 AI Human Rights Stack 하나뿐이라 자연스러움. 요양 기능이 커서 Health 페이지에서 "Aged care" 칩/교차 링크 고려
+
+#### 겹침
+- **이름: Pulse(우리 팀 AI 소셜미디어 제품, 실제 운영 중)와 "~Pulse" 이름 충돌.** CarePulse는 이름뿐 아니라 기능도 겹침: Social Studio(I1~I11, Instagram·Facebook·TikTok·LinkedIn 게시, AI 콘텐츠 생성, 캘린더·승인)가 Pulse의 핵심 기능과 같은 영역. 허브에서 Pulse와 CarePulse가 같은 브랜드 계열(또는 Pulse 위에 얹힌 업종판)로 읽힐 위험. 새 폴더의 BuildPulse, EduPulse, EstatePulse, RetailPulse, kinderpulse, Hospitalitypulse도 같은 "업종명 + Pulse" CRM 시리즈로 보임(폴더 구조상 BuildPulse·EstatePulse는 같은 Phase0 Foundations / Phase1 Core CRM zip 명명. 내용 비교는 안 함)
+- AI Human Rights Stack (Health, 같은 산업): 둘 다 요양원·병원·치과 대상, 둘 다 동의·감사 로그·사람 최종 결정 강조. 차이: Human Rights Stack은 현장 카메라·AI 운영 안전, CarePulse는 문의·예약·마케팅 CRM. 요양 업무(가족 업데이트, 입소)는 일부 겹칠 수 있음
+- BlueGen (Sales and Marketing): 리드 운영 + 사람 승인 발송 + 스팸법 준수가 CarePulse 리드·캠페인·guardian과 개념상 겹침. 고객 업종에 요양·치과 포함
+- Crew OS: CarePulse의 에이전트 라이브러리·로코드 에이전트 빌더(O1, O2)와 "AI 에이전트 팀 + 자율 수준 + 승인" 개념이 겹침
+- Watchdog: 에이전트 행동 승인·킬 스위치·감사 로그 개념 일부 겹침 (CarePulse는 자체 내장)
+- 새 폴더 ClinicOS(문서: Benchmarking, Concept Design, System Architecture, Stakeholder Deck), Reception 24:7(문서: "Benchmarking AI Reception Assistants" 등): 이름·문서 제목상 클리닉 운영, AI 접수(전화·문자 응대, 예약)와 겹칠 수 있음(확인 안 함). 특히 CarePulse의 AI 컨시어지·AI 음성 에이전트·부재중 전화 회신은 "AI reception" 그 자체
+- CRM_kinderpulse(어린이집), CRM_EduPulse(교육)와는 업종이 달라 기능 겹침은 이름상 시리즈 관계 정도(확인 안 함)
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: CarePulse (이름 확정 전, Pulse와의 관계 결정 필요)
+- short-name chip: CarePulse
+- summary: A CRM for health and aged care, from first enquiry to follow-up.
+- desc: CarePulse answers new enquiries, books them into open appointments and keeps patients and families on track with reminders, forms and recalls, while every message is checked for consent and health advertising rules before it goes out.
+- highlights
+  - [Enquiry to booking, "New enquiries get a reply and a choice of open times, so more of them become appointments.", calendar-check]
+  - [Checked before it is sent, "Every message, post and ad is checked for consent and health advertising rules first.", shield-check]
+  - [One system, many services, "Dental, aged care, GP, allied health and hospital teams switch on only the features they need.", layers]
+
+##### Tool page
+- hero desc: Enquiries arrive by phone, text, web form and social media, often after hours. CarePulse replies, offers open times and books the appointment, then handles reminders, intake forms and recalls. Every message is checked for consent and health advertising rules before it goes out, and anything clinical goes to a person.
+- journey (5 steps): Enquiry arrives (web form, social lead ad, missed call) → Reply and book (open times, booked in your practice system) → Prepare (reminders, intake forms, eligibility check) → Care and follow-up (recalls, post-discharge check-ins) → Feedback (review requests and surveys)
+- features
+  1. Every enquiry answered · "New enquiries get a reply with open appointment times, day or night." · Web forms, texts, calls and social lead ads in one inbox · Missed calls get a text back · Hands over to a person when needed · 시각: 문의 카드 → 예약 확정 카드
+  2. Consent and advertising rules, built in · "Messages, posts and ads are checked before they go out, and again at the moment they are sent." · Withdrawn consent stops the next message · Patient testimonials and health targeting blocked · Review replies never confirm someone is a patient · 시각: 차단된 게시물 + 이유 칩
+  3. Safe with urgent messages · "Urgent words get an emergency message and an alert for your team, every time." · Clinical questions go to a person · No clinical advice from AI · 시각: 응급 안내 메시지 + 긴급 작업 카드
+  4. Built for each service · "Switch features on for each site, from dental recalls to aged care admissions." · Presets for dental, aged care, GP, allied health and hospitals · Locked switches for consent and audit · 시각: 지점별 기능 스위치 표
+  5. Growth with a spending limit · "Campaigns can follow your open appointments, and spending never goes past the limit you approve." · You approve each plan and its limit · Ads pause when you are full · 시각: 예산 막대 + 상한선
+- extra (업종 표)
+  - Dental · "Treatment plan follow-up, recalls and reminders." · "Clinical questions go to the dentist."
+  - Aged care · "Enquiries, tours, room availability and family updates." · "Family updates only with consent."
+  - GP and allied health · "Online booking, intake forms and recalls." · "Urgent messages go to staff straight away."
+- FAQ
+  - Q: Does CarePulse give medical advice? A: No. CarePulse handles enquiries, bookings and follow-up. Clinical questions and urgent messages go to your team.
+  - Q: Which services is it for? A: Dental, aged care, GP and specialist, allied health and NDIS, imaging and pathology, cosmetic and hospital teams. Each site switches on only the features it needs.
+  - Q: How are consent and advertising rules handled? A: Every outgoing message, post and ad is checked for consent and health advertising rules before it is sent, and again at the moment of sending.
+  - Q: Where is data stored? A: CarePulse is designed to keep data in Australian regions.
+  - Q: How can I try CarePulse? A: Request a demo and the Formee team will walk you through it for your service.
+- 빼야 할 주장: "141 features"를 완성 기능처럼, "319 tests passed", "under 2 minutes", "100% of emergency phrases", "120/120 blocked", "forecast within 15%"(합성 데이터), "ISO 27001 certified"(준비 단계일 뿐), SOC 2·HITRUST, PMS 이름(Cliniko, Dental4Windows, Best Practice 등)·Medicare/PRODA·HICAPS·Stripe·Tyro·Meta·TikTok 연동을 연결된 것처럼, "99.9% availability", AI 음성이 실제 전화를 받는 것처럼, "max automation"
+- 필요 아이콘: calendar-check, shield-check, layers(있음), siren 또는 triangle-alert(있음), inbox(있음), heart-pulse(있음)
+
+#### CEO에게 확인할 것
+- 이름: "CarePulse"를 Pulse(운영 중 제품)와 같은 계열로 보여 줄지, 별개 이름으로 갈지. ~Pulse CRM 시리즈 7개(Build, Care, Edu, Estate, Retail, Kinder, Hospitality)의 브랜드 방침
+- Pulse와의 관계: CarePulse의 Social Studio가 Pulse 기능과 겹침. Pulse를 연동할 계획인지, 따로 가는지
+- 허브 배치: Health 산업에 넣는 것이 맞는지, 요양 기능은 별도 칩으로 할지. ClinicOS, Reception 24:7과 어떻게 구분할지
+- 가격: 폴더에 가격 없음. 공통 요금제($29/79/199)로 둘지, 지점 수·기능 프리셋 기준 상담형으로 할지
+- 실제 진행: 코드 빌드 이후 파일럿 고객, Azure 배포, 플랫폼 API 신청(Meta, TikTok, LinkedIn, PRODA, HICAPS 등) 계획이 있는지. 근거 문서(System Architecture, Benchmarking Report)를 받을 수 있는지
+- 의료 리스크 검토: 간호사 트리아지 파트너 계약, 법률 검토(Ahpra, Privacy Act, Spam Act) 일정
+
+#### 가장 큰 리스크
+- 의료 영역에서 "응급 감지 100%", "광고 규정 위반 100% 차단", "141개 기능", "ISO 27001"처럼 들리는 숫자가 실제 고객·실제 AI 모델·실제 연동 없이 규칙 기반 stand-in과 합성 데이터 위의 테스트 결과임. 사이트에 이런 표현이나 연동 이름이 나가면 의료 광고·안전 관련 과장 주장이 되고, 동시에 "CarePulse" 이름과 소셜 스튜디오 기능이 운영 중인 Pulse와 겹쳐 브랜드 혼선까지 생김.
+
+### 2-19. EduPulse CRM (CRM_EduPulse)
+
+#### 읽은 파일
+- 경로: `Others_261204/CRM_EduPulse/` (12/04 15:46 갱신본. 작업 사본에서 읽기만 함, 실행·설치·빌드·테스트 안 함)
+- `docs/` docx 8개 = 4종 x 2벌 (`이름.docx`와 `이름(1).docx`). md5 전부 다름. 텍스트로 diff 비교함
+  - Benchmarking Concept Document: 원본(12/03 05:04)이 최신. (1)(04:52)에 "SMS(학생관리시스템) + 파트너/유학원 포털 연동을 처음부터 설계" 한 문단이 없음. 나머지 같음
+  - Stakeholder Tech Doc: 원본(05:04)이 최신. (1)은 제품 목표 "three"개, 원본은 같은 SMS·파트너 포털 문단을 더해 "four"개
+  - System Architecture Document: 원본(05:04)이 최신. 차이 4곳: SMS·파트너 포털 원칙 2줄, 스택 **React 19**(원본) vs **React 18**((1)), 꺼진 메뉴를 관리자에게 흐리게 보여 주는 규칙, 새 엔드포인트 문단의 "three new tests; all 80 tests pass" 문장과 `GET /admin/features` 권한 "All staff"(원본) vs "Tenant admin, manager"((1))
+  - Interface Spec: **반대로 (1)이 최신**((1) 05:04, 원본 04:52). (1)에만 SMS·파트너 포털 문단과 "꺼진 기능은 직원에겐 숨기고 관리자에겐 흐리게 Off 표시" 문장
+  - 정리: 4종 모두 05:04 저장본이 최신이고, 차이는 "SMS·파트너 포털 연동 요구 추가 + 관리자용 흐린 메뉴 규칙 + 80 tests 문장 + React 19"뿐. 정독은 최신본 기준(Benchmarking·Stakeholder·System Architecture 원본, Interface Spec(1))
+- `EduPulse frontend and communication agents rebuild proposal/` docx 4개 전부 정독: Education CRM Benchmark AI and Automation(11/27, 경쟁 15개 비교, 작성 Formee Express), EduPulse_Frontend_and_Communication_Agents_Gap_Analysis.md(12/03 8:20pm MYT), EduPulse_Top10_Benchmark_and_Interface_Spec.md, Claude_EduPulse_Beautiful_Interface_Build_Prompt.md(Claude에게 주는 빌드 지시문). docx 12개 모두 안에 이미지 없음(`word/media` 0개)
+- zip 2개 (각각 따로 풀어서 diff -rq)
+  - 제안 폴더 `EduPulse_CRM_Phase0-4_with_Install_Guide.zip`: 168 항목 / 파일 145개, 날짜 11/28. FastAPI 백엔드만. 설치 가이드 `docs/EduPulse_CRM_Install_Guide.md`(74KB) 포함. 파이썬 124개
+  - `code/EduPulse_CRM_Phase0-4_with_frontend.zip`: 220 항목 / 파일 189개, 날짜 12/04. **위 zip을 그대로 포함 + 추가분만 다름**: `frontend/` 폴더 전체(파일 40개), `app/api/frontend_support.py`(신규), `tests/test_frontend_support.py`(신규), `Improvements from the old code.md`(신규), `app/main.py`(import 1줄 + 라우터 등록 1줄 차이). 나머지 파일은 바이트 단위로 같음
+  - Archive/ 폴더 없음. Gap Analysis가 말하는 Drive의 Phase 0-1/0-2/0-3 zip, Install Guide 단독 파일, Concept Document, Phase 1~4 docx, 스테이크홀더 덱은 **이 폴더에 없음**
+- `logos/` jpg 20장 전부 Read로 열어 봄(시안 A~J 10장 + earlier drafts 1~5와 v2_1~5 10장, v2는 같은 번호의 다른 그림, md5 다름)
+- `frontend/screenshots/` png 8장 전부 Read로 열어 봄
+- 정독한 코드: README.md, Improvements from the old code.md, frontend/README.md, frontend/package.json, App.tsx, styles/tokens.css, pages/Portals.tsx, api/frontend_support.py(앞부분 카탈로그), app/main.py diff, modules/credits.py, modules/payments.py(가격 관련), modules/features.py, migrations 0008(플랜 정의), provisioning.py(샘플 학비), tests 파일별 test 개수
+- 규모: 백엔드 `app/` 파이썬 103개 약 11,200줄 + 테스트 약 2,230줄 + 마이그레이션 8개, DB 테이블 91개, 라우트 데코레이터 198개. 프론트 tsx/ts 약 1,610줄(페이지·컴포넌트) + CSS 320줄 + OpenAPI 자동 생성 타입 10,785줄
+
+#### 무엇인지
+- **교육기관(칼리지)용 AI 우선, 소셜 우선 학생모집 CRM.** 문의(리드) 수집 → 상담 → 지원서 → 입학 제안(offer) → 서명·예치금 → 등록까지 "학생 한 명의 기록"으로 관리. EduPulse는 문서 스스로 "placeholder name"(가칭)
+- 리드 수집: Facebook·Instagram·Google·TikTok·LinkedIn 리드폼, 웹폼, 행사 QR. 대화: WhatsApp·이메일·SMS(문자)·Messenger·Instagram DM·웹챗을 학생당 한 스레드(unified inbox)
+- AI 에이전트 팀: 지금 백엔드에 6개(Qualifier, Nurture, Lead finder, Social responder, Copilot, Content). 새로 5개(Lead generation, Email, WhatsApp, Negotiation, Calling/voice)는 **설계만, 코드 없음**, 화면에 "Not built yet"으로 표시
+- 차별점으로 내세우는 것: 평범한 말로 대상 학생을 설명하면 세그먼트·캠페인 초안을 만드는 "Audience studio", 여러 에이전트를 한 보드에서 보는 "live agent board", 유학원(education agent) 포털·커미션
+- 모든 기능·에이전트가 기관별 스위치(toggle), 기본 꺼짐. 에이전트는 켜면 approval-only(사람 승인)부터, Automatic은 매니저가 확인 후 하나씩
+- 개발 경과: 11/27 벤치마크 → 11/28 백엔드 Phase 0-4 zip(API만) → 12/03 IT 담당(Harsh Jha)이 "프론트엔드 코드가 없다"고 메일 → 같은 날 Gap Analysis + Claude 빌드 프롬프트 → 12/03 프론트엔드 시작 → 12/04 프론트 포함 zip
+- 용어
+  - SCEI: 문서의 고객/파일럿 기관(데모 테넌트 `scei-demo`). Formee Holdings와 함께 문서 대상
+  - ESOS / National Code: 호주 유학생 교육 서비스 법과 시행 기준. PRISMS: 호주 정부 유학생 등록 시스템. CRICOS: 유학생 과정 등록부. CoE: 입학 확인서
+  - Do Not Call Register: 호주 전화 수신거부 명부. PDPA: 말레이시아 개인정보법
+  - RLS(row-level security): DB가 직접 기관별 데이터를 분리하는 방식
+
+#### 누구를 위한 것인지
+- 구매자: 유학생·국내생을 모집하는 중규모 칼리지, 대학의 입학·마케팅팀 (벤치마크 갭 5 "Affordable, fast setup for mid-sized colleges")
+- 사용자: 상담사(counsellor), 입학 담당(admissions officer), 마케팅, 매니저, 기관 관리자. 별도 포털로 학생(비밀번호 없는 링크 로그인), 유학원(파트너 포털)
+- 시장: 호주와 말레이시아(어느 쪽 먼저인지 미정, 문서의 열린 질문). 데이터 위치 Australia East / Southeast Asia
+- 실제 대상: 문서는 "for Formee Holdings and SCEI". 데모 테넌트도 SCEI. 사실상 SCEI 1곳 파일럿을 전제로 한 빌드이고, 멀티테넌트·플랜 구조는 외부 판매 SaaS를 전제
+
+#### 핵심 특징
+- 소셜 채널이 처음부터 내장(Facebook, Instagram, TikTok, LinkedIn, WhatsApp). 단 LinkedIn·TikTok은 리드폼 수신만, 메시징 없음. X/Twitter는 스위치만 있고 코드 0
+- "Just ask": 평범한 문장 → 세그먼트(동의받은 데이터만, 18세 미만·수신거부 자동 제외) → 캠페인은 일시정지 상태로 생성, 광고비·오디언스 동기화는 항상 사람 승인
+- 감독받는 AI 팀: 학비·비자·입학 제안·대량 발송·광고비는 모드와 상관없이 항상 사람. 보류된 AI 답장이 인박스 안에 wattle gold(노란색)로 표시, 수정 후 승인
+- 동의 우선 발송 큐: 법적 근거 없는 메시지, 조용한 시간, WhatsApp 24시간 창 밖 메시지는 큐가 거부
+- 입학 제안은 DB 트리거가 승인 없이는 거부(코드)
+- 유학원 채널: 대리 확인, 커미션, 지급, 환수(clawback)
+
+#### 주요 기능
+- 리드·파이프라인: 단계 New → Contacted → Engaged → Qualified → Handed off → Nurturing → Lost, 중복 병합, 담당자 배정 규칙, AI 점수(0~100, Cold/Warm/Hot)
+- 연락처·학생 기록: 프로필, 채널별 동의, 활동 타임라인, 메모, 커스텀 필드, 가져오기(열 매핑), 전역 검색
+- 통합 인박스: 채널 필터, 보류 답장 승인, Copilot 초안, WhatsApp 창 상태
+- 여정(journey): JSON 그래프 엔진(트리거, 대기, 조건, 발송, 작업, 필드 수정, 에이전트 호출, 승인). 시각 빌더는 없음(프론트는 세로 흐름 보기만)
+- AI 에이전트 6개(Qualifier, Nurture + 상담 예약, Lead finder, Social responder, Copilot, Content) + 크레딧 원장
+- 지원·입학(Phase 3): 학생 포털, 버전 있는 지원서 양식, 문서함(악성코드 검사 격리, 만료 링크), 문서 검사, 담당자 검토, 입학 제안서(Word), 전자서명 웹훅(샌드박스), Stripe 예치금(학비의 25%, 문서 스스로 placeholder), 환불 승인, PRISMS 내보내기, 유학원·커미션
+- 확장(Phase 4): 등록 인원 예측(백테스트), Insights 에이전트(질문 → SQL), 연동 허브(SIS는 CSV/JSON 계약, Canvas LMS, SurveyMonkey, Google Forms), Microsoft 365, 설문·NPS, 플랜별 기능, CRICOS·ABN 조회, 음성 통화 **샌드박스**, 지원서 읽기 점수·중복 신원 검사, 학생 성공 알림, 오픈 API·웹훅, 보존 기간, 테넌트 내보내기, 지역 고정
+- 프론트(12/03~): 아래 "디자인 시각 자료" 참고
+- Phase 0~4는 **개발 단계**이지 제품 모듈이 아님
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음 (docx 12개, 백엔드·프론트 코드, README, 설치 가이드, .env, 마이그레이션, 시드 전부 확인. 판매 가격 0)
+  - 플랜 이름만 있음: Starter / Growth / Enterprise (`migrations/versions/0008_phase4_rls_views_plans.py`, `app/modules/features.py`). 금액 없이 기능 묶음만 정의: Starter = 리드 수집·인박스·여정·Qualifier·대시보드, Growth = + Audience studio·캠페인·Nurture·소셜·Copilot·지식·가져오기·학생/유학원 포털·지원서·결제, Enterprise = + 예측·Insights·리포트·연동·M365·설문·음성·읽기 점수·성공 알림·오픈 API·정부 데이터. 새 테넌트 기본 Growth
+  - 크레딧 단가(돈 아님, 크레딧 수): `app/modules/credits.py` DEFAULT_RATES 모델 1k 토큰 0.5, 에이전트 실행 1, WhatsApp 2, SMS 3, 이메일 0.2, 오디언스 동기화 10 등, 기본 지급량 10,000크레딧. 크레딧의 판매 가격은 어디에도 없음
+  - Stripe 코드는 **학생이 기관에 내는 예치금**(학비 x 25%)용이지 EduPulse 구독 결제 아님
+- 참고가만
+  - 경쟁사: Slate "From about US$30,000 a year", HubSpot "Free tier; paid hubs per seat", Zoho "Low per-seat", 나머지 "Quote only"(Education CRM Benchmark)
+  - 샘플 데이터: 데모 과정 학비 A$36,000 / 38,000 / 40,000 / 14,000 (`app/modules/provisioning.py`). 고객사 학비라 판매가 아님
+- 목표 KPI(파일럿 판단 기준, 전부 목표치): 첫 응답 2분 이내, 상담사당 적격 리드 30% 증가, 문의→지원 전환 20% 증가, AI 행동 사람 수정률 5% 미만
+- 경쟁사 인용 숫자(벤치마크, 우리 성과 아님): Element451 에이전트 대화 560만 건, Penn State 197시간 절약, Meritto 말레이시아 WhatsApp 오픈율 63% vs 이메일 22%
+- 코드 숫자: 기능 스위치 35개 + 에이전트 스위치 11개, 테스트 80개(아래), 라우트 190+
+
+#### 규정/컴플라이언스 주장
+- 문서가 언급하는 법: 호주 Privacy Act, Spam Act, ESOS·National Code, Do Not Call Register, 말레이시아 PDPA, GDPR, EU AI Act(교육 입학 AI는 2027-12-02부터 고위험, "에이전트는 추천, 입학 제안은 사람이 결정")
+- 표현은 "준수한다"보다 "발송 큐와 음성 에이전트에서 규칙을 적용한다" 수준. 인증(ISO, SOC 2) 주장 없음
+- 코드가 실제로 하는 것: 동의 기록, 조용한 시간, WhatsApp 24시간 창, 수신거부 링크, 감사 로그 append-only(DB 트리거), 개인정보 마스킹, 18세 미만 오디언스 제외, 입학 제안 승인 강제(DB 트리거), RLS 기관 분리
+- 문서 스스로 placeholder라고 밝힌 것: 예치금 25%(ESOS 선납 학비 한도 확인 전), 입학 제안·계약 문구, PRISMS 열 배치 = "SCEI 컴플라이언스팀 확인 필요"
+- "공식 API만, 스크래핑 없음"을 원칙으로 명시(개인 프로필 수집은 플랫폼 약관·개인정보법 위반이라고 벤치마크가 직접 경고)
+
+#### 코드 실제 상태
+- 스택: Python 3.12, FastAPI 모듈러 모놀리스, SQLAlchemy 2(async), Alembic, PostgreSQL 16, Redis, Azure Container Apps 목표(Bicep 템플릿, 배포 안 함). 프론트 React 19.3 + TypeScript + Vite 8 + React Router 7, UI 키트 없음
+- 테스트 개수 직접 셈(`def test_`, parametrize 없음): capture_and_assignment 4, journeys 4, phase0_tenancy 8, phase1_acceptance 5, send_policy 6, webhooks_and_public 7, phase2 20, phase3 8, phase4 15, frontend_support 3 = **80개**. 옛 zip은 frontend_support를 뺀 **77개**
+  - 문서 주장과 비교: README "77 tests (8/26/20/8/15)" = 세어 보면 정확(Phase 1 = 4+4+5+6+7 = 26). Improvements·System Architecture(최신) "80 tests pass" = 정확. Stakeholder Tech Doc "77 automated tests"(옛 수치). README 프로젝트 구조의 "tests/ 34 tests", "models (24 tables)", "52 paths"는 Phase 1 시절 문구가 안 고쳐진 것(실제 테이블 91, 라우트 198)
+  - 실행은 안 함(규칙). 통과 여부는 문서 주장뿐. README는 실제 PostgreSQL로 RLS까지 돈다고 함
+- **AI는 기본이 가짜 모델**: 기본 `EDUPULSE_AI_PROVIDER=scripted` = 규칙 기반 내장 모델(외부 호출·비용 없음). Claude·Azure OpenAI 어댑터는 있지만 README가 "written but not yet covered by tests or checked against live accounts"라고 명시. Audience studio 해석도 scripted는 "흔한 문장 패턴"만
+- 채널: 기본 `sandbox` 모드(발송 기록만). Meta는 요청 형식을 검사하는 mock으로 테스트. Messenger·Instagram·Twilio·SMTP 발송, 수신 이메일은 테스트·실계정 확인 없음(README)
+- 음성: Twilio/Azure 전화 연동 없음. `POST /voice/calls`가 동의·수신거부 확인 후 대본 대화록을 기록하는 샌드박스
+- 전자서명 샌드박스, 신원 확인 미연결, 예측은 합성 이력 위 백테스트, SIS는 미정이라 CSV 계약만
+- 새 에이전트 5개: 코드 0(Negotiation은 "어떤 파일에도 언급 없음"). 화면과 카탈로그에 "Not built yet"으로만
+- 프론트: 실제 백엔드에 붙는 코드(가짜 데이터 없음, OpenAPI 타입 생성). README의 화면 상태: Home·Pipeline·Contacts·Inbox·Agents·Audience·Settings = "Working", Journeys·Applications = "First version", Portals = API 목록만 보여 주는 안내 카드(학생·유학원 포털 화면 없음). 스크린샷은 헤드리스 브라우저로 데모 테넌트를 돌려 찍었다고 주장
+- 스위치 한계(Improvements가 스스로 인정): 채널·파이프라인·연락처 스위치는 "Interface only" = 화면만 숨기고 API는 막지 않음. "기본 꺼짐"도 아직 아님: 플랜에 포함된 기능은 자동으로 켜짐("On because your plan includes it"), 77개 테스트가 그 동작을 전제해서 미변경
+- 배포·실고객: 0. 모든 문서가 "Nothing deployed", "Not pushed". GitLab 푸시도 안 함
+- 판정: **코드 일부 동작** (테스트 80개, 개수 문서와 일치. DB·RLS·발송 정책·승인·입학 흐름은 실제 로직, 프론트도 실제 API에 연결. 그러나 AI는 규칙 기반 가짜가 기본, 외부 채널·결제·서명·음성은 샌드박스/mock, 새 에이전트 5개와 포털 화면은 없음. 실제 고객·배포 검증 0)
+
+#### 디자인 시각 자료
+- **있음: 앱 스크린샷 8장 + 로고 시안 20장 + 실행하면 볼 수 있는 React 화면 코드 + 디자인 토큰.** Figma 링크, 영상, 문서 속 이미지는 없음
+- 스크린샷 `unz/CRM_EduPulse/code/EduPulse_CRM_Phase0-4_with_frontend/EduPulse_CRM_Phase0-4/frontend/screenshots/` (1440px 데스크톱 7장 + 폰 1장, 데모 테넌트 "SCEI (demo) AU", 번호가 01·03·05·06·08·09·16·21이라 중간 캡처는 빠짐)
+  - `01_home.png`: 남색 왼쪽 메뉴 + 위 검색창·노란 Approvals 1 버튼. 타일 4개(First response "Under 1 s", Leads 4, **AI override rate 100%**(목표 5% 미만인데 데모 값이 100%), Approvals waiting 1), 단계별 퍼널 막대, 소스별 리드 표(Meta lead ad, Whatsapp), 상담사 표
+  - `03_settings_channels.png`: Settings 탭(Features, Agents, Channels, Users and roles, Audit log, Plan and credits), Email·WhatsApp·SMS·Facebook 스위치 On, 각 줄에 "Interface only" 칩과 변경 시각, X/Twitter 안내 문장에 "Zubair's request" 문구가 화면에 그대로 노출
+  - `05_pipeline.png`: 칸반 보드 New·Contacted·Engaged·Qualified·Handed off, 카드마다 이름·점수 막대·Cold/Warm/Hot·단계 드롭다운, Board/List 전환, Mine only·Min score 필터
+  - `06_inbox_held.png`: 3단 인박스(대화 목록 / WhatsApp 스레드 / 학생 정보). 학생의 학비·장학금 질문 아래 노란 "Reply to a student · Sensitive topic: fees" 보류 카드(수정 가능 글상자, Approve / Reject), 아래 "WhatsApp window open"
+  - `08_record.png`: 학생 기록 3열(Profile·Consent / Activity 타임라인 / Leads·초록 Copilot summary·"Fee negotiation: Negotiation agent not built yet" 안내·Call with AI assistant)
+  - `09_audience.png`: Audience studio. "people aged 20 to 30 who graduated in 2024 or 2025..." 입력 → 초록 "What I understood · Lead finder (AI)" 해석 문장, **"0 students match"**, 2명 생년월일 없음, Save segment
+  - `16_agents_fixed.png`: Agents 보드. 위 "Communication agents · 5 planned, back end not built yet" 점선 카드 5장(Off/Approval-only/Automatic 세그먼트, Not built yet), 아래 "Admissions team" Qualifier·Nurture는 **Automatic**, Lead finder는 Approval-only(데모 시드 값. "approval-only로 시작" 원칙과 다르게 보임). 파일명 "fixed"는 수정 후 재촬영으로 보임
+  - `21_phone_thread.png`: 폰 화면. 위 햄버거·검색·승인·AU·아바타, 채널 칩, 노란 "Held for review (0)", WhatsApp 스레드(Qualifier (AI) 초록 배지 답장), 아래 하단 탭 Home·Pipeline·Inbox·Agents·0 waiting
+- 로고 시안 `src/CRM_EduPulse/logos/` (전부 1280x720, "EduPulse CRM" 워드마크, 대부분 심전도(펄스) 선 모티프)
+  - A Signal Mark: 파랑→보라 그라디언트 물결/S자 리본 + 검정 산세리프, 아래 회색 CRM과 가로선
+  - B Typographic: 검정 굵은 워드마크, P의 볼 안에 빨간 심전도 선
+  - C Geometric Emblem: 진녹색 원 안 흰 펼친 책 + 녹색 심전도, 오른쪽 위 주황 점, 남색 글자 + 녹색 CRM (앱 색 eucalyptus·wattle에 가장 가까움)
+  - D Human Centred: 크림 배경, 주황·노랑 두 사람이 하트를 만들고 안에 심전도, 남색 반원 받침, 청록 남색 글자
+  - E Monochrome: 미색 배경, 가는 선 E·P 모노그램 + 심전도 끝 원, 넓은 자간 대문자 EDUPULSE
+  - F Negative Space: 남보라 둥근 사각 안 흰 e + 위로 꺾이는 화살표, 남보라 글자 + 하늘색 CRM
+  - G Network: 남색 노드 6개 연결망(하나만 주황), 남색 글자
+  - H Gradient Orb: 주황→분홍→보라 구 위 흰 심전도, 검정 EduPulse + 회색 CRM (우리 Pulse 계열과 혼동될 수 있는 색)
+  - I Academic Crest: 미색 배경, 버건디 방패 안 펼친 책 + 금색 심전도, 세리프 버건디 글자, 금색 CRM
+  - J Signal Bars Dark: 검정 배경, 흰·라임·청록 기울어진 막대 3개, 흰 글자 + 청록 CRM
+  - earlier drafts 1 Minimal Wordmark: 남색 워드마크 P에 심전도, 청록 작은 CRM / v2: 거의 같고 심전도 청록, CRM이 아래 줄
+  - 2 Icon Mark: 청록→파랑 둥근 사각 안 흰 E + 심전도 / v2: 보라→하늘 둥근 사각, 둥근 E
+  - 3 Graduation Book: 학사모 + 펼친 책 + 남색·금색 심전도, 세리프 남색 + 금색 CRM / v2: 학사모 + 책 + 위로 오르는 금색 화살표 선, 산세리프
+  - 4 Bold Colourful: 빨강·주황·노랑·초록·보라 끊어진 원 + 무지개 심전도, 빨간 알약 CRM / v2: 파랑·주황·노랑·초록 꽃잎 4장 + 흰 심전도, 파란 CRM
+  - 5 Dark Mode: 검정 배경, 청록→보라 네온 육각형 안 심전도 + E / v2: 네온 둥근 사각 안 심전도
+  - 앱 실제 로고는 이 시안들 중 어느 것도 아님(앱 왼쪽 위 = 초록 정사각 + 반짝임 아이콘 + 흰 "EduPulse"). 최종안 미정
+- 프론트엔드 코드 (실행하면 볼 수 있는 화면) `frontend/src/`
+  - 라우트: `/login`, `/`(Home), `/pipeline`, `/contacts`, `/contacts/:id`, `/inbox`, `/inbox/:convId`, `/agents`, `/audiences`, `/journeys`, `/applications`, `/portals`, `/settings` + 승인 사이드 패널, 전역 검색(`/` 키)
+  - 디자인 시스템(`styles/tokens.css`): ink navy `#14213D`(메뉴·제목), eucalyptus `#2F6F5E`(AI 전용), wattle gold `#E3B23C`(사람 검토 대기 전용), paper `#F7F5F0` 배경, danger `#B3261E`, 포커스 `#2B59C3`. 폰트 Atkinson Hyperlegible(@fontsource 자체 호스팅). 28/20/16/14/13px 글자 단계, radius 10, 메뉴 248px, 터치 44px, WCAG 2.2 AA 대비값을 Interface Spec에 표로 기재. 컴포넌트는 자체 제작(Shell, ApprovalsPanel, Icon, ui.tsx의 배지·스위치·점수 막대·빈/로딩/오류 상태)
+- 설계 문서 속 화면 정의: Interface Spec(1) 3~6장(메뉴 10개, 모듈별 레이아웃, UX 흐름 6개: 리드 유입, 학생 기록, 승인 답장, 에이전트 켜기, 협상, AI 통화)
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 사본 4쌍: Interface Spec만 (1)이 최신이고 나머지 3종은 (1)이 옛것. 파일명만 보면 반대로 오해하기 쉬움
+- React 버전: System Architecture 원본 "React 19", (1) "React 18". 코드는 React 19.3
+- 테스트 수: Stakeholder Tech Doc 77(옛), System Architecture·Improvements 80(현재). README 구조 설명의 "34 tests", "24 tables", "52 paths"는 오래된 문구
+- 테넌트 역할: System Architecture 원본은 `GET /admin/features`를 "All staff", (1)은 "Tenant admin, manager"
+- "Every feature is a toggle, default off"(모든 기획 문서) vs 실제 코드: 플랜에 든 기능은 자동 On. 채널 스위치는 API를 막지 않음("Interface only")
+- "AI agents start in approval-only mode" vs 데모 스크린샷: Qualifier·Nurture가 Automatic
+- Phase 문서(11/27)는 Phase 2~4를 "planned"로 적었지만 코드는 포함(Improvements가 "문서가 낡았다"고 인정). 해당 Phase 문서는 이 폴더에 없음
+- Stakeholder Tech Doc의 "After the CRM, Zubair will build an SMS"(학생관리시스템을 앞으로 만든다) vs 허브에 이미 있는 SMS(SMS Build, SCEI-HE용, 문의·입학·수납까지). Gap Analysis 속 IT 메일 제목도 "GitLab repositories for LMS, SMS and EduPulse CRM"이라 SMS가 이미 있다는 뜻. 새 SMS를 또 만드는지, 기존 SMS와 연동하는지 불명확
+- Gap Analysis: 대표님 요청 브리프가 "what PostHub lacks"라고 했는데 분석은 EduPulse로 진행했다고 스스로 적음(요청 대상 혼동 가능)
+- 빌드 프롬프트는 "Email, WhatsApp, Negotiation, Calling 4개 에이전트를 추가하라"였지만 결과물은 화면에 "Not built yet"만 붙이고 백엔드는 안 만듦. Lead generation은 다른 문서에서 5번째로 추가됨
+- "Social responder: Gap 2"라고 벤치마크 갭에 매핑하지만 갭 2(아웃바운드 소셜 리드 생성 에이전트)를 실제로 하는 Lead generation 에이전트는 미구현
+- 목표 KPI(2분, 30%, 20%, 5%)는 측정값 아님. 데모 화면의 "Under 1 s"는 샌드박스·가짜 모델 결과, "AI override rate 100%"는 데모 데이터
+- 벤치마크 비교표의 경쟁사 평가는 Full Fabric(경쟁사)이 쓴 리뷰 기반이라고 문서 스스로 경고, Partial·No는 "provisional"
+
+#### 업종
+- Education(고등교육·칼리지·유학생 모집). 허브 기존 산업 Education에 그대로 들어감
+- 허브 산업 · slug: **새로 추가 필요**. 제안 `Education · edupulse`(가칭이라 이름 확정 후 slug도 바뀔 수 있음)
+
+#### 겹침
+- **SMS (허브 `sms`, 같은 Education)**: 가장 크게 겹침. 허브 SMS = 문의, 입학, 시간표, 출석, 수납(SCEI-HE). EduPulse = 문의(리드), 지원서, 입학 제안, 예치금 결제, 등록, PRISMS 내보내기, 유학원 커미션. "문의→입학→수납" 앞쪽 절반이 같은 업무. 문서는 EduPulse가 SMS와 "연동"한다고 하지만 경계(누가 지원서·입학 제안·결제의 주인인지)가 정의돼 있지 않음. 같은 고객(SCEI) 대상
+- **LMS (허브 `lms`)**: 직접 겹침 적음. EduPulse가 Canvas LMS 연동 플러그인, 학생 성공·이탈 알림(EAB Navigate360 계열)을 가져 LMS의 "학업 위험 학생"과 일부 겹침
+- **BlueGen (`bluegen`, Sales and Marketing)**: 리드 수집·정리·승인 후 발송, 고객 업종에 칼리지 포함. EduPulse의 리드 캡처·중복 병합·Audience studio·캠페인과 기능이 겹침
+- **Pulse (우리 제품, AI 소셜미디어)**: 이름이 "~Pulse"로 겹치고, 기능도 Content 에이전트(소셜 게시물 초안)·소셜 퍼블리싱이 겹침. 로고 시안 H(주황→분홍→보라 구)는 색감까지 Pulse 계열로 오해될 수 있음. **꼭 정리 필요**
+- **Crew OS (`crew-os`)**: "AI 역할 팀 + 승인 대기열 + 단계적 자율"이라는 같은 구조. Crew OS education 템플릿(Admissions Officer 등)과 EduPulse Qualifier·Nurture가 같은 업무
+- **Watchdog (`security-watchdog`)**: 사람 승인, 감사 로그, 에이전트 모드 조절이 개념상 겹침(감독 대상이 다름)
+- Lumina, Course Design, Marking & Grading, HR Module: 겹침 없음
+- 새 13개 폴더
+  - **CRM_BuildPulse**: 코드로 확인. BuildPulse README가 "KinderPulse, EduPulse, CarePulse and EstatePulse와 같은 가족"이라 하고, `app/verticals/education.py`에 **"Education (EduPulse pack)"** 업종 팩(국적, 비자 상태, IELTS/PTE 점수, 과정, 인테이크 파싱, 협상 정책)이 따로 있음. 즉 EduPulse가 두 개의 코드베이스(이 폴더의 독립 FastAPI 앱 vs BuildPulse 공통 플랫폼의 업종 팩)로 존재. 어느 쪽이 정본인지 확인 필요
+  - **CRM_RetailPulse, Hospitalitypulse(및 CRM_Hospitalitypulse 2)**: EduPulse Gap Analysis가 직접 비교 대상으로 씀(같은 Drive "CRM" 폴더 형제). 협상 에이전트·음성 모듈을 RetailPulse H1, HospitalityPulse H1에서 본떠 만들 계획. 같은 패밀리
+  - CRM_CarePulse, CRM_EstatePulse, CRM_kinderpulse: BuildPulse README 문장으로 같은 "Pulse CRM 가족"임은 확인. 내용 겹침은 업종이 달라 적을 것으로 보이나 직접 확인 안 함
+  - ClinicOS, Iceman, Picker, Reception 24:7, SoloPilot: 이름상 겹칠 수 있음(확인 안 함). Reception 24:7은 이름상 Qualifier(24시간 문의 응대)·음성 에이전트와 겹칠 수 있음(확인 안 함)
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: EduPulse CRM (가칭, 이름 확정 전이면 공개 여부 확인)
+- short-name chip: EduPulse
+- summary: A student recruitment CRM with an AI team you supervise.
+- desc: EduPulse brings every enquiry from social ads, WhatsApp, email and web forms into one student record, lets AI agents reply and follow up, and keeps fees, offers and bulk sends for your team to approve.
+- highlights
+  - [Every channel, one thread, "Leads from Facebook, Instagram, TikTok, LinkedIn and web forms, with WhatsApp, email and SMS in one inbox per student.", inbox]
+  - [Describe the students you want, "Type who you are looking for in plain English and get a segment built from consented data.", search]
+  - [Your team approves, "Fee answers, offers, bulk sends and ad spend always wait for a person.", shield-check]
+
+##### Tool page
+- hero desc: Students reach you on social media and WhatsApp first. EduPulse captures every enquiry, answers fast with AI agents, and follows each student from first message to enrolment, while your counsellors approve anything about fees, visas or offers.
+- journey (flow): Enquiry captured → First reply and questions → Handed to a counsellor → Application and documents → Offer approved and deposit paid
+- features
+  1. One student record · "From the first enquiry to enrolment, everything about a student sits in one place." · Pipeline from New to Handed off · Consent recorded per channel · Notes, tasks and timeline · 시각: 파이프라인 보드
+  2. A unified inbox · "WhatsApp, email, SMS, Messenger, Instagram and web chat in one thread per student." · AI drafts shown inline · Edit and approve in place · WhatsApp window shown before you send · 시각: 노란 보류 카드
+  3. Audience studio · "Describe the students you want, and EduPulse builds the segment from consented data." · Under-18s and opted-out contacts left out · Campaigns created paused · Ad spend always approved · 시각: 해석 칩 + 인원
+  4. An AI team on one board · "Agents that qualify, follow up and draft replies, each switched on by you." · Off, Approval-only, Automatic · Approval-only when first switched on · Every action logged · 시각: 에이전트 카드
+  5. Applications and agents · "Applications, documents and offers, with a portal for education agents." · Offers issued only after approval · Document checklist · Agent commissions tracked · 시각: 지원서 상태 목록
+- ai cards: [Qualifier "Replies to new enquiries and asks about course, timing and eligibility."], [Nurture "Sends follow-ups and books counselling calls."], [Copilot "Summarises a student and drafts a reply for the counsellor."], [Lead finder "Turns a plain-language brief into a segment and a paused campaign."]
+- FAQ
+  - Q: Does the AI talk to students on its own? A: Only as far as you allow. Each agent starts by preparing work for a person to approve, and fees, visas, offers and bulk sends always come to your team.
+  - Q: Which channels does EduPulse cover? A: Lead forms from Facebook, Instagram, Google, TikTok and LinkedIn, plus conversations on WhatsApp, email, SMS, Messenger, Instagram and web chat.
+  - Q: Does it replace our student management system? A: No. EduPulse handles recruitment up to enrolment and is designed to connect to your student management system.
+- 빼야 할 주장: 새 에이전트 5개(Email, WhatsApp, Negotiation, Calling/voice, Lead generation)를 있는 기능처럼 쓰기, "AI calls students", X/Twitter·LinkedIn·TikTok 메시징, 학생·유학원 포털 화면(API만 있음), "first response under 2 minutes"·30%·20% 같은 목표치를 성과처럼, "every feature starts off"(아직 아님), 경쟁사보다 낫다는 비교(벤치마크 평가는 잠정), 법 준수 단정(ESOS, PRISMS 문구는 placeholder)
+- 필요 아이콘: inbox, search, shield-check, users, file-check 등 기존 icons.js 범위. 로고는 미정이라 앱 아이콘만
+
+#### CEO에게 확인할 것
+- 이름: EduPulse는 가칭. 우리 Pulse(AI 소셜미디어)와 이름·기능(콘텐츠 에이전트)이 겹치는데 공개 이름을 무엇으로 할지, 로고 시안 20장 중 결정된 것이 있는지
+- 정본: 이 폴더의 독립 FastAPI 앱과 BuildPulse 안의 "EduPulse pack" 중 어느 것이 실제 제품인지, Pulse CRM 가족(Build/Care/Estate/Kinder/Retail/Hospitality)을 허브에 각각 올릴지 하나로 묶을지
+- SMS와의 관계: "CRM 다음에 SMS를 만든다"는 문장이 기존 SMS(SCEI-HE)를 말하는지 새 SMS인지, 지원서·입학 제안·결제를 어느 쪽이 담당하는지
+- 판매 형태: SCEI 내부용 파일럿인지 외부 판매 SaaS인지, Starter/Growth/Enterprise 가격(폴더에 금액 없음)
+- 출시 범위: 새 에이전트 5개, 포털 화면이 출시 전 범위인지. 첫 시장 호주 / 말레이시아
+- 실제 AI·채널: 실제 모델(Claude 등)과 실계정 연결 테스트 계획이 있는지
+
+#### 가장 큰 리스크
+- 화면과 문서는 완성 제품처럼 보이지만 AI는 규칙 기반 가짜 모델이 기본이고 채널·결제·서명·음성은 샌드박스, 핵심으로 내세운 새 에이전트 5개와 학생·유학원 포털 화면은 없음. 여기에 허브의 SMS와 업무가 크게 겹치고, "~Pulse" 이름이 우리 Pulse와 겹치며, BuildPulse 안에 같은 EduPulse가 또 있어 제품 정체(무엇을, 어떤 이름으로, 누구에게 파는지)가 정리되지 않은 상태로 공개될 위험.
+
+### 2-20. EstatePulse (CRM_EstatePulse)
+
+#### 읽은 파일
+- 경로: `Others_261204/CRM_EstatePulse/` (읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
+- 폴더 구성: **문서 파일 없음** (docx, pptx, pdf, md 0개). 코드 zip 6개 + 빈 `Archive/` 폴더(비어 있음 확인)
+- zip 6개 (전부 `estatepulse/` 한 폴더, 중첩 zip 없음, 파일 날짜 2026-11-28)
+  - EstatePulse_Phase0_Foundations.zip: 파일 52개
+  - EstatePulse_Phase1_Core_CRM.zip: 72개
+  - EstatePulse_Phase2_Growth_Social.zip: 79개
+  - EstatePulse_Phase3_Segment_Packs.zip: 86개
+  - EstatePulse_Phase4_Complete.zip: 91개
+  - EstatePulse_Phase4_Complete_v2.zip: 91개 (최종본)
+- zip끼리 관계 (`diff -rq`로 확인)
+  - **누적 스냅샷 방식.** 각 단계 zip은 앞 단계의 전체 코드 + 새 파일. 앞 단계에만 있는 파일은 0개(Phase0~Phase4_Complete 모두 v2에 포함). 앞 단계 파일 중 일부는 다음 단계에서 수정됨(예: p1_comms.py에 two-way SMS 꺼짐 처리 추가, p3_comm_dev.py에 Phase 4 외국인 구매자(FIRB) 확인 연결, PHASES.md 상태 "Done" 갱신, config.py `build_phase` 0→1→2→3→4)
+  - **Phase4_Complete vs Phase4_Complete_v2: 파일 2개만 다르고 기능 차이 없음.** Dockerfile(v2에 `scripts` 폴더 복사, `ep-worker`/`ep-migrate` 실행 명령 추가, uvicorn `--forwarded-allow-ips "*"` 추가), pyproject.toml(v2에 setuptools build-system과 catalogue.json 패키지 포함 설정 추가). 즉 v2는 **배포·패키징 수정판**이고 앱 코드, 테스트, README는 완전히 같음
+- 정독: README.md(최종, 165줄), PHASES.md, .env.example, Dockerfile, pyproject.toml, scripts(package.sh, test_all.sh, worker.py), app/main.py, core/config.py, core/ai.py, core/adapters.py, core/guardian.py, core/outbox.py, core/db.py(앞부분), core/rules.py(전체), toggles/catalogue.py, catalogue.json(구조와 모듈 20개), migrations/0005, api/dev.py, p2_api.py(MCP, 음성, 광고 검사, 브로슈어 부분), p4_api.py(신탁 회계 함수 목록), p3_misc.py(HTML 응답 부분), 테스트 파일 전부(`def test_` 개수, parametrize)
+- 규모: 최종본 텍스트 총 약 15,400줄 = 앱 파이썬 약 11,900줄(API 라우터 14개 파일, 엔드포인트 데코레이터 약 342개, DB 테이블 129개) + 테스트 약 1,870줄 + 기능 카탈로그 JSON 1,141줄 + 마이그레이션 5개
+- README가 근거로 든 "승인된 문서 4개"(Architectural System Document, Concept Document, Benchmarking Report, Stakeholder Deck)는 **폴더에 없음**
+
+#### 무엇인지
+- **호주 부동산 중개사무소용 CRM (AI-first, social-first).** README 첫 줄 "AI-first, social-first real estate CRM". 중개인·중개사무소가 연락처, 리드, 매물, 인스펙션, 계약, 임대 관리, 상업 부동산, 분양(off-the-plan), 신탁 회계까지 한 시스템에서 처리하는 백엔드 API.
+- 176개 기능을 20개 모듈(A~T)로 나누고, 사무소마다 켜고 끄는 **기능 토글 + 7개 프리셋**(주거 중개, 개인 중개인, 임대 관리, 상업, 개발사, 구매자 대리인, 프랜차이즈) 구조
+- 모든 외부 발송(이메일, SMS, 소셜 게시, 광고)은 하나의 outbox를 지나며 **compliance guardian**이 동의(consent), 발신자 표시, 수신거부 링크, DNCR(호주 텔레마케팅 수신거부 명부), 가격 축소 광고(underquoting), 주거 광고 차별 문구를 검사
+- 용어 설명
+  - ISA (Inside Sales Agent): 들어온 문의에 먼저 답하고 인스펙션을 잡아 주는 영업 보조. 여기서는 AI가 함
+  - DNCR: 호주 Do Not Call Register. 전화 마케팅 금지 명부
+  - Underquoting: 실제 예상가보다 낮게 광고해 사람을 모으는 것. VIC, NSW에서 불법
+  - AML/CTF CDD: 자금세탁 방지 고객 확인(신분, PEP·제재 명단 검사, 위험 등급)
+  - Trust accounting: 중개사무소가 고객 돈(계약금, 임대료)을 맡아 두는 신탁 계좌 장부. 주마다 법으로 감사
+  - FIRB: 호주 외국인 투자 심의. 외국인의 기존 주택 매입 제한
+  - WALE: 상업 부동산 임대 잔여 기간 가중 평균
+  - MCP (Model Context Protocol): 외부 AI 에이전트가 이 CRM의 도구를 부를 수 있게 하는 표준 인터페이스
+- 스택: Python 3.12, FastAPI, PostgreSQL 16(행 수준 보안 RLS), SQLAlchemy, Alembic, 배포 목표 Azure Australia East(Container Apps). AI는 Anthropic Claude API(claude-sonnet-4-5, claude-haiku-4-5), 키가 없으면 결정론적 가짜(stub) 응답
+
+#### 누구를 위한 것인지
+- 호주 부동산 중개사무소와 중개인: 주거 매매, 임대 관리(property management), 상업 부동산, 분양 개발사, 구매자 대리인(buyer's agent), 프랜차이즈 본사
+- 사무소 안 사용자 역할: 권한 기반(roles and permissions), 여러 사무소·브랜드·조직 계층(multi-office, franchise)
+- 외부 사용자(서명 링크 포털): 매도인(vendor), 임대인(landlord), 구매자, 임차인, 채널 파트너, 분양 구매자
+- 호주 전용: 주별 규칙(VIC, NSW, QLD, SA, WA, ACT, TAS, NT), 호주 포털(REA, Domain), 호주 법(Spam Act, DNCR, AML/CTF, Privacy Act APP) 기준. 다른 나라 언급 없음
+- 실제 고객사 이름 없음. README 예시 조직은 "Harbour Realty"(가상)
+
+#### 핵심 특징
+- 기능 토글 엔진: 176개 기능 + 20개 모듈, 사무소 > 브랜드 > 조직 > 프리셋 순으로 결정, 상위 잠금(locked), 의존성 검사, 끄면 라우트·OpenAPI·AI 도구·예약 작업이 함께 사라짐. 필수 기능 7개(동의 기록, 수신거부, 권한, 호주 데이터 위치, 감사 로그, SSO·MFA, 설정 마법사)는 끌 수 없음
+- 단일 발송 경로 + compliance guardian: 발송 직전 동의를 다시 확인, 철회된 동의는 이미 대기 중인 메시지까지 막음
+- 테넌트 격리 3중: ORM 조건, 저장 시 검사, PostgreSQL RLS
+- 해시 체인 감사 로그: 모든 쓰기가 감사 행을 남기고 변조 탐지, 신탁 거래는 DB 트리거로 삭제 금지
+- 호주 규칙 내장(`core/rules.py`): 주별 쿨링오프 영업일, VIC 가격 범위 10% 제한, 임대 통지 기간·연체 기준, 경매 vendor bid, 긴급 수리 분류, 주거 광고 금지 타기팅(나이, 성별, 종교, 반경 24km 미만 등)
+- 사람이 결정하는 지점: 의심 거래 보고, 강화 CDD, 주 양식 통지서 발급, 신탁 지출·정산 서명, 위험 AI 도구(발송, 지출, 게시, 법률)는 승인 대기열로
+
+#### 주요 기능
+README의 단계별 표 기준. Phase 0~4는 **개발 단계**이고 제품 모듈은 A~T 20개 (아래 괄호는 기능 ID)
+- 연락처·관계(A): 통합 프로필·타임라인, 역할·관계, 중복 병합(동의 이력 보존), 스마트 리스트, 커스텀 필드, 모바일 동기화 API
+- 리드 수집·배분(B): 서명된 웹폼, REA/Domain 웹훅·포털 이메일 파싱, 라운드로빈·풀 배분, SLA 초과 시 다음 사람, 액션 플랜, 오픈홈 QR, 웹사이트 방문자 추적과 행동 점수
+- AI 리드 생성(C): AI ISA 즉답·인스펙션 예약(협상·법률 질문은 사람에게), Meta·TikTok·LinkedIn 리드 광고 웹훅, 목표와 예산으로 광고·통화 작업을 짜는 growth orchestrator(지출 상한), 매도 가능성, 휴면 리드 재활성화, 리드당 비용
+- 프로스펙팅(D): 비교 매매 기반 시세 범위(CMA), 공개 가치 추정 페이지, 집주인 월간 업데이트, 담당 구역, DNCR 번호를 건너뛰는 파워 다이얼러, 동네 시장 리포트
+- 소통(E): 통합 인박스, 양방향 SMS(STOP 처리), AI 답장 초안, AI 음성 에이전트(녹음 고지, 감정 예약), WhatsApp·소셜 DM, 통화 요약, 언어 감지·번역
+- 마케팅(F): 이메일·SMS 캠페인, 분기 여정(journey), 매물 알림, 가격 경고가 붙은 AI 카피, 브로슈어·윈도우 카드, 매도인 부담 광고 주문
+- Social Studio(G): Facebook, Instagram, TikTok, LinkedIn 계정 연결과 승인 후 게시, AI 게시물·릴 대본, 매물 상태가 바뀌면 자동 초안, 유료 소셜, 댓글→리드 비공개 답장, 세로 매물 영상(FFmpeg 계획), 소셜 분석, 공개 게시물 리스닝
+- 웹·포털(H): 중개사무소 웹사이트와 검색, AI 웹 상담, 매도인·임대인·구매자·임차인 포털, SEO 동네 페이지·매물 마이크로사이트
+- 매물·매도인(I): 체크리스트, REA/Domain 송출, 공유 링크형 매도인 리포트, 전자서명 계약, AI 매물 설명, 가격 가이드 증거 기록과 underquoting 검사, 오프마켓 선공개
+- 구매자·인스펙션(J, K): 구매자 매칭, 투자자 수익률·LVR, 캘린더 충돌 검사·ICS, 오픈홈 명부, 온라인 예약, 피드백 요청·요약, 노쇼 작업
+- 오퍼·경매·거래(L): 딜 파이프라인, 체크리스트, AML 미완료 시 계약 발송 차단, 주별 쿨링오프, 디지털 오퍼 순위, 경매(신분 확인 등록, 온라인 입찰, VIC/NSW vendor bid 1회 규칙), 계약금 추적, 변호사·컨베이언서 딜룸
+- 임대 관리(M): 렌트 롤, 합법적 항목만 받는 임대 신청, 연체(1·3·7일 SMS, 기준 도달 시 주 통지서 초안), AI 수리 분류와 업체 배정, 입주·정기·퇴거 점검(주별 주기), 사람만 발급하는 통지서, 12개월 1회 임대료 인상 규칙, 화재경보기·가스·전기·보증금 일정, 임대인·임차인 포털
+- 상업(N): 임대 스케줄·WALE, 12·6·3개월 중요 날짜 알림, 임대 파이프라인, 비밀유지 동의 후 IM 열람, 법인 조회(stand-in), $/m² 비교, 관리비 예산·정산
+- 분양·개발(O): 프로젝트·로트, 가격표 재조정(낙관적 잠금), 동시 홀드 경쟁 방지, EOI·홀딩 디파짓, 채널 파트너 포털, 계약~정산 파이프라인(선셋 경고), 디스플레이 키오스크, 공사 진행 소식·구매자 포털, 대출기관 presales 리포트, FIRB 검사
+- 백오피스·신탁(P): 커미션 분배(GST, 프랜차이즈 수수료, 상한), Xero/MYOB 인보이스(stand-in), 매매·임대 신탁 계좌(마이너스 불가, 순차 영수증 번호, 역분개만), 은행 대사(CSV, 자동 매칭, 3-way reconciliation 균형 시에만 서명), 에이전트 정산
+- 팀(Q): 목표·점수판, 작업·워크플로 규칙, 브랜드 키트, 공유 리드 풀, 채용 온보딩 체크리스트, AI 통화 코칭 점수
+- 분석(R): 대시보드, 퍼널, 자연어 리포트(허용된 의미 계층만), 아침 브리핑, 정산·커미션·공실 예측, 이상 알림
+- AI 플랫폼(S): 내 데이터 Copilot, 승인 대기열(수정 후 승인), 지식 베이스, 에이전트 라이브러리(자율 상한), MCP 서버, 문서 추출, 노코드 에이전트 빌더
+- 컴플라이언스·연동(T): AML/CTF CDD, DNCR 30일 캐시, 호주 데이터 위치, 해시 체인 감사 로그, Entra ID SSO·MFA, API 키, 서명된 웹훅, 통합 마켓플레이스, 주거 광고 차별 검사, 주별 중개법 규칙
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음. zip 6개 전체를 `price|pricing|$숫자|AUD|USD|subscription|plan|tier|billing|stripe|seat|licen|fee|cost` 등으로 검색해 결과를 하나씩 확인함. EstatePulse 자체 요금제, 구독 플랜, Stripe 설정, 좌석 가격 모두 없음
+  - 참고가만 (판매 가격 아님): DM 우편 1통 기본 비용 `cost_per_piece = 1.6`(p3_misc.py, 고객이 바꾸는 입력값), 광고 stand-in의 가상 리드당 비용(meta 28, google 45, tiktok 22, linkedin 85, adapters.py 시뮬레이션), 테스트의 광고 예산 $3,000/$1,000 상한, AI 월 토큰 상한 기본 5,000,000(config.py), 관리 수수료·GST 계산식(고객 거래 금액)
+  - "plan" 검색 결과는 전부 액션 플랜, growth 계획, off-the-plan(분양) 뜻
+- 숫자 소구 (README)
+  - "All 176 catalogued features across five phases are built and tested"
+  - "99 tests on PostgreSQL 16, 97 + 2 PostgreSQL-only on SQLite"
+  - 기능 수 단계별 11 / 54 / 56 / 47 / 8 = 176 (catalogue.json과 정확히 일치), 모듈 20개, 프리셋 7개
+  - 수락 테스트: "포털 문의에 60초 안에 답하고 인스펙션 예약", "60일 시뮬레이션 동안 광고 지출이 상한을 넘지 않음", "한 로트에 동시 홀드 25건이면 정확히 1건만 성공", "신탁 계좌가 샌드박스에서 대사됨"
+- 이 숫자들은 전부 **테스트 안의 가짜 어댑터와 가상 데이터 위의 결과**. 실제 고객, 실제 포털 응답 시간, 실제 광고 지출 측정 아님
+
+#### 규정/컴플라이언스 주장
+- 인증 주장 없음. README "Going live" 표에서 펜테스트, Essential Eight, ISO 27001, SOC 2를 **앞으로 해야 할 일**로 정직하게 적음. Phase 4 수락 테스트 옆 ISO 27001 stage 1 감사는 "소프트웨어 테스트로 통과할 수 없는 조직 감사"라고 스스로 명시
+- 코드가 직접 구현한 법·규칙 (주석과 규칙 표 기준, **법률 검토 흔적 없음**)
+  - Spam Act s17·s18(발신자 표시, 수신거부 링크, STOP 즉시 처리), DNCR(전화만, 30일 유효)
+  - AML/CTF: CDD, PEP·제재 검사(stand-in), 강화 CDD와 의심 거래 보고는 사람만
+  - Underquoting: VIC Estate Agents Act s47AF(가격 범위 10%), NSW Property and Stock Agents Act s72A
+  - 주별 쿨링오프 영업일(VIC 3, NSW 5, QLD 5, ACT 5, NT 4, SA 2, WA·TAS 0). 공휴일 미반영이라고 코드 주석에 명시
+  - 주거 임대 규칙 VIC, NSW, QLD만 상세. 나머지 주는 "verify" 표시된 기본값
+  - 반차별(주거 광고): 연방·주 반차별법 + Meta Housing 특별 광고 카테고리 중 엄격한 쪽을 호주에도 적용
+  - Privacy Act: APP 3(임대 신청 항목 제한), APP 6(파트너 소개 동의), 자동 결정 기록(AgentRun)
+  - FIRB: 기존 주택 외국인 매입 금지 2027-03-31까지, 신규 주택은 승인·면제 증명
+  - 호주 데이터 위치: production 설정에서 Azure 지역이 australiaeast/australiasoutheast가 아니면 시작 거부 (설정값 검사일 뿐 실제 인프라 코드 없음)
+- README가 스스로 단 단서: `rules.py`의 주별 값은 "각 주 당국과 변호사가 확인해야 함", 신탁 회계는 "각 중개사무소의 신탁 감사인이 검토하기 전에는 인증된 시스템을 대체하지 않음"
+
+#### 코드 실제 상태
+- 테스트 개수 (직접 셈): `def test_` 함수 90개 + `@pytest.mark.parametrize` 1곳(차별 광고 10가지 케이스) = **수집 99개**. 그중 2개는 PostgreSQL에서만 도는 RLS 테스트(`skipif`) → SQLite 97 + 2 skip. **README 주장과 정확히 일치.** 단계별 README 숫자(42 / 62 / 83 / 93 / 99)도 각 zip을 세어 보면 모두 일치 (Phase0 42, Phase1 62, Phase2 74함수+9 = 83, Phase3 84+9 = 93, Phase4 90+9 = 99)
+  - 실행은 안 함(규칙). 통과 여부는 README 주장만 있음
+- 실제로 동작하는 로직 (코드 읽기 기준): 테넌트 격리(ORM + RLS 정책), 해시 체인 감사, 기능 토글 해석·의존성·잠금, guardian 동의·발신자·수신거부 검사, 주별 규칙 계산, 신탁 원장 마이너스 방지·역분개·대사 서명 조건, 분양 로트 동시 홀드 방지, 커미션·GST 계산, 광고 지출 상한, 승인 대기열, MCP JSON-RPC 처리
+- **외부 연동은 전부 stand-in(가짜).** `adapters.py`: 메시징(SMS·이메일·WhatsApp)은 기록만, REA/Domain 업로드는 기록만 + 조회수는 ID 글자로 계산한 가짜 숫자, 전자서명·신분 확인(번호 끝이 0이면 실패)·제재 검사("vladimir example"만 적중)·DNCR(번호 2개만 등록)·소셜 게시·광고(일 예산 97% 지출 시뮬레이션)·Xero/MYOB·영상 렌더(가짜 URL)·데이터 보강 모두 가짜. `adapters_mode = "live"`로 바꿔도 실제로 바뀌는 건 웹훅 HTTP 전송 하나뿐
+- **AI:** `ai.py`의 AnthropicProvider는 실제 Claude API 호출 코드가 있지만, 키가 없으면 템플릿 문장을 돌려주는 StubProvider. 테스트는 전부 stub. 번역은 stub이 원문을 그대로 돌려줌(코드 주석이 인정). 지식 검색은 키워드 겹침(벡터 검색 아님)
+- 음성 에이전트: 통신사 웹훅을 받는 엔드포인트와 대화 로직만. STT/TTS 없음(README "Going live"에 필요 항목으로 명시)
+- 화면(UI) 없음: JSON API + 아주 단순한 서버 HTML 문자열 몇 개(동네 SEO 페이지, 매물 마이크로사이트, 영상 메시지, 브로슈어). README "The native app is a separate client"
+- 예약 작업: `scripts/worker.py`가 60초마다 모든 조직의 모든 작업을 돌리는 단순 루프(Procrastinate 미적용)
+- 인증: 개발 모드는 HS256 토큰 + `/api/v1/dev/token`(production에서는 안 붙음), production은 Entra ID OIDC + MFA 필수 검사
+- 배포: Dockerfile, Alembic 마이그레이션 5개뿐. Terraform·Bicep 같은 Azure 인프라 코드 없음, 배포·실고객 흔적 없음
+- 판정: **코드 일부 동작** (테스트 99개, 개수 README와 정확히 일치. 핵심 규칙·장부·격리 로직은 실코드. 그러나 AI는 stub, 포털·문자·소셜·광고·신분 확인·회계 연동은 전부 가짜, UI 없음, 실제 고객·배포 검증 0)
+
+#### 디자인 시각 자료
+- **없음.** 이미지 파일, 로고, 스크린샷, 목업, Figma 링크, 영상, 프론트엔드 코드(React/Next/Vue, CSS, 디자인 토큰) 모두 없음 (최종 zip 91개 파일 중 .py/.md 외에는 .env.example, Dockerfile, alembic.ini, catalogue.json, script.py.mako, pyproject.toml, 셸 스크립트 2개뿐)
+- 실행하면 볼 수 있는 화면 (코드상, 실행 안 함)
+  - FastAPI 자동 API 문서 `/docs` (README "http://localhost:8000/docs")
+  - 서버가 문자열로 만드는 최소 HTML: 매물 브로슈어(`p2_api.py` `/listings/{id}/brochure`, Arial, 헤더 배경 = 브랜드 키트 색), 중개사무소 사이트 목록(`/site/{token}`), 동네 SEO 페이지·매물 마이크로사이트(`p3_misc.py`, schema.org JSON-LD, "Some images are virtually staged" 표시), 영상 메시지 페이지(`/vm/{token}`), 수신거부 페이지(consent.py)
+- 색 값으로 남은 것: 브랜드 키트 기본값 primary `#14213D`(진한 남색), accent `#E85D4A`(산호 주황) (`models/p1.py`, `p1_platform.py`). 고객 브랜드 기본값일 뿐 EstatePulse 제품 디자인 시스템 아님
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 근거 문서 부재: README가 "네 개의 승인된 문서"(Architectural System Document 15장 수락 테스트, Concept Document 6장 프리셋, Benchmarking Report 176개 기능, Stakeholder Deck)를 근거로 들지만 폴더에 하나도 없음. 176개 기능 목록이 어떤 벤치마크에서 왔는지 확인 불가
+- "All 176 features are built": 라우트와 로직은 있지만 외부 서비스가 필요한 기능 상당수(포털 송출, 소셜 게시, 광고, 음성, 신분 확인, 회계, 영상, 이미지 보정, 법인 조회)는 stand-in 위에서만 "built". README의 Going live 표가 이를 인정하므로 거짓은 아니지만, 사이트 문구로 "176 features"를 쓰면 과장
+- 최종 README 안의 오래된 문장: Phase 0 부분 "Channel adapters are stand-ins... real SMS, email and WhatsApp adapters arrive in Phase 1"과 "Procrastinate worker wiring lands with Phase 1"이 그대로 남아 있지만, 최종본에도 실제 어댑터와 Procrastinate는 없음. 또 "42 tests pass", "62 tests pass" 같은 단계별 숫자가 최종 README에 남아 맨 위 "99 tests"와 섞여 읽힘
+- `.env.example`의 `EP_BUILD_PHASE=0`: config 기본값은 4인데 README 안내대로 `.env.example`을 복사하면 Phase 1~4 기능 전부가 "available: false"가 되어 켤 수 없음
+- 버전 표기 불일치: pyproject `version = "0.1.0"`, description "(Phase 0: Foundations)" vs main.py `VERSION = "1.0.0"`, README 제목 "EstatePulse 1.0". main.py docstring도 아직 "(Phase 0: Foundations)"
+- `adapters_mode = "live"` 설명("live requires provider credentials per adapter")과 달리 live로 바꿔도 웹훅 HTTP만 실제로 바뀜. 나머지 실연동 코드 없음
+- "Azure Australia East" 스택 주장: 설정 검사와 Dockerfile 주석뿐, 인프라 코드 없음
+- 영상 렌더 stand-in URL이 `https://media.estatepulse.dev/...`: 실제 도메인 소유 여부 미확인(가짜 주소일 가능성)
+- 이름: 폴더명은 CRM_EstatePulse, 코드·README 모두 "EstatePulse". 대외 이름 확정 문서 없음
+
+#### 업종
+- 부동산 한 업종(호주). 그 안에서 주거 매매, 임대 관리, 상업, 분양 개발, 구매자 대리인, 프랜차이즈를 프리셋으로 나눔
+- 허브 산업: **Real Estate**에 넣는 것이 자연스러움 (`data.js` Real Estate에는 현재 Plotara 하나). 새 산업은 불필요. 다만 같은 "~Pulse CRM" 계열(BuildPulse, CarePulse, EduPulse, RetailPulse, kinderpulse, Hospitalitypulse)이 여러 업종에 있어, 허브에서 "업종별 CRM" 시리즈로 묶을지 각 산업에 흩을지 결정 필요
+
+#### 겹침
+- **Plotara (기존 허브 Real Estate, 1장 13행): 같은 산업, 정반대 쪽.** 꼼꼼히 비교한 결과
+  - 사용자: Plotara = 집 **사는 사람**(구매자, 집주인, 투자자) 중심 B2C + 중개인은 성과형 파트너 / EstatePulse = **중개사무소 내부 업무**용 B2B CRM
+  - 겹치는 기능
+    - 시세 추정: Plotara M5 AVM(80% 범위, 비교 사례, PDF 리포트) ↔ EstatePulse D1 비교 매매 CMA(VIC 10% 범위 안), D2 공개 가치 추정 페이지
+    - 투자자 지표: Plotara 임대료·수익률·LVR·에퀴티 빌더(M21) ↔ EstatePulse J3 투자자 프로필(수익률, LVR), J4 투자·임대 계산기
+    - 중개인 대상 판매: Plotara Agent Starter/Professional 좌석, Agency 좌석 요금(M20) ↔ EstatePulse 전체가 중개사무소용. **같은 고객(중개사무소)에게 두 제품이 다른 값으로 접근**하게 됨
+    - 매물 데이터: Plotara M26 매물 통합 검색(타 포털·중개사 매물 모으기, 법률 잠금) ↔ EstatePulse I2 REA/Domain 송출, B2 포털 웹훅, H1 중개사무소 사이트 검색
+    - 집주인 연락: Plotara M26 집주인 연락 3방식(TCPA/DNC/Spam Act 위험 명시) ↔ EstatePulse D3 집주인 월간 업데이트, D5 파워 다이얼러(DNCR 차단)
+    - 대출·보험·시공: Plotara 핵심 수익원 ↔ EstatePulse는 J6 파트너 소개(동의 기록)만. 겹침 적음
+  - 지역: Plotara 10개국 / EstatePulse 호주 전용
+  - 결론: 직접 경쟁보다는 **한 쌍(구매자 쪽 Plotara + 중개사무소 쪽 EstatePulse)**으로 보여 줄 수 있음. 단 두 폴더가 서로를 언급하지 않음(근거 없음). 중개인 요금 정책은 반드시 하나로 정해야 함
+- **Pulse (우리 팀 AI 소셜미디어 제품, 1장 18행): 이름과 기능 둘 다 겹침.**
+  - 이름: "EstatePulse"의 "Pulse"가 우리 실제 운영 제품 Pulse와 같음. 새 13개 중 ~Pulse가 7개(BuildPulse, CarePulse, EduPulse, EstatePulse, Hospitalitypulse(2), RetailPulse, kinderpulse)라 고객이 "Pulse의 업종판"으로 오해할 가능성 큼
+  - 기능: EstatePulse Social Studio(G1~G10)는 Facebook·Instagram·TikTok·LinkedIn 게시, AI 게시물·릴 대본, 세로 영상, 예약·승인, 소셜 분석으로 **Pulse의 핵심 기능과 직접 겹침**. 단 EstatePulse 쪽은 stand-in이라 실제 게시 안 됨
+- **BlueGen (1장 5행):** 리드 운영. EstatePulse C(AI 리드 생성)·B(리드 배분)·D5 다이얼러·DNCR, Spam Act 동의 검사가 BlueGen의 "정리된 명단 + 사람 승인 발송"과 개념이 겹침. 업종이 다름(BlueGen은 어린이집·요양·리테일·치과·칼리지)
+- **Crew OS (1장 15행):** Crew OS 업종 템플릿 20개에 real estate, property management가 있음. EstatePulse S2 에이전트 라이브러리(자율 상한), S3 노코드 에이전트 빌더, 승인 대기열이 Crew OS의 "자율 수준 + 예외 대기열"과 같은 개념
+- **Watchdog (1장 3행):** 위험 AI 도구는 승인으로, 해시 체인 감사 로그, 킬 스위치에 가까운 토글. 개념 겹침(EstatePulse는 자기 안의 AI만 통제)
+- **HR Module (1장 14행):** EstatePulse Q5 채용·온보딩 체크리스트, P5 에이전트 정산이 소규모로 겹침
+- **새 13개 폴더**
+  - CRM_BuildPulse, CRM_CarePulse, CRM_EduPulse, CRM_RetailPulse, CRM_kinderpulse, CRM_Hospitalitypulse 2, Hospitalitypulse: 폴더 목록만 보면 BuildPulse·CarePulse에 `Phase0_Foundations`, `Phase1_Core_CRM` 같은 같은 이름의 zip이 있어 **같은 틀로 만든 업종별 CRM 시리즈일 가능성이 높음**(내용은 확인 안 함). 공통 기반(테넌시, 동의 guardian, 토글, 감사)을 공유하는지는 각 담당 초안과 대조 필요
+  - ClinicOS, Iceman, Picker, Reception 24:7, SoloPilot: 이름상 겹칠 수 있음(확인 안 함). Reception 24:7은 이름상 EstatePulse의 AI ISA·음성 에이전트(문의 즉답·예약)와 겹칠 수 있음(확인 안 함)
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: EstatePulse (이름 확정 전. Pulse와의 관계 결정 필요)
+- short-name chip: EstatePulse
+- summary: A CRM for Australian real estate agencies, with compliance built in.
+- desc: Leads, listings, inspections, rentals and trust accounts in one system for your agency, with consent, DNCR and underquoting checks on every message before it goes out.
+- highlights
+  - [Answer enquiries fast, "Portal and web enquiries get a reply and an inspection time, and harder questions go to an agent.", message-circle]
+  - [Checks before anything is sent, "Every email, SMS, post and ad is checked for consent, opt-outs and fair housing wording first.", shield-check]
+  - [Set up for how you work, "Switch modules on for sales, rentals, commercial or projects, office by office.", toggle-right]
+
+##### Tool page
+- hero desc: EstatePulse brings an agency's daily work into one place: leads and enquiries, listings and vendor reports, inspections, contracts, rentals and trust accounts. Messages, posts and ads pass the same compliance checks before they go out, and the decisions that matter stay with your people.
+- journey (단계 예시: 리드에서 정산까지)
+  1. Capture: enquiries from portals, your website, open homes and social lead ads land in one inbox
+  2. Respond: an AI assistant replies and offers inspection times. Negotiation and legal questions go to an agent
+  3. List: listing checklist, price guide record, vendor report link and agreements for e-signing
+  4. Contract: offers ranked, identity checks completed before any contract is sent, cooling-off dates by state
+  5. Manage: rentals, maintenance, inspections and trust accounts after the sale or lease
+- features
+  1. Leads routed to the right agent · "Enquiries are assigned by your rules and move on if no one responds in time." · Round robin, listing agent or shared pool · Time limits with automatic hand-on · Lead source tracked
+  2. Compliance on every message · "Consent, sender details, opt-outs and DNCR are checked when a message is queued and again when it is sent." · Withdrawn consent stops queued messages · STOP replies honoured · Price wording checked against the price guide
+  3. Rentals and maintenance · "Rent roll, arrears reminders, inspections and repairs follow each state's rules." · State notice periods · Urgent repairs flagged · Notices issued only by a person
+  4. Trust accounts · "Ledgers that cannot go below zero, with reconciliation that must balance before sign-off." · Sequential receipts · Reversals instead of edits · Sign-off by the licensee
+- ai cards: AI enquiry replies, listing descriptions and post drafts, call summaries, a copilot over your own data. 모두 "drafts for your team to check" 표현
+- audience cards: Sales agencies / Property managers / Commercial and project teams
+- FAQ
+  - Q: Who is EstatePulse for? A: Real estate agencies in Australia, from single offices to franchise groups, including property management, commercial and project sales teams.
+  - Q: Does the AI send messages on its own? A: Only within the limits you set. Replies and posts go through the same compliance checks, and risky actions wait for a person to approve.
+  - Q: Can I turn off features we do not use? A: Yes. Each office can switch modules on or off. A small set of compliance features always stays on.
+  - Q: Where is our data kept? A: EstatePulse is designed to run in Australian Azure regions.
+- 빼야 할 주장: "176 features built", "99 tests", "answered in under 60 seconds", REA·Domain·Meta·TikTok·LinkedIn·Xero·MYOB를 연결된 것처럼 쓰는 것(전부 파트너 승인·키 필요), "trust accounting compliant" 또는 신탁 시스템 대체(감사인 검토 전), ISO 27001·SOC 2(계획), 주별 법 준수 보장(변호사 확인 전), AI 음성 에이전트가 바로 전화 받는다는 표현(STT/TTS 없음), 번역 기능(stub), 화면·앱 캡처(UI 없음)
+- 아이콘: message-circle, shield-check, toggle-right(이미 icons.js에 있음), building-2, house-heart, coins 재사용 가능
+
+#### CEO에게 확인할 것
+- README가 근거로 든 문서 4개(Architectural System Document, Concept Document, Benchmarking Report, Stakeholder Deck)를 받을 수 있는지. 지금 폴더는 코드뿐이라 가격, 대상, 로드맵 근거가 없음
+- 이름: "EstatePulse"와 다른 ~Pulse CRM들이 우리 운영 제품 Pulse의 업종판인지, 별개 제품인지. Social Studio 기능이 Pulse와 겹치는데 Pulse에 맡길지
+- Plotara와 관계: 같은 Real Estate 안에서 Plotara(구매자 쪽)와 EstatePulse(중개사무소 쪽)를 한 쌍으로 보여도 되는지. 중개인·중개사무소 요금은 어느 제품 기준인지
+- 가격: 폴더에 없음. 사무소당, 사용자(좌석)당, 모듈·프리셋별 중 어떤 방식인지
+- Phase4_Complete와 v2 중 v2가 최종인지 (차이는 Dockerfile·pyproject 배포 수정뿐)
+- 실제 연동 계획: REA/Domain 파트너 계약, Meta 앱 심사, SMS·통신사, 신분 확인(DVS), 신탁 감사인 검토 중 진행 중인 것이 있는지
+
+#### 가장 큰 리스크
+- 코드가 "176개 기능 완료, 99개 테스트 통과"를 내세우지만 포털·문자·소셜·광고·신분 확인·회계 연동은 전부 가짜이고 AI는 키 없이 stub, 화면도 없음. 여기에 신탁 회계, AML, 주별 임대·중개법처럼 틀리면 중개사무소가 면허 처분을 받을 수 있는 영역을 "자동 준수"처럼 보이게 쓰면 과장 광고와 법적 책임 위험이 큼. 또 이름(Pulse)과 Social Studio 기능이 우리 운영 제품 Pulse와 겹치고, 같은 Real Estate 산업의 Plotara와 중개인 고객·요금이 충돌함
+
+### 2-21. HospitalityPulse (Hospitalitypulse, CRM_Hospitalitypulse 2)
+
+#### 읽은 파일
+- 경로: `Others_261204/Hospitalitypulse/` 와 `Others_261204/CRM_Hospitalitypulse 2/` (작업 사본에서 읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
+- **두 폴더는 완전히 같은 사본.** 182개 파일 전부 md5를 경로 순서대로 뽑아 비교(`cmp`): 파일 목록과 내용 100% 일치. 메인 세션의 `diff -rq` 결과와 같음. 그래서 제품 섹션은 하나로 씀. "CRM_Hospitalitypulse 2"는 이름 뒤 " 2"가 붙은 동기화·복사 사본으로 보임
+- zip 없음. 풀린 파이썬 프로젝트 하나(파일 수정 시각 2026-11-29). Archive 폴더 없음. 문서(docx, pptx, pdf) 없음, 이미지 없음
+- README가 근거로 드는 "01 Benchmark, 02 System Architecture, 03 Concept, 04 Stakeholder Deck (29 November 2026)"은 **이 폴더에 없음**. 다른 새 폴더(CRM_EduPulse)의 Gap Analysis 문서가 이 제품을 `HospitalityPulse_Complete.zip`이라는 이름으로 벤치마크한 기록이 있어, 원래 zip으로 전달된 코드로 보임
+- 정독: README.md(257줄, 전체), docs/platform-access.md, .env.example, .github/workflows/ci.yml, Dockerfile, pyproject.toml, alembic.ini, scripts/dev_db.sh, scripts/seed_pilots.py, app/main.py, app/core/config.py, catalogue.py, catalogue.json(구조·212개 기능 집계), hookset.py, decisions.py, regions.py, integrations.py, runtime.py, app/seeds/pilot_profiles.py, app/edge/main.py, app/ai/gateway.py(앞 절반), guardrails.py(정규식 부분), adapters 전체(클래스 목록 + payments.py, phase2.py, distribution.py, growth2.py 앞부분, messaging.py), infra/main.bicep(리소스 목록) + params 6개 중 au, migrations 0001·0011, tests/conftest.py, tests/test_phase3_inc1·inc2(테스트 목록과 앞부분)
+- 훑어봄(grep 위주): app/modules/* 서비스·라우터 21개 묶음(가짜 어댑터 연결 지점, 가격 단어), models_p1~p10(테이블)
+- 규모: app 파이썬 131파일 약 17,700줄 + catalogue.json 3,732줄, 테스트 약 3,700줄(21파일), 마이그레이션·스크립트 약 430줄. DB 테이블 156개, API 엔드포인트 데코레이터 약 290개
+- 허브 비교: `formee-hub/data.js`에 이 제품 없음(브리프 확인 기준)
+
+#### 무엇인지
+- **호텔·리조트·레스토랑·바·이벤트 장소·여행사용 "AI 우선, 소셜 우선" CRM의 백엔드 API.** README 첫 줄 그대로 "AI-first, social-first CRM for hotels, resorts, restaurants, bars, venues, events and travel operators"
+- 한 시스템 안에 손님 프로필(CRM), 대화형 예약 AI(웹챗·WhatsApp·전화), 소셜 미디어 게시·DM 수신함, 마케팅 자동화, 단체·기업·웨딩 영업(제안서·계약·BEO), 매출 예측, 로열티·리뷰, 컴플라이언스를 다 넣음. 기능 카탈로그 212개, 21개 모듈(A~U)
+- 같은 회사의 "Pulse 제품군" 중 하나: 코드가 `pulse-hooks/2.1`이라는 공통 이벤트 규격을 정의하고 retailpulse, estatepulse, edupulse, kinderpulse, carepulse, buildpulse의 기본값까지 같이 들고 있음(app/core/hookset.py). README는 "RetailPulse와 같은 스택·패턴"이라고 명시
+- 이름은 확정 아님: 결정 D-6 "HospitalityPulse, working name pending trademark check"
+- 용어 설명
+  - PMS: 호텔 객실·예약 관리 시스템(Mews, Oracle OPERA 등). POS: 식당 계산대 시스템(Square, Toast)
+  - OTA: Booking.com, Expedia 같은 온라인 여행사. GDS: 여행사용 예약 네트워크(Amadeus)
+  - RMS: 객실 요금 추천 시스템(IDeaS, Duetto). BEO: 행사 주문서(시간표·메뉴·인원·배치도)
+  - Regional stamp: 나라별로 따로 띄우는 서버 묶음. 여기선 us, ca, uk, au(NZ 포함), asia(싱가포르), jp 6개
+  - RLS: PostgreSQL의 행 단위 보안. 테넌트(고객사) 데이터가 섞이지 않게 DB에서 막음
+
+#### 누구를 위한 것인지
+- 업종 프리셋 5개(catalogue.json presets): Hotel and resort, Restaurant and bar group, Venue and events, Travel and tourism operator, Enterprise hospitality group
+- 대상 국가: 미국, 캐나다, 영국, 호주, 뉴질랜드, 말레이시아(및 동남아), 일본 (결정 D-4, regions.py). **호주 단독이 아니라 7개국 동시 전제**
+- 사용자: owner, admin, manager, staff, readonly 역할(security.py) + 손님(게스트 포털, 매직 링크) + 웨딩·행사 플래너(30일 링크 포털)
+- 파일럿: `app/seeds/pilot_profiles.py`에 **실제 회사 이름**으로 목표 10곳 + 백업 7곳 + 가상 1곳(예: Lettuce Entertain You, Union Square Hospitality Group, Solotel, YTL Hotels, Hoshino Resorts 등). 코드 주석이 "No contact has been made", "seed/demo tenant profiles and test scenarios ONLY"라고 명시. 데모 테넌트 이름은 "DEMO · <회사명>"으로 만들어짐(scripts/seed_pilots.py)
+- 외부 판매 SaaS 전제: 요금제 4개(starter, growth, scale, enterprise), 고객사 프로비저닝 API, 국가별 서버
+
+#### 핵심 특징
+- 한 손님 기록에 모든 채널: 웹챗, WhatsApp, SMS, 이메일, 전화, Facebook·Instagram DM, OTA 메시지가 하나의 수신함과 손님 프로필로
+- AI 에이전트가 예약까지: 객실·테이블 예약 에이전트, 컨시어지, 고객지원, 단체 RFP 접수, 웨딩 상담, 가격 협상 에이전트. 단 금액·환불·크레딧은 자율 수준(L0~L3)과 승인 대기열로 사람에게
+- AI 안전 규칙이 코드에 있음: 가격은 도구 결과에서만, 알레르기 "free" 주장은 승인된 지식에서만, 카드번호 마스킹, 프롬프트 인젝션 표시(guardrails.py)
+- 기능 하나하나 켜고 끄기: 212개 기능 토글(요금제 → 프리셋 → 조직 → 브랜드·호텔 → 아울렛 순서, 의존성 검사)
+- 데이터 거주(residency) 설계: 6개 지역 서버, Azure OpenAI는 지역 배포만(Global 금지), 일본 데이터는 일본 안에(APPI)
+- AI는 Azure OpenAI 한 곳만 + 오프라인 규칙 기반 대체. 다른 AI 주소는 시작 시 거부
+
+#### 주요 기능
+README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 212개 전부 "delivered"로 등록됨
+- A 플랫폼: 멀티 호텔·아울렛 테넌시, 역할, 기능 토글, 감사 로그, 샌드박스(데모 조직 복제 후 운영 반영), 직원 모바일 백엔드(푸시)
+- B 손님 데이터: 통합 프로필 + AI 요약, 동일인 병합(되돌리기 가능), 선호·알레르기·기념일, CSV 가져오기 AI 매핑, 데이터 웨어하우스 내보내기
+- C 연동: Mews PMS(첫 커넥터), Oracle OPERA(OHIP), Amadeus GDS, Square POS, 예약엔진 웹훅, Booking.com·Expedia 메시지, RMS(IDeaS·Duetto·Atomize), 이벤트 플랫폼(Cvent·Delphi·Tripleseat), Rezdy 투어
+- D 리드 생성 에이전트: 리드 오케스트레이터, 댓글 → DM 전환, 리드폼 즉시 응답, RFP 접수, 웨딩 에이전트, 리드 점수, 기업·여행사 잠재고객 발굴(국가별 콜드메일 규칙), 크리에이터(인플루언서) 검색, 추천인 제도, AI 검색엔진 노출용 schema.org·llms.txt
+- E 소셜 허브: Facebook, Instagram, LinkedIn, TikTok 계정 연결, AI 콘텐츠 스튜디오, 승인 후 최적 시간 예약 게시, 댓글·DM 수신함, AI 댓글 관리, Meta 리드 광고, 소셜 리스닝, UGC 사용 권한 받기
+- F 대화형 예약: 예약·테이블·컨시어지·지원 에이전트, 웹챗·WhatsApp·SMS, AI 고지, 번역, Stripe 결제 링크(보증금)
+- G 음성: Azure Communication Services 전화 응대(AI임을 밝히고 녹음 동의 먼저), WhatsApp 음성 메모 받아쓰기, 예약 재확인 전화, 직원 음성 명령
+- H 협상·패키지: 요금 정책 엔진(최저가 = BAR x % 와 RMS 최저가 중 높은 쪽), 협상 에이전트(최저가는 절대 노출 안 함), 단체 견적, 패키지 마진 검사, 업셀
+- I 마케팅 에이전트: 이메일·SMS·WhatsApp 템플릿, AI 카피라이터, 프롬프트 한 줄로 캠페인 초안, 여정 자동화 8종, A/B 테스트, 동의·수신거부·빈도 제한(7일 3회)·야간 금지(21~09시), 최적 발송 시간, 다음 행동 추천, AI 이미지, 유료 광고 예산 이동
+- J 세분화·예측: 규칙·자연어 세그먼트, RFM, 재방문·노쇼·취소 확률, 할인 민감도, 기념일 감지
+- K 개인화·손님 경험: VIP·알레르기 도착 알림, 온라인 체크인(여권 암호화), 일정 추천, 객실 요청 → ALICE·HotSOS 등, 게스트 포털, 룸서비스 주문, 팁
+- L 로열티·리뷰: 포인트·등급·유료 클럽, 기프트카드(국가별 최소 유효기간), 리뷰 요청(리뷰 게이팅 없음), 리뷰 답글 에이전트, 설문 NPS, 경쟁사 평점 비교, 챌린지
+- M 서비스: 통합 수신함, AI 분류, SLA 큐, 직원 인계, 서비스 회복 보상, 분실물, 대화·통화 품질 점수
+- N 단체·기업·행사 영업: 계정·기회·파이프라인, 객실 블록, 행사장 다이어리, 제안서·계약(사람 승인 필수), 전자서명, BEO, 결제 일정·인보이스(Xero), 기업 요율, 영업 시퀀스, 플래너 포털, 딜 위험
+- O 매출 인텔리전스: 90일 객실 예측(점유율·ADR·RevPAR), 커버 수 예측, 이벤트 파이프라인, 페이스, 직판 vs OTA, 자연어 분석, 매일 GM 브리핑, 경쟁 세트 지표(MPI·ARI·RGI)
+- P 레스토랑·바: 테이블 예약, POS 연결, 노쇼 카드 홀드, 프라이빗 다이닝, 티켓 행사, 배달 플랫폼, 메뉴 엔지니어링, 바 탭(연령 확인)
+- Q 여행·투어: 투어 상품·출발편, 여행사·DMC 요율, 픽업·추가상품, 다일 일정, 날씨 취소
+- R AI 에이전트 상거래: ChatGPT 같은 AI 비서용 예약 API(`agentic` 스코프), 에이전트 간 서명된 오퍼, MCP 서버, Google 호텔 가격 피드
+- S 컴플라이언스: 채널·목적별 동의, 열람·삭제 요청, 카드 마스킹, 사기 탐지, SMS 발신자 등록, 국가별 주류 문구 차단
+- T 연동·확장: 결제, 서명 웹훅, 앱 마켓플레이스, 회계, 광고 플랫폼, Zapier·Make·n8n, Wi-Fi 포털, M365·Google Workspace
+- U AI 워크스페이스: 코파일럿, 에이전트 스튜디오(커스텀 에이전트, L2까지), 에이전트 템플릿, "디지털 직원", 프롬프트 단축어
+- README의 Phase 0~3, increment 1.1~3.2는 **개발 단계**이지 제품 모듈이 아님
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음. 요금제 이름만 있음: `app/core/catalogue.py` `PLANS` = starter / growth / scale / enterprise (요금제별로 쓸 수 있는 기능 모듈 범위만 정의, 금액 없음). `app/core/models.py` 조직 기본 플랜은 `growth`. Stripe price, 구독 금액 상수 없음. README, docs, .env, 테스트 어디에도 판매 금액 없음
+- 참고가만 (판매 가격 아님)
+  - AI 비용 단가 설정(config.py): 1k 토큰당 마이크로달러 fast 150/600, standard 2,500/10,000, reasoning 10,000/40,000, embed 20. 브랜드당 월 AI 예산 기본 US$200(`ai_default_monthly_budget_micros`). 음성 받아쓰기 비용은 "(verify pricing)" 근사값
+  - 가짜 예약엔진 샘플 객실가: Deluxe King MYR 520/박, Sea View Suite MYR 890/박(adapters/distribution.py)
+  - Stripe는 손님 결제(보증금, 결제 링크, 카드 홀드)용이지 이 SaaS 구독 결제용이 아님
+- 숫자 (전부 코드의 설정값·규칙, 실측 아님)
+  - 212개 기능(AI 110, Auto 91, Core 11), 21개 모듈, Phase 1 94개, Phase 2 93개, Phase 3 24개, 대표 기능(star) 4개: 훅 레이어, AI 음성 접수, 자율 협상 에이전트, 매출 예측
+  - 6개 지역 서버, 7개국, 연동 대상 23개(integrations.py)
+  - 마케팅 빈도 7일 3회, 야간 21~09시 금지, 이메일 반송 2% 또는 불만 0.1% 넘으면 캠페인 정지, 광고 예산 하루 최대 20% 이동, 예측 구간 80%/95%, 재확인 전화 10~20시, 에이전트 결제 대기 15분 후 취소, 20실 이상 단체는 영업팀으로
+- 성과 숫자(전환율, 매출 증가, 고객 수) 주장은 **없음**. 좋은 점
+
+#### 규정/컴플라이언스 주장
+- 인증(ISO, SOC 2, PCI DSS) 주장 **없음**. 카드는 "Stripe가 결제 페이지를 호스팅, 카드 데이터 미저장"으로 설계
+- 지역별 법 이름을 코드에 명시(regions.py): 미국 주 개인정보법·TCPA, 캐나다 PIPEDA·퀘벡 Law 25·CASL, 영국 UK GDPR·DPA 2018·PECR, 호주 Privacy Act 1988, 뉴질랜드 Privacy Act 2020, 말레이시아·싱가포르 PDPA, 일본 APPI. **준수 주장이라기보다 지역별 규칙의 설계 근거로 적혀 있음**
+- 콜드 B2B 메일 국가별 규칙(D8): 미국·말레이시아·싱가포르·영국 기업은 수신거부 방식, 캐나다·호주·뉴질랜드·일본은 동의 또는 공개된 업무 주소 필요. README가 스스로 "(local counsel to confirm)"
+- 주류: 호주·뉴질랜드·영국에서 "bottomless", "all you can drink" 문구 차단, 주류 캠페인은 연령 확인 대상자만, 18세 미만이라고 말한 손님에게 주류 추천 금지
+- 기프트카드 최소 유효기간: 미국 5년, 호주·뉴질랜드 3년, 캐나다 없음(코드 규칙, 법률 검토 표시 없음)
+- 리뷰: "no review gating"(모든 손님에게 같은 리뷰 링크). 크리에이터 아웃리치에 #ad 고지
+- SMS 미국 10DLC·toll-free·short code 발신자 등록, 이메일 SPF·DKIM·DMARC 요구
+- 통화 녹음: 동의 후에만 녹음 시작, AI임을 먼저 밝힘
+- 이름 상표: "pending trademark check"(D-6)
+
+#### 코드 실제 상태
+- 스택: Python 3.12, FastAPI, SQLAlchemy async + PostgreSQL 16(RLS), Redis(선택), Alembic 마이그레이션 11개, 워커(잡 큐·아웃박스·스케줄러), 글로벌 엣지 앱, Docker(gunicorn), Azure Bicep, GitHub Actions
+- **프론트엔드 없음.** HTML, 템플릿, CSS, JS, 이미지 0개. JSON API와 FastAPI 자동 문서(`/docs`, 운영 환경에선 꺼짐)뿐. CRM_EduPulse의 Gap Analysis 문서도 "RetailPulse and HospitalityPulse do not contain that interface in their code zips"라고 같은 결론
+- 테스트 개수: README "pytest -q # 170 tests". **직접 세어 정확히 170** (`def test_` 기준, parametrize 없음). 파일별: phase1_inc1 18, inc2 17, inc3 16, phase2_inc1 15, inc2 12, inc3 10, inc4 10, inc5 6, phase3_inc1 8, inc2 7, toggles 6, hooks 6, tenancy_auth 8, config_regions 8, webhooks_connector_edge 6, ai_gateway 5, integrations_pilots 5, jobs_outbox 3, platform_misc 4. 실제 PostgreSQL + RLS 필요(conftest가 스키마를 지우고 다시 만듦). 실행 안 함(규칙)이라 통과 여부는 README 주장뿐
+- 테스트 밀도: 테스트 1개가 기능 여러 개를 한꺼번에 확인하는 방식(예: Phase 3 기능 24개를 테스트 15개로). 212개 기능 대비 170개라 기능별 깊이는 얕음. 마지막 테스트 `test_full_catalogue_delivered`는 "카탈로그 212개가 전부 delivered 집합에 있다"는 등록 여부 확인
+- **"212 of 212 delivered"의 의미:** `catalogue.py`의 `DELIVERED_BY_INCREMENT` 집합에 코드 212개가 모두 들어 있다는 뜻(직접 대조: 누락 0). 기능별 서비스 코드와 API는 실제로 있음. 그러나 외부 세계와 닿는 부분은 대부분 가짜
+- 외부 연동 실제 상태 (코드 대조)
+  - 실제 HTTP 클라이언트가 서비스에 연결된 것: Stripe 결제 링크·홀드, Mews, OPERA OHIP, Amadeus GDS(경로 placeholder), ACS 이메일·SMS(개발·테스트 환경이 아니고 HP_ACS_ENDPOINT가 있을 때만), ACS 전화, Meta/LinkedIn 게시(GraphSocial), Google 리뷰(운영 환경만), Square, Xero(설정에 따라). 단 테스트는 전부 가짜(Fake*)로 돌고 **실제 API에 붙여 본 흔적 없음**
+  - 실제 클라이언트 코드는 있지만 앱 어디에서도 생성되지 않는 것(사용처 0): Booking.com·Expedia 메시지(OtaMessagingAdapter), RMS(RmsClient), 이벤트 플랫폼(EventPlatformClient), Rezdy, Microsoft Graph 캘린더, Meta 맞춤 타깃·Business Agent 인계. 서비스 함수는 기본값으로 `FAKES[...]`를 씀
+  - 처음부터 가짜뿐인 것: 소셜 리스닝, 기업·여행사 잠재고객 발굴, 크리에이터 검색, IP → 회사, AI 검색엔진 노출 확인(전부 `FAKE_DATA` 하나), 광고 플랫폼 예산 반영(`FAKE_ADS`, 주석 "real clients per platform after API access (verify)"), 데이터 웨어하우스(`FakeLake`), 날씨(`FakeWeather`), Toast POS, 테이블 예약 외부 시스템(OpenTable 등, README "need partner API access")
+- 파트너 승인 상태: `integrations.py` `APPLICATION_STATUS`가 Mews만 "demo_environment", 나머지 22개(Meta, WhatsApp, TikTok, LinkedIn, OPERA, Booking.com, Expedia, Amadeus 등) 전부 **"to_submit_phase0"(신청 전)**. 즉 Meta App Review, WhatsApp Business, TikTok, OHIP 등 핵심 연동이 아직 승인 0
+- AI: Azure OpenAI 호출 코드(관리 ID, 지역 배포, 토큰 비용 기록, 예산 상한)는 실제로 있음. 테스트 환경은 엔드포인트가 없으면 강제로 오프라인 대체(키워드 분류, 고정 문구, 해시 임베딩)로 돎. 에이전트는 오프라인일 때 같은 도구로 "결정론적 계획"을 실행. **실제 모델로 돌려 본 결과 기록 없음**
+- 예측: README "LightGBM driver model arrives once six months of history exist". 지금은 픽업 모델 + 계절 단순 대체
+- 인프라: Bicep 템플릿(Log Analytics, App Insights, Key Vault, ZRS 스토리지, PostgreSQL Flexible D4ds_v5, Redis, Azure OpenAI gpt-4o-mini·gpt-4o·text-embedding-3-small, Speech, Container Apps)과 6개 지역 파라미터, CI의 지역별 배포 매트릭스는 있음. **실제 배포 흔적 없음**(도메인 기본값 `hospitalitypulse.example`, 이미지 `ghcr.io/formee/hospitalitypulse:latest`는 placeholder)
+- 실제 고객 0: 파일럿 18곳은 "no contact" 데모 프로필
+- 판정: **코드 일부 동작** (테스트 170, README 개수와 정확히 일치. 테넌시·RLS·토글·훅·아웃박스·규칙 엔진·가드레일은 실제 로직. 그러나 UI 없음, 외부 연동은 테스트상 전부 가짜이고 파트너 승인 0, AI 실호출·배포·실고객 검증 0)
+
+#### 디자인 시각 자료
+- **없음.** 두 폴더 모두 이미지, 스크린샷, 로고, 목업, pptx/docx, HTML, CSS, 프론트엔드 코드(React/Vue/Jinja), 디자인 토큰, Figma 링크, 영상 0개 (`find`로 png/jpg/svg/html/css/js/tsx 0개, `HTMLResponse`·`jinja`·`figma` grep 0건)
+- 화면으로 볼 수 있는 건 "실행하면 볼 수 있는" FastAPI 자동 API 문서(`/docs`)뿐이고, 이건 개발자용 화면이지 제품 디자인이 아님
+- README가 언급하는 04 Stakeholder Deck, 03 Concept도 폴더에 없어 디자인 근거 0
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- README 제목 "all phases complete (212 of 212)" vs 실제: 기능 코드는 있지만 외부 연동 상당수가 가짜 기본값이거나 생성되지 않는 클라이언트, 파트너 신청 0건. "complete"는 "카탈로그 등록 + 가짜 어댑터로 테스트됨"의 의미
+- README 아래쪽 "Tests (Phase 0)", "Not in Phase 0 (by design)" 절은 Phase 0 시절 문구가 그대로 남아 있음(Phase 3까지 끝났다는 위쪽 내용과 어긋남). 예: "Guest-facing agents ... stay switched off by the build-phase gate (HP_BUILD_PHASE=0)" 인데 .env.example은 `HP_BUILD_PHASE=3`
+- pyproject.toml 설명 "(Phase 0 foundations)", 버전 0.0.1: README의 "all phases complete"와 안 맞음
+- README "94 in Phase 1" vs catalogue.json: phase 값 1이 94개, 0이 1개(A10), 2가 93개, 3이 24개. 합 212로 맞음(사소함)
+- README "Built from the approved documents 01~04": 그 문서들이 폴더에 없어 확인 불가
+- docs/platform-access.md 표에는 11개 플랫폼만 있으나 integrations.py는 23개(Square, Toast, Xero, QuickBooks, 운영 시스템, 배달, 광고, M365, Google Workspace, Wi-Fi, Stripe 추가). 문서가 코드보다 좁음
+- Toast는 README에서 "pending partner access"인데 integrations.py에는 Phase 1 연동으로 등록
+- 파일럿 프로필에 실존 회사 이름: "Ten target pilot profiles ... used only as seed/demo". 데모 조직 이름이 "DEMO · Hoshino Resorts" 식이라 외부에 보이면 관계가 있는 것처럼 오해 가능
+- 6개 지역 "with in-country backup": asia 스탬프(싱가포르)는 `dr_region None`, 백업 지역 없음. README 표현과 다름
+
+#### 업종
+- 프리셋 기준: 호텔·리조트, 레스토랑·바 그룹, 이벤트 장소, 여행·투어 운영자, 대형 호스피탈리티 그룹
+- 허브 8개 산업(HR, Sales and Marketing, Security, Education, Health, Childcare, Real Estate, Sports) 어디에도 맞지 않음. **새 산업 "Hospitality"(또는 "Hospitality and Travel") 추가를 제안.** 대안은 Sales and Marketing(CRM·소셜·마케팅 성격)이지만, 예약·PMS·BEO·객실 예측이 핵심이라 업종 페이지가 따로 있는 편이 정확함
+
+#### 겹침
+- **Pulse (우리 팀 AI 소셜미디어 제품): 이름과 기능 둘 다 겹침.** 이름이 "~Pulse"로 같은 계열이라 "Pulse의 호텔판"으로 읽힐 수 있음. 기능도 E 모듈(소셜 허브: 네트워크별 AI 콘텐츠 스튜디오, 브랜드 보이스, 승인 후 최적 시간 예약 게시, 소셜 리스닝)과 I9(AI 이미지)가 Pulse의 핵심(브랜드 맞춤 콘텐츠 생성·게시)과 직접 겹침. 코드에서 우리 Pulse를 언급하는 곳은 없음. Pulse 브랜드와의 관계(같은 브랜드 확장인지, 별개인지) 결정 필요
+- CRM_RetailPulse: README가 "Same stack and patterns as RetailPulse"라고 명시, RetailPulse 폴더 파일 90여 곳에 같은 `pulse-hooks` 문자열이 있음(grep). 같은 뼈대의 업종별 변형
+- CRM_EstatePulse, CRM_EduPulse, CRM_kinderpulse, CRM_CarePulse, CRM_BuildPulse: 이 코드의 `hookset.py`가 그 제품들의 훅 기본값을 정의하고 있어 **같은 Pulse CRM 제품군**(코드 근거). CRM_EduPulse 문서는 이 제품의 협상·음성 모듈을 벤치마크 대상으로 씀. 각 폴더 내용 자체는 확인 안 함
+- CRM_Hospitalitypulse 2: **완전히 같은 파일**(md5 182개 일치). 별도 제품 아님
+- BlueGen(리드 운영): D 모듈(리드 생성, 잠재고객 발굴, 콜드 B2B 메일 국가별 규칙, 사람 승인)과 개념 겹침
+- Crew OS(AI 역할 팀): U3·U4 "에이전트 템플릿", "디지털 직원(역할·근무시간·매니저·큐 좌석이 있는 커스텀 에이전트)"이 Crew OS 개념과 거의 같음
+- Watchdog(AI 에이전트 감독): 자율 수준 L0~L3, 금액 행동 승인 대기열, 에이전트 실행 로그가 Watchdog의 승인·정지 개념과 겹침
+- Reception 24:7: 이 제품의 전화·채팅 AI 응대(G1, F1~F4)와 이름상 겹칠 수 있음(확인 안 함)
+- ClinicOS, Iceman, Picker, SoloPilot: 이름상 직접 겹침 없음(확인 안 함)
+- 기존 허브 18개 중 Primeform·Sportsman(스포츠), LMS·SMS 등과는 겹침 없음
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: HospitalityPulse (상표 확인 전 working name. 공개 이름 결정 필요)
+- short-name chip: HospitalityPulse
+- summary: One guest record for hotels, restaurants and venues, with AI that answers and books.
+- desc: HospitalityPulse brings guest messages, bookings, social channels, marketing and group sales into one place. AI agents answer guests and take bookings within your rules, and anything involving money or exceptions goes to your team.
+- highlights
+  - [One inbox for every channel, "Web chat, WhatsApp, SMS, email, calls and social messages arrive in one place, linked to the guest.", inbox]
+  - [AI that books within your rules, "Booking and table agents quote only your real rates and availability, and hand off when they should.", calendar-check]
+  - [Your team approves what matters, "Refunds, credits, contracts and campaigns wait for a person before they go out.", shield-check]
+
+##### Tool page
+- hero desc: Hotels, restaurants and venues talk to guests on a dozen channels. HospitalityPulse keeps every conversation, booking and preference in one guest record, lets AI agents handle routine requests within your rules, and brings anything involving money or exceptions to your team.
+- journey (flow 5단계): Connect your systems (PMS, POS, booking engine) → Guests message on any channel → AI answers and books within your rules → Your team approves money, contracts and exceptions → Marketing and loyalty follow the stay
+- features
+  1. One guest record · "Every message, stay, order and preference for a guest, in one profile." · Duplicate guests merged, and reversible · Allergies and occasions always kept · Consent recorded per channel · 시각: 손님 프로필 카드(최근 숙박, 알레르기 칩, 채널 아이콘)
+  2. AI guest agents · "Booking, table, concierge and support agents on web chat, WhatsApp and phone." · Says it is AI on the first reply · Prices only from your live rates · Hands over to staff at any time · 시각: 채팅 + "Hold for 15 minutes · Pay deposit" 카드
+  3. Groups, events and weddings · "Enquiries, proposals, room blocks and event orders in one sales pipeline." · Proposals and contracts approved by a person · Function space diary with conflicts · Event orders with dietary counts · 시각: 파이프라인 + BEO 카드
+  4. Marketing that respects consent · "Campaigns, journeys and social posts, drafted by AI and approved by your team." · Consent, quiet hours and frequency caps on every send · Two-person approval for alcohol or price claims · 시각: 캠페인 초안 + 승인 대기
+  5. Forecasts and a daily brief · "Rooms, covers and pipeline forecasts with ranges, and a short brief for the general manager." · Direct versus OTA bookings · Pace against last year · 시각: 예측 띠 차트 + GM 브리핑 카드
+- ai cards
+  - [message-circle, "Guest replies", "Answers questions from your approved knowledge, with sources."]
+  - [calendar-check, "Bookings", "Takes room and table bookings and sends a payment link for the deposit."]
+  - [handshake, "Group quotes", "Drafts group offers inside your rate policy and sends larger requests to sales."]
+  - [star, "Reviews", "Drafts replies in your brand voice and queues poorer reviews for approval."]
+- extra (업종 표): Hotels and resorts · Restaurants and bars · Venues and events · Tours and travel (프리셋 4개)
+- audience cards
+  - [General managers and owners, "One view of guests, bookings and revenue across properties.", 사진: 호텔 로비의 매니저]
+  - [Front office and reservations, "Fewer repeat questions, with AI handling routine requests.", 사진: 프런트 데스크]
+  - [Sales and events teams, "Enquiries, proposals and event orders in one pipeline.", 사진: 행사장 셋업]
+- FAQ
+  - Q: Can the AI give away discounts? A: No. It only quotes rates from your own policy, never reveals your floor, and sends anything outside the policy to a manager.
+  - Q: Which systems does it work with? A: It is designed to connect to property management, point of sale, booking engine and messaging systems. Connections depend on each partner's approval. Ask the Formee team about your setup.
+  - Q: Where is guest data stored? A: In the region for your country, in Microsoft Azure.
+  - Q: How can I try HospitalityPulse? A: Request a demo and the Formee team will walk you through it.
+- 빼야 할 주장: "212 features complete"·"all phases complete", 특정 연동 이름(Mews, Oracle OPERA, Booking.com, Expedia, Meta, WhatsApp, TikTok, Toast, Cvent 등)을 "연결됨"으로 표기(파트너 신청 전), 실존 파일럿 회사 이름, "compliant with PDPA/APPI/GDPR" 같은 준수 문구, 매출·전환 개선 수치(근거 없음), AI 자율 예약이 사람 없이 돈을 처리하는 것처럼 쓰는 문구, 가격표(근거 없음)
+- 필요 아이콘(lucide): hotel 또는 bed-double, utensils(레스토랑), inbox, calendar-check, handshake, star, message-circle. 새 산업이면 산업 아이콘 "hotel"(lucide에 있음) 추가
+
+#### CEO에게 확인할 것
+- 두 폴더(Hospitalitypulse, CRM_Hospitalitypulse 2)가 완전히 같은 사본인데, 둘 다 올린 이유가 있는지(최신본이 따로 있는지)
+- 공개 이름: "HospitalityPulse"는 상표 확인 전 working name. 우리 Pulse(AI 소셜미디어)와 같은 브랜드 확장으로 갈지, 이름을 바꿀지
+- 허브 산업: 새 "Hospitality" 산업을 만들지, Sales and Marketing에 넣을지. 같은 CRM 제품군(Retail, Estate, Edu, Kinder, Care, Build)을 각 업종에 하나씩 넣을지, "CRM" 묶음으로 보여줄지
+- 근거 문서 01 Benchmark ~ 04 Stakeholder Deck을 받을 수 있는지(가격, 화면 구상이 거기 있을 가능성)
+- 가격: 요금제 이름(Starter, Growth, Scale, Enterprise)만 있음. 금액과 과금 단위(호텔당, 아울렛당, 객실 수 기준)
+- 파트너 신청(Meta, WhatsApp, OPERA OHIP, Booking.com 등) 진행 여부와, 파일럿 목록의 실존 회사 이름을 데모에 써도 되는지
+- 프론트엔드(직원용 화면) 계획이 있는지. 지금은 API만 있음
+
+#### 가장 큰 리스크
+- README가 "all phases complete, 212 of 212"라고 하지만 화면이 하나도 없는 API 백엔드이고, 핵심 연동(OTA, 소셜, PMS 대부분)은 가짜이거나 파트너 승인 전, AI 실호출·배포·실고객이 0임. 이를 허브에 "완성된 호텔 CRM"처럼 올리면 과장 광고가 되고, 여기에 우리 Pulse와 이름·기능(소셜 콘텐츠 생성·게시)이 겹치며, 파일럿 목록의 실존 회사 이름이 관계가 있는 것처럼 보일 위험까지 겹침.
+
+### 2-22. RetailPulse (CRM_RetailPulse)
+
+#### 읽은 파일
+- 경로: `Others_261204/CRM_RetailPulse/` (읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
+- 폴더 구성: `README.md`(735바이트) + zip 30개 + `Archive/`(비어 있음, 확인). 문서(docx, pptx, pdf, xlsx)와 이미지 파일은 **하나도 없음**.
+- 폴더 맨 위 `README.md`: "RetailPulse code. 네 개의 설계 문서(`../docs`)가 승인된 뒤 코딩 시작" + 계획 폴더 구조(app/ml, app/adapters 등) + 스택(Python 3.12, FastAPI, PostgreSQL 16, Redis, Azure Australia East). 이 README가 말하는 설계 문서 4개(코드 주석상 "02 System Architecture", "03 Concept" 등)는 **폴더에 없음**.
+- zip 30개, 각각 따로 풀어서 비교 (모두 `retailpulse/` 한 폴더, 중첩 zip 없음). 파일 수:
+  - Phase0_MultiRegion 53 · Phase1 Slice1 59 · Slice2 64 · Slice3 71 · Slice4 76 · Slice5 82 · Slice6a 87 · Slice6b 92 · Slice7 98 · Slice8 103 · Slice9 108 · Slice10 114 · Slice11 120 · Slice12a 129 · Phase1_Complete 139
+  - Phase2 SliceP2-1 145 · P2-2 151 · P2-3 155 · P2-4 160 · P2-5 164 · P2-6 170 · P2-7 176 · P2-8 181 · P2-9 186 · P2-10a 191 · Phase2_Complete 196
+  - Phase3 SliceP3-1 202 · P3-2 207 · P3-3 212 · AllPhases_Complete 217
+- **zip끼리 관계 (diff -rq로 순서대로 29쌍 비교):** 전부 **누적 스냅샷**(증분 아님). 앞 단계 zip의 파일이 다음 zip에서 사라진 경우가 29쌍 모두 **0건**("Only in 앞 zip" 0줄). 그래서 **AllPhases_Complete가 나머지 29개 zip의 파일을 전부 포함**하고, 공통 파일(main.py, registry, config, worker, PLAN 문서 등)은 단계마다 갱신된 최신판. 이름에 "Complete"가 붙은 zip은 마지막 slice를 하나 더 담고 있음: Phase1_Complete = Slice12b, Phase2_Complete = P2-10b, AllPhases_Complete = P3-4 (이 세 slice는 따로 된 zip이 없음).
+- 정독: 최종본(AllPhases_Complete) 기준 README.md, docs 7개 전부(DECISIONS, PHASE1_PLAN, PHASE1_STATUS, PHASE2_PLAN, PHASE3_PLAN, PLATFORM_ACCESS, REGIONS), core 전부(config, registry, registry_data 183개 기능 목록, toggles, regions, models, security, hooks), ai/gateway·guardrails·agents, platformx/data_router(웹 앱 셸), ops/payments, agentic/service 앞부분, customers/service 앞부분, CI(.github/workflows/ci.yml), tests/conftest, test_phase3_agentic 일부. 나머지 모듈은 docstring과 Fake/stand-in, 가격·규정 키워드 위주로 grep 확인.
+- 단계별 비교용: Phase0 zip의 DECISIONS, REGIONS, README를 최종본과 diff.
+- 규모(최종본): app 파이썬 약 22,000줄(모듈 31개 폴더 약 18,600줄), 테스트 약 5,570줄(파일 31개), 생성된 SDK(Python 1,071줄 + TypeScript 542줄), Alembic 마이그레이션 30개, Bicep(스탬프 262줄 + 엣지 34줄 + 지역 파라미터 4개), 엔드포인트 데코레이터 약 338개
+- 단계별로 추가된 것 (diff의 새 파일 + PLAN 문서 기준)
+  - Phase0_MultiRegion: 기반(테넌시·지역 스탬프, 역할·API 키, 기능 토글·프리셋, 훅 8개, 감사 로그, 잡 큐·아웃박스, AI 게이트웨이, Shopify 커넥터, 엣지 릴레이, Bicep, CI). 테스트 18
+  - Slice1 고객·동의(customers) · 2 메시징(messaging: 이메일·SMS·WhatsApp) · 3 여정·세그먼트(journeys, segments) · 4 소셜 허브(social) · 5 리드 에이전트(leadgen, ai/agents.py) · 6a 대화형 커머스·상담(support) · 6b 방문자·퀴즈(tracking) · 7 협상·쿠폰(offers, support/deals.py) · 8 음성 접수(voice) · 9 예측·매출 예측(insights) · 10 로열티·리뷰·추천(loyalty, PHASE1_STATUS.md 추가) · 11 캠페인(campaigns) · 12a 데이터·가드레일·코파일럿(data, workspace, ai/guardrails.py) · Phase1_Complete(=12b) 커넥터·영업 파이프라인·SSO·SDK(commerce/connectors.py, sales, sdk/, scripts/gen_sdk.py). 테스트 24 → 110
+  - P2-1 반품·스토어 크레딧(returns) · P2-2 매장·POS·픽업·구독(store) · P2-3 예측 2(insights/predict) · P2-4 VIP 티어·검색·번들(experience) · P2-5 음성·서비스 2(voice/outbound, support/quality) · P2-6 결제·회계·배송(ops) · P2-7 마켓플레이스·피드·AI 검색(channels) · P2-8 소셜 리스닝·크리에이터(creators) · P2-9 B2B(b2b) · P2-10a MCP 서버·에이전트 스튜디오(platformx) · Phase2_Complete(=P2-10b) 데이터웨어하우스·이메일 전달성·모바일 웹앱(platformx/data*.py, scripts/test_pg.sh). 테스트 117 → 186
+  - P3-1 매장 클라이언텔링·사이즈·사진 검색(instore) · P3-2 머천다이징·재고 예측(merch) · P3-3 콘테스트·샘플·B2B 재주문(engage) · AllPhases_Complete(=P3-4) AI 에이전트 결제(ACP/UCP)·앱 마켓·디지털 직원·샌드박스(agentic). 테스트 193 → 214
+
+#### 무엇인지
+- **"AI-first retail CRM in the Pulse family"** (README 첫 줄). 리테일 브랜드(온라인 쇼핑몰, 매장, 마켓플레이스, B2B 도매)를 위한 올인원 CRM + 마케팅 + 상담 + 커머스 백엔드 API. 고객 데이터, 메시지 발송, 소셜, AI 상담·쇼핑 에이전트, 협상, 음성, 로열티, 예측, POS, 결제, 마켓플레이스, B2B까지 한 코드베이스에 모음.
+- 기능 카탈로그 = **183개 기능 토글**(21개 모듈 A~U, Phase 1 90개 · Phase 2 71개 · Phase 3 22개). 기능마다 조직·브랜드·매장 단위로 켜고 끔. 모드는 AI 109 · Auto 63 · Core 11 (registry_data.py를 직접 셈).
+- 구조: 지역별 "스탬프"(us, uk, asia, au 4개 Azure 리전)에 데이터·AI·음성을 두고, 전역 "엣지"는 라우팅과 플랫폼 웹훅 중계만(개인정보 없음). 조직은 판매 지역의 스탬프에 저장.
+- "Pulse family / shared Pulse core": 훅 세트 `pulse-hooks/2.0`(lead.created, message.received, deal.stage_changed, voice.intake_completed, order.placed, cart.abandoned, return.requested, review.posted)를 다른 Pulse 제품도 써야 한다고 DECISIONS D-2에 적음. 즉 업종별 "~Pulse" CRM 시리즈의 리테일판.
+- 원칙(문서 반복): 돈이 걸린 결정(할인, 환불, 가격)은 결정론적 코드가 정하고 AI는 문장만 씀. 모든 에이전트 행동은 행동 로그 + 승인 대기열(자율 수준 L0~L3). 소비자 법적 권리(불량품 환불)는 리텐션 오퍼로 막지 않음.
+- 용어
+  - 스탬프(stamp): 한 지역에 통째로 배포되는 앱·DB·AI 묶음
+  - RLS(row-level security): PostgreSQL에서 테넌트별로 행 접근을 막는 기능. 테스트를 PostgreSQL RLS로도 돌리게 CI에 적혀 있음
+  - ACP / UCP: AI 쇼핑 에이전트(ChatGPT 등)가 가게에서 바로 결제하게 하는 프로토콜(코드에 ACP 2026-01-30, UCP 2026-04-08 버전 기록)
+  - MCP 서버: 외부 AI 클라이언트가 RetailPulse 데이터를 읽고 "제안"만 쓰게 하는 연결점
+  - 10DLC: 미국 기업 문자 발신 번호 등록 제도
+
+#### 누구를 위한 것인지
+- 리테일 브랜드 5가지 프리셋: DTC(자사몰 브랜드), OMNI(온·오프라인 리테일러), SOC(소셜·마켓플레이스 셀러), B2B(도매), ENT(멀티 브랜드 그룹)
+- 지역: 미국, 영국·유럽, 아시아(싱가포르·말레이시아), 호주·뉴질랜드. 중동은 서비스 안 함(D-3d). 통화 USD, GBP, EUR, SGD, MYR, AUD 등, 언어 영어·말레이어·중국어
+- 파일럿(D-4, "Approved by owner"): 말레이시아 DTC 브랜드(asia), 호주 옴니채널 리테일러(au), 미국 브랜드 1곳(us, 프리셋 미정). 실명은 없음. 코드에는 organisations.pilot 플래그만 있음
+- 사용자: 브랜드의 운영자·마케터·상담원·매장 직원·매니저(역할·스코프), 플랫폼 운영자는 Formee(config 주석 "Platform operator (Formee) provisions tenants")
+- 외부 판매 SaaS 전제(요금제 entitlement, 테넌트 프로비저닝, 앱 마켓)
+
+#### 핵심 특징
+- 기능 183개를 전부 스위치로: 프리셋, 의존성, 요금제 상한, 조직·브랜드·매장 단위 덮어쓰기
+- 지역 데이터 보관: 판매 지역 스탬프 안에 데이터·AI 호출·음성. 허용된 AI 리전 밖이면 시작 거부, 잘못 설정되면 오프라인 대체로 떨어짐
+- AI는 Azure OpenAI 하나(같은 지역), 장애 시 결정론적 "offline stand-in". 브랜드별 월 AI 예산
+- 에이전트 안전장치: 자율 수준 L0~L3, 승인 대기열, append-only 행동 로그, 프롬프트 인젝션 차단·카드번호 제거, 가격·할인 하한 검증(AI가 말한 가격이 카탈로그와 다르면 차단)
+- 동의 중심 메시징: 채널·목적별 동의 원장, 지역별 조용한 시간(보류 후 발송), 주간 발송 상한, STOP/START/HELP, 마켓플레이스 구매자는 마케팅 대상 아님(D-13)
+- 리테일 특화: 협상 에이전트(하한가 비공개, 양보 순서), 장바구니 회수 최소 인센티브 학습, 반품 포털(법정 권리 우선), POS 3종(Shopify POS, Square, Lightspeed), 마켓플레이스 5종, AI 검색 노출(ChatGPT·Gemini 등 유입 집계), AI 에이전트 결제(ACP/UCP)
+
+#### 주요 기능
+- 모듈 21개(registry_data.py): A 플랫폼·관리, B 고객 데이터·ID, C 커머스 커넥터·카탈로그, D AI 리드 생성 에이전트, E 소셜 허브(Facebook, Instagram, TikTok, LinkedIn), F 대화형 커머스·AI 쇼핑 에이전트, G 음성 접수·음성 에이전트, H 협상·오퍼·프로모션, I 마케팅 자동화·여정, J 세그먼트·예측, K 개인화·검색·추천, L 로열티·리뷰·추천인, M 고객 서비스·헬프데스크, N 영업 파이프라인·B2B, O 매출 인텔리전스·예측, P 옴니채널·POS, Q 주문·배송·구독, R 에이전틱 커머스·AI 노출, S 컴플라이언스·개인정보·신뢰, T 연동·확장, U AI 워크스페이스·코파일럿
+- 대표 기능 (PHASE 문서 기준)
+  - 고객: 통합 프로필 + AI 요약, ID 매칭·되돌릴 수 있는 병합, 동의 원장, 개인정보 요청(지역별 법정 기한), 가져오기 미리보기, 커스텀 필드, 데이터 품질 에이전트
+  - 메시징·마케팅: 이메일·SMS·WhatsApp 한 파이프라인, 환영·장바구니·구매 후·윈백 여정, 자연어 세그먼트, RFM, 프롬프트로 캠페인 초안(승인 필요), 개인별 발송 시각, A/B(z-test), 브랜드 보이스 검사기
+  - 소셜: 계정 연결, 플랫폼별 AI 초안, 승인·최적 시간 예약 게시, 통합 인박스, 스팸 숨김·답글 제안, 소셜 리스닝, 크리에이터 발굴·커미션, UGC 사용권
+  - 상담·커머스: AI 쇼핑 에이전트(재고 있는 것만), AI 상담 에이전트(주문 소유자에게만 주문 정보), 상담 인박스·분류·SLA, 협상(채팅·WhatsApp), 쿠폰, 채팅 결제 링크
+  - 음성: 동의 먼저 받는 AI 전화 접수(영어, 말레이어, 중국어), WhatsApp 음성 메모, 착불(COD) 확인 전화·문자(CONFIRM/DECLINE)
+  - 로열티·리뷰: 포인트, 추천인(사기 검사), 검증 리뷰, 부정 리뷰 숨기지 않는 모더레이션, VIP 티어·유료 멤버십, 콘테스트·스핀(확률 공개)
+  - 예측: CLV·이탈 기준선, 13주 매출 예측(80/95% 구간, 백테스트 MAPE), 다음 주문일, 할인 민감도, 이상 감지, 재고 소진일·재주문량
+  - 운영: POS 3종, 픽업, 구독, 결제(Stripe, Billplz, iPay88 호스팅 페이지), 회계 일지(Xero, MYOB, NetSuite, SAP B1), 택배(J&T, Ninja Van, Pos Laju, DHL, Australia Post, Sendle), 마켓플레이스(Shopee, Lazada, TikTok Shop, Zalora, Amazon), 상품 피드(Google, Meta, TikTok)
+  - B2B: 회사·신용 한도·가격표, 견적(정책 내 가격 설명), 결제 조건 협상, 영업 시퀀스(근거 기록 필수), WhatsApp 재주문
+  - 플랫폼: REST API + OpenAPI 생성 SDK(Python, TS), 서명된 웹훅, Zapier/Make, MCP 서버, 에이전트 스튜디오, 디지털 직원, 앱 마켓, 샌드박스, 모바일 웹 앱(PWA 셸)
+- Phase·Slice는 **개발 단계**이지 제품 모듈이 아님. 사이트에는 "183 features"보다 위 기능 묶음으로 보여야 함
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음 (판매 가격 금액 없음. `app/core/registry.py`에 요금제 이름 4개 Starter / Growth / Scale / Enterprise와 요금제별 포함 모듈만 정의, 금액 없음)
+  - 요금제별 모듈: starter = A B C E F I J L M S T, growth = starter + D G H K O Q U, scale = growth + N P R, enterprise = 전부, A8(샌드박스)는 Enterprise 전용. 주석 "Plans (Concept section 14, indicative)": 금액이 있을 수 있는 Concept 문서는 폴더에 없음. 새 조직 기본 요금제는 growth(models.py)
+  - DECISIONS D-7: "POS is a Scale-plan feature"
+  - grep 범위: 폴더 README, 30개 zip 전부(md, py, json, ts, bicep, yml, 테스트)에서 price, pricing, $숫자, AUD, USD, per month, subscription, plan, tier, billing, stripe, seat, licen, fee, cost 등
+- 참고가만 (판매 가격 아님)
+  - AI 토큰 단가 설정(config.py, "verify against Azure pricing"): 1k 토큰당 마이크로달러 입력 fast 150 · standard 2,500 · reasoning 1,100 · embed 130, 출력 600 · 10,000 · 4,400 · 0 (클라우드 비용 추적용)
+  - 브랜드별 AI 월 예산 기본 US$500(registry.py `monthly_limit_usd`)
+  - 고객사 설정 기본값: 로열티 Silver 500.00, Gold 1,500.00(통화 단위 minor 50000/150000), 최소 마진 45%
+  - 기능 설명 속 예시: "cost per lead under RM8"
+  - 테스트 데이터: Linen shirt 90.00 AUD, 원가 27.00 등
+- 문서에 나오는 숫자(전부 기능 범위·설계값, 실측 성과 아님): 183 features(90/71/22), 4 regions, 8 hook points, 13주 예측 80/95% 구간, 28일 백테스트, 협상 최대 3라운드, 에이전트 오퍼 토큰 30분, 결제 재시도 1/3/5일, 리뷰 후 추천 초대 90일에 1회
+- 성과 KPI, 고객 수, 매출 효과 같은 마케팅 숫자는 **없음**
+
+#### 규정/컴플라이언스 주장
+- 인증(ISO, SOC 2 등)이나 "compliant" 주장은 **없음**. 대신 지역별 법률 이름을 코드에 목록으로 둠(regions.py)
+  - 미국: CAN-SPAM, TCPA·FCC, 주 개인정보법(CCPA/CPRA)
+  - 영국·유럽: UK GDPR·Data Protection Act 2018, PECR, EU GDPR
+  - 아시아: 싱가포르 PDPA·DNC, 말레이시아 PDPA(2024 개정)
+  - 호주: Privacy Act 1988·APPs, Spam Act 2003, Do Not Call Register Act 2006
+- 기능 설명 S2: "Malaysia PDPA, Australia Privacy Act and Spam Act, GDPR: access, correction and deletion requests"
+- 결제: 호스팅 결제 페이지만 써서 "PCI SAQ A" 범위(카드번호 미저장, 토큰만)
+- 이메일: RFC 8058 원클릭 수신거부, SPF/DKIM/DMARC 검사, 하드 바운스 억제
+- 미국 AI 전화는 사전 동의(TCPA), 영국은 분석 쿠키 동의 필요, 미국 콘테스트는 구매 불필요 추첨, 호주는 주별 경품 허가 번호
+- 반품: 불량·파손·오배송은 환불·교체를 분명히 제시(호주 소비자법을 이름으로 쓰지는 않음, "statutory-rights rules")
+- PHASE1_STATUS가 스스로 "Legal review: Counsel" 미완료로 적음(동의 문구, 리뷰 인센티브, 협상 고지, 녹음 고지, UK 분석 동의, 데이터 처리 약관)
+- 상표: "RetailPulse" 상표 확인 미완(D-6), 제품명·도메인은 설정값(`RP_PRODUCT_NAME`, 기본 도메인 retailpulse.example)
+
+#### 코드 실제 상태
+- 스택: Python 3.12, FastAPI, SQLAlchemy async, PostgreSQL 16(RLS) / 테스트는 SQLite, Alembic, Redis, PyJWT, Azure Container Apps·Key Vault Bicep, GitHub Actions(테스트 → Bicep 컴파일 → main 브랜치면 4개 스탬프 배포)
+- **테스트 개수: 직접 센 값 214개**(`def test_`, 31개 파일, parametrize 0개). README나 문서에는 테스트 개수 주장이 **없음**(대신 "each slice ships with tests on SQLite and PostgreSQL"). 단계별 직접 센 값은 위 "읽은 파일" 참고(18 → 110 → 186 → 214). 테스트는 함수 하나가 여러 API 호출을 이어 가는 긴 시나리오형(예: ACP 결제 테스트는 카탈로그 가격 강제, 멱등성, 결제 수단 없으면 409, 권한 없는 키 403까지 확인). 실행은 안 했으므로 통과 여부는 확인 못 함(문서도 "통과했다"고 쓰지는 않음)
+- 실제로 동작할 로직(코드로 읽힘): 테넌시, 역할·스코프, 토글 해석, 훅, 감사 로그, 잡 큐·아웃박스, 동의·조용한 시간·발송 상한, 세그먼트 규칙, 협상 정책 엔진, 쿠폰, 로열티 원장, 예측(통계 기준선), 웹훅 서명 검증(Shopify, Meta, Stripe, Billplz, iPay88 HMAC), ACP/UCP 결제 흐름, 엣지 라우팅
+- **외부 연동은 거의 전부 가짜(Fake) 또는 미구현**: `FakeShopify`(실제 토큰 교환은 `NotImplementedError`, "wired when the app is approved"), `FakeProvider`(이메일·SMS·WhatsApp), `FakeSocial`, `FakeSpeech`, `FakeDialer`, `FakeCalendar`, `FakeAds`, `FakeBigCommerceAPI`, `FakeLeadSource`, `FakeProspectSource`, `FakeListening`, `FakeEnrichment`, `FakeDNS`, `FakePush`. 결제 링크는 `https://pay.<provider>.example/...` 가짜 주소, Stripe charge는 가짜 `pi_` id 반환. 비밀값 저장은 "development stand-in for Key Vault"(메모리 dict)
+- 실제 바깥으로 HTTP를 보내는 코드는 Azure OpenAI 호출(채팅, 임베딩, 비전), 엣지 ↔ 스탬프 중계, 고객사 아웃바운드 웹훅 정도. 테스트는 `RP_AI_PROVIDER=offline` + 모의 transport
+- PHASE1_STATUS 스스로 "Feature-complete is not the same as pilot-ready"라고 하고, 라이브 연동(ACS 이메일·SMS·음성, Azure Speech, WhatsApp Cloud API, Shopify 쓰기, 캘린더, 광고 플랫폼), Meta/TikTok/LinkedIn 앱 심사, 발신 번호 등록, 부하·보안 테스트, 법률 검토를 미완으로 나열
+- "183개 기능 전부 코드와 테스트 있음" 주장(PHASE3_PLAN): 기능 코드명을 grep하면 180개는 모듈 코드에 이름이 나오고, A6(다국어·통화)·C6(주문 동기화)·T1(SDK)은 "스위치 없는 기본 기능"으로 설명됨. 다만 상당수 기능은 위 가짜 어댑터 위에서만 돌아감
+- 배포: Bicep과 배포 워크플로는 있지만 배포 기록, 실제 고객, 실제 데이터 흔적 **없음**. 파일럿 3곳은 "approved" 결정만 있고 이름·계약 없음
+- 판정: **코드 일부 동작** (테스트 214개, 문서는 개수 주장 없음. 핵심 비즈니스 로직과 데이터 모델은 실제 코드이고 규모가 매우 큼. 그러나 AI는 테스트에서 오프라인 대체, 커머스·메시징·소셜·음성·결제 연동은 전부 Fake, UI 없음, 배포·실고객 0)
+
+#### 디자인 시각 자료
+- **이미지, 로고 시안, 스크린샷, 목업, pptx/docx, Figma 링크, 영상: 없음** (30개 zip과 폴더 전체에 png/jpg/svg/css/html 파일 0개)
+- 코드 안 인라인 화면(실행하면 볼 수 있는 화면, 실행 안 함)
+  - 직원용 설치형 웹 앱 셸 `/app` (`app/modules/platformx/data_router.py`의 SHELL 문자열): "Today" 제목, 카드 하나("Sign in to see your inbox, approvals and alerts." 로그인 후 열린 티켓·승인 수), "Hold to speak a note" 버튼 하나. system-ui 글꼴, 흰 배경 + 회색 카드(#f4f5f7, radius 12), 다크 모드 지원. 로그인 화면은 없고(localStorage 토큰 전제), 음성 버튼에 동작 코드 없음
+  - 앱 아이콘 `/app/icon.svg` (같은 파일 인라인 SVG): 남색(#1F3A5F) 둥근 사각형 위에 흰색 상승 꺾은선. 매니페스트 theme_color #1F3A5F. 사실상 유일한 브랜드 색
+  - 수신거부 확인 페이지(`messaging/router.py` `/u/{token}`), 설문 감사 페이지(`support/router.py` `/s/{token}`): 문장 한 줄짜리 HTML
+- 프론트엔드 프레임워크, 디자인 토큰, 컴포넌트 라이브러리 **없음**. API(OpenAPI)와 SDK 중심 백엔드 제품
+- 결론: 사이트용 시각 자료는 직접 만들어야 함
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 최종 zip README 제목이 "Phase 0 complete, Phase 1 in progress"로 **Slice1 이후 한 번도 안 바뀜**(30개 zip 중 29개 README 동일). 실제 문서는 Phase 3까지 완료라고 함
+- 폴더 맨 위 README는 "설계 문서 승인 후 코딩 시작", "Azure Australia East", 계획 폴더 `app/ml/`, `app/adapters/`를 말하지만 zip 코드에는 `app/ml`, `app/adapters` 없음(가짜 어댑터는 각 모듈 안에 있음). 설계 문서 4개(02 System Architecture, 03 Concept 등)도 폴더에 없음
+- 기능 개수: PHASE1_PLAN 제목 "89 features", PHASE1_STATUS·레지스트리 90개. PHASE2_PLAN이 "earlier documents said 89 and 72; the registry is correct"라고 스스로 인정(레지스트리 직접 셈 90/71/22 = 183 일치)
+- 지역 결정이 하루(29 Nov 2026) 안에 D-3a → 3b → 3c(UAE 포함 5개) → 3d(4개, 호주 Melbourne → Sydney)로 네 번 바뀜. Phase0 zip의 REGIONS.md는 호주 호스팅 Melbourne + AI Sydney였고 최종은 Sydney 단일
+- PHASE1_PLAN의 slice 12b, PHASE2_PLAN의 P2-10b, PHASE3_PLAN의 P3-4는 개별 zip이 없고 "Complete" zip에만 있음(문제는 아니지만 파일 이름만 보면 빠진 것처럼 보임)
+- 요금제 이름(Starter/Growth/Scale/Enterprise)은 Concept 문서 14장 기반 "indicative"라고만 있고 금액·근거 문서가 없음. POS를 Scale 전용으로 정했는데 호주 파일럿(POS 필요) 요금제는 미확정(D-7)
+- "Pulse family", "shared Pulse core", "Other Pulse products must adopt 2.0"(D-2): 다른 Pulse 제품 코드와 실제로 공유되는 패키지는 이 폴더에 없음(훅 이름만 같은 문자열). 우리 팀 제품 Pulse(AI 소셜미디어)와의 관계 설명 없음
+- "Approved by owner" 결정(파일럿, 지역, POS) 근거 문서·회의록은 폴더에 없음
+
+#### 업종
+- 리테일·이커머스 전용(온라인 브랜드, 옴니채널 매장, 소셜·마켓플레이스 셀러, B2B 도매, 멀티 브랜드 그룹)
+- 허브 산업 8개(HR, Sales and Marketing, Security, Education, Health, Childcare, Real Estate, Sports) 중 딱 맞는 곳 없음. 가장 가까운 것은 **Sales and Marketing**(CRM, 메시징, 소셜, 리드 생성). 다만 POS, 반품, 재고, 결제, 마켓플레이스까지 포함해 "리테일 운영 플랫폼"에 가까움
+- 제안: 새 산업 **"Retail"**(또는 "Retail and eCommerce") 추가 후 RetailPulse를 넣고, Sales and Marketing에서 cross-link. 새 폴더 중 Picker도 파일 이름에 "Retail Benchmark", "Catalogue Taxonomy"가 있어 리테일일 수 있음(내용 확인 안 함)
+
+#### 겹침
+- **Pulse(우리 팀 AI 소셜미디어 제품)**: 이름 충돌이 가장 큼. "RetailPulse"가 스스로 "Pulse family"라고 부르고, 다른 "~Pulse" CRM 6개(BuildPulse, CarePulse, EduPulse, EstatePulse, Hospitalitypulse, kinderpulse)와 함께 허브에 올리면 우리 Pulse의 업종판처럼 읽힘. 기능도 겹침: RetailPulse 모듈 E(AI 콘텐츠 스튜디오 E2, 최적 시간 예약 게시 E3, 소셜 인박스 E4, 댓글 관리 E5)와 I9(AI 광고 크리에이티브)는 Pulse의 "AI로 SNS 콘텐츠 만들고 게시"와 같은 영역. 단 RetailPulse의 소셜 연동은 전부 FakeSocial
+- 다른 "~Pulse" 새 폴더(CRM_BuildPulse, CarePulse, EduPulse, EstatePulse, Hospitalitypulse, Hospitalitypulse 2, kinderpulse): 같은 "Pulse family" 업종 CRM 시리즈로 보임. 근거: RetailPulse D-2가 공통 훅 2.0 채택을 "other Pulse products"에 요구, 훅 이름 lead.created 등이 CarePulse 코드와 EduPulse 문서에도 나옴(grep). 구조·코드가 같은지는 확인 안 함
+- BlueGen(리드 운영, 사람 승인 발송): RetailPulse 모듈 D(리드 에이전트, 댓글 → DM, 리드 광고, 웨이팅리스트)와 N6(근거 있는 영업 시퀀스), D10(공개 자료로 잠재 고객, 초안만)이 겹침. 둘 다 "승인 후 발송"
+- Watchdog(AI 에이전트 감독): RetailPulse 내부의 승인 대기열(S5), 행동 로그(S6), 자율 수준, 디지털 직원(U4)이 Watchdog의 "에이전트 행동을 사람이 승인·정지" 개념과 겹침(RetailPulse는 자기 에이전트만)
+- Crew OS: U4 "digital employees"(이름 있는 사용자로 일하는 에이전트, 일일 한도, 일시정지)와 U2 에이전트 스튜디오가 Crew OS의 AI 역할 팀 개념과 일부 겹침
+- Reception 24:7: 이름상 겹칠 수 있음(확인 안 함). RetailPulse G1 AI 전화 접수, F2 상담 에이전트와 같은 영역일 가능성. 그 폴더에 "02_System_Architecture_Design", "03_Concept_Design" 문서가 있어 RetailPulse가 참조하는 설계 문서 이름 체계와 같음(내용 비교 안 함)
+- Picker: 이름·파일명상 리테일 카탈로그 관련일 수 있음(확인 안 함)
+- Plotara, Primeform 등 다른 기존 제품과는 겹침 없음
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: RetailPulse (상표 확인 D-6과 Pulse 이름 정리 전이면 이름 확정 필요)
+- short-name chip: RetailPulse
+- summary: An AI-first CRM for retail brands, online and in store.
+- desc: RetailPulse brings shopper profiles, consent, messaging, social, service and loyalty into one place, with AI agents that draft, answer and recommend inside the limits you set.
+- highlights
+  - [One view of every shopper, "Profiles, orders, consent and preferences from your store, social and marketplaces in one record.", users]
+  - [AI that works inside your rules, "Shopping, support and offer agents follow your price floors and send risky actions for approval.", shield-check]
+  - [Hosted in your region, "Data and AI stay in the region you sell in: USA, UK, Southeast Asia or Australia.", globe]
+
+##### Tool page
+- hero desc: Retail teams juggle a store platform, an email tool, a social inbox, a helpdesk and a loyalty app. RetailPulse puts shoppers, messages and orders in one place, and adds AI agents that answer, recommend and follow up, always within your pricing rules and with a person approving anything out of policy.
+- journey (flow 5단계)
+  1. Connect · "Bring in your store, point of sale and marketplaces." · Shopify, WooCommerce, BigCommerce, Adobe Commerce
+  2. Understand · "Every shopper becomes one profile with consent and history."
+  3. Engage · "Welcome, abandoned cart and win-back journeys across email, SMS and WhatsApp."
+  4. Serve and sell · "AI answers order questions and recommends in-stock products."
+  5. Keep them coming back · "Points, reviews, referrals and VIP tiers."
+- features
+  1. Shopper profiles and consent · "One record per shopper, with every consent and its source." · Matching across email, phone and social · Consent by channel and purpose · Quiet hours and weekly caps · 시각: 프로필 카드 + 동의 원장 줄
+  2. Messages that respect the rules · "Email, SMS and WhatsApp through one pipeline that checks consent before every send." · Held in quiet hours, not dropped · Unsubscribe and STOP handled · Brand-voice check before approval · 시각: 메시지 초안 + "Held until 8:00" 칩
+  3. AI agents with limits · "Shopping and support agents answer from your catalogue and policies." · In-stock recommendations only · Order details only for the order's owner · Offers never go below your floors · 시각: 채팅 + 정책 카드(Floor hidden)
+  4. Social in one inbox · "Comments and messages from your pages in one place, with drafted replies." · Drafts per platform · Approval before posting · Spam hidden for review · 시각: 인박스 목록
+  5. Returns and loyalty · "A returns portal that always shows the refund, plus points, tiers and reviews." · Refund shown alongside any offer · Points reversed on refunds · Negative reviews never hidden · 시각: 반품 옵션 카드
+- ai cards
+  - [shopping-bag, "Shopping agent", "Suggests in-stock products within the shopper's budget."]
+  - [headset, "Support agent", "Answers order and policy questions from your help articles."]
+  - [tag, "Offer agent", "Negotiates within your discount and margin limits."]
+  - [chart-line, "Daily brief", "Flags unusual days and explains what changed."]
+- audience cards
+  - [Direct-to-consumer brands, "Own the relationship with every shopper, from first visit to repeat order."]
+  - [Omnichannel retailers, "Connect online orders and in-store sales in one shopper record."]
+  - [Social and marketplace sellers, "Answer comments and messages fast, and keep marketplace buyers separate from your marketing list."]
+- FAQ
+  - Q: Which store platforms does RetailPulse work with? A: RetailPulse is designed for Shopify, WooCommerce, BigCommerce and Adobe Commerce, with point-of-sale and marketplace connectors planned alongside. Talk to the Formee team about your setup.
+  - Q: Can the AI give away discounts on its own? A: No. Every offer is checked against the price floors and limits you set, and anything outside them goes to a person.
+  - Q: Where is my data stored? A: In the region you sell in. RetailPulse is designed to run in the USA, the UK, Southeast Asia or Australia.
+  - Q: Does RetailPulse message shoppers without consent? A: It is designed to check consent, quiet hours and frequency limits before every message.
+- 빼야 할 주장: "183 features", "all features built", 테스트 개수, 연동 이름(Shopee, Lazada, Xero, Stripe, Meta 등)을 연결된 것처럼, "PCI compliant", "GDPR compliant" 같은 준수 표현, "ChatGPT checkout", 파일럿 브랜드가 쓰는 것처럼 보이는 문구, 확정 가격
+- 필요 아이콘: shopping-bag, tag, chart-line, globe, store (Lucide, icons.js에 없으면 추가)
+
+#### CEO에게 확인할 것
+- 이름: "RetailPulse"와 "Pulse family"를 공개해도 되는지. 우리 Pulse(AI 소셜미디어)와 어떤 관계인지(같은 브랜드 시리즈, 별개 제품, Pulse 소셜 기능을 RetailPulse가 대체하는지). 상표 확인(D-6) 결과
+- 허브 산업: 새 "Retail" 산업을 만들지, Sales and Marketing에 둘지. 다른 "~Pulse" CRM 6개도 각 업종(Real Estate, Childcare, Health 등)에 둘지 "CRM" 묶음으로 둘지
+- 가격: Starter / Growth / Scale / Enterprise 금액과 근거 문서(Concept 14장). 허브 공통 $29/79/199에 맞출지
+- 설계 문서 4개(02 System Architecture, 03 Concept 등): 폴더에 없음. 받을 수 있는지
+- 파일럿 3곳(말레이시아 DTC, 호주 옴니채널, 미국 브랜드)이 실제 계약된 고객인지, 시작 시점
+- 라이브 연동·플랫폼 심사(Meta, TikTok, Shopify 앱) 진행 상황과 출시 목표일
+
+#### 가장 큰 리스크
+- 규모가 매우 큰 진짜 백엔드 코드(약 22,000줄, 테스트 214개)라 "완성된 리테일 CRM"처럼 소개하기 쉽지만, 쇼핑몰·메시지·소셜·음성·결제 연동은 전부 가짜이고 UI도 배포도 고객도 없음. 여기에 "RetailPulse / Pulse family" 이름이 우리 팀의 실제 운영 제품 Pulse와 겹치고 기능(소셜 콘텐츠·게시)까지 겹쳐, 허브에서 두 제품의 정체가 섞이고 상표 문제까지 생길 수 있음.
+
+### 2-23. KinderPulse CRM (CRM_kinderpulse)
+
+#### 읽은 파일
+- 경로: `Others_261204/CRM_kinderpulse/` (작업 사본 `src/CRM_kinderpulse/`에서 읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
+- **zip 없음.** 다른 CRM_* 폴더와 달리 단계별 zip이 없고 파이썬 프로젝트가 풀린 상태로 하나만 있음. `Archive/` 폴더도 없음. docx, pptx, xlsx, PDF, 이미지 파일 없음 (그래서 `txt/`, `unz/` 변환본도 없음)
+- 파일 구성 (`__pycache__` 없음)
+  - 문서: README.md(44줄), docs/REVIEW_DECISIONS.md, docs/GO_LIVE_CHECKLIST.md, docs/FEATURE_STATUS.md(121개 기능 표), docs/modules/A.md ~ N.md (14개)
+  - 설정: config/features.yaml(기능 카탈로그 164줄), ccs_rates.yaml, kinder_funding.yaml, ratios.yaml, award.yaml, au_calendar.yaml, .env.example, install.example.yaml, pyproject.toml, requirements*.txt, Dockerfile, docker-compose.yml, .github/workflows/ci.yml, pytest.ini
+  - 코드: app/ (모듈 14개 a_leads ~ n_platform + core, ai, features, integrations, media, messaging, api), migrations/0001~0014 SQL, tests/ 18개 파일, tools/feature_status.py
+  - 정적 화면: app/static/setup.html, settings.html, kp.css
+  - 모델: models/haarcascade_frontalface_default.xml (OpenCV가 배포하는 정면 얼굴 **검출** 모델, Intel License Agreement 헤더 포함, 33,314줄)
+- 정독: 문서 전부(README, REVIEW_DECISIONS, GO_LIVE_CHECKLIST, FEATURE_STATUS, modules A~N), config 6개 전부, main.py, ai/runtime.py, core/config.py, core/blob.py, core/redact.py, core/security.py(암호화 부분), media/safety.py, b_social/media.py, b_social/publish.py, b_social/ads.py(일부), messaging/outbox.py(앞부분), integrations/ccs.py, a_leads/agent.py(앞부분), a_leads/channels.py(일부), f_billing/billing.py(결제 어댑터), n_platform/governance.py, features/gates.py(앞부분), static HTML 2개 + CSS, tools/feature_status.py, tests/conftest.py, test_module_b·e의 얼굴 관련 테스트. 나머지 모듈 파일은 grep으로 어댑터·외부 호출·import·가격 관련 부분을 확인
+- 규모: app 파이썬 약 14,350줄, 테스트 약 3,450줄, SQL 마이그레이션 약 1,000줄
+- 허브 비교: `formee-hub/data.js`의 Childcare 산업(현재 `childcare-humanoid-robotics` 1개), 기존 정리 문서 1장 표
+
+#### 무엇인지
+- **호주 어린이집(Long day care, 유치원 kindergarten, 방과후 OSHC, 가정 보육 FDC)용 "AI-first CRM"을 표방하는 운영 플랫폼 백엔드.** README 첫 줄에 이름이 "KinderPulse CRM (placeholder name)", 즉 **이름은 임시**라고 적혀 있음.
+- CRM이라는 이름보다 범위가 훨씬 넓음: 입학 문의·리드 관리, SNS 콘텐츠·광고, 마케팅·리뷰, 견학·대기자, 입학 서류, 수납·정부 보육료 지원금(CCS), 출석·교사 대 아동 비율·안전, 근무표·급여 기준, 가족 앱·메시지, 학습 기록(EYLF), 규정·품질 평가, 분석, 다지점 그룹, AI 거버넌스까지 **어린이집 운영 전체(14개 모듈, 121개 기능)**.
+- 모든 기능이 각자 켜고 끄는 스위치(toggle)를 갖고, 14개 모듈 스위치로 묶임. 요금제 등급(Starter, Growth, Group)에 따라 켤 수 있는 기능이 다름.
+- 기술: Python 3.12, FastAPI, PostgreSQL 16 행 단위 보안(RLS, 조직·센터·가족별로 데이터가 섞이지 않게 DB가 막음), Redis(실제로는 미사용), Azure(설계만, 미배포).
+- 용어 설명
+  - CCS (Child Care Subsidy): 호주 정부 보육료 지원금. 센터가 매주 출석 기록(session report)을 정부 시스템에 제출해야 함. ACCS는 추가 지원.
+  - PRODA: 정부 시스템 접속용 기기 인증.
+  - CWA (Complying Written Arrangement): CCS를 받기 위한 가족·센터 간 서면 약정.
+  - EYLF / MTOP: 호주 국가 영유아·방과후 학습 프레임워크. NQS: 국가 품질 기준 7개 영역. QIP: 품질 개선 계획. ACECQA: 국가 규제 기관. NQA ITS: 중대 사고 신고 포털.
+  - Children's Services Award 2010: 보육 교사 근로 기준(임금, 가산, 초과근무).
+  - MCP: AI 도구가 외부 시스템을 쓰게 하는 표준 프로토콜.
+
+#### 누구를 위한 것인지
+- 호주 어린이집 운영자: 원장(director), 오너(여러 센터), 입학 담당, 마케팅 담당, 교사(educator), 학부모(parent). 코드의 역할 7개(super admin, owner, director, enrolment officer, marketing, educator, parent) 그대로.
+- 단일 센터부터 여러 센터 그룹까지 (Module M은 Group 요금제 전용).
+- 외부 판매 SaaS 전제(요금제 3단계, 설치 마법사, 멀티 테넌트). 실제 고객·파일럿 언급은 없음. 샘플 조직은 가상("Little Gumnuts Group", Parramatta).
+
+#### 핵심 특징
+- 기능 하나하나가 스위치: 121개 기능 + 14개 모듈 스위치, 의존 관계 자동 검사(켜면 필요한 것 같이 켜짐, 끄면 기대던 것 같이 꺼짐), 센터별 덮어쓰기, 변경마다 감사 기록
+- 사람 승인 우선(Human-in-the-loop): 가족에게 가는 글, 마케팅 발송, 아동 기록, 게시물, 광고 집행, 자리 제안 등은 승인 대기열(N113)을 거침. N113·N114(AI임을 밝힘·사람 연결)·N115(개인정보·아동 안전 가드레일) 3개는 **잠금(항상 켜짐)**
+- 사진 동의 우선: 아이별·목적별(가족 공유, 마케팅) 사진 동의를 한 곳(E50)에서 받고, 동의 없는 아이가 찍힌 사진은 **얼굴 검출 후 전부 흐림 처리**하거나 게시 차단. 얼굴로 아이를 **식별하지는 않음**(아래 "코드 실제 상태" 참고)
+- 호주 규정 업무를 설정 파일로: CCS 요율, 주별 교사 대 아동 비율, 주별 무상 유치원 지원금, 근로 기준 요율, 공휴일·기념일이 전부 yaml에 있고 각각 `status: unverified`
+- 문의 응대 AI는 기본값이 규칙 기반(무료, 결정론적). LLM(Anthropic)은 선택이고 문장 다듬기만 함
+
+#### 주요 기능
+14개 모듈(A~N)은 **제품 기능 묶음**이며 개발 단계가 아님 (기존 문서의 "단계 번호는 모듈 아님" 규칙의 예외. FEATURE_STATUS의 기능 ID와 1:1)
+- A 리드·문의 (17개): 웹챗·SMS·WhatsApp·이메일·Messenger·Instagram·TikTok DM을 받는 문의 응대 에이전트 하나, 음성 접수, 맞춤 문의 폼, 리드 자동 생성·중복 병합, 유입 경로 추적, 자격 파악, CCS 후 본인 부담금 즉시 추정, 입학 확률 점수, 원장용 다음 행동 목록, 후속 연락·장기 육성, 공석 생기면 놓친 리드 재연락, 지역 수요 지도, 고용주 제휴, 경쟁 센터 관찰
+- B SNS 스튜디오 (11개): 동의 기반 사진 보관함 + 얼굴 검출·흐림, 월간 콘텐츠 캘린더, 게시물·릴스·TikTok 영상(ffmpeg) 생성, 브랜드 말투·소비자법 표현 검사, 승인 후 예약 게시, 최적 게시 시간, 댓글 관리, 공석 연동 Meta·TikTok 광고(성인만 타기팅)·A/B 테스트, SNS에서 입학까지 비용
+- C 마케팅·평판 (7개): 동의 확인 이메일·SMS 캠페인, 센터·반별 랜딩 페이지(실시간 공석), 자동 최적화 여정, 추천 요청, 구글 리뷰 요청·답글 초안, 구글 비즈니스 프로필 점검, 주간 소식지
+- D 견학·대기자 (7개): 셀프 견학 예약, 노쇼 위험 기반 리마인더, 원장 음성 메모 정리, 견학 후 맞춤 요약, 대기자 입학 예상일, 우선 배정 규칙 엔진(원장이 모든 제안 승인), 공석-가족 자동 매칭과 순차 제안
+- E 입학·온보딩 (8개): 리드 정보로 미리 채운 입학 서류, 누락·불일치 검사, 서류 읽기(예방접종, 의료 계획, 법원 명령, OCR) + 만료 추적, 약정서·CWA 생성과 서명 독촉, CCS 입학 신고 사전 점검, 반·요일 배정, 적응 계획, 사진·마케팅 동의
+- F 수납·CCS·지원금 (11개): CCS 출석 보고 매일 제출, 제출 전 이상 감지, 허용 결석일 추적, 주별 유치원 지원금 규칙, 쉬운 말로 설명한 청구서, 결제 재시도·실패 예측, 사람이 승인하는 연체 관리, 어려움 가정 분할 납부, 보육료 변경 시나리오, 회계 연동(Xero/MYOB/QuickBooks), 학부모 자동이체 신청
+- G 출석·비율·안전 (11개): QR·위치 기반 등하원 + 인계 허용자 확인(제한 인물 차단), 반별 인원, 주별 비율 실시간 계산·위반 사전 경고, 결석 자리 임시 이용 채우기, 늦은 픽업·미도착 알림, 견학 외출 인원 확인·실종 경보, 낮잠·안전 점검 일정, 알레르기 명부, 식단 알레르기 교차 확인, OSHC 예약, 방학 프로그램 예약
+- H 근무·인력 (7개): 예상 출석·비율·자격·임금 기준으로 AI 근무표, 출퇴근 기록 대조, 근로 기준(Award) 해석과 급여 전 점검, 자격증 추적(OCR), 결원 대체 추천, 교육 추천, 교대 인계 요약
+- I 가족 앱·소통 (9개): 아이별 하루 요약, 교사 답장 초안·메시지 분류, 음성으로 하루 기록(식사·낮잠·기저귀), 동의 기반 사진 공유(다른 아이 흐림), 메시지 자동 번역(Azure, 유료라 꺼짐), 행사 RSVP, 가족 감정 분석·원장 경고, 이탈 예측, 학부모 추가 등원 신청
+- J 학습·커리큘럼 (7개): 음성·사진으로 관찰 기록 초안(교사 승인), EYLF/MTOP 성과 제안(키워드 표), 다음 주 프로그램 초안, 포트폴리오, 발달 추세 표시(진단 아님 명시), 교사 팀 성찰 질문, 초등학교 전환 기록 초안
+- K 규정·품질 (8개): 음성으로 사고·부상·질병 보고, 투약 승인과 용량 확인, 규정 변경 시 정책 초안·확인 추적, 규제 소식 감시, NQS 7개 영역 QIP 근거 초안, 평가 준비도 점수, 중대 사고 감지와 NQA ITS 신고 초안, 변조 확인 가능한 감사 로그·감사 패키지
+- L 분석 (5개): 12주 반별·요일별 정원 예측, 입학 퍼널 분석, AI 재무 코멘트, 쉬운 말 질문 리포트(정해진 리포트로만 매핑, SQL 생성 없음), 정원 최적화 아이디어
+- M 다지점 그룹 (5개): 그룹 대시보드·저성과 알림, 중앙 입학팀 리드 배분, 그룹 공통 콘텐츠·승인, 센터 간 비교, 신규 센터 타당성
+- N 플랫폼·거버넌스 (8개): 원장용 AI 코파일럿(읽기·초안만), 정부 지원금 연동 상태 감시, 급여 시스템 연동, 오픈 API·웹훅·MCP 접근(쓰기는 전부 승인 대기), 다른 플랫폼에서 이관, 그리고 잠금 3개(N113 사람 승인, N114 AI 공개, N115 개인정보·아동 안전)
+- 추가(gap) 기능 6개: G116~G119, I120, F121 (위 목록에 포함)
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음. features.yaml에 요금제 **이름만** 있음 (Starter, Growth, Group, `tier_rank` 1~3). 금액, Stripe price, 구독 상수 없음. setup.html도 요금제 이름 라디오 버튼만 보여줌
+- 참고가만 (판매 가격 아님)
+  - 센터가 학부모에게 받는 보육료 예시: install.example.yaml `daily_fee: 145`, setup.html 기본값 140, 테스트 150
+  - 늦은 픽업 수수료 예시 $15 / 15분 (ratios.yaml, "verify")
+  - CCS 시간당 상한 AUD 14.63 등 (ccs_rates.yaml, `unverified`), 주별 유치원 지원금 연 $1,055~4,600 (`PLACEHOLDERS`), 교사 최저 시급 $26~45 (award.yaml, "illustrative")
+  - 신규 센터 타당성 가정 "자리당 월 $100 기타 비용" (M107)
+- 숫자 주장
+  - 121개 기능(벤치마크 115 + gap 6), 14개 모듈: features.yaml과 FEATURE_STATUS와 일치
+  - "134 automated tests": 직접 세면 `def test_` 132개 + parametrize 2곳(Module J 3건, Module E 1건)으로 수집 시 **134개, 일치**. Module A 문서의 "36 tests"도 당시 파일(toggles 9 + module_a 22 + tenancy 5 = 36)과 일치
+  - 문서의 시간 규칙: 조용한 시간 20시~8시, 중대 사고 신고 24시간, 부모 통지 24시간(코드는 18시간에 독촉 작업), 허용 결석 42일, 낮잠 점검 10분(12개월 미만) 등. 전부 "verify" 대상
+- 소구점 후보: 어린이집 운영 전체를 한 시스템에, 기능별 스위치, 사람 승인, 사진 동의와 얼굴 흐림, 호주 CCS·비율·근로 기준 반영
+
+#### 규정/컴플라이언스 주장
+- 인증(ISO, SOC 2 등) 주장 없음
+- **잠금 기능 N115 이름이 "Privacy Act, Spam Act and child-safety guardrails (no AI identification of children, onshore data)"**. 즉 기능 이름 자체가 법 준수와 국내 보관을 말함. 실제 근거는 아래 "코드 실제 상태"와 "근거 없는 부분" 참고
+- 문서가 스스로 "verify" 표시한 것 (GO_LIVE_CHECKLIST): CCS 요율·필드·오류 코드, 주별 유치원 지원금, 비율과 주별 차이, 규정 번호(r92~95, r168, r172, r183 등)와 기한, No Jab No Play 적용 주, 학교 입학 기준일, EYLF/MTOP 문구(의역), 근로 기준 모든 요율, Spam Act 동의 모델, **Children's Online Privacy Code(아동 온라인 개인정보 규약, "monitor as it develops")**, **사진 동의 모델과 얼굴 흐림 방식(privacy lawyer 확인 필요)**, 기록 보관 기간, Meta·TikTok 광고 정책. 각 항목에 확인할 전문가 종류(회계사, ACECQA, Fair Work, 개인정보 변호사)를 적어 둠
+- 아동 개인정보·얼굴 관련 문서 주장
+  - "face detection only, never identification" (REVIEW_DECISIONS, B.md, safety.py)
+  - "no data leaves the server" (얼굴 검출 클래스 주석)
+  - EXIF·GPS 제거, 원본은 비공개, 게시용은 별도 "safe" 사본, 게시 직전 동의 재확인
+  - 아동 CRN, 의료, 양육권 정보는 필드 단위 암호화(Fernet)
+  - 광고는 18세 이상만 타기팅, 아이 이름이 들어간 게시물·소식지 차단
+  - 발달 추세 표시는 "진단 아님" 문구 필수, 가족에게 안 보냄
+  - 개인정보 열람 요청(APP 12)과 삭제 요청: 문의 기록 비식별, 마케팅 동의 철회 기록, 미게시 마케팅 글 회수, 법정 보관 기록은 이유와 함께 유지
+- 정부 연동: CCS는 제3자 소프트웨어 등록과 적합성 시험이 필요하다고 코드 주석이 명시. 오류 코드는 "ILLUSTRATIVE"
+- Spam Act: 마케팅은 명시적 동의, 문의 후 24개월 묵시 동의(가정), 수신 거부 시 모두 차단
+
+#### 코드 실제 상태
+- **배포 0, 실고객 0.** GO_LIVE_CHECKLIST가 "Azure 배포는 설계만, 미구축", "React 직원 앱, iOS/Android 부모·교사 앱 미구축(이 빌드는 API와 단순 HTML 관리 화면뿐)", "푸시 알림 없음", "Redis 캐시 없음"이라고 스스로 적음
+- **외부 연동은 전부 가짜(stand-in).** 메시지 발송 Adapter는 리스트에 담고 `fake-N`을 돌려줄 뿐, SNS 게시 SocialAdapter, 광고 AdsAdapter, 결제 PaymentAdapter(계좌번호 끝자리로 성공·실패를 흉내), 회계, 급여, 리뷰, 등록 사이트, 규제 소식 피드, CCS 정부 연동(CRN 앞자리 000/999로 거절 흉내) 모두 같은 구조. Meta 리드 가져오기는 503 반환. 실제 호출 코드가 있는 건 Anthropic 문장 다듬기(기본 꺼짐)와 Azure 번역(기본 꺼짐) 두 개뿐
+- **"AI"는 대부분 규칙 기반.** 기본 provider가 `rules`(템플릿 + 정규식 추출). 감정 분석은 사전 기반, EYLF 제안은 키워드 표, 자연어 리포트는 정해진 리포트 매칭, 점수들은 설명 가능한 가중치. LLM을 켜도 리드 후속 메시지와 문의 답변 두 곳에서 문장만 다듬음. "azure_openai"는 설정 주석에만 있고 구현 없음
+- 테스트: 132개 함수 / 134건 수집, README와 일치. 실제 PostgreSQL 16이 필요한 통합 테스트(HTTP로 기능 호출, RLS 교차 조회 0건 확인 등). 실행은 안 함(규칙)이라 통과 여부는 문서 주장만 있음
+- **의존성 누락 (중요):** 코드가 `cv2`(OpenCV), `numpy`, `PIL`(Pillow), `reportlab`, `pypdf`, `pytesseract`를 import하고 `ffmpeg`, Tesseract 실행 파일을 부르는데 **requirements.txt에도 Dockerfile에도 없음.** app/main.py가 Module B 라우터를 import하므로 시작 시 `media/safety.py`의 `import cv2`가 실행됨. 적힌 그대로면 `docker compose up`과 CI(`pip install -r requirements-dev.txt` 후 pytest)가 import 단계에서 실패할 것으로 보임. "134 tests 통과"는 작성자 PC에 패키지가 따로 깔려 있었을 가능성
+- **정적 화면 2개가 `kp.js`를 불러오는데 파일이 없음.** setup.html, settings.html 모두 `kp.api(...)`, `kp.setToken(...)`을 쓰므로 받은 그대로는 화면이 동작하지 않음
+- 기능 상태 "Built"는 tools/feature_status.py가 하드코딩한 `BUILT = {"A", ..., "N"}` 집합으로 표를 생성한 결과. 테스트에서 계산된 값이 아니라 작성자 선언
+- 실제로 짜여 있는 로직(읽어서 확인): RLS 정책과 앱 전용 DB 역할, 기능 스위치·의존성·잠금, 승인 대기열과 승인 시 스위치 재확인, 동의 확인 발송함(조용한 시간, 수신 거부), 감사 로그 append-only 트리거 + SHA-256 해시 체인, 필드 암호화, PII 마스킹(이메일·호주 전화·CRN 정규식), 인계 허용자 이름 정확 일치, CCS 본인 부담금 계산식, 비율 계산, 근로 기준 계산 등
+- **아동 얼굴 처리 (확인 결과)**
+  - 무엇을 하나: 교사가 사진 속 아이를 모두 태그하고 "태그 완료"를 체크하면, 서버에서 OpenCV Haar cascade(정면 얼굴 검출 모델)로 얼굴 위치(사각형)만 찾음. 판정: 태그된 아이 모두 해당 목적 동의 있음 + 검출된 얼굴 수 ≤ 태그 수 → 그대로 통과(cleared). 동의 없는 아이가 있거나 얼굴이 태그보다 많음 → **검출된 얼굴 전부** 가우시안 흐림(blurred). 동의 없는 아이가 태그됐는데 얼굴을 하나도 못 찾음, 또는 태그 미완료 → 차단(blocked). 결과 이미지는 JPEG로 다시 저장해 EXIF 제거. 게시·공유 직전과 동의 철회 시 재검사
+  - 식별(누구인지 알아내기) 기능은 **없음**: 얼굴 임베딩, 비교, 인식 코드 없음. 검출 결과는 사각형 좌표와 개수만 DB(`faces_detected`)에 저장. 처리는 서버 안에서만(외부 API 호출 없음)
+  - 한계 (코드 기준 사실)
+    - 정확성은 교사 태그에 의존. 동의한 아이 2명을 태그했는데 실제로 태그 안 된 아이 1명이 더 있고 검출기가 2명만 찾으면 "cleared"로 그대로 통과함(검출 누락을 막는 장치는 "태그 완료" 체크뿐)
+    - Haar 정면 얼굴 모델은 옆얼굴, 작은 얼굴, 가려진 얼굴을 놓치기 쉬운 오래된 범용 모델. 아동 얼굴에서의 성능 검증 기록 없음
+    - **실제 검출기는 회색 빈 이미지에서 얼굴 0개를 반환하는지 한 번만 테스트.** 흐림·차단 판정 테스트는 전부 원하는 개수를 돌려주는 FakeDetector로 함. 실제 아이 사진으로 검증한 적 없음
+    - 거버넌스 화면의 "얼굴 식별 기능 없음" 확인은 검출기 객체의 메서드 이름에 identif/recogni/match_face/embed가 있는지 정규식으로 보는 것뿐. 검출기가 아직 안 만들어졌으면 None을 검사함. 증명이 아니라 표시용
+    - 원본 사진(아이 얼굴 그대로)은 EXIF만 지운 채 로컬 디스크(`var/blob`)에 **암호화 없이** 저장. Azure Blob(테넌트별 컨테이너, SAS 링크)은 주석에만 있고 구현 없음
+  - 판단 없이 정리하면: "얼굴 식별 안 함, 검출해서 흐림"은 코드와 맞음. "아동 사진을 안전하게 걸러 준다"는 수준은 실제 사진 검증이 없어 근거 부족
+- 판정: **코드 일부 동작** (코드 있음에 가까운 쪽). 테스트 134건과 핵심 규칙 로직(RLS, 스위치, 승인, 동의, 계산)은 실제로 짜여 있고 문서가 테스트 통과를 주장하므로 기존 정의상 "코드 일부 동작". 단 외부 연동 전부 가짜, AI는 규칙 기반, 배포·실고객·실제 장비 0, 그리고 받은 파일 그대로는 의존성 누락과 kp.js 누락 때문에 설치·화면이 동작하지 않을 가능성이 높음
+
+#### 디자인 시각 자료
+- 이미지, 로고, 스크린샷, 목업, Figma 링크, 영상: **없음** (`find`로 확인: png/jpg/svg/pdf/pptx 0개)
+- 정적 HTML 2개 (실행하면 볼 수 있는 화면, 단 `kp.js`가 없어 그대로는 동작 안 함)
+  - `app/static/setup.html`: 설치 마법사 6단계(Organisation → Owner → First centre → Plan → Features → Finish). 센터 종류(LDC, 유치원, OSHC, FDC), 주, 정원, 일일 보육료 입력, 요금제 라디오(Starter/Growth/Group), 모듈별 접이식 목록 + 기능 스위치("Not in this plan", "Always on: safety guardrail" 표시)
+  - `app/static/settings.html`: 로그인 화면 + 기능 설정 화면(왼쪽 300px 모듈 목록 레일, 적용 범위 선택(조직/센터), 오른쪽 기능 ID·이름·이유·스위치 줄, 최근 변경 기록)
+- 디자인 시스템 `app/static/kp.css`(56줄): 색 토큰 eucalyptus 녹색 `#2F5D50`(--euc, 연한 `#E6EFEB`), wattle 노랑 `#E2B33C`(스위치 켜짐·포커스 링), 종이색 배경 `#FAFAF7`, 글자 `#1E2A2C`, 보조 `#5B6B70`, 경고 `#B3412E`. 다크 모드 변수 있음, 모션 줄이기 대응. 폰트 **Atkinson Hyperlegible**(가독성 중심 서체, Google Fonts에서 불러옴). 컴포넌트 라이브러리 없음(순수 HTML/CSS, 토글 스위치·notice·steps·card 정도)
+- 그 밖에: FastAPI 자동 API 문서(`/docs`)가 실행 시 생김. 직원용 React 앱, 학부모·교사 모바일 앱은 없음(문서가 미구축 명시)
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- N115 기능 이름의 "**onshore data**": 거버넌스 화면의 데이터 지역 값은 `getattr(settings, "data_region", "australiaeast")`인데 Settings에 `data_region` 필드가 없어 **항상 하드코딩된 "australiaeast"가 표시됨.** 실제 저장소는 로컬 디스크, Azure 미배포. 또 관리 화면 CSS가 Google Fonts(해외)를 불러오고, LLM을 켜면 문의 답변 초안(아이 이름·나이가 들어갈 수 있음)이 마스킹 없이 api.anthropic.com으로 감. "국내 보관"은 현재 근거 없음
+- "Privacy Act, Spam Act ... guardrails"를 잠금 기능 이름으로 씀: 개인정보 변호사 확인은 GO_LIVE_CHECKLIST에서 미완료 항목. 준수 주장처럼 읽힘
+- README "134 automated tests against PostgreSQL 16"과 CI 설정: CI는 requirements-dev.txt만 설치하는데 OpenCV, Pillow, numpy, reportlab, pypdf, pytesseract, ffmpeg가 빠져 있어 적힌 대로는 재현이 안 될 것으로 보임
+- "All 121 features ... are built": 상태 표가 하드코딩 집합으로 생성됨. 또 기능 이름의 상당수가 실제 채널·앱을 전제("One-tap approval", "Family App", "QR/geofenced sign-in", "push", "Omnichannel 24/7")하지만 앱·실제 채널 연결은 없음
+- 문서가 언급하지만 폴더에 없는 자료: "115 benchmark" 벤치마크 문서, "architecture document"(Azure 설계)
+- 버전 표기: pyproject `0.2.0` vs FastAPI 앱 `1.0.0`
+- AI provider: 설정 주석은 "rules | anthropic | azure_openai"지만 azure_openai 구현 없음
+- E45·H71 "AI document reading / AI certificate reading": 실제는 pypdf + Tesseract OCR + 정규식. 운영에선 Azure Document Intelligence로 옮긴다고만 적음
+- 부모 통지: 규정 설명은 24시간, 코드는 18시간에 독촉 작업(더 보수적이라 문제는 아님)
+- 이름: README 스스로 "placeholder name"
+
+#### 업종
+- 호주 어린이집(Long day care, kindergarten/preschool, OSHC, family day care). 4개 서비스 유형별로 질문·비율·지원금이 다르게 처리됨
+- 결론: **허브 Childcare 산업에 그대로 들어맞음.** 지금 Childcare는 로봇 서비스 1개뿐이라 첫 소프트웨어 툴이 됨
+
+#### 겹침
+- **Pulse (우리 제품, AI 소셜미디어)**: 두 가지로 겹침. ① 이름: "KinderPulse"와 다른 새 폴더들(BuildPulse, CarePulse, EduPulse, EstatePulse, Hospitalitypulse, RetailPulse)이 모두 "~Pulse"라 우리 실제 운영 제품 Pulse와 브랜드가 섞임. ② 기능: Module B "AI Social Media Studio"(월간 콘텐츠 캘린더, 게시물·릴스·TikTok 생성, 브랜드 말투 검사, 승인 후 예약 게시, 최적 게시 시간)가 Pulse의 핵심 기능과 거의 같음. 차이: KinderPulse는 아동 사진 동의·얼굴 흐림, 공석 연동이 붙어 있음
+- **Childcare Support Robot (`childcare-humanoid-robotics`, 같은 산업)**: 같은 고객(호주 어린이집), 다른 제품(로봇 vs 운영 소프트웨어). 비율 계산(G63), 교사 책임, 아동 안전이라는 주제가 겹침. 서로 언급 없음
+- **BlueGen**: 고객사 업종에 어린이집이 있고 리드 정리·사람 승인 발송이 KinderPulse Module A·C(리드, 캠페인, 동의 확인 발송)와 겹침
+- **Crew OS**: 어린이집 템플릿(Receptionist 문의, Accountant 수납, HR 근무표, CCS 정산 준비, 비율)이 KinderPulse A·F·H와 같은 업무를 다른 방식(AI 직원)으로 약속
+- **HR Module**: Module H(근무표, 출퇴근 대조, Award 해석, 자격증 추적)와 일부 겹침. HR Module은 교육기관용
+- **Watchdog**: 승인 대기열, 해시 체인 감사 로그, AI 행동 사람 승인 개념이 비슷
+- **AI Human Rights Stack**: 동의 기반, 얼굴 흐림, "AI 전에 동의 확인" 개념이 비슷(요양 업종)
+- **Lumina (Kids Build)**: 아동 개인정보 이슈는 같지만 기능은 다름(아동용 학습 앱 vs 센터 운영)
+- 이번 새 폴더: CRM_BuildPulse, CRM_CarePulse, CRM_EduPulse, CRM_EstatePulse, CRM_RetailPulse, CRM_Hospitalitypulse 2, Hospitalitypulse는 이름과 폴더 구조(Phase0 Foundations zip 등)상 **같은 "업종별 AI CRM" 시리즈로 보임(내용 확인 안 함)**. 특히 CRM_EduPulse가 유아·유치원을 다루면 겹칠 수 있음(확인 안 함). ClinicOS, Iceman, Picker, Reception 24:7, SoloPilot은 이름상 겹칠 근거 없음(확인 안 함). Reception 24:7은 이름상 Module A 문의 응대 에이전트와 겹칠 수 있음(확인 안 함)
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- 산업: Childcare (새로 추가 필요, slug 제안 `kinderpulse`. 이름이 임시라 확정 필요)
+- name: KinderPulse (가칭)
+- short-name chip: KinderPulse
+- summary: Enquiries, enrolments, billing and safety for childcare centres in one place.
+- desc: An operations platform for Australian childcare centres, from the first enquiry to enrolment, CCS, attendance and family updates. Every feature has its own switch, and anything sent to families waits for a person to approve it.
+- highlights
+  - [From enquiry to enrolment, "Answer enquiries, book tours, manage the waitlist and send pre-filled enrolment forms.", user-plus]
+  - [Ratios and safety, "Sign-in checks against the authorised collector list, live room ratios and allergy alerts.", shield-check]
+  - [Photo consent first, "Photos are checked against each child's consent, and faces are blurred when consent is missing.", camera-off]
+
+##### Tool page
+- hero desc: Running a childcare centre means enquiries, waitlists, CCS, ratios and families, all at once. KinderPulse brings them into one system built for Australian services, with a switch for every feature and a person approving anything that goes to families.
+- journey (flow 또는 lanes): Enquiry → Tour → Waitlist and offer → Enrolment and CWA → Attendance and CCS
+- features
+  1. Enquiries and tours · "One assistant answers enquiries on your website and messaging channels, says it is an AI, and passes families to your team on request." · Fee estimates after CCS · Self-booked tours · Ranked follow-ups for directors · 시각: 대화 + 견학 예약 카드
+  2. Waitlist and enrolment · "See likely start dates, order the waitlist with your own priority rules, and send forms already filled in." · Priority rules with a reason for every position · Place offers after director approval · Missing and expiring documents flagged · 시각: 대기자 순위 + 사유
+  3. Attendance, ratios and safety · "Sign-in checks the authorised collector list, and ratios update as children and educators arrive." · Early warning before a ratio breach · Allergy list for each room · Sleep check reminders · 시각: 반별 인원·비율 카드
+  4. Billing and CCS · "Statements explain each family's gap fee in plain English, and session reports are checked before lodging." · Absence day tracking · Payment plans for families in hardship · 시각: 청구서 설명 + 사전 점검 목록
+  5. Families and photos · "Daily updates from records your educators confirm, with photos checked against each child's consent." · Faces blurred when consent is missing · Every family-facing message approved by staff · 시각: 가족 피드 + 흐림 처리 사진
+- FAQ
+  - Q: Does KinderPulse recognise children's faces? A: No. It only finds where faces are in a photo so it can blur them when a tagged child does not have consent. Educators tag every child in the photo.
+  - Q: Does anything go to families without a person checking? A: Messages, posts, offers and records for families wait in an approval queue for your staff.
+  - Q: Can we switch features off? A: Yes. Every feature and module has its own switch, for the whole organisation or one centre.
+  - Q: Which services is it for? A: Long day care, kindergarten and preschool, outside school hours care and family day care in Australia.
+- 빼야 할 주장: "Privacy Act compliant", "Spam Act compliant", "onshore data" 또는 "data stays in Australia"(근거 없음), "121 features built" 같은 개수 숫자, "AI-first"를 LLM이 일하는 것처럼 쓰는 것(대부분 규칙 기반), CCS를 정부 시스템에 실제로 제출하는 것처럼 쓰는 것(제3자 소프트웨어 등록 전), Xero·MYOB·Meta·TikTok·WhatsApp 등 연동을 연결된 것처럼, 부모·교사 앱("Family App", "push")이 있는 것처럼, 얼굴 흐림이 아동 사진을 완벽히 걸러 주는 것처럼, 발달 표시를 평가·진단처럼
+- 필요 아이콘(lucide): user-plus, shield-check, camera-off(이미 있음), baby(있음), receipt, calendar-check(있음) 정도
+
+#### CEO에게 확인할 것
+- 이름: README가 "placeholder name". 우리 제품 Pulse와 이름이 겹치는데 "~Pulse" 시리즈 이름을 쓸지, 별도 이름을 쓸지
+- Module B(SNS 스튜디오)가 Pulse와 거의 같은 기능: KinderPulse 안에 둘지, Pulse 연동으로 대체할지
+- 받은 폴더에 requirements 누락(OpenCV, Pillow 등)과 kp.js 누락이 있음. 최신 전체본이 따로 있는지
+- 아동 사진·얼굴 흐림 기능의 개인정보 법률 검토 진행 여부, 실제 아이 사진으로 검출 정확도를 시험할 계획
+- "onshore data"(호주 보관) 약속을 할지. 지금은 배포·저장소가 없음
+- 가격: 요금제 이름(Starter, Growth, Group)만 있고 금액 없음. 과금 단위(센터당, 아동 정원당 등)
+- CCS 제3자 소프트웨어 등록 계획 여부(정부 연동 없이 출시하면 F51·E47은 동작 불가)
+- Childcare Support Robot과 같은 산업 페이지에 나란히 둘지, BlueGen·Crew OS 어린이집 내용과의 관계
+
+#### 가장 큰 리스크
+- 아동 개인정보와 얼굴을 다루는 제품인데, 잠금 기능 이름이 "Privacy Act, Spam Act, onshore data"를 약속하고 거버넌스 화면은 저장 위치를 "australiaeast"로 하드코딩해 보여 줌. 실제로는 배포·국내 저장소가 없고, 원본 아동 사진은 로컬 디스크에 암호화 없이 저장되며, 얼굴 흐림은 가짜 검출기로만 테스트됨. 이 문구를 그대로 사이트에 쓰면 아동 개인정보 관련 과장·허위 표시가 되고, 여기에 우리 Pulse와의 이름·기능 중복까지 겹침.
+
+### 2-24. ClinicOS (ClinicOS)
+
+#### 읽은 파일
+- 경로: `Others_261204/ClinicOS/` (작업 사본에서 읽기만 함, 실행, 설치, 빌드, 테스트 안 함)
+- 폴더 구성: `Docs/` (docx 3개 + pptx 1개), `Logos/` (png 5장), `Code/ClinicOS-code.zip` (zip 1개). Archive 폴더 없음
+- 문서 4개, 전부 2026-12-02 작성, "ClinicOS (working name)", 작성자 이름 없음
+  - `Docs/ClinicOS_Benchmarking_Report.docx`: 글로벌 PMS 10개(Epic, eClinicalWorks, athenahealth, NextGen, ModMed, Tebra, Oracle Health, EMIS Web, Best Practice, MedicalDirector)를 AI 기준 8개(C1~C8)로 채점. 전부 정독
+  - `Docs/ClinicOS_Concept_Design.docx`: 제품 개념, 페르소나 4명, 여정 4개, 모듈, 로드맵, 가격(제안), 성공 지표, 리스크. 전부 정독
+  - `Docs/ClinicOS_System_Architecture.docx`: 핵심 모듈 3개 설계, FastAPI 서비스 목록, 데이터·보안·배포. 표지에 "Status: For review. No code has been written yet". 전부 정독
+  - `Docs/ClinicOS_Stakeholder_Deck.pptx`: 15장. 슬라이드 텍스트 전부 + 그림 2장 확인
+- 코드 zip 1개: `ClinicOS-code.zip` (74개 항목, zip 안 시각 2026-12-02 18:23). 중첩 zip 없음, 단일 버전이라 비교 대상 없음
+  - 정독: README.md, .env.example, pyproject.toml, .github/workflows/ci.yml, seed.py, domain/nlu.py(앞부분, 레드플래그), domain/channels.py(앞부분), domain/calendar_sync.py(앞부분), worker.py, api/reception.py(일부), tests 전체(개수 셈)
+  - 규모: 파이썬 약 6,870줄(앱 약 5,600 + 테스트 약 1,270, 마이그레이션 482 포함). 가장 큰 파일 domain/agent.py 736줄
+- 가격 검색: 문서 4개 텍스트 + 코드 전체를 `price|pricing|$숫자|AUD|USD|US$|A$|per month|subscription|plan|tier|billing|stripe|seat|licen|fee|cost` 로 검색, 결과 하나씩 확인
+
+#### 무엇인지
+- **병원·의원용 AI 우선 진료 관리 시스템(PMS).** 핵심이자 주력 판매 상품은 **24시간 가상 리셉션**: AI가 전화, WhatsApp, 이메일, SMS를 모두 받고, 환자와 예약 시간을 **협상**해서 바로 캘린더에 예약함. 이후 진료 기록, 청구 등 병원 전체 운영으로 넓힌다는 계획.
+- 개념 문장(원문 요지): "The clinic's front desk that never closes."
+- 핵심 모듈 3개(MVP): AI Voice Negotiation Agent(C6), Scheduling & Calendar Service(C7), 24h Virtual Reception Orchestrator(C8). 나머지(메시징, 자동화, AI 게이트웨이, 환자 CRM, 분석)는 플랫폼 서비스, 진료 기록·AI 스크라이브·청구는 Phase 2, 소셜·리드 생성은 Phase 3.
+- "협상"의 뜻: 첫 시간대를 거절하면 끝나는 게 아니라 정해진 순서(offer ladder)대로 대안을 제시함: 원하는 의사·시간 → 가까운 다른 시간 최대 3개 → 같은 날 다른 의사 → 원격진료 → 대기자 명단 + 빈자리 알림 → 사람에게 요약과 함께 넘김. "무엇을 제안할지"는 규칙(결정론), "어떻게 말할지"만 언어 모델이 맡는 구조.
+- 배포 방식: 기존 PMS(Bp Premier, MedicalDirector, FHIR EHR) 위에 얹는 overlay 모드, 또는 ClinicOS 자체 PMS(native).
+- 용어 설명
+  - PMS: Practice Management System. 병원 예약·환자·청구를 관리하는 기본 소프트웨어
+  - Bp Premier / MedicalDirector: 호주 GP 클리닉 대부분이 쓰는 PMS 두 개
+  - FHIR R4: 의료 데이터 교환 국제 표준
+  - AI scribe: 진료 대화를 듣고 진료 기록을 자동으로 쓰는 AI
+  - Offer ladder: 예약 협상 시 대안을 제시하는 순서
+
+#### 누구를 위한 것인지
+- 1차: 의사 2~15명 규모의 독립 GP·가정의학 클리닉 (전화 과부하, 접수 직원 이직, 야간 수요)
+- 다지점 의료 그룹·기업형 클리닉 (콜센터 비용, 24시간 응대, 가동률 리포트)
+- 전문의·allied health 클리닉 (부재중 전화로 신규 환자 놓침)
+- WhatsApp을 많이 쓰는 시장(말레이시아, 싱가포르, 중동, 유럽, 중남미)
+- 페르소나: 환자 Mei(38, 직장인), GP Dr Sarah Lim(44), 접수 직원 Priya(29), 원장 David(52)
+- 시장 순서: 호주 먼저(Bp Premier·MedicalDirector 클리닉에 overlay) → 말레이시아·싱가포르 → 영국(NHS 오전 8시 전화 폭주)
+- 외부 판매 SaaS 전제(가격표, 디자인 파트너 클리닉 3곳 모집 계획). 실제 고객 없음
+
+#### 핵심 특징
+- 모든 전화를 2번 울리기 전에 받고 동시 통화 무제한(목표), 20개 이상 언어(목표)
+- 협상하는 AI: 대안 제시, 이의 처리(시간 안 맞음, 특정 의사 원함, 비용, 긴급도, 수수료 이의, 망설임), 병원 정책 범위 안에서만 양보
+- 채널 전환: 전화로 시작해 WhatsApp으로 확인 메시지 전송
+- 아웃바운드: 취소된 자리를 대기자에게 전화·메시지로 채움, 노쇼 회수, 재방문 알림(recall)
+- 사람이 통제: 접수 직원용 라이브 콘솔(대화 보기, 가로채기, 귓속말, 승인)
+- 안전: 임상 조언 금지, 응급 증상 감지 시 응급번호(000/911/999/112) 안내 + 당직 알림, 환자가 원하면 언제든 사람 연결, 신원 확인(이름+생년월일) 전에는 기록 정보 안 알려줌
+- 이중 예약 0: DB 수준 제약 + 홀드(임시 잡기) + 멱등키
+- 가격: 매출 % 없이 지점당 + 의사당 공개 가격(제안)
+
+#### 주요 기능
+- 24h Virtual Reception Orchestrator: 채널 무관 대화 상태 머신(new → identified → intent_known → negotiating → held → booked/escalated/closed), 운영 모드(업무 시간, 야간, 폭주 surge, 휴일), 에스컬레이션 표, 접수 콘솔, 아웃바운드 캠페인, 병원 FAQ 지식
+- AI Voice Negotiation Agent: 전화 파이프라인(통신사 → 음성 인식 → 대화 관리 → 협상 정책 엔진 → 도구 호출 → 음성 합성 + 병렬 안전 모니터), 턴당 지연 800ms 목표
+- Scheduling & Calendar: 지점, 의사, 진료 유형, 근무 템플릿, 슬롯 계산, 홀드(음성 5분, 메시지 15분), 예약, 대기자. Google·Microsoft 365 양방향 동기화, Bp Premier·MedicalDirector·FHIR 어댑터(라이선스 조건부), 웹 예약 위젯
+- 플랫폼: WhatsApp·이메일·SMS 메시징, 자동화(리마인더, 재방문, 대기자 채우기, 노쇼 회수), AI 게이트웨이(모델 라우팅, 환자정보 보호, 평가, 감사), 환자 CRM(신원, 동의, 선호), 분석 대시보드
+- Phase 2: 자체 진료 기록, AI 스크라이브, 청구·Medicare, 노코드 자동화 빌더 / Phase 3: 소셜 인박스, AI 리드 생성, WeChat·LINE
+- 로드맵 Phase 0~3은 **일정 단계**(0~3개월 기반, 3~9개월 MVP, 9~15개월 자체 PMS, 15~24개월 성장·해외)이지 제품 모듈 아님
+- 덱의 요청 사항: 2027년 1월 착수 위한 Phase 0~1 예산(9개월) 승인, 호주 디자인 파트너 클리닉 3곳 모집, Best Practice·MedicalDirector 파트너 협의 시작, 음성 파이프라인 직접 구축 vs 구매 결정
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 있음 (Concept_Design.docx 7장 + Stakeholder_Deck.pptx 14번 슬라이드, 제안가: Reception US$499/지점/월(AI 1,500분 포함), Practice +US$149/의사/월, Growth add-on US$199/지점/월, Network 맞춤, 추가 AI 분당 약 US$0.12). 코드에는 요금제 정의 없음
+  - 문서 스스로 "All figures are working hypotheses in USD to be validated with design partners", 덱은 "All prices are hypotheses to validate"라고 명시. 확정가 아님
+  - WhatsApp 대화 요금은 원가 그대로 전가(pass-through)
+  - 참고가만 (판매 가격 아님)
+    - 경쟁사: healow Genie 사용자당 월 약 US$199, Tebra 의사당 월 약 US$49~ + AI 추가 US$99~149, athenahealth 수납액의 약 4~8%, Bp Premier 의사당 연 약 A$1,418 (벤치마킹 6장)
+    - 가치 계산 예시: 평균 진료 수입 약 US$60 기준 하루 놓친 전화 3건 회수 = 월 약 US$3,900, 취소 자리 채우기 월 약 US$500, "Reception 비용 월 약 US$500~650 대비 1개월 안에 회수" (전부 illustrative, 검증 전)
+    - 코드 seed.py의 데모 병원 FAQ "standard consult $95, Medicare $42.85 환급"은 가상 병원 예시 데이터
+- 소구 숫자(전부 목표·자체 채점, 실측 아님)
+  - 벤치마크 채점: ClinicOS 목표 39/40, 기존 최고 eClinicalWorks 27/40, 호주 Bp Premier 10, MedicalDirector 9. 종합 점수 ClinicOS 목표 86.3/100 (목표 상태로 비교만 하고 순위에서는 제외했다고 문서가 명시)
+  - "기존 10개 중 WhatsApp 기본 지원 0개", "전화 협상 평균 0.8/5"
+  - "Epic 고객의 85% 이상이 Epic AI 사용", "athenahealth AI EHR 17만 명 이상 임상의" (외부 기사 인용)
+  - 품질 목표: 가용성 99.95%, 음성 지연 중앙값 800ms 이하, 2번 울림 안에 응답 99% 이상, 사람 없이 끝나는 예약 대화 70% 이상, 대안 제안 수락 65% 이상, 취소 자리 재충원 50% 이상, 노쇼 25% 감소, 놓친 응급 에스컬레이션 0, NPS 50 이상
+  - MVP 종료 기준: AI 응답 95% 이상, 예약 전화 60% 이상 완전 자동, 20개 클리닉에서 NPS 50 이상 / Phase 3: 500개 클리닉, 3개 지역
+
+#### 규정/컴플라이언스 주장
+- 인증 **목표**(취득 주장 아님): ISO 27001, SOC 2 Type II를 12개월 안에
+- 준수 대상으로 나열: HIPAA(모든 하위 처리자와 BAA), 호주 Privacy Act(APPs)와 My Health Records Act, UK GDPR + DSPT + DCB0129/0160 임상 안전, 말레이시아 PDPA, EU GDPR
+- 의료기기 경계: 접수 AI는 행정 업무만. 분류(triage)나 임상 기능은 출시 전에 TGA/MHRA/FDA 의료기기 소프트웨어(SaMD) 규정으로 평가한다고 명시
+- 통화 녹음: 관할 지역별 동의 안내(일방/쌍방 동의 규칙)
+- 데이터 위치: 지역별 데이터 저장(AU, UK, US, SEA), 식별번호(Medicare, NHS, IC 번호) 필드 단위 암호화
+- 아웃바운드: 통화 가능 시간, do-not-call 명부 준수
+- PMS 라이선스: 2026년 10월 Best Practice가 제3자 AI 에이전트(Heidi II)를 Bp Premier와 쓰는 것이 라이선스 위반이라고 고객에게 통보한 사례를 문서가 직접 인용. overlay는 승인된 파트너 프로그램으로만 해야 한다고 스스로 경고
+- 코드에는 위 인증·규정 통제 대부분이 없음(README가 "KMS 필드 암호화, SSO/MFA, ISO 27001/SOC 2 통제는 이번 버전에 없음"이라고 인정)
+
+#### 코드 실제 상태
+- 스택: Python 3.12, FastAPI, SQLAlchemy 2(async), Alembic, Pydantic v2, JWT. 개발은 SQLite, 배포용은 PostgreSQL 16. Dockerfile, docker-compose(gateway, core, scheduling, voice, reception, worker, migrate, db), GitHub Actions CI(실제 Postgres로 마이그레이션 검사)
+- 구조: "modular monolith를 서비스 5개로 나눠 배포" (DB 하나, 도메인 패키지 하나). 문서의 Kafka/Redpanda, Redis, Temporal, pgvector, Keycloak, Pipecat/LiveKit은 **없음**. 백그라운드 작업은 30초마다 도는 단순 worker("Temporal의 MVP 대체"라고 코드에 명시)
+- 테스트 개수: README "pytest -q **133 tests**". 직접 세어 보니 `def test_` 함수 91개 + parametrize 확장(test_nlu 12개 함수 → 44개, gateway 6개 함수 → 16개) = **정확히 133개 일치**. 파일별: practice 11, reception API 9, scheduling API 7, voice API 7, gateway·migrations 16, negotiation 12, nlu 44, reception flows 19, scheduling 8. 실행은 안 함(규칙)이라 통과 여부는 README 주장만 있음
+- **AI 모델은 한 번도 호출되지 않음.** 언어 이해(NLU)는 정규식 기반 규칙 파서(`RuleBasedNLU`). README가 "LLM을 붙이려면 NLU 프로토콜을 구현하라"고 안내. 영어만, 날짜는 일/월 순서만
+- 실제로 동작하는 로직(테스트 있음): 오퍼 래더 협상 엔진(결정론), 슬롯 계산, 홀드와 만료, 멱등 예약, 이중 예약 방지(PostgreSQL `EXCLUDE USING gist` 제약 + 앱 검사), 재예약 낙관적 동시성, 대기자 매칭과 취소 시 자동 제안, 리마인더, 응급 문구 감지(레드플래그 정규식), 사람 요청·임상 질문 라우팅, 야간 모드, 역할(owner, manager, receptionist, clinician)과 병원별 데이터 격리, 감사 로그, Twilio·WhatsApp 웹훅 서명 검증, ICS 캘린더 피드(환자 이름은 이니셜만)
+- 채널: 기본 `log` 모드 = 발송하지 않고 outbox에 기록만. `live` 모드용 WhatsApp Cloud API, Twilio SMS, SMTP 드라이버 코드는 있으나 실제 계정으로 돌려 본 근거 없음. 음성은 Twilio `<Gather input="speech">` 방식(README가 "지연이 높다"고 인정), 실시간 스트리밍 음성 파이프라인 없음
+- 캘린더: Google·Microsoft 바쁜 시간 가져오기는 외부에서 받은 액세스 토큰을 넣는 방식. OAuth 동의 화면 없음. Bp Premier·MedicalDirector 어댑터 없음(Phase 2)
+- **UI 없음**: 접수 콘솔 화면 미구현("API는 완성"이라고 README 명시). 확인 수단은 `/docs` (FastAPI 자동 문서)와 터미널 시뮬레이터(`python -m clinicos.simulate`)뿐
+- 데모 데이터: 가상 병원 Harbourside Family Clinic(시드니), 의사 3명(Dr Sarah Lim, Dr Raj Patel, Dr Emma Nguyen), 환자 Mei Chen, 데모 비밀번호가 README와 seed.py에 평문(데모용)
+- 배포·고객: 배포 기록 없음, 실제 병원·환자 데이터 0, 실제 전화·WhatsApp 연결 검증 0
+- 판정: **코드 일부 동작** (테스트 133개, 개수 정확. 예약·홀드·협상 규칙·안전 라우팅은 실제 로직. 그러나 AI 모델 0, 실시간 음성 0, UI 0, PMS 연동 0, 실제 채널·배포·고객 검증 0)
+
+#### 디자인 시각 자료
+- 로고 시안 5장 (`Others_261204/ClinicOS/Logos/`, 전부 직접 열어 봄)
+  - `ClinicOS-Logo-1-Wordmark.png` (1536x376): 글자만. "Clinic"은 진한 남색, "OS"는 청록, 첫 i의 점만 연두색 원
+  - `ClinicOS-Logo-2-Badge-Emblem.png` (1454x1498): 남색 원 테두리 배지. 안에 남색·청록 십자가 + 심전도 선 + 청록 C, 아래 "ClinicOS" 글자, 맨 아래 십자가 방패와 남색·연두 띠. 요소가 많아 작은 크기에선 뭉개질 형태
+  - `ClinicOS-Logo-3-Lockup.png` (1866x595): 청록 테두리 둥근 사각형 안에 청록 C + 십자가 + 심전도 선 심볼, 오른쪽 남색 "ClinicOS"
+  - `ClinicOS-Logo-4-Abstract-Mark.png` (1280x1554): 남색 C와 청록·초록 S 곡선이 맞물리고 가운데 청록 십자가 + 심전도 선, 아래 남색 "ClinicOS"
+  - `ClinicOS-Logo-5-App-Icon.png` (1280x1280): 남색 → 청록 그라데이션 둥근 사각형 앱 아이콘, 흰색 C를 가로지르는 심전도 선, 아래 흰 "ClinicOS"
+  - 공통 색: 남색 + 청록 + 연두. 전부 AI 생성 이미지로 보이는 래스터 PNG(벡터 없음)
+- 문서 안 그림 2장 (pptx·docx 원본을 풀어서 확인, 추출본: scratchpad `media-extract/ClinicOS/`)
+  - 가상 리셉션 흐름도(덱 10번 슬라이드, Concept Design, Architecture 그림 2, 같은 파일 md5 동일): 6단계 카드 Contact → Identify → Understand → Negotiate(주황 강조) → Commit → Follow-up, 아래 "Safety & escalation lane" 박스, "Outcomes written back" 4칸. 남색·주황·청록
+  - 논리 아키텍처도(덱 12번 슬라이드, Architecture 그림 1): Channels / Edge / Core modules(주황 3개) / Platform services(청록) / Data & events / Integration hub 층 구조, 로드맵 항목은 회색
+- 덱의 나머지 슬라이드(채점 표, 10개 회사 카드, 가격 카드 등)는 pptx 도형·표로만 되어 있고 이미지 파일 없음
+- 프론트엔드 코드: **없음**. 화면은 FastAPI 자동 API 문서(`/docs`)와 터미널 대화 시뮬레이터만 "실행하면 볼 수 있는 화면". 디자인 토큰·CSS·컴포넌트 없음
+- 스크린샷, 목업, Figma 링크, 영상: 없음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- Architecture 표지 "No code has been written yet; this document defines what will be built" vs 같은 날짜(12/02) 코드 zip 존재. 문서가 코드보다 먼저 쓰이고 갱신 안 된 것으로 보임
+- Concept·덱 로드맵: Phase 0(0~3개월) 기반 → Phase 1(3~9개월) MVP, 2027년 1월 착수 승인 요청 vs 코드는 이미 MVP 핵심(협상, 예약, 리셉션)을 뼈대 수준으로 구현. "아직 시작 전"인지 "MVP 일부 완료"인지 문서마다 다름
+- 아키텍처 vs 코드 차이 (README가 일부 인정)
+  - 문서: 마이크로서비스 + Kafka + Redis + Temporal + pgvector + Pipecat/LiveKit / 코드: 공유 DB 모놀리스 + 단순 worker, 이벤트 버스·벡터 검색·스트리밍 음성 없음
+  - 문서: "LLM-driven turn controller" / 코드: 규칙 기반 파서, LLM 호출 0
+  - 문서: 20개 이상 언어 / 코드: 영어만
+  - 문서: 턴당 800ms / 코드: Twilio Gather라 지연 큼(README 인정)
+  - 문서: 오퍼 래더 6단계 / 코드 README: 5단계(첫 두 단계를 하나로 묶음). 사소함
+  - 문서: FAQ는 pgvector 검색 + 출처 인용 / 코드: 병원 설정의 FAQ 사전(dict)
+- 덱 2번 슬라이드 "All 10 leading platforms now have AI scribes. None negotiates on the phone, and none supports WhatsApp": 벤치마크 본문은 "AI scribe는 자체 또는 파트너 경유"라고 해서 "모두 가짐"은 파트너 포함 기준
+- 벤치마크는 "hands-on demo 접근 없이 공개 자료로만 채점"이라고 스스로 한계를 적음. ClinicOS 39/40은 목표 상태 자기 채점이라 경쟁 비교 숫자로 쓰기 어려움
+- 가치 계산(월 US$3,900 회수, 1개월 안 회수)은 가정 위의 예시. 실측 0
+- Concept 1.4 표 "Overlay on existing PMS in days" vs Architecture·Concept 9장: Best Practice가 제3자 에이전트를 막고 있어 파트너 승인이 필요. "며칠 만에 overlay"는 현재 근거 없음
+- 2.1 표 "Every call answered within 2 rings, unlimited concurrency, 20+ languages"와 흐름도 "Target: 100% of calls answered in under 2 rings" vs 8장 목표 "99% 이상". 100%와 99%가 섞여 있음
+
+#### 업종
+- 1차 업종: 의료(GP, 가정의학, 전문의, allied health 클리닉). 다지점 의료 그룹 포함
+- 허브 산업 제안: **Health** (기존 Health 산업에는 AI Human Rights Stack 하나뿐이라 자연스러운 추가). slug 제안 `clinicos`. **새로 추가 필요**
+- 참고: 가상 리셉션 부분만 떼면 치과, 미용, 서비스업에도 쓸 수 있지만 문서는 의료 전용(Medicare, PMS, 임상 안전)으로 설계
+
+#### 겹침
+- **Reception 24:7 (새 폴더, Project Concierge)**: 가장 크게 겹침. 문서 첫 부분만 확인한 범위에서 Concierge는 "전화·메시지·이메일·소셜을 24시간 받는 완전 AI 프런트 데스크", 대상에 클리닉·치과 포함, 페르소나도 치과 원장. ClinicOS의 주력(24시간 가상 리셉션)과 거의 같은 약속. 차이: ClinicOS는 의료 전용 + 협상 + PMS, Concierge는 업종 횡단 + "사람 없음(no humans in the loop)" 설계(ClinicOS는 사람 콘솔·승인 강조로 반대 철학). 두 폴더가 서로를 언급하지는 않음
+- **CRM_CarePulse (새 폴더)**: 테스트 결과 문서와 설치 가이드만 훑어본 범위에서 "healthcare CRM"(치과·요양 사이트 예시), SMS 임상 질문 → 동의 → 파트너 triage, 결제 링크 등. 환자 연락·예약·리마인더 영역이 ClinicOS와 겹칠 가능성 높음(자세히 확인 안 함)
+- **AI Human Rights Stack (기존, Health)**: 같은 Health 산업, 병원·치과도 대상. 단 이쪽은 동의·사생활·사람 결정 검사 플랫폼 + 요양 낙상 감지라 기능은 다름. "환자 동의, 사람 최종 결정, 감사 로그" 메시지는 비슷
+- **Crew OS (기존)**: Receptionist 에이전트와 Dentist clinical assistant 역할, healthcare·dental 업종 템플릿이 있어 "AI가 접수 업무를 대신"이라는 약속이 겹쳐 보일 수 있음
+- **BlueGen (기존)**: 고객사에 치과 포함, 리드 운영. ClinicOS Phase 3 "AI 리드 생성"과 일부 겹침
+- **Pulse (우리 제품)**: ClinicOS Phase 3 소셜 인박스·리뷰 응대와 소셜 영역이 일부 닿음(Pulse는 콘텐츠 제작·게시)
+- 나머지 새 폴더(CRM_BuildPulse, CRM_EduPulse, CRM_EstatePulse, CRM_Hospitalitypulse 2, CRM_RetailPulse, CRM_kinderpulse, Hospitalitypulse, Iceman, Picker, SoloPilot): 이름상 의료와 직접 겹치지 않음. 단 "~Pulse" CRM들이 업종별 고객 연락·예약 기능을 가진다면 같은 패턴일 수 있음(확인 안 함). "~Pulse" 이름은 우리 팀 제품 Pulse(AI 소셜미디어)와 이름이 겹쳐 혼동 위험
+- SoloPilot(새 폴더, 같은 담당): 리드에 5분 안 응답, SMS 확인, 예약이라는 흐름이 비슷하지만 대상(1인 서비스 사업자의 영업)과 채널 구성이 달라 실질 겹침은 작음
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: ClinicOS (working name이라 공개명 확인 필요)
+- short-name chip: ClinicOS
+- summary: An AI front desk for clinics that never closes.
+- desc: ClinicOS answers every call and message, finds a time that suits the patient and books it into your calendar, while your team stays in control of anything clinical or unusual.
+- highlights
+  - [Answers day and night, "Calls, WhatsApp, email and SMS are answered at any hour, including the 8 am rush.", phone]
+  - [Finds a time that works, "If the first time doesn't suit, it offers other times, another doctor, telehealth or the waitlist.", calendar-clock]
+  - [Your team stays in charge, "No clinical advice. Urgent symptoms, complaints and requests for a person go straight to your staff.", shield-check]
+
+##### Tool page
+- hero desc: Phones are still the front door to most clinics, and the busiest moments are when calls go unanswered. ClinicOS answers every call and message, works out a time that suits each patient and books it into your calendar. Anything clinical, urgent or unusual goes to your team.
+- journey: 6단계 흐름(덱 그림과 같은 구성)
+  1. Contact · "A patient calls, sends a WhatsApp message or emails, at any hour."
+  2. Identify · "Name and date of birth are checked before any booking details are shared."
+  3. Understand · "The reason for the visit is matched to the right appointment type. Urgent symptoms are flagged."
+  4. Find a time · "If the first offer doesn't suit, ClinicOS offers other times, another doctor, telehealth or the waitlist."
+  5. Book · "The time is held while the patient decides, then booked straight into the calendar."
+  6. Follow up · "Confirmation, reminders, and a waitlist offer if a slot opens up."
+- features
+  1. Answers every call and message · "One front desk across phone, WhatsApp, email and SMS." · Open after hours · Handles the morning rush · Confirms on the patient's preferred channel · 시각: 채널 4개 → 하나의 대화 카드
+  2. Finds a time that suits · "Clear options instead of a single slot or a transfer." · Other times, other doctors, telehealth · Waitlist with an alert when a slot opens · Your clinic's fee policy, never an invented discount · 시각: 대화 말풍선 + 제안 시간 칩 3개
+  3. A calendar you can trust · "Every booking goes through one schedule, so the same slot is never booked twice." · Times held during the conversation · Cancelled slots offered to the waitlist · Doctors' own calendar time respected · 시각: 주간 일정표 + "Held" 칩
+  4. Your team stays in control · "Staff can watch conversations, take over and resolve anything flagged." · Requests for a person always honoured · Clinical questions sent to the doctor as a task · Urgent symptoms get emergency instructions · 시각: 콘솔 목록 + "Take over" 버튼
+- ai cards
+  - [phone, "Answers calls", "Picks up and books routine appointments at any hour."]
+  - [calendar-clock, "Fills gaps", "Offers cancelled slots to patients on the waitlist."]
+  - [bell, "Reminds patients", "Sends reminders and handles 'I can't make it' replies."]
+  - [circle-alert, "Flags urgent cases", "Spots urgent symptoms and hands over to staff."]
+- audience cards
+  - [GP and family clinics, "Fewer missed calls and a fuller, better-matched day.", 사진: 작은 GP 클리닉 접수대]
+  - [Practice managers, "Clear numbers on calls answered, bookings made and gaps filled.", 사진: 원장이 태블릿으로 주간 현황 확인]
+  - [Reception teams, "Time back for the patients standing at the desk.", 사진: 접수 직원이 환자와 대화]
+- FAQ
+  - Q: Does ClinicOS give medical advice? A: No. It handles bookings and admin only. Clinical questions go to your doctors, and urgent symptoms get emergency instructions and an alert to your team.
+  - Q: Can patients speak to a person? A: Yes, at any time. ClinicOS tells callers it is an AI assistant and passes them to your team on request, with a summary of the conversation.
+  - Q: Does it work with our current practice software? A: ClinicOS is designed to connect to your current system through approved integrations, or to run on its own. Talk to the Formee team about your setup.
+  - Q: Which channels does it cover? A: Phone, WhatsApp, email and SMS, with confirmations sent on the patient's preferred channel.
+- 빼야 할 주장: "100% of calls answered", "20+ languages"(코드는 영어만), "live in days"(PMS 파트너 승인 필요), 39/40 자기 채점과 경쟁사 비교 순위, "payback in under a month"·"US$3,900 recovered" 같은 가정 숫자, ISO 27001·SOC 2·HIPAA를 갖춘 것처럼 보이는 표현, Bp Premier·MedicalDirector와 연동된 것처럼 보이는 표현, AI 스크라이브·청구·소셜(Phase 2~3)을 현재 기능처럼 쓰는 것, "negotiates" 단어(가격 흥정으로 읽힐 수 있어 "finds a time"으로)
+- 필요 아이콘: phone, calendar-clock, shield-check, bell, circle-alert (대부분 기존 icons.js에 있음, phone은 확인 필요)
+- 가격 표기: 문서 제안가가 지점당·의사당·사용량 구조라 허브 공통 Basic/Standard/Premium과 맞지 않음. 확정 전에는 상담형(Talk to Our Team)이 안전
+
+#### CEO에게 확인할 것
+- 공개 이름: "ClinicOS"는 working name. 그대로 쓸지 (Crew OS와 "OS" 이름 패턴이 겹침, 상표 검색 여부)
+- 가격: US$499/지점, +US$149/의사, US$199 Growth, 분당 US$0.12가 허브에 올릴 만큼 정해진 숫자인지, 아니면 상담형으로 둘지
+- Reception 24:7(Project Concierge)와의 관계: 같은 팀이 만든 두 개의 AI 프런트 데스크인지, 하나로 합칠지, ClinicOS가 Concierge의 의료 버전인지
+- 코드 단계: Architecture는 "코드 없음", 덱은 "2027년 1월 착수 승인"인데 코드가 이미 있음. 지금 단계가 무엇인지
+- Best Practice·MedicalDirector 파트너 협의 진행 여부, 디자인 파트너 클리닉 3곳 확보 여부
+- 허브 산업: Health에 넣는 게 맞는지
+
+#### 가장 큰 리스크
+- 의료 현장에서 "24시간 AI가 전화를 받고 예약을 협상한다"는 약속인데, 실제 코드는 영어 규칙 파서와 Twilio Gather 수준이고 AI 모델, 실시간 음성, 접수 콘솔 UI, PMS 연동, 실제 병원 검증이 모두 0. 여기에 HIPAA·ISO·SOC 2 같은 규정 목록과 39/40 자기 채점을 그대로 사이트에 옮기면 의료 분야 과장 광고와 규제 위험이 함께 생기고, 같은 약속을 하는 Reception 24:7과 제품 정체가 겹쳐 고객에게 혼란을 줌.
+
+### 2-25. Iceman (Iceman)
+
+#### 읽은 파일
+- 경로: `Others_261204/Iceman/` (작업 사본에서 읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
+- 문서 1개: `Iceman_Phase_9a_Choices_25Nov2026.docx` (1쪽, 전부 읽음). 제목 "Iceman Phase 9a: Five Decisions Made on Zubair's Behalf", 2026-11-25. Zee가 Zubair 지시로 Claude의 Phase 9a 질문 5개에 답한 메모(휴머노이드 연결은 벤더 SDK + 자체 어댑터, CI 키트 2종, 보드별 역할 제한 수용, 허용 라이선스 탐지 모델만, 5번 보드 = Khadas Edge2). 이미지 없음. 내용은 코드의 `docs/decisions.md` D-014~D-018과 같음
+- 풀린 `iceman/` 폴더(457 파일) = **`iceman-decisions-backlog-1.zip`과 완전히 같음** (`diff -rq` 차이 0). 즉 풀린 폴더는 최신본이 아니라 중간 스냅샷. 최신은 `iceman-phase-10-sim.zip`(515 파일, 11/25 10:02)
+- zip 19개: 모두 같은 `iceman/` 루트를 가진 **누적 스냅샷**(앞 단계 파일을 전부 포함하고 추가·수정). 파일 수와 저장 시각(11/24 22:27 ~ 11/25 10:02, 약 12시간)
+  - phase-0 62 → phase-1 129 → phase-2 183 → phase-3 210 → phase-4 224 → phase-5 240 → phase-6 255 → phase-7 283 → phase-8 402
+  - pilot-readiness-1 423 (phase-8 + R3 허가 장비, R2 대기열 신호 시간 + 9-prep 내용 일부)
+  - phase-9-prep 418 (phase-8에서 갈라짐, pilot-readiness의 장비/대기열 파일 5개 없음)
+  - phase-9a 439 (9-prep + pilot-readiness 5개 + 보드 무관 컴퓨트. 두 갈래가 여기서 합쳐짐)
+  - decisions-backlog-1 457 (= 풀린 폴더) → pricing-metering-1 461 (+ ADR 0027 가격 모델 미터링, 0013 마이그레이션, 벤더 비교 문서) → phase-9b 490 (+ 휴머노이드 어댑터, 탐지 모델, 빌드 환경) → phase-9b-update-1 500 (+ 가격 placeholder 0014, 가격 시나리오 스크립트, EMQX ACL, 벤치마크) → queue-1 506 (+ 장치 디렉터리, 중국 셀 설계 노트) → **phase-10-sim 515** (+ Snow Groomer 시뮬레이션: 지형, 스노캣, 그루밍 실행기)
+  - 단계 사이 지워진 파일은 phase-6 → 7의 `provisional_api.py` 1개뿐 (ADR 0005의 임시 API를 계획대로 제거)
+  - **phase-8.zip과 phase-8(1).zip은 바이트 단위로 같은 파일** (`cmp` 일치, 크기 524,569). 저장 시각만 6분 차이. 중복 다운로드
+- 정독(최신 phase-10-sim 기준): README.md, docs/phases.md(366줄, 단계별 수용 기준 표), docs/decisions.md, docs/data-ownership.md, docs/spec/README.md, docs/spec/snow-groomer-plugin.md, docs/phase9/README.md, vendor-comparison-2026-11.md, vendors.yaml(앞부분), hil-test-plan.md(앞부분), docs/pricing/scenario-example.yaml, ADR 0001·0014·0027·0028 전체 + ADR 32개 목록과 상태 줄, safety/safety-controller-spec.md, migrations 0001(관할 지역 표)·0014, slo/slos.yaml, models/catalog.yaml, scripts/pricing_scenario.py, billing-service 가격 테스트, console 전체(app 10개 화면(page.tsx) + API 라우트 5개, components 10개, globals.css)
+- 넓게 확인: 가격 키워드 grep(코드, md, yaml, json, ts 전체), 규정 키워드 grep, 이미지·PDF·HTML 파일 검색, 다른 Formee 제품 이름 grep
+- 규모(최신): Python 약 22,960줄(그중 test_*.py 약 4,700줄), 콘솔 TS/TSX 약 1,550줄, Markdown 약 1,755줄, FastAPI 서비스 19개, ADR 32개, Alembic 마이그레이션 16개. 풀린 폴더(decisions-backlog-1)는 Python 약 19,840줄
+- 없는 것: 코드가 계속 인용하는 원본 기획서 *"Iceman: Architecture and Product Specification, Draft v1, 25 Nov 2026"* (Part A 제품, Part B 아키텍처, Part C 단계 계획)는 **폴더에 없음**. 그래서 시장 규모, 판매 메시지, KPI 원문은 확인 불가
+
+#### 무엇인지
+- **도로·공사 구간 안전용 휴머노이드 로봇과 그 클라우드 운영 플랫폼.** README 첫 줄 "Road and work-zone safety humanoid with a role toggle (Formee Holdings, Security/Safety domain)". 로봇 몸 하나가 역할을 바꿔 가며 5가지 일을 함
+  - R1 Ice clearing: 결빙 제거(긁기, 솔질, 제설제 살포, m2당 살포량 기록)
+  - R2 STOP/SLOW signalling: 공사 구간 양끝에서 STOP/SLOW 표지판(패들)을 드는 신호수 역할. 두 로봇이 동시에 SLOW가 되지 않게 3중 인터록
+  - R3 Traffic management: 콘(라바콘) 테이퍼 설치·회수, 작업 구역 침입 차량 감지 후 작업자 웨어러블·경적 경보
+  - R4 Material carrying: 현장 자재 운반(지점 간, 따라오기, 반복 경로, 카트 밀기), 사람 근처 감속, 과적 거부
+  - R5 Vehicle driving: 현장 안 차량 운전(휴머노이드가 운전석에 앉거나 by-wire 키트), 지오펜스, 독립 정지 장치. 공공 도로는 승인 기록 없으면 잠김
+- **Snow Groomer 플러그인**(대표 요청 11/25): R1의 플러그인 모듈로, 스키장 슬로프에서 휴머노이드가 제설차(스노캣)를 운전해 정설. R5 운전 기능을 사용. "여섯 번째 역할 아님". 지금은 계획 미리보기만, 시뮬레이션은 phase-10-sim에서 통과
+- 클라우드: 역할 관리자(Role Manager)가 역할 전환 전에 11가지 게이트(부착 도구 확인, 승인, 근무표, 날씨, 라이선스, 컴퓨트 성능 등)를 검사. 원격 조종(teleop) 리스와 dead-man, 콘솔 비상 정지, 사건 보고, 증거 영상 보관, OTA 스킬팩 배포, 사용량 미터링
+- 하드웨어는 만들지 않음. 휴머노이드 벤더 미선정(Figure, Tesla Optimus, Unitree 등 11개 후보, 데이터 없음). 지금은 전부 시뮬레이터와 mock 몸체
+- 용어
+  - TGS (Traffic Guidance Scheme): 공사 구간 교통 통제 계획서. 승인 없으면 R2/R3 활성화 불가
+  - Interlock: 양쪽 신호 로봇이 동시에 SLOW를 보이지 못하게 하는 잠금 장치(피어 하트비트 + 클라우드 중재자 토큰 + 독립 안전 컨트롤러)
+  - Skill pack: 역할별 로봇 소프트웨어 묶음. 서명되어 lab → pilot → general 링으로 배포
+  - HIL (Hardware-in-the-loop): 실제 하드웨어를 붙인 시험. 계획서만 있음
+  - Cell: 국가별 Azure 배포 단위(AU, MY)
+
+#### 누구를 위한 것인지
+- 구매자(문서 기준): 도로·건설 공사 회사. 파일럿 파트너로 말레이시아 대형 건설사 6곳 지정(D-008: Gamuda, IJM, Sunway Construction, MRCB, WCT, UEM Group). **연락·합의 근거는 없음**(이름만 결정 표에 있음)
+- 스키장(Snow Groomer): 일본, 북미, 영국, 호주 리조트 이름이 "sign-off 대상"으로만 나열(D-012)
+- 사용자 권한(코드): admin, supervisor, planner, operator, platform_admin(Formee). 콘솔 사용자는 관제/현장 감독자
+- 시장: 관할 지역 시드 데이터 = 호주 NSW·VIC·QLD(AS 1742.3), 말레이시아(규정 OPEN), 미국 콜로라도(MUTCD), 일본(규정 OPEN). Azure 셀은 AU와 MY만. 중국은 Alibaba Cloud 설계 노트만
+- 외부 판매용 전제(라이선스, 요금 명세서, 테넌트). 단 실고객 0
+
+#### 핵심 특징
+- 한 몸, 다섯 역할: 역할 전환은 게이트를 모두 통과해야만 가능, 모든 전환은 해시 체인 감사 로그에 기록
+- 안전 우선 설계: STOP이 기본값, 어떤 고장이든 1초 안에 STOP(시뮬레이션), 정전 시 스프링으로 STOP 복귀(요구사항), 로봇이 클라우드 판정을 믿지 않고 클라우드도 로봇 판정을 믿지 않음(콘 위치는 클라우드가 재검증)
+- 사람이 끝까지 통제: 콘솔 비상 정지(로봇별, 전체), 원격 조종 리스, 공공 도로 운전은 기록된 승인 필요, 모듈 끄기는 감독자도 가능(켜기는 admin만)
+- 벤더 중립: 휴머노이드는 `HumanoidAdapter` 뒤에, 컴퓨트 보드 6종 하나의 코드 경로, 탐지 모델은 Apache-2.0/MIT만(AGPL 금지)
+- 국가별 데이터 셀: Azure AU·MY, 테넌트 격리(Postgres RLS)
+
+#### 주요 기능
+- 역할 관리(Role Manager): 상태 기계(ACTIVE → SAFE_STATE → DEGRADED), 11개 게이트, 일괄 배정, 강제 안전 상태, 관할별 정책 표
+- R2 신호: 신호 쌍 구성, 시작·보류·확인, SLOW 토큰(중재자 서명), 대기 차량 수에 따라 녹색 시간 조정(상하한 고정), STOP 위반 차량 영상 기록
+- R3 교통: 작업 구역 다각형(PostGIS), 콘 계획과 설치·회수 미션(0.3 m 이내 검증), 침입 예측(3초 경로), 웨어러블·경적 경보, 허가 장비(UWB 비콘) 진입은 경보 제외
+- R4 운반: 작업 유형 4종, 선언 하중·측정 하중 이중 거부, 사람 3 m 안 0.3 m/s 이하·1 m 안 정지, 카트별 정격 하중
+- R1 결빙 제거: 다각형 커버리지 계획, 잔여 결빙 지도, m2당 살포 기록, 환경 리포트, 미끄러짐 3회/60초면 안전 정지, 호퍼 잔량과 보충 이동
+- R5 운전: 차량 등록, 지오펜스, 경로/원격 모드, 미끄러짐 고려 예측 정지, 독립 정지 장치(500 ms watchdog), 원격 조종은 왕복 300 ms 넘으면 차단, 공공 도로 잠금
+- Snow Groomer: 모듈 카탈로그와 조직·현장 단위 on/off, 슬로프 커버리지 계획(경사 한도 25도 제안), 스키 패트롤 폐쇄 확인, 사람 감지 정지(시뮬레이션)
+- 운영: 사건 관리(S1은 규제기관 보고 규칙, 타임라인 추가만 가능), 증거 클립(SHA-256, 보관 체인, 법적 보존), OTA 링 배포와 자동 롤백, V2X 읽기 전용(NTCIP, SCATS, C-V2X 가짜 어댑터)
+- 과금: 역할 라이선스(plan: buy, lease, raas, pilot), 6가지 가격 모델 미터링, 월간 명세서 미리보기(청구서 아님)
+- 콘솔: Fleet, Worksites, Signal pairs, Incidents, Modules, Fleet admin, Sign in (아래 디자인 시각 자료)
+- Phase 0~10은 **개발 단계**이지 제품 모듈 아님. 사이트에는 5개 역할 + 플러그인으로 보여 줄 것
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음. 판매 가격은 어디에도 없음. 가격 "모델" 6가지만 결정(D-009: 톤당 처리량, 건당 대응 수수료, 월 구독, 역할별 로봇-시간, 차로 폐쇄·현장 교대당, 가동률 보장 연간 리스). 대표 지시 "Final prices not needed now", 요금표는 `placeholder` 표시, 명세서에 "PLACEHOLDER prices: not for invoicing" 문구(ADR 0027, migrations/0014, billing-service). 콘솔 Fleet admin 문구도 "Prices are to be confirmed"
+- 참고가만 (판매 가격 아님)
+  - 테스트 데이터: `services/billing-service/tests/test_pricing_models.py`의 MYR 요금표(per_tonne 100, per_incident 50, per_closure_shift 900, per_robot_hour 40, lease_per_robot_month 3000, 고장 크레딧 150). 계산 검증용 임의 숫자
+  - 시나리오 예시: `docs/pricing/scenario-example.yaml` (MYR, 로봇 2대, 22일, 목표 월 20,000으로 손익분기 단가 계산). 파일 스스로 "ASSUMPTIONS ... not data, not prices"
+  - 경쟁·부품가: `vendor-comparison-2026-11.md`의 휴머노이드 공개가(Unitree G1 US$21.6k, G1-D US$38.8k~66.3k, H2 US$40.9k, Tesla 목표 US$20~30k, Figure 비공개)
+- 숫자(전부 시뮬레이션 결과, 실측 아님): 고장 후 1초 안 STOP, 침입 감지에서 경보까지 약 5 ms(프로세스 안), 콘 9개 0.3 m 이내 검증, 40 m2 결빙 100% 제거, 차량 13.8 km/h에서 1.17초 정지, 슬로프 160x32 m 15도 99%+ 정설 약 9분, YOLOX-nano p95 약 21~23 ms(1 vCPU 샌드박스, R2~R4 예산 20 ms 미달)
+- SLO 목표(코드): API 가용성 99.5%, 작업자 경보 1초 이내 99.9%, 차량 원격 왕복 300 ms 이내 99% 등. 배포가 없으니 측정된 적 없음
+- 소구 문구 후보: "One robot, five road-work roles", "STOP is always the default", "people stay in control". 원본 기획서가 없어서 공식 피치 문구는 확인 불가
+
+#### 규정/컴플라이언스 주장
+- 인증 주장 없음. 표준은 "목표" 또는 "참고"로만 언급
+  - 안전 컨트롤러: "target SIL-rated per IEC 61508 / ISO 13849" (초안 요구사항, 펌웨어 미구현)
+  - R4 공유 공간: ISO 3691-4를 개념 참고로
+  - Snow Groomer: ISO 17757(자율 기계 안전) 참고, 리조트별 운전자 자격·보험사 승인 OPEN
+  - 벤더 평가 기준: ISO 13482 / ISO 10218 안전 증거
+  - 호주 공사 표지 AS 1742.3, 미국 MUTCD AFAD. 호주 주별 교통 통제원 자격이 로봇에 적용되는지 OPEN, 말레이시아·일본 도로공사 규칙은 "to be researched"
+- 공공 도로: 공공 도로 운전(Stage 4)과 실시간 도로 결빙 제거는 OPEN, 코드가 잠가 둠. 펜테스트는 공공 도로 파일럿 전 필수(B14)인데 미실시, 펜테스트 업체 후보 6곳만(D-010)
+- 개인정보: 영상 보관은 "DPIA-based retention per market"이 OPEN, 얼굴·번호판 가림(redaction)은 미구현
+- 보안 점검(로컬): gitleaks, pip-audit, npm audit 결과 깨끗하다고 phases.md 기록(외부 감사 아님)
+- 이름: "Iceman"은 마블 X-Men 캐릭터 이름(Aegis의 내부명 "Iron Man"과 같은 마블 계열). 상표 검토 기록 없음
+
+#### 코드 실제 상태
+- 스택: Python 3.12 FastAPI 서비스 19개(tenant, device-registry, role-manager, skillpack-registry, telemetry, fleet, audit, signalling, command, worksite, intrusion, logistics, ice, drive, billing, ota, media, v2x-gateway, incident), `libs/iceman_common`(Aegis의 `aegis_common`을 옮긴 것), `libs/iceman_protocol`(MQTT), 엣지 에이전트(시뮬레이터 로봇), ROS 2 인터페이스 정의, Postgres + PostGIS + RLS, Kafka/Event Hubs, EMQX, OpenTofu(Azure AU·MY), Helm, Argo CD, Next.js 콘솔
+- 테스트 개수(직접 셈, 최신 phase-10-sim): Python `def test_` **239개**(48파일), `@pytest.mark.parametrize` 11곳(실제 실행 수는 더 많음. 예: 장애 주입 12 시나리오 x 8 시드), 콘솔 TS `test(` **14개**(lib/*.test.ts 3파일). 풀린 폴더(decisions-backlog-1) 기준은 Python 194개(37파일) + parametrize 9곳 + TS 14개. 단계별 증가: phase-0 13 → phase-2 74 → phase-7 137 → phase-8 148 → backlog 194 → queue-1 221 → 10-sim 239
+- 문서 주장과 비교: README와 phases.md에 **전체 테스트 개수 주장이 없음**("pytest green", "Met" 표기만). 부분 주장(게이트 11개, 실패 21·통과 14 케이스, 어댑터 계약 HA-01~10, 브리지 적합성 17개 체크, SLO 규칙 42개)은 이름은 코드에 있으나 하나씩 세지는 않음. 실행 안 함(규칙)이라 통과 여부는 문서 주장만
+- 실제로 도는 로직: 역할 게이트, 인터록 시뮬레이터와 장애 주입, 해시 체인 감사, RLS 테넌트 격리, 미터링 산식, 커버리지 계획, 차량 물리 모델, 지형·스노캣 모델. 로컬 `make up-local`로 헬스 체크까지 했다고 기록
+- 가짜·시뮬레이션(코드와 문서가 스스로 표시): 로봇 몸체(mock 휴머노이드, 다리형/카트형 프리셋), 레이더·교통·사람(태그로 대체), 웨어러블·경적 게이트웨이 FAKE, V2X FAKE(쓰기 거부), 날씨 실데이터 없음, 안전 컨트롤러는 Python 시뮬레이션 모델(실제는 별도 MCU 펌웨어, 미작성), 벤더 추론 백엔드(TensorRT, HailoRT, Edge TPU, RKNN) pending, RT-DETR 미변환. 모델 가중치는 저장소에 없음(스크립트로 내려받는 방식, YOLOX만 받아 검증했다고 기록)
+- 배포·검증: Docker devstack은 빌드 샌드박스에서 실행 안 됨, `tofu plan` 실행 불가(Azure 구독 없음), Helm은 CI에서만 예정, GitHub Actions도 GitHub에서 돌린 적 없음. 실제 로봇, 실제 현장 영상, HIL, 독립 안전 평가자 0. 벤더 평가표 값은 전부 null
+- Phase 9(하드웨어 통합)는 막혀 있음: 휴머노이드 벤더, 개발 키트(AGX Orin, Pi 5 + Hailo), 안전 MCU, 패들 액추에이터, UWB, NFC, 차량 정지 릴레이, 현장 영상, HIL 시설 모두 없음(decisions.md "Still blocking")
+- 판정: **코드 일부 동작** (테스트 239개 + 콘솔 14개가 있고 로컬 서비스 기동·테스트 통과를 문서가 주장. 그러나 로봇, 센서, AI 모델 운용, 배포, 실고객, 파트너 합의 모두 0. 전부 시뮬레이션). phases.md가 "Met / Written, not run / Not verifiable"을 나눠 적어 정직한 편
+
+#### 디자인 시각 자료
+- 이미지, 스크린샷, 로고, PDF, HTML, Figma 링크, 영상: **없음** (19개 zip과 풀린 폴더 전체 검색. docx에도 이미지 없음)
+- 프론트엔드 코드: **있음, 실행하면 볼 수 있는 화면** (`iceman/console/`, 최신 phase-10-sim 기준. Next.js 15.5 + React 19, 외부 UI 라이브러리 없음, 순수 CSS 한 파일)
+  - 화면(라우트) 10개
+    - `/` Fleet: 사이트 지도(SVG, 로봇 위치 점: 활성 초록 / 고장 빨강 / 기타 파랑) + 로봇 표(시리얼, 역할, 상태 알약, 배터리·예상 시간, 로봇별 E-STOP 버튼)
+    - `/robots/[id]`: 로봇 상태(Health) + Role 전환 패널(게이트 결과 실시간 표시, 승인)
+    - `/worksites`, `/worksites/[id]`: 작업 구역과 콘 지도(SVG 다각형, 콘 검증 표시), 침입 경보 피드(지연 시간), 승인 목록, 그리고 패널 4개(Material tasks, Ice clearing: 결빙 히트맵·잔여 결빙, Authorised plant, Vehicle driving: 차량 E-STOP)
+    - `/pairs`, `/pairs/[id]`: 신호 쌍. 큰 원형 패들(STOP 빨강 #c4161c 흰 글자, SLOW 노랑 #f2c200 검은 글자, TURNING 빨강·노랑 사선 줄무늬, UNKNOWN 회색) + Controls
+    - `/incidents`: 사건 목록과 타임라인
+    - `/modules`: 역할별 모듈 표 + 조직/현장 on/off 토글(Snow Groomer 포함)
+    - `/admin` Fleet admin: 역할 라이선스, 30일 역할별 로봇-시간, 사용량 명세서 표(Pricing model / Quantity / Unit price / Amount, "not priced"), OTA 롤아웃
+    - `/login`: 개발용 토큰 붙여넣기(운영은 Entra ID)
+    - 상단 고정 헤더: "Iceman" 워드마크(텍스트) + 메뉴 7개 + 오른쪽 전체 비상 정지 버튼(EstopAll)
+  - 디자인 시스템(`app/globals.css`): CSS 변수 라이트/다크 자동 전환. 라이트 = 배경 #f6f7f9, 카드 흰색 #ffffff, 보조면 #eef1f5, 글자 #14181f, 보조 글자 #5b6573, 테두리 #d7dce3, 강조 파랑 #0b5cd5, 정상 초록 #0d7a3a / #dff4e7, 경고 갈색 #8a5a00 / #fff1cf, 위험 빨강 #b3261e / #fde3e1, 비상 정지 #c4161c. 다크 = 배경 #0f1216, 카드 #171b21, 강조 #6ea8ff
+  - 폰트: system-ui(시스템 기본, 15px/1.45), 별도 웹폰트 없음
+  - 컴포넌트: 카드(radius 10, 1px 테두리), 상태 알약(Pill: ok/warn/bad/idle), 표, 버튼(primary 파랑, estop 빨강 굵은 글자, big 18px), 토글, SVG 지도(SiteMap), 패들 원(120px)
+  - 성격: 관제용 기능 화면(대시보드 뼈대). 브랜드 디자인이나 마케팅 시각물은 아님. 로봇 사진·렌더링 없음
+  - 그 밖: `deploy/monitoring/dashboards/iceman-slo.json`(Grafana SLO 대시보드 정의, 코드)
+- 결론: 사이트용 시각물은 직접 만들어야 함. 콘솔의 패들 STOP/SLOW 원, 콘 테이퍼 지도, 역할 전환 게이트 목록이 일러스트 소재로 쓸 만함
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 풀린 `iceman/` 폴더는 최신이 아님(decisions-backlog-1과 같음). 최신 zip(phase-10-sim)에는 가격 placeholder, 휴머노이드 어댑터, 탐지 모델, Snow Groomer 시뮬레이션이 더 있음. 폴더만 보면 상태를 덜 보게 됨
+- "D-001 to D-013 locked"(phases.md, spec/README)라고 하지만 decisions.md 표에는 **D-013이 없음**(D-012 다음 D-014)
+- 기획서 Draft v1이 폴더에 없는데 코드는 Part A/B/C 조항(A3, A4.1, A10, B5.2 등)을 계속 인용. 원문 대조 불가
+- 파일럿 파트너 6곳, 리조트 sign-off 대상 수십 곳은 "결정"으로 적혀 있지만 연락·계약 근거 없음. Bukit Larut는 "architect's proposal, access to confirm"
+- D-011 스노캣 파트너 중 Snow Trac(생산 종료로 추정), Leitner(로프웨이 회사)는 정설차 공급사가 아닐 수 있다고 문서 스스로 메모
+- 1 vCPU 벤치마크에서 YOLOX-nano가 R2~R4 지연 예산(20 ms)을 못 맞춤. "CPU만으로는 R1만 가능, R2~R5는 가속기 필수"(phases.md)
+- Snow Groomer 문서: 리조트 야간 기온이 요구사항 −20 °C보다 낮은 경우가 많음, 휴머노이드가 스노캣 조종석을 다룰 수 있는지 "unproven", 산악 통신 끊기면 2초마다 정지. 즉 시뮬레이션 통과와 실현 가능성은 별개
+- 벤더 비교의 Unitree 보안 위험(CVE, 중국 서버 텔레메트리 보도), Tesla는 2027 이전 통합 불가. 후보 1순위들이 모두 실사용 조건 불확실
+- 오래된 허브 시안(hub.js)의 Iceman 장면은 "Cold room 3, -18.4°C, 문 열림 경보"(냉동창고 온도 감시)로 그려져 있었음: 실제 제품(도로공사 휴머노이드)과 전혀 다름
+- 문서는 "Security/Safety domain"이라 하지만 내용은 경비가 아니라 도로·건설 현장 안전과 노동 대체(신호수, 콘 설치, 운반, 제설, 운전)
+
+#### 업종
+- 1순위: 도로·인프라 공사(work zone), 건설 현장. 2순위: 스키 리조트(Snow Groomer, 장기), 겨울철 시설 제설
+- 허브 산업 · slug: **새로 추가 필요** (`iceman`). 기존 8개 산업 중 가장 가까운 것은 Security지만, Security의 다른 제품(BigBrother 매장 CCTV, Watchdog AI 에이전트 감독, Aegis 로봇 경비)과 성격이 다름
+- 제안: 새 산업 **"Construction and Infrastructure"** (또는 "Roads and Construction"). 임시로 Security에 둔다면 Aegis 옆에 두되 "work-zone safety"로 구분
+
+#### 겹침
+- **Aegis (Iron Man), 가장 큰 겹침**: 같은 팀, 같은 아키텍처를 그대로 옮긴 형제 프로젝트. Iceman 코드가 직접 "Aegis ADR 0003/0010/0019/0022/0025/0026/0029/0034 pattern", "`libs/iceman_common` (port of `aegis_common`)", "Aegis 500 ms dead-man pattern", 벤더 평가 기준 C14 "Reuse of Iron Man adapters"를 인용. 공통: 휴머노이드 + 원격 관제 + 원격 조종 리스 + Azure 국가 셀 + FastAPI + 해시 체인 감사 + MY/AU 시장 + 마블 영웅 코드네임(Iron Man / Iceman). 차이: Aegis = 건물·캠퍼스 경비와 시험 감독(사람·침입 감시), Iceman = 도로공사·현장 노동(신호, 콘, 운반, 제설, 운전). 예전 허브 시안은 Iceman을 Security 산업 이름으로만 두었고 내용은 추측(냉동창고)이었음. 둘 다 Security에 넣으면 "로봇 두 개"로 헷갈릴 수 있음
+- Sportsman: 사이드라인 휴머노이드 + 현장 운영 + 시뮬레이션만이라는 패턴이 같음. 업무 영역은 다름
+- Childcare Support Robot: 휴머노이드 서비스, 시뮬레이션만. 영역 다름
+- BigBrother: 카메라 감지·경보·증거 클립 보관이 기술적으로 비슷(Iceman은 STOP 위반 차량·침입 클립). 대상 다름(주유소 vs 공사 구간)
+- Watchdog, Crew OS: 사람 승인·킬 스위치·감사 로그 철학이 같음. 직접 겹침 없음
+- 새 13개 폴더: CRM_BuildPulse는 이름상 건설 분야와 겹칠 수 있음(확인 안 함). Picker는 이름상 운반·로봇과 겹칠 수 있음(확인 안 함). 나머지(CarePulse, EduPulse, EstatePulse, Hospitalitypulse, RetailPulse, kinderpulse, ClinicOS, Reception 24:7, SoloPilot)는 이름상 관련 없어 보임(확인 안 함)
+- Pulse(우리 제품): 이름 겹침 없음. 단 "~Pulse" 새 폴더들이 Pulse와 이름이 겹치는 문제는 Iceman과 무관
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: Iceman (공개 이름은 상표 확인 후)
+- short-name chip: Iceman
+- summary: A work-zone robot that switches between road-work roles.
+- desc: One humanoid robot that can hold the STOP/SLOW sign, set out cones, carry materials, clear ice and drive site vehicles, with every role switch checked first and a person able to stop it at any time.
+- highlights
+  - [Five roles, one robot, "Signalling, traffic cones, carrying, ice clearing and site driving.", repeat]
+  - [STOP by default, "Any fault turns the sign to STOP, and two robots never show SLOW together.", octagon-x]
+  - [People in control, "Every role switch is checked, and supervisors can stop one robot or all of them.", shield-check]
+
+##### Tool page
+- hero desc: Road work needs people standing in traffic, holding signs, moving cones and clearing ice. Iceman is a humanoid robot designed to take on these roles one at a time. Before it switches role, it checks the tool, the approvals and the conditions, and a supervisor can stop it from the console at any moment.
+- journey: flow (5단계)
+  1. Plan the work zone · "Add the site, the traffic plan and the approvals."
+  2. Check before each role · "The robot confirms its tool, approvals, roster and weather before it starts."
+  3. Work the zone · "Hold STOP/SLOW, set out cones, carry loads or clear ice."
+  4. Alert and stop · "Warns workers about vehicles entering the zone and stops on any fault."
+  5. Report · "Incidents, clips and usage are recorded for the site team."
+- features (4)
+  1. STOP/SLOW signalling · "Two robots run each end of a lane closure, with layered checks so both never show SLOW." · Signed handover between the two ends · Turns to STOP if the link drops · Green time follows the queue, within set limits · 시각: 패들 원 STOP(빨강)/SLOW(노랑) 두 개 + 차로 그림
+  2. Cones and zone guard · "Sets out a cone taper from the plan, checks each cone and warns workers about intruding vehicles." · Each cone position checked from the cloud · Alerts to wearables and horns · Approved site plant does not raise alarms · 시각: 작업 구역 다각형 + 콘 점 + 침입 차량 경보 카드
+  3. Carrying and ice clearing · "Moves materials around the site and clears ice from ramps and paths." · Slows near people, stops if someone is close · Refuses loads above the cart rating · Spreading logged for every square metre · 시각: 운반 경로 + 결빙 히트맵
+  4. Site vehicles · "Drives site vehicles inside a geofence, with a separate stop unit on the vehicle." · Controlled stop at the fence · Independent stop if the robot freezes · Public roads locked without approval · 시각: 지오펜스 지도 + 차량 정지 카드
+- ai cards (4)
+  - [scan-eye, "Vehicle and people detection", "Spots vehicles heading into the zone and people near the robot."]
+  - [list-checks, "Checks before every role", "Tool, approvals, roster, weather and licence checked each time."]
+  - [file-text, "Incident drafts", "Safety events are grouped into a draft report for the site team."]
+  - [package, "Updates in stages", "New robot software reaches a small group first and rolls back if health drops."]
+- extra audience cards (3)
+  - Road-works contractors · "Fewer people standing next to live traffic." · 사진: 도로 공사 차로 폐쇄
+  - Construction sites · "Materials moved and paths cleared around the crew." · 사진: 건설 현장 통로
+  - Winter sites · "Ice cleared from ramps and walkways before work starts." · 사진: 눈 덮인 경사로
+- FAQ
+  - Q: Does Iceman work on public roads? A: Not without approval. Driving on public roads stays locked until an approval for that site is recorded, and rules differ by country.
+  - Q: What happens if something goes wrong? A: The robot is designed to turn its sign to STOP and stop safely on any fault, and supervisors can stop one robot or the whole fleet from the console.
+  - Q: Which robot does it use? A: Iceman is built to work with humanoid robots from several makers. The robot is confirmed with each project.
+  - Q: Where is data kept? A: Iceman is designed to run in-country, starting with Australia and Malaysia.
+  - Q: How can I try it? A: Contact the Formee team to talk about a pilot on your site.
+- 빼야 할 주장: 모든 시뮬레이션 숫자(1초 STOP, 5 ms 경보, 1.17초 정지, 99% 정설, 0.3 m), SLO 99.5%/99.9%, 파트너 건설사·리조트 이름, 특정 로봇 벤더명, IEC 61508/ISO 인증처럼 읽히는 문구, "replaces traffic controllers"(관할별 자격 적용 OPEN), 공공 도로 운전, 손 신호 교통 지휘(미구현), Snow Groomer를 출시 기능처럼 보이게 하는 것, 가격 숫자, "Iceman"을 상표 확인 없이 확정 이름처럼
+- 가격 섹션: 상담형(Talk to Our Team). 하드웨어 서비스이고 가격 모델만 있고 가격 없음
+- 필요 아이콘(Lucide): repeat, octagon-x, scan-eye, list-checks, package, traffic-cone, construction, snowflake (icons.js에 없는 것은 추가 필요)
+
+#### CEO에게 확인할 것
+- 공개 이름: "Iceman"(마블 캐릭터)을 그대로 쓸지, Aegis처럼 제품명을 따로 정할지
+- 허브 산업: 새 산업(Construction and Infrastructure)을 만들지, Security에 Aegis와 함께 둘지
+- 원본 기획서 "Iceman Architecture and Product Specification Draft v1"을 받을 수 있는지(시장, KPI, 피치 확인용)
+- 휴머노이드 벤더 평가 진행 상황, 파일럿 파트너(Gamuda 등)와 실제 접촉 여부
+- 가격: 6가지 모델 중 어떤 것으로 팔지, 사이트에 가격 없이 상담형으로 둬도 되는지
+- Snow Groomer를 사이트에 언급할지(장기 계획) 여부, 그리고 최신본이 phase-10-sim이 맞는지(풀린 폴더는 중간본)
+
+#### 가장 큰 리스크
+- 사람 대신 차로에 서서 STOP/SLOW를 들고 차량을 운전하는 안전 핵심 로봇인데, 실제 로봇, 안전 컨트롤러 펌웨어, 센서, 현장 영상, HIL, 독립 안전 평가가 모두 0이고 결과는 전부 시뮬레이션. 관할별 교통 통제원 자격·도로공사 규정도 OPEN. 허브가 출시된 서비스처럼 보이면 과장 광고와 생명 안전 책임 문제가 가장 크고, 이름 "Iceman"의 상표 문제와 Aegis(같은 구조의 로봇 서비스)와의 혼동이 겹침
+
+### 2-26. Picker (Picker)
+
+#### 읽은 파일
+- 경로: `Others_261204/Picker/` (작업 사본에서 읽기만 함. 실행, 설치, 빌드, 테스트 안 함). Archive/ 폴더 없음.
+- 문서 4개 (모두 2026-11-26, 작성 대상 "Zubair (Azeezur Rahaman)", 시간대 Asia/Kuala Lumpur)
+  - `Picker Phase 2 - Status (26 Nov 2026).docx` (짧은 진행 보고, 오후 6:25 MYT 기준): 전부 읽음
+  - `Picker - Catalogue Taxonomy & Phase 4 Scope (26 Nov 2026).docx` (약 80KB 텍스트): 전부 읽음. 29개 부서(department) · 148 카테고리 · 879 상품 유형 분류 + 결정 목록 D1~D21 + 코딩 도구에 붙여 넣을 Phase 4 프롬프트
+  - `Picker - Retail Benchmark for Phase 4 (26 Nov 2026).docx` (약 46KB): 전부 읽음. 60개 쇼핑·배달 사이트와 비교, Phase 4 범위 추천
+  - `Picker - Missing Product Gap List (26 Nov 2026).xlsx`: 시트 1개, 942행(헤더 제외) = 위 분류의 상품 유형 행 목록(부서, 카테고리, 상품 유형, 출처 사이트, 시장, 상태, 제한, 메모). 상태별 Named in Picker 340 / Only via 'all' switch 316 / Missing-added 223 / Blocked by limit 63. **상품 판매가는 한 개도 없음** (숫자는 주문 상한 "RM 20,000"과 "USD 4,858"뿐)
+  - docx 3개 안 이미지 없음 (`unzip -l` 확인: 들어 있는 건 RobotoMono 글꼴 파일뿐). xlsx도 이미지 없음
+- 코드 zip 7개 (각각 따로 풀어 비교, 파일 수는 디렉터리 제외 실제 파일 수 / zip 항목 수)
+  - picker-phase0 (80 / 104), phase1 (138 / 179), phase2 (148 / 191), phase3 (154 / 197), phase4 (166 / 210), phase4-installer-guide-v2 (167 / 211), phase4.1 (168 / 212)
+  - **관계 (diff -rq):** 각 zip은 앞 단계 전체를 담은 누적 스냅샷. **phase4.1이 최종본이고 앞 단계를 모두 포함**함. 앞 단계에만 있는 파일은 phase0의 `app/payments/gateway.py` 하나(이후 `base.py`, `fake.py`, `orchestrator.py`로 나뉨)
+  - phase4 → installer-guide-v2: 다른 점은 `docs/INSTALLER_CONFIGURATION_GUIDE.md` 추가 **하나뿐**, 나머지 파일 완전히 같음
+  - installer-guide-v2 → phase4.1: 20개 파일 변경 + `docs/PHASE4_1_SUMMARY.md` 추가. 내용은 주문 상한을 "USD 4,858 단일값"에서 "시장별 고정 금액"으로 바꾼 것(config, surcharge.py, 테스트 4개, 문서, 버전 0.4.1)
+  - Status docx의 "phase1.zip has 179 files"는 zip 항목 수(디렉터리 41개 포함). 실제 파일은 138개
+- 최종본(phase4.1) 정독: README.md, docs 전부(DECISIONS, DESIGN, PHASE0~4.1_SUMMARY, INSTALLER_CONFIGURATION_GUIDE 625줄, PHASE4_CATALOGUE_SPEC는 docx와 같은 내용이라 구조만), config/business.yaml 전체, clients/README.md, web 화면 9개(layout, shell, page, shop, browse, orders, parent, wholesaler, retailer, admin)와 globals.css, lib/i18n.ts, mobile App.tsx · screens.tsx(함수 목록) · theme.ts · app.json · package.json, app/main.py(앱 생성부), app/payments(fake, stripe 함수 목록), notifications, intake providers, retailer router, docs/openapi.json(경로 수), .github/workflows/ci.yml
+- 테스트: tests/*.py 전부 AST로 `def test_`와 `@pytest.mark.parametrize` 경우 수를 셈 (7개 zip 모두)
+- 규모(phase4.1): 백엔드 Python `app/` 약 7,900줄 (67 파일), 테스트 약 2,800줄, 웹·모바일 TS/TSX 약 1,760줄, `config/taxonomy.yaml` 7,251줄, Azure Bicep 인프라 13개 + 지역 파라미터 8개, Alembic 마이그레이션 4개, API 69개 경로(71개 동작)
+- 시간: zip 7개 파일 시각이 모두 11/26 01:00~04:24, 문서도 모두 11/26. Phase 0부터 4.1까지 **하루 만에** 만든 기록
+
+#### 무엇인지
+- **여러 도매업체(wholesaler)의 상품을 한 장바구니에 담아 주문하는 소비자용 마켓플레이스 앱.** 태그라인 "Order anything, any way, safely." 장바구니는 도매업체마다 주문이 나뉘고(one order per wholesaler), 결제는 한 번.
+- 주문 방법 4가지: 타이핑, 상품 사진, 손글씨 목록 사진, 음성 ("say it, snap it, type it or write it"). AI가 초안 목록을 만들고, 확신이 낮은 줄은 자동으로 담지 않고 사람이 확인해야 함.
+- 가치 기반 카탈로그: 판매 금지 6개 카테고리(술, 돼지고기와 돼지 유래 성분, 무기, 전자담배, 도박, 성인물)를 모든 상품 등록·검색·결제 때 검사. 장난감은 시장별 안전 인증 마크 필요, 성인용 상품은 나이 확인, 처방약은 판매 안 함.
+- 18세 미만 결제는 매번 보호자 승인 (푸시 + 서명된 1회용 링크, 시간 초과).
+- 포털 4개: Customer(+ Parent), Retailer(B2B, 지금은 도매가 열람만), Wholesaler(카탈로그 업로드, 주문 처리, 계약 서명, 정산), Staff/Admin(컴플라이언스 대기열, 정산 장부, 감사 로그 등).
+- 시장 9개: 호주, 말레이시아, 영국, 미국, 캐나다, 뉴질랜드, 일본, 인도, 한국 (설정상 모두 "live"). 중국은 소비자 시장 아님.
+- 기반 문서: 폴더에 없는 "Picker - Concept Plan"(v2)과 "Picker - System Architecture"(v2)를 근거로 만들었다고 README가 밝힘. 두 문서는 이 폴더에 없음.
+- 용어 설명
+  - Wholesaler cut: 계약한 도매업체가 Picker에 내는 수수료 비율(0~40%). 서명 전에는 0%.
+  - Service fee(surcharge): 고객이 주문마다 내는 Picker 수수료.
+  - White-glove: 가구·가전을 두 사람이 예약 시간에 배달하는 방식.
+  - Double-entry ledger: 모든 돈의 이동을 차변·대변으로 기록하는 복식부기 장부.
+  - Stripe Connect: 마켓플레이스가 판매자에게 돈을 나눠 주는 Stripe 기능.
+  - TCS: 인도 전자상거래 운영자가 판매자 정산에서 떼는 세금(Tax Collected at Source).
+
+#### 누구를 위한 것인지
+- 구매자: 일반 소비자, 특히 가족(아이가 주문하고 부모가 승인). 손글씨·음성 주문과 Atkinson Hyperlegible 글꼴 선택 이유로 "저문해·다국어 사용자"를 명시(DESIGN.md).
+- 판매자: 도매업체(카탈로그를 CSV/Excel로 올리고 계약·정산). 소매점(Retailer)은 도매가 열람만 가능, 주문 불가.
+- 운영자: Picker 직원(컴플라이언스, 재무, 운영, 지원, 슈퍼관리자 역할).
+- 첫 시장: 문서상 Phase 1은 호주·말레이시아 식료품과 음식. 현재 설정은 9개 시장 전체 카테고리.
+- 주체: 모든 문서가 "Prepared for Zubair (Azeezur Rahaman)". Status 문서에 "Zee"라는 사람이 Phase 1 zip을 갖고 있다는 언급. **Formee, SCEI 이름은 폴더 어디에도 없음.**
+- **우리 허브의 다른 제품과 성격이 다름:** 허브 제품은 업종별 B2B 소프트웨어 툴인데, Picker는 소비자가 쓰는 쇼핑 앱(마켓플레이스 사업 자체).
+
+#### 핵심 특징
+- 한 장바구니로 식료품, 식당 음식, 가구·가전 등 여러 카테고리와 여러 도매업체를 한 번에 결제
+- 말하기, 사진, 타이핑, 손글씨로 주문하고, AI 초안은 고객이 확인해야 주문됨 ("Nothing is ordered until you confirm.")
+- 판매 금지 6개 카테고리를 코드에 고정(설정으로 못 바꿈), 장난감 안전 마크, 나이 확인, 처방약 금지
+- 미성년자 결제마다 보호자 승인, 금융(BNPL)은 미성년자에게 안 보임
+- 9개 시장 결제 현지화: 카드, PayPal, Afterpay/Clearpay, Klarna, Affirm, Alipay, PayPay(일본), Kakao Pay·Naver Pay(한국), UPI(인도, Razorpay)
+- 결제는 체크아웃 때 승인만 하고 발송 시 청구, 도매업체 정산은 배달 후
+
+#### 주요 기능
+- 고객: 텍스트·사진·손글씨·음성 주문(음성은 읽어 주기 확인), 초안 목록 편집, 견적(수수료·세금 포함), 결제 수단 선택, 주문 추적(배달 시간대, ETA, 추적 링크, 배달 증빙, 지연·실패 표시), Browse(부서·카테고리·상품 유형 필터 + 제한 배지 "Safety mark checked", "Age check needed", "Two-person delivery", "Licensed partner only")
+- 보호자: 승인 대기 목록(주문 줄, 수수료, 합계, 배송지), 승인/거절, 승인용 카드 저장(인도는 그 자리에서 UPI 결제)
+- 도매업체: 카탈로그 CSV/XLSX 업로드(열 이름 매핑, 줄별 오류, 50% 넘는 가격 변경은 사람 검토), 거절 사유 확인, 공급 카테고리 신청과 승인 상태, 주문 처리와 택배 예약 기록 또는 "Book a courier for me"(Uber Direct), DocuSign 계약 서명, 정산 계좌 설정, 정산 내역
+- 소매점: 시장·검색어로 도매가 목록 보기 (견적·주문·세금계산서는 "later release")
+- 직원: 컴플라이언스 대기열(허용/거절 + 상품 유형 지정), 카테고리 신청 승인, 공급업체 커버리지 표(도매업체 0곳인 부서·시장), 도매업체 등록·수수료 조건·계약 발송, 주문(고액 보류 해제), 배달 문제, 정산 장부(시산표), 정산 실행, 은행 이체 정산 배치(내보내기·확인), 나이 확인 처리, 해시 체인 감사 로그
+- 카탈로그 분류(Phase 4): 29개 부서, 148 카테고리, 877 상품 유형 + 63 차단·보류 항목. SKU를 상품 유형에 매핑(도매업체 지정, 키워드, AI 보조), 확신 0.60 미만은 사람 검토
+- Phase 0~4.1은 **개발 단계**(Foundations, MVP, Expand, Asia, Scale, 4.1 주문 상한 변경)이지 제품 모듈 아님
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 있음 (임시값, 확정 아님). Picker는 구독형이 아니라 **거래 수수료 모델**: `config/business.yaml`과 `docs/INSTALLER_CONFIGURATION_GUIDE.md` Part C
+  - 고객 서비스 수수료(surcharge): 주문 상품 합계의 **6%**, 최소 **3.00**(통화 단위 그대로, 엔·원·루피도 "3"), 처리비 바닥값(2.9% + 0.30 + 위험 0.5%) 중 가장 큰 값. 모두 `TODO-CONFIRM`, Concept Plan의 "예시(illustrative)"를 그대로 옮긴 값이라고 명시. 문서 스스로 "3엔, 3원, 3루피는 분명히 틀림"
+  - 도매업체 수수료(wholesaler cut): 도매업체별 **0~40%** (40%는 코드에 고정된 최대값, 계약 없는 도매업체는 0%, 기본값 없음). 테스트 예시는 10%, 15%
+  - 배송비: Picker는 받지 않음(`picker_delivery_cost: 0`, 도매업체가 택배 처리). Uber Direct 대체 배송비는 도매업체 정산에서 차감
+  - 소매점 거래 마진: **없음** (설치 가이드 Part I가 "0%, 기능 미구현"이라고 명시)
+- 참고가만 (판매 가격 아님)
+  - 테스트·예시 금액: Concept Plan 예시 A~E(상품 100.00 → 수수료 6.00, 20.00 → 최소 3.00, 1000.00 15% 계약 → Picker 210.00 등), 테스트 SKU 가격(소파 1200.00 등)
+  - 경쟁사: IKEA 미국 조립 USD 52부터, 집 배달 USD 69부터(Benchmark), Taobao 무료배송 기준 199 RMB
+  - 주문 상한·검토 기준(가격 아님): 아래 "근거 없거나 안 맞는 부분" 참고
+  - 결제 수단 한도: PayPay 1회 최대 1,000,000 JPY, 금융(BNPL) 표시 범위 USD 50~20,000 상당
+- 숫자
+  - 테스트: 210개(README 주장), 직접 센 값도 210(아래 코드 실제 상태)
+  - 분류: 29 부서 · 148 카테고리 · 879 상품 유형(코드 877) · 차단·보류 63(차단 56, 보류 7)
+  - Benchmark 60개 사이트, Similarweb 2026년 10월 순위 인용
+  - 결정 대기 항목: DECISIONS.md 56행, docx D1~D21
+- 소구점(Benchmark 문서의 "Leads"): 식료품·음식·일반 상품을 한 장바구니로 + 4가지 입력 방식, 가치 기반 카탈로그 + 결제마다 보호자 승인을 기본으로 묶은 대형 마켓플레이스 없음, 9개 시장 결제 현지화. 문서 스스로 "아이디어가 매장보다 앞서 있다(The product idea is ahead of the shop floor)"고 함.
+
+#### 규정/컴플라이언스 주장
+- 인증(ISO, SOC 2, PCI 등) 주장 **없음**. 결제 카드 정보는 Stripe Payment Element/PaymentSheet로 Picker 서버를 거치지 않음.
+- 법·규정 언급(전부 "변호사·세무사 확인 필요"로 표기)
+  - 표시 가격과 최소 수수료 차이: 호주 ACL, 영국 DMCC Act, 캘리포니아 SB 478 기준 검토 필요(DECISIONS #11). 지금 UI는 목록 가격에 6%만 넣고 최소 수수료 차액은 결제 화면에서만 보임 → **"총액 표시(all-inclusive pricing)" 법 위반 소지를 문서 스스로 경고**
+  - 미국·캐나다 판매세: 세금 엔진 없음, 운영 환경에서는 미국·캐나다 결제를 **멈춤**
+  - 퀘벡: 프랑스어 규정 때문에 퀘벡 우편번호(G, H, J) 배달 거부
+  - 인도 TCS 0.5%(세무사 확인 필요)
+  - 장난감 안전 마크: PSC(일본), KC(한국), BIS/ISI(인도), UKCA/CE(영국), CPSIA/ASTM F963(미국), SOR/2011-17(캐나다), MC(말레이시아), AS/NZS(호주·뉴질랜드)
+  - 미성년자 동의 나이: 미국·영국·캐나다 13, 한국 14, 호주 15, 일본 16, 말레이시아·인도 18 (이보다 어리면 보호자가 계정을 먼저 만듦)
+  - 데이터 거주(data residency): 시장별 Azure 지역 분리. 말레이시아 데이터를 싱가포르에 둘지 국내에 둘지 변호사 확인 필요(DECISIONS #10)
+  - 일본·한국어 UI와 모든 법·안전 문구는 전문 번역 검토 전(Concept Plan 3.2 요구)
+  - 사진·음성은 30일 보관 후 삭제, 사진 EXIF/GPS 제거, 음성은 메모리에서만 처리
+- 할랄·코셔: Status 문서 "할랄·코셔 검사 없음". 분류 docx는 식당에 "halal-certified (선택 필터)", 결정 D18을 넣었지만, 코드는 "원래 빌드 지시가 이 주제를 코드·테스트·문서 어디에도 금지한다"며 해당 2개 유형을 빼고 877개로 만듦(PHASE4_SUMMARY "Conflicts" 1번). 돼지고기·술 금지는 종교 인증이 아니라 "values-based" 규칙으로 설명
+
+#### 코드 실제 상태
+- 스택: Python FastAPI + SQLAlchemy + Alembic(PostgreSQL 16, 개발은 SQLite), Next.js 15 웹(React 19, strict TypeScript), React Native + Expo 52 모바일(프레임워크 자체가 `TODO-CONFIRM`), Azure Bicep(AKS, PostgreSQL Flexible Server, Managed Redis, Event Hubs, Key Vault, Front Door + WAF), GitHub Actions CI(lint, 테스트, Bandit, pip-audit, OpenAPI, Bicep 컴파일, 이미지 스캔, 비밀 스캔)
+- 테스트 개수: README "pytest -q # 210 tests". AST로 직접 세면 `def test_` 108개, parametrize 7곳(금지어 차단 사례, 허용 사례, 검토 사례, Concept Plan 예시 5개, 잘못된 수수료 4개, 9개 시장 상한, 29개 부서)을 펼치면 **정확히 210**. 앞 단계도 모두 문서와 일치: phase0 110, phase1 135, phase2 148, phase3 157, phase4 201(직접 센 값 = 문서 주장). 실행은 안 함(규칙)이라 "통과"는 문서 주장
+- **실제로 동작하는 로직(코드상):** 금지 6개 카테고리 규칙 엔진(EN/JA/KO 단어 규칙 + 성분 검사), 주문 분할·상태 머신, 수수료 계산(통화별 반올림), 복식부기 장부와 환불 비율 계산, 보호자 승인 흐름, 역할 권한(RBAC), 해시 체인 감사 로그, 분류 시딩과 키워드 매핑, 웹훅 서명 검증. 전부 테스트가 있음
+- **외부 연동은 전부 mock으로만 테스트:** Stripe, PayPal, Razorpay, DocuSign, Uber Direct, Azure OpenAI(언어 모델), Document Intelligence(손글씨), Content Safety(이미지), Speech(음성) 어댑터 코드는 실제 HTTP 호출 형태로 있지만 "No real provider calls were made"(모든 단계 요약). 개발·테스트에서는 `FakeProvider`, `FakeNotifier`, `FakeDocusign`, `FakeCourier`, 운영 모드는 실제 어댑터가 없으면 시작 거부
+- 문자(SMS): 공급업체 미정, `sms()`가 항상 실패를 반환 → 푸시가 없는 보호자는 승인 요청을 못 받음
+- 보호자 신원 확인, 성인 나이 확인: 둘 다 직원 수동 처리(placeholder)
+- 검색: SQL. 관리형 검색 서비스 어댑터 미작성
+- 소매점 포털: 열람만. 웹 화면의 시장 선택에 호주·말레이시아 2개만 있음(설정은 9개 live)
+- Phase 4 선택 범위(말레이시아 결제 Touch 'n Go·FPX·DuitNow·COD·PayLater, 말레이어·중국어·힌디어·프랑스어, 중국 도매업체 시범)는 플래그만 있고 켜면 앱이 시작을 거부(미구현)
+- 배포: Bicep은 컴파일만, Azure 구독에 배포한 적 없음. iOS/Android 스토어 빌드 없음(모바일은 타입체크만). Phase 1에서 브라우저로 쇼핑 흐름 스크린샷 확인했다고 하나 스크린샷은 폴더에 없고, Phase 2 이후 UI는 화면 확인 안 함(문서 명시)
+- 실제 도매업체·상품·고객 **0**. Benchmark 문서 스스로 "카탈로그가 채워졌거나 계약된 공급업체가 있다는 증거 없음. 카테고리 플래그가 live여도 매장은 비어 있음"
+- 판정: **코드 일부 동작** (테스트 210, 개수 정확. 규칙 엔진·주문·장부·보호자 승인은 실제 로직이고 테스트 있음. 결제·AI·서명·택배·문자는 전부 mock, 실제 고객·배포·공급업체 검증 0)
+
+#### 디자인 시각 자료
+- **이미지 파일 없음.** 7개 zip 전체와 docx/xlsx 안에서 png, jpg, svg, gif, webp, ico, pdf, html, 영상, Figma 링크 검색 결과 0. 앱 아이콘·스플래시 이미지도 없음(app.json에 icon 항목 없음). 로고 없음(웹 헤더는 글자 "Picker"만)
+- **프론트엔드 코드 있음 (실행하면 볼 수 있는 화면, 빌드 안 함)**
+  - 웹 `picker-phase4.1/picker/clients/web/` (Next.js 15 App Router). 화면 8개
+    - `/` 개발용 로그인(포털·역할·사용자 ID 선택, 제목은 태그라인 "Order anything, any way, safely.")
+    - `/shop` 고객 주문: "What do you need?", 입력 예시 "2 milk, wholemeal bread, eggs, under 30", 사진·손글씨 사진·음성 버튼, "Your list", "Check these before adding", 배송지, 결제 수단, 수수료 내역, "Confirm and pay" 또는 "Send to my parent for approval", 첫 방문 시 "Create your Picker account"
+    - `/browse` 부서 → 카테고리(내 시장에서 가능 여부) → 상품 유형, 제한 배지, "Ask for this"
+    - `/orders` 주문 목록(배달 시간대, ETA, 추적, 증빙, 지연·문제)
+    - `/parent` 승인 대기, 승인용 카드 추가
+    - `/wholesaler` 카탈로그 업로드, 공급 카테고리, 주문 처리, 계약, 정산
+    - `/retailer` 도매가 검색 표
+    - `/admin` 직원 콘솔(컴플라이언스 대기열, 카테고리 신청, 공급 커버리지, 도매업체, 주문, 배달 문제, 장부, 은행 정산 배치, 나이 확인, 감사 로그)
+    - 상단 바: 글자 로고 + 포털별 메뉴 + 언어 선택(EN/JA/KO) + Sign out. 단일 열, 최대 폭 960px, 카드 그리드 없음
+  - 모바일 `clients/mobile/` (Expo, 한 앱에서 역할별 화면): SignIn, Shop(카메라·음성), Browse, Orders, Parent(Face ID 확인 후 승인), Wholesaler(+ CategoryStatus), Retailer, Admin
+  - 디자인 시스템 (`clients/web/app/globals.css`, `docs/DESIGN.md`, 모바일 `src/theme.ts`에 같은 값)
+    - 색: ink #12453F(진한 청록, 브랜드·제목·링크), citrus #F2B33D(돈이 나가는 버튼 "Confirm and pay", "Approve"에만), paper #FBFCFA(배경), sage #E3EEE8(조용한 면), slate #24302E(본문), muted #5B6B68, alert #B3261E, rule #C9DCD3. 다크 모드 값 따로 있음
+    - 글꼴: Atkinson Hyperlegible(가독성 전용 글꼴) + Noto Sans JP/KR, Google Fonts 링크
+    - 대표 요소: 초안 장바구니를 "빨간 여백선이 있는 줄 공책 쇼핑 목록"으로 그림(반복 줄무늬 배경 + 왼쪽 빨간 선), AI가 확신 없는 줄은 citrus 점선 밑줄
+    - 컴포넌트 라이브러리 없음(직접 CSS). 버튼 테두리형, 배지 알약형, 표, 수수료 내역 dl. 모바일 터치 영역 최소 48px
+- 판단: 화면 구조와 토큰은 코드로 확인 가능하지만 **눈으로 볼 수 있는 시안·스크린샷은 0**. 사이트용 그림은 새로 그려야 함
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **주문 상한이 문서와 코드가 4배 이상 다름**
+  - docx 2개(분류, Benchmark): 주문 상한 = **RM 20,000 (약 USD 4,858)**, 모든 시장 같은 가치. 시장별 환산 예: 호주 약 AUD 7,395, 미국 USD 4,858
+  - phase4 코드: 그대로 `usd_cap: 4858`
+  - **phase4.1 코드(최종): 시장마다 현지 통화 20,000** (AUD 20,000, USD 20,000, GBP 20,000, MYR 20,000, NZD·CAD 20,000은 TODO-CONFIRM, JPY·KRW는 AUD 20,000 환산, INR은 USD 20,000 환산). "Owner change request"라고만 적혀 있음. 결과적으로 미국 상한 USD 20,000, 영국 GBP 20,000은 docx 기준의 약 4~5배
+  - 같은 폴더의 docx는 4.1 이전 기준이라 사이트에 상한 숫자를 쓰면 안 됨
+- Phase 2 Status docx(11/26 오후 6:25)는 "Phase 1 zip은 Zee 컴퓨터에 있고 이 폴더에 없음, Phase 2 진행 중"이라고 하지만, 폴더에는 이미 phase4.1까지 있음. **오래된 상태 보고**
+- Status docx "Live in Australia and Malaysia, groceries and food only"는 Phase 1 설명. 최종 설정은 9개 시장 · 전체 카테고리 "live". 하지만 실제 도매업체 0이라 둘 다 "운영 중"이 아님
+- 분류 879개 vs 코드 877개: 할랄·코셔 관련 2개를 코드가 뺌(위 규정 항목). docx는 할랄 필터를 넣고 Status docx는 "no halal or kosher checks"라 문서끼리도 방향이 다름
+- 금지어 규칙: Phase 4 지시 "No mention of any AI vendor in docs, comments or UI copy". 문서에서는 지웠지만 코드 클래스 이름(`AzureOpenAI`, `AzureOpenAICategoryClassifier` 등)과 인프라에는 남음(PHASE4_SUMMARY가 의도적으로 남겼다고 설명)
+- 서비스 수수료 6% / 최소 3.00은 "예시값"인데 테스트 기대 금액(예: 100.00 → 106.00)에 박혀 있음. 수수료를 바꾸면 테스트 여러 개를 고쳐야 함(가이드가 명시)
+- 고액 검토 기준: phase4에서는 USD 5,000으로 상한(4,858)보다 높아 절대 작동 안 함(문서가 인정), 4.1에서 상한의 75%로 수정
+- 백오피스 언어 혼재: 직원 화면 일부 제목("Category requests", "Supplier coverage", "Orders", "Bank-transfer payouts")은 번역 키 없이 영어 고정이라 "모든 화면 EN/JA/KO" 주장과 어긋남
+- 모바일 i18n은 웹 파일의 복사본(clients/README: "Phase 2에서 공유 패키지로 대체"라 했지만 4.1까지 복사본 그대로)
+- 가구·가전 전체가 2인 배달이라 소형 주방가전·헤어드라이어도 2인 배달이 됨(PHASE4_SUMMARY 충돌 4번), 페인트 카테고리 전체에 나이 확인(붓·벽지 포함, 충돌 5번)
+- Concept Plan, System Architecture 원문이 폴더에 없어 많은 숫자("Concept Plan 11 예시" 등)의 출처를 확인할 수 없음
+
+#### 업종
+- 소비자 커머스 / 리테일 마켓플레이스 (식료품, 식당 배달, 일반 상품). 판매자 쪽은 도매·유통업
+- 허브 8개 산업(HR, Sales and Marketing, Security, Education, Health, Childcare, Real Estate, Sports) 중 **맞는 곳 없음.** 새 산업 "Retail and Commerce"(가칭) 필요. 같은 묶음에 CRM_RetailPulse가 들어갈 수 있음(이름과 README상 리테일용 CRM, 확인은 해당 폴더 담당)
+- 또 하나의 선택지: 허브가 "업종별 B2B 툴 스토어"라 소비자 앱인 Picker는 허브 툴 목록이 아니라 Pulse처럼 "자체 사이트로 연결되는 사업"으로 따로 두는 안
+
+#### 겹침
+- 기존 18개(1장 표)
+  - 직접 겹치는 제품 없음. Picker만 소비자 쇼핑 마켓플레이스
+  - Lumina, Childcare Support Robot: "아이 보호 + 부모 확인" 원칙이 비슷(Picker는 미성년자 결제마다 보호자 승인). 기능 겹침은 아님. 아동 개인정보·부모 동의 문구는 통일 필요
+  - BlueGen: 고객 업종에 리테일이 있으나 리드 운영 도구라 다름
+  - Crew OS: 리테일 템플릿(재고 주문, 인보이스 대조)이 있으나 백오피스 AI라 다름
+  - **이름: "Picker"는 우리 제품 Pulse와 이름이 겹치지 않음.**
+- 새 13개 폴더
+  - CRM_RetailPulse: 이름과 README(리테일 버티컬 CRM, 코드는 설계 문서 승인 후 시작)상 "리테일" 업종이 같음. Picker는 마켓플레이스, RetailPulse는 매장용 CRM으로 보임. 이름상 업종이 겹칠 수 있음(내용 비교는 확인 안 함)
+  - Hospitalitypulse, CRM_Hospitalitypulse 2: Picker에 식당 음식 카테고리(Restaurants & Takeaway 97개 유형)가 있어 식당과 연결될 수 있음. 이름상 겹칠 수 있음(확인 안 함)
+  - CRM_BuildPulse, CRM_CarePulse, CRM_EduPulse, CRM_EstatePulse, CRM_kinderpulse, ClinicOS, Iceman, Reception 24:7, SoloPilot: 이름상 직접 관련 없어 보임(확인 안 함)
+  - "~Pulse" 이름 묶음이 우리 팀 제품 Pulse(AI 소셜미디어)와 이름이 겹치는 문제는 Picker에는 해당 없음
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- 전제: 허브에 넣는다면 새 산업 "Retail and Commerce"(가칭). 소비자 앱이라 Pulse처럼 외부 링크형이 더 맞을 수 있음(CEO 확인)
+- name: Picker
+- short-name chip: Picker
+- summary: One cart for groceries, meals and everyday goods.
+- desc: Picker lets families order from many suppliers in one checkout. Type a list, snap a photo, write it by hand or say it out loud, then check the list before anything is ordered.
+- highlights
+  - [Order any way, "Type, photo, handwriting or voice. Picker drafts the list and you confirm it.", list-checks]
+  - [One cart, many suppliers, "Each supplier gets its own order. You pay once.", shopping-cart]
+  - [Safe for families, "Every purchase by a child under 18 needs a parent's approval.", shield-check]
+
+##### Tool page
+- hero desc: Write your shopping list the way you already do. Picker turns a typed note, a photo, a handwritten list or your voice into a draft cart from local suppliers, and nothing is ordered until you confirm.
+- journey (5단계)
+  1. Ask · "Type it, snap it, write it or say it."
+  2. Check · "Picker drafts your list. Lines it is unsure about wait for you."
+  3. Approve · "Under 18? A parent approves the payment first."
+  4. Pay once · "One payment, split into one order per supplier. You are charged when it ships."
+  5. Track · "Delivery windows, tracking links and proof of delivery in one place."
+- features
+  1. Four ways to order · "Picker reads typed lists, product photos, handwritten notes and spoken lists." · Read back before you confirm · Unsure items are never added on their own · Photos are cleaned of location data · 시각: 줄 공책 쇼핑 목록 + 점선 밑줄 줄
+  2. One cart, many suppliers · "Groceries, meals and household goods from different suppliers in one checkout." · One order per supplier · Charged when your order ships · Two-person delivery for furniture and appliances · 시각: 장바구니 → 도매업체 3곳 주문 카드
+  3. Parents approve every purchase · "Children can build a list. A parent approves each payment." · Push approval with a single-use link · Pay-over-time options hidden for under-18s · Spending limits are checked first · 시각: 부모 휴대폰 승인 카드
+  4. A values-based catalogue · "Some categories are never sold on Picker, in any market." · Toys need a local safety mark · Age checks for adults-only goods · No prescription medicines · 시각: 금지 카테고리 아이콘 6개 + 안전 마크 배지
+- FAQ
+  - Q: What can't I buy on Picker? A: Alcohol, pork and pork-derived products, weapons, vapes, gambling and adult content are never sold. Prescription medicines are not sold, and toys need a local safety mark.
+  - Q: Can my child use Picker? A: Yes, with a parent. Every payment by someone under 18 needs a parent's approval before anyone is charged.
+  - Q: When am I charged? A: Your card is checked at checkout and charged when your order ships. Some local payment methods charge at checkout instead.
+  - Q: Where is Picker available? A: Picker is planned for Australia, Malaysia, the UK, the US, Canada, New Zealand, Japan, India and Korea. Contact the Formee team for launch updates.
+- 빼야 할 주장: "Live in 9 markets"(공급업체 0), "all categories", 879/877 같은 분류 숫자를 상품 수처럼 쓰는 것, 주문 상한 금액(문서와 코드가 다름), 서비스 수수료 6%(임시값), 특정 결제사·택배사·AI 업체 이름을 연동 완료처럼 표기, "halal"(코드가 다루지 않음, 종교 인증 아님), "Ask for this"를 상품이 있는 것처럼 보이게 하는 문구, 일본어·한국어 지원(전문 검토 전)
+- 필요 아이콘(Lucide): shopping-cart, list-checks, camera, mic, pen-line, shield-check, truck, baby
+
+#### CEO에게 확인할 것
+- Picker가 Formee 허브 제품인지, 별도 사업인지. 문서 어디에도 Formee 이름이 없고, B2B 툴 스토어인 허브와 달리 소비자 마켓플레이스임. 넣는다면 새 산업(Retail and Commerce 가칭)인지, Pulse처럼 외부 링크형인지
+- 주문 상한: docx의 RM 20,000(약 USD 4,858) vs 최종 코드 4.1의 "시장별 현지 통화 20,000"(미국 USD 20,000) 중 어느 쪽이 맞는지
+- 수익 모델: 고객 수수료 6%·최소 3.00과 도매업체 수수료 0~40%가 확정인지, 통화별 최소 수수료(엔·원·루피)
+- 출시 상태: 계약한 도매업체, Stripe·PayPal·DocuSign·Azure 샌드박스 계정, 말레이시아 PayPal 사업자 계정, 문자 공급업체가 있는지
+- 할랄·코셔: docx는 식당 할랄 필터를 넣었고 코드는 이 주제를 금지했음. 어느 방향인지
+- 이름 "Picker" 상표 확인 여부(흔한 단어), Concept Plan·System Architecture 원문을 받을 수 있는지
+
+#### 가장 큰 리스크
+- 하루 만에 Phase 0~4.1까지 만든 코드로, 규칙 엔진과 장부는 테스트(210개, 개수 정확)가 있지만 결제·AI·택배·서명은 전부 mock이고 도매업체·상품·고객이 0인데 설정상 "9개 시장 전체 카테고리 live"라 운영 중인 서비스처럼 보이기 쉬움. 게다가 주문 상한이 문서(USD 약 4,858)와 최종 코드(USD 20,000 등)에서 4배 넘게 다르고, 소비자 대상 결제·미성년자·세금·총액 표시 규정 위험을 문서 스스로 "변호사 확인 필요"로 남겨 둔 상태.
+
+### 2-27. Reception 24/7 (Reception 24:7, 문서·코드 안 이름은 Project Concierge)
+
+#### 읽은 파일
+- 경로: `Others_261204/Reception 24:7/` (12/04 14:40 갱신, 읽기만 함. 실행, 설치, 빌드, 테스트 안 함). 폴더 이름의 `:`는 macOS가 `/`를 셸에서 보여 주는 방식이라 Finder 이름은 "Reception 24/7"일 가능성이 큼
+- `docs/` 4개 (전부 2026-12-01, 표지에 "PROJECT CONCIERGE", "Document N of 4, Version 2.1")
+  - 01_Benchmarking_AI_Reception_Assistants.docx (145KB, 텍스트 84KB, 2,258줄 전부 읽음: 경쟁 10개 제품 78개 기능 매트릭스, 제품 프로필, 가격 비교, 사람 의존 기능 대체표, 기능 표시 카탈로그, 부록 6개 제품, 출처)
+  - 02_System_Architecture_Design.docx (1.9MB, 전부 읽음. 스스로 "No application code is included; this is a design specification")
+  - 03_Concept_Design.docx (1.3MB, 전부 읽음: 콘셉트, 페르소나, 고객 여정 J1~J9, 화면, 가격 티어)
+  - 04_Stakeholder_Deck.pptx (18장, 전부 읽음)
+- `logos/` jpg 9장 (A~I, 12/01 18:49~18:51) 전부 Read로 직접 열어 봄. `code/reception/logos/`의 4장(A~D)은 `logos/`의 A~D와 바이트 단위로 같음(cmp 일치)
+- `code/` zip 8개를 각각 따로 푼 것 확인: concierge-phase1-scaffolding(73 files), phase2-core(93), phase3-agents(121), phase4-microsoft365(125), phase5-whatsapp(127), phase6-leadgen(134), phase7-ui(142), concierge-full(142)
+  - **concierge-full.zip = concierge-phase7-ui.zip** (MD5 5b40b0c0... 동일, 압축 해제 결과도 diff -rq 차이 없음)
+  - phase zip은 **누적 스냅샷**(DECISIONS 2번이 명시). 확인 결과 각 단계에서 지워진 파일 0개, 추가만 있음. 단계별 추가: 2 = engine/(대화 엔진 13파일)·studio·RLS / 3 = agents/(12파일)·channels/·hub/·`dump.rdb` / 4 = integrations/m365 / 5 = channels/whatsapp / 6 = leadgen/(4파일) / 7 = web/(index.html, styles.css, app.js)·bff·e2e 테스트. 앞 단계 파일도 단계마다 6~14개씩 수정됨
+- 정독: README.md, DECISIONS.md(71개 결정), pyproject.toml, shared/plans.py, engine/llm.py(구조), web/index.html, web/styles.css 전체, web/app.js(로그인·셸·홈·빌링 부분), tests/e2e/test_browser.py, tests의 parametrize 2곳, .github/workflows/ci.yml, dump.rdb(strings)
+- docx·pptx 안 그림: pptx `ppt/media` 38개(큰 그림 3개 직접 열어 봄, 나머지 35개는 3~9KB 채널·기능 아이콘이라 표본 1개 확인), Concept Design 그림 8개 전부, Benchmarking 그림 1개, Architecture 그림 10개 중 2개 직접 확인(나머지는 캡션 기준)
+- 규모: 파이썬 src 약 12,100줄 + 테스트 약 2,540줄 + infra(Bicep)·마이그레이션 약 1,410줄 + 웹 685줄(app.js 532, styles.css 133, index.html 20)
+- 허브 비교: 1장 표 18행, 2-13 Crew OS 섹션, `formee-hub/data.js`(reception 관련 항목은 Crew OS의 Reception 에이전트 카드뿐)
+
+#### 무엇인지
+- **사람 없이 AI가 24시간 받는 프런트 데스크(가상 리셉션) SaaS.** 전화, SMS, WhatsApp, 웹사이트 채팅, 이메일(Outlook/Microsoft 365, Gmail), Teams, Facebook, Instagram, TikTok, X, LinkedIn 페이지 댓글을 하나의 AI가 받아서 답하고, 예약하고, 결제 링크를 보내고, 리드를 점수 매겨 후속 연락까지 함
+- 이름 붙은 AI 에이전트 3개 + 공유 코어
+  - Calling AI Agent: 인바운드 전화 전체 응대, 리마인더·후속·리드 아웃바운드 전화, 선택형 Teams/전화 연결(아무도 안 받으면 AI로 돌아와 메시지·콜백 예약), 웹사이트 음성봇
+  - Communication AI Agent: 문자, WhatsApp, 웹 채팅, 이메일, Teams, 소셜 DM·댓글
+  - Lead Generation AI Agent: 폼·광고·부재중 전화·댓글에서 리드 수집, 0~100 점수, 60초 안 콜백, 수신거부까지 육성, CRM 동기화, 매출 귀속
+  - 공유 코어: 지식(RAG), 연락처 기억, 가드레일, 예약, CRM, 결제, 알림. 에이전트끼리 이벤트로 일을 넘기며 "사람에게는 절대 안 넘김"
+- 플랫폼 AI 3개(고객이 직접 쓰지 않는 운영용): AI Onboarding Agent(웹사이트·구글 프로필 크롤링, 짧은 인터뷰로 에이전트 구성), AI QA Agent(모든 대화 채점), AI Support Agent(허용 목록 안의 수정만)
+- 독특한 원칙 두 개
+  - "Always connected": 에이전트와 연동에는 켜고 끄는 스위치가 아예 없음
+  - "Feature visibility": 대신 기능마다 **화면 표시 토글**(36개)이 있어서, 숨겨도 에이전트는 계속 일하고 데이터는 남음. 사용자 > 역할 > 테넌트 > 기본값 순으로 적용
+- **Concierge와 Reception 24/7의 관계**: 문서 4개와 코드(패키지명 `concierge`, 프로젝트명 `project-concierge`, 화면 제목 "Concierge")는 전부 "Project Concierge". Concept Design 11장이 "'Concierge' is a placeholder", 표지가 "Working name: Project Concierge (placeholder brand)"라고 명시. 폴더 이름과 로고 9장(코드 zip보다 1~2시간 뒤인 12/01 18:49~ 제작)만 "Reception 24/7 / Reception247". 로고 D의 부제가 "Professional AI reception & concierge SaaS". 즉 **같은 제품이고, Reception 24/7은 나중에 붙인 브랜드 후보로 보임**(문서 근거 없음, 확인 필요). 코드와 문서 어디에도 "Reception 24/7" 문자열 없음
+- 위치: 1차 시장 말레이시아(KL·Selangor 페르소나, BM·영어·중국어·타밀어, Azure Southeast Asia 1순위) + 서구 시장 1곳. 가격은 USD 기준, MYR·SGD·AUD 가격표 자동 생성 예정
+
+#### 누구를 위한 것인지
+- 사장이 직접 운영하는 서비스업과 여러 지점 서비스업: 클리닉, 치과, 미용실·스파, 설비·배관 같은 현장 기술업, 부동산, 법률·전문 서비스, 교육 센터, 숙박·외식(Concept 1.1)
+- 페르소나(전부 가상): KL 치과 원장 Dr Aisyah, Selangor 에어컨·배관 업자 Jason, 미용실 3곳 운영 리드 Mei Ling, 소형 로펌 파트너 Rahman. 그리고 전화·메시지를 거는 고객
+- 앱 사용자 역할: owner, admin, staff (plans.py ROLES)
+- 외부 판매 SaaS 전제(셀프 가입, 카드 등록, 영업 통화 없음). 로드맵상 2027 Q1 디자인 파트너 20~30곳, Q2 MVP 출시
+
+#### 핵심 특징
+- 모든 채널을 하나의 AI가: 전화·메시지·이메일·소셜이 같은 지식, 기억, 규칙을 씀 (전화한 고객이 WhatsApp으로 다시 와도 알아봄)
+- 사람 없는 운영(Zero-human): 상담원, 설정 담당, 품질 검수, 계정 매니저를 AI와 자동화로 대체한다는 것이 제품의 중심 주장. 사장에게 연결은 선택 사항이고, 연결 안 되면 AI가 메시지·콜백으로 마무리
+- 결정론적 안전 레일: 동의, 수신거부, 통화 가능 시간, 결제(PCI), 예약 충돌, 응급 키워드는 LLM이 아닌 코드 규칙이 결정. 날짜·시간·가격 확인 문장은 템플릿이라 모델이 틀리게 말할 수 없음(DECISIONS 16, 17)
+- 표시 토글 36개 + 항상 연결: 화면을 정리해도 서비스는 안 멈춤
+- 변경은 시뮬레이션 테스트 통과 후에만 게시(go-live 게이트 7개 시나리오), 한 번에 롤백
+- 현지화: BM, 영어, 중국어, 타밀어(코드 기준 4개), 국가별 응급번호(MY 999, SG 995, AU 000, US 911)
+
+#### 주요 기능
+- 전화: 1초 안 인사 + AI 고지 + 녹음 고지, 언어 감지, FAQ, 예약·변경·취소, 메시지, 긴급 분류(사장 페이징, 10분 무응답 시 아침 첫 슬롯 예약), 스팸 차단(과금 안 함), 바지인(말 끊기), 카드 번호 읽으면 녹음 일시정지, 부재중 전화 문자 회신
+- 메시지·이메일: WhatsApp(24시간 창 밖은 승인된 템플릿 6종, 음성 메모 전사, 결제 링크), SMS, 웹 채팅 위젯(스크립트 한 줄), Outlook 리셉션 메일함(같은 스레드로 답장, 분류, 폴더 이동, Outlook 일정 예약 + Teams 링크), Teams 알림(Adaptive Card: 확인, 지금 콜백, 어시스턴트 가르치기)
+- 소셜: Facebook·Instagram 댓글에 공개 답 + DM 전환, X DM, TikTok(지역에 따라 DM), LinkedIn은 DM API가 없어 댓글 답 + 채팅 링크
+- 리드: 웹 폼 임베드(동의 체크박스, 허니팟), Meta·Google 리드 광고, 공개 /v1/leads API, 중복 병합, 0~100 점수, 60초 콜백 → 5분 SMS → 1시간 WhatsApp → 1일 이메일 → 2일 전화 시퀀스, 캠페인(재방문, 노쇼 회복, 리뷰 요청) + A/B 자동 승자 선택, CRM(HubSpot, Salesforce, Pipedrive, Zoho, Dynamics 365) 동기화
+- 사장 앱 화면 11개: Home, Conversations(통합 받은편지함), Calendar, Contacts & Leads, Agent Studio(페르소나, 음성, 평문 변경 + 테스트 결과, 시뮬레이터), Channels, Integrations, Campaigns, Analytics, Billing, Settings(표시 토글). 상단 명령줄 "Ask Concierge to change anything"
+- 플랫폼: 테넌트 웹훅(Stripe식 서명), MCP 서버(Pro 이상), 감사 로그(append-only), 데이터 지역 고정(동남아, 서유럽, 미국 동부, 호주 동부)
+- "Phase 1~7"은 **개발 단계**이지 제품 모듈이 아님(Scaffolding, Core, Agents, Microsoft 365, WhatsApp, Lead gen, UI). 덱 로드맵의 Q1 2027~2028도 일정 단계
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 있음 (Concept Design 9장, Stakeholder Deck 14장, 코드 `src/concierge/shared/plans.py`: Starter US$39 / Growth US$129 / Pro US$299 /월, Enterprise Custom(연간 계약)). 문서 스스로 "All figures are proposals for validation"
+  - 포함량: Starter 음성 250분·메시지 500건·지점 1 / Growth 1,000분·3,000건·지점 1 / Pro 3,000분·10,000건·지점 3 / Enterprise 약정량·무제한 지점
+  - 초과 요금: 분당 US$0.18 / 0.12 / 0.10 (Enterprise 계약)
+  - 티어별 차이: Starter = 부재중 문자 회신만(아웃바운드 전화 0), 결제 링크 없음, 내장 CRM / Growth = 60초 콜백, 캠페인 2개, 보증금 링크, 네이티브 CRM, 사용자별 표시 토글 / Pro = 캠페인 무제한, API·MCP, 지점 3, 역할별 표시, HIPAA BAA, 99.95% SLA / Enterprise = 전용 테넌시, 데이터 거주, SSO/SCIM, 고객 관리 키
+  - 기타: 연간 결제 2개월 무료, 10초 미만·스팸·잘못 건 전화는 과금 안 함, 추가 번호·X·WhatsApp 수수료는 원가 + 소폭 마진, 맞춤 브랜드 음성, 대행사 화이트라벨 도매가(금액 없음)
+  - 코드 plans.py 값은 문서 표와 정확히 일치, 테스트(test_catalogue_and_plans.py `[39, 129, 299]`, test_signup_and_tenant.py growth 129)로 고정. 웹 Billing 화면이 `$39/mo` 형식으로 표시. **실제 결제(Stripe Billing 청구서)는 미연결**(README 명시)
+- 참고가만 (판매 가격 아님)
+  - 경쟁사 가격: Smith.ai $150~$1,000+, My AI Front Desk $99, Goodcall $79/129/299, Rosie $49~299, Dialzara $29~349(대행 $1,500+), Upfirst $24.95~299, Allo $25·$45/사용자, Synthflow·Retell 분당 과금, Ruby(사람 응대) $250~1,725·분당 $3.45~5.00, Vapi, Bland, PolyAI(~$150k/년)
+  - 동일 업무량 비교(300통, 900분): Concierge Growth $129 = Goodcall과 같은 최저가 공동 1위, Smith.ai $500
+  - 원가 목표: AI + 통신 원가 분당 $0.05 미만, 총이익률 70% 초과, 서비스 인력 0 (전부 목표)
+  - 시장 규모: 연평균 39%(Grand View, 2025 US$2.54B → 2033 US$35.24B), 42%(MarketsandMarkets, US$2.32B → 2032 US$27.45B)
+  - 테스트 데이터 금액: RM150 스케일링, RM800 미백, RM2 주차, 상담 $300 등(시드·테스트)
+- 소구 숫자(전부 목표 또는 설계값, 실측 아님): 1초 안 인사, 음성 응답 p95 900ms 미만, 60초 안 리드 콜백, 15분 안 개통, 주 10분 운영, 1회 울림 안 응답 99.5% 초과, AI 단독 해결 90% 초과, 예약 완료 85% 초과, 평균 QA 92점 초과, 월 해지 3% 미만, 업체 인력 투입 0시간, 경쟁 기능 커버리지 "Concierge 99%"(목표치)
+
+#### 규정/컴플라이언스 주장
+- 문서 주장: GDPR, 말레이시아·싱가포르 PDPA, 호주 Privacy Act(지역 데이터 거주, 데이터 요청 자동화), PCI DSS(결제는 토큰 링크만, AI 파이프라인에 카드 데이터 안 들어감), HIPAA BAA(Pro, Microsoft BAA 범위 Azure 서비스만), SOC 2 Type II·ISO 27001 "증거 수집 자동화", 미국 TCPA·말레이시아 PDPA 아웃바운드 규칙, AI 고지 기본 켬, 연 1회 외부 침투 테스트
+- 덱은 "Measured, verifiable marketing; clear refunds (Air AI case shows regulators act)"라고 과장 광고 위험을 스스로 언급. Air AI는 FTC 조치 때문에 비교 대상에서 뺐다고 명시
+- 코드에 있는 것: PostgreSQL RLS(FORCE), 동의 기록 append-only + 증거(문구, 폼, IP, 시각), 수신거부 키워드, 국가별 통화 가능 시간(미국 08~21시 TCPA 등), 마케팅은 기록된 동의만, 첫 답장에 AI 고지 문장, 카드 번호 감지 시 녹음 일시정지 코드, 결제 링크만 사용, Azure Content Safety Prompt Shields 클라이언트, Entra 인증
+- 코드에 없는 것: HIPAA, SOC 2, ISO 27001는 plans.py의 플랜 설명 문자열뿐. 데이터 삭제 요청 자동화와 처리 기록 미구현(README). 인증 취득 사실 없음
+- 의료(치과·클리닉) 대상인데 의료 정보 처리 국가별 확인은 "열린 질문"(Concept 11장)
+
+#### 코드 실제 상태
+- 스택: Python 3.12, FastAPI, SQLAlchemy + Alembic(마이그레이션 4개), PostgreSQL(RLS) 또는 오프라인 SQLite, Redis, Azure Service Bus(로컬은 프로세스 내 버스), Bicep으로 Azure 전체(Container Apps, PostgreSQL, Redis, Service Bus, Key Vault, Blob, ACS, Azure OpenAI, Speech, Search, Content Safety, Front Door, Bot), GitHub Actions(ci, deploy)
+- **테스트 개수**: `def test_` / `async def test_` 직접 셈 = **158개**. `@pytest.mark.parametrize` 2곳(각 3개 케이스)이 있어 실제 수집은 **162개**. 이 중 integration 4개는 PostgreSQL 전용, e2e 1개는 Playwright 있을 때만. README 주장 "`pytest -q` ~170 tests" → SQLite에서 도는 건 약 157개라 **README가 약간 많게 적음**(근사치 표기). 실행 안 함(규칙)이라 통과 여부는 README 주장만
+- **실제 로직이 있는 것**: 테넌트·인증·RLS, 표시 토글 해석(36개 카탈로그), 연결 상태 머신·자가 복구·재연결 링크, 스킬 상태 머신 대화 엔진, 예약(홀드 후 확정, 멱등키), 가드레일(가격표 밖 금액 차단 등), 컴플라이언스 레일, 캠페인 A/B z-검정, 결정론적 QA 7개 체크, 온보딩 크롤러(최대 8페이지), 평문 명령 해석(규칙 기반)
+- **외부 연동은 전부 가짜 상대로만 테스트**: README "tested against faithful fakes, not yet against live accounts". `CONNECTOR_MODE` 기본값 `simulated`(보내는 메시지를 메모리에 기록만), SimulatedSpeech, SimulatedCallControl, SimulatedPayments, SimulatedProvider. 실제 ACS, Graph, Meta, Stripe 클라이언트 코드는 있으나 실계정 검증 0
+- **AI 모델**: AzureOpenAIClient 코드(서킷 브레이커, 2단계 모델)는 있음. 설정이 없으면 규칙 기반 해석기(RuleInterpreter) + 문장 추출형 답변기(ExtractiveComposer)로 돎. 즉 오프라인 데모·테스트에서는 LLM 호출 0
+- 음성: cascaded(STT → 엔진 → TTS) 경로만 구현. Speech-to-speech(Voice Live)는 설정만 있고 같은 경로로 돎(DECISIONS 30)
+- 미구현(README 명시): Stripe 구독 청구, 데이터 삭제 자동화, 번호 구매·이식 자동화(로컬은 가짜 번호), Enterprise 전용 테넌시 프로비저닝, LLM QA 판정자, 모바일 앱
+- 사소한 흔적: 최종 pyproject.toml과 apps.py 설명이 아직 "Phase 1: platform foundation". phase3부터 `dump.rdb`(89바이트 빈 Redis 덤프 파일)가 실수로 포함됨
+- 배포: Bicep과 deploy 워크플로는 있으나 배포 흔적·실고객·실통화 0
+- 판정: **코드 일부 동작** (테스트 158개 함수/162 수집, 로컬 오프라인 모드에서 전 흐름이 돌도록 설계. 핵심 로직은 실제 코드지만 AI 모델, 전화망, 메신저, 결제는 전부 시뮬레이션. 실계정·배포·고객 검증 0). 이번 13개 중에서도 규모가 큰 편이고 README의 "미구현" 목록이 정직함
+
+#### 디자인 시각 자료
+- **로고 시안 9장** (`logos/`, 같은 사본 A~D가 `code/reception/logos/`에도 있음). 전부 AI 이미지 생성 결과로 보이며, 이름 표기가 "Reception247"과 "Reception 24/7" 두 가지로 섞여 있음
+  - A_minimal_wordmark: "LOGO CONCEPT BOARD, Direction A". 얇은 산세리프 "Reception" + 회색 "247", i 점을 빛나는 청록 점으로. 팔레트 3안(딥네이비 #0B1F3A + 청록 #00C5B8 / 차콜 #2C2C2E + 골드 #D4AF37 / 미드나이트 #0B132B 배경 흰 글자)
+  - B_bell_bubble: 글자 없음. 말풍선과 호텔 벨을 합친 선 아이콘 + 위에 신호 파동. 앱 아이콘 3색(청록 배경 남색 선 / 보라 배경 코랄 선 / 초록 배경 크림 선)
+  - C_headset_clock: "Direction C". 원형 시계 눈금 안에 벨, 헤드셋이 시계를 감쌈. 3색(로열블루+시안 / 검정+라임 / 버건디+연분홍). 글자 없음
+  - D_desk_bell: "Direction D: Combination mark, Professional AI reception & concierge SaaS". 리셉션 서랍장 위 빛나는 벨 아이콘 + "Reception247" + 태그라인 "Always at the front desk". 3안(남색+청록 / 차콜+주황 / 짙은 청록 배경 흰색)
+  - E_R_shield_monogram: 남색 방패 안 R 모노그램(다리 부분 청록) + R 위 벨, 아래 굵은 "RECEPTION 24/7"(24/7만 청록)
+  - F_stacked_type: 아주 굵은 압축 글꼴 "RECEPTION"(검정) / "24/7"(머스터드 골드) 2단 + 아래 청록 굵은 줄
+  - G_open_door_lineart: 남색 선으로 그린 열린 아치형 문 + 문 안쪽 청록 점, 옆에 얇은 "Reception 24/7"
+  - H_clock_badge: 원형 배지(남색 테두리 + 골드 안쪽 선), 위 "RECEPTION 24/7" 아래 "ALWAYS ANSWERED" 세리프 대문자, 가운데 시계 + 골드 리셉션 데스크와 남색 벨
+  - I_infinity_chat: 무한대 기호의 왼쪽 고리가 말풍선, 오른쪽 고리에 헤드셋, 남색에서 청록 그라데이션 + "Reception 24/7"(24/7 청록)
+  - 공통: 남색·청록 계열이 가장 많음(A, D, E, G, I). 태그라인 후보 2개 "Always at the front desk", "Always answered"
+- **Concept Design 와이어프레임 5장** (docx `word/media/`, 웹 앱 사장 화면, 전부 "Concierge" 표기, 왼쪽 짙은 청록 사이드바 + 코랄 선택 메뉴 + 우상단 "Ask Concierge to change anything..." 명령줄 + 주황 아바타)
+  - Figure 3 Home: KPI 4칸(Calls answered 412, Bookings 96, Messages 57, Revenue booked RM 21.4k), 시간대별 막대(코랄 = 영업시간 외), Needs your attention 3건, Live now 3건
+  - Figure 4 Conversations: 받은편지함(Booked, Message, Spam, Paid deposit, Lead: hot, Callback 칩) + 통화 기록(AI 이름 Ava, Bright Smile Dental) + AI 요약(QA 96/100)
+  - Figure 5 Agent Studio: 페르소나·음성(Ava, 말레이시아 영어), Skills 토글 6개, 평문 변경 대화, 테스트 결과(18/18, 97%, 9/9, p95 780ms)
+  - Figure 6 Channels: 채널 카드 12개(Phone, WhatsApp, SMS, Website chat, Outlook, Teams, Facebook, Instagram, TikTok, X, LinkedIn, Outbound calling), 전부 초록 연결 점. 일부 카드는 글자와 Details 버튼이 겹침(시안 품질 문제)
+  - Figure 7 Settings > Feature visibility: 토글 3열(대시보드·대화 / 리드·예약·분석 / Always connected 읽기 전용 목록). 여기도 "Teams)Connected" 같이 글자 겹침
+  - 그 외 Concept 그림: Figure 1 채널 허브 다이어그램(가운데 "One AI brain"과 채널 10개), Figure 1b 에이전트 3개 구조, Figure 2 셀프 온보딩 5단계 와이어프레임(Sign up, Your business, 5-minute interview, Connect, Test & go live)
+- **Stakeholder Deck 그림**: 슬라이드 10 자율 운영 루프 흐름도(가입 → AI 온보딩 → 자동 테스트 → 24/7 응대 → QA → 자동 개선), 슬라이드 12 에이전트 감독자 + 3개 에이전트 + 공유 코어 구조도, 기능 표시 변경 전파 흐름도, 채널·기능 아이콘 35개(청록 선 아이콘, Instagram 등)
+- **Benchmarking 그림 1장**: 동일 업무량 월 비용 막대 차트(Concierge Growth $129 코랄 강조, Smith.ai $500 최고)
+- **Architecture 그림 10장**: 시스템 컨텍스트, 5계층 논리 구조(직접 확인: 채널 커넥터 10개 → 수집 → AI 코어 → 액션 서비스, 자율 운영), 에이전트 구조, 기능 표시 전파, 리드 생성 루프, 인바운드 통화 시퀀스, 테넌트 격리, 멀티 리전 배포, 자율 서비스 루프(나머지는 캡션 기준)
+- **실행하면 볼 수 있는 화면 (코드, 실행 안 함)**: `src/concierge/web/` 빌드 없는 바닐라 ES 모듈 SPA, `/app/`에서 서빙
+  - 화면: 로그인/가입(왼쪽 남색 패널 "Every call, message and comment answered, day and night." + 오른쪽 가입 폼: 업체명, 이름, 이메일, 웹사이트, 국가 MY/SG/AU/GB/US, 플랜), Home, Conversations, Calendar, Contacts & Leads(4열 리드 보드), Agent Studio(시뮬레이터 "Try your assistant"), Channels, Integrations, Campaigns, Analytics, Billing(플랜 가격 표), Settings(토글 스위치)
+  - 디자인 시스템(styles.css 토큰): night #1E2557(영업시간 외, 사이드바), marigold #F2B544(영업시간·선택·AI 태그), ink #1D2433, paper #F4F6FA, urgent #B93D12, ok #2F7D5B, focus #3B5BDB. 글꼴 Bricolage Grotesque(제목) + Atkinson Hyperlegible(본문, Google Fonts). 라이트·다크 자동, 반경 6/12px, 카드 그리드 대신 구분선 섹션
+  - 대표 요소: Home의 24시간 "desk clock" 막대(마리골드 = 영업시간, 남색 = 영업시간 외)와 "In the last 24 hours your desk handled N conversations..." 문장 헤드라인. 파비콘은 남색 사각형 + 마리골드 원
+  - 주의: **와이어프레임(짙은 청록 + 코랄)과 실제 코드 UI(남색 + 마리골드)의 색이 다르고, 로고 9장의 색(남색 + 청록 위주)과도 다름.** 세 벌 모두 확정 아님
+- Figma 링크, 영상, 스크린샷: 없음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 제품 이름: 문서·코드 "Project Concierge(임시)" vs 폴더·로고 "Reception 24/7". 로고 안에서도 "Reception247"(A, D)과 "Reception 24/7"(E~I) 혼용
+- 기능 개수: 덱 "77 features" vs Benchmarking "master inventory of 78 features"
+- 시장 수치 연도: 덱 "CAGR 2026-2033", "2026-2032" vs 출처 표기 2025 → 2033, 2025 → 2032
+- 언어: Benchmarking 10장 "30+ at launch" vs Concept "BM, 영어, 중국어, 광둥어, 타밀어 at launch" vs 덱 로드맵 MVP "BM/EN/ZH/TA" vs 코드 4개 로케일(en-SG, ms-MY, zh-CN, ta-IN, 광둥어 없음)
+- AI 이름: 와이어프레임 "Ava" vs 코드 기본 페르소나 "Aria"
+- "Tiers by volume, not by core features"(덱 14) vs 실제 티어 차이: Starter는 아웃바운드 전화 0, 결제 링크 없음, 네이티브 CRM 없음. Growth 이상만 60초 콜백. 사실상 기능 차이가 있음
+- "스위치 없음, 표시 토글만" 원칙 vs Agent Studio 와이어프레임의 "Skills (toggle)"(따뜻한 연결 OFF 등 행동 토글)
+- 아키텍처 vs 코드(의도된 차이, DECISIONS에 기록): 대화 저장 Cosmos DB → PostgreSQL, 미디어 AKS → Container Apps(Bicep에 AKS 없음), Speech-to-speech 미구현
+- "AI QA Agent scores 100% of conversations"(덱 7) vs 코드: 결정론적 7개 체크만, LLM 판정자 미구현
+- "Zero-human billing, refunds, number porting, data requests" vs README: 청구, 번호 이식, 삭제 자동화 모두 미구현
+- "~170 tests"(README) vs 직접 센 158 함수(SQLite 실행 약 157)
+- 최종 코드의 pyproject/apps.py 설명이 "Phase 1"로 남아 있음, `dump.rdb` 포함
+- 커버리지 "Concierge 99%"는 목표 기능표를 그대로 점수로 낸 것(구현 기준 아님)
+- 성과 숫자(QA 96/100, 18/18, RM 21.4k, 412 calls 등)는 와이어프레임 연출용 가짜 데이터
+- 경쟁사 비교에서 Concierge만 "목표가"로 넣고 나머지는 실제 공시가. 차트 범례에 "(target)" 표기는 있음
+
+#### 업종
+- 문서 대상: 클리닉, 치과, 미용실·스파, 현장 기술업(배관·에어컨), 부동산, 법률·전문 서비스, 교육 센터, 숙박·외식. 테스트 시나리오는 치과(dental), 법률(legal), 미용(facial) 위주
+- 결론: **업종 횡단 제품.** 허브 8개 산업 중 하나에 넣는다면 Sales and Marketing(리드 생성·고객 응대)이 가장 가깝고, 치과·클리닉 비중으로 Health에 cross-link. 다만 이번 13개 중 Pulse 계열 CRM 6개, ClinicOS, Hospitalitypulse가 업종별 고객 응대를 다루는 것으로 보여(이름 기준) "Customer engagement / Front office" 같은 새 산업 묶음을 만들고 여기에 넣는 안도 제안
+
+#### 겹침
+- **Crew OS의 Receptionist 에이전트(허브 `crew-os`)**: 가장 직접적인 겹침. Crew OS는 22개 역할 라이브러리에 Receptionist가 있고, 허브 Crew OS 페이지 AI 카드에도 "Reception · Answers enquiries and books tours and appointments."가 있음. 차이: Crew OS는 백오피스 AI 팀 전체(사람 승인, Suggest only부터 시작, 오픈웨이트 모델, 도구 연동은 mock, 전화 없음)이고, Reception 24/7은 리셉션 하나에 집중한 **전화·메신저·소셜 실채널 응대 + 사람 없는 운영**(Azure OpenAI·ACS). 철학도 반대: Crew OS = "예외는 사람에게", Reception 24/7 = "사람에게 절대 안 넘김(사장 연결은 선택)". 같은 사이트에 두면 "리셉션 AI가 왜 두 개인지"와 "사람이 결정한다 vs 사람 없이"가 충돌해 보임
+- BlueGen: 리드 수집·점수·아웃리치가 Lead Generation AI Agent와 겹침. 다만 BlueGen은 "사람 두 명 승인 후 발송", Reception은 "60초 안 AI 자동 전화"라 원칙이 반대
+- Pulse(우리 제품, AI 소셜미디어): Pulse는 SNS 콘텐츠 **제작·게시**, Reception은 SNS 댓글·DM **응대**. 같은 Instagram·TikTok·Facebook 계정을 다루므로 기능이 이어질 수 있음(문서 근거 없음). 이름은 겹치지 않음
+- Watchdog: AI 에이전트 감독 개념. Reception의 "결정론적 레일, 허용 목록, 감사 로그"와 비슷한 장치. 직접 겹침은 아님
+- HR Module, LMS, SMS 등: SMS의 문의 응대(enquiry)와 Reception의 교육 센터 문의 응대가 일부 겹칠 수 있음(약함)
+- 이번 새 13개 (전부 이름만 보고 판단, **내용 확인 안 함**)
+  - CRM_BuildPulse, CRM_CarePulse, CRM_EduPulse, CRM_EstatePulse, CRM_RetailPulse, CRM_kinderpulse, Hospitalitypulse(+ Hospitalitypulse 2): 이름상 업종별 CRM으로 보여 Reception의 리드·연락처·캠페인 기능과 겹칠 수 있음(확인 안 함). 또 "~Pulse" 이름이 **우리 팀 제품 Pulse(AI 소셜미디어)와 이름이 겹침**. Reception의 대상 업종(현장 기술업, 요양·의료, 교육, 부동산, 리테일, 어린이집, 숙박)이 이 CRM 이름들과 거의 그대로 대응
+  - ClinicOS: 이름상 클리닉 운영 시스템. Reception의 치과·클리닉 예약·문의 응대와 겹칠 수 있음(확인 안 함)
+  - Iceman, Picker, SoloPilot: 이름만으로 판단 불가(확인 안 함). SoloPilot은 이름상 1인 사업자용일 수 있어 Reception의 "사장 혼자 운영하는 업체" 대상과 겹칠 수 있음(확인 안 함)
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: Reception 24/7 (이름 확정 전이면 확인 필요. 코드·문서는 Concierge)
+- short-name chip: Reception 24/7
+- summary: An AI front desk that answers every call and message, day and night.
+- desc: Reception 24/7 answers your phone, WhatsApp, email, website chat and social comments with one AI that knows your business. It books appointments, takes messages and follows up new enquiries, and lets you choose which parts of the app you see.
+- highlights
+  - [Every channel, one assistant, "Calls, texts, WhatsApp, email and social comments are answered with the same knowledge and rules.", headset]
+  - [Books while you work, "Checks your calendar, holds a slot and sends a confirmation in the customer's channel.", calendar-check]
+  - [Rules the AI cannot break, "Consent, calling hours, payments and price lists are checked in code, not left to the AI.", shield-check]
+
+##### Tool page
+- hero desc: Missed calls and slow replies cost bookings. Reception 24/7 answers every call, message and comment for your business around the clock, books appointments, takes messages and follows up new enquiries, in your customer's language.
+- journey (flow): Call comes in · "Answers with a greeting that says it is an AI assistant" → Understands · "Detects the language and checks the caller's history" → Acts · "Checks your calendar, holds a slot, takes a deposit link if you use one" → Confirms · "Sends a WhatsApp, text or email confirmation and a reminder" → Reports · "Adds a summary to your morning digest"
+- features
+  1. One assistant on every channel · "Phone, text, WhatsApp, website chat, Outlook email, Teams and social comments share one knowledge base." · Recognises returning customers · Moves public comments to private messages · Platform limits shown clearly · 시각: 채널 아이콘이 하나의 받은편지함으로 모임
+  2. Bookings and messages · "Checks free times, holds a slot while the caller decides and sends the confirmation." · Outlook and Google calendars · Reschedules and cancels · Takes a message when it cannot help · 시각: 통화 기록 + 예약 확인 카드
+  3. New enquiries followed up · "Captures enquiries from forms, ads, missed calls and comments and follows up by call, text and email." · Score from 0 to 100 with reasons · Stops on reply, booking or opt-out · Contacts only with consent for marketing · 시각: 리드 카드 + 연락 순서 타임라인
+  4. Your screens, your way · "Hide the parts of the app you do not use. The assistant keeps working and nothing is lost." · Show or hide any feature · Settings for each role and user · Change it back at any time · 시각: 토글 목록
+  5. Changes tested before they go live · "Tell it what to change in plain words. It runs practice calls first and only publishes if they pass." · Practice scenarios before go-live · Roll back in one step · Morning digest · 시각: 명령줄 + 테스트 결과
+- ai cards: [headset, "Calls", "Answers, books and takes messages, day and night."] [message-circle, "Messages", "Replies on WhatsApp, text, chat and email."] [users, "Enquiries", "Scores new leads and follows them up."] [shield-check, "Safety rules", "Consent, calling hours and payments checked in code."]
+- audience cards: [Clinics and dental practices, "Bookings and reminders handled while you are with patients."] [Trades and field services, "Jobs captured and booked while you are on site."] [Salons, legal and professional services, "Enquiries from every channel answered in one place."]
+- FAQ
+  - Q: Will callers know they are talking to an AI? A: Yes. The assistant says it is an AI assistant in its greeting, and recording notices are given where required.
+  - Q: What if a caller asks for a person? A: It answers what it can. If you turn on transfers, it can pass the call to you, and if nobody answers it takes a message and books a call-back.
+  - Q: Which languages does it speak? A: English, Bahasa Malaysia, Chinese and Tamil, with more planned. (언어 범위 확인 후)
+  - Q: Does it take card payments on the call? A: No. It sends a secure payment link, and card details never go to the AI.
+  - Q: How can I try Reception 24/7? A: Request a demo on this page and the Formee team will walk you through it.
+- 빼야 할 주장: "no humans at all" "zero vendor staff"를 보장처럼 쓰는 것, 99.5% 응답·90% AI 해결·900ms·15분 개통·QA 92점 등 목표 숫자를 성과처럼, "30+ languages", HIPAA·SOC 2·ISO 27001 준수 표현, "99% feature coverage"와 경쟁사 비교 차트(목표가 vs 실가), Microsoft 365·WhatsApp·Meta·TikTok·X·LinkedIn을 "연결된" 것처럼 표기(전부 시뮬레이션), "number porting handled in app"(미구현), 와이어프레임의 가짜 숫자(RM 21.4k 등), "AI QA scores 100%"
+- 필요 아이콘: headset, calendar-check, shield-check, message-circle, users는 기존에 있음. phone-call(Lucide)은 추가 필요할 수 있음
+
+#### CEO에게 확인할 것
+- 공개 이름: "Reception 24/7"로 확정인지, "Concierge"와의 관계(같은 제품 맞는지). 로고 9장 중 어느 방향인지, 표기를 "Reception 24/7"과 "Reception247" 중 무엇으로 할지
+- Crew OS의 Receptionist 에이전트와의 관계: 별개 제품으로 둘지, Crew OS의 리셉션 역할을 이 제품이 대신하는지. "사람이 최종 결정"(Crew OS, Watchdog) 메시지와 "사람 없이 운영"을 한 사이트에 같이 둘지
+- 가격: US$39/129/299와 초과 요금이 확정인지(문서는 "검증용 제안"). 허브 공통 US$29/79/199와 다른데 이 제품 가격을 따로 쓸지
+- 허브 산업: Sales and Marketing에 둘지, 새 Pulse 계열 CRM과 묶어 새 산업(고객 응대)을 만들지
+- 출시 시장: 말레이시아 1순위 맞는지, 호주 사이트(formee.com)에서 팔 때 말레이시아 페르소나·RM 금액·언어 구성을 바꿀지
+- 개발 상태: 실계정 연동(ACS 번호, Meta, Graph) 시험 계획과 2027 Q1 디자인 파트너 일정이 실제인지
+
+#### 가장 큰 리스크
+- "사람 없이 AI가 모든 전화·메시지를 처리한다"는 핵심 약속이 실제로는 전화망·메신저·결제·AI 모델 모두 시뮬레이션 위에서만 검증된 상태이고, 치과·클리닉 대상에 HIPAA·SOC 2 같은 인증과 99.5%, 90% 같은 목표 숫자를 문서가 이미 쓰고 있음. 덱 스스로 Air AI(FTC 조치) 사례를 위험으로 들 만큼 과장 광고 위험이 큰 카테고리인데, 같은 사이트의 Crew OS 리셉션 에이전트와 "사람이 결정한다" 메시지와도 정면으로 충돌함. 이름(Concierge vs Reception 24/7)도 미확정
+
+### 2-28. SoloPilot (SoloPilot)
+
+#### 읽은 파일
+- 경로: `Others_261204/SoloPilot/` (작업 사본에서 읽기만 함, 실행, 설치, 빌드, 테스트 안 함)
+- 폴더 구성: `Docs/` (docx 3개 + pptx 1개), `Logo/` (png 5장), `Code/SoloPilot-Code.zip`, `Code/SoloPilot-Code-v2.zip`, 폴더 맨 위 `SoloPilot-Code-v2.zip`. Archive 폴더 없음
+- 문서 4개, 전부 "Dec 2, 2026 · @Formee Express"
+  - `Docs/SoloPilot - Benchmarking.docx`: 대안 비교(채용, 에이전시, 올인원 플랫폼), 툴 스택 가격, 월 운영비 시나리오, KPI, 런칭 릴 비교. 전부 정독
+  - `Docs/SoloPilot - Concept Design Document.docx`: 개념, 페르소나 3명, 원칙, 오너의 한 주, 컨트롤 파일 3개, Slack 승인 카드, 런칭 릴 대본, 리스크. 전부 정독
+  - `Docs/SoloPilot - System Architecture.docx`: 3개 루프, 데이터 모델, 에이전트 56개 목록, 연동표, 보안·컴플라이언스, 배포·단계. 전부 정독
+  - `Docs/SoloPilot - Stakeholder Deck.pptx`: 12장. 텍스트 전부 확인. 이미지 파일 없음(`ppt/media` 없음, 도형·표만)
+- 코드 zip 3개를 각각 따로 풀어서 비교
+  - `SoloPilot-Code-v2.zip`(폴더 맨 위)와 `Code/SoloPilot-Code-v2.zip`: **완전히 같은 파일** (md5 동일 f2afd1c2..., 크기 487,854바이트, 풀어서 `diff -rq` 차이 없음). 저장 시각만 22:24 / 22:40
+  - `Code/SoloPilot-Code.zip`(v1, 0.1): 105개 파일. `Code/SoloPilot-Code-v2.zip`(0.2.0): 440개 항목 중 `.git` 제외 125개 파일
+  - **v2 = v1을 모두 포함한 상위 버전** (`diff -rq`에서 "Only in V1" 없음). v2에서 추가: CHANGELOG, `.github/workflows/ci.yml`, fly.toml, `.dockerignore`, deploy/README-deploy.md, slack-manifest.yml, scripts/sync-secrets.sh, src/callnotes.ts, cron.ts, secrets.ts, tracking.ts, tz.ts, cli/hubspot-setup·migrate·scheduler, vendors/hubspot·stripe·transcribe, tests/db.test.ts·v02.test.ts. 변경: 에이전트 12개, README, CLAUDE.md, schema.sql, MCP 서버(도구 25 → 30개), Slack 앱, 웹훅, worker 등
+  - v2에는 Git 저장소 포함. 커밋 1개 "SoloPilot 0.2.0: hosting, call notes, click tracking, fixes" (2026-12-02 14:17, +0800, 작성자명 "SoloPilot")
+- 정독: README.md(v1, v2), CHANGELOG.md, control/offer.md·rules.md·voice.md, learning/latest.md, .mcp.json, .env.example(가격 관련 줄), src/runner.ts(앞부분), src/slack/cards.ts, src/mcp/solopilot-tools.ts(Trends·SparkToro 부분), .claude/agents/quote-drafter.md, render/ 전체(Root.tsx, ShortVideo.tsx, schema.ts, sample-props.json, package.json), tests 전체(개수 셈)
+- 규모(v2, .git 제외): TypeScript 앱 약 2,440줄 + 테스트 약 530줄 + Remotion 약 110줄 + DB 스키마 213줄 + 에이전트 Markdown 56개 약 1,520줄(scripts/gen_agents.py 298줄로 생성)
+- 가격 검색: 문서 4개 + 코드 전체를 `price|pricing|$숫자|AUD|USD|US$|A$|per month|subscription|plan|tier|billing|stripe|seat|licen|fee|cost` 로 검색, 결과 하나씩 확인
+
+#### 무엇인지
+- **1인 사업자를 위한 AI 영업·마케팅 팀.** 좁은 일을 하나씩 맡은 AI 에이전트 56개를 Claude Code가 조율하고, 오너는 주 3~5시간 Slack에서 승인만 함.
+- 세 개의 루프
+  - Marketing loop(매일): 주제 조사(Google Trends, Semrush, SparkToro) → 브리프 → 글·이미지·숏폼 영상 제작(Higgsfield, Remotion) → 브랜드 톤·규정 검사 → Slack 승인 → Metricool 예약 게시 → ManyChat DM 응대
+  - Sales loop(리드가 올 때마다): 전화·DM·폼 접수(CallRail, ManyChat) → 정보 보강·점수(HubSpot) → 예약 링크(Calendly) → SMS 확인·리마인더(Twilio) → 통화 전 브리프 → 통화 후 음성 메모로 견적 초안 → Slack 승인 → Stripe 계약금 링크
+  - Learning loop(매주 일요일): 계약금이 어느 게시물에서 왔는지 추적 → Looker Studio 리포트 → 다음 주 주제 선정에 반영, 컨트롤 파일 수정 제안(승인 필요)
+- 오너가 조종하는 방법: 평범한 텍스트 파일 3개(voice.md = 말투, offer.md = 상품·가격 범위·리드 점수 규칙, rules.md = 승인 대상·한도). 설정 대시보드 없음
+- 오너가 손대는 곳은 거래당 3번: 콘텐츠 승인, 통화, 견적 승인
+- 출발점: 문서가 "ReStructure AI 릴"(다른 회사의 인스타그램 릴 영상 "The One-Person Sales & Marketing Team")의 3루프 패턴을 "안전하게 돌게" 옮겼다고 직접 밝힘
+- 용어 설명
+  - Claude Code: Anthropic의 코딩·에이전트 도구. 여기선 서버에서 `claude -p`(헤드리스)로 실행해 에이전트를 돌림
+  - MCP: AI가 외부 툴(HubSpot, Stripe 등)을 쓰게 하는 연결 규격
+  - SDR: 리드에 먼저 연락해 미팅을 잡는 영업 담당
+  - Speed to lead: 리드가 들어온 뒤 첫 응답까지 걸린 시간
+  - A2P 10DLC: 미국에서 기업이 SMS를 보내려면 해야 하는 번호 등록
+
+#### 누구를 위한 것인지
+- 1차: 고가 서비스를 통화로 파는 오너 운영 사업자(1~3명), 거래 단가 약 US$1,000~20,000
+- 페르소나: Maya(1인 B2B 컨설턴트, US$5,000~20,000), Dan(3인 리모델링 업체, US$3,000~40,000), Aisha(1~2인 온라인 코칭, US$1,000~5,000)
+- v1 대상 아님: 대량 이커머스, 영업 부서가 있는 팀, 모든 메시지를 사전 승인받아야 하는 규제 업종
+- 시장: 미국 먼저 또는 말레이시아·싱가포르 포함(미정). offer.md 예시는 US, MY, SG, GB, AU, CA 외 국가에 감점
+- **내부용인지 판매용인지 미정**: Concept 문서 Open questions에 "Is SoloPilot an internal system first, or a product sold to other solo operators?"가 그대로 남아 있음. 다음 단계도 "첫 번째 사업의 컨트롤 파일 채우기"라서 한 사업자(아마 내부 또는 대표님 본인 사업)용 시스템으로 읽힘
+- 코드도 1인 1설치 구조(Slack 오너 1명, 컨트롤 파일 1벌). 여러 고객을 받는 멀티테넌트 SaaS 구조 아님(문서도 멀티 오퍼레이터는 v2라고 함)
+
+#### 핵심 특징
+- 에이전트 56개, 하나에 일 하나: Control 6, Marketing Research 6, Create 10, Distribute 8, Sales 16, Learning 10
+- 사람 승인 게이트: 콘텐츠 묶음, 모든 견적·할인, 템플릿 밖 DM·SMS, 컨트롤 파일 수정은 Slack 승인. 환불·취소·계약 변경, 불만 응대는 자동화 안 함
+- 5분 안 리드 응답(목표), 24시간
+- 돈에서 배우기: 좋아요가 아니라 계약금 기준으로 주제 순위
+- 비용 상한: 마케팅·러닝 작업은 하루 모델 비용 상한(기본 US$10)에서 멈추고 영업 응답은 계속
+- 전체 정지: Slack `/solopilot pause`
+- 모든 결과물이 실행 기록, 에이전트, 컨트롤 파일 버전(Git)으로 추적됨
+
+#### 주요 기능
+- Slack 승인 카드 5종: 콘텐츠 묶음(매일 08:00, 게시물 최대 6개 + 짧은 영상 1개, Approve all/Edit/Reject), 견적(통화 후 30분 안, Send/Edit/Hold), 핫 리드(점수 85 이상, Call now/Let agent book), 컨트롤 파일 수정 제안(월요일, diff + 근거, Accept/Reject), 일일 요약(18:00, Pause all/Open log). 미응답 시 2시간·6시간 후 재알림
+- 리드 점수와 라우팅: offer.md 규칙으로 0~100점, 85 이상 핫 리드 알림, 60 이상 예약 링크, 30~59 육성, 30 미만 기록만
+- 견적 가드: 견적 가격이 offer.md 범위 밖이거나 최대 할인율 초과면 거부, 계약금은 코드가 퍼센트로 계산(모델이 정하지 않음)
+- SMS 가드: 동의 필수, STOP 수신거부, 받는 사람 시간대 기준 조용한 시간(21:00~08:00), 하루 상한
+- 클릭 추적과 첫 접점 귀속(v2): 게시물마다 짧은 링크, 클릭 → 폼·예약·통화 → 계약금까지 연결
+- 통화 메모(v2): 통화 전 브리프 스레드에 오너가 음성 메모를 남기면 전사해서 HubSpot 딜에 저장
+- 숏폼 영상 렌더(Remotion): 장면 JSON → 1080x1920 MP4
+- 런칭 릴 계획: 75초, "Comment PILOT" CTA를 SoloPilot 자신이 DM으로 처리
+- 롤아웃 Phase 1~4(8주: 기반 → 영업 → 마케팅 → 러닝)는 **일정 단계**이지 제품 모듈 아님
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음 (SoloPilot 자체 판매 가격·요금제 없음. 문서·덱·코드 v1·v2 모두 확인. 문서의 금액은 운영 비용 추정, 대안·툴 가격, 예시 고객의 상품 가격뿐)
+  - 참고가만 (판매 가격 아님)
+    - 월 운영 비용 추정(툴 + 모델 사용량, 오퍼레이터 1명): Lean 약 US$389(덱 $390), Standard 약 US$754(덱 $750), Scale 약 US$1,669(덱 $1,670). 모델·SMS·영상·호스팅 줄은 추정, 결제 수수료 별도. Phase 1 예산 요청 "월 약 $390 + 2주 셋업"
+    - 비교 대안: 마케터 + SDR 채용 기본급 월 약 US$10,800(BLS·Payscale), 소상공인 소셜 에이전시 월 US$500~2,000, GoHighLevel Starter 월 US$97 + 사용료
+    - 툴 정가: HubSpot Starter 좌석당 $20, Metricool Advanced $53, ManyChat Pro $39, CallRail $45, Calendly Standard $12, Semrush Pro $139.95, SparkToro $50~150, Twilio 세그먼트당 약 $0.0083, HubSpot Pro 온보딩 $1,500 등
+    - 코드 control/offer.md 예시: 오너가 파는 상품 가격 범위 USD 3,000~15,000, 계약금 30%, 최대 할인 10% (SoloPilot 고객의 고객에게 받는 가격, 템플릿 값)
+    - 비용 상한 기본값 하루 US$10(rules.md, .env.example `DAILY_SPEND_CAP_USD=10`), 목표 "예약 1건당 모델+툴 비용 US$25 미만"
+- 소구 숫자
+  - "평균 B2B 리드 응답 42시간"(Qualified, HBR 인용), "5분 안 응답 시 30분 대비 21배 더 잘 성사"(MIT/InsideSales via Guideflow), "114개 B2B 회사 중 5분 안 응답 1% 미만"(Workato), 소기업 평균 48분(Chili Piper): 전부 외부 자료 인용
+  - "채용 대비 약 1/14 비용"(US$750 vs US$10,800 기본급만 비교, 세금·복리후생·툴 제외라고 문서가 명시)
+  - 목표치(실측 아님): 리드 응답 중앙값 5분 미만, 예약 통화 노쇼 없이 참석 80% 이상, 수정 1번 이하로 승인되는 콘텐츠 6주차 80% 이상, 주 10~15개 게시, 오너 주 3~5시간(추정)
+
+#### 규정/컴플라이언스 주장
+- 인증(ISO, SOC 2 등) 주장 없음
+- SMS: 미국 A2P 10DLC 등록, 번호를 준 리드에게만, STOP 즉시 처리. 코드에 동의 플래그, 수신거부 목록, 조용한 시간(받는 사람 시간대), 일일 상한 구현
+- DM·게시: 플랫폼 자동화 규칙 준수, ManyChat이 Meta 메시지 시간창 제한 처리, Metricool·ManyChat 공식 API만 사용
+- 개인정보: 최소 수집, 24개월 보관 규칙, 처리자 목록을 담은 개인정보 고지 게시(문서상 할 일, 코드·문서에 실제 고지문 없음). 클릭 IP는 솔트 해시로만 저장
+- AI 공시·광고 문구: rules.md에 금지 주장(수익 보장, 가짜 희소성) 목록, Compliance Checker 에이전트가 검사. voice.md "승인된 실적만 인용"
+- 결제: Stripe 제한 키(Prices·Payment Links 쓰기, Checkout Sessions 읽기), 환불은 오너만
+- 라이선스 주의: Remotion은 "직원 3명 이하 회사 무료" 조건. 여러 고객에게 파는 제품이 되거나 Formee 규모에서 쓰면 회사 라이선스가 필요할 수 있음(문서·README가 무료 조건만 언급)
+- 출처: 다른 회사(ReStructure AI)의 릴 구성을 그대로 옮긴다고 문서가 명시하고, 런칭 릴도 "source reel's format을 미러링"한다고 함. 표현 방식 차용이라 법적 문제는 아닐 수 있으나 공개 홍보 시 확인 필요
+
+#### 코드 실제 상태
+- 스택: Node.js + TypeScript(tsx), PostgreSQL(작업 큐, 승인, 실행 기록, 발송 기록, 수신거부, 웨어하우스 테이블과 Learning 뷰), Slack Bolt 앱, 자체 MCP 서버(stdio, 도구 30개), Remotion(React) 영상 렌더, Docker Compose, Fly.io 설정(web, worker, slack, scheduler 4개 프로세스), GitHub Actions CI + 배포 작업
+- 에이전트: `.claude/agents/`에 Markdown 56개 실제로 있음(개수 문서와 일치). 모델 지정 haiku 28, sonnet 27, opus 1. 각 파일에 허용 도구 목록과 "컨트롤 파일 3개 먼저 읽기" 지시. 에이전트의 실제 판단·글쓰기는 전부 Claude 모델 프롬프트
+- 실행 방식: 웹훅·크론 → Postgres 큐 → worker가 `claude -p`(헤드리스 Claude Code)를 띄워 에이전트 하나에 일을 넘김. 영업 작업 우선, 일시정지·비용 상한 적용, 3번 재시도 후 dead-letter
+- 테스트 개수: v2 README "npm test runs **41 tests**. The 13 database integration tests need TEST_DATABASE_URL". 직접 세어 보니 core.test.ts 12 + v02.test.ts 16 + db.test.ts 13 = **41개 정확히 일치**. db 13개는 Postgres 없으면 skip. `.each`류 확장 없음. v1 README "12 unit tests"도 core.test.ts 12개와 일치. 실행은 안 함(규칙)이라 통과 여부는 README 주장만 있음
+- 실제 로직(테스트 있음): 컨트롤 파일 파싱(pricing, scoring, limits 블록), 리드 점수 계산, 견적 범위·할인 검사, 계약금 계산, 템플릿 검사, 웹훅 서명 검증(Calendly HMAC + 재전송 방지, Stripe, Twilio, 공유 토큰), 작업 큐 멱등성과 우선순위, 추적 링크(허용 호스트만 리다이렉트), 첫 접점 귀속, 통화 메모 저장, 시간대 계산
+- **외부 연동은 실제로 호출된 적 없음.** README "Not tested: live calls to vendor APIs (HubSpot, Stripe, Slack, Twilio, transcription, Calendly, CallRail, ManyChat, Metricool, Higgsfield, Semrush) or a real Claude Code run". 즉 56개 에이전트가 실제로 한 번도 돌아 본 근거 없음
+- Google Trends, SparkToro 도구는 stub("not configured" 안내만 돌려줌)
+- HubSpot·Metricool 공식 MCP 서버 주소, ManyChat·CallRail·Higgsfield·Semrush API 필드는 "go-live 전 확인 필요" 목록으로 남아 있음
+- 컨트롤 파일은 `<Offer name>` 같은 빈칸 템플릿, learning/latest.md는 "(none yet)". 실제 사업자 데이터 0
+- 배포: fly.toml과 CI 배포 작업은 있으나 배포한 기록 없음. 실고객 0
+- 판정: **코드 일부 동작** (테스트 41개, 개수 정확. 큐·가드레일·웹훅·귀속 같은 배관은 실제 로직. 그러나 에이전트 실행, 외부 툴 연동, 실제 사업 데이터, 배포는 검증 0)
+
+#### 디자인 시각 자료
+- 로고 시안 5장 (`Others_261204/SoloPilot/Logo/`, 전부 직접 열어 봄). 5장의 방향이 서로 완전히 다름(통일된 브랜드 없음)
+  - `SoloPilot-Logo-1-Wordmark-Flight.png` (1836x520): 남색 굵은 "SoloPilot" 글자, 마지막 t에서 파란 종이비행기 화살표가 오른쪽 위로 날아감
+  - `SoloPilot-Logo-2-Geometric-Icon.png` (1939x600): 청록 → 보라 그라데이션 사각형에 V자(접힌 봉투 또는 체크 모양) 심볼 + 검정 "SoloPilot"
+  - `SoloPilot-Logo-3-Bold-Lockup.png` (2338x574): 각진 굵은 대문자 "SOLO"(검정) + "PILOT"(주황), 아래 주황 밑줄
+  - `SoloPilot-Logo-4-Abstract-Symbol.png` (1233x1530): 보라 → 파랑 그라데이션 원 고리, 안쪽에 호(arc)와 점(궤도 또는 레이더 느낌), 아래 회색 얇은 "SoloPilot"
+  - `SoloPilot-Logo-5-Light-Dark.png` (2560x1440): 나침반 별(4방향 침 + 대각 바늘) 심볼 + "SoloPilot", 왼쪽 흰 배경 남색 버전과 오른쪽 남색 배경 흰 버전을 나란히
+  - 전부 AI 생성 이미지로 보이는 래스터 PNG(벡터 없음)
+- 문서 안 그림 2장 (docx 원본을 풀어서 확인, 추출본: scratchpad `media-extract/SoloPilot/`)
+  - Concept Design `image1.png`: "The owner touches each deal three times; agents do the rest" 3줄 스윔레인(Lead / SoloPilot agents / Owner), 11단계, "Reply, score under 5 min"만 파란 강조. 회색 톤의 깔끔한 다이어그램
+  - System Architecture `image1.png`: "Claude Code runs three loops; you approve in Slack" 층 구조도(Operator, Control files → Orchestrator(파란 강조) → Marketing/Sales/Learning loop 3칸 → Tool layer → Data)
+  - Stakeholder Deck pptx: 이미지 파일 없음(텍스트·도형·표로만 구성)
+- 프론트엔드 코드 (실행하면 볼 수 있는 화면, 빌드·실행 안 함)
+  - 웹 화면·대시보드 **없음**(문서 원칙 "No dashboard of settings"). 사용자 화면은 Slack 승인 카드뿐
+  - `render/` Remotion 프로젝트(React tsx): 화면 = 1080x1920 세로 숏폼 영상 컴포지션 `ShortVideo` 1개. 장면마다 큰 굵은 글자(Inter/Arial 700, 76px) + 주황 밑줄 막대가 스프링으로 올라옴, 배경은 미색 #F7F6F2와 남색 #14213D를 번갈아, 이미지가 있으면 35% 투명도로 천천히 확대. 색 상수 NAVY #14213D, PAPER #F7F6F2, ORANGE #E8833A. 샘플 대본(sample-props.json)은 "This deposit came in at 23:40. I was asleep." 등 4장면
+  - `src/slack/cards.ts`: Slack Block Kit 승인 카드 레이아웃(헤더 이모지 + 제목, 미리보기, "Requested by", Approve/Edit/Reject 버튼). Slack 안에서 보이는 화면
+  - 디자인 시스템·컴포넌트 라이브러리·CSS 없음
+- 스크린샷, 목업, Figma 링크, 영상 파일: 없음 (런칭 릴은 대본만)
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 문서 "Next steps: Build Phase 1 from the System Architecture document"(Phase 1 = 기반만) vs 코드 0.2.0은 4개 루프 전부의 코드와 호스팅까지 이미 있음. 문서가 코드보다 뒤처짐
+- 덱 6번 "Five layers" vs Architecture "six layers stacked on one orchestrator". 사소함
+- Architecture 그림 "BigQuery or Sheets warehouse" vs 코드는 Postgres 안 웨어하우스 테이블·뷰
+- Benchmarking "SoloPilot ≈ US$750 ... the only option ... with sub-5-minute lead response around the clock": 5분은 목표이고 실측 0. "only option"은 비교한 4개 안에서의 비교
+- "오너 주 3~5시간"은 문서 스스로 "by our estimate". 실측 0
+- 운영비 Lean/Standard/Scale이 문서마다 반올림 다름($389 vs $390 등). 사소함
+- "56 agents"는 파일 개수로는 사실이지만, 실제로 돌려 본 적 없는 프롬프트 파일. 일부 에이전트가 쓰는 도구(Trends, SparkToro)는 stub
+- 판매 제품처럼 쓴 문서(경쟁 비교, 런칭 릴, "Comment PILOT")와 "내부 시스템인지 판매 제품인지 미정"이라는 열린 질문이 같은 문서 안에 공존
+- 런칭 릴의 "This deposit came in while I was asleep", "Three minutes later they're booked"는 연출 대본. 실제 사례 아님(문서도 Stripe test mode와 가짜 연락처로 촬영한다고 명시)
+
+#### 업종
+- 업종 횡단(1인·소규모 서비스업: 컨설팅, 코칭, 리모델링·시공 등 고가 서비스 판매자). 특정 산업 전용 아님
+- 허브 산업 제안: **Sales and Marketing** (Pulse, BlueGen과 같은 곳). slug 제안 `solopilot`. **새로 추가 필요**
+- 단, 내부용으로 결정되면 허브에 올리지 않는 것이 맞음
+
+#### 겹침
+- **Pulse (우리 제품, Sales and Marketing)**: Marketing loop(주제 조사, 글·이미지·숏폼 영상 생성, 예약 게시)가 Pulse의 핵심(브랜드 맞춤 SNS 콘텐츠 생성·게시)과 직접 겹침. SoloPilot은 그 위에 영업·결제·귀속까지 붙인 구조. 같은 산업에 나란히 두면 "콘텐츠 만들고 게시"가 두 번 나옴. Pulse는 실제 운영 중, SoloPilot은 미검증이라 무게가 다름
+- **BlueGen (기존, Sales and Marketing)**: 리드 정리·점수·사람 승인 후 발송이 SoloPilot Sales loop(점수, 라우팅, 승인된 템플릿만 발송)와 겹침. 둘 다 "사람 승인 게이트"를 핵심으로 내세움. 차이: BlueGen은 구매·CRM 명단을 고객사별로 나누는 리드 운영팀용, SoloPilot은 인바운드 리드에 바로 응답하는 1인 사업자용
+- **Crew OS (기존)**: "AI 에이전트 팀이 반복 업무를 하고 사람은 예외만 승인"이라는 개념이 거의 같음(역할 에이전트, 승인 게이트, 킬 스위치, 비용 상한, 감사 추적). 차이: Crew OS는 백오피스 전반 + 오픈웨이트 자체 서버, SoloPilot은 영업·마케팅 전용 + Claude(상용 API). 같은 회사 안에서 "AI 팀" 제품이 두 개가 됨
+- **Reception 24:7 (새 폴더, Project Concierge)**: 첫 부분만 확인한 범위에서 Calling·Communication·**Lead Generation** 에이전트 3개로 모든 채널을 받고 리드를 육성하는 AI 프런트 데스크. SoloPilot의 리드 응답·예약·육성과 겹침
+- **ClinicOS (새 폴더, 같은 담당)**: 5분 안 응답·SMS 확인·예약 흐름이 비슷하나 대상(병원 환자 예약)이 달라 실질 겹침은 작음
+- **"~Pulse" CRM 새 폴더들(CRM_BuildPulse, CRM_CarePulse, CRM_EduPulse, CRM_EstatePulse, CRM_Hospitalitypulse 2, CRM_RetailPulse, CRM_kinderpulse, Hospitalitypulse)**: 폴더 이름(CRM)과 일부 문서 제목(Growth Engine, Growth AI, Growth Social 등)상 업종별 CRM + 마케팅·리드 기능일 가능성이 있어 SoloPilot과 겹칠 수 있음(확인 안 함). 또 "~Pulse" 이름은 우리 팀 제품 Pulse(AI 소셜미디어)와 이름이 겹쳐, 같은 Sales and Marketing 산업에 SoloPilot·Pulse·~Pulse가 섞이면 혼동이 커짐
+- Iceman, Picker: 이름상 겹치지 않음(확인 안 함)
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: SoloPilot
+- short-name chip: SoloPilot
+- summary: A sales and marketing team for one-person businesses.
+- desc: SoloPilot prepares your posts, replies to new leads within minutes, books calls and drafts quotes. You approve every post, quote and price in Slack before anything goes out.
+- highlights
+  - [Replies while you work, "New calls, messages and form leads get a reply and a booking link within minutes.", send]
+  - [You approve what goes out, "Posts, quotes and discounts wait for one tap from you in Slack.", shield-check]
+  - [Learns what sells, "Each week it shows which posts led to paid deposits and plans more of those.", chart-line (아이콘 확인 필요)]
+
+##### Tool page
+- hero desc: Solo service businesses lose deals in two places: marketing stops when client work gets busy, and new leads wait hours for a reply. SoloPilot keeps both going. It plans and prepares your content, answers every lead quickly, books the call and drafts the quote, and asks you before anything goes out.
+- journey: 3단계 루프 (Marketing → Sales → Learning)
+  1. Prepare content · "Topics, posts and short videos are drafted in your voice each morning."
+  2. Approve in one tap · "You review the day's batch in Slack and approve, edit or reject."
+  3. Reply to every lead · "Calls, messages and forms get a reply and a booking link within minutes."
+  4. Quote after the call · "Your voice note becomes a quote inside your price range, ready for your approval."
+  5. Learn from deposits · "Each week, paid deposits are traced back to the posts that started them."
+- features
+  1. Content, prepared daily · "Research, posts and short videos drafted in your voice, scheduled once you approve." · Written to your own voice file · Checked against your rules · Up to 3 posts a day per channel · 시각: Slack 콘텐츠 묶음 카드(게시물 3개 미리보기 + Approve all)
+  2. Every lead answered fast · "New leads are scored and sent a booking link, with SMS confirmations and reminders." · Hot leads sent to you straight away · Quiet hours respected · STOP honoured at once · 시각: 리드 타임라인(Call → Scored 82 → Booked → SMS)
+  3. Quotes inside your prices · "Quotes are drafted from your notes and checked against your price range." · Discounts capped by your rules · Deposit worked out automatically · Sent only after you tap Send · 시각: 견적 카드 + "Within range" 칩
+  4. See what earns money · "A weekly report links paid deposits to the posts and channels behind them." · Revenue by topic and channel · Suggested changes, never applied without you · 시각: 주제별 막대 + 제안 diff 카드
+- ai cards
+  - [search, "Finds topics", "Spots what your buyers are searching for."]
+  - [pen-line, "Drafts posts", "Writes in the voice you set in plain English."]
+  - [send, "Replies to leads", "Answers new leads and books the call."]
+  - [file-text, "Drafts quotes", "Turns your call notes into a quote for approval."]
+- audience cards
+  - [Consultants, "Steady content and fast replies, even in delivery weeks.", 사진: 노트북으로 일하는 1인 컨설턴트]
+  - [Trades owners, "Missed calls captured and quotes sent the same day.", 사진: 현장에서 휴대폰을 보는 시공 업체 오너]
+  - [Coaches, "DMs sorted and a clear view of which posts sell.", 사진: 온라인 코치]
+- FAQ
+  - Q: Does SoloPilot post or send anything on its own? A: Only the message templates you approve in advance. Every content batch, quote and discount waits for your approval in Slack.
+  - Q: How do I tell it how to work? A: Through three short text files: your voice, your offer and price range, and your rules. Change them in plain English.
+  - Q: Can it change my prices? A: No. Quotes must stay inside the range you set, and refunds and contract changes are never automated.
+  - Q: Can I stop it? A: Yes. One Slack command pauses all marketing and outbound work at once.
+- 빼야 할 주장: "56 AI agents"를 성과처럼 내세우는 것(실행 검증 0), "replies in under 5 minutes, 24/7"을 확정 성능처럼(목표치), "1/14 of the cost of hiring"(기본급만 비교한 추정), "3 to 5 hours a week"(추정), 21배·42시간 같은 외부 통계를 우리 결과처럼, "This deposit came in while I was asleep" 같은 연출 사례, 특정 툴(HubSpot, Stripe, CallRail 등)과 연결된 것처럼 보이는 표기(실제 호출 0), 월 US$750을 판매 가격처럼 보이게 하는 것(운영비 추정), "Claude Code" 이름을 제품 카피에 넣는 것(타사 상표)
+- 필요 아이콘: send, shield-check, search, file-text, pen-line, chart-line. icons.js에 send·shield-check는 있음, 나머지는 확인 후 Lucide에서 추가
+
+#### CEO에게 확인할 것
+- 내부 시스템인지 판매 제품인지 (문서의 열린 질문). 내부용이면 허브에 올리지 않음
+- 판매한다면 가격 구조: 문서에는 운영비(월 약 $390~1,670)만 있고 판매가 없음. 고객이 툴 계정(HubSpot, Stripe 등)을 직접 여는 설치형인지, Formee가 운영해 주는 서비스인지
+- Pulse와의 관계: Marketing loop가 Pulse 기능과 겹침. Pulse를 콘텐츠 엔진으로 쓸지, 별개로 둘지
+- Crew OS와의 관계: "AI 팀" 제품이 두 개(오픈웨이트 vs Claude). 하나로 정리할지
+- 런칭 시장(미국만 vs 말레이시아·싱가포르)과 첫 채널(LinkedIn, Instagram)
+- ReStructure AI 릴 구성을 그대로 따른 런칭 릴을 공개해도 되는지
+
+#### 가장 큰 리스크
+- 판매용인지 내부용인지 정해지지 않은 1인 1설치 시스템을 허브에 완성 SaaS처럼 올릴 위험. 코드 배관과 가드레일은 꼼꼼하지만 56개 에이전트와 외부 툴 연동은 한 번도 실제로 돌아간 적이 없고, 핵심 마케팅 기능은 실제 운영 중인 우리 Pulse와 겹치며, "AI 팀" 개념은 Crew OS와 겹쳐 같은 회사 안에서 제품 메시지가 서로 부딪힘.
+
 ## 3. 사이트 구성 제안 (제품 전체)
 
 ### 3-1. 산업별 묶음 제안
@@ -2827,6 +5157,21 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 | Real Estate | plotara | 유지, 설명 전면 교체 |
 | Sales and Marketing | bluegen, pulse | 유지, BlueGen 설명 교체. Pulse는 우리 제품이라 외부 링크 + 자체 가격 유지 (2-16) |
 | HR | hr-module, crew-os | HR Module은 유지 (실제로는 SCEI 사내 HR 포털 재구축 빌드, 2-12). **Crew OS는 업종 횡단 제품** (HR Manager는 22개 역할 중 하나)이라 HR과 HR bundle에 둘지, Operations 같은 별도 자리로 옮길지 확인 (2-13). 참고: Watchdog의 HR 감독, Childcare 노동권 매뉴얼이 HR과 연결될 수 있음 |
+
+12/05 추가 (새 13개 폴더, 전부 허브에 없음)
+
+| 산업 | 새 제품 | 제안 |
+|---|---|---|
+| Health | CarePulse, ClinicOS | CarePulse(병원·요양 CRM), ClinicOS(클리닉 AI 접수)를 Health에 추가. AI Human Rights Stack과 합쳐 3개. ClinicOS와 Reception 24/7은 정체가 거의 같아 하나만 올리거나 역할을 나눠야 함 |
+| Education | EduPulse CRM | 학생모집 CRM. 허브 SMS와 문의·입학·수납 업무가 겹쳐 경계 결정 필요 |
+| Childcare | KinderPulse CRM | Childcare의 첫 소프트웨어 툴 (지금은 로봇 1개뿐) |
+| Real Estate | EstatePulse | Plotara(사는 사람 쪽) 옆에 중개사무소 쪽 CRM으로 |
+| Sales and Marketing | Reception 24/7, SoloPilot | Reception 24/7은 업종 횡단 AI 프런트 데스크(Health cross-link). SoloPilot은 내부용으로 결정되면 제외 |
+| Retail (새 산업, 이름 CEO 확인) | RetailPulse, Picker | RetailPulse(리테일 브랜드 CRM). Picker는 B2B 툴이 아니라 소비자 마켓플레이스라 새 산업 또는 Pulse처럼 외부 링크형 |
+| Hospitality (새 산업) | HospitalityPulse | 맞는 산업이 없음. 대안은 Sales and Marketing |
+| Construction (새 산업) | BuildPulse, Iceman | BuildPulse(건설사 CRM), Iceman(도로공사 현장 휴머노이드). Iceman을 임시로 Security에 두면 Aegis와 구분 문구 필요 |
+
+- 묶는 방식 결정 필요: "~Pulse" CRM 7개를 업종별로 흩을지, 업종 횡단 "AI CRM" 묶음 하나로 보여줄지. 새 산업을 셋(Retail, Hospitality, Construction) 만들면 허브 산업이 8개에서 11개가 됨
 
 ### 3-2. 겹치거나 중복되는 제품
 
@@ -2847,6 +5192,20 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - **휴머노이드 로봇 3형제 (Childcare, Aegis, Sportsman):** 같은 업체 후보(Unitree 등), 같은 "아이·사람 근처 안전" 문제, 셋 다 실제 로봇 0대. 사이트에서 로봇 사진, 업체명, 성능 숫자는 셋 다 빼고 같은 원칙("people stay in charge")으로 쓰기
 - **카메라 AI 공통:** Human Rights Stack(현장 블러), BigBrother, Aegis, Sportsman 모두 카메라 영상 AI. "얼굴 인식 안 함", "영상은 현장에 남음" 같은 약속을 제품마다 다르게 쓰지 않도록 정리
 - **SCEI:** LMS, SMS의 실제 대상이고 Watchdog 첫 파일럿, Aegis 시험 감독, Lumina 파일럿 학교로 반복 등장. 사이트에 SCEI 이름을 쓸지 한 번에 정하기
+
+12/05 추가 (새 13개 폴더)
+- **"~Pulse" CRM 7개 vs 우리 Pulse:** BuildPulse, CarePulse, EduPulse, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse 모두 이름이 우리 팀 실제 운영 제품 Pulse(AI 소셜미디어)와 겹치고, 7개 모두 소셜 콘텐츠 생성·예약 게시 모듈이 있어 기능도 겹침. 가장 큰 공통 문제
+  - 같은 시리즈 근거: HospitalityPulse 코드 `hookset.py`가 Retail·Estate·Edu·Kinder·Care·Build Pulse 기본값을 함께 정의, RetailPulse 코드가 스스로 "Pulse family", BuildPulse 안에 EstatePulse·EduPulse·CarePulse 업종 팩이 들어 있음
+  - 결정 필요: Pulse 패밀리 브랜드로 공식화할지, 이름을 바꿀지, 소셜 기능은 Pulse 연동으로 대체할지
+- **EduPulse 정본:** `CRM_EduPulse` 폴더 앱과 BuildPulse 안 `app/verticals/education.py` "EduPulse pack"이 따로 있음
+- **EduPulse vs SMS:** 문의·입학·수납 앞단 업무가 크게 겹침
+- **EstatePulse vs Plotara:** 같은 Real Estate, 반대 쪽 사용자(중개사무소 vs 구매자). 시세 추정, 투자자 지표, 매물 데이터가 겹치고 둘 다 중개사무소에 팔려 함
+- **KinderPulse vs Childcare Support Robot:** 같은 어린이집 고객. 소프트웨어 vs 로봇 서비스라 별도 유지 가능. 아동 사진·개인정보 문구는 Lumina, Childcare Robot과 맞출 것
+- **ClinicOS vs Reception 24/7 vs Crew OS Receptionist:** 셋 다 "24시간 AI 접수". ClinicOS = 의료 전용 + 사람 콘솔, Reception 24/7(코드명 Project Concierge) = 업종 횡단 + "사람에게 안 넘김", Crew OS = "예외는 사람에게". 한 사이트에 두면 메시지가 충돌. CarePulse(병원 CRM)도 같은 Health
+- **Iceman vs Aegis:** Iceman은 Aegis 코드(`aegis_common`)를 옮겨 만든 형제 프로젝트. Aegis = 경비·시험 감독, Iceman = 도로공사 현장 노동. 둘 다 마블 영웅 이름이라 상표 문제도 같음. 예전 허브 시안의 Iceman 장면(냉동창고 온도 감시)은 틀린 추측
+- **SoloPilot vs Crew OS, Pulse, BlueGen:** "AI 에이전트 팀 + 사람 승인"은 Crew OS와, Marketing loop는 Pulse와, Sales loop는 BlueGen과 겹침
+- **AI 디지털 직원 개념:** RetailPulse·HospitalityPulse의 디지털 직원, Reception 24/7의 AI 3개, SoloPilot 에이전트 56개가 Crew OS와 같은 이야기. 허브에서 "AI team" 표현을 어느 제품의 것으로 쓸지 정리
+- **Picker:** 기존 제품과 직접 겹침 없음. 유일한 소비자 마켓플레이스라 허브 B2B 툴과 성격이 다름
 
 ### 3-3. data.js 수정 목록 (제안만, 아직 수정 안 함)
 
@@ -2880,6 +5239,21 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - `grading`: "checked twice" → "drafted twice and compared", "checked by teachers" → "checked by markers" (고등교육용), `hub.js`의 "Mark faster and more consistently"는 근거 없어 삭제. `NOTIFY = ['grading']`(이 툴에만 Get notified) 유지 여부 확인
 - `PULSE_URL`: 지금 디자인 프로토타입 랜딩으로 연결됨. 출시 전 실제 서비스 주소(ai.formeeholdings.com)로 바꿀지 확인
 
+12/05 추가 (새 13개 폴더, 전부 새 항목. 이름은 대부분 working name이라 CEO 확인 후)
+- `buildpulse` (Construction, 새 산업 · 대안 Real Estate): "An AI-first CRM for builders, trades and engineering firms."
+- `carepulse` (Health): "A CRM for health and aged care, from first enquiry to follow-up."
+- `edupulse` (Education): "A student recruitment CRM with an AI team you supervise."
+- `estatepulse` (Real Estate): "A CRM for Australian real estate agencies, with compliance checks on every message."
+- `hospitalitypulse` (Hospitality, 새 산업 · 대안 Sales and Marketing): "One guest record for hotels, restaurants and venues, with AI that answers and books."
+- `retailpulse` (Retail, 새 산업 · 대안 Sales and Marketing): "An AI-first CRM for retail brands, online and in store."
+- `kinderpulse` (Childcare): "Enquiries, enrolments, billing and safety for childcare centres in one place."
+- `clinicos` (Health): "An AI front desk for clinics that never closes."
+- `iceman` (Construction, 새 산업 · 임시 Security): "A work-zone robot that switches between road-work roles."
+- `picker` (Retail, 새 산업 또는 외부 링크): "One cart for groceries, meals and everyday goods, ordered by text, photo, handwriting or voice."
+- `reception-24-7` (Sales and Marketing, Health cross-link): "An AI front desk that answers every call and message, day and night."
+- `solopilot` (Sales and Marketing, 내부용이면 제외): "A sales and marketing team for one-person businesses."
+- 가격: 폴더에 가격이 있는 ClinicOS, Reception 24/7, Picker도 전부 제안가·임시값. 나머지 9개는 금액 없음. CEO 결정 전까지 `pricing: "contact"` 권장 (3-4)
+
 ### 3-4. 가격
 
 - 폴더 안 가격 정보 한눈에 보기 (12/04, 17개 폴더 전체를 문서·PDF·pptx·코드 zip 안까지 검색)
@@ -2903,6 +5277,18 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 | Course Design (Course guide) | 없음 | 대학 학비 샘플만 |
 | Marking & Grading (LMS Build 안) | 없음 | |
 | Pulse (우리 제품) | 있음 | 실제 사이트 $49 / $129 / $299 /월, 연간 15% 할인 |
+| BuildPulse (CRM_BuildPulse) | 없음 | 요금제 이름 4개(starter/growth/pro/enterprise)만, 금액은 "placeholders". AI 토큰 단가 가정·회사별 AI 비용 상한 A$200/월은 운영 비용 설정 |
+| CarePulse (CRM_CarePulse) | 없음 | 샌드박스 진료비표(A$180~3,900, illustrative), 광고 예약당 비용 사전값(A$60~600), 테스트 데이터 $199, 요양 MPIR 7.61% placeholder만 |
+| EduPulse CRM (CRM_EduPulse) | 없음 | 플랜 이름(Starter/Growth/Enterprise)과 크레딧 단가만, 금액 없음. 참고가: 경쟁사 Slate 약 US$30,000/년, 샘플 학비 A$14,000~40,000 |
+| EstatePulse (CRM_EstatePulse) | 없음 | 코드 zip 6개 전체 검색. 요금제·Stripe·좌석 가격 없음. 우편 1통 1.6, 광고 시뮬레이션 리드당 비용 등 참고가만 |
+| HospitalityPulse (Hospitalitypulse, CRM_Hospitalitypulse 2) | 없음 | 요금제 이름만(catalogue.py PLANS: starter/growth/scale/enterprise, 금액 없음). AI 비용 단가·브랜드당 월 AI 예산 US$200, 샘플 객실가 MYR 520/890은 참고가만 |
+| RetailPulse (CRM_RetailPulse) | 없음 | 요금제 이름만(Starter/Growth/Scale/Enterprise, registry.py의 모듈 포함 범위, 금액 없음). Azure AI 토큰 단가·AI 월 예산 US$500 기본값만(참고가) |
+| KinderPulse CRM (CRM_kinderpulse) | 없음 | 요금제 이름만(Starter, Growth, Group). 학부모 보육료 예시 $140~150/일, 늦은 픽업 $15/15분 등 참고가만 |
+| ClinicOS | 있음 (제안가, hypotheses) | Reception US$499/지점/월(AI 1,500분 포함), Practice +US$149/의사/월, Growth US$199/지점/월, Network 맞춤, 추가 분당 약 US$0.12 (Concept Design 7장, 덱 14번). 코드에 요금제 없음. 경쟁사 가격(healow Genie US$199 등)은 참고가만 |
+| Iceman (Iceman) | 없음 | 가격 모델 6가지만 결정(톤당, 건당 대응, 월 구독, 로봇-시간, 차로 폐쇄 교대당, 가동률 보장 리스), 요금표는 placeholder. 참고가만: 테스트 MYR 요금표, 시나리오 예시(MYR 목표 20,000), 휴머노이드 공개가(Unitree G1 US$21.6k 등) |
+| Picker (Picker) | 있음 (임시값, 거래 수수료형) | business.yaml: 고객 서비스 수수료 6%, 최소 3.00(통화 단위 그대로), 도매업체 수수료 0~40%(기본 0), 전부 TODO-CONFIRM. 구독 가격 없음. 경쟁사 IKEA USD 52/69는 참고가만 |
+| Reception 24/7 (Reception 24:7) | 있음 (제안가) | Starter US$39 / Growth US$129 / Pro US$299 /월, Enterprise Custom, 초과 분당 $0.18/0.12/0.10, 연간 2개월 무료 (Concept Design 9장, Deck 14장, 코드 shared/plans.py. "proposals for validation") |
+| SoloPilot | 없음 | 운영비 추정만(월 약 US$389/754/1,669, 툴+모델), 대안 비교(채용 US$10,800, 에이전시 500~2,000, GoHighLevel 97), 예시 고객 상품가 offer.md USD 3,000~15,000은 참고가만 |
 
 - 정리: 폴더에 가격이 있는 건 17개 중 5개(Aegis, Lumina, Primeform, Plotara, Pulse). 나머지 12개는 허브의 US$29/79/199가 근거 없는 임시값이거나 상담 가격
 - 공통 가격(US$29/79/199)과 맞는 제품: Watchdog, BlueGen, LMS, SMS 정도(문서에 가격이 없고 소프트웨어 구독형)
@@ -2917,6 +5303,15 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
   - HR Module, Crew OS, Course Design, Marking & Grading: 원본 폴더 어디에도 가격 없음. 허브의 US$29/79/199는 공통 임시값 그대로. Crew OS는 경쟁사 crewos.ai가 US$49/월(early access)이라는 조사 내용만 있음
   - Pulse (실제 서비스, 12/04 확인): Basic $49 · Standard $129 · Premium $299 /월, 연간은 월 $42 · $110 · $254 (15% 할인), Free Trial 40크레딧 1회. **허브 공통 연간 할인은 20%라 숫자가 다름**. 가격표에선 Pulse를 "Own plans on the Pulse site"로 따로 두는 지금 방식 유지
 - 제안: 하드웨어·서비스형 4개(Aegis, Childcare, Sportsman, BigBrother)는 가격 섹션 대신 "Request a demo / Talk to sales" 카드. 나머지는 공통 가격 유지하되 Plotara, Primeform, Lumina는 CEO가 정한 가격으로
+
+- 12/05 추가 (Others_261204 13개 폴더, docx·pptx·xlsx·md·코드 zip 안 README·config·seed·테스트까지 검색. PDF는 없음)
+  - 폴더에 가격이 있는 건 12개 제품 중 3개, 셋 다 **확정가 아님**
+    - Reception 24/7: Starter US$39 / Growth US$129 / Pro US$299 /월, Enterprise Custom, 초과 분당 $0.18/0.12/0.10, 연간 2개월 무료. Concept Design 9장, 덱 14장, 코드 `shared/plans.py` 세 곳 값이 같음. 문서 표현은 "proposals for validation". 허브 공통 US$29/79/199와 다름
+    - ClinicOS: Reception US$499/지점/월(AI 1,500분 포함), Practice +US$149/의사/월, Growth US$199/지점/월, Network 맞춤. 문서 표현은 "hypotheses", 코드에는 요금제 없음
+    - Picker: 구독이 아니라 거래 수수료형. 고객 수수료 6%(최소 3.00), 도매업체 수수료 0~40%. 전부 `TODO-CONFIRM`
+  - 나머지 9개(~Pulse CRM 7개, Iceman, SoloPilot)는 금액 없음. ~Pulse CRM은 요금제 **이름만** 있음(Starter/Growth/Scale/Enterprise 등), BuildPulse 매뉴얼은 "Plan prices ... are placeholders", Iceman은 가격 모델 6가지만 정하고 요금표는 "PLACEHOLDER"
+  - 판매 가격이 아닌 참고가: AI 토큰 단가와 회사별 AI 월 예산(A$200, US$200, US$500), 병원 진료비·보육료·학비·객실가 샘플, 경쟁사 가격(Slate, IKEA, healow 등), 휴머노이드 공개가, SoloPilot 운영비 추정
+  - 제안: 12개 모두 허브에 올리기 전까지 가격은 "Talk to us". Reception 24/7을 올릴 때 문서가 같이 내세우는 $39/$129/$299를 쓸지, 허브 공통가를 쓸지 결정 필요 (Pulse처럼 별도 가격)
 
 ### 3-5. 일관된 말투 (voice)
 
@@ -2943,6 +5338,29 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 12. **Sportsman 추가 + 상세 페이지:** 로봇 역할, 첫 구장, 스케치 해석이 아직 정해지지 않아 마지막
 
 13. **(12/04) 이미 있는 툴 페이지 4개 문구 정리:** HR Module, Crew OS, Course Design, Marking & Grading은 페이지가 있으므로 새로 만들기보다 3-3의 "코드에 없는 기능" 문구부터 고치기. Grading은 LMS와 합칠지 결정 후
+
+### 3-7. 디자인 시각 자료 모아 보기 (12/05, Others_261204)
+
+폴더마다 화면을 눈으로 볼 수 있는 것을 찾은 결과. 이미지는 전부 직접 열어 봄. 프론트엔드 코드는 실행·빌드하지 않았으므로 "실행하면 볼 수 있음"으로 표기. 경로는 `Others_261204/` 기준
+
+| 제품 (폴더) | 자료와 종류 | 위치 |
+|---|---|---|
+| EduPulse CRM (CRM_EduPulse) | **있음**: (가장 많음) 실제 앱 스크린샷 8장(데스크톱 7 + 폰 1), 로고 시안 20장(A~J 10장 + 이전 시안 10장, 최종안 없음, 앱 속 로고와 다름), React 19 화면 13개 라우트·디자인 토큰(ink navy, eucalyptus, wattle gold, Atkinson Hyperlegible) | `CRM_EduPulse/code/` zip 안 `frontend/screenshots/`, `frontend/src/`, `CRM_EduPulse/logos/` |
+| Reception 24/7 (Reception 24:7) | **있음**: 로고 시안 9장(남색·청록 위주, "Reception247"/"Reception 24/7" 표기 섞임, `code/reception/logos/` 4장은 같은 파일), Concept Design 와이어프레임 5장(Home, Conversations, Agent Studio, Channels, Feature visibility, 화면 표기는 "Concierge"), 덱·아키텍처 다이어그램, 사장용 웹 앱 11화면(바닐라 JS, 남색 #1E2557 + 마리골드 #F2B544, 실행하면 볼 수 있음). 와이어프레임·코드 UI·로고 색이 세 벌 다 다름 | `Reception 24:7/logos/`, `docs/` docx·pptx 안 그림, `code/concierge-full.zip` 안 `src/concierge/web/` |
+| ClinicOS | **있음**: 로고 시안 PNG 5장(남색·청록·연두, 십자가 + 심전도 + C 모양), 문서 그림 2장(리셉션 6단계 흐름도, 아키텍처 층 구조도). 프론트엔드 없음 | `ClinicOS/Logos/`, `Docs/` docx·pptx 안 그림 |
+| SoloPilot | **있음**: 로고 시안 PNG 5장(종이비행기, V자 그라데이션, 주황 굵은 글자, 궤도 원, 나침반 별: 방향 제각각), docx 그림 2장(오너 3번 터치 흐름도, 3루프 아키텍처), Remotion 숏폼 영상 tsx 1개, Slack 승인 카드 레이아웃. 웹 화면 없음, 덱에 이미지 없음 | `SoloPilot/Logo/`, `Docs/`, 코드 zip 안 `render/src/ShortVideo.tsx` |
+| Picker | **코드만**: 이미지·시안 없음. Next.js 웹 8화면 + Expo 모바일 8화면(실행하면 볼 수 있음), 토큰 ink #12453F · citrus #F2B33D · Atkinson Hyperlegible, 장바구니를 "줄 공책 쇼핑 목록"으로 그린 디자인, `docs/DESIGN.md` | `Picker/` phase4.1 zip 안 `clients/web/app/`, `clients/mobile/src/` |
+| Iceman | **코드만**: 이미지 없음. Next.js 관제 콘솔 10화면(Fleet 지도·로봇 표, 역할 전환, 작업 구역·콘 지도, STOP/SLOW 패들, 사건, 모듈 토글, 명세서, 로그인), 순수 CSS 변수(강조 #0b5cd5, 비상 정지 #c4161c, 라이트/다크) | `Iceman/iceman/console/` (최신은 `iceman-phase-10-sim.zip` 안 같은 경로) |
+| KinderPulse CRM (CRM_kinderpulse) | **일부**: 이미지 없음. 정적 HTML 2개(설치 마법사, 기능 스위치 화면) + `kp.css`(녹색 #2F5D50, 노랑 #E2B33C, Atkinson Hyperlegible). 불러오는 `kp.js`가 없어 그대로는 동작 안 함 | `CRM_kinderpulse/app/static/` |
+| RetailPulse (CRM_RetailPulse) | **거의 없음**: 코드 안 인라인 직원용 화면 1개("Today" 카드)와 앱 아이콘 SVG(남색 #1F3A5F 위 흰 상승선)만 | 최종 zip 안 `app/modules/platformx/data_router.py` |
+| BuildPulse (CRM_BuildPulse) | **없음**: 스타일 없는 랜딩 페이지 HTML 생성 함수만, 매뉴얼에 "no user interface yet" |  |
+| CarePulse (CRM_CarePulse) | **없음**: API 문서(/docs)와 코드 속 최소 HTML 2개(랜딩 폼, 수신거부)만 |  |
+| EstatePulse (CRM_EstatePulse) | **없음**: API 문서와 서버가 만드는 단순 HTML(브로슈어, 동네 페이지, 매물 페이지)만 |  |
+| HospitalityPulse (2개 폴더) | **없음**: API 문서(/docs)만 |  |
+
+- 사이트 비주얼로 바로 참고할 만한 것: EduPulse 스크린샷 8장, Reception 24/7 와이어프레임 5장. 로고는 EduPulse, Reception 24/7, ClinicOS, SoloPilot 모두 **최종안 없이 시안만** 있음
+- 새 폴더 어디에도 Figma 링크와 영상 파일은 없음
+- 디자인 토큰이 제품마다 다름(남색 계열이 많고 글꼴은 Atkinson Hyperlegible이 4곳). 허브에 올릴 때는 허브 공통 스타일로 다시 그리는 것을 전제로
 
 ## 4. CEO 확인 사항 전체 목록 (중복 정리)
 
@@ -2986,3 +5404,21 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 29. Course Design: V3_17이 최신본인지와 개발 출처, 승인 게이트를 실제 기능으로 만들지, Accreditation Report와 Unit Outlines를 뺀 이유와 재도입 여부, 구인 데이터 출처(SEEK, LinkedIn, Indeed), 실존 대학 데이터와 SCEI-HE 노출, LMS 과목 초안과 같은 엔진인지, 대상(호주 HE / VET / NZ), 가격 모델
 30. Marking & Grading: LMS 하위 기능인지 단독 판매인지 (단독이면 과제·제출·루브릭은 어디서), 허브에서 LMS와 합칠지, 대상(고등교육만 / K-12, VET), 실제 AI 채점 UAT(Shreyas, Infanta) 일정, 가격 모델(LMS 포함 / 별도 / 건당), Get notified를 이 툴에만 둔 이유
 31. Pulse: 허브 링크를 실제 서비스 주소로 바꿀지, Formee 계정과 Pulse 계정을 합칠 시점, Sales and Marketing 번들에 넣을지 따로 팔지
+
+### 12/05 추가 제품 (Others_261204)
+32. "~Pulse" CRM 7개(Build, Care, Edu, Estate, Hospitality, Retail, Kinder): 우리 Pulse와 같은 패밀리 브랜드로 공식화할지 이름을 바꿀지, 7개 모두에 있는 소셜 콘텐츠 기능을 Pulse 연동으로 대체할지, 업종별로 흩을지 "AI CRM" 한 묶음으로 보여줄지
+33. 새 산업: Retail, Hospitality, Construction을 만들지 (만들면 8개에서 11개), 아니면 기존 산업(Sales and Marketing, Real Estate, Security)에 넣을지
+34. 근거 문서: 여러 폴더 README가 근거로 드는 System Architecture, Concept, Benchmarking, Stakeholder Deck 문서가 ~Pulse 폴더와 Iceman 폴더에는 없음. 받을 수 있는지
+35. BuildPulse: 화면 없는 API 백엔드인데 UI 계획과 공개 시점, 요금제 4단계 금액, 코드 안 EstatePulse·EduPulse·CarePulse 팩과 각 폴더 제품의 관계
+36. CarePulse: Health 배치와 ClinicOS·Reception 24/7과의 구분, 의료 광고·개인정보 법률 검토와 트리아지 파트너 일정
+37. EduPulse CRM: 이 폴더 앱과 BuildPulse 안 "EduPulse pack" 중 정본, 허브 SMS와 역할 경계(지원서·입학 제안·결제), SCEI 파일럿용인지 외부 판매용인지, 로고 최종안
+38. EstatePulse: Plotara와 한 쌍(구매자 쪽 + 중개사무소 쪽)으로 보여도 되는지, 중개인 요금 기준, Phase4_Complete_v2가 최종본인지
+39. HospitalityPulse: 두 폴더가 완전히 같은데 최신본이 따로 있는지, 파일럿 목록의 실존 회사 이름(Hoshino Resorts 등)을 데모에 써도 되는지
+40. RetailPulse: "Pulse family" 이름 공개 여부, 요금제 금액과 근거 문서(Concept 14장), 파일럿 3곳(말레이시아·호주·미국)이 실제 고객인지
+41. KinderPulse CRM: 이름이 임시(placeholder)인데 공개 이름, 빠진 의존성(OpenCV 등)과 `kp.js`가 들어 있는 최신 전체본, 아동 사진 얼굴 흐림과 "onshore data" 법률 검토·실제 검증, CCS 소프트웨어 등록 계획
+42. ClinicOS: working name 공개 여부, 문서의 US$499/지점 등 가격이 확정인지, Reception 24/7과 같은 제품인지(합칠지), Architecture 문서는 "코드 없음"인데 코드가 있어 현재 단계는
+43. Iceman: 마블 캐릭터 이름 유지와 상표, Construction 새 산업 vs Security, 원본 기획서 Draft v1 공유, 휴머노이드 벤더와 파일럿 파트너 실제 접촉 여부, 최신본 = phase-10-sim 확인
+44. Picker: Formee 허브 제품인지 별도 사업인지(허브라면 새 산업 vs 외부 링크), 주문 상한 RM 20,000(docx) vs 시장별 현지 통화 20,000(최종 코드), 수수료 6%·최소 3.00과 도매업체 0~40% 확정 여부, 할랄·코셔 방향
+45. Reception 24/7: Concierge(문서·코드 이름)와 같은 제품인지, 공개 이름과 로고(9안 중), Crew OS Receptionist와 별개인지, "사람 없이 운영" 메시지를 써도 되는지, US$39/129/299 확정 여부, 1차 시장 말레이시아
+46. SoloPilot: 내부 시스템인지 판매 제품인지, 판매라면 가격과 방식(설치형 vs 운영 서비스), Pulse·Crew OS와 겹치는 부분 정리
+47. 디자인 자료: EduPulse 스크린샷과 Reception 24/7 와이어프레임을 허브 비주얼 참고로 써도 되는지, 로고 시안(EduPulse 20장, Reception 9장, ClinicOS 5장, SoloPilot 5장) 중 최종안이 정해진 것이 있는지
