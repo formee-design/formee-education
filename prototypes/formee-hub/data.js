@@ -1819,11 +1819,13 @@ window.FD = (() => {
         "highlights": [
           [
             "Four phases, gated by approval",
-            "Business case, course, units, then teaching. Each phase opens only when the last one is approved."
+            "Business case, course, units, then teaching. Each phase opens only when the last one is approved.",
+            "sparkle"
           ],
           [
             "Mapped to accreditation",
-            "Outcomes and assessments are mapped against the standards your course must meet, with gaps flagged."
+            "Outcomes and assessments are mapped against the standards your course must meet, with gaps flagged.",
+            "blocks"
           ]
         ],
         "page": {
@@ -2048,11 +2050,13 @@ window.FD = (() => {
         "highlights": [
           [
             "Marked by criterion",
-            "A draft score and comment for each rubric criterion, checked twice before a marker sees it."
+            "A draft score and comment for each rubric criterion, checked twice before a marker sees it.",
+            "wand-sparkles"
           ],
           [
             "Markers stay in charge",
-            "Accept, edit or reject each draft. Results go out only when the coordinator releases them."
+            "Accept, edit or reject each draft. Results go out only when the coordinator releases them.",
+            "blocks"
           ]
         ],
         "archived": [
@@ -4733,6 +4737,7 @@ window.FD = (() => {
             ]
           ],
           "plans": {
+            "trialDays": 30,
             "sub": "Home owners and buyers subscribe. Agents and trades pay for their own seats.",
             "foot": "Prices in US dollars before tax, shown in local currency at checkout.",
             "items": [
@@ -5122,6 +5127,7 @@ window.FD = (() => {
           "plans": {
             "toggle": true,
             "saveLabel": "2 months free",
+            "trialDays": 14,
             "sub": "One subscription per club or academy, sized by how many teams and athletes you run.",
             "foot": "Prices in US dollars per month, before tax. Annual billing is two months free.",
             "items": [

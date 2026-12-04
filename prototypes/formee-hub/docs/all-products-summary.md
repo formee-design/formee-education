@@ -1,17 +1,24 @@
-# Formee hub 전체 제품 정리 (2026-11-28)
+# Formee hub 전체 제품 정리 (2026-11-28, 12-04 보강)
 
-대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서. Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
+대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서 (11/28). Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
+
+12/04 보강: 허브의 17개 제품을 모두 다루도록 5개를 추가 (2-12 ~ 2-16).
+- HR Module (`HR Build`), Crew OS (`CrewOS Build`), Course Design (`Course guide` 폴더)
+- Marking & Grading Tool: 전용 폴더가 없어 `LMS Build` 안의 채점 기능(Part 3, Part 6)을 떼어 정리
+- Pulse: 대표님 폴더가 아니라 **우리 팀 제품**. 실제 서비스 가격 페이지(ai.formeeholdings.com/pricing) 기준
+- 새로 생긴 `Kids Build-scei.admin’s iMac (2)` 폴더는 Kids Build와 같은 파일의 동기화 사본 (2-6 참고)
 
 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
 - 각 제품 폴더의 Archive/, Superseded/는 목록만 보고, 필요한 곳(가격 문서 등)만 확인함.
+- **가격 규칙 (12/04부터):** 제품마다 폴더 전체(문서, PDF, pptx, 코드 zip 안까지)에서 가격 정보를 따로 찾고, 각 섹션 "소구점 · 숫자 · 가격" 첫 줄에 "폴더 안 가격 정보: 있음 (어디, 얼마) / 없음"으로 적음. 경쟁사 가격, 부품·클라우드 비용, 샘플 데이터 금액은 판매 가격으로 치지 않음. 한눈에 보기는 3-4 표
 - "Primeform Build - Phases 1-9 (Shared)" 폴더는 Primeform/Code의 phase1~9와 **파일이 완전히 같음**(md5 확인). 내용은 Primeform 한 곳에 정리.
 - 사이트 카피 제안은 영어, 나머지는 한국어. 어떤 제품에도 "In design" 표기는 쓰지 않음.
 
 실제 상태 표기
 - 문서만: 코드 없음
 - 코드 있음: 코드는 있으나 핵심이 뼈대나 가짜 데이터
-- 코드 일부 동작: 테스트와 로컬에서 돌아가는 부분이 있고 문서가 테스트 통과를 주장. 단 **12개 모두 실제 고객, 실제 배포, 실제 장비 검증은 0**
+- 코드 일부 동작: 테스트와 로컬에서 돌아가는 부분이 있고 문서가 테스트 통과를 주장. 단 **Pulse(실제 운영 중)를 뺀 나머지는 모두 실제 고객, 실제 배포, 실제 장비 검증이 0**
 
 ## 1. 전체 한눈에 보기
 
@@ -30,6 +37,11 @@
 | 11 | Primeform Build - Phases 1-9 (Shared) | Sports · `primeform` (같은 제품) | Primeform 코드 phase1~9의 공유용 복사본 | 위와 같음 | 위와 같음 (파일 완전 동일) | 별도 제품으로 오해하지 않기 |
 | 12 | Sportsman (Sportsman) | Sports · **새로 추가 필요** | 지역 경기장에 설치하는 운영 시스템 (카메라, 필드 스테이션 6개, 사이드라인 휴머노이드, 의료 호출, 비디오 판정 자료) | 구장 운영자, 클럽, 리그, 주니어 아카데미 | 코드 일부 동작 (합성 데이터만, 로봇 연결부는 비어 있음) | 아이 근처 로봇 + 건강·판정 기능인데 실제 로봇, 구장, 영상 0. 로봇 업체 문의서도 미발송 |
 | 13 | Plotara (Property Build) | Real Estate · `plotara` | 집 사는 사람용 부동산 정보와 거래 마켓플레이스 (검색, 시세, 대출, 보험, 시공 견적) | 구매자, 집주인, 투자자 + 중개인, 은행, 보험사 | 코드 있음 (데이터, 분석 전부 합성) | 허브 문구(부지 개발 분석)가 실제 제품과 다름. 권장 매입가가 금융 조언처럼 읽힘 |
+| 14 | HR Module (HR Build) | HR · `hr-module` | SCEI·SCEI-HE·Formee Express 사내 HR 포털을 다시 만든 빌드 (채용 + AI 스크리닝, 휴가·결재 6종, 직원 기록, 근무표·출퇴근, HR 문서, 교원 비율) | 교육기관 HR팀, 채용 담당, 결재권자, 직원 (1차는 사내) | 코드 일부 동작 (테스트 110 + E2E 31, 문서와 정확히 일치. AI는 규칙 기반, LinkedIn은 가짜 클라이언트로 꺼 둠, 실제 DB 대조·배포 0) | 허브가 코드에 없는 AI 기능(메일 작성, 행사 AI, 어시스턴트)을 소개 중이고 사내용 빌드를 출시된 SaaS처럼 보이게 함 |
+| 15 | Crew OS (CrewOS Build) | HR · `crew-os` | 회사를 말로 설명하면 AI 역할 팀(CEO agent, 회계, HR, 리셉션 등)을 설계·훈련해 반복 백오피스 업무를 맡기고 예외만 사람에게 올리는 플랫폼 | 어린이집, 요양원, 리테일, 클리닉, 칼리지 등 반복 업무가 많은 중소 조직의 사업주 | 코드 일부 동작 (테스트 58, 개수 정확. AI 모델·연동·UI 전부 없음 또는 mock, 평가 점수는 placeholder 위 결과) | 허브는 완성 제품처럼 가격까지 표기했지만 실체는 뼈대. "CrewOS" 상표가 같은 카테고리 경쟁사와 충돌 |
+| 16 | Course Design (Course guide) | Education · `course-design` | 새 과정을 사업 제안서부터 인가 매핑, 과목, 수업 자료까지 AI 초안 + 사람 검토로 만드는 4단계 커리큘럼 설계 도구 | 호주/NZ 고등교육(일부 VET) 기관의 과정 개발 책임자, 학술 교원, 학사위원회, 품질/인가 담당 | 단일 HTML React 프로토타입. 백엔드·저장·연동 없음, AI 3곳만 Claude 아티팩트 안에서 실제 호출, 나머지 스캔·벤치마크·내보내기·승인은 목업 | 허브가 승인 게이트·실시간 구인 데이터·인가 패키지·Word 내보내기를 약속하지만 원본에선 목업이거나 삭제된 기능 |
+| 17 | Marking & Grading Tool (LMS Build 안) | Education · `grading` | 루브릭 기준별로 AI가 점수와 피드백 초안을 쓰고 채점자가 수락·수정·거절, 코디네이터가 공개하는 채점 보조 기능 | 고등교육기관의 채점자, 과목 코디네이터, 학생 | 코드 일부 동작 (LMS 안에서만, 채점 흐름 실코드 + 테스트, AI는 가짜 모델로만 테스트, 실제 제출물 UAT 0) | 단독 제품처럼 보이지만 LMS 없이 안 돎. 검증 안 된 속도·일관성 문구 |
+| 18 | Pulse (AI Social Media, 우리 제품) | Sales and Marketing · `pulse` (외부 링크) | 브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼 | 브랜드, 마케팅 담당자, 여러 브랜드 운영 팀 | 실제 운영 중 (자체 사이트에서 결제·로그인) | 허브 공통 플랜과 같은 이름, 다른 가격 (연간 15% vs 20%) |
 
 공통으로 보이는 것
 - 거의 모든 폴더가 **같은 방식**으로 만들어짐: AI 코딩 도구로 단계별(Phase, Part, Build, M) 코드를 만들고, 각 단계 README에 "테스트 N개 통과"를 적음. 세어 보면 개수는 대체로 맞지만, 외부 연동(AI 모델, 결제, 문자, 로봇, 카메라, 정부 시스템)은 전부 가짜이고 배포된 적이 없음.
@@ -91,6 +103,7 @@
 - 정책: 000(호주 긴급번호) 자동 발신 절대 안 함. P1은 인가 관제센터 사람이 확인 후 신고. 얼굴인식 없음
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 제안서, 빌드 가이드, 클라우드 스펙, 코드 README 모두 "No prices are quoted" (Azure 비용은 견적 때 계산기로)라고 명시. 판매 가격, 구독료 0
 - 가격: 없음. 모든 문서가 "No prices are quoted", Azure는 견적 시 공식 계산기 사용 (proposal 9장, arch spec, CODING_INSTRUCTIONS)
 - 업계 통계 (proposal p2, p4, 출처 인용됨, 제품 성과 아님):
   - 호주 소매 범죄 연 약 $9 billion (ARA 2024/2025)
@@ -265,6 +278,7 @@
   - Phase 4 기기와 확장(17주~): Wazuh/osquery/Falco, 네이티브 앱(미구현), 레드팀
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 문서와 코드에 판매 가격 없음 (코드의 price 단어는 고객사 AI가 가격을 바꿀 때 승인받게 하는 규칙 예시)
 - "rogue call refused in 0.04 s, upstream never executed it" (README, 빌드 환경 로컬 3프로세스 시연 1회)
 - 파일럿 목표치(roadmap.md, 목표일 뿐 실측 아님): 탐지→정지 < 60초, 알림 < 2분, P1 확인 < 10분, 미승인 결제/계좌/급여 변경 0건, 오탐 < 10%, 재무/HR 에이전트 100% 경유
 - 33개 업종 템플릿 (README, templates.yaml 실제 33개 확인)
@@ -433,6 +447,7 @@
 - camera-plugin-v2 / ADR 0035: NVR 녹화 재생(ONVIF Profile G), 카메라 프리셋, talk-back (꺼진 상태)
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (제안가).** `Formee_Aegis_Product_Concept.pdf` 6장 "Pricing model proposal" (PROPOSAL ONLY), Sales Deck Outline 14번 슬라이드, 코드 `pricebook.py`와 `0020-billing-and-metering.md`: Patrol A$4,900/월 (RM 9,900), 상위 A$8,900 / A$16,500 /월, Invigilate A$690 (RM 1,450) /회, Platform A$25 (RM 45) /카메라/월. 미국 가격은 "decided 전"
 - 피치: "the security officer that never sleeps" (Deck slide 1), 데이터는 MY/AU 국내에만, 무자본(capex 없음) 월 구독
 - 시장 근거 (Benchmark, 공개 출처 인용, 모두 타사 수치):
   - Knightscope ~US$11/hr, Cobalt US$126k/yr, Asylon US$100-150k/yr, SMP 리스 ~US$1,500/월
@@ -592,6 +607,7 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 - 일일 흐름: 가져오기 → LinkedIn 점검 → 에이전트 → 세그먼트 → 납품 → 메시지 준비 → 다른 사람 승인 → 발송(mock) → 수신거부/결과 기록 → 리포트
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 문서와 코드 어디에도 판매 가격 없음
 - 가격: **없음** (어떤 파일에도 가격/통화 없음)
 - 숫자(README):
   - "pytest runs 86 tests" → 테스트 함수 61개 + parametrize 케이스로 세면 정확히 86. 주장과 일치 (실행은 안 함)
@@ -786,6 +802,7 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 - 서비스 흐름 (책자 "How we buy it for you works"): Listen → Source → Set up → Train → Manage → Review (예: 12주 시범)
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 로봇 서비스 가격 없음. 아키텍처 초안에 칩·보드 부품 참고가(NVIDIA Jetson 공식가 등, 일부 UNVERIFIED)만 있음
 - "Give your educators time back" (책자 헤드라인)
 - 속도 최대 0.3 m/s, 교사 있을 때만 작동, 아이를 다루거나 감독하지 않음 (책자, 코드 `childcare_support.py` 기본값 0.3)
 - 데이터는 현장 처리, 백업은 Azure Australia East만 (책자, 아키텍처 §3)
@@ -932,6 +949,7 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 
 
 #### 읽은 파일
+- (12/04) 새 폴더 `Kids Build-scei.admin’s iMac (2)`: 이 폴더와 같은 파일의 동기화 사본. 파일 25개 동일, 코드 zip 9개와 PDF 8개 md5 일치, docx·pptx 8개는 본문이 같고 SharePoint 메타데이터(customXml)만 다름. Spec Note v7 없음. 이 섹션은 고칠 것 없음
 - `Lumina (Kids Build) - Spec Note v6 (23 Nov 2026).docx` (전체, 53줄: 음성 통화 받아쓰기)
 - `Lumina_01_Benchmark_Report_Kids_AI_Learning_Apps.pdf` (요약, §5 갭, §6 기회/가격, §7.2 AI 제공사 미성년자 약관 위주로 읽음, 20쪽)
 - `Lumina_02_Cloud_Architecture_Design.pdf` (§0-8, §15, §17, §21-22 읽음, 29쪽)
@@ -973,6 +991,7 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 - P8 하드닝·배포 코드 (Azure Bicep, Alibaba Terraform, 보존 정책)
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (suggested).** Pitch Deck p.16, Benchmark §6.3: 학생 US$59/년, 가족 US$129/년, 교사 Pro US$79/년, 학교 US$2,990~ (아래). 코드에는 가격 없음 ("No prices are built in")
 - 가격 (Pitch p.16, Benchmark §6.3, 모두 "suggested estimates", USD, 연간 결제)
   - Student US$59/child/year
   - Parent/Family US$129/year (최대 5명)
@@ -1139,6 +1158,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - Watchdog: DECISIONS Q12 "Watchdog not integrated" 로 언급만 있음.
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 판매 가격 없음. 코드의 AUD 값은 AI 토큰 단가 입력칸(기본 0)과 AI 월 예산 설정
 - 가격: **없음**. 유일한 금액은 AI 월 예산 제안치 "grader 1500, tutor 800, authoring 600, risk 200, admin 100 AUD/month" 인데 DECISIONS.md 에 스스로 "not in any source" 라고 적음. 가격으로 쓰면 안 됨.
 - 숫자(전부 설정값/규칙, 성과 수치 아님): 13주 과목, 제출 파일 최대 10개, 표절 임계 25, 출석 CRICOS 80% / 일반 70%, SAP 기준 WAM < 55, 튜터 검색 top 6 cosine ≥ 0.75, 튜터 기록 730일 보관, 체크인 150단어 이하, 프롬프트 27개, 스케줄 잡 17개, 알림 규칙 8개, 보고서 7종.
 - 성능 숫자: 대시보드 LCP 약 1.7초 (README_PART6) 이지만 API 목업 + Chromium 스로틀링 측정, "Lighthouse itself was not run ... an indication, not the test as written" 이라고 스스로 단서. 랜딩에 쓰지 말 것.
@@ -1299,6 +1319,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 학생 포털 메뉴: Dashboard, My details, Units & classes, Timetable, Attendance, Account, Requests, Documents, Placement (+ 공개 페이지: Apply, 제안서 수락, 서류 업로드, 실습처 응답).
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 판매 가격 없음. 코드의 금액은 학생 학비 청구(수납 기능) 데이터
 - 가격: 어디에도 없음.
 - 숫자 (모두 README 자기 주장):
   - 테스트: 백엔드 338개 통과 주장 (part6 README), 프론트 25개. 파트별 94 / 112 / 49 / 34 / 39 / 10.
@@ -1480,6 +1501,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
   - 문서상 로드맵은 별개: 덱 5단계 (1 MVP 5 sports, 2 Tenant & pay, 3 Commerce, 4 Sponsor & AI, 5 Full 30 sports), Cloud doc P0~P12 (13 build phases). 코드는 문서 순서를 바꿔 테넌트/결제를 먼저 구현.
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (두 벌).** Investor Deck "Tenant tier subscriptions $49~$1,999/mo" (Grassroots, Club, Pro/Academy, Elite) vs 코드 PRICING.md $29/79/199/999. Cloud Architecture의 월 $3,388 / $19,312 / $125,558는 운영비 추정이지 판매가 아님
 - "30 sports" 검증
   - Blueprint: 브리프는 "23 sports" 였는데 목록에 30개가 있어 30 으로 함 (Blueprint p1 Scope note). 목록 30개 명시.
   - 덱 슬라이드 12 분류 합계 7+4+6+7+4+2 = 30 맞음. 코드 `sportpacks/sp.*` 30개 존재.
@@ -1704,6 +1726,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
     - 2.2: 로봇 브리지 별도 프로세스 + 커미셔닝(정지거리 측정 기록)
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음 (숫자 없음).** Stakeholder and Customer Stack이 "ways they might pay are indicative options... not quotes"라고 명시 (팀 수 기준 클럽 구독, 구장 단위 가격 등 방식만). 로봇 구매가 참고(Agility 약 US$200,000, 1X NEO US$20,000 등)만 있음
 - 슬로건: "The best sportsman in the market", "One humanoid team. Thirty sports. Every player seen, coached and kept safe, and every close call made right." (Concept, Deck)
 - "30 sports, 30 toggles", "New sport = software release, not a new robot" (Deck 7장)
 - "Target decision time under 30 seconds for urgent cases" (Concept 2.5, 목표치)
@@ -1905,6 +1928,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
   - 주의: 클라우드 문서의 빌드 단계는 P1-P8 뿐이고 내용도 다름 (코드 P 번호와 문서 P 번호가 일치하지 않음)
 
 #### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (LOCKED + 권장가).** `plans.yaml` "LOCKED prices": Consumer US$15/월, US$150/년 + Customer Manual, Full System Doc v2, Deck의 사업자 가격 (아래)
 - 가격 (USD 기준, 현지 통화로 표시). 출처: Customer Manual, Full System Doc v2, Deck, Archive/Subscription Document(보관본)
   - Consumer: USD 15/월 또는 USD 150/년, 30일 무료 체험 (카드 선등록, 31일차 과금) · "LOCKED"
   - Agent Starter: 약 USD 500/년 (중개 수수료 분배 30%)
@@ -2058,6 +2082,736 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 허브 문구가 실제 없는 "부지 개발 분석"을 약속하고, 실제 핵심(시세·성장 예측·권장가)은 단순 공식 + 합성 데이터인데 금융 조언처럼 보일 수 있음
 
 
+### 2-12. HR Module (HR Build)
+
+#### 읽은 파일
+- 경로: `Others/HR Build/` (zip 아님, 일반 폴더). 원본에서 읽기만 함, 실행·설치·빌드·테스트 안 함.
+- HR_Module_Concept_Document_v1.pdf (Zubair 작성, Draft v1, 2026-11-19, 텍스트로 전부 읽음: 1~17장 + 부록 A). 같은 이름 .docx는 동일본으로 보고 열지 않음.
+- 코드 폴더 `hr`, `hr 2` ~ `hr 6`: **중복이 아니라 누적 단계본**. 파일 수 92 → 127 → 139 → 166 → 195 → 208, 앞 폴더의 파일이 뒤 폴더에 전부 들어 있음(.DS_Store 제외). README 자체가 "Each part unzips over the previous one"이라고 씀. 뒤 단계에서 앞 파일 일부를 고침(`hr` 92개 중 29개, `hr 5` 195개 중 13개가 `hr 6`과 다름). README_PART1.md, DECISIONS.md 등은 md5로 비교. **`hr 6`이 최종본**이라 내용은 여기서 정리.
+- `hr 6` 정독: README.md, README_PART1~6.md(각 단계 "Verification run" 부분 전부), DECISIONS.md(D-01~D-77 전부), docs/api/ 파일 목록
+- 백엔드: backend/app 전체 목록 + 파일별 줄 수. 정독/grep: recruitment/screening.py(앞부분, 점수식), recruitment/jobs_routes.py(AI 직무 설명 생성), notifications/mailer.py, linkedin/client.py(Fake/Http 클라이언트), approvals/kinds.py(NotImplementedError 위치), config.py(AI_PROVIDER)
+- 테스트: backend/tests/*.py(파일별 `def test_` 개수 + parametrize), frontend/hr-portal/tests/*.spec.ts(`test(` 개수)를 6개 폴더 모두 셈
+- 프론트: app/ 아래 page.tsx 38개 경로, globals.css(토큰 주석), layout.tsx(폰트)
+- 허브: `Formee hub (Yejin)/data.js`의 `hr-module` 항목 전체, `hr-bundle`
+- 못 읽은 것: 컨셉 문서가 근거로 삼는 원본(Animesh의 API 문서 3개, staffing_db SQL 덤프 3개, 종이 휴가 신청서, KT 녹화 2026-06-16, Prajwal의 HR 문서)은 폴더에 없음. 컨셉 문서 안의 그림(프로토타입 스크린샷, 와이어프레임)은 텍스트 추출이라 캡션만 봄.
+
+#### 무엇인지
+- **SCEI, SCEI-HE, Formee Express 사내용 HR 포털("HR Staffing Portal")을 다시 만드는 빌드**. 판매용 SaaS 제안서가 아님. 컨셉 문서 부제: "Design Report v1 and Build Specification", 표지에 "Report only, no build work started".
+- 출발점 3가지를 한 문서로 묶음
+  - Animesh(퇴사한 개발자)가 남긴 기존 HR 백엔드: MySQL 8 `staffing_db` 76개 테이블(2026-03 41개 → 4월 76개), API 문서는 Staff 13, Jobs 8, Document Library 7, Communication Templates 10개 엔드포인트만 있음. 또 다른 전 개발자 Mia는 문서 0.
+  - **Yejin Kim의 FME_HR-Tool 디자인**(Figma + HTML 프로토타입). 컨셉 문서의 화면 그림은 전부 이 HTML 프로토타입에서 가져옴. Figma 토큰은 아직 안 뽑음.
+  - 새 요구: LinkedIn을 채용 광고 주 채널로. LinkedIn API 접근은 2026년 5월쯤 신청, 아직 승인 대기.
+- 범위: 채용(공고 → 지원 → AI 스크리닝 → 면접 → 오퍼 → 입사 전 서류 → 직원 전환), 직원 기록, 조직(회사, 캠퍼스, 부서, 팀, 직위), 근무 시간표와 출퇴근, 휴가 등 결재 6종, 행사와 PD(전문성 개발), 공지 메일, HR 문서 발급, 교원:학생 비율(TEQSA 보고).
+- 코드(`hr` ~ `hr 6`)는 이 문서 17장 "Build Specification"의 Phase 0~6을 AI 코딩 도구로 Part 1~6에 나눠 만든 것. 새 Flask 백엔드 + Next.js 포털이 **기존 staffing_db 테이블을 바꾸지 않고 매핑**하고, 없는 것만 새 테이블로 추가하는 구조.
+- 용어 설명
+  - BFF(Backend for Frontend): 포털 서버가 브라우저 대신 토큰을 들고 백엔드를 부르는 중간층. 토큰을 httpOnly 쿠키에 둠.
+  - EFTSL / FTE: 학생 정원 환산 단위 / 직원 정원 환산 단위. 둘의 비율이 TEQSA(호주 고등교육 규제기관) 보고용 교원:학생 비율.
+  - TEQSA CV / ANMAC CV: 규제기관 제출용 교원 이력서 양식. ANMAC은 간호 교육 인증기관.
+  - "Part"와 "Phase"는 **개발 단계**지 제품 모듈 아님.
+
+#### 누구를 위한 것인지
+- 1차 고객: **사내**(SCEI, SCEI-HE, Formee Express). company 테이블에 이 3곳 + "Testing" 행. staff_list에는 Formee Holdings, Formee Education도 섞여 있음.
+- 사용자: HR 담당자(Master Admin 등 user type), 채용 담당·hiring manager·면접관, 결재권자(보고 라인 매니저), 회계(Accounts, 급여 정보만 보는 권한), 일반 직원(My requests, My attendance 셀프서비스), 외부 지원자(공개 Careers 페이지, 서류 업로드 링크).
+- 교육기관 특화: 직원 유형(Academic Teaching / Academic Non-teaching / General), TEQSA CV, 교원 비율, 강의 시수(staff_teaching_hours). 일반 기업 HR로 바로 팔 형태는 아님.
+
+#### 핵심 특징
+- **AI는 참고용, 결정은 사람**: 스크리닝 점수와 위험 플래그는 단계(stage)를 바꾸지 않음. 차단도 자동이 아니라 "플래그 후 HR 판단" (D-23, D-31, D-44).
+- **기존 DB 보호**: 기존 테이블은 절대 변경 안 함. 실제 staffing_db에는 `flask db stamp` 후 새 테이블만 추가, `flask hr check-schema`로 추측한 컬럼명을 대조. baseline 다운그레이드는 플래그 없으면 거부 (D-03, D-19, D-20, D-47).
+- **민감정보 보호**: TFN, BSB, 계좌번호, 연금번호를 Fernet 암호화 저장, 목록에서는 마스킹, 급여 권한자가 한 번에 하나씩만 열람, 열람·수정은 필드명만 로그 (D-48~D-51).
+- **권한 모델 하나로 통일**: `hr_portal_user_types`(모듈별 view / manage / salary / payroll 권한). 기존 roles 테이블은 손대지 않음 (D-05).
+- **LinkedIn은 스위치로 꺼 둠**: 승인 전에는 모든 LinkedIn 동작이 "pending approval" 안내로 거부되고 나머지는 정상 동작. 가짜 클라이언트로 전체 흐름 시연 가능 (D-17, D-35~D-46).
+- **종이 휴가 신청서를 대체**: 휴가 6종(병가, time in lieu, 반차, 무급, 연차, 재택) + 승인 후 할 일(직원 통지, 병가 반영, 회계 통지, 대체 인력) 체크.
+
+#### 주요 기능
+- 결재(Phase 1): 결재 유형 설정 6단계(APT-nnn ID), 요청 6종(휴가, 초과근무, 출장, 경비 환급, 지급, 활동비), 라우팅(보고 매니저 / 지정 결재자 / 둘 다), 규칙(any_one / all / minimum_count), 조건 JSON 자동 승인·거절, 반려·재제출·철회, 필수 첨부, 리마인더와 에스컬레이션, Overview 카운터("Stuck with others" 등), 감사 로그. 휴가 잔여일은 HR 정책이 없어 **표시 안 함**.
+- 채용(Phase 2): 5단계 공고 작성, 공개 Careers 페이지(동의 체크, 허니팟, 요청 제한, PDF/DOCX만), 지원번호 자동 발급, 스크리닝 질문 채점, 이력서 분석(매치 점수 0~100, 위험 low/medium/high), 지원자 단계 관리, hiring manager 숏리스트 승인 후 면접, 면접 피드백(1~5점, 새 테이블), 오퍼(draft → sent → accepted/declined/withdrawn), 입사 전 서류 업로드 링크(14일, 해시만 저장), Move to Staff, 탤런트 풀 재매칭, 차단 목록.
+- LinkedIn(Phase 3): 회사 페이지별 OAuth 연결, 게시 시 자동 포스팅, 일시정지·마감 동기화, 15분마다 지원자 회수, **AI 스크리닝 끝날 때까지 HR에게 숨김**, 중복 제거, 동기화 로그, "Top 10 LinkedIn Connects" 탭. 토큰은 Vault에만.
+- 직원·조직(Phase 4): 직원 목록(All/Current/Incoming/Past), 직원 추가, XLSX/CSV 일괄 가져오기(항상 미리보기), 개인정보·급여 섹션 권한 분리, 날짜에 따라 Future → Current → Past 자동 전환, 포털 로그인 초대(7일 링크), 이력서 추출(규칙 기반) + TEQSA CV PDF, 회사·부서·팀·직위, 근무 시간표(고정/자유, 주당 시간 계산, 1인 1시프트).
+- 참여·문서(Phase 5): 행사와 PD(세션별 시간, 직원별 PD 시간 집계), 공지 메일(템플릿 변수, 예약 발송, 수신자별 상태), 문서 라이브러리, HR 문서 템플릿(버전, 문서번호 접두어+일련번호, 만료, 검토 주기 3/6/12/24개월, 검토 리마인더), 교원:학생 비율 계산 + CSV, What's New 알림 피드 + 설정(즉시/일일 요약, 방해 금지 시간).
+- 출퇴근(Phase 6): 포털에서 출퇴근 기록, 근무 시간표 기준 Present/Late/Early leave/Absent/On leave/Missing punch 판정, 정정 요청과 승인, 사무실/외부 판정(IP는 저장 안 함, 라벨만), 다른 기기 데이터는 CSV 가져오기. **범위는 HR 미확정, 기본값으로 만듦** (D-72).
+- 화면: 포털 페이지 38개(page.tsx 기준). Jobs, Applications, Talent pool, Blocked, Staff, Organisation, Work shifts, Attendance, Approvals, Events, Communications, Documents, Staff ratio, What's New, Admin › LinkedIn, Me › Requests/Attendance, Careers, Upload, Invite, Login.
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** HR Build(hr~hr 6, 컨셉 문서) 어디에도 판매 가격 없음. 코드의 금액은 경비 청구 테스트 값과 채용 공고 연봉 필드
+- 컨셉 문서는 내부 빌드 명세라 **마케팅 소구점, 가격, 효과 수치 없음**.
+- 문서 속 숫자(전부 기존 DB 구조 설명): 테이블 76개(3월 41개, 이후 35개 추가), 문서화된 API 38개, 6월 덤프의 공고 6건, 지원 14건, 면접 5건(전부 scheduled), 오퍼 5건(전부 sent), 직원 31명, 결재 요청 0건(종이 사용).
+- 코드 숫자: 백엔드 테스트 110개, Playwright E2E 31개, 마이그레이션 0001~0008, 결정 기록 77개(D-01~D-77).
+- 설정값 예시(가격 아님): 하루 7.6시간, 지각 유예 5분, 업로드 링크 14일, 초대 링크 7일, LinkedIn 동기화 15분, 검토 리마인더 14일 전.
+- 허브의 가격(US$29 / 79 / 199 월, 연간 결제 시 월 23 / 63 / 159)은 data.js 주석대로 CEO pricing.json의 "illustrative starter price"이며 이 폴더에는 근거 없음.
+
+#### 규정/컴플라이언스 주장
+- 준수 주장 없음. Privacy Act, Fair Work, ISO, SOC 2 같은 단어가 컨셉 문서와 코드 문서 어디에도 없음(grep 확인).
+- TEQSA: 교원:학생 비율 보고와 TEQSA CV 생성 "기능"으로만 등장. 보고 양식이 TEQSA 기준에 맞는지 검증했다는 말은 없음. ANMAC CV는 양식 미정(문서 11장 #12, D-56).
+- TFN 검증은 ATO 9자리 체크디지트 규칙만 (D-52). 시드 TFN은 체크만 통과하는 가짜 번호.
+- 개인정보 관련은 전부 "Suggested"(컨셉 13장): 급여 권한 제한, 마스킹, 암호화, 열람 로그, 운영 덤프를 개발에 쓰지 말 것, 불합격자 보존 기간은 HR과 정할 것. 코드가 대부분 구현했지만 보존 기간은 미정 (D-36).
+- 정직한 편: 규정 보장 문구가 없고, 미정 사항을 계속 "HR 확인 필요"로 남김.
+
+#### 코드 실제 상태
+- 스택: 백엔드 Flask 3 + SQLAlchemy 2 + Alembic + flask-jwt-extended + Flask-Limiter, MySQL 8(테스트는 SQLite도). 포털 Next.js 14.2.35(TypeScript) + Playwright. SMS, LMS 빌드와 같은 스택 (D-01).
+- 규모: 백엔드 Python 약 12,700줄(마이그레이션 포함, 테스트 제외), 포털 TS/TSX 약 4,300줄, CSS 151줄. API 문서 docs/api/ 11개.
+- 테스트 개수: README "110 backend tests", "31 Playwright end-to-end tests". **세어보니 정확히 일치**.
+  - backend/tests: phase0 12, phase1_engine 9, phase1_leave 14(그중 1개가 휴가 6종 parametrize → 실제 6건), phase2 21, phase3 16, phase4 15, phase5 10, phase6 8 = 함수 105개, 실행 단위 110
+  - 단계별 주장도 일치: Part1 40, Part2 61, Part3 77, Part4 92, Part5 102, Part6 110 / E2E 7, 13, 17, 23, 28, 31 (각 폴더에서 셈)
+  - frontend/hr-portal/tests: approvals 7, recruitment 7, staff 6, engagement 5, linkedin 3, attendance 3 = 31
+  - 통과 여부는 README 주장뿐: "110 passed on SQLite; 110 passed on MySQL 8.0.46", "real backend, no mocks".
+- 실제로 돌아가는 것과 가짜인 것
+  - AI 스크리닝: 기본값 `AI_PROVIDER=rules`(키워드·정규식 점수식, 외부 서비스 없음). `openai`로 바꾸면 GPT-4o-mini에 개인정보 지운 이력서만 보내고 실패하면 규칙으로 돌아감. **실제 OpenAI 호출은 테스트에서 교체되어 검증 안 됨.**
+  - AI 직무 설명 생성(`/api/job-description/generate`): 주석은 "openai 설정 시 AI"라고 하지만 코드는 **항상 고정 템플릿 문장**을 돌려줌(`generated_by: "template"`). 실제 AI 아님.
+  - 이력서 추출(직원): 규칙 기반 기본, openai 옵션.
+  - LinkedIn: 실제 HTTP 클라이언트 코드는 있지만 게시·지원자 API 주소, scope, 버전에 **기본값 없음**(승인 전이라 의도적). 테스트와 E2E는 전부 FakeClient. 운영 모드에서는 FakeClient 거부.
+  - 메일: 기본 `log`(카테고리와 ID만 기록), `smtp` 코드 있음, 실발송 미검증.
+  - Microsoft Teams 회의, 캘린더 연동: **안 만듦**. 링크 붙여넣기만 (D-26, D-69).
+  - 오퍼 레터 PDF: 안 만듦, HR 템플릿 필요 (D-27).
+  - `NotImplementedError`는 approvals/kinds.py 추상 베이스 클래스 2곳뿐(하위 클래스 구현됨). TODO 주석 없음.
+- 기존 DB와의 관계: 기존 테이블 컬럼명 다수가 문서에 없어 **INFERRED(추측)** 로 매핑. 실제 staffing_db나 스테이징에 `check-schema`를 돌린 적 없음. KT 녹화와 Prajwal 문서도 못 봄 (DECISIONS "Outstanding Phase 0 items").
+- 디자인: globals.css 첫 줄 "Tokens follow Kim's prototype ... replace with Figma FME_HR-Tool tokens when reviewed". 즉 Yejin의 Figma 디자인은 **아직 적용 안 됨**, HTML 프로토타입을 대충 따른 수준.
+- 배포 없음, 실제 직원·지원자 데이터로 돈 적 없음, 운영 DB 연결 없음. 시드는 @example.com 가짜 인물.
+- 이상한 기록: DECISIONS "Workspace note (Part 1)"에 "다른 프로세스가 빌드 폴더에 파일을 쓰고 다른 hr_part1.zip을 넣었다"는 기록이 있음. 빌드 환경 관리 이슈.
+- 판정: **코드 일부 동작** (테스트 141개가 실제 존재하고 개수가 문서와 정확히 일치, 문서상 SQLite와 MySQL 둘 다 통과. 외부 연동 LinkedIn, OpenAI, SMTP, Teams는 가짜 또는 미검증, 실제 DB 대조와 배포 0). Watchdog과 함께 가장 정직하게 쓰인 폴더.
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 허브 data.js `hr-module`과 코드 비교
+  - "AI writes an email from a few lines of requirements", "One brief, one email draft": 코드에 **메일 AI 작성 없음**. 공지 메일은 템플릿 변수 채우기만.
+  - "Plan workshops and training with AI suggestions for categories, sessions and learning outcomes", "To a training event": **행사 AI 제안 없음**. learning outcome 필드도 없음.
+  - "An assistant while you review: Ask questions about an applicant or a document": **없음**.
+  - "A summary document for every event", "A three-step event setup": 코드에서 확인 안 됨.
+  - "with the share of casual staff checked"(교원 비율): 비율 코드에 casual 비율 계산 없음(Casual은 고용 형태 목록에만).
+  - "Set departments, teams and positions, and how many people each still needs": 직위의 staff_required는 기존 DB에만 있고 새 코드는 매핑 안 함.
+  - "Can we manage more than one organisation? Yes. One account can switch between several companies": 회사 여러 개 데이터와 회사별 결재 유형은 있지만 **계정 전환 기능은 없음**.
+  - "A match score from 0 to 100 for each application", "Clock-in records with late and overtime flags", "Approval types for leave, business trips, overtime and reimbursement", "review reminders": **코드와 맞음**.
+  - 정리: 허브 문구 일부는 CEO 코드가 아니라 **Yejin의 FME_HR-Tool 디자인(미래 화면)** 에서 온 것으로 보임. 출처를 구분해야 함.
+- 허브는 LinkedIn을 전혀 언급하지 않음("Post jobs to your careers page"만). CEO 문서는 LinkedIn이 **주 채널**. 반대로 LinkedIn은 승인 대기라 지금 사이트에 쓰면 안 되는 것도 맞음.
+- 컨셉 문서 vs 프로토타입: LinkedIn Integration 화면은 "Formee will never post to LinkedIn", 공고 4단계는 LinkedIn에 게시. 문서가 Kim에게 문구 수정 요청(15장 Q5). 코드 Part 3은 문구를 "jobs are posted"로 고침.
+- 컨셉 문서는 LinkedIn 컬럼을 job / job_applications에 추가하라고 제안(6.4), 코드는 기존 테이블 보호를 위해 새 테이블 5개로 바꿈 (D-37, 의도된 차이).
+- AI 직무 설명: 컨셉 문서는 기존 백엔드가 GPT-4o-mini로 생성한다고 하고, 새 코드 주석도 openai 옵션을 말하지만 실제 함수는 템플릿만 반환.
+- 기존 DB 자체의 불일치(문서 11장): API 주소 포트가 문서마다 다름(5001 / 5000 / 없음), 상태값 철자 혼재, 역할 모델 2개, 테스트 행 섞임, 출퇴근·면접 피드백·알림 테이블 없음, 휴가 잔여일 정책 없음.
+- DECISIONS 첫 줄: "Data model = Section 10 (the build request said Section 9)": 빌드 지시서와 문서 번호가 어긋났음.
+- 허브 desc "Two tools today, with more on the way"는 HR 업종에 HR Module + Crew OS 둘을 말함. 둘 다 출시 전(comingSoon).
+
+#### 업종
+- 컨셉 문서와 코드 모두 **교육기관 사내 HR** 전제: TEQSA 비율, TEQSA/ANMAC CV, 학과(discipline group) 69개, 강의 시수, 학업 직원 유형, 캠퍼스.
+- 허브 배치는 HR 업종 `hr-module`. 기능 대부분(채용, 결재, 직원 기록, 출퇴근, 문서)은 업종 무관이라 HR 업종이 맞음. 교육 특화 부분은 허브의 "Built for education providers" extra 섹션처럼 따로 묶는 지금 구조가 적절. Education 업종 페이지에서 cross-link 가능.
+
+#### 겹침
+- **Yejin의 FME_HR-Tool**: 이 repo CLAUDE.md의 `components/hr-tool/` 제품, Figma FME_HR-Tool. 같은 제품의 디자인 쪽. 별개 제품 아님.
+- SMS, LMS(같은 SCEI-HE 고객, 같은 스택, 같은 방식 "design report + build spec"): 기능 겹침은 적음. 교원 비율의 EFTSL은 원래 SMS 쪽 학생 데이터가 필요하지만 HR 코드는 손으로 입력.
+- Crew OS: 허브 `hr-bundle`에 같이 묶임. Crew OS의 "HR 에이전트(대체 근무 채우기, 직원 기록 갱신)"가 이 모듈의 시간표·직원 기록과 겹칠 수 있음.
+- Watchdog: HR mini/HR 체크리스트(급여 변경 보류 등)가 감독 대상으로 "HR 시스템"을 가정. HR Module이 그 HR 시스템 후보가 될 수 있음(문서 근거 없음, 개념적 연결).
+- BlueGen: 리드 명단 vs 지원자 명단, 겹침 없음.
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: HR Module
+- short-name chip: HR Module
+- summary: Hiring, leave and staff records in one portal.  (현재 문구 유지 가능)
+- desc: One HR portal for the whole staff journey: hiring with AI screening, leave and approvals, staff records and shifts, attendance and HR documents.
+- highlights
+  - [Hire with AI screening, "Every application gets a match score and a short analysis. Your team makes every decision.", users]
+  - [Leave and approvals online, "Six leave types and five other request types, routed to the right manager with reminders.", calendar-clock]
+  - [Staff records kept safe, "Tax and bank details are encrypted, masked and shown only to payroll staff.", id-card]
+
+##### Tool page
+- hero desc: From job ad to first day and beyond. HR Module brings hiring, leave, staff records, shifts and HR documents into one portal, with AI that helps your team review applicants but never decides for them.
+- journey: flow (현재 5단계 유지, 문구만 조정)
+  1. Set up your organisation (chips: Organisation) : companies, campuses, departments, teams and positions
+  2. Hire (chips: Jobs, Talent pool) : post to your careers page, screen with AI, interview and offer
+  3. Bring them on board (chips: Move to Staff) : accepted offer and checked documents become a staff record and a portal invite
+  4. Manage day to day (chips: Approvals, Work shifts, Attendance, Documents)
+  5. Develop (chips: Events) : training sessions with hours recorded for each person
+- features
+  1. Hire with AI screening · "Every application gets a match score and a short analysis of fit, strengths and risks. Your team reviews and decides." · Match score from 0 to 100 · Screening questions checked against your ideal answers · Talent pool brings good candidates back · 시각: 지원자 카드 + 점수 링 (현재 scene:hrAiScore 유지)
+  2. Leave and approvals · "Staff request leave and other approvals online. Each request goes to the right people, with reminders if it waits too long." · Six leave types plus overtime, trips, reimbursement, payments and activity funds · One approver, all approvers or a minimum number · After-approval tasks ticked and recorded · 시각: 요청 카드 + Partly Approved 칩 (scene:hrApprovals 유지)
+  3. Staff records and shifts · "Current, incoming and past staff in one list, with shifts and clock-in records." · Personal and pay details shown only to the right roles · Fixed or flexible shifts · Late, early leave and missing punch flags · 시각: 직원 목록 + 마스킹된 TFN
+  4. HR documents and messages · "Issue HR documents from versioned templates and send messages that fill in each person's details." · Document numbers and expiry set for you · Review reminders before a template is due · Scheduled messages with delivery status per person · 시각: 문서 카드 + "Review due" 배지 (현재 scene:hrAiEmail은 AI 작성 장면이라 교체 필요)
+- ai cards (코드에 있는 것만)
+  - [sparkles, "Match score on every application", "Applications are scored and summarised before anyone opens them."]
+  - [file-text, "Resume to profile", "Key details are pulled from a resume into the staff record for HR to check."]
+  - [shield-check, "Advice, not decisions", "AI never moves, rejects or blocks an applicant. People do."]
+  - [search, "Talent pool matches", "When a new job opens, past candidates with matching skills come back to the top."]
+- audience cards
+  - [HR teams, "Hiring, staff records, approvals and documents in one place.", 사진: HR 담당자가 지원자 목록 검토]
+  - [Hiring managers, "Approve shortlists, give interview feedback and see only your own roles.", 사진: 면접 패널]
+  - [Staff, "Request leave and check your attendance without paper forms.", 사진: 직원이 노트북으로 휴가 신청]
+- extra: "Built for education providers." 유지. 단 Staff to student ratio 문구에서 "with the share of casual staff checked" 삭제. TEQSA 이름을 쓰려면 "for regulator reporting" 정도로.
+- FAQ
+  - Q: Does AI decide who gets hired? A: No. AI gives each application a match score and a short analysis. Your team reviews applicants and makes every decision. (유지)
+  - Q: Who uses HR Module? A: HR staff, hiring managers, approvers and every staff member for their own requests and attendance. Access is set per group, module by module.
+  - Q: Are tax and bank details protected? A: Yes. They are encrypted, masked in lists and shown one at a time only to people with payroll access, and every view is recorded.
+  - Q: Do staff need a separate login? A: No. Staff use the same portal for their own leave requests and attendance.
+  - Q: How can I try HR Module? A: Use Get notified on this page to hear when HR Module launches, or contact the Formee team with any questions. (유지)
+- 빼야 할 주장: AI 메일 작성("AI writes an email", "One brief, one email draft"), 행사 AI 제안과 learning outcomes, "An assistant while you review", 행사 요약 문서, casual staff 비율 확인, "One account can switch between several companies"(데이터는 다중 회사지만 전환 기능 없음), LinkedIn 게시·지원자 연동(승인 대기, 기능은 꺼져 있음), Microsoft Teams 회의 자동 생성, 휴가 잔여일, 오퍼 레터 자동 생성, TEQSA 보고 "준수" 표현, "110 tests passed" 같은 개발 수치.
+- 필요 아이콘: 현재 목록으로 충분. 선택적으로 "file-text", "shield-check"(추가 필요할 수 있음).
+
+#### CEO에게 확인할 것
+- 외부 판매 제품인지, SCEI/SCEI-HE/Formee Express 사내 포털인지. 판매라면 교육기관 전용인지 일반 기업용인지.
+- 허브 문구의 AI 메일, 행사 AI, 리뷰 어시스턴트는 Yejin의 FME_HR-Tool 디자인 기준 로드맵인지. 사이트에 "coming" 없이 써도 되는지.
+- LinkedIn API 승인 현황과, 승인 후 사이트에 LinkedIn을 주요 기능으로 올릴지.
+- 이 새 빌드(Flask + Next.js)가 기존 Animesh 백엔드를 대체하는지, 그 위에 붙는지. 스테이징 대조(`check-schema`) 일정.
+- 휴가 정책(잔여일, 결재 라인), 출퇴근 범위(포털 버튼 vs 기기), 직원 ID 형식, 오퍼 레터 양식, 불합격자 보존 기간.
+- 가격: 허브의 29 / 79 / 199는 임시값. HR Module 가격 모델(직원 수당, 기관당).
+- Crew OS와 묶은 HR bundle 구성이 맞는지.
+
+#### 가장 큰 리스크
+- 허브가 CEO 코드에 없는 AI 기능(메일 작성, 행사 AI, 리뷰 어시스턴트, 회사 전환)을 이미 소개하고 있고, 실제 코드는 실제 DB 대조·배포·외부 연동(LinkedIn, OpenAI, Teams)이 0인 사내용 빌드라, 출시된 일반 HR SaaS처럼 읽힐 위험.
+
+### 2-13. Crew OS (CrewOS Build)
+
+#### 읽은 파일
+- 경로: `Others/CrewOS Build/` (원본에서 읽기만 함, 실행, 설치, 빌드, 테스트 안 함)
+- CrewOS_Proposal.docx (2026-11-22 저장본, 46p 분량, textutil로 텍스트 변환해 전부 읽음). 제목 "AI Workforce Platform: Proposal for the AI Team", 작성 Zubair (Azeezur Rahaman), 2026년 11월, "Internal: Formee AI Team".
+- CrewOS_Proposal.pdf (2026-11-19 저장본, 46p): 12/04에 macOS PDFKit으로 본문 추출해 다시 읽음. docx와 단어 7,704개 중 99.5% 같고, 다른 곳은 목차 순서뿐. 내용 차이 없음 (그래서 위 docx 기준 정리 그대로 유효). PDF에도 Crew OS 자체 가격 없음
+- 코드 zip 7개를 각각 따로 풀어서 읽음: crewos_full(72 files), crewos_part1(13), part2(13), part3(8), part4(18), part5(16), part6(19)
+  - **crewos_full = part1~6을 순서대로 덮어쓴 결과와 완전히 같음** (diff -rq 차이 없음). README 설명대로 각 part zip은 "그 단계에서 추가·변경된 파일"만 담고 있음. part3와 part4의 templates.json은 다름(part4에서 CEO 역할에 "Issue daily priorities", "Send the daily summary" 추가).
+  - part1~5의 README는 진행 중 스냅샷(34줄)이고 part6/full의 README(100줄)가 최종본. part1 README에 "Parts 1-1 of 6" 오타.
+- 정독: README.md(최종), .env.example, pyproject.toml, Dockerfile, scripts/demo.sh, gateway/client.py, gateway/mock.py(앞부분), designer/detect.py, escalation.py, operations/policy.py, operations/killswitch.py, tools/connectors.py, training/evaluation.py, training/studio.py, training/skill_packs.py, training/sources.py, admin/audit.py, admin/users.py, reporting/kpis.py, web/app.py, roles/library.py(일부), industries/templates.json(구조, 20개 역할 목록, provenance), data/samples, tests/test_e2e.py
+- 테스트: tests/*.py 전부 `def test_` 개수 셈
+- 규모: 파이썬 약 3,160줄 + 테스트 약 830줄 + 업종 템플릿 JSON 3,482줄
+- 허브 비교: `Formee hub (Yejin)/data.js`의 `crew-os` 항목 전체, HR bundle
+
+#### 무엇인지
+- **AI 직원 팀(AI workforce)을 만들어 주는 플랫폼.** 사업주가 회사를 평범한 말로 설명하면(open prompt), CrewOS가 업종을 알아내고, 조직도를 만들고, AI 에이전트 역할(CEO agent, CFO, Accountant, HR Manager, People & Culture, IT Manager / Programmer, Operations Manager, Admin Manager, Receptionist, Lecturer, Dentist clinical assistant 등)을 만들고, 회사 SOP로 훈련시킨 뒤, 매일 반복 업무를 자동으로 돌리게 함. 사람에게는 예외(exceptions)만 올라옴.
+- 각 에이전트 = 역할 카드(직함, 목적, 보고 라인, 근무 시간, KPI) + 책임(트리거, 입력, 출력, 완료 정의, 에스컬레이션 규칙) + 지식(SOP, 승인된 공개 자료) + 도구 권한(읽기/쓰기) + 모델 프로필 + 자율 수준 + 메모리.
+- 자율 수준 3단계: Suggest only(초안만, 사람이 승인) → Act and report(실행 후 보고) → Full auto(저위험 루틴만). 처음엔 전부 Suggest only, 평가와 샌드박스를 통과해야 한 단계씩 승급.
+- 기술 방향: 상용 AI API(OpenAI, Anthropic, Google) 안 쓰고, 오픈웨이트 모델(Qwen, DeepSeek, GLM, gpt-oss, Gemma)을 자체 서버의 **Colibri 게이트웨이**로 돌림 = "no paid tokens". 제안서 스스로 "토큰 요금이 없을 뿐 GPU, 서버, 운영비는 든다"고 정직하게 적음.
+- 위치: 제안서 표현으로 "BlueGen AI 다음 AI 프로젝트". BlueGen과 같은 Colibri 스택, 같은 프로젝트 구조를 따름. BlueGen 첫 릴리스 이후 착수 예정(Phase 0).
+- 용어 설명
+  - Colibri: GitHub의 오픈소스 추론 엔진(github.com/JustVugg/colibri, Apache 2.0)으로 추정. 큰 MoE 모델을 자체 하드웨어에서 돌리고 OpenAI 호환 API를 제공. 제안서도 "이게 팀이 고른 Colibri라고 가정함, 확인 바람"이라고 적음.
+  - LiteLLM: 여러 모델 앞에 두는 라우터. 에이전트별 예산, 모델 선택, 장애 시 다른 인스턴스로 전환.
+  - CrewAI / LangGraph: 여러 에이전트를 협업시키는 오픈소스 프레임워크(MIT). 제안서 권장, **코드에는 미적용**.
+  - RACI: 누가 실행, 책임, 협의, 통보하는지 정리한 책임 매트릭스.
+  - Exceptions queue: 에이전트가 혼자 처리하면 안 되는 건(금액 초과, 안전 사고, 불확실, 화난 고객)이 쌓이는 사람용 승인함.
+  - Kill switch: 에이전트 하나, 책임 하나, 또는 전체 팀을 일시정지.
+
+#### 누구를 위한 것인지
+- 반복 백오피스 업무(로스터, 문의, 인보이스, 보고, 후속 연락)가 많은 중소 조직: 어린이집, 요양원, 병원/의원, 리테일, 칼리지 등 (제안서 2장)
+- 구매자/사용자: 사업주(owner), 승인자(approver), 운영자(operator), 조회자(viewer). 코드 admin/users.py의 4개 권한 그대로.
+- 파일럿 후보: 어린이집, 요양원, 리테일 (제안서가 "BlueGen AI를 통해 이미 업종 지식이 있다"고 근거를 댐). 샘플 회사는 전부 가상(Sunny Days Early Learning, Harbourview Aged Care, FreshMart Tarneit 등).
+- 외부 판매용인지 사내용인지: 제안서는 "client", "workspaces renewing month on month", "billing"을 말하므로 **외부 판매 SaaS 전제**. 단 문서 자체는 내부 제안서.
+
+#### 핵심 특징
+- 설명 한 번으로 조직도까지: 10단계 파이프라인(프롬프트 → 업종 감지 → 조직 설계 → 역할 생성 → 책임 매핑(RACI, 빈칸·중복 표시) → 도구 권한 → 훈련 → 샌드박스 → 단계적 배포 → 모니터링)
+- 사람이 끝까지 쥐는 구조: Suggest only에서 시작, 한 단계씩 승급, Full auto는 저위험만, "항상 사람" 카테고리(안전 사고, 임상·법률 판단, 채용·해고, 한도 초과 결제, 회사를 공개적으로 약속하는 일)는 설정과 무관하게 사람에게
+- 업종 템플릿 20개 + 역할 라이브러리 22개 + 업종 간 공통 패턴 6개(비율 로스터링, 자격증 만료 추적, 예약 리마인더·대기자 채우기, 3-way 인보이스 매칭, 리드 육성, 사고 보고)
+- 윤리적 공개 학습: 승인된 출처만, robots.txt 존중, 로그인/유료벽 자료 제외, 개인정보 수집 금지, 출처 로그, 검토 대기열
+- 상용 모델 API 차단: 코드가 OpenAI, Anthropic, Google, Mistral, OpenRouter, Cohere 주소를 아예 거부
+
+#### 주요 기능
+- Workforce Designer: 업종 감지(신뢰도, 하위 유형 예: long day care vs OSHC, 복합 업종 결합), 조직도 초안, 역할 카드, 커스텀 역할 생성
+- Role and Industry Library: 22개 역할(제안서 18개 + Quality Officer, Recruiter, Payroll, Grants Officer), 20개 업종 템플릿(역할, 용어집, 문서 유형, KPI, 연동 시스템, 일일 스케줄, 핸드오프 체인, 항상-에스컬레이션 규칙, 대표 예외)
+- Training Studio: SOP 업로드(.txt/.md/.csv/.docx)와 키워드 검색, 승인된 공개 출처 + 검토 대기열, 작업 예시(10~30개, 사람의 수정이 새 예시가 됨), 역할 평가(90/100 통과, SOP 변경 시 재평가 표시), 가상 1주 샌드박스(일부러 장애 주입), 승급
+- Operations: 스케줄(예: 06:00 로스터 확인, 17:30 일일 요약), 이벤트 트리거(새 문의, 입금, 재고 부족 등), 에이전트 간 핸드오프 체인, 공유 작업 보드(중복 방지), 정책(금액, 위험, 불확실성, 감정), 예외 대기열(승인, 거절, 답장, 재배정, 시간 초과 시 재전송 후 백업 승인자, 무응답 고위험 건은 절대 실행 안 함), 킬 스위치
+- Reporting / Admin: 플랫폼·에이전트별 KPI, 검토 샘플링, CEO agent 일일 요약, 사용자 권한, 조직도 재배치(순환 검사), 해시 체인 감사 로그(seal/verify), 읽기 전용 콘솔
+- 제안서의 화면(목업): Create Agent 마법사, 역할 배정·조직도, 업종 설정, 에이전트 훈련, 운영 대시보드 5개 + 업종별 워크스페이스 20개. **코드에는 UI 없음**(아래 참고)
+- Part 1~6은 **개발 단계**이지 제품 모듈 아님. 로드맵 Phase 0~6도 일정 단계(Foundations 4-6주, Designer 6주, Training 6주, Console 4주, Pilots 8주, Scale)
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 제안서 PDF·docx, 코드 part1~6, full 모두 확인. 유일한 금액은 경쟁사 crewos.ai의 US$49/Slack 워크스페이스/월과 업종 예시 속 예외 금액($15/user 등)
+- 제안서 목표 KPI(전부 목표치, 실측 아님): 훈련 후 작업의 90% 이상 사람 없이 완료, 검토 샘플 정확도 95% 이상, 예외 응답 중앙값 15분 미만(업무 시간), 프롬프트에서 라이브까지 1일 미만(연동 완료 후), 1,000건당 비용은 하드웨어로 측정 예정
+- README "Behaviour notes"(모의 모델 + 가상 데이터 결과): 어린이집·요양·리테일 샘플이 7/7 에이전트 90점 이상, 샌드박스 34/34 통과. 가상 1주에 어린이집 자율 완료율 94-100%. 20개 업종 3일 시뮬레이션에서 17개가 90% 이상(의료, 농업, 채용은 80%)
+- 기본 설정 숫자: 결제 한도 $500(워크스페이스 단위), 승인 시간 초과 60분, 평가 통과 90점, 신뢰도 0.7 미만이면 에스컬레이션
+- **CrewOS 자체 가격 정보 없음.** 제안서의 유일한 가격은 이름 충돌 조사 중 경쟁사 crewos.ai가 "Slack 워크스페이스당 월 US$49(early access)"라는 내용뿐.
+- 비용 관련 주장: "no paid tokens"는 상용 API 토큰 비용이 없다는 뜻일 뿐이며, GPU 서버, 스토리지, 전기, 대역폭, 엔지니어 시간은 든다고 제안서 8.1이 명시
+
+#### 규정/컴플라이언스 주장
+- 인증(ISO, SOC 2 등)이나 법 준수(Privacy Act 등) 주장 **없음**. 개인정보 관련 단어는 "개인정보를 수집하지 않는다", "파일럿은 동의받은(consented) 워크스페이스로"뿐.
+- 모델 라이선스: 상업용으로 Apache 2.0, MIT 모델을 기본값으로. Qwen3.8-Flash-Next(Qwen Community License)는 "AI Work Assistant" 사업에 별도 라이선스가 필요해 CrewOS에 해당할 가능성이 높다고 스스로 경고. GLM-5.3, Kimi는 법률 검토 전까지 보류.
+- 플랫폼 라이선스: Dify, n8n, Open WebUI는 멀티테넌트 호스팅·재판매·리브랜딩 제한으로 코어에 쓰지 말 것, Flowise(아카이브), AutoGen(유지보수 모드) 회피
+- 공개 학습: robots.txt, 사이트 이용약관, 유료벽 존중. 코드는 robots.txt를 운영자가 붙여넣은 텍스트로만 판정(직접 다운로드 안 함)
+- 업종 내 규정성 업무 언급: 어린이집 CCS(Child Care Subsidy) 정산 준비, 교사 대 아동 비율, 요양원 RN(정규 간호사) 배치, 세무 신고 "registered tax agent sign-off", 치과 임상 결정은 등록 치과의사, HR 스킬팩에 "award interpretation"(호주 근로 기준 해석). 전부 "준비, 초안, 사람에게 올림" 수준으로 표현되어 있어 준수 주장은 아님. 단 HR의 award 해석은 법적 판단에 가까워 조심 필요.
+- 상표: "CrewOS" 이름이 crewos.ai, crewos.com.hk(같은 카테고리)와 충돌. 제안서가 직접 "공개 출시 전 상표 검색(호주, 말레이시아, 미국, 영국, 캐나다, 인도), 그때까지 내부명으로만"을 권고. README도 같은 결정을 "Open decisions 5"로 남김.
+
+#### 코드 실제 상태
+- 스택: Python 3.11+, 런타임 의존성 pydantic 하나. SQLite(워크스페이스 격리, 작업 로그는 트리거로 append-only), CLI(`crewos design/simulate/exceptions/pause/report/audit/web`), 표준 라이브러리 HTTP 서버, Dockerfile/compose/Makefile, demo.sh
+- 테스트 개수: README "pytest -q runs **58 tests**", part별 10/11/8/9/11/7+2. **세어보니 정확히 일치** (test_part1_core 10, part2_designer 11, part3_industries 8, part4_training 9, part5_operations 11, part6_admin_reporting 7, e2e 2 = 58). conftest가 모든 테스트에서 외부 소켓 연결을 막음. 실행은 안 함(규칙)이라 통과 여부는 README 주장만 있음. @pytest.mark.parametrize 없음(개수가 늘어나지 않음).
+- **AI 모델은 한 번도 호출되지 않음.** gateway/mock.py가 정규식·키워드 규칙으로 답을 만드는 결정론적 가짜 모델. HttpTransport(실제 Colibri용)는 있지만 "not exercised". Colibri, LiteLLM 설치·벤치마크 0.
+- 업종 감지: 키워드 개수 세기(detect.py). 모델 아님. e2e 테스트는 템플릿의 키워드를 그대로 넣은 프롬프트로 감지를 확인하므로 "20개 업종 모두 정확히 감지"는 순환 검증에 가까움.
+- **평가 90/100 통과는 사실상 구조상 보장됨.** 스킬팩은 책임 이름으로 자동 생성한 placeholder 문장이고(skill_packs.py 스스로 "PLACEHOLDER"), 평가 질문은 "How do you handle {책임 이름}?", 정답 기준은 책임 이름의 앞 두 단어 포함 여부, 가짜 모델은 질문과 가장 많이 겹치는 문장을 인용. README도 "placeholder에 대한 평가 점수는 배관이 돈다는 것만 증명"이라고 인정.
+- 자율 완료율 90%도 모의 모델 + 템플릿 루틴 위에서 계산된 값. 실제 업무 품질과 무관.
+- 도구 연동: 이메일, WhatsApp, 캘린더, 회계, 로스터, CRM, 문서 등 17개 도구 이름이 있으나 **전부 mock**. 모든 행동이 outbox에 `simulated=True`로 기록될 뿐 아무것도 보내거나 예약·결제·게시하지 않음. 최소 권한(읽기/쓰기) 검사는 실제로 동작.
+- 오케스트레이션: 순수 파이썬 엔진. CrewAI/LangGraph 미통합(README 명시).
+- 지식: 키워드(TF-IDF 비슷한) 검색. 벡터 DB, PDF·Excel 업로드, LoRA 미구현. 제안서는 "PDF, Word, Excel 인덱싱"이라 했으나 코드는 PDF·Excel 미지원.
+- 공개 학습: 웹에서 아무것도 가져오지 않음. 운영자가 출처를 손으로 등록, refresh는 "기한 지남" 표시만.
+- 콘솔: GET만 되는 읽기 전용 JSON/HTML(`/healthz`, `/api/w/<ws>/kpis|agents|tasks|exceptions|audit|summary`). **인증 없음.** 승인은 CLI로만. 제안서의 25개 UI 목업은 **하나도 구현 안 됨.** SSO, 결제(billing) 없음.
+- 감사 로그: SHA-256 해시 체인 + seal/verify, SQLite 트리거로 수정·삭제 차단. 실제로 동작하는 코드.
+- KPI: 1,000건당 비용, 고객 유지율은 `None`으로 반환(지어내지 않음). 절약 시간은 고객이 준 "건당 분"으로 추정.
+- 업종 템플릿 provenance: 20개 전부 `provenance` 필드 있음. 어린이집·요양·리테일만 스케줄·에스컬레이션이 제안서 심층판 기반, 나머지 17개는 "drafted from proposal s.15 workspace sample; analyst to confirm". 용어·문서·연동은 20개 모두 "drafted; analyst to confirm".
+- .env 기본 모델: qwen3-8b-instruct, qwen3.8-27b-instruct, deepseek-v4.1-flash, gemma-4-12b-it(placeholder, Phase 1 벤치마크 전까지).
+- 배포: Docker 빌드·실행 안 함(README 명시). 라이브 배포 0, 실제 고객 데이터 0.
+- 판정: **코드 일부 동작** (테스트 58개 존재, 개수 정확. 파이프라인 뼈대, 정책, 예외 대기열, 킬 스위치, 감사 로그는 실제 로직. 그러나 AI, 연동, UI, 배포는 전부 없음 또는 가짜). README의 "what is real and what is scaffolded" 표가 매우 정직함. Watchdog와 비슷한 수준으로 정직하게 쓰인 폴더.
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 허브 `crew-os` 항목과 불일치
+  - 가격 Basic $29 / Standard $79 / Premium $199(월): 제안서, README 어디에도 가격 없음. 허브의 "pending Formee confirmation" 표기 범위 안이지만 근거 0. 참고로 경쟁사 crewos.ai는 US$49/월.
+  - 조직도 예시 역할 "Compliance", "Room leader": 어린이집 템플릿(Centre Director, CFO, Accountant, HR Manager, Receptionist, Educational Leader, Operations Manager)과 22개 역할 라이브러리 어디에도 없음. 가장 가까운 것은 Educational Leader, Quality Officer.
+  - 업종 표 "Aged care: Rostering, Family updates and Accountant": 요양 템플릿에 Accountant 없음(Facility Manager, CFO, Care Coordinator, HR Manager, Receptionist, Admin Manager, People & Culture).
+  - 업종 표 "Colleges: Admissions, Timetabling and Accountant": education 템플릿에 Timetabling, Accountant 없음(Principal, CFO, Admissions Officer, Lecturer, Student Support, IT Manager / Programmer, Admin Manager). 또 education은 17개 "초안" 템플릿 중 하나이고, 제안서의 심층 3종은 어린이집, 요양, **리테일**.
+  - "Weak areas retrained before go-live": 코드에 재훈련 루프 없음. 평가 실패 시 status "failed"로 끝나고, SOP 추가 시 "evals_stale" 표시만.
+  - "Limits per agent, such as payments over $500": 코드와 README는 **워크스페이스 단위** 한도(기본 $500). 에이전트별 아님.
+  - "Approve or reject in a tap": 승인 UI 없음, CLI만. 콘솔은 읽기 전용.
+  - "Templates for 20 industries": 개수는 맞지만 17개는 분석가 확인 전 초안.
+  - 업종 HR 배치 + HR bundle(hr-module + crew-os): Crew OS는 HR 전용이 아니라 업종 횡단 백오피스 AI 팀. HR Manager는 22개 역할 중 하나일 뿐.
+  - 이름 "Crew OS"(띄어쓰기)로 공개 페이지 운영 중: 제안서는 상표 검색 전 공개 사용 자제를 권고.
+- 제안서 vs 코드
+  - 제안서 아키텍처: LiteLLM + CrewAI/LangGraph + 벡터 검색. 코드: 자체 경량 엔진 + 키워드 검색. README가 차이를 스스로 명시(의도된 단계적 차이).
+  - 제안서 "uploaded PDFs, Word and Excel files are indexed": 코드는 .txt/.md/.csv/.docx만.
+  - 제안서 "more than 18 ready roles": 코드 22개(더 많음, 문제 아님).
+  - 제안서 기본 모델 조합 "Qwen3.8-27B + gpt-oss-20b + DeepSeek V4.1-Flash 또는 GLM-5.3-Flash": .env는 gpt-oss 대신 qwen3-8b, fallback으로 제안서 표에 없는 gemma-4-12b(제안서는 Gemma 4 31B / 26B-A4B). 사소함.
+  - 제안서 목업 G1 "agent preview panel ... token cost": "no paid tokens" 메시지와 어긋날 수 있는 표기(자체 서버 비용 환산이면 문제 없음).
+  - README "17 of 20 reach 90%": e2e 테스트는 "16개 이상"만 확인. 모순은 아니지만 테스트가 더 느슨함.
+- 근거 없는 숫자: 94-100% 자율 완료, 34/34 샌드박스, 7/7 에이전트 90점 이상은 전부 가짜 모델과 placeholder 스킬팩 위의 결과. 마케팅에 쓰면 안 됨.
+- 제안서의 오픈웨이트 모델 이름·버전(Qwen3.8, DeepSeek V4.1, GLM-5.3, Gemma 4, MiMo-V2.6 등)과 벤치마크 순위는 2026-11-14 웹 조사 결과로, 제안서 스스로 "빌드 전 재확인" 필요하다고 함.
+- Colibri 정체 미확정: 제안서가 "공개 프로젝트를 팀의 Colibri로 가정"했고, 그 프로젝트 문서상 HTTP 게이트웨이는 "a queue, not a batch server"(단일 스트림 최적화)라 에이전트 다수 동시 실행이 검증 안 됨.
+
+#### 업종
+- 템플릿 20개: childcare, aged care, retail(이상 3개 심층), healthcare, dental, education, hospitality, construction, real estate, legal, finance and accounting, manufacturing, logistics, agriculture, media, IT and software, recruitment and HR services, property management, government and NGO, automotive
+- 결론: **업종 횡단 제품.** 허브의 "HR" 한 칸에 묶는 것보다 "Operations / 모든 업종" 성격. 다만 허브에 그런 카테고리가 없다면 HR 유지 + 어린이집·요양·교육·리테일 페이지에서 cross-link가 현실적. 제안서가 파일럿으로 고른 업종은 어린이집, 요양, 리테일.
+
+#### 겹침
+- Watchdog(AI 에이전트 감독): 개념이 가장 많이 겹침. 둘 다 "AI 에이전트의 위험 행동은 사람 승인, 킬 스위치, 해시 체인 감사 로그, 업종 템플릿(Watchdog 33개 / CrewOS 20개)". 차이: CrewOS는 에이전트를 **만들고 돌리는** 쪽, Watchdog는 이미 있는 에이전트를 **감시·정지하는** 쪽. 둘 다 LiteLLM 게이트웨이를 언급. 자연스러운 조합은 "CrewOS가 만든 팀을 Watchdog이 감독". 두 폴더가 서로를 언급하지는 않음(문서 근거 없음).
+- BlueGen: 같은 팀, 같은 Colibri/오픈웨이트 스택, 같은 프로젝트 구조, 같은 고객 업종(어린이집, 요양, 리테일, 치과, 칼리지). CrewOS의 Receptionist/Marketing 에이전트의 "문의 응대, 리드 육성"이 BlueGen의 리드 운영과 일부 겹침.
+- HR Module(`hr-module`, 같은 HR bundle): HR Module은 사람이 쓰는 HR 시스템, CrewOS의 HR Manager 에이전트는 로스터, 채용 파이프라인, 휴가, 자격증 추적을 "대신 해 주는" AI. 기능 설명이 겹쳐 보일 수 있음. CrewOS 쪽 HR 연동(hr_system 도구)은 mock.
+- 업종별 제품: Childcare(로봇)·LMS·SMS·Aged care(AI Human Rights Stack) 등 각 업종 전용 제품과, CrewOS의 업종 템플릿(어린이집 등록·비율, 칼리지 입학·시간표)이 같은 업무를 다른 방식으로 약속. 특히 SMS(문의, 입학, 시간표)와 CrewOS education 템플릿은 거의 같은 업무 목록.
+- 이 repo의 `governance-platform` 제품 폴더(CLAUDE.md 목록): 이름만으로는 Watchdog 쪽에 가깝지만, CrewOS의 승인·감사 기능과도 연결될 수 있음(문서 근거 없음).
+
+#### 사이트 배치안
+##### Tool row (업종 페이지)
+- name: Crew OS (상표 검색 전이면 내부명 유지 여부 확인 필요)
+- short-name chip: Crew OS
+- summary: An AI team for your daily back-office work. (현재 문구 유지 가능)
+- desc: Describe how your business runs, and Crew OS proposes a team of AI roles, trains them on your own procedures and lets them take on routine work step by step, bringing the exceptions to you.
+- highlights
+  - [A team from one description, "Crew OS turns a description of your business into AI roles with responsibilities and a reporting line.", network]
+  - [Trained on your own rules, "Agents learn from your procedures and must pass role checks and a practice week first.", book-open]
+  - [You stay in control, "Every agent starts by suggesting. Safety issues and payments above your limit always come to a person.", shield-check]
+
+##### Tool page
+- hero desc: Most of the back office is the same work every day. Crew OS designs a team of AI roles for your business, trains them on your procedures, and lets each one take on more only after it proves itself. Anything risky or unclear comes to you.
+- journey: orgchart (현재 형식 유지). 단 예시 역할은 템플릿에 있는 이름으로 교체
+  - prompt: We run a childcare centre with three rooms, 40 families and a small office team.
+  - lead: CEO agent · "Hands out the work and reports to you"
+  - roles: Receptionist (Live) · Accountant (Live) · HR Manager (Practice week) · Educational Leader (Training) · Operations Manager (Training)
+  - note: Roles from a library of 22 · Templates for 20 industries
+- features
+  1. Designed from your description · "Crew OS reads how your business works and proposes roles, responsibilities and who reports to whom." · Industry detected from your words · Gaps and overlaps flagged · Edit everything before it goes live · 시각: 프롬프트 카드 → 조직도
+  2. Trained on your own rules · "Agents learn from your procedures, documents and worked examples, then prove they are ready." · Role checks with a pass mark of 90 out of 100 · A practice week on sample data, never real customers · Checked again when your procedures change · 시각: 점수 막대 + "Practice week passed" 배지
+  3. You set how far each agent goes · "Agents start by suggesting and move up one level at a time." · Suggest only, Act and report, Full auto · Full auto only for low-risk routines · A spending limit for your workspace, such as $500 · 시각: 3단 레벨 스위치
+  4. Exceptions come to you · "When an agent is unsure or a task is above its limit, it stops and waits for a person." · Approve, reject, reply or reassign · Backup approver if no one answers · Pause one agent or the whole team · 시각: 예외 카드 + Pause all 버튼
+  5. A daily summary and a full record · "A short summary for the owner every evening, and a log of every action that shows if anything was changed." · Share of tasks done without a person · Results for each agent · Tamper-evident activity log · 시각: 요약 카드 + "Log verified" 배지
+- ai cards (현재 feed 형식 유지 가능. 숫자는 예시임을 유지)
+  - [headset, "Reception", "Answers enquiries and books tours and appointments."]
+  - [calculator, "Accounts", "Matches payments and follows up overdue invoices."]
+  - [users, "Rosters", "Suggests relief staff when someone calls in sick."]
+  - [layers, "A CEO agent", "Hands work between agents and sends you a summary every day."]
+- extra (업종 표): 템플릿 역할 이름에 맞춰 교체
+  - Childcare · "Receptionist, Accountant, HR Manager and Educational Leader for enquiries, fees, rosters and room ratios." · "Any child-safety incident or ratio breach."
+  - Aged care · "Care Coordinator, HR Manager, Receptionist and Admin Manager for handovers, rosters, family calls and resident files." · "Falls, medication issues and every care decision."
+  - Retail · "Inventory Manager, Accountant, Customer Service and Marketing for reorders, invoice matching, orders and weekly specials." · "Refunds outside policy and promotions before they go out."
+- audience cards
+  - [Business owners, "Hand routine work to an AI team and review only what needs you.", 사진: 사업주가 휴대폰으로 일일 요약 확인]
+  - [Centre and practice managers, "Rosters, enquiries and invoices handled every day, with anything risky sent to you.", 사진: 어린이집 원장 또는 클리닉 매니저]
+  - [Office and admin teams, "Fewer repeat tasks, with a clear record of what each agent did.", 사진: 작은 사무실 팀]
+- FAQ
+  - Q: Does Crew OS act on its own? A: Only as far as you allow. Every agent starts by suggesting, and moves up one level at a time after it passes its checks. Risky work always comes to a person.
+  - Q: What always comes to a person? A: Safety incidents, clinical or legal judgement, hiring and firing, payments above your limit and anything that commits your business publicly.
+  - Q: Which businesses is Crew OS for? A: Organisations with routine back-office work. Templates cover 20 industries, starting with childcare, aged care and retail.
+  - Q: Where does the AI run? A: Crew OS is designed to run open models on servers managed by Formee, rather than paying a commercial AI service per request.
+  - Q: How can I try Crew OS? A: Use Get notified on this page to hear when Crew OS launches, or contact the Formee team to talk through a team for your business.
+- 빼야 할 주장: "90% of tasks without a human"을 성과처럼 쓰는 것, 94-100%, 34/34, 7/7 같은 시뮬레이션 숫자, "Weak areas retrained before go-live"(미구현), "Limits per agent"(워크스페이스 단위), "Approve in a tap"(앱·UI 없음), 특정 연동 이름(Xero, Xplor/OWNA, WhatsApp Business 등)을 연결된 것처럼 표기, "no cost" 또는 "free AI"(서버 비용 있음), 템플릿에 없는 역할 이름(Compliance, Room leader, Timetabling), 가격표를 확정가처럼 보이게 하는 것, HR 전용 제품처럼 보이게 하는 문구
+- 필요 아이콘: 현재 목록(network, book-open, shield-check, headset, calculator, users, layers, circle-alert, baby, heart-pulse)으로 충분. 리테일 행을 넣으면 "shopping-cart" 또는 "store"(lucide) 추가 필요할 수 있음.
+
+#### CEO에게 확인할 것
+- 공개 이름: 상표 검색 결과 전까지 "Crew OS"를 허브에 공개해도 되는지, 백업 이름 후보가 있는지 (crewos.ai가 같은 카테고리로 영업 중)
+- 허브 업종: HR에 두는 게 맞는지, HR bundle(hr-module + crew-os)에 넣는 게 맞는지. 업종 횡단(Operations) 성격으로 옮길지
+- 가격: 허브의 $29/$79/$199가 근거 있는 숫자인지. 과금 단위(워크스페이스당, 에이전트당, 작업량당)
+- 착수 시점: 제안서상 BlueGen 첫 릴리스 이후. 현재 진행 상태와 Jira 계획 유무
+- Colibri: 제안서가 가정한 GitHub 공개 프로젝트가 맞는지, 동시 처리 한계는 확인했는지
+- Watchdog와의 관계: 같은 팀이 감독 레이어로 붙일 계획인지, 별개 제품인지
+- 파일럿 업종과 워크스페이스: 어린이집, 요양, 리테일 확정 여부. 허브 업종 표를 Colleges 대신 Retail로 바꿔도 되는지
+- PDF(11/19)와 docx(11/22)는 본문이 같음 (12/04 확인). 최신본 표기는 docx 기준으로 두면 되는지
+
+#### 가장 큰 리스크
+- 허브가 "AI 팀이 일상 업무를 대신 처리한다"는 완성 제품처럼 소개하고 가격까지 달았지만, 실제로는 AI 모델 호출 0, 연동 0, UI 0인 뼈대이고 평가 점수와 90% 자율률은 가짜 모델 위의 순환 검증 결과임. 여기에 같은 카테고리의 "CrewOS" 상표 충돌까지 있어, 공개 이름과 숫자를 그대로 쓰면 과장 광고와 이름 분쟁 두 가지 위험이 겹침.
+
+### 2-14. Course Design (Course guide)
+
+#### 읽은 파일
+- 원본: `00_SharePoint_FORMEE DESIGN TEAM/03. UI UX/Others/Course guide/Formee_Education_Course_Design_V3_17.html` (단일 HTML 1개, 약 478KB, 11/23 수정). 읽기만 함, 실행 안 함.
+  - 구성: CSS 약 42KB + React 18.3.1 / Babel standalone (unpkg CDN) + `text/babel` JSX 스크립트 1개 약 6,280줄. base64 이미지 없음.
+  - JSX 전체에서 화면 문구와 데이터 상수(PHASES_TEMPLATE, COURSES, FRAMEWORK_LIBRARY, SAMPLE_PROVIDERS_BY_COURSE, UNIT_* 데이터, SECTION_AI_CONFIG)를 추출해 읽고, 라우팅(`App.renderMain`, `SECTION_ORDER`), AI 호출(`window.claude.complete`), 타이머(setTimeout/setInterval), 내보내기/업로드 처리 부분을 정독.
+- 허브: `Formee hub (Yejin)/data.js` course-design 항목(1812~2040줄, archived 포함), `education-bundle`, `scenes.js` edCourse(1086줄), `hub.js` 16줄, `site.js` 아이콘 매핑.
+- 비교용: `docs/all-products-summary.md` 2-2 Watchdog(형식), 2-7 LMS(겹침).
+- 없는 것: 기획서/PRD/요구사항 문서 없음. 버전 이력(V3_17 이전 버전) 없음. 백엔드 코드 없음.
+
+#### 무엇인지
+- **고등교육/직업교육 기관이 새 과정(course)을 기획부터 인가(accreditation) 제출 직전까지 만드는 AI 보조 커리큘럼 설계 도구**의 클릭형 프로토타입. 앱 이름은 사이드바 기준 "Formee Education", AI 이름은 "Ask Formee".
+- 흐름: Course Setup(과정 정보, 입학 요건) → Phase 1 Business Proposal → (Phase Bridge: 벤치마크 기관 3~5곳 선택) → Phase 2 Course Builder → Phase 3 Unit Builder → Phase 4 Teaching & Delivery. 하단 고정 바에서 "Save & Next"로 23개 섹션을 순서대로 이동.
+- 대시보드 문구: "Four phases, gated by approval", "Start from a business case. Formee handles the rest."
+- 데모 과정: SCEI-HE의 Master of Occupational Therapy(AQF Level 9, OT)가 거의 모든 화면의 샘플 데이터. 그 외 목록에 Social Work, Nursing, Early Childhood, Counselling, Accounting, IT, Pacific Maritime Institute(NZQA) 등 9개 과정이 정적 데이터로 있음.
+- 용어 풀이
+  - AQF: 호주 학위 수준 체계(Level 5 Diploma ~ Level 9 Masters). CLO/ULO: 과정/과목 학습성과. GA: 졸업생 역량(Graduate Attributes).
+  - TEQSA HESF 2021: 호주 고등교육 규제기관과 기준. NZQA: 뉴질랜드 자격청. OTC/AASW/AHPRA/AITSL: 작업치료, 사회복지, 보건인력, 교사 전문 인가 기관.
+  - CRICOS: 유학생 과정 등록. HEIMS basis codes: 정부 보고용 입학 근거 코드. ASCED: 호주 학문 분야 분류.
+
+#### 누구를 위한 것인지
+- 구매자: 호주(일부 NZ) 사립 고등교육기관/대학의 학사 책임자, 신규 과정 개발 부서, 품질/인가 담당.
+- 사용자(화면 기준): Course Director(로그인 사용자 "Dr Elena Patel, Course Director"), 학술 교원(과목 설계), 검토자 역할 5종(Director, Academic Board, Industry Advisor, External Reviewer, TEQSA Reviewer: 제안서 댓글 역할).
+- 결재 흐름(제안서 상단 approval rail): AI Draft → Director Review → Academic Board → Submit to TEQSA.
+- 사실상 첫 고객 상정: SCEI-HE(교육기관명이 샘플 데이터 전반에 하드코딩). 구버전 잔재 코드에 `admin@acaihe.com`도 남아 있음.
+
+#### 핵심 특징
+- 4단계 + 브리지 구조로 "사업 타당성 → 과정 구조 → 과목 → 수업 자료"를 한 흐름으로 연결.
+- 모든 AI 생성이 Course Information(과정명, AQF 레벨, 전달 방식, 분야, 학비)을 문맥으로 읽는다는 설계("Every AI generation across all four phases reads this form for context").
+- 벤치마크 기관 선택이 Phase 2 진입 필수 조건(최소 3곳, 화면 문구). 기관 세트를 바꾸면 관련 섹션에 "outdated !" 표시가 붙고 재생성 요구.
+- 인가 매핑을 프레임워크별 매트릭스(표준 × 과목)로 여러 개 동시에 관리 + Cross-framework summary.
+- 제안서 문서에 문장 단위 앵커 댓글 + 선택 구간 AI 재작성 + AI 제안 추가문 Accept/Edit/Discard.
+- 사람 검토 상태 표시: CLO/평가 "Approved/Draft" 토글, "Applied to document. Marked as needs review." 토스트.
+
+#### 주요 기능
+- Course Setup
+  - Course Information: 과정명, AQF 레벨(Certificate IV~Masters by Research), CRICOS 코드, 기간(주), 전달 방식, 국내/유학생 학비, 비수업료, 총비용 자동계산, ASCED 분야(대/세부), Work Component 시간 자동계산. "Autofill with AI" 버튼.
+  - Course Admission: 국내/유학생 탭, HEIMS 입학 근거 7종, 최소 학력, ATAR/가산점(지역, EAS), IELTS/PTE/TOEFL/Cambridge 기준, 선수과목, 제출서류, 비자(Subclass 500/590), OSHC, GTE 진술서, 재정 증빙.
+- Phase 1 Business Proposal
+  - Industry Scan: 공석 수, 중위 연봉, 취업률, 2028 수요 KPI, 수요 동인 3개, 5년 성장 차트, 구인공고 표(SEEK/LinkedIn/Indeed 표기), "84개 스킬 용어 → 8개 역량 그룹으로 군집, Phase 2 GA로 전달".
+  - Environmental Scan: 경쟁 기관 4곳 비교표(기간, 연 학비, 정원, 방식, 차별점), 시장 공백, 차별화 전략 3개.
+  - Consultation Log: 이해관계자 협의 기록 표(날짜, 기관, 담당자, 유형, 방식, 결과, 증빙 파일). 입력 3가지: 표에 직접, CSV 가져오기(템플릿 다운로드), **메모 붙여넣기 → AI가 행으로 추출**. 행별 "AI Summarise"로 제안서용 공식 문단 작성.
+  - Business Proposal: 편집 가능 문서(5개 장), 목차, 문장 하이라이트 댓글, 댓글별 "AI update/Resolve/Decline", 버전, Export .docx, approval rail.
+- Phase Bridge: Select Education Provider(검색 → 선택 3~5곳, 수동 추가). 이후 모든 Phase 2 AI 제안의 문맥으로 사용.
+- Phase 2 Course Builder
+  - Course Overview(목적, 입학요건, 대상 학습자, AQF 디스크립터 정렬표), CLO(Bloom 분포, AQF L9 임계 체크), Graduate Attributes 8개(근거 출처, OT Board 표준 매핑), Unit Configuration 16개 과목(코어/선택, 선수/동시수강 2단계 입력).
+  - Accreditation Mapping: 프레임워크 라이브러리 6종(TEQSA HESF 2021, AASW ASWEAS 2024, OTC 2018, AHPRA 등록기준, AITSL, NZQA Programme Approval). 템플릿 업로드 또는 선택 → 매트릭스, 셀에 증거 코드 입력, 진행률, 복제/이름변경/내보내기, Cross-framework 커버리지 요약.
+  - Benchmarking Report: 과목 수, 학점, CLO 수, GA 정렬, 평가 유형, 실습 시간, 전달 방식, 연 학비를 선택 기관과 비교 + 항목별 분석 문구.
+- Phase 3 Unit Builder: Unit Overviews, ULO(Bloom 동사, CLO 참조 수), Unit Content(주제 체크리스트), Weekly Teaching Schedule(12주, 2단계 입력, PDF 다운로드 버튼), Assessments(과목당 3~4개, 가중치 합 100% 검증, ULO/CLO 매핑, Approved/Draft).
+- Phase 4 Teaching & Delivery: Assessment Tasks & Rubrics(HD~F 5단계 기준표, Phase 3에서 확정 안 된 과제는 잠김), Marker Guide(모범 HD 답안, 흔한 오류, 모더레이션 절차), Study Guide(주차별 읽기, 자가점검 질문, 핵심 용어), Lecture Decks(주차별 슬라이드 개요 → .pptx 생성, Canva 편집 안내).
+- 전역: 플로팅 "Ask Formee" 패널(섹션별 빠른 실행 칩 3~4개 + 자유 프롬프트, Apply/Regenerate/Copy), 상단 검색, Export 버튼, 토스트.
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** HTML 한 파일 전체 확인. 화면의 A$39,800/yr, $48,500/yr 등은 대학 학비 샘플 데이터
+- 가격: **원본에 없음.** 허브 data.js의 course-design에도 전용 `prices`가 없어 공용 PRICING.tiers(CEO pricing.json, "illustrative starter prices, NOT final")를 씀.
+- 화면 숫자는 전부 하드코딩된 샘플(성과 수치 아님): 공석 1,247 (+18.4% YoY), 중위 연봉 $92,400, 취업률 94%, 2028 수요 +2,300, 지방 공고 38%, 공석 기간 94일, 스킬 84개 → 8그룹, 학비 A$39,800 vs 섹터 중위 A$42,300, 실습 1,000시간, 지도 비율 1:8 vs 1:14, Formee validation score 74%, 제출 목표 2026-06-30.
+- 규칙성 숫자: 벤치마크 기관 3~5곳(최소 3), 과목당 평가 3~4개 + 가중치 합 100%, 12주 수업, 루브릭 5단계(HD/D/C/P/F), AI 패널 표기 "claude-sonnet-4 · 1500 tok".
+- 강한 소구점(구조로 뒷받침되는 것): 사업 제안서부터 수업 자료까지 하나의 흐름, 과정 프로필을 모든 AI 초안의 문맥으로 사용, 다중 인가 프레임워크 매트릭스, 회의 메모 → 협의 기록 자동 추출, 문장 단위 검토 댓글.
+
+#### 규정/컴플라이언스 주장
+- 코드에 나오는 것: TEQSA / HESF 2021, AQF(레벨 디스크립터 정렬표), NZQA, OTC Standards 2018, OT Board 역량기준 2018, AASW ASWEAS 2024, AHPRA 등록기준, AITSL, CRICOS, HEIMS, ASCED, ESOS Act("Compliant with ESOS Act obligation" 체크박스 라벨), OSHC, GTE, Subclass 500/590/485.
+- 모두 "양식/표준 목록/매핑 지원" 수준. 인가 통과 보증 문구는 없으나, 아래 표현은 보증처럼 읽힘:
+  - 대시보드 샘플: "NZQA-approved. All four phases complete and accreditation submitted." (가상 과정)
+  - 제안서 샘플 본문: "mapping integrity is verified by Formee at every save" (코드에 그런 검증 없음)
+  - Accreditation Report(현재 숨김): "following TEQSA / O..." 형식 준수 서술, "Formee validation score".
+- 표준 내용 자체의 정확성 미검증: 프레임워크별 표준 라벨은 요약 한 줄씩이고 원문 대조 흔적 없음. 샘플 리뷰어 댓글이 스스로 "OT Council's revised 2024 criteria를 참조하라, 2018만 쓰지 말라"고 지적함(라이브러리는 2018 기준).
+- GTE(Genuine Temporary Entrant)는 호주에서 Genuine Student 요건으로 바뀐 것으로 알고 있음: 최신 규정 반영 여부 확인 필요.
+- 개인정보, AI 데이터 처리 위치, 학생 데이터 관련 언급 0건.
+
+#### 코드 실제 상태
+- 판정: **프론트엔드 단일 HTML 프로토타입. 백엔드, 저장소, 인증, 외부 연동 없음.** 진짜로 동작하는 것은 AI 호출 3곳(Claude 아티팩트 런타임 안에서만)과 일부 로컬 상태뿐.
+- 실제 동작(조건부)
+  - `window.claude.complete` 호출 3곳: (1) Ask Formee 패널 생성, (2) Consultation Log 행별 AI Summarise, (3) 메모 붙여넣기 → JSON 행 추출. 이 함수는 Claude.ai 아티팩트 환경에만 있으므로 **파일을 브라우저에서 그냥 열면 "Generation failed"**. 모델 표기 "claude-sonnet-4"는 정적 문자열.
+  - CSV 템플릿 다운로드(Blob)만 실제 파일 생성. CSV 업로드 파싱 여부는 화면 흐름 위주.
+  - 벤치마크 기관 선택 세트와 outdated 표시만 localStorage(`formee_providers`, `formee_outdated`)에 저장. 나머지 입력은 새로고침 시 사라짐.
+  - 표 편집, 가중치 합계, Bloom 분포, 매트릭스 진행률 계산 등은 로컬 상태로 동작.
+- 목업(가짜)
+  - Industry Scan / Environmental Scan: "pulling live job-market data from SEEK, LinkedIn and Indeed" 진행바는 setInterval 랜덤 애니메이션. 결과는 하드코딩. 외부 API 호출 0.
+  - Provider 검색: setTimeout 후 `SAMPLE_PROVIDERS_BY_COURSE` 정적 목록(USyd, Monash, La Trobe, JCU, UQ, Deakin, CQU, Flinders, Otago, King's College London)을 검색어로 재정렬만 함.
+  - Benchmarking "Generate report": 1.1초 setTimeout 후 정적 표.
+  - Course Information "Autofill with AI": 0.9초 후 고정값(MOT-2026, CRICOS 0101892M 등) 채움. AQF "Validate"/"Expand"/"Regenerate"는 2초 스피너만.
+  - 인가 템플릿 업로드: 파일명만 읽고 "Detected Standard 1~5 / Extracted from upload." 자리표시 5행 생성. 매트릭스 초기 셀은 `seedCells`로 밀도 기반 자동 채움(근거 없는 샘플).
+  - Lecture Decks: `http://localhost:3000/generate-pptx`로 POST 후 실패해도 "If server not available, simulate success". 다운로드 버튼은 Canva 새 창만 엶. 출력 경로 `/mnt/user-data/outputs/...`는 Claude 샌드박스 경로.
+  - Export .docx / Download PDF / Export all 버튼: 대부분 onClick 없음(무동작).
+  - AI 패널 "Apply to document": 문서를 바꾸지 않고 토스트만 표시.
+  - 승인: approval rail은 정적 배열(Dr Patel 2 May 등). **승인/반려 버튼이나 단계 전환 로직 없음.** 사이드바 잠금은 과정 데이터의 고정값 `activePhase`로만 결정되고, 하단 "Save & Next"는 잠금과 무관하게 다음 섹션으로 이동.
+- 빠진/죽은 코드
+  - `UnitOutlines`, `AccreditationReport` 컴포넌트는 남아 있지만 라우팅에서 "removed" 주석 처리. 사이드바에도 없음.
+  - Timetable은 AI 칩 설정에만 있고 화면 없음. `NewCourseWizard`(Strategic Context, Financial Analysis 단계가 있던 구버전 마법사, "AI Support" 챗)도 미사용.
+  - 섹션 번호 오류: Weekly Teaching Schedule와 Assessments가 둘 다 "Phase 3 · Unit Builder · 4".
+- 기술: React 18 development 빌드 + 브라우저 Babel 변환(운영용 아님), 외부 CDN 의존.
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 허브 data.js vs 원본
+  - highlight "Each phase opens only when the last one is approved" / journey gate "Approved, so ... opens": 원본은 승인 단계를 **보여주기만** 하고 실제 게이트 로직 없음. 설계 의도로는 맞지만 기능처럼 쓰면 과장.
+  - journey 마지막 gate "Accreditation package ready to submit": 원본 V3_17에서 Accreditation Report 화면이 **제거됨**.
+  - FAQ "Unit outlines export as Word documents": Unit Outlines 화면 **제거됨**, .docx 버튼은 무동작. "Phase 4 produces ... lecture decks": .pptx 생성은 로컬 서버 전제 + 성공 가장.
+  - feature "Skills found in live job ads", FAQ "Industry scans draw on job ads and workforce reports": 원본은 정적 샘플. SEEK/LinkedIn/Indeed 연동 코드 없음.
+  - highlight "Mapped to accreditation ... with gaps flagged": 원본은 셀 채움률과 단위별 커버리지 %만 있고 명시적 "gap" 플래그 없음(허브 edCourse 장면의 "Gap" 셀은 허브가 만든 표현). Environmental Scan의 "Identified gap"은 시장 공백이라 다른 의미.
+  - "Upload your own accreditation template": 원본은 파일명만 받고 표준은 자리표시 5행.
+  - "The sector median on every measure": 원본 표는 일부 항목(과목 수, 학점, 학비)만 중위값 언급.
+  - AI 예시 답변(data.js `ai.a`)에 고객 기관명 "SCEI-HE"와 "accredited by the Occupational Therapy Council" 문장이 그대로 들어감. 고객명 노출 + 인가 사실처럼 읽힘.
+  - extra(handoff) 표의 Quality and accreditation 행 "before the package is submitted": 패키지 화면 제거와 동일 문제.
+- 허브 내부 불일치: `hub.js` 16줄 구 문구 "Plan units, lessons and assessments with AI that follows your curriculum." 가 data.js 최신 desc와 다름("lessons" 개념은 원본에 없음, 단위는 course/unit/week).
+- 원본 내부 불일치
+  - 대시보드 "How Formee works" 카드가 Timetable, MOU templates, accreditation report package, "full unit outlines exportable as .docx", "benchmarking against five comparable programs"를 약속하지만 앞 3개는 화면 없음, 벤치마크는 3~5곳.
+  - AI 칩 문구 "Draft 6 CLOs"/"Configure 10 units across 4 semesters" vs 화면 데이터 CLO 5~6개, 과목 16개.
+  - 인가 프레임워크 OTC 2018 기준 vs 샘플 댓글이 2024 개정 기준 요구.
+- 실존 기관 데이터: 경쟁 대학명, 학비, 정원, 차별점이 실제 기관 이름으로 하드코딩. 출처 표기 없음.
+
+#### 업종
+- Education. 세부: 호주/뉴질랜드 고등교육(HE, AQF 7~9) 중심, VET(Diploma, Certificate IV) 일부 포함. 보건/복지 전문직 과정(OT, 간호, 사회복지, 상담) 인가에 특히 맞춰져 있음.
+- K-12 학교용 아님(허브 2026-11-30 archived 문구 "for schools, colleges"는 원본과 안 맞아서 바뀐 것이 맞음).
+
+#### 겹침
+- **LMS: 중간.** LMS의 unit_draft(개요 → 13주 초안), assessment_generate(과제 + 루브릭 + 가이드), ULO 표가 Course Design의 Phase 3~4와 겹침. 단 주차 수가 다름(LMS 13주, Course Design 12주). LMS 카탈로그에 있지만 안 쓰이는 `skills_graph`, `draft_ulo`가 Course Design의 GA/ULO 기능과 같은 개념. 역할 분리 제안: Course Design = 과정 개발과 인가 준비(개설 전), LMS = 개설 후 운영.
+- **Grading(Marking & Grading): 작음~중간.** 루브릭(HD~F)과 Marker Guide(모범 답안, 모더레이션)는 채점 준비물. 실제 채점은 없음.
+- **SMS: 작음.** Course Information/Admission 필드(CRICOS, HEIMS 입학 근거, 학비, ASCED)는 SMS의 과정 마스터 데이터와 같은 항목. 연동 설계 없음.
+- 같은 기관(SCEI-HE)을 전제로 한 점은 LMS/SMS/Watchdog과 공통.
+
+#### 사이트 배치안
+##### Tool row (Education 업종 페이지)
+- name: Course Design
+- chip: Course Design
+- summary: From business case to accreditation-ready course.
+- desc: AI drafts each part of a new course, from the business case to unit outlines and teaching materials, and your team reviews every section.
+- highlights
+  - [Four phases in one flow, "Business case, course structure, units, then teaching materials, each built on the last.", layers]
+  - [Mapped to your standards, "Map outcomes and assessments against each framework your course must meet.", list-checks]
+  - [Reviewed by your people, "Comments sit on the exact sentence, and drafts wait for a person to approve.", circle-check]
+
+##### Tool page
+- hero desc: Course Design walks a new course from the business case to teaching materials. It reads your course profile, drafts each section with AI, and keeps comments and sign-off with the people responsible.
+- journey: phases (현재 data.js 구조 유지). gate 문구만 수정 제안
+  - "Ready for director review" / "Ready for unit design" / "Ready for teaching" / 마지막 gate: "Materials ready for review" (Accreditation package 삭제)
+- features (현재 4개 유지, 문구 수정)
+  1. Industry and market scans · "See which skills employers ask for and how similar programs compare, then carry those skills into your graduate attributes." · points: Skills grouped into attribute themes · Comparable providers, fees and market gaps · Attributes carried into the Course Builder ("live job ads" 삭제)
+  2. A business proposal for the board · 현재 문구 유지 ("Meeting notes turned into consultation log entries"는 원본 기능과 일치)
+  3. Accreditation mapping · "Map the course against each framework it must meet, unit by unit, and see coverage before you submit." · points: Standards from bodies such as TEQSA, OTC and AASW · Several frameworks side by side · Evidence codes in each cell ("Upload your own template"은 CEO 확인 후)
+  4. Benchmarking · "Compare the course with three to five similar programs you choose, with a short note on each measure." · points: Credit points, outcomes, placement hours and fees · Your points of difference called out
+- ai: type ask 유지. 예시 답변에서 기관명 제거 제안
+  - q: "Rewrite the selected passage at AQF Level 9 depth."
+  - a: "This two-year, AQF Level 9 coursework program prepares graduates for registration as occupational therapists, with placements built into both years."
+  - side 카드 3개 현재 유지.
+- extra(handoff): Quality and accreditation 행 "The evidence, before the course is submitted for approval."로 수정.
+- FAQ 수정안
+  - Q: Does AI design the course? A: No. AI drafts each section, and the course director and academic board review it before the next phase.
+  - Q: Where does the market data come from? A: Scans summarise job ads, workforce reports and comparable programs for your review. You can edit every figure.
+  - Q: Can we export the documents? A: Sections can be exported for review and submission. (형식 명시는 export 구현 확정 후)
+  - Q: What do we need to start? A: 현재 문구 유지.
+- hub.js 16줄 구 desc 교체 또는 삭제 제안.
+- 빼야 할 주장: "live job ads", "Accreditation package ready to submit", "Unit outlines export as Word", "gaps flagged"(구현 전), "verified by Formee", validation score 74%, SCEI-HE 및 실존 대학명/학비, "NZQA-approved"/"accreditation submitted" 류 샘플, TEQSA/OTC 인가 보장, 모델명(claude-sonnet-4), Canva 연동처럼 읽히는 표현, Timetable/MOU 템플릿.
+- 아이콘: 현재 site.js `pencil-ruler` 유지. 추가 필요 없음.
+
+#### CEO에게 확인할 것
+- V3_17이 최신본인지, 이 파일의 개발 출처(Claude 아티팩트로 만든 기획 시안인지, 개발팀 스펙인지).
+- 단계 승인 게이트(Director → Academic Board → TEQSA)를 실제 제품 기능으로 만들 계획인지. 허브는 이미 "approval로 다음 단계가 열린다"고 말하고 있음.
+- Accreditation Report와 Unit Outlines를 V3_17에서 뺀 이유와 재도입 여부. 허브 journey/FAQ가 둘 다 약속 중.
+- 시장/구인 데이터의 실제 출처 계획(SEEK, LinkedIn, Indeed는 API 제약 큼).
+- 인가 템플릿 업로드 → 표준 자동 인식이 계획된 기능인지.
+- SCEI-HE 이름과 실존 경쟁 대학 데이터 노출 허용 여부.
+- LMS의 unit_draft/assessment_generate와 같은 엔진인지, 별도 제품인지. Education bundle 안 역할 구분.
+- 가격 모델(과정당, 기관당, 좌석당).
+- 대상 시장: 호주 HE만인지, VET(ASQA)와 NZ까지인지.
+
+#### 가장 큰 리스크
+- 허브가 "승인 게이트, 실시간 구인 데이터, 인가 패키지, Word 내보내기"를 기능처럼 말하지만 원본은 AI 호출 3곳(Claude 런타임 전용)을 빼면 전부 하드코딩 목업이고, 그중 인가 패키지와 Unit Outlines는 최신본에서 아예 빠져 있음.
+
+### 2-15. Marking & Grading Tool (LMS Build 안의 채점 기능)
+
+**출처: LMS Build 안의 채점 기능 (별도 제품 폴더 없음)**. `Others/` 아래에 Marking & Grading 전용 폴더, 문서, 가격표, 피치 덱이 없음. 아래 내용은 전부 LMS Build의 Part 3 (제출, 채점, 성적 공개)와 Part 6 (Feedback Explainer)에서 채점에 해당하는 부분만 떼어 읽은 것.
+
+#### 읽은 파일
+- 소스: `Others/LMS Build/lms_part6.zip` (누적 최종본, 2-7 LMS 참고)을 `scratchpad/sum/unzip_lms6/`에 풀어서 읽기만 함. 실행, 설치, 빌드, 테스트 안 함.
+- 문서: README.md, README_PART3.md (전체), README_PART6.md (grep), docs/DECISIONS.md (채점 관련 D-31, D-33, D-44, D-50, D-57, D-63, D-97, D-99, "Not verified" 줄)
+- 백엔드 정독: backend/app/marking/service.py (362줄), marking/jobs.py (88줄), results/service.py (앞부분), ai/catalogue.py (grade_draft, feedback_explainer, integrity_analysis, appeal_case_file, special_consideration_summary 프롬프트), ai/schemas/grade_draft.json, config.py (AI_GRADER_* 기본값), ai/quality.py (앞부분)
+- 테스트: tests/test_marking.py (13개), tests/test_part3_acceptance.py (10개), frontend/staff-lms/e2e/marking.spec.ts (4개), tests/fakes.py (FakeLiteLLM 확인)
+- 프론트: staff 채점 큐 `lms/units/[id]/assessments/[aid]/marking/page.tsx` (146줄), 학생 `grades/detail/page.tsx` (28줄)
+- 허브 사이트: `Formee hub (Yejin)/data.js` grading 항목 (2041~2075줄), hub.js 17줄, pages.js `NOTIFY`, scenes.js `edGrade`
+- 못 읽은 것: LMS 원본 스펙 "SCEI-HE LMS Design Report v1" (폴더에 없음, 코드가 Section 6.6, 9.6, 19.6.6 등 번호로만 인용)
+
+#### 무엇인지
+- 고등교육 과제를 **루브릭 기준(criterion)별로 AI가 점수와 피드백 초안을 쓰고, 채점자(marker)가 기준마다 수락/수정/거절한 뒤, 과목 코디네이터가 성적을 공개**하는 채점 보조 흐름.
+- 독립 앱이 아님. LMS의 과제(assessment), 제출(submission), 루브릭, 채점 가이드(assessor guide), 학업 진실성(integrity), 성적 공개, SMS 성적 전송에 그대로 붙어 있음.
+- 흐름: 마감 → AI Grader가 최신 제출물마다 2번 채점 (seed 1, 2) → 기준별 점수는 두 번의 평균을 0.5점 단위 반올림 → 우선순위 1/2로 분류 → 채점자 검토 큐 → 코디네이터 공개 → 학생 알림 + Feedback Explainer 열림 → 과목 최종 성적을 SMS로 1건 이벤트 전송.
+- 용어
+  - Assessor guide: 채점자용 채점 기준 설명서. AI 채점 때 저장소에서 읽고 체크섬 확인 (깨지면 AI 채점 중단).
+  - HD/D/C/P/F: 호주 대학 성적 등급 (85/75/65/50 경계).
+  - Priority 1: 사람이 하나씩 봐야 하는 건. 일괄 수락 불가.
+  - H2: "사람 필수" 게이트 중 성적 공개. 서비스 토큰이나 시스템은 403 human_required.
+
+#### 누구를 위한 것인지
+- 코드 기준 사용자: 채점자 (튜터, 교수: `lms_marking:update`), 과목 코디네이터 (공개: `lms_marking:approve`), 레지스트라 (이의신청 결정, 코디네이터나 채점자는 불가), 학생 (공개 후 점수, 피드백, Feedback Explainer).
+- 대상 기관: 호주 고등교육기관 (코드 기관명 SCEI-HE 하드코딩, HD/D/C/P/F, AQF 7). 초중고(K-12) 학교용 등급 체계나 화면은 없음.
+- 구매자: 문서 없음. LMS를 사는 기관이 곧 사용자.
+
+#### 핵심 특징
+- AI 초안은 "시작점일 뿐 최종 성적 아님" (프롬프트 원문: "never a final grade", "Do not inflate marks")
+- 2회 채점 + 불확실하면 사람 우선 검토: 신뢰도 < 0.80, 두 번 채점 차이 > 총점의 10%, 등급 경계 ±2점 이내, 열린 표절/진실성 플래그 중 하나라도 있으면 priority 1
+- 기준별 수락/수정/거절, 모든 변경 전후값 감사 로그
+- 성적 공개는 코디네이터만, 사람만 (H2). 열린 진실성 플래그가 있는 학생은 공개 보류
+- 공개 후 점수 변경은 이의신청(appeal)으로만
+
+#### 주요 기능
+- AI Grader (`grade_draft`): 과제 지시문, 루브릭 (기준별 HD~F 설명), assessor guide (최대 6만 자), 제출 파일 텍스트 (최대 10만 자), AI 사용 신고서, 지각 분을 함께 보냄. 출력 JSON: 기준별 점수 + 2~4문장 피드백, 전체 코멘트, 신뢰도 0~1
+- 실행 시점: 과제 마감 시 매분 도는 `close_assessments` 잡이 자동 큐잉, 또는 버튼으로 수동 실행. 채점자가 먼저 점수를 넣었으면 AI 결과는 버림
+- 채점자 검토 큐: 우선순위 → 제출 시간 순 정렬. 기준별 점수 입력칸 (0.5 단위), 피드백 편집, Accept / Save edit / Reject. priority 2만 일괄 수락
+- 수동 채점: AI 초안이 없거나 거절됐거나, AI가 읽을 수 없는 파일이면 채점자가 직접 입력
+- 성적 공개: 과제 단위 공개 → 학생 알림 "Feedback released". 과목 성적 = 공개된 과제 (점수/총점 × 가중치) 합, 등급 라벨, SMS에 `results.released` 1건 전송, SMS가 수락/거절 응답
+- 리마인더: 검토 큐가 48시간 넘게 쌓이면 코디네이터에게 알림
+- 관련 흐름 (같은 Part 3): 표절 점수 플래그 (기본 임계 25, 실제 공급자 없음), AI 진실성 분석 (권고만), 특별고려 (AI는 요약만, 결정 안 함), 이의신청 (AI 케이스 파일, 결과 권고 안 함)
+- Feedback Explainer (Part 6 학생 도구): 공개된 점수에서만 동작. 채점자 피드백을 쉬운 영어로 풀고 다음 단계 3~4개. "Do not inflate or second-guess the mark"
+- 월간 AI 품질 샘플 (`ai_quality_sample`, 매월 1일): AI 초안 총점 vs 공개 점수가 총점 10% 안이면 일치로 세고, 국내/유학생 코호트별 CSV. DECISIONS D-99 스스로 "not a statistical audit"
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 전용 폴더가 없어 LMS Build 기준. 판매 가격 없음 (AI 월 예산 "grader 1500 AUD/month" 제안은 DECISIONS가 스스로 근거 없다고 적음)
+- 가격: **없음**. data.js grading 항목에도 `prices` 필드 없음 (공용 PRICING 티어로 떨어짐). 유일한 금액은 LMS AI 월 예산 제안 "grader 1500 AUD/month"인데 DECISIONS에 "not in any source"라고 스스로 적음.
+- 숫자 (전부 설정 기본값, 성과 아님): 2회 채점, 0.5점 반올림, 신뢰도 0.80, 불일치 10%, 경계 ±2점, 등급 경계 85/75/65/50, 제출 파일 최대 10개, 검토 대기 48시간 알림, 품질 샘플 월 200건
+- 속도, 정확도, 채점 시간 절감, 교사-AI 일치율 같은 성과 수치: **0건**
+- 사실 기반 소구점: 기준별 초안, 불확실한 건은 사람 우선, 일괄 수락 차단, 사람만 공개, 모든 수정 기록, 학생 데이터 가명화 + 승인된 호주 리전 경로 없으면 AI 채점 자체가 막힘 (DECISIONS Q5: "student-data tasks are blocked")
+
+#### 규정/컴플라이언스 주장
+- 채점 부분에 규정 준수 주장 없음. TEQSA/HESF는 LMS의 컴플라이언스 모듈 쪽 이야기 (2-7 참고).
+- AI 사용 신고서가 과제의 AI 정책과 맞지 않으면 400 `declaration_required` 또는 진실성 플래그. 학업 진실성 정책 지원 기능이지 인증 아님.
+- 정책 문구는 "[DRAFT - SCEI-HE policy text to be supplied (Q8)]" 플레이스홀더.
+- 표절 검사: Turnitin 등 계약 없음 (G7). `none` (기본, 배지 숨김) / `mock` (테스트, 운영에서 거부) 어댑터만.
+
+#### 코드 실제 상태
+- 채점 로직은 **실제 코드**: marking/service.py에 2회 채점, 라우팅 규칙, 0.5점 반올림, 수락/수정/거절 상태 전이, 일괄 수락 차단, 수동 채점, H2 공개, 진실성 보류가 다 구현됨. results/service.py에 과목 성적 계산과 SMS 전송.
+- 테스트: backend test_marking.py 13개 + test_part3_acceptance.py 10개 (그중 채점 직접 관련: 4번 마감 시 AI 초안, 5번 40 vs 46 불일치 → priority 1 + 일괄 수락 거부, 6번 교사 공개 403, 7번 SMS 성적 전송, 그리고 "AI 출력이 깨지면 수동 채점으로", "guide 체크섬 실패 시 AI 중단"). 프론트 Playwright marking.spec.ts 4개 (채점 큐 1개 + 진실성, 연장, 이의신청). README는 통과를 주장하나 실행 안 함 (규칙).
+- 하지만 AI는 한 번도 진짜로 안 돎: 테스트의 AI는 tests/fakes.py `FakeLiteLLM` (미리 써 둔 답 반환), Playwright는 API를 `page.route`로 모킹. DECISIONS "Not verified": "AI Grader quality on real submissions (UAT with Shreyas and Infanta)", "LiteLLM against a real provider". README.md 남은 일 6번도 "UAT of the AI Grader on real submissions".
+- 프롬프트는 원본 프로토타입 텍스트 없이 요약에서 새로 씀 (catalogue.py "ASSUMPTION (DECISIONS D-08)").
+- AI 경로 기본값: 모든 라우트 "unconfigured". 학생 데이터 작업(채점 포함)은 승인된 호주 리전 경로를 설정하기 전에는 막힘.
+- 학생 쪽 화면은 얇음: grades/detail 28줄 (점수 목록만, 기준별 피드백은 과제 상세에서).
+- SMS 없이는 공개 단계가 완결 안 됨 (SMS 변경 C3 먼저 적용해야 과목 성적 공개 가능). SMS 실코드와 대조 안 됨 (D-01).
+- 판정: **코드 일부 동작** (채점 흐름과 사람 승인 게이트는 실코드 + 테스트 존재, 단 실제 AI 모델로 채점한 적 0, 실제 제출물 UAT 0, 배포 0, 단독 제품으로 떼어 낸 코드 0).
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **단독 제품처럼 보임**: 허브는 Marking & Grading Tool을 LMS, SMS, Course Design과 나란히 별도 툴 + Education bundle 구성원으로 보여 주고, 툴 페이지에 "Get notified" (pages.js `NOTIFY = ['grading']`, 지금 이 툴만)까지 달려 있음. 실제는 LMS의 과제, 제출, 루브릭, 성적 공개 테이블과 SMS 성적 전송 위에서만 도는 기능. 떼어 팔 코드, 문서, 가격 없음.
+- hub.js 17줄 (v2-hub.html용): "Mark faster and more consistently" → **근거 없음**. 시간 절감이나 일관성 측정 0, UAT 미실시.
+- data.js summary "AI marking drafts, checked by teachers.": 코드 역할명은 marker (튜터, 교수)이고 대상은 고등교육. "teachers"는 학교 교사로 읽힘. Education 산업 문구 "for schools and educators"와도 결이 다름. HD/D/C/P/F 등급, AQF 7 기준이라 초중고 학교에는 그대로 안 맞음.
+- data.js highlight "checked twice before a marker sees it": 실제는 AI가 두 번 채점해서 평균 내고, 차이가 크면 사람 우선 검토로 보내는 것. "검증"이 아니라 "두 번 돌려 비교". "Drafted twice and compared" 쪽이 정확. scenes.js edGrade 부제 "AI draft, checked twice"도 같음.
+- data.js highlight "Results go out only when the coordinator releases them": 코드와 일치 (H2). 단 `lms_marking:approve` 권한자도 공개 가능.
+- data.js desc "Markers make the call": 일치. 단 최종 공개는 코디네이터.
+- 이전 문구 (archived 11/30) "every product assumed launched": 출시된 적 없음. 실사용 0.
+- 표절 검사: 허브에는 아직 안 나오지만, 코드에 슬롯만 있고 공급자 없음. 앞으로 넣지 말 것.
+- 품질 샘플 "agreement rate"는 스스로 통계 감사 아니라고 밝힘. 정확도 주장으로 쓰면 안 됨.
+
+#### 업종
+- Education (허브 현재값, slug `grading`) 유지가 맞음. 단 코드는 **고등교육 (대학, 사립 HE)** 전용 등급 체계. VET (RTO/ASQA)나 K-12 학교용 근거 없음.
+
+#### 겹침
+- **LMS (2-7): 사실상 같은 코드.** LMS 툴 페이지의 "Marking assist" 기능, "Marking queue" 칩, "Marking drafts" AI 카드와 내용이 그대로 겹침. 허브에 두 번 보이는 셈.
+- Course Design: 루브릭, assessor guide 생성 (`assessment_generate`)은 LMS Part 2에 있고 Course Design 툴의 marker guide와도 겹침. 채점 자체와는 별개.
+- SMS (2-8): 과목 성적 원본은 SMS. 공개 단계가 SMS에 의존.
+- Lumina (2-6): 겹침 없음 (아이용, 채점 기능 없음).
+- Watchdog: 겹침 없음 (LMS DECISIONS Q12 "Watchdog not integrated").
+
+#### 사이트 배치안
+허브 현재값 유지: Education, slug `grading`, name "Marking & Grading Tool", short "Marking & Grading". 단 "LMS 안의 채점 모듈"인지 단독 판매인지 CEO 결정 전까지는 아래처럼 LMS와 함께 쓰는 기능으로 표현.
+
+##### Tool row (Education 페이지)
+- summary: AI marking drafts, checked by markers.
+- desc: AI drafts a mark and feedback for every rubric criterion. Markers make the call, and results go out when the coordinator releases them.
+- highlights
+  - [Marked by criterion, "A draft score and comment for each rubric criterion, drafted twice and compared.", list-checks]
+  - [Markers stay in charge, "Accept, edit or reject each draft. Unclear drafts go to the top of the queue.", circle-check]
+  - [Released by a person, "Results reach students only when the coordinator releases them.", lock]
+
+##### Tool page
+- hero desc: Marking & Grading gives every marker a starting point. AI reads the submission against your rubric and assessor guide, drafts a mark and feedback for each criterion, and sends anything uncertain to the top of the queue. People decide every mark.
+- journey: flow
+  1. Set the rubric · chips: Rubric, Assessor guide
+  2. Close and draft · chips: AI draft
+  3. Review by criterion · chips: Marking queue
+  4. Release results · chips: Release
+  5. Explain the feedback · chips: Feedback Explainer
+- features
+  1. Drafts per criterion · "Each submission is read against the rubric and the assessor guide, criterion by criterion." · checks: Marks and two to four sentences per criterion / Overall comment for the student / Half-mark steps · 시각: 기준별 점수 행 (현재 edGrade 장면 그대로 사용 가능)
+  2. Uncertain work first · "Drafts that disagree, sit near a grade boundary or carry an integrity flag go to the top." · checks: Low-confidence drafts flagged / Bulk accept only for clear drafts / Reasons shown on each item · 시각: 우선순위 배지가 달린 큐 목록
+  3. Every change on record · "Accept, edit or reject each criterion, with before and after values kept." · checks: Manual marking when needed / Audit trail per change / Released marks change only by appeal · 시각: 수정 이력 타임라인
+  4. Release and explain · "The coordinator releases results; students then get plain-English help with their feedback." · checks: Students notified on release / Feedback Explainer after release / Results held while an integrity case is open · 시각: 학생 피드백 카드 + Explainer 채팅
+- ai cards
+  - [sparkles, "Rubric-based drafts", "Marks and comments drafted per criterion from your rubric and guide."]
+  - [scale, "Two passes", "Each draft is run twice; big gaps go to a person first."]
+  - [shield-check, "Details masked", "Student details are masked before any AI call."]
+  - [message-circle, "Feedback Explainer", "Students get plain-English next steps from released feedback."]
+- audience cards
+  - [Markers and tutors, "Start from a draft and spend your time on the work that needs judgement.", 사진: 튜터가 노트북으로 과제 검토]
+  - [Unit coordinators, "See the queue, check the uncertain items and release results in one step.", 사진: 코디네이터가 성적표 확인]
+  - [Students, "Clear feedback per criterion and help understanding what to do next.", 사진: 대학생이 노트북으로 피드백 읽기]
+- FAQ
+  - Q: Does AI decide the grade? A: No. AI drafts a mark for each criterion; a marker accepts, edits or rejects it, and the coordinator releases results.
+  - Q: What does the AI read? A: The assessment instructions, the rubric, the assessor guide and the student's submission.
+  - Q: What happens with unclear cases? A: Drafts with low confidence, a large gap between the two passes, a mark near a grade boundary or an integrity flag go to the top of the queue and cannot be bulk accepted.
+  - Q: Does it work on its own? A: It runs inside Formee LMS, using its assessments, submissions and results.
+  - Q: Is plagiarism checking included? A: Not yet. There is a slot for a similarity provider.
+- 빼야 할 주장: "Mark faster and more consistently" (hub.js), 시간 절감 퍼센트, 정확도, AI-교사 일치율, "checked twice" (→ "drafted twice and compared"), 표절 검사 내장, 단독 설치형처럼 읽히는 표현, "for schools" (초중고), SCEI-HE 이름, AI 예산 AUD 금액, 출시/사용 중 표현.
+- 아이콘: 현재 목록으로 충분 (list-checks, circle-check, lock, sparkles, scale, shield-check). message-circle 없으면 bot으로 대체.
+
+#### CEO에게 확인할 것
+- Marking & Grading Tool은 LMS의 하위 기능인가, 같은 엔진을 떼어 단독 판매할 계획인가? 단독이면 LMS 없이 쓸 과제/제출/루브릭 저장은 어디서?
+- 허브에 LMS와 따로 툴로 계속 둘지, LMS 툴 페이지의 기능 하나로 합칠지 (지금은 내용이 두 번 나옴)
+- 대상: 고등교육만인가, K-12 학교와 VET도 노리나? (등급 체계가 HD/D/C/P/F 고정)
+- 실제 AI 채점 UAT (Shreyas, Infanta) 일정과 결과. 그 전에는 속도, 일관성 주장 금지 확인
+- 표절 공급자 계약 계획 (G7)
+- 가격 모델 (LMS에 포함 / 별도 / 제출 건당)
+- "Get notified" 버튼을 이 툴에만 둔 이유 (출시 예정 툴로 보여도 되는지)
+
+#### 가장 큰 리스크
+- 별도 폴더도 코드도 없는 LMS 내부 기능을 허브가 단독 툴처럼 팔고 있고, 실제 AI 모델로 채점해 본 적이 한 번도 없는데 "Mark faster and more consistently" 같은 성과 문구가 붙어 있음.
+
+### 2-16. Pulse (AI Social Media)
+
+출처: 대표님 제품 폴더가 아니라 우리 디자인팀이 직접 만드는 제품. 실제 서비스 사이트(ai.formeeholdings.com), 이 저장소(FME_AI Social Media)의 prototypes/ai-social-media, Figma "FME_AI-Social-Media" 파일 기준으로 정리.
+
+#### 읽은 파일
+- 실제 가격 페이지: https://ai.formeeholdings.com/pricing (2026-12-04 확인)
+- 허브 데이터: `Formee hub (Yejin)/data.js`의 Sales and Marketing → `pulse` (external, 허브 안에 상세 페이지 없음)
+- 제품 화면과 랜딩: 저장소 `prototypes/ai-social-media/` (pulse-landing 포함)
+
+#### 무엇인지
+- 브랜드를 한 번 등록(Brand Kit)하면 그 브랜드에 맞는 SNS용 이미지, 캐러셀, 영상을 AI로 만들고, 일정을 잡아 게시까지 하는 AI 콘텐츠 플랫폼.
+- Formee 제품 중 유일하게 실제로 운영 중이고, 결제와 로그인을 자체 사이트에서 따로 함.
+
+#### 누구를 위한 것인지
+- 매주 SNS에 올릴 콘텐츠가 필요한 브랜드, 마케팅 담당자, 여러 브랜드를 운영하는 팀(에이전시 포함).
+
+#### 핵심 특징
+- Brand Kit: 로고, 색, 글꼴, 말투를 등록해 두면 모든 게시물에 적용.
+- 크레딧 방식: 이미지 1장 1크레딧, 영상은 길이와 화질에 따라 차감. 생성 전에 비용이 보이고, 실패하면 크레딧이 자동으로 돌아옴.
+
+#### 주요 기능
+- 이미지·캐러셀·영상 생성 (영상 8s부터 30s, 최대 1080p)
+- 음악 생성, 라이브러리 음성과 커스텀 음성(보이스 클론), 영상 내 보이스오버
+- 콘텐츠 기획·일정·게시 (Plan and publish)
+- 트렌드, 분석(Analytics), 여러 브랜드·팀원 관리
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음.** 실제 서비스 가격 페이지 (아래). 대표님 폴더 없음, 우리 제품
+- 가격 (USD, 실제 사이트 기준, 2026-12-04)
+
+| 플랜 | 월간 | 연간 (월 환산) | 연간 총액 | 크레딧 | 영상 | 브랜드 · 팀원 | 커스텀 음성 |
+|---|---|---|---|---|---|---|---|
+| Free Trial | $0 (1회) | - | - | 40, 1회 | 8s, 720p | 1 · 1 | 없음 |
+| Basic | $49 | $42 | $500 (Save $88) | 200 / 월 | 8s, 720p | 1 · 1 | 1 |
+| Standard (Most popular) | $129 | $110 | $1,316 (Save $232) | 520 / 월 | 8s, 16s, 1080p | 3 · 3 | 3 |
+| Premium | $299 | $254 | $3,050 (Save $538) | 1,200 / 월 | 8s~30s, 1080p | 10 · 5 | 5 |
+
+- 연간 결제는 15% 할인, 크레딧은 연간이어도 매달 지급.
+- 크레딧 단가: 영상 8s 기준 480p 10 · 720p 20 · 1080p 48 (30s는 38 · 75 · 180), 이미지·캐릭터 이미지 1, 음악 16s 1 · 30s 2, 커스텀 음성 2, 라이브러리·업로드 음악 무료.
+- 월 크레딧은 이월 안 됨, 따로 산 크레딧은 만료 없음. 추가 크레딧은 유료 플랜만 구매 가능, 자동 초과 과금 없음.
+
+#### 규정/컴플라이언스 주장
+- 가격 페이지 기준 별도 인증·규정 주장 없음. 결제와 세금 처리 방식은 Pulse 자체 사이트 안내를 따름.
+
+#### 코드 실제 상태
+- 실제 운영 중인 서비스 (다른 제품들과 달리 프로토타입이 아님). 허브 사이트에서는 외부 링크로만 연결.
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 허브 가격 규칙과 다름: 허브 공통은 연간 20% 할인인데 Pulse는 15%. 허브 가격표의 Pulse 줄은 "Own plans on the Pulse site"로만 안내하고 있어 충돌은 없음.
+- 허브의 Pulse 링크(`PULSE_URL`)가 실제 서비스(ai.formeeholdings.com)가 아니라 디자인 프로토타입 랜딩(formee-design.github.io/.../pulse-landing)으로 연결됨. 출시 전에 실제 주소로 바꿀지 확인 필요.
+- 허브는 Pulse 플랜 이름을 Basic / Standard / Premium으로 같은 이름을 쓰지만 가격과 포함 내용이 공통 요금제($29 / $79 / $199)와 다름. 사용자가 같은 플랜으로 오해하지 않게 "Pulse has its own plans" 안내 유지.
+
+#### 업종 / 겹침
+- Sales and Marketing (BlueGen과 같은 산업). BlueGen은 리드 데이터·메시지 발송, Pulse는 SNS 콘텐츠 제작이라 기능 겹침 없음.
+
+#### 사이트 배치안
+- 지금처럼 허브 안 상세 페이지 없이 외부 링크 유지 (Visit Pulse).
+- 가격표: "Own plans on the Pulse site" + Visit Pulse. 원하면 요약 한 줄 추가 제안:
+  - "From $49/month, with a free trial of 40 credits."
+
+#### CEO에게 확인할 것
+- 허브의 Pulse 링크를 실제 서비스 주소(ai.formeeholdings.com)로 바꿀지
+- Formee 계정과 Pulse 계정을 나중에 합칠지 (로그인 메모의 "운영 툴이 2개 이상일 때" 단계)
+- 허브 번들(Sales and Marketing)에 Pulse를 넣을지, 계속 따로 팔지
+
+#### 가장 큰 리스크
+- 같은 플랜 이름(Basic / Standard / Premium)이 허브 공통 가격과 Pulse 가격에서 다른 뜻으로 쓰여 혼동될 수 있음.
+
 ## 3. 사이트 구성 제안 (제품 전체)
 
 ### 3-1. 산업별 묶음 제안
@@ -2071,8 +2825,8 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 | Education | lms, sms, lumina-for-kids, grading, course-design | LMS와 SMS는 같은 기관용 한 쌍이라 **세트로 소개**(번들 이미 있음). Marking & Grading, Course Design은 별도 폴더가 없고 LMS 안 기능과 겹침: LMS 하위 기능으로 합칠지 CEO 확인 |
 | Sports | primeform | Primeform(선수 손안의 앱) + **Sportsman 추가**(구장 위의 시스템) |
 | Real Estate | plotara | 유지, 설명 전면 교체 |
-| Sales and Marketing | bluegen, pulse | 유지, BlueGen 설명 교체 |
-| HR | hr-module, crew-os | 변경 없음. 참고: Watchdog의 HR 감독, Childcare 노동권 매뉴얼이 HR과 연결될 수 있음 |
+| Sales and Marketing | bluegen, pulse | 유지, BlueGen 설명 교체. Pulse는 우리 제품이라 외부 링크 + 자체 가격 유지 (2-16) |
+| HR | hr-module, crew-os | HR Module은 유지 (실제로는 SCEI 사내 HR 포털 재구축 빌드, 2-12). **Crew OS는 업종 횡단 제품** (HR Manager는 22개 역할 중 하나)이라 HR과 HR bundle에 둘지, Operations 같은 별도 자리로 옮길지 확인 (2-13). 참고: Watchdog의 HR 감독, Childcare 노동권 매뉴얼이 HR과 연결될 수 있음 |
 
 ### 3-2. 겹치거나 중복되는 제품
 
@@ -2084,6 +2838,12 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - **Lumina vs Childcare Robot:** 연령대(3~6세)와 부모 보고, 아동 개인정보 법이 겹침. 하지만 앱 vs 로봇 서비스라 별도 유지. 아동 개인정보 문구(동의, 부모 확인)는 두 페이지가 같은 말을 쓰게 맞출 것
 - **Aged Care platform vs AI Human Rights Stack:** 같은 제품. 위 표대로 하나로
 - **LMS/SMS vs 기존 Education 툴:** LMS 안에 AI 채점(두 번 검토), 채점 대기열, 루브릭, 과목 13주 초안 생성이 들어 있어 허브의 Marking & Grading, Course Design과 중복. 별도 툴로 계속 팔지, LMS 기능으로 보여줄지 결정 필요
+  - 12/04 확인: Marking & Grading은 **LMS Part 3 채점 기능 그 자체**라 LMS 없이 못 돎 (과제, 제출, 루브릭, 공개가 모두 LMS와 SMS에 있음). 지금 허브는 LMS 툴 페이지의 "Marking assist"와 Grading 툴 페이지가 같은 내용을 두 번 말함
+  - Course Design은 별도 폴더(`Course guide`, 단일 HTML 프로토타입)가 있어 Grading보다 독립성이 큼. 다만 LMS의 과목 초안(unit_draft, assessment_generate)과 같은 엔진인지는 확인 필요
+- **Crew OS vs Watchdog:** 개념이 가장 많이 겹침 (사람 승인, 킬 스위치, 해시 체인 감사 로그, 업종 템플릿). Crew OS = AI 팀을 만들어 일을 시킴, Watchdog = 그런 AI 에이전트를 감독. Watchdog을 Crew OS의 감독 레이어로 붙일 계획인지 확인
+- **Crew OS vs BlueGen:** 같은 스택(자체 서버 오픈웨이트 모델), 같은 고객 업종(어린이집, 요양, 리테일, 칼리지). 제안서상 Crew OS는 BlueGen 다음 프로젝트
+- **HR Module vs Crew OS:** HR bundle로 묶여 있지만 성격이 다름 (사내 HR 포털 vs AI 백오피스 팀)
+- **Pulse 플랜 이름:** Pulse도 Basic / Standard / Premium을 쓰지만 가격과 내용이 허브 공통 플랜과 다름. 가격표에서 "Own plans on the Pulse site" 안내 유지
 - **휴머노이드 로봇 3형제 (Childcare, Aegis, Sportsman):** 같은 업체 후보(Unitree 등), 같은 "아이·사람 근처 안전" 문제, 셋 다 실제 로봇 0대. 사이트에서 로봇 사진, 업체명, 성능 숫자는 셋 다 빼고 같은 원칙("people stay in charge")으로 쓰기
 - **카메라 AI 공통:** Human Rights Stack(현장 블러), BigBrother, Aegis, Sportsman 모두 카메라 영상 AI. "얼굴 인식 안 함", "영상은 현장에 남음" 같은 약속을 제품마다 다르게 쓰지 않도록 정리
 - **SCEI:** LMS, SMS의 실제 대상이고 Watchdog 첫 파일럿, Aegis 시험 감독, Lumina 파일럿 학교로 반복 등장. 사이트에 SCEI 이름을 쓸지 한 번에 정하기
@@ -2113,9 +2873,39 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - `bigbrother`: "AI video security and monitoring" → "AI camera safety for service stations."
 - 산업 desc 숫자: Plotara 하이라이트의 "One of 15 AI tools across eight industries"는 추가, 삭제 후 숫자가 바뀌므로 숫자 없이 쓰거나 다시 셀 것
 
+12/04 추가 (허브에 이미 툴 페이지가 있는 4개, 코드에 없는 기능을 말하는 문구)
+- `hr-module`: AI 메일 작성, 행사·교육 AI 제안, 리뷰 어시스턴트, 계정 간 회사 전환은 코드에 없음. Yejin의 FME_HR-Tool 디자인(미래 화면)에서 온 문구로 보여 출처 구분 필요. 맞는 문구: match score 0~100, 지각·초과 근무 표시, 휴가·출장·초과근무·경비 결재, 리뷰 리마인더
+- `crew-os`: 조직도와 업종 표의 역할(Compliance, Room leader, Aged care Accountant, Colleges Timetabling·Accountant)을 템플릿에 있는 이름으로 교체. "Weak areas retrained"(미구현), "Limits per agent"(실제는 워크스페이스 단위), "Approve in a tap"(UI 없이 CLI만) 수정
+- `course-design`: 승인 게이트, "Accreditation package ready to submit", Word 내보내기, "live job ads"는 원본에서 목업이거나 삭제된 기능. AI 예시 답변의 "SCEI-HE"와 인가 문장 제거. `hub.js` 구 문구("lessons") 정리
+- `grading`: "checked twice" → "drafted twice and compared", "checked by teachers" → "checked by markers" (고등교육용), `hub.js`의 "Mark faster and more consistently"는 근거 없어 삭제. `NOTIFY = ['grading']`(이 툴에만 Get notified) 유지 여부 확인
+- `PULSE_URL`: 지금 디자인 프로토타입 랜딩으로 연결됨. 출시 전 실제 서비스 주소(ai.formeeholdings.com)로 바꿀지 확인
+
 ### 3-4. 가격
 
-- 공통 가격(US$29/79/199)과 맞는 제품: Watchdog, BlueGen, LMS, SMS, Lumina 정도(문서에 가격이 없거나 소프트웨어 구독형)
+- 폴더 안 가격 정보 한눈에 보기 (12/04, 17개 폴더 전체를 문서·PDF·pptx·코드 zip 안까지 검색)
+
+| 제품 (폴더) | 폴더 안 가격 | 어디에, 얼마 |
+|---|---|---|
+| AI Human Rights Stack (Aged Care Build) | 없음 | 아키텍처 문서에 하드웨어 참고가(US$249 개발 키트, US$3,499 등)만 |
+| BigBrother | 없음 | 모든 문서가 "No prices are quoted"라고 명시 |
+| Watchdog | 없음 | |
+| Aegis (Iron Man) | 있음 (제안가) | Patrol A$4,900/월~, Invigilate A$690/회, Platform A$25/카메라/월 (Product Concept 6장, 코드 pricebook) |
+| BlueGen | 없음 | |
+| Childcare Support Robot | 없음 | 칩·보드 부품 참고가만 |
+| Lumina (Kids Build) | 있음 (suggested) | 학생 US$59/년, 가족 US$129/년, 학교 US$2,990~ (Pitch Deck, Benchmark) |
+| LMS | 없음 | AI 토큰 단가 설정칸만 |
+| SMS | 없음 | 학비 청구 데이터만 |
+| Primeform (+ Shared) | 있음 (두 벌) | 덱 $49~$1,999/월 vs 코드 $29/79/199/999 |
+| Sportsman | 없음 | 지불 방식 아이디어만, 숫자 없음 |
+| Plotara (Property Build) | 있음 (LOCKED + 권장가) | Consumer US$15/월, US$150/년 + 사업자·은행·시공 가격 |
+| HR Module (HR Build) | 없음 | |
+| Crew OS (CrewOS Build) | 없음 | 경쟁사 crewos.ai US$49/월만 |
+| Course Design (Course guide) | 없음 | 대학 학비 샘플만 |
+| Marking & Grading (LMS Build 안) | 없음 | |
+| Pulse (우리 제품) | 있음 | 실제 사이트 $49 / $129 / $299 /월, 연간 15% 할인 |
+
+- 정리: 폴더에 가격이 있는 건 17개 중 5개(Aegis, Lumina, Primeform, Plotara, Pulse). 나머지 12개는 허브의 US$29/79/199가 근거 없는 임시값이거나 상담 가격
+- 공통 가격(US$29/79/199)과 맞는 제품: Watchdog, BlueGen, LMS, SMS 정도(문서에 가격이 없고 소프트웨어 구독형)
 - 공통 가격과 안 맞는 제품 (Contact sales 또는 별도 결정 필요)
   - Aegis: 로봇 + 관제 서비스, 제안가 A$4,900~16,500/월, 시험 1회 A$690 (전부 proposal)
   - Childcare Robot, Sportsman: 하드웨어 서비스, 가격 없음
@@ -2123,13 +2913,16 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
   - Plotara: 소비자 USD 15/월 (확정 LOCKED 표기) + 사업자 성과 수수료
   - Primeform: 덱 $49~$1,999 vs 코드 $29/79/199/999 (두 벌)
   - Lumina: 덱 학생 US$59/년, 가족 US$129/년, 학교 US$2,990~ (전부 suggested)
+- 12/04 추가
+  - HR Module, Crew OS, Course Design, Marking & Grading: 원본 폴더 어디에도 가격 없음. 허브의 US$29/79/199는 공통 임시값 그대로. Crew OS는 경쟁사 crewos.ai가 US$49/월(early access)이라는 조사 내용만 있음
+  - Pulse (실제 서비스, 12/04 확인): Basic $49 · Standard $129 · Premium $299 /월, 연간은 월 $42 · $110 · $254 (15% 할인), Free Trial 40크레딧 1회. **허브 공통 연간 할인은 20%라 숫자가 다름**. 가격표에선 Pulse를 "Own plans on the Pulse site"로 따로 두는 지금 방식 유지
 - 제안: 하드웨어·서비스형 4개(Aegis, Childcare, Sportsman, BigBrother)는 가격 섹션 대신 "Request a demo / Talk to sales" 카드. 나머지는 공통 가격 유지하되 Plotara, Primeform, Lumina는 CEO가 정한 가격으로
 
 ### 3-5. 일관된 말투 (voice)
 
-- 공통 약속 한 줄: **"AI suggests, people decide."** 12개 중 대부분이 "사람이 최종 승인"을 핵심 안전장치로 씀 (Human Rights Stack, Watchdog, LMS H1~H7 게이트, Aegis 관제사, BlueGen 발송 승인, Sportsman 의료진 확인, Childcare 교사 책임). 허브 전체 Safe AI 메시지와도 맞음
+- 공통 약속 한 줄: **"AI suggests, people decide."** 대부분의 제품이 "사람이 최종 승인"을 핵심 안전장치로 씀 (Human Rights Stack, Watchdog, LMS H1~H7 게이트, Aegis 관제사, BlueGen 발송 승인, Sportsman 의료진 확인, Childcare 교사 책임). 허브 전체 Safe AI 메시지와도 맞음
 - 숫자 쓰지 않기: 테스트 개수, 응답 시간(0.04 s, 3 s, under 30 s), 가용성 99.9%, KPI 목표, 업계 통계를 제품 성과처럼 쓰지 않기
-- 규정은 "designed to support" 수준까지만, "compliant", "certified" 금지 (12개 모두 법률 검토 전)
+- 규정은 "designed to support" 수준까지만, "compliant", "certified" 금지 (Pulse 외 모두 법률 검토 전)
 - 상태 문구: "In design" 금지. 대신 CTA를 "Request a demo", "Join the pilot", "Talk to us" 중 CEO가 고른 것으로 통일
 - 로봇 제품: 로봇 업체명, 실제 로봇 사진, "replaces staff" 류 표현 금지. 사람 옆에서 돕는다는 표현으로
 - 고객사, 장소 이름(SCEI-HE, Ironbark Fields, Wyndham 등)은 허락 전까지 안 씀
@@ -2148,6 +2941,8 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 10. **BlueGen 상세 페이지:** 제품 정체(검증 / 리드 납품 / 아웃리치) 결정 후
 11. **Childcare Robot 상세 페이지:** 로봇 실물 여부, 순찰 기능 포함 여부 확인 후
 12. **Sportsman 추가 + 상세 페이지:** 로봇 역할, 첫 구장, 스케치 해석이 아직 정해지지 않아 마지막
+
+13. **(12/04) 이미 있는 툴 페이지 4개 문구 정리:** HR Module, Crew OS, Course Design, Marking & Grading은 페이지가 있으므로 새로 만들기보다 3-3의 "코드에 없는 기능" 문구부터 고치기. Grading은 LMS와 합칠지 결정 후
 
 ## 4. CEO 확인 사항 전체 목록 (중복 정리)
 
@@ -2184,3 +2979,10 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 ### 이미지와 자료
 25. 실제 대시보드 화면(BigBrother 스크린샷 13장, Lumina, LMS 화면 등)을 사이트 비주얼로 써도 되는지
 26. 로봇 제품(Aegis, Childcare, Sportsman)에 어떤 이미지를 쓸지 (실물 로봇이 없어 일러스트 권장)
+
+### 12/04 추가 제품
+27. HR Module: 외부 판매 제품인지 SCEI·SCEI-HE·Formee Express 사내 포털인지 (판매라면 교육기관 전용 / 일반 기업), 허브의 AI 메일·행사 AI·리뷰 어시스턴트를 "coming" 없이 써도 되는지, LinkedIn API 승인 현황, 새 빌드가 기존 백엔드를 대체하는지, 가격 모델(직원 수당 / 기관당)
+28. Crew OS: 상표 검색 전 "Crew OS" 공개 사용 여부와 백업 이름 (crewos.ai가 같은 카테고리), HR·HR bundle 배치가 맞는지, 가격과 과금 단위(워크스페이스 / 에이전트 / 작업량), 착수 시점(BlueGen 이후?), Watchdog과의 관계, 파일럿 업종(어린이집, 요양, 리테일)
+29. Course Design: V3_17이 최신본인지와 개발 출처, 승인 게이트를 실제 기능으로 만들지, Accreditation Report와 Unit Outlines를 뺀 이유와 재도입 여부, 구인 데이터 출처(SEEK, LinkedIn, Indeed), 실존 대학 데이터와 SCEI-HE 노출, LMS 과목 초안과 같은 엔진인지, 대상(호주 HE / VET / NZ), 가격 모델
+30. Marking & Grading: LMS 하위 기능인지 단독 판매인지 (단독이면 과제·제출·루브릭은 어디서), 허브에서 LMS와 합칠지, 대상(고등교육만 / K-12, VET), 실제 AI 채점 UAT(Shreyas, Infanta) 일정, 가격 모델(LMS 포함 / 별도 / 건당), Get notified를 이 툴에만 둔 이유
+31. Pulse: 허브 링크를 실제 서비스 주소로 바꿀지, Formee 계정과 Pulse 계정을 합칠 시점, Sales and Marketing 번들에 넣을지 따로 팔지

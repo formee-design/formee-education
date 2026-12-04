@@ -969,6 +969,111 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    // Industry card thumbnails (Education, 2026-12-04 v2): small drawings that show what each tool does, at real size for the 411 x 240 card top.
+    // LMS = AI-drafted weeks waiting for approval, SMS = one student's path, Lumina = picture tiles + Lumi's checked answer,
+    // Course Design = four phases as steps, Grading = AI marks per criterion on the paper. Used by pages.js IND_THUMB.
+    edLmsMini: () => {
+      const I = window.FI.icon;
+      const st = w => w <= 3 ? 'pub' : w <= 5 ? 'ok' : w === 6 ? 'rev' : 'draft';
+      return `
+      <div class="lx ed lmsx">
+        <span class="lmsx-sheet lmsx-sheet--b2"></span><span class="lmsx-sheet lmsx-sheet--b1"></span>
+        <div class="lmsx-sheet lmsx-sheet--front">
+          <span class="ed-flag ed-flag--ai">${SPARK}Drafted by AI</span>
+          <b>Week 6 · Regression</b>
+          <span class="lx-skel" style="--w:92%"></span><span class="lx-skel" style="--w:80%"></span><span class="lx-skel" style="--w:86%"></span><span class="lx-skel" style="--w:58%"></span>
+          <span class="ed-btns"><i class="is-dark">Approve</i><i>Edit</i></span>
+        </div>
+        <div class="lmsx-prog"><small>13-week unit</small><ol>${Array.from({ length: 13 }, (_, i) => `<li class="is-${st(i + 1)}"></li>`).join('')}</ol><b>5 of 13 weeks live</b></div>
+      </div>`;
+    },
+    edSmsMini: () => {
+      const I = window.FI.icon;
+      const st = [['inbox', 'Enquiry'], ['file-check', 'Offer'], ['badge-check', 'Enrolled'], ['calendar-check', 'Classes'], ['briefcase', 'Placement']];
+      return `
+      <div class="lx ed smsx">
+        <div class="smsx-who"><span class="ui-avatar ui-avatar--blue">AP</span><span><b>Arjun Patel</b><small>Bachelor of IT</small></span></div>
+        <ol class="smsx-path">${st.map(([ic, n], i) => `<li class="${i < 3 ? 'is-done' : i === 3 ? 'is-now' : ''}"><i>${I(ic, 16)}</i><small>${n}</small></li>`).join('')}</ol>
+        <span class="smsx-warn">${I('clock', 12)}Passport expires in 60 days</span>
+      </div>`;
+    },
+    edLuminaMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed lux">
+        <div class="lux-tab">
+          <div class="lu-tiles lu-tiles--2">${[['sun', 'is-y'], ['apple', 'is-r'], ['fish', 'is-b'], ['star', 'is-v']].map(([ic, k]) => `<span class="${k}">${I(ic, 22)}</span>`).join('')}</div>
+          <span class="lux-read">${I('volume-2', 12)}Read to me</span>
+        </div>
+        <span class="lux-lumi" aria-hidden="true"><i></i><i></i></span>
+        <p class="lux-bub lux-bub--q">Why is the sky blue?</p>
+        <p class="lux-bub lux-bub--a">Sunlight has every colour. The air bends blue the most!</p>
+        <span class="lux-safe">${I('shield-check', 12)}Checked before Mia sees it</span>
+      </div>`;
+    },
+    edCourseMini: () => {
+      const I = window.FI.icon;
+      const ph = [['Business case', 'done'], ['Course', 'now'], ['Units', ''], ['Teaching', '']];
+      return `
+      <div class="lx ed cdx">
+        <div class="cdx-cov">${I('list-checks', 14)}<span><b>Accreditation</b><small>11 of 12 standards covered</small></span><span class="cdx-bar"><i></i></span></div>
+        <ol class="cdx-steps">${ph.map(([n, k], i) => `<li class="${k ? `is-${k}` : ''}" style="--h:${56 + i * 34}px"><i>${k === 'done' ? I('check', 12) : i + 1}</i><b>${n}</b>${k === 'now' ? '<span class="cdx-flag">Director review</span>' : ''}</li>`).join('')}</ol>
+      </div>`;
+    },
+    edGradeMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed grx">
+        <div class="grx-paper">
+          <b>Business report</b>
+          <span class="lx-skel" style="--w:92%"></span><span class="grx-hl"><i>1</i><span class="lx-skel" style="--w:70%"></span></span>
+          <span class="lx-skel" style="--w:84%"></span><span class="lx-skel" style="--w:88%"></span>
+          <span class="grx-hl"><i>2</i><span class="lx-skel" style="--w:62%"></span></span><span class="lx-skel" style="--w:76%"></span><span class="lx-skel" style="--w:90%"></span><span class="lx-skel" style="--w:82%"></span><span class="lx-skel" style="--w:48%"></span>
+        </div>
+        <div class="grx-marks">${[['1', 'Analysis', '7.5', 'ok'], ['2', 'Evidence', '6.5', 'edit'], ['', 'Writing', '8', 'ok']].map(([n, c, s, k]) => `
+          <span class="grx-row"><em>${n}</em><span>${c}</span><b>${SPARK}${s}</b><i class="is-${k}">${I(k === 'ok' ? 'check' : 'pencil', 12)}</i></span>`).join('')}
+        </div>
+        <span class="grx-rel">${I('lock', 12)}Released by the coordinator</span>
+      </div>`;
+    },
+    // HR card thumbnails (2026-12-04), same idea: one applicant with the AI match score; the Crew OS team of roles.
+    hrModuleMini: () => {
+      const I = window.FI.icon;
+      // Score ring: r 22 -> circumference 138.2; 86% filled
+      return `
+      <div class="lx ed edm edm--teal hrm">
+        <div class="hrm-stack">
+          <span class="hrm-ghost hrm-ghost--2"></span><span class="hrm-ghost hrm-ghost--1"></span>
+          <div class="ed-card hrm-app">
+            <div class="ed-h"><span class="ui-avatar ui-avatar--mint">SL</span><span><b>Sara Lee</b><small>Admissions officer · applied today</small></span></div>
+            <div class="hrm-fit">
+              <span class="hrm-ring"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" /><circle class="is-val" cx="26" cy="26" r="22" style="stroke-dasharray:138.2;stroke-dashoffset:19.3" /></svg><b>86</b></span>
+              <span class="hrm-fit__txt"><b>Strong fit</b><small>AI match score, your team decides</small></span>
+            </div>
+            <div class="hrm-chips"><span class="ui-chip ui-chip--green">${I('check', 12)}Interview</span><span class="ui-chip ui-chip--violet">Offer sent</span></div>
+          </div>
+        </div>
+        <div class="ed-card hrm-leave">
+          <div class="hrm-leave__h">${I('calendar-clock', 14)}<b>Leave · 3 days</b></div>
+          <ol class="hrm-days">${['M', 'T', 'W', 'T', 'F'].map((d, i) => `<li class="${i > 0 && i < 4 ? 'is-on' : ''}">${d}</li>`).join('')}</ol>
+          <span class="ui-chip ui-chip--green">Approved</span>
+        </div>
+      </div>`;
+    },
+    crewOsMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm edm--purple crm">
+        <span class="crm-brief">${I('sparkles', 12)}Built from your description</span>
+        <div class="crew-o__tree edm-crew">
+          <div class="crew-node crew-node--lead crm-lead">${I('bot', 16)}<span><b>Lead agent</b><small>Plans the work</small></span></div>
+          <div class="crew-o__kids">${[['headset', 'Reception', 'Live', 'green'], ['coins', 'Accounts', 'Training', 'orange'], ['users', 'HR', 'Live', 'green']].map(([ic, n, s, k]) => `
+            <div class="crew-node"><span class="crm-ico">${I(ic, 16)}</span><span><b>${n}</b><span class="ui-chip ui-chip--${k}">${s}</span></span></div>`).join('')}
+          </div>
+        </div>
+        <div class="crm-toast"><span class="ui-avatar ui-avatar--amber">You</span><span><b>Fee waiver request</b><small>Needs your decision</small></span></div>
+      </div>`;
+    },
     // Industry row visuals (Education, 2026-11-30): still drawings in calm badge-blue tokens. Names and units are made up.
     // LMS: a 13-week unit drafted by AI, one week waiting for an academic.
     edLms: () => {

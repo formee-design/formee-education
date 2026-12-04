@@ -269,20 +269,34 @@
     ${S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.')}`;
   };
 
-  /* ---------- Industry (industry.html?id=hr) ---------- */
-  R.industry = () => {
-    const b = BUSINESSES.find(x => x.id === q.get('id')) || BUSINESSES[0];
-    document.title = `AI tools for ${b.name} · Formee`;
+  // Industry page tool list (2026-12-04, user): compact cards so prices are a short scroll away (Education pricing was ~3,800px down).
+  // Card = app icon, name, summary, the three highlight titles with a small check (descriptions and icon tiles dropped 12/04, user: less text, bigger type, fewer icons), View button. No scene picture (the tool page has them).
+  // 1 tool = one wide card (copy left, highlights right), 2 tools = two columns, 3+ = three columns.
+  // Old layout (big alternating rows with a still scene, 2026-11-25 ~ 12-04) is kept in toolRowsLegacy: set IND_LAYOUT = 'rows' to restore.
+  const IND_LAYOUT = 'cards';
+  // Thumbnail trial (2026-12-04, user: "Education only first"): the tool's row scene, scaled down, on top of each card.
+  // Add an industry id to show thumbnails there too; empty the list to turn them off.
+  const IND_THUMBS = ['education', 'hr'];
+  // Simple card drawings (scenes.js *Mini). Tools without one fall back to their row scene, scaled down.
+  const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini' };
+  const toolCards = (b, { noThumbs = false } = {}) => {
     const n = b.products.length;
-    // Tools sold through the Formee team (pricing: 'contact', 2026-11-28) have no free trial, so the trial line only counts the others.
-    const nTrial = b.products.filter(p => !isContact(p)).length;
-    const trialLine = nTrial === n ? 'Each tool here is software and starts with a 14-day free trial.' : nTrial ? 'Software tools start with a 14-day free trial. Robot and on-site services are planned with the Formee team.' : 'Each one is planned with the Formee team for your site.';
-    return `
-    ${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
-      extra: `<div class="ind-hero-photo fade-in"><img src="${b.banner || `assets/industries/${b.id}.jpg`}" alt="" width="2560" height="800"></div>` })}
-    <section class="section">
-      <div class="container">
-        ${head('', `${b.name} tools`, `${n} ${n > 1 ? 'tools' : 'tool'}${b.comingSoon ? ' today, with more on the way' : ''}. ${trialLine}`)}
+    const thumbs = !noThumbs && IND_THUMBS.includes(b.id) && n > 1;
+    return `<div class="ind-tools ind-tools--${n === 1 ? 'one' : n === 2 ? 'two' : 'many'}">${b.products.map((p, i) => `
+          <article class="ind-tool${thumbs ? ' ind-tool--thumb' : ''} r up" data-ind="${b.id}" style="${vars(b)};--rd:${(i % 3) * .06}s">
+            ${!thumbs ? '' : IND_THUMB[p.slug] ? `<div class="ind-tool__thumb" aria-hidden="true">${SCENES[IND_THUMB[p.slug]]()}</div>`
+              : p.rowScene ? `<div class="ind-tool__thumb" aria-hidden="true"><div class="ind-tool__stage"><div class="scene is-active scene--still scene--free">${SCENES[p.rowScene]()}</div></div></div>` : ''}
+            <div class="ind-tool__copy">
+              ${S.appIcon(p, b, 22)}
+              <h3 class="ind-tool__name">${p.name}${tag(p)}</h3>
+              <p class="ind-tool__sum">${p.summary}</p>
+            </div>
+            <ul class="ind-tool__list">${p.highlights.map(([t]) => `<li>${S.I('check', 16)}<b>${t}</b></li>`).join('')}</ul>
+            <div class="ind-tool__btns">${p.external || p.status ? toolBtns(b, p) : `<a class="btn btn--md btn--outline" href="${U.tool(p)}"><span>View ${p.short}</span>${ARROW}</a>`}</div>
+          </article>`).join('')}
+        </div>`;
+  };
+  const toolRowsLegacy = b => `
         <div class="tool-rows">${b.products.map((p, i) => `
           <article class="tool-row r up${i % 2 ? ' tool-row--flip' : ''}" data-ind="${b.id}" style="${vars(b)}">
             <div class="tool-row__copy">
@@ -293,10 +307,42 @@
             </div>
             <div class="tool-row__visual">${p.rowScene ? `<div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[p.rowScene]()}</div>` : scene(p)}</div>
           </article>`).join('')}
-        </div>
+        </div>`;
+
+  /* ---------- Industry (industry.html?id=hr) ---------- */
+  R.industry = () => {
+    const b = BUSINESSES.find(x => x.id === q.get('id')) || BUSINESSES[0];
+    document.title = `AI tools for ${b.name} · Formee`;
+    const n = b.products.length;
+    // Prototype only (2026-12-04, for design review): Education and HR compare three tool-list designs with a chip at the bottom right.
+    // ?v=rows = original big rows, ?v=icons = cards with icons only (like Security and the other industries), ?v=thumbs (default) = cards with drawings.
+    const VERS = [['rows', 'Original'], ['icons', 'Icons only'], ['thumbs', 'Icons + graphics']];
+    const ver = ['education', 'hr'].includes(b.id) ? (VERS.some(([k]) => k === q.get('v')) ? q.get('v') : 'thumbs') : null;
+    const verSwitch = ver ? `<div class="hero-switch ind-ver" role="group" aria-label="Prototype: tool list design"><span class="hero-switch__label">Tool list</span>${VERS.map(([k, l]) => `<a href="${U.industry(b.id)}&v=${k}" aria-pressed="${k === ver}">${l}</a>`).join('')}</div>` : '';
+    // Trial line (2026-12-04, after the product docs): only shared-tier tools get the 14-day trial; tools with their own plans
+    // name their own trial (page.plans.trialDays: Plotara 30, Primeform 14, Lumina none), external tools (Pulse) point to their site,
+    // and tools sold through the Formee team (pricing: 'contact') have no trial.
+    const ownPlans = p => !p.external && p.page && p.page.plans;
+    const shared = b.products.filter(p => !isContact(p) && !p.external && !ownPlans(p));
+    const nContact = b.products.filter(isContact).length;
+    const trialLine = nContact === n ? 'Each one is planned with the Formee team for your site.' : [
+      shared.length === n ? 'Each tool here is software and starts with a 14-day free trial.'
+        : shared.length === 1 ? `${shared[0].name} starts with a 14-day free trial.` : shared.length ? 'Software tools start with a 14-day free trial.' : '',
+      ...b.products.filter(ownPlans).map(p => `${p.name} has its own plans${p.page.plans.trialDays ? `, with a ${p.page.plans.trialDays}-day free trial` : ''}.`),
+      ...b.products.filter(p => p.external).map(p => `${p.name} has its own plans on the ${p.name} site.`),
+      nContact ? 'Robot and on-site services are planned with the Formee team.' : ''
+    ].filter(Boolean).join(' ');
+    return `
+    ${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
+      extra: `<div class="ind-hero-photo fade-in"><img src="${b.banner || `assets/industries/${b.id}.jpg`}" alt="" width="2560" height="800"></div>` })}
+    <section class="section">
+      <div class="container">
+        ${head('', `${b.name} tools`, `${n} ${n > 1 ? 'tools' : 'tool'}${b.comingSoon ? ' today, with more on the way' : ''}. ${trialLine}`)}
+        ${(ver ? ver === 'rows' : IND_LAYOUT === 'rows') ? toolRowsLegacy(b) : toolCards(b, { noThumbs: ver === 'icons' })}
       </div>
     </section>
     ${bundleFor(b.id) ? `<div id="billingSlotInd" class="container billing-inline"></div>${bundleTable(b)}` : ''}
+    ${/* Tools with their own plans from the product docs (2026-12-04: Plotara, Primeform, Lumina) show the same plan cards as their tool page */ ''}${b.products.filter(p => ownPlans(p) && !p.status).map(p => planTable(p, b)).join('')}
     <section class="section ind-other">
       <div class="container">
         <div class="ind-carousel__head r up"><h2 class="tp-title">Explore other industries</h2>
@@ -313,7 +359,8 @@
         </div>
       </div>
     </section>
-    ${S.ctaBand(`Interested in the ${b.name} tools?`, 'Contact us and the Formee team will help you find the right fit.', b.id)}`;
+    ${S.ctaBand(`Interested in the ${b.name} tools?`, 'Contact us and the Formee team will help you find the right fit.', b.id)}
+    ${verSwitch}`;
   };
 
   /* ---------- Products ---------- */
