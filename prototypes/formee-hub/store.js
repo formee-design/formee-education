@@ -429,7 +429,7 @@
   addEventListener('resize', update);
   update();
   // Start free buttons are inactive for now (2026-12-02), same as pages.js.
-  document.querySelectorAll('main a.btn, .cta-band a.btn, section a.btn').forEach(a => {
+  if (!S.BUY_ON || !S.TRIAL_ON) document.querySelectorAll('main a.btn, .cta-band a.btn, section a.btn').forEach(a => {
     if (!/^Start (free|free trial|\d+-day free trial)$/.test(a.textContent.trim())) return;
     const s = document.createElement('span');
     s.className = a.className.replace(/\bbtn--(outline|white|glass-light)\b/g, '').trim() + ' btn--inactive';

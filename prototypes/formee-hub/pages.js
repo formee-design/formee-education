@@ -2,7 +2,7 @@
    Copy follows the CEO's site (by Zubair/formee-ai-site 2); layout follows the v3 store home. Prices are illustrative, not final. */
 (() => {
   'use strict';
-  const { BUSINESSES, PRICING, PRICING_FAQ, TOOLS, findTool } = window.FD;
+  const { BUSINESSES, PRICING, PRICING_FAQ, PRICING_FAQ_LAUNCH, TOOLS, findTool } = window.FD;
   const { SCENES } = window.FS;
   const S = window.FSite;
   const { $, $$, pad, vars, tag, ARROW, EXT, money, URL: U } = S;
@@ -35,6 +35,12 @@
     <div class="chip-row r up">${BUSINESSES.filter(b => b.id !== id).map(b => `<a class="ind-chip" href="${U.industry(b.id)}">${b.name}</a>`).join('')}</div>`;
   // Industry pricing (2026-11-26): each tool's own price and the bundle price side by side, per plan.
   // Prices come from data.js, so only the numbers there need changing later.
+  // Plan cards with Add to cart instead of Start free trial (2026-12-07, tried on BlueGen, then every shared-plan tool and bundle).
+  // The card's plan goes into the cart; "$0 today, free for 14 days, then $X/month" under the price; checks: Stripe + money-back.
+  // The free trial starts at checkout (Due today US$0). With BUY_ON false the cards go back to Start free trial.
+  const cartBtn = (id, name, tier, rec, period = 'month') => `<button class="btn btn--md${rec ? '' : ' btn--outline'}" type="button" data-add-cart="${id}" data-tier="${tier}" data-period="${period}" data-name="${name}">${S.I('shopping-cart', 18)}<span>Add to cart</span></button>`;
+  const todayLine = (m, a) => `<p class="pr-card__today"><b>$0 today</b><span>Free for ${PRICING.trialDays} days, then $${priceSpan(m, a, '')}/month</span></p>`;
+  const cartChecks = () => `<li>${S.I('check', 16)}Secure payment by Stripe</li>`; // the money-back line follows in every card
   const bundleTable = (b, focus, { bundleCard = false } = {}) => {
     // Pricing as plan cards (2026-11-26): only the monthly / annual switch on top, Basic / Standard / Premium side by side.
     // 2026-11-27, Figma 1177:472: centred header, card order title, lead, prices, button, then checks; bundle label 24px; "$" in the headline.
@@ -51,6 +57,7 @@
       const rec = t.id === 'standard';
       const head = focus
         ? `<div class="pr-card__price"><b>${priceSpan(toolPrice(focus, t, 'm'), toolPrice(focus, t, 'a'), '$')}</b><small>/month</small></div>
+            ${S.BUY_ON ? todayLine(toolPrice(focus, t, 'm'), toolPrice(focus, t, 'a')) : ''}
             ${bd ? `<div class="pr-card__bundle"><span>${bd.name} <span class="save-pill">Save ${PRICING.bundleDiscount}%</span></span><small>With ${others.map(p => p.name).join(', ')}</small><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}/mo</b></div>` : ''}`
         : bundleCard
           // Pricing page with one industry chosen (user 12/03): plan cards show the tools only, the bundle gets its own card on the right
@@ -58,13 +65,15 @@
           : `<ul class="pr-card__lines">${tools.map(p => line(p.name, toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}</ul>
             <i class="pr-card__divider"></i>
             <div class="pr-card__label"><b>${bd.name}</b><span class="save-pill">Save ${PRICING.bundleDiscount}%</span></div>
-            <div class="pr-card__price pr-card__price--bundle"><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><small>/month</small><s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'))}</s></div>`;
+            <div class="pr-card__price pr-card__price--bundle"><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><small>/month</small><s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'))}</s></div>
+            ${S.BUY_ON ? todayLine(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a')) : ''}`;
       return `
           <article class="pr-card${rec ? ' is-rec' : ''}">
             <h3>${t.name}${rec ? '<span class="pr-card__badge">Recommended</span>' : ''}</h3><p>${lead[t.id]}</p>
             ${head}
-            <a class="btn btn--md${rec ? '' : ' btn--outline'}" href="${U.cart(t.id, focus ? focus.slug : bd && bd.id)}"><span>Start free trial</span></a>
-            <ul class="pr-card__checks"><li>${S.I('check', 16)}${PRICING.trialDays}-day free trial${t.trial_card_required ? ', card required' : ', no card'}</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
+            ${S.BUY_ON ? cartBtn(focus ? focus.slug : bd.id, `${focus ? focus.name : bd.name} (${t.name})`, t.id, rec)
+              : `<a class="btn btn--md${rec ? '' : ' btn--outline'}" href="${U.cart(t.id, focus ? focus.slug : bd && bd.id)}"><span>Start free trial</span></a>`}
+            <ul class="pr-card__checks">${S.BUY_ON ? cartChecks() /* trial already in the "$0 today" line; no cancel wording (user 12/07) */ : `<li>${S.I('check', 16)}${PRICING.trialDays}-day free trial${t.trial_card_required ? ', card required' : ', no card'}</li>`}<li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
           </article>`;
     };
     return `
@@ -76,8 +85,8 @@
           <article class="pr-card pr-card--bundle">
             <h3>${bd.name}<span class="save-pill">Save ${PRICING.bundleDiscount}%</span></h3><p>${(n => n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0])(tools.map(p => p.short))} together, ${PRICING.bundleDiscount}% less.</p>
             <ul class="pr-card__lines">${paid.map(t => `<li><span>${t.name}</span><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'), '$')}</s></li>`).join('')}</ul>
-            <a class="btn btn--md btn--outline" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>
-            <ul class="pr-card__checks"><li>${S.I('check', 16)}Every ${b.name} tool on one subscription</li><li>${S.I('check', 16)}${PRICING.trialDays}-day free trial</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
+            ${S.BUY_ON ? cartBtn(bd.id, `${bd.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>`}
+            <ul class="pr-card__checks"><li>${S.I('check', 16)}Every ${b.name} tool on one subscription</li><li>${S.I('check', 16)}${S.BUY_ON ? 'Secure payment by Stripe' : `${PRICING.trialDays}-day free trial`}</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
           </article>` : ''}
         </div>
         <div class="pr-foot r up"><span>Prices in US dollars per month, before tax. ${PRICING.pending}.</span><a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>See all pricing</span></a></div>
@@ -95,6 +104,10 @@
       : it.cta === 'demo' || it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
       : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
     const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
+    // Own plans in the cart (2026-12-07): cards with a "buy" key get Add to cart with that plan (page.plans.buy, from the product's
+    // documents). The trial line follows that tool's own trial (Plotara 30 days, Primeform 14, Lumina none: paid today).
+    const buyOf = it => S.BUY_ON && pl.buy && it.buy ? pl.buy.items.find(x => x.key === it.buy) : null;
+    const buyLine = (it, bi) => !pl.buy.trialDays ? '' : `<p class="pr-card__today"><b>$0 today</b><span>Free for ${pl.buy.trialDays} days, then $${bi.month != null ? `${it.m != null ? priceSpan(it.m, it.a ?? it.m, '') : money(bi.month)}/month` : `${money(bi.year)}/year`}</span></p>`;
     return `
     <section class="section ind-pricing tp-sec--band" id="pricing">
       <div class="container">
@@ -104,8 +117,9 @@
           <article class="pr-card${it.rec ? ' is-rec' : ''}">
             <h3>${it.name}${it.rec ? '<span class="pr-card__badge">Popular</span>' : ''}</h3><p>${it.lead}</p>
             <div class="pr-card__price">${price(it)}</div>
+            ${buyOf(it) ? buyLine(it, buyOf(it)) : ''}
             ${it.note ? `<p class="pr-card__note">${it.note}</p>` : ''}
-            ${cta(it)}
+            ${buyOf(it) ? cartBtn(p.slug, `${p.name} (${buyOf(it).name})`, it.buy, it.rec, buyOf(it).month != null ? 'month' : 'year') : cta(it)}
             ${it.checks && it.checks.length ? `<ul class="pr-card__checks">${it.checks.map(c => `<li>${S.I('check', 16)}${c}</li>`).join('')}</ul>` : ''}
           </article>`).join('')}
         </div>
@@ -168,7 +182,7 @@
     if (p.external) return `<tr>${name}${wide(`<span class="ap-note">Own plans on the ${p.name} site</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`)}</tr>`;
     if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">Priced with the Formee team for your site</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
     if (p.page && p.page.plans) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList(p.page.plans)}</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`)}</tr>`;
-    return `<tr>${name}${paid.map(t => apCell(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}${btn(`<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`)}</tr>`;
+    return `<tr>${name}${paid.map(t => apCell(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}${btn(S.BUY_ON ? cartBtn(p.slug, `${p.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`)}</tr>`;
   };
   // Plan headers only when the industry has a tool on the shared plans (Childcare, Health: contact tools only, so no Basic / Standard / Premium)
   const apHasTiers = b => b.products.some(p => !p.status && !p.external && !isContact(p) && !(p.page && p.page.plans));
@@ -217,8 +231,8 @@
           <article class="pr-card pr-card--bundle ap-bundle-card">
             <h3>${bd.name}<span class="save-pill">Save ${PRICING.bundleDiscount}%</span></h3><p>${short(tools.map(p => p.short))} together, ${PRICING.bundleDiscount}% less.</p>
             <ul class="pr-card__lines">${paid.map(t => `<li><span>${t.name}</span><b>${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'), '$')}</b><s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'), '$')}</s></li>`).join('')}</ul>
-            <a class="btn btn--md" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>
-            <ul class="pr-card__checks"><li>${S.I('check', 16)}Every ${b.name} tool on one subscription</li><li>${S.I('check', 16)}${PRICING.trialDays}-day free trial</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
+            ${S.BUY_ON ? cartBtn(bd.id, `${bd.name} (Standard)`, 'standard', true) : `<a class="btn btn--md" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>`}
+            <ul class="pr-card__checks"><li>${S.I('check', 16)}Every ${b.name} tool on one subscription</li><li>${S.I('check', 16)}${S.BUY_ON ? 'Secure payment by Stripe' : `${PRICING.trialDays}-day free trial`}</li><li>${S.I('check', 16)}${PRICING.moneyBackDays}-day money-back guarantee</li></ul>
           </article>` : '';
     return `
     ${rows.length ? `<div class="ind-list">
@@ -342,7 +356,7 @@
   // Simple card drawings (scenes.js *Mini). Tools without one fall back to their row scene, scaled down.
   // One-tool industries that keep their original row visual at full size (2026-12-04, user: the simple drawing was too plain;
   // Figma 46:72391): Childcare and Plotara. The others use the small drawings below.
-  const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara'];
+  const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara', 'ai-human-rights-stack']; // + Health 12/07 (user: too simple)
   const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
     'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', primeform: 'pfMini', sportsman: 'spMini',
     'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini' };
@@ -488,6 +502,8 @@
   const NOTIFY = ['grading'];
   // Tool page hero (2026-12-04, CEO: Request a demo like his formee.com): Request a demo + See pricing for every tool.
   // The Get notified email box (notifyHTML) is no longer shown; it stays below to bring back if needed.
+  // Tool page hero (2026-12-07, user): Request a demo + See pricing for every tool, same pair as the home and industry pages.
+  // Add to cart sits on the plan cards instead (a plan has to be chosen anyway).
   const demoActions = (p, b) => `
           <div class="page-hero__actions fade-in">
             <a class="btn btn--md" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>
@@ -854,7 +870,7 @@
     const annualRow = { label: `Annual billing, ${PRICING.annualDiscount}% off`, values: Object.fromEntries(PRICING.tiers.map(t => [t.id, t.contact_sales ? 'By arrangement' : true])) };
     const CMP_GROUPS = [
       ['Trial and billing', [cmpRow('Free trial'), cmpRow('30-day money-back guarantee'), annualRow, cmpRow('Industry bundles at 25% off')]],
-      ['Account and data', [cmpRow('One Formee account and one invoice'), cmpRow('Choice of Azure data region')]],
+      ['Account and data', [cmpRow('One Formee account for every tool'), cmpRow('Choice of Azure data region')]],
       ['Usage and support', [cmpRow('Credits and usage'), cmpRow('Features included'), cmpRow('Support')]]
     ];
     const cmpCell = v => v === true ? `<span class="cmp2-yes" aria-label="Included">${S.I('check', 18)}</span>` : v === false ? '<span class="cmp2-no">-</span>' : /^To be set/.test(v) ? '<span class="cmp2-tbd">To be set</span>' : `<b>${v}</b>`;
@@ -886,7 +902,7 @@
         <div class="plan-foot r up">
           <div class="plan-foot__inc">
             <h3>Every plan includes</h3>
-            <ul>${[`${PRICING.trialDays}-day free trial (card for Premium)`, `${PRICING.moneyBackDays}-day money-back guarantee`, `Save ${PRICING.annualDiscount}% with annual billing`, 'One account, one invoice', 'Choice of Azure data region'].map(t => `<li>${S.I('check', 16)}${t}</li>`).join('')}</ul>
+            <ul>${[`${PRICING.trialDays}-day free trial on most tools`, `${PRICING.moneyBackDays}-day money-back guarantee`, `Save ${PRICING.annualDiscount}% with annual billing`, 'One account for every tool', 'Choice of Azure data region'].map(t => `<li>${S.I('check', 16)}${t}</li>`).join('')}</ul>
           </div>
           <div class="plan-foot__ent">
             <div><h3>Enterprise</h3><p>Custom terms, billing and onboarding for larger organisations.</p></div>
@@ -902,7 +918,7 @@
     <section class="faq">
       <div class="container faq__grid">
         <div class="faq__head"><span class="eyebrow r up">FAQ</span><h2 class="r up" style="--rd:.06s">Pricing questions</h2></div>
-        <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(PRICING_FAQ)}</div>
+        <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(S.BUY_ON ? PRICING_FAQ_LAUNCH : PRICING_FAQ)}</div>
       </div>
     </section>
     ${S.ctaBand('Questions about pricing?', 'The Formee team will walk you through the plans, or answer your question.')}`;
@@ -916,7 +932,7 @@
         <div class="pay-grid">
           <article class="pay-card r up"><span class="pay-card__icon">${S.I('credit-card', 20)}</span><h3>Payment methods</h3><p>Pay by card, Apple Pay or Google Pay through Stripe, or with PayPal.</p><div class="chip-row">${PRICING.paymentMethods.map(m => `<span class="ui-chip">${m}</span>`).join('')}</div></article>
           <article class="pay-card r up" style="--rd:.06s"><span class="pay-card__icon">${S.I('receipt', 20)}</span><h3>Tax and currency</h3><p>Prices are in US dollars. Tax, GST or VAT is calculated from your billing address and shown before you submit payment. One invoice for your whole stack.</p></article>
-          <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('rotate-ccw', 20)}</span><h3>Free trial and refunds</h3><p>${PRICING.trialDays}-day free trial on every plan, with no card for Basic and Standard. ${PRICING.moneyBackDays}-day money-back guarantee on your first payment.</p></article>
+          <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('rotate-ccw', 20)}</span><h3>Free trial and refunds</h3><p>${PRICING.trialDays}-day free trial on every plan: add a card to start, nothing is charged until the trial ends. ${PRICING.moneyBackDays}-day money-back guarantee on your first payment.</p></article>
           <article class="pay-card r up"><span class="pay-card__icon">${S.I('lock', 20)}</span><h3>Secure payments</h3><p>Payments are handled by Stripe and PayPal. Formee never sees or stores your card details. Hosted on Microsoft Azure.</p></article>
           <article class="pay-card r up" style="--rd:.06s"><span class="pay-card__icon">${S.I('map-pin', 20)}</span><h3>Choose your data region</h3><p>Pick the Azure region your data is kept in when you check out:</p><ul class="pay-list">${PRICING.regions.map(r => `<li>${r.name}</li>`).join('')}</ul></article>
           <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('coins', 20)}</span><h3>Credits and usage</h3><p>What a credit or usage unit covers is set per tool. Amounts per plan are still to be set by Formee.</p></article>
@@ -1059,7 +1075,7 @@
       ['trial', 'Free trial', `
           <ul>
           <li>Software tools on a Basic, Standard or Premium plan start with a 14-day free trial, once per tool per account. Robot and on-site services are planned and priced with the Formee team. Demos will be available later.</li>
-          <li>Basic and Standard trials need no card. Add a payment method before the trial ends to keep your plan; if you do not, the subscription ends when the trial ends and you are not charged.</li>
+          <li>Every trial starts with a card on file. It is charged when the trial ends unless you cancel before then.</li>
           <li>Premium trials need a card at the start. You are charged when the trial ends unless you cancel before then.</li>
           <li>If you cancel during the free trial, you are not charged.</li>
           </ul>`],
@@ -1099,7 +1115,7 @@
     s.className = a.className.replace(/\bbtn--(outline|white|glass-light)\b/g, '').trim() + ' btn--inactive';
     s.setAttribute('aria-disabled', 'true'); s.innerHTML = a.innerHTML; a.replaceWith(s);
   });
-  inactivate(main);
+  if (!S.BUY_ON || !S.TRIAL_ON) inactivate(main);
   // Plan cards: the lead line can wrap to two lines on some cards, which pushed their buttons lower (Primeform, Plotara).
   // Give every lead in a row the height of the tallest so prices and buttons line up (2026-12-03, same as Figma).
   const alignLeads = (root = main) => $$('.pr-cards', root).forEach(row => {
@@ -1195,7 +1211,7 @@
       }
       pane.innerHTML = b ? industryList(b) : '';
       if (b) {
-        inactivate(pane); alignLeads(pane);
+        if (!S.BUY_ON || !S.TRIAL_ON) inactivate(pane); alignLeads(pane);
         $$('.r', pane).forEach(el => el.classList.add('in'));
         // Same Monthly / Annual state as the page switch
         const annual = bill && ($('[aria-selected="true"]', bill) || {}).dataset?.period === 'annual';

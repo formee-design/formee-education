@@ -6042,3 +6042,25 @@ body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-
 /* Closing banner secondary button (2026-12-04): glass outline on the gradient */
 .btn--ghost-white { background: color-mix(in srgb, var(--color-neutral-0) 14%, transparent); color: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) color-mix(in srgb, var(--color-neutral-0) 55%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .btn--ghost-white:hover { background: color-mix(in srgb, var(--color-neutral-0) 24%, transparent); }
+
+/* Cart (2026-12-07): header icon with count, toast with a View cart link, tool hero See pricing text link */
+.store-cart { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-right: var(--spacing-md); /* room for the badge before Request a demo (12/07) */ border-radius: var(--radius-lg); color: var(--color-neutral-700); transition: background-color .2s, color .2s; }
+.store-cart:hover { background: var(--color-neutral-100); color: var(--color-neutral-900); }
+.hub-header:not(.is-solid) .store-cart { color: var(--color-neutral-0); }
+.hub-header:not(.is-solid) .store-cart:hover { background: color-mix(in srgb, var(--color-neutral-0) 14%, transparent); }
+.page-light .hub-header .store-cart { color: var(--color-neutral-700); }
+.store-cart__n { position: absolute; top: 2px; right: 0; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 var(--spacing-xs); border-radius: var(--radius-full); background: var(--color-brand-primary); color: var(--color-neutral-0); font-size: var(--font-size-text-3xs); line-height: 1; font-weight: var(--font-weight-semibold); }
+.store-cart__n[hidden] { display: none; }
+.toast.is-action { pointer-events: auto; }
+.toast a { margin-left: var(--spacing-sm); color: var(--color-neutral-0); font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
+.page-hero__actions .page-hero__link { align-self: center; margin-left: var(--spacing-md); }
+.page-hero__actions .btn svg { flex: none; }
+/* Plan card trial line (2026-12-07, BlueGen first): "$0 today" + "Free for 14 days, then $79/month" under the price */
+.pr-card__today { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--spacing-xs) var(--spacing-sm); margin-top: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-lg); background: var(--color-badge-green-bg); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-badge-green-text); }
+.pr-card__today b { font-weight: var(--font-weight-semibold); }
+/* Trial line in the site blue instead of green (2026-12-07, user) */
+.pr-card__today { background: var(--color-badge-blue-bg); color: var(--color-badge-blue-text); }
+.pr-card__today span { color: color-mix(in srgb, var(--color-badge-blue-text) 80%, var(--color-neutral-600)); }
+/* Trial line, light version (2026-12-07, user): no box, one blue line under the price */
+.pr-card__today { padding: 0; margin-top: var(--spacing-xs); border-radius: 0; background: none; color: var(--color-brand-primary); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); }
+.pr-card__today span { color: var(--color-neutral-500); }

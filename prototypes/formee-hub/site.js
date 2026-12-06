@@ -41,6 +41,51 @@ window.FSite = (() => {
   const AUTH = true;
   const USER = AUTH ? (() => { try { return JSON.parse(localStorage.getItem('formeeUser')); } catch (e) { return null; } })() : null;
   const initial = u => (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+  // Saved tools (2026-12-04 / 12-07, user): logged-in visitors star tools they are interested in; the list lives on the account
+  // Tools tab and feeds one demo request. Prototype: kept in localStorage (formeeSaved), an account setting in the real site.
+  // SAVED_ON = false (2026-12-07, user: not needed for the 11 Dec launch, the CEO's email asks for demos, prices and 30 tools).
+  // The code below is ready (tool page Save button, account Saved list with one demo request); set true to switch it on.
+  const SAVED_ON = false; // off again 2026-12-07 (user): only useful if every tool card had a star; the cart already works as a shortlist
+  // BUY_ON (2026-12-07, user: subscriptions and payment should work in the prototype, the CEO is likely to ask for them):
+  // Start free trial buttons are live again and lead to the cart, account, payment (Stripe, simulated) and confirmation.
+  // false = the 12/02 state, Start free buttons shown as inactive.
+  const BUY_ON = true;
+  // TRIAL_ON = false (2026-12-07, user): Start free trial buttons stay inactive (grey) for now, so nobody tries a trial that
+  // doesn't exist yet. Cart, Add to cart and checkout pages stay on. true = Start free trial goes to the cart.
+  const TRIAL_ON = false;
+  // Cart (2026-12-07, user: the CEO wants companies to buy several tools at once). Same storage as account.js (formeeCart).
+  // Only tools on the shared Basic / Standard / Premium plans can be added; team-priced tools, tools with their own plans and
+  // external products are sold another way. Bundles replace their own tools.
+  // Cart lines are { id, plan, period } since 2026-12-07 (each line has its own plan); old string lines are converted
+  const cartLoad = () => { let c; try { c = JSON.parse(localStorage.getItem('formeeCart')); } catch (e) { c = null; } c = c || { items: [], tier: 'standard', period: 'monthly', region: '' };
+    c.items = (c.items || []).map(i => typeof i === 'string' ? { id: i, plan: c.tier || 'standard', period: c.period === 'annual' ? 'year' : 'month' } : i); return c; };
+  const cartSave = c => { try { localStorage.setItem('formeeCart', JSON.stringify(c)); } catch (e) { /* storage unavailable */ } };
+  const buyable = p => BUY_ON && !p.external && !p.status && p.pricing !== 'contact' && !(p.page && (p.page.pricing === 'contact' || (p.page.plans && !p.page.plans.buy)));
+  const cartCount = () => cartLoad().items.length;
+  // plan = the card's plan (basic / standard / premium, or an own-plan key such as 'family'); period = 'month' or 'year'.
+  // Adding a tool that is already in the cart updates its plan.
+  const addToCart = (id, plan, period) => {
+    const c = cartLoad(), bd = PRICING.bundles.find(x => x.id === id);
+    if (bd) c.items = c.items.filter(i => !bd.tools.includes(i.id));
+    else if (PRICING.bundles.some(x => c.items.some(i => i.id === x.id) && x.tools.includes(id))) return 'inBundle';
+    const ex = c.items.find(i => i.id === id);
+    if (ex) { const same = ex.plan === plan; if (plan) ex.plan = plan; if (period) ex.period = period; cartSave(c); return same ? 'already' : 'changed'; }
+    c.items.push({ id, plan: plan || 'standard', period: period || 'month' }); cartSave(c); return 'added';
+  };
+  const addCartBtn = p => buyable(p) ? `<button class="btn btn--md btn--outline" type="button" data-add-cart="${p.slug}" data-name="${p.name}">${I('shopping-cart', 18)}<span>Add to cart</span></button>` : '';
+  const savedList = () => { if (!SAVED_ON) return []; try { return JSON.parse(localStorage.getItem('formeeSaved')) || []; } catch (e) { return []; } };
+  const isSaved = slug => savedList().includes(slug);
+  const toggleSaved = slug => {
+    const l = savedList(), on = !l.includes(slug);
+    try { localStorage.setItem('formeeSaved', JSON.stringify(on ? l.concat(slug) : l.filter(s => s !== slug))); } catch (e) { /* storage unavailable */ }
+    return on;
+  };
+  // Star button: hollow when not saved, filled when saved. withText adds "Save" / "Saved" (tool page); icon only in lists.
+  const saveBtn = (slug, name, { withText = false } = {}) => {
+    if (!USER || !SAVED_ON) return '';
+    const on = isSaved(slug);
+    return `<button class="save-star${withText ? ' save-star--text btn btn--md btn--outline' : ''}" type="button" data-save="${slug}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Save'} ${name}" title="${on ? 'Saved' : 'Save to your account'}">${I('star', 18)}${withText ? `<span>${on ? 'Saved' : 'Save'}</span>` : ''}</button>`;
+  };
   const firstName = u => (u.name || '').trim().split(' ')[0] || 'Account';
   const tag = p => p.status ? `<span class="tag tag--soon">${p.status}</span>` : '';
   const money = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
@@ -101,6 +146,7 @@ window.FSite = (() => {
               <button role="menuitem" type="button" data-logout>${I('log-out', 18)}Log out</button>
             </div>
           </div>` : AUTH ? `<a class="store-login" href="${URL_.login}">Log in</a>` : ''}
+          ${BUY_ON ? `<a class="store-cart" href="cart.html" aria-label="Cart">${I('shopping-cart', 20)}<span class="store-cart__n" id="cartBadge" hidden></span></a>` : ''}
           <a class="btn btn--md store-start" href="${URL_.demo()}"><span>Request a demo</span></a>
           <button class="hub-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
         </div>
@@ -406,8 +452,11 @@ window.FSite = (() => {
     };
     if (q.get('topic') === 'demo') $('#cf-topic').value = 'demo';
     syncTopic();
+    if (q.has('sent')) form.classList.add('is-sent'); // handoff deep link: the sent state
     // Email typed in the home hero card is handed over through sessionStorage (never the URL)
     try { const em = sessionStorage.getItem('formeeContactEmail'); if (em) { $('#cf-email').value = em; sessionStorage.removeItem('formeeContactEmail'); } } catch (e) { /* storage unavailable */ }
+    // Demo for saved tools (account Tools tab): the tool names arrive in the message box
+    try { const msg = sessionStorage.getItem('formeeContactMsg'); if (msg) { const m = $('#cf-enquiry'); if (m) m.value = msg; sessionStorage.removeItem('formeeContactMsg'); } } catch (e) { /* storage unavailable */ }
     // On the home page, Contact us links with data-contact prefill the form in place
     document.addEventListener('click', e => { const a = e.target.closest('[data-contact]'); if (a) { const [id, tool] = a.dataset.contact.split('|'); prefill(id, tool); } });
     const required = $$('[required]', form);
@@ -494,6 +543,33 @@ window.FSite = (() => {
     initHeader();
     initAccountMenu();
     if (AUTH) initAuthSwitch();
+    // Cart: count on the header icon, and Add to cart buttons anywhere on the page (toast with a View cart link)
+    const badge = () => { const b = $('#cartBadge'); if (!b) return; const n = cartCount(); b.hidden = !n; b.textContent = n; };
+    badge();
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-add-cart]'); if (!b) return;
+      e.preventDefault();
+      const r = addToCart(b.dataset.addCart, b.dataset.tier, b.dataset.period), name = b.dataset.name, toast = $('#toast');
+      badge();
+      if (!toast) return;
+      toast.innerHTML = r === 'inBundle' ? `${name} is already in a bundle in your cart. <a href="cart.html">View cart</a>`
+        : r === 'already' ? `${name} is already in your cart. <a href="cart.html">View cart</a>`
+        : r === 'changed' ? `Your cart now has ${name}. <a href="cart.html">View cart</a>` : `${name} added to your cart. <a href="cart.html">View cart</a>`;
+      toast.classList.add('is-on', 'is-action'); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('is-on', 'is-action'), 4000);
+    });
+    // Saved tools: one click handler for every star on the page; other pages (account) listen for formee:saved
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-save]'); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const slug = b.dataset.save, on = toggleSaved(slug);
+      $$(`[data-save="${slug}"]`).forEach(x => {
+        x.setAttribute('aria-pressed', String(on));
+        x.setAttribute('title', on ? 'Saved' : 'Save to your account');
+        x.setAttribute('aria-label', x.getAttribute('aria-label').replace(/^(Save|Remove)/, on ? 'Remove' : 'Save'));
+        const s = x.querySelector('span'); if (s) s.textContent = on ? 'Saved' : 'Save';
+      });
+      document.dispatchEvent(new CustomEvent('formee:saved', { detail: { slug, on } }));
+    });
     initToast();
     initFaq();
     initContactForm();
@@ -593,6 +669,6 @@ window.FSite = (() => {
   }
 
 
-  return { zoom: () => ZOOM, AUTH, USER, initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
+  return { zoom: () => ZOOM, AUTH, USER, BUY_ON, TRIAL_ON, buyable, addToCart, addCartBtn, cartCount, savedList, isSaved, toggleSaved, saveBtn, initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
     ctaBand, pageHero, heroActions, contactFormHTML, faqHTML, tiersHTML, billingToggleHTML, trustHTML, I };
 })();

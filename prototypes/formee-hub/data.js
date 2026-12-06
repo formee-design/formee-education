@@ -211,7 +211,7 @@ window.FD = (() => {
             ],
             [
               "How can I try HR Module?",
-              "Use Get notified on this page to hear when HR Module launches, or contact the Formee team with any questions."
+              "Add it to your cart to start a 14-day free trial, or request a demo and the Formee team will show you around."
             ]
           ]
         }
@@ -433,7 +433,7 @@ window.FD = (() => {
             ],
             [
               "How can I try Crew OS?",
-              "Use Get notified on this page to hear when Crew OS launches, or contact the Formee team to talk through a team for your business."
+              "Add it to your cart to start a 14-day free trial, or request a demo to talk through a team for your business."
             ]
           ],
           "order": [
@@ -1762,11 +1762,18 @@ window.FD = (() => {
             ]
           },
           "plans": {
+            "buy": { "trialDays": 0, "source": "Lumina Pitch Deck p.15, Benchmark 6.3 (suggested, USD, billed yearly); no free trial in the Lumina documents", "items": [
+              { "key": "family", "name": "Family", "year": 129 },
+              { "key": "student", "name": "Student (one child)", "year": 59 },
+              { "key": "teacher-pro", "name": "Teacher Pro", "year": 79 },
+              { "key": "school-10", "name": "School (10 teachers)", "year": 2990 }
+            ] },
             "sub": "Plans for families, teachers and schools, billed once a year.",
             "foot": "Prices in US dollars per year, before tax. Suggested prices, pending Formee confirmation.",
             "items": [
               {
                 "name": "Family",
+                "buy": "family",
                 "lead": "For parents with up to five children at home.",
                 "price": "$129",
                 "unit": "/year",
@@ -1780,6 +1787,7 @@ window.FD = (() => {
               },
               {
                 "name": "Teacher",
+                "buy": "teacher-pro",
                 "lead": "For one teacher and their class.",
                 "price": "Free",
                 "note": "Teacher Pro is $79 a year.",
@@ -1792,6 +1800,7 @@ window.FD = (() => {
               },
               {
                 "name": "School",
+                "buy": "school-10",
                 "lead": "For schools with several classes.",
                 "price": "$2,990",
                 "unit": "/year",
@@ -4738,11 +4747,18 @@ window.FD = (() => {
           ],
           "plans": {
             "trialDays": 30,
+            "buy": { "trialDays": 30, "source": "Plotara code config/plans.yaml (LOCKED prices, USD): every plan has a 30-day trial", "items": [
+              { "key": "owners", "name": "Owners and buyers", "month": 15, "year": 150 },
+              { "key": "agent-pro", "name": "Agent Professional (per seat)", "month": 149, "year": 1490 },
+              { "key": "trades-basic", "name": "Trades Basic", "year": 500 },
+              { "key": "trades-priority", "name": "Trades Priority", "year": 1000 }
+            ] },
             "sub": "Home owners and buyers subscribe. Agents and trades pay for their own seats.",
             "foot": "Prices in US dollars before tax, shown in local currency at checkout.",
             "items": [
               {
                 "name": "Owners and buyers",
+                "buy": "owners",
                 "lead": "For buyers, owners and investors.",
                 "price": "$15",
                 "unit": "/month",
@@ -4756,6 +4772,7 @@ window.FD = (() => {
               },
               {
                 "name": "Agent Professional",
+                "buy": "agent-pro",
                 "lead": "For agents working with Plotara buyers.",
                 "price": "$149",
                 "unit": "/month per seat",
@@ -4769,6 +4786,7 @@ window.FD = (() => {
               },
               {
                 "name": "Trades",
+                "buy": "trades-basic",
                 "lead": "For builders and trades quoting on jobs.",
                 "price": "$500",
                 "unit": "/year",
@@ -5128,11 +5146,17 @@ window.FD = (() => {
             "toggle": true,
             "saveLabel": "2 months free",
             "trialDays": 14,
+            "buy": { "trialDays": 14, "source": "Primeform code docs/PRICING.md and billing-svc plans.py: USD monthly 29 / 79 / 199, annual = 10 x monthly, trial 14 days (Elite / League 30 days, sold through the team)", "items": [
+              { "key": "grassroots", "name": "Grassroots", "month": 29, "year": 290 },
+              { "key": "club", "name": "Club", "month": 79, "year": 790 },
+              { "key": "pro", "name": "Pro / Academy", "month": 199, "year": 1990 }
+            ] },
             "sub": "One subscription per club or academy, sized by how many teams and athletes you run.",
             "foot": "Prices in US dollars per month, before tax. Annual billing is two months free.",
             "items": [
               {
                 "name": "Grassroots",
+                "buy": "grassroots",
                 "lead": "For a small community club.",
                 "m": 29,
                 "a": 24.17,
@@ -5144,6 +5168,7 @@ window.FD = (() => {
               },
               {
                 "name": "Club",
+                "buy": "club",
                 "lead": "For clubs with several teams.",
                 "m": 79,
                 "a": 65.83,
@@ -5156,6 +5181,7 @@ window.FD = (() => {
               },
               {
                 "name": "Pro / Academy",
+                "buy": "pro",
                 "lead": "For academies and pathway programmes.",
                 "m": 199,
                 "a": 165.83,
@@ -5923,14 +5949,14 @@ window.FD = (() => {
       "name": "Basic",
       "monthly": 29,
       "annual_monthly": 23,
-      "trial_card_required": false
+      "trial_card_required": true
     },
     {
       "id": "standard",
       "name": "Standard",
       "monthly": 79,
       "annual_monthly": 63,
-      "trial_card_required": false
+      "trial_card_required": true
     },
     {
       "id": "premium",
@@ -6015,9 +6041,9 @@ window.FD = (() => {
     {
       "label": "Free trial",
       "values": {
-        "basic": "14 days, no card",
-        "standard": "14 days, no card",
-        "premium": "14 days",
+        "basic": "14 days, card on file",
+        "standard": "14 days, card on file",
+        "premium": "14 days, card on file",
         "enterprise": "By arrangement"
       }
     },
@@ -6040,7 +6066,7 @@ window.FD = (() => {
       }
     },
     {
-      "label": "One Formee account and one invoice",
+      "label": "One Formee account for every tool",
       "values": {
         "basic": true,
         "standard": true,
@@ -6094,14 +6120,14 @@ window.FD = (() => {
 };
   const FAQ = [
     ['What is Formee?', 'Formee offers {tools} AI tools across 8 industries: HR, Education, Security, Childcare, Health, Real Estate, Sports, and Sales and Marketing. Every tool sits on one secure platform.'],
-    ['How do I try a tool?', 'Formee tools are not open for sign-up yet. Use Get notified on a tool page to hear when it launches, or use Contact us and the Formee team will get back to you. Robot and on-site services, such as BigBrother, Aegis, Childcare Humanoid Robotics and Sportsman, are planned with the Formee team, and demos will be available later.'],
+    ['How do I try a tool?', 'Add it to your cart and start a free trial, or request a demo and the Formee team will show you around. Robot and on-site services, such as BigBrother, Aegis, Childcare Humanoid Robotics and Sportsman, are planned with the Formee team.'],
     ['Can I use more than one Formee tool?', 'Yes. All Formee tools share the same platform, so you can choose the tools that fit your industry and use them together.'],
     ['Where is my data hosted?', 'Formee runs on Microsoft Azure, with hosting options across multiple countries.'],
     ['How does Formee handle privacy?', 'Every Formee tool is designed with privacy in mind from the start.'],
     ['How much does Formee cost?', 'Basic is US$29, Standard US$79 and Premium US$199 per tool per month, with 20% off on annual billing and 25% off industry bundles. Enterprise is arranged with the Formee team.'],
-    ['Is there a free trial?', 'Yes, once tools open for sign-up. Software tools will start with a 14-day free trial, and robot and on-site services are planned with the Formee team. Basic and Standard will need no card for the trial; Premium will ask for a card and charge only when the trial ends.'],
+    ['Is there a free trial?', 'Yes. Most software tools start with a 14-day free trial (Plotara 30 days). You add a card at the start and it is charged only when the trial ends. Robot and on-site services are planned with the Formee team.'],
     ['Can I get my money back?', 'Yes. Your first payment is covered by a 30-day money-back guarantee.'],
-    ['How do the tools connect?', 'One Formee account holds every tool you choose, on one invoice. You can add or remove tools from your account at any time.']
+    ['How do the tools connect?', 'One Formee account holds every tool you choose. You can add tools or cancel them from your account at any time.']
   ];
   // Pricing questions before launch (2026-12-03): checkout and accounts are not live yet, so only what is true today.
   // The checkout-era questions are kept in PRICING_FAQ_LAUNCH; swap them back in when payment opens.
@@ -6112,16 +6138,19 @@ window.FD = (() => {
     ['Will there be a free trial?', 'Yes, every software tool will start with a 14-day free trial (a card for Premium).'],
     ['How are robot and on-site services priced?', 'With the Formee team, for your site.']
   ];
+  // Checkout is live in the prototype (BUY_ON, 12/07): pages.js shows these instead of PRICING_FAQ. Matches the cart and account:
+  // per-tool trials (Plotara 30 days, Lumina paid now), one subscription per tool, Stripe only, no PDF download.
   const PRICING_FAQ_LAUNCH = [
-    ['Do I need a card for the free trial?', 'No, not for Basic and Standard. Their 14-day free trial needs no card. Premium asks for a card at the start of the trial and charges only when the trial ends. Cancel during the trial and you are not charged.'],
-    ['Can I get a refund?', 'Yes, within 30 days of your first payment. Request it from the billing area of your account; the money goes back to the card or PayPal account you paid with.'],
-    ['How does billing work?', 'You pay per tool, per month, or per year with 20% off. Everything in your cart is on one subscription and one invoice.'],
-    ['Can I change or cancel my plan?', 'Yes, from your account. Upgrades take effect at once; downgrades take effect at the end of the billing period. If you cancel, you keep access until the end of the period you have paid for.'],
-    ['Where are my invoices?', 'Every invoice is listed and downloadable in the billing area of your account, and emailed to you.'],
-    ['How is tax handled?', 'Tax, GST or VAT is calculated from your billing address and shown before you submit payment. Prices on this page exclude tax.'],
-    ['Which currency do you charge in?', 'Prices are in US dollars.'],
-    ['Where is my data kept?', 'You choose your Azure data region at checkout, and your data stays in that region.'],
-    ['Which payment methods can I use?', 'Cards, Apple Pay and Google Pay through Stripe, or PayPal. Formee never stores card details.']
+    ['Can I buy a tool online?', 'Yes. Add tools or an industry bundle to your cart and check out securely with Stripe.'],
+    ['Is there a free trial?', 'Most tools start with a 14-day free trial, and Plotara with 30 days. You add a card when the trial starts and it is charged only when the trial ends. Lumina for Kids is paid when you buy it.'],
+    ['How does billing work?', 'Each tool is its own subscription, monthly or yearly (about 20% less), and is billed on its own date. Industry bundles cost 25% less than the same tools bought separately.'],
+    ['Can I change or cancel a plan?', 'Yes, from Subscriptions in your account. If you cancel, you keep access until the end of the period you have paid for.'],
+    ['Can I get a refund?', 'Yes, within 30 days of your first payment. Contact us and we will refund the card you paid with.'],
+    ['Where are my invoices?', 'They are listed in Billing in your account and emailed to you.'],
+    ['How is tax handled?', 'Stripe calculates tax, GST or VAT from your billing address and shows it before you pay. Prices on this page exclude tax.'],
+    ['Where is my data kept?', 'You choose your Microsoft Azure data region at checkout, and your data stays in that region.'],
+    ['Which payment methods can I use?', 'Cards, Apple Pay and Google Pay through Stripe. Formee never stores card details.'],
+    ['How are robot and on-site services priced?', 'With the Formee team, for your site.']
   ];
   const TOOLS = BUSINESSES.reduce((n, b) => n + b.products.length, 0);
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; } return []; };
