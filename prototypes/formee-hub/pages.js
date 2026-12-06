@@ -202,7 +202,7 @@
   const allPrices = () => `
         <div class="ap-groups">${indOrdered().map(b => {
           const bd = bundleFor(b.id);
-          const rows = pricedFirst(b.products).map(p => apRow(b, p)).filter(Boolean);
+          const rows = pricedFirst(b.products).map(p => apRow(b, p, { act: S.BUY_ON })).filter(Boolean); // Add to cart on the All industries list too (12/07)
           return `
           <article class="pl-group ap-group r up" data-ind="${b.id}">
             <div class="pl-group__head">
@@ -212,7 +212,7 @@
               <a class="pl-group__more" href="${U.industry(b.id)}"><span>${b.name} overview</span>${ARROW}</a>
             </div>
             <table class="ap-table${bd ? '' : ' ap-table--nob'}">
-              <thead><tr><th>Tool</th>${apHead(b)}${bd ? '<th class="ap-bcol">Industry bundle</th>' : ''}</tr></thead>
+              <thead><tr><th>Tool</th>${apHead(b)}${S.BUY_ON ? '<th></th>' : ''}${bd ? '<th class="ap-bcol">Industry bundle</th>' : ''}</tr></thead>
               <tbody style="${vars(b)}">${rows.map((r, i) => i || !bd ? r : r.replace(/<\/tr>$/, `${apBundleCell(b, rows.length)}</tr>`)).join('')}</tbody>
             </table>
           </article>`;
