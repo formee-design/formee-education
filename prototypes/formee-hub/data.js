@@ -1,6 +1,6 @@
 /* Formee store data. Industries and tools follow the CEO's catalogue (by Zubair/formee-ai-site 2/content/catalogue.json),
    plus Pulse under Sales and Marketing. Names/short names, colours, scenes and one-line descriptions are our presentation layer.
-   Pricing comes from the CEO's pricing.json: illustrative starter prices, NOT final. */
+   Pricing: shared tiers confirmed by the CEO as temporary launch pricing (2026-12-07), see PRICING.launchPricing. */
 window.FD = (() => {
   // Prices: each tool can carry its own "prices" ({ basic|standard|premium: { monthly, annual_monthly } }).
   // Tools without it use the shared PRICING.tiers. Bundles are worked out from the tools' own prices (2026-11-26).
@@ -1770,7 +1770,7 @@ window.FD = (() => {
               { "key": "school-10", "name": "School (10 teachers)", "year": 2990 }
             ] },
             "sub": "Plans for families, teachers and schools, billed once a year.",
-            "foot": "Prices in US dollars per year, before tax. Suggested prices, pending Formee confirmation.",
+            "foot": "Prices in US dollars per year, before tax. Launch prices, reviewed after the first quarter.",
             "items": [
               {
                 "name": "Family",
@@ -5976,7 +5976,16 @@ window.FD = (() => {
   "bundleDiscount": 25,
   "trialDays": 14,
   "moneyBackDays": 30,
-  "pending": "Illustrative starter price, suggested, pending Formee confirmation",
+  "pending": "Launch prices, reviewed after the first quarter",
+  // Confirmed by the CEO by email (2026-12-07). Temporary launch pricing, to be reviewed after the first quarter.
+  // software = the shared Basic / Standard / Premium tiers above. crm and solopilot are for tools not on the hub yet:
+  // use these when their product pages are added (developer).
+  "launchPricing": {
+    "confirmed": "2026-12-07, CEO email",
+    "software": { "tools": ["watchdog", "bluegen", "lms", "sms", "hr-module", "course-design", "grading", "crew-os"], "plans": [["Basic", 29], ["Standard", 79], ["Premium", 199]], "annualDiscount": 20, "bundleDiscount": 25 },
+    "crm": { "tools": ["BuildPulse", "CarePulse", "EduPulse CRM", "EstatePulse", "HospitalityPulse", "RetailPulse", "KinderPulse CRM"], "plans": [["Starter", 49], ["Growth", 99], ["Scale", 199], ["Enterprise", "contact"]], "annualDiscount": 20, "bundleDiscount": 25 },
+    "solopilot": { "tools": ["SoloPilot"], "plans": [["Starter", 97], ["Pro", 297]] }
+  },
   "bundles": [
     {
       "id": "hr-bundle",

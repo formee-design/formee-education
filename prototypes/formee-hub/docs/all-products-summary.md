@@ -5256,6 +5256,16 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 
 ### 3-4. 가격
 
+- **대표님 확정 (2026-12-07 메일, 출시용 임시 가격, 1분기 후 재검토)**
+  - 소프트웨어 툴 (Watchdog, BlueGen, LMS, SMS, HR Module, Course Design, Marking & Grading Tool, Crew OS): Basic US$29 / Standard US$79 / Premium US$199 /월, 연간 20% 할인, 업종 번들 25% 할인
+  - CRM 툴 (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49 / Growth US$99 / Scale US$199 /월, Enterprise는 Talk to Our Team. 할인은 소프트웨어 툴과 같음
+  - SoloPilot: Starter US$97 / Pro US$297 /월
+  - 대표님이 CRM 벤치마크 리포트를 따로 보내주기로 함
+  - 폴더에 가격이 있던 제품(Aegis, Lumina for Kids, Primeform, Plotara, Pulse, ClinicOS, Picker, Reception 24/7)은 폴더 가격을 그대로 사용. 이 가격들도 2026-12-07에 임시로 합의한 출시 가격 (1분기 후 재검토)
+  - 위 가격 전부: **2026-12-07 대표님과 임시 합의한 출시 가격**, 최종 가격 아님
+  - 하드웨어·현장 서비스(BigBrother, AI Human Rights Stack, Childcare Humanoid Robotics, Sportsman, Iceman): 대표님 답변 없음(12/07 기준). 기존처럼 "Talk to Our Team" 유지
+  - HTML 반영: `data.js` PRICING.launchPricing (CRM·SoloPilot은 허브에 아직 제품 페이지 없음)
+
 - 폴더 안 가격 정보 한눈에 보기 (12/04, 17개 폴더 전체를 문서·PDF·pptx·코드 zip 안까지 검색)
 
 | 제품 (폴더) | 폴더 안 가격 | 어디에, 얼마 |
