@@ -140,6 +140,7 @@ window.FSite = (() => {
             <button class="acct-menu__btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="acct-menu__avatar">${initial(USER)}</span><span class="acct-menu__name">${firstName(USER)}</span>${I('chevron-down', 16, 'acct-menu__chev')}</button>
             <div class="acct-menu__pop" role="menu">
               <div class="acct-menu__who"><b>${USER.name || 'Formee customer'}</b><small>${USER.email || ''}</small></div>
+              <a role="menuitem" href="${URL_.account('tools')}">${I('layout-grid', 18)}Tools</a>
               <a role="menuitem" href="${URL_.account('subscriptions')}">${I('layers', 18)}Subscriptions</a>
               <a role="menuitem" href="${URL_.account('billing')}">${I('credit-card', 18)}Billing</a>
               <a role="menuitem" href="${URL_.account('profile')}">${I('circle-user-round', 18)}Profile</a>
@@ -305,7 +306,7 @@ window.FSite = (() => {
       ${t.id === recommended ? '<span class="plan__badge">Recommended</span>' : ''}
       <h3>${t.name}</h3>
       <p class="plan__lead">${{ basic: 'For trying one tool with a small team.', standard: 'For teams using Formee every day.', premium: 'For larger teams and heavier use.' }[t.id]}</p>
-      <div class="plan__price"><small>from</small><b>US$<span data-m="${t.monthly}" data-a="${t.annual_monthly}">${t.monthly}</span></b><small>${unit}</small></div>
+      <div class="plan__price"><small>from</small><b>$<span data-m="${t.monthly}" data-a="${t.annual_monthly}">${t.monthly}</span></b><small>${unit}</small></div>
       <ul class="plan__list plan__list--check"><li>${t.trial_card_required ? '14-day free trial, card required' : '14-day free trial, no card'}</li><li>30-day money-back guarantee</li><li>Credits and usage: to be set by Formee</li></ul>
       <a class="btn btn--md${t.id === recommended ? '' : ' btn--outline'}" href="${URL_.cart(t.id)}"><span>Start free</span></a>
     </article>`).join('');
@@ -546,6 +547,27 @@ window.FSite = (() => {
     // Cart: count on the header icon, and Add to cart buttons anywhere on the page (toast with a View cart link)
     const badge = () => { const b = $('#cartBadge'); if (!b) return; const n = cartCount(); b.hidden = !n; b.textContent = n; };
     badge();
+    // Tools you already have (12/07, user): their Add to cart buttons turn into a grey 'In your account' everywhere, bundles too
+    // when you have every tool in them. Same rule as the cart: only the logged-in account's order counts.
+    const ownedSet = () => {
+      if (!USER) return new Set();
+      let o; try { o = JSON.parse(localStorage.getItem('formeeOrder')); } catch (e) { o = null; }
+      if (!o || (o.email && o.email !== USER.email)) return new Set();
+      const own = new Set();
+      (o.items || []).forEach(i => { own.add(i.id); const bd = PRICING.bundles.find(x => x.id === i.id); if (bd) bd.tools.forEach(t => own.add(t)); });
+      return own;
+    };
+    const markOwned = () => {
+      const own = ownedSet(); if (!own.size) return;
+      document.querySelectorAll('[data-add-cart]').forEach(b => {
+        const id = b.dataset.addCart, bd = PRICING.bundles.find(x => x.id === id);
+        if (!own.has(id) && !(bd && bd.tools.every(t => own.has(t)))) return;
+        b.removeAttribute('data-add-cart'); b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.classList.add('btn--inactive');
+        b.innerHTML = `${I('check', 18)}<span>In your account</span>`;
+      });
+    };
+    markOwned();
+    if (USER) { let raf = 0; new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; markOwned(); }); }).observe(document.body, { childList: true, subtree: true }); }
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-add-cart]'); if (!b) return;
       e.preventDefault();

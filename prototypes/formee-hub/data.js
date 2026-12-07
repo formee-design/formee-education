@@ -1765,6 +1765,7 @@ window.FD = (() => {
             "buy": { "trialDays": 0, "source": "Lumina Pitch Deck p.15, Benchmark 6.3 (suggested, USD, billed yearly); no free trial in the Lumina documents", "items": [
               { "key": "family", "name": "Family", "year": 129 },
               { "key": "student", "name": "Student (one child)", "year": 59 },
+              { "key": "teacher", "name": "Teacher (free)", "year": 0 },
               { "key": "teacher-pro", "name": "Teacher Pro", "year": 79 },
               { "key": "school-10", "name": "School (10 teachers)", "year": 2990 }
             ] },
@@ -1787,7 +1788,7 @@ window.FD = (() => {
               },
               {
                 "name": "Teacher",
-                "buy": "teacher-pro",
+                "buy": "teacher",
                 "lead": "For one teacher and their class.",
                 "price": "Free",
                 "note": "Teacher Pro is $79 a year.",
@@ -4762,7 +4763,7 @@ window.FD = (() => {
                 "lead": "For buyers, owners and investors.",
                 "price": "$15",
                 "unit": "/month",
-                "note": "Or $150 a year. 30-day free trial.",
+                "note": "Or $150 a year.",
                 "rec": true,
                 "checks": [
                   "Property files for every home you track",
@@ -6114,8 +6115,7 @@ window.FD = (() => {
   "paymentMethods": [
     "Cards",
     "Apple Pay",
-    "Google Pay",
-    "PayPal"
+    "Google Pay"
   ]
 };
   const FAQ = [
@@ -6124,7 +6124,7 @@ window.FD = (() => {
     ['Can I use more than one Formee tool?', 'Yes. All Formee tools share the same platform, so you can choose the tools that fit your industry and use them together.'],
     ['Where is my data hosted?', 'Formee runs on Microsoft Azure, with hosting options across multiple countries.'],
     ['How does Formee handle privacy?', 'Every Formee tool is designed with privacy in mind from the start.'],
-    ['How much does Formee cost?', 'Basic is US$29, Standard US$79 and Premium US$199 per tool per month, with 20% off on annual billing and 25% off industry bundles. Enterprise is arranged with the Formee team.'],
+    ['How much does Formee cost?', 'Basic is $29, Standard $79 and Premium $199 per tool per month, with 20% off on annual billing and 25% off industry bundles. Enterprise is arranged with the Formee team.'],
     ['Is there a free trial?', 'Yes. Most software tools start with a 14-day free trial (Plotara 30 days). You add a card at the start and it is charged only when the trial ends. Robot and on-site services are planned with the Formee team.'],
     ['Can I get my money back?', 'Yes. Your first payment is covered by a 30-day money-back guarantee.'],
     ['How do the tools connect?', 'One Formee account holds every tool you choose. You can add tools or cancel them from your account at any time.']
@@ -6134,7 +6134,7 @@ window.FD = (() => {
   const PRICING_FAQ = [
     ['Can I buy a tool today?', 'Not yet. Online checkout opens at launch. Until then, talk to the Formee team and we will set you up.'],
     ['Are these prices final?', 'They are starter prices and may change before launch.'],
-    ['How will billing work at launch?', 'Per tool, monthly or yearly (20% off), with 25% off an industry bundle and one invoice for every tool.'],
+    ['How will billing work at launch?', 'Per tool, monthly or yearly (20% off), with 25% off an industry bundle. Each tool is its own subscription.'],
     ['Will there be a free trial?', 'Yes, every software tool will start with a 14-day free trial (a card for Premium).'],
     ['How are robot and on-site services priced?', 'With the Formee team, for your site.']
   ];

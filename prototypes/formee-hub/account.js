@@ -14,6 +14,10 @@ window.FAccount = (() => {
   const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const cart = load('formeeCart', { items: [], tier: 'standard', period: 'monthly', region: '' });
   const user = () => load('formeeUser', null);
+  // The order belongs to the account that placed it (flow audit 12/07): another email on this browser starts with no tools
+  // Logging back in after a log out: the name and organisation come back from that account's order (stand-in for the server)
+  const knownName = email => { const o = load('formeeOrder', null); return (o && o.email === email && o.name) || ''; };
+  const myOrder = () => { const o = load('formeeOrder', null), u = user(); return o && u && (!o.email || o.email === u.email) ? o : null; };
 
   /* ---------- What can be bought here (2026-12-07 v2: every line has its own plan and billing period) ----------
      Cart line = { id, plan, period }. id is a tool slug or a bundle id; period is 'month' or 'year'.
@@ -68,10 +72,10 @@ window.FAccount = (() => {
     const bundleSave = +ls.filter(l => l.kind === 'bundle').reduce((n, l) => n + (l.full - l.price), 0).toFixed(2);
     return { ls, month, year, today, bundleSave, needsRegion: ls.some(l => l.region), trials: [...new Set(ls.filter(l => l.trial).map(l => l.trial))].sort((a, b) => a - b) };
   };
-  const usd = n => { n = +(+n).toFixed(2); return 'US$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }); };
-  // "US$79/month and US$129/year" for whatever periods are in the cart
+  const usd = n => { n = +(+n).toFixed(2); return '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }); };
+  // "$79/month and $129/year" for whatever periods are in the cart
   const recurring = t => [t.month ? `${usd(t.month)}/month` : '', t.year ? `${usd(t.year)}/year` : ''].filter(Boolean).join(' and ');
-  const trialText = l => l.trial ? `${l.trial}-day free trial` : 'Paid today, no trial';
+  const trialText = l => !l.price ? 'Free plan, nothing to pay' : l.trial ? `${l.trial}-day free trial` : 'Paid today, no trial';
   const dueLine = t => `<div class="buy-summary__total"><span>Due today</span><b>${usd(t.today)}</b></div>
       <p class="buy-summary__then">${t.trials.length ? `Tools with a free trial are charged when it ends (${t.trials.join(' or ')} days). ` : ''}Then ${recurring(t)} in total. Prices before tax.</p>`;
   const addItem = (id, plan, period) => {
@@ -166,7 +170,7 @@ window.FAccount = (() => {
     const t = totals();
     if (!t.ls.length) return '';
     return `<aside class="auth__recap fade-in"><h3>Your order</h3>
-      <ul>${t.ls.map(l => `<li><span>${l.name}<small>${l.planName} · ${trialText(l)}</small></span><b>${usd(l.price)}<small>${l.per}</small></b></li>`).join('')}</ul>
+      <ul>${t.ls.map(l => `<li><span>${l.name}<small>${l.planName} · ${trialText(l)}</small></span><b>${l.price ? `${usd(l.price)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
       <p class="auth__recap-trial">${I('check', 16)}Due today ${usd(t.today)}</p>
       <a class="auth__recap-edit" href="cart.html">Edit cart</a></aside>`;
   };
@@ -270,7 +274,15 @@ window.FAccount = (() => {
   const cartPage = () => {
     const step = q.get('step');
     if (acctRegion() && cart.region !== acctRegion()) { cart.region = acctRegion(); save('formeeCart', cart); } // one region per account
-    if (step === 'done') return doneHTML();
+    if (step === 'done') {
+      // The order is placed, so the cart empties here (flow audit 12/07). The lines are kept for this tab so a reload still shows them.
+      if (cart.items.length) { try { sessionStorage.setItem('formeeDone', JSON.stringify(cart.items)); } catch (e) { /* storage unavailable */ } }
+      else { try { cart.items = JSON.parse(sessionStorage.getItem('formeeDone')) || []; } catch (e) { cart.items = []; } }
+      const html = doneHTML(), shown = cart.items;
+      cart.items = []; save('formeeCart', cart); cart.items = shown;
+      setTimeout(() => { const b = document.getElementById('cartBadge'); if (b) { b.hidden = true; b.textContent = '0'; } }, 0);
+      return html;
+    }
     if (step === 'payment') return paymentHTML();
     return `
     <section class="buy">
@@ -288,7 +300,7 @@ window.FAccount = (() => {
               </div>
               <p class="buy-add__msg" id="addMsg" role="status"></p>
               <div id="cartList"></div>
-              <p class="buy-card__foot">${OTHER.length} tools are planned with the Formee team for your site: ${OTHER.map(o => `<a href="${S.URL.tool(o.p)}">${o.p.name}</a>`).join(', ')}.</p>
+              <!-- The list of team-priced tools was removed (12/07, user): the cart only talks about what is in it -->
             </section>
             <section class="buy-card fade-in" id="regionCard">
               <div class="buy-card__head"><h2>Data region</h2></div>
@@ -306,10 +318,10 @@ window.FAccount = (() => {
     </section>`;
   };
   // Second purchase (12/07): tools the logged-in account already has (bundle tools count) and the region it already uses
-  const ownedIds = () => { const o = user() && load('formeeOrder', null); if (!o) return new Set();
+  const ownedIds = () => { const o = myOrder(); if (!o) return new Set();
     const ids = normalise({ items: (o.items || []).slice() }).items.map(i => i.id);
     return new Set(ids.concat(ids.flatMap(id => (BUNDLES.find(x => x.bd.id === id) || { bd: { tools: [] } }).bd.tools))); };
-  const acctRegion = () => { const o = user() && load('formeeOrder', null); return (o && o.region) || ''; };
+  const acctRegion = () => { const o = myOrder(); return (o && o.region) || ''; };
   const isOwned = (l, own = ownedIds()) => own.has(l.id) || (l.kind === 'bundle' && l.tools.every(x => own.has(x.p.slug)));
   const listHTML = (edit = true) => {
     const own = ownedIds();
@@ -318,12 +330,13 @@ window.FAccount = (() => {
     const by = BUSINESSES.map(b => ({ b, ls: t.ls.filter(l => l.b === b) })).filter(g => g.ls.length);
     // Yearly saving per line (2026-12-07, user): shared plans 20%, Primeform and Plotara about two months free; shown on the
     // Yearly option and, when yearly is chosen, as "You save $X a year" under the line
-    const saveOf = pl => pl.month != null && pl.year != null ? { pct: Math.round((1 - pl.year / (pl.month * 12)) * 100), amt: +(pl.month * 12 - pl.year).toFixed(2) } : null;
+    // Shared plans and bundles always say the published annual discount (20%), own-plan tools show their own (12/07)
+    const saveOf = (pl, l) => pl.month != null && pl.year != null ? { pct: l && l.kind !== 'own' ? PRICING.annualDiscount : Math.round((1 - pl.year / (pl.month * 12)) * 100), amt: +(pl.month * 12 - pl.year).toFixed(2) } : null;
     const pick = l => {
-      const pl = l.plans.find(x => x.key === l.plan), both = pl.month != null && pl.year != null, sv = saveOf(pl);
+      const pl = l.plans.find(x => x.key === l.plan), both = pl.month != null && pl.year != null, sv = saveOf(pl, l);
       return `<span class="buy-item__opts">
               <select class="buy-item__sel" data-line="${l.id}" data-f="plan" aria-label="Plan for ${l.name}">${l.plans.map(x => `<option value="${x.key}"${x.key === l.plan ? ' selected' : ''}>${x.name}</option>`).join('')}</select>
-              ${both ? `<select class="buy-item__sel" data-line="${l.id}" data-f="period" aria-label="Billing for ${l.name}"><option value="month"${l.period === 'month' ? ' selected' : ''}>Monthly</option><option value="year"${l.period === 'year' ? ' selected' : ''}>Yearly${sv && sv.pct > 0 ? ` (save ${sv.pct}%)` : ''}</option></select>${sv && sv.pct > 0 ? (l.period === 'year' ? `<span class="buy-item__save">You save ${usd(sv.amt)} a year</span>` : `<span class="buy-item__save is-hint">Save ${sv.pct}% with yearly</span>`) : ''}` : `<span class="buy-item__fixed">${l.period === 'year' ? 'Billed yearly' : 'Billed monthly'}</span>`}
+              ${both ? `<select class="buy-item__sel" data-line="${l.id}" data-f="period" aria-label="Billing for ${l.name}"><option value="month"${l.period === 'month' ? ' selected' : ''}>Monthly</option><option value="year"${l.period === 'year' ? ' selected' : ''}>Yearly${sv && sv.pct > 0 ? ` (save ${sv.pct}%)` : ''}</option></select>${sv && sv.pct > 0 ? (l.period === 'year' ? `<span class="buy-item__save">You save ${usd(sv.amt)} a year</span>` : `<span class="buy-item__save is-hint">Save ${sv.pct}% with yearly</span>`) : ''}` : (l.price ? `<span class="buy-item__fixed">${l.period === 'year' ? 'Billed yearly' : 'Billed monthly'}</span>` : '')}
             </span>`;
     };
     return by.map(g => `
@@ -334,7 +347,7 @@ window.FAccount = (() => {
             ${edit ? pick(l) : `<small>${l.planName} · ${l.period === 'year' ? 'billed yearly' : 'billed monthly'}</small>`}
             <small class="buy-item__trial${l.trial ? '' : ' is-paid'}">${trialText(l)}${l.region ? '' : ' · Data stays in your country'}</small>
             ${edit && isOwned(l, own) ? `<small class="buy-item__owned">${I('info', 14)}You already have this. Remove it here, or change its plan in <a href="${S.URL.account('subscriptions')}">Subscriptions</a>.</small>` : ''}</span>
-          <span class="buy-item__price">${l.full ? `<s>${usd(l.full)}</s>` : ''}<b>${usd(l.price)}</b><small>${l.per}</small></span>
+          <span class="buy-item__price">${l.full ? `<s>${usd(l.full)}</s>` : ''}${l.price ? `<b>${usd(l.price)}</b><small>${l.per}</small>` : '<b>Free</b>'}</span>
           ${edit ? `<button class="buy-item__rm" type="button" data-rm="${l.id}" aria-label="Remove ${l.name}">${I('x', 18)}</button>` : ''}
         </div>`).join('')}
       </div>`).join('');
@@ -344,7 +357,7 @@ window.FAccount = (() => {
     return `
       <h2>Order summary</h2>
       ${t.ls.length ? `
-      <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${usd(l.price)}<small>${l.per}</small></b></li>`).join('')}</ul>
+      <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${l.price ? `${usd(l.price)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
       <dl class="buy-summary__rows">
         ${t.bundleSave ? `<div class="is-save"><dt>Bundle saving</dt><dd>−${usd(t.bundleSave)}</dd></div>` : ''}
         ${t.needsRegion ? `<div><dt>Data region</dt><dd>${cart.region || '<em>Not chosen yet</em>'}</dd></div>` : ''}
@@ -391,7 +404,7 @@ window.FAccount = (() => {
           <aside class="buy__side">
             <div class="buy-summary fade-in">
               <h2>Order summary</h2>
-              <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${usd(l.price)}<small>${l.per}</small></b></li>`).join('')}</ul>
+              <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${l.price ? `${usd(l.price)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
               <dl class="buy-summary__rows">${t.needsRegion ? `<div><dt>Data region</dt><dd>${cart.region || '<em>Not chosen yet</em>'}</dd></div>` : ''}</dl>
               ${dueLine(t).replace('Prices before tax.', 'Tax is calculated by Stripe.')}
               <button class="btn btn--md buy-summary__cta buy-summary__cta--stripe" type="button" id="toStripe"${u ? '' : ' disabled'}><span>Check out</span>${I('lock', 16)}</button>
@@ -414,9 +427,9 @@ window.FAccount = (() => {
         <div class="buy-card buy-done fade-in">
           <span class="buy-done__icon">${I('check', 30)}</span>
           <h1>You're all set${u && u.name ? `, ${u.name.split(' ')[0]}` : ''}.</h1>
-          <p>${t.trials.length ? 'Your free trial has started.' : 'Your payment went through.'} We emailed the details${u ? ` to <b>${u.email}</b>` : ''}.</p>
+          <p>${t.trials.length > 1 ? 'Your free trials have started.' : t.trials.length ? 'Your free trial has started.' : 'Your payment went through.'} We emailed the details${u ? ` to <b>${u.email}</b>` : ''}.</p>
           <dl class="buy-done__rows">
-            ${t.ls.map(l => `<div><dt>${l.name}</dt><dd>${l.planName}, ${l.period === 'year' ? 'yearly' : 'monthly'} · ${l.trial ? `trial ends ${endOf(l.trial)}` : 'paid today'}</dd></div>`).join('') || '<div><dt>Tools</dt><dd>None</dd></div>'}
+            ${t.ls.map(l => `<div><dt>${l.name}</dt><dd>${l.planName}, ${l.period === 'year' ? 'yearly' : 'monthly'} · ${!l.price ? 'free plan' : l.trial ? `trial ends ${endOf(l.trial)}` : 'paid today'}</dd></div>`).join('') || '<div><dt>Tools</dt><dd>None</dd></div>'}
             ${t.needsRegion ? `<div><dt>Data region</dt><dd>${cart.region || 'Not chosen'}</dd></div>` : ''}
           </dl>
           <div class="buy-done__btns"><a class="btn btn--md" href="${S.URL.account()}"><span>Go to your account</span></a><a class="btn btn--md btn--outline" href="${S.URL.account('tools')}"><span>Open your tools</span></a></div>
@@ -432,7 +445,7 @@ window.FAccount = (() => {
      cancelled) can be switched with the Account chip at the bottom left or ?state=. */
   const ACCT_STATES = [['none', 'No plan'], ['trial', 'Trial'], ['active', 'Active'], ['failed', 'Payment failed'], ['cancelled', 'Cancelled']];
   // ?sample shows the sample account (tools started on different days) even when this browser has a real order (12/07)
-  const order = () => q.has('sample') ? null : load('formeeOrder', null);
+  const order = () => q.has('sample') ? null : myOrder();
   const acctState = () => {
     const s = q.get('state') || localStorage.getItem('formeeAcctState');
     if (ACCT_STATES.some(x => x[0] === s)) return s;
@@ -486,7 +499,7 @@ window.FAccount = (() => {
 
   const subsHTML = d => {
     if (d.st === 'none') return `
-      <section class="buy-card"><div class="buy-empty acct-empty">${I('layers', 28)}<b>You don't have any tools yet</b><span>Start a ${PRICING.trialDays}-day free trial of any Formee tool or bundle.</span><a class="btn btn--md" href="${S.URL.pricing}"><span>See pricing</span></a></div></section>`;
+      <section class="buy-card"><div class="buy-empty acct-empty">${I('layers', 28)}<b>You don't have any tools yet</b><span>Browse Formee tools and add the ones you need to your cart.</span><a class="btn btn--md" href="${S.URL.pricing}"><span>See pricing</span></a></div></section>`;
     const { o, t } = d;
     const count = t.ls.reduce((n, l) => n + (l.kind === 'bundle' ? l.tools.length : 1), 0);
     // 12/07 v3 (user, after the Pulse Billing screen): one card per tool. Head = name, status, Change plan; panel = plan and price
@@ -498,7 +511,7 @@ window.FAccount = (() => {
       <section class="buy-card acct-plan">
         <div class="buy-card__head"><h2>${l.name}${lb}</h2>${d.st === 'cancelled' ? '' : `<a class="btn btn--md btn--outline" href="#" data-placeholder="Change ${l.name} plan (Stripe)"><span>Change plan</span></a>`}</div>
         <div class="acct-plan__box">
-          <div class="acct-plan__price"><b>${l.planName}</b><span><strong>${usd(l.price)}</strong>${l.per}</span></div>
+          <div class="acct-plan__price"><b>${l.planName}</b><span>${l.price ? `<strong>${usd(l.price)}</strong>${l.per}` : '<strong>Free</strong>'}</span></div>
           <dl class="acct-plan__rows">
             <div><dt>Billing</dt><dd>${l.period === 'year' ? 'Yearly' : 'Monthly'}</dd></div>
             <div><dt>${whenLabel}</dt><dd${d.st === 'failed' ? ' class="is-bad"' : ''}>${d.st === 'failed' ? 'Overdue' : fmt(l.next)}</dd></div>
@@ -533,7 +546,7 @@ window.FAccount = (() => {
     const viewBtn = p => `<a class="btn btn--md btn--outline acct-tool__open" href="${S.URL.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.external ? `<span>Try free</span>${I('arrow-up-right', 16)}` : `<span>View tool</span>${S.ARROW}`}</a>`;
     const mineActs = x => x.pulse
       ? `<a class="btn btn--md btn--outline acct-tool__open" href="${x.p.href}" target="_blank" rel="noopener"><span>Open</span>${I('arrow-up-right', 16)}</a>`
-      : `<a class="btn btn--md acct-tool__open" href="#" data-placeholder="Open ${x.p.name}"><span>Open</span>${I('arrow-up-right', 16)}</a>`; // Open only (12/07): plans are managed in Subscriptions
+      : `<span class="btn btn--md btn--inactive acct-tool__open" aria-disabled="true" title="${x.p.name} opens here when it launches"><span>Opens at launch</span></span>`; // no app to open yet (12/07): Pulse keeps its real Open link // Open only (12/07): plans are managed in Subscriptions
     const exploreRow = (x, extra = '') => { const { p, b } = x; return `
           <div class="acct-tool acct-tool--explore${x.mine ? ' acct-tool--mine' : ''}"${extra} data-ind="${b.id}" data-href="${S.URL.tool(p)}"${p.external ? ' data-ext' : ''}>
             ${acctIcon(p, b)}
@@ -740,7 +753,7 @@ window.FAccount = (() => {
       const f = $('#loginForm');
       f.addEventListener('submit', e => { e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;
         const email = f.email.value.trim(); const old = user();
-        save('formeeUser', { name: old && old.email === email ? old.name : '', email });
+        save('formeeUser', { name: old && old.email === email ? old.name : knownName(email), email });
         location.href = next ? 'cart.html?step=payment' : S.URL.account(); }); // ?next=account and plain log in land on the account page
     }
     if (page === 'signup') {
@@ -767,7 +780,7 @@ window.FAccount = (() => {
       const go = () => { location.href = 'cart.html?step=payment'; };
       $('#amLogin').addEventListener('submit', e => { const f = e.target; e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;
         const email = f.email.value.trim(); const old = user();
-        save('formeeUser', { name: old && old.email === email ? old.name : '', email }); go(); });
+        save('formeeUser', { name: old && old.email === email ? old.name : knownName(email), email }); go(); });
       $('#amSignup').addEventListener('submit', e => { const f = e.target; e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;
         save('formeeUser', { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim() });
         f.hidden = true; amCode(f.email.value.trim()); }); // same email code step as signup.html
@@ -782,7 +795,7 @@ window.FAccount = (() => {
         const now = Date.now(), prev = normalise({ ...(order() || {}), items: (order() || {}).items || [] });
         const drop = new Set(cart.items.flatMap(i => [i.id].concat((BUNDLES.find(x => x.bd.id === i.id) || { bd: { tools: [] } }).bd.tools)));
         const kept = prev.items.map(i => ({ started: prev.started || now, ...i })).filter(i => !drop.has(i.id));
-        save('formeeOrder', { items: kept.concat(cart.items.map(i => ({ ...i, started: now }))), region: cart.region || prev.region, started: prev.started || now });
+        save('formeeOrder', { email: (user() || {}).email, name: (user() || {}).name || '', items: kept.concat(cart.items.map(i => ({ ...i, started: now }))), region: cart.region || prev.region, started: prev.started || now });
         localStorage.removeItem('formeeAcctState');
         location.href = 'cart.html?step=done';
       });

@@ -30,7 +30,7 @@
   const toolPrice = (p, t, key) => { const o = p.prices && p.prices[t.id]; const k = key === 'a' ? 'annual_monthly' : 'monthly'; return o && o[k] != null ? o[k] : t[k]; };
   const sumPrice = (tools, t, key) => tools.reduce((n, p) => n + toolPrice(p, t, key), 0);
   const bundlePrice = (tools, t, key) => +(sumPrice(tools, t, key) * (1 - PRICING.bundleDiscount / 100)).toFixed(2);
-  const priceSpan = (m, a, cur = 'US$') => `${cur}<span data-m="${m}" data-a="${a}">${money(m)}</span>`;
+  const priceSpan = (m, a, cur = '$') => `${cur}<span data-m="${m}" data-a="${a}">${money(m)}</span>`;
   const otherIndustries = id => `
     <div class="chip-row r up">${BUSINESSES.filter(b => b.id !== id).map(b => `<a class="ind-chip" href="${U.industry(b.id)}">${b.name}</a>`).join('')}</div>`;
   // Industry pricing (2026-11-26): each tool's own price and the bundle price side by side, per plan.
@@ -930,10 +930,10 @@
       <div class="container">
         ${head('Payment, tax and trust', 'Everything you need to know before checkout.')}
         <div class="pay-grid">
-          <article class="pay-card r up"><span class="pay-card__icon">${S.I('credit-card', 20)}</span><h3>Payment methods</h3><p>Pay by card, Apple Pay or Google Pay through Stripe, or with PayPal.</p><div class="chip-row">${PRICING.paymentMethods.map(m => `<span class="ui-chip">${m}</span>`).join('')}</div></article>
+          <article class="pay-card r up"><span class="pay-card__icon">${S.I('credit-card', 20)}</span><h3>Payment methods</h3><p>Pay by card, Apple Pay or Google Pay, all through Stripe.</p><div class="chip-row">${PRICING.paymentMethods.map(m => `<span class="ui-chip">${m}</span>`).join('')}</div></article>
           <article class="pay-card r up" style="--rd:.06s"><span class="pay-card__icon">${S.I('receipt', 20)}</span><h3>Tax and currency</h3><p>Prices are in US dollars. Tax, GST or VAT is calculated from your billing address and shown before you submit payment. One invoice for your whole stack.</p></article>
-          <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('rotate-ccw', 20)}</span><h3>Free trial and refunds</h3><p>${PRICING.trialDays}-day free trial on every plan: add a card to start, nothing is charged until the trial ends. ${PRICING.moneyBackDays}-day money-back guarantee on your first payment.</p></article>
-          <article class="pay-card r up"><span class="pay-card__icon">${S.I('lock', 20)}</span><h3>Secure payments</h3><p>Payments are handled by Stripe and PayPal. Formee never sees or stores your card details. Hosted on Microsoft Azure.</p></article>
+          <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('rotate-ccw', 20)}</span><h3>Free trial and refunds</h3><p>Most tools start with a free trial (14 days, Plotara 30): add a card to start, nothing is charged until the trial ends. ${PRICING.moneyBackDays}-day money-back guarantee on your first payment.</p></article>
+          <article class="pay-card r up"><span class="pay-card__icon">${S.I('lock', 20)}</span><h3>Secure payments</h3><p>Payments are handled by Stripe. Formee never sees or stores your card details. Hosted on Microsoft Azure.</p></article>
           <article class="pay-card r up" style="--rd:.06s"><span class="pay-card__icon">${S.I('map-pin', 20)}</span><h3>Choose your data region</h3><p>Pick the Azure region your data is kept in when you check out:</p><ul class="pay-list">${PRICING.regions.map(r => `<li>${r.name}</li>`).join('')}</ul></article>
           <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('coins', 20)}</span><h3>Credits and usage</h3><p>What a credit or usage unit covers is set per tool. Amounts per plan are still to be set by Formee.</p></article>
         </div>
@@ -1028,7 +1028,7 @@
           <li><b>Enquiries:</b> your name, email address, organisation, job title, country, industry, the tool you are interested in, your message, and your agreement to this notice.</li>
           <li><b>Your Formee account:</b> your name, email address, organisation and a securely hashed version of your password. We never store your password itself.</li>
           <li><b>Orders and billing:</b> the tools, plan, billing period and Azure data region you choose; your company name, billing address and tax ID; your subscriptions, invoices and refunds.</li>
-          <li><b>Payments:</b> card and wallet payments are handled by Stripe, and PayPal payments by PayPal. We never receive or store your card details. We keep the references Stripe and PayPal give us so we can match payments to your account.</li>
+          <li><b>Payments:</b> card and wallet payments (Apple Pay, Google Pay) are handled by Stripe. We never receive or store your card details. We keep the references Stripe gives us so we can match payments to your account.</li>
           </ul>`],
       ['how-we-use-it', 'How we use it', `
           <ul>
@@ -1039,7 +1039,7 @@
           </ul>
           <p>We do not sell your details. [Describe any marketing use, and the opt-in that applies, if Formee intends to send marketing emails.]</p>`],
       ['who-we-share-it-with', 'Who we share it with', `
-          <p>Stripe and PayPal, to take payments and calculate tax; Microsoft Azure, which hosts this website and its database; and our email provider, to send account and billing emails. [List any other processors.]</p>`],
+          <p>Stripe, to take payments and calculate tax; Microsoft Azure, which hosts this website and its database; and our email provider, to send account and billing emails. [List any other processors.]</p>`],
       ['where-it-is-stored', 'Where it is stored', `
           <p>formee.com is hosted on Microsoft Azure. Account and billing records are stored in Azure Database for PostgreSQL in [Azure region]. Data from the tools you buy is kept in the Azure data region you choose at checkout. Data is encrypted in transit and at rest.</p>`],
       ['how-long-we-keep-it', 'How long we keep it', `
@@ -1068,28 +1068,27 @@
           <ul>
           <li>Prices are shown on the <a href="${U.pricing}">pricing page</a> in US dollars, per tool, and exclude tax. Tax, GST or VAT is calculated from your billing address and shown before you pay.</li>
           <li>You can pay monthly, or annually at 20% off. Industry bundles cost 25% less than the same tools bought separately.</li>
-          <li>Subscriptions renew automatically at the end of each billing period until cancelled. Everything in one order is on one subscription and one invoice.</li>
-          <li>Payments are processed by Stripe (cards, Apple Pay, Google Pay) or PayPal. Formee does not store card details.</li>
+          <li>Each tool, or industry bundle, is its own subscription with its own start date, renewal date and invoice, so you can change or cancel one without affecting the others. Subscriptions renew automatically at the end of each billing period until cancelled.</li>
+          <li>Payments are processed securely by Stripe (cards, Apple Pay, Google Pay). Formee does not see or store card details.</li>
           <li>We may change prices for future billing periods with [notice period] notice by email.</li>
           </ul>`],
       ['trial', 'Free trial', `
           <ul>
-          <li>Software tools on a Basic, Standard or Premium plan start with a 14-day free trial, once per tool per account. Robot and on-site services are planned and priced with the Formee team. Demos will be available later.</li>
-          <li>Every trial starts with a card on file. It is charged when the trial ends unless you cancel before then.</li>
-          <li>Premium trials need a card at the start. You are charged when the trial ends unless you cancel before then.</li>
+          <li>Software tools start with a free trial, once per tool per account: 14 days on most tools, 30 days on Plotara. A few tools, such as Lumina for Kids, start on a paid plan straight away. The pricing page shows the trial for each tool. Robot and on-site services are planned and priced with the Formee team.</li>
+          <li>Every trial starts with a card on file. Each tool is charged when its own trial ends, unless you cancel that subscription before then.</li>
           <li>If you cancel during the free trial, you are not charged.</li>
           </ul>`],
       ['money-back', '30-day money-back guarantee', `
           <ul>
           <li>If you are not satisfied, you can ask for a full refund of your first payment on a subscription within 30 days of that payment.</li>
-          <li>Request the refund from the billing area of your account. It is paid back to the original Stripe or PayPal payment method, and the subscription ends when the refund is issued.</li>
+          <li>To ask for a refund, <a href="${U.contact()}">contact us</a> from the email address on your account and tell us which tool it is for. It is paid back to the card you paid with, and that subscription ends when the refund is issued.</li>
           <li>The guarantee applies to the first payment only, once per subscription. Later payments are not refundable except where the law requires.</li>
           </ul>`],
       ['changing-or-cancelling', 'Changing or cancelling', `
           <ul>
-          <li>Upgrades (a higher plan, or more tools) take effect at once, with the difference charged pro rata.</li>
-          <li>Downgrades take effect at the end of the current billing period.</li>
-          <li>You can cancel from your account at any time. You keep access until the end of the period you have paid for; we do not refund partial periods, apart from the money-back guarantee above.</li>
+          <li>Moving a tool to a higher plan takes effect at once, with the difference charged pro rata. Adding another tool starts a new subscription for that tool.</li>
+          <li>Moving a tool to a lower plan takes effect at the end of its current billing period.</li>
+          <li>You can cancel any tool from your account at any time. You keep access to it until the end of the period you have paid for; we do not refund partial periods, apart from the money-back guarantee above.</li>
           <li>If a payment fails, we retry it and email you. If it still cannot be collected, access may be suspended until it is paid.</li>
           </ul>`],
       ['content', 'Content', `
