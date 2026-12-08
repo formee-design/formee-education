@@ -1,4 +1,4 @@
-# Formee hub 전체 제품 정리 (2026-11-28, 12-04 보강, 12-05 새 제품 추가)
+# Formee hub 전체 제품 정리 (2026-11-28, 12-04 보강, 12-05 새 제품 추가, 12-08 산업 배치)
 
 대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서 (11/28). Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
 
@@ -13,6 +13,8 @@
 - `Hospitalitypulse`와 `CRM_Hospitalitypulse 2`는 파일 182개 md5가 모두 같은 사본이라 한 섹션(2-21)으로 정리
 - 이름이 "~Pulse"인 CRM 폴더 7개(Build, Care, Edu, Estate, Hospitality, Retail, Kinder)는 같은 틀로 만든 업종별 AI CRM 시리즈. 우리 팀 제품 **Pulse(AI 소셜미디어)와 이름이 겹치고, 7개 모두 소셜 콘텐츠 기능까지 겹침** (3-2)
 - 이번부터 각 섹션에 **"디자인 시각 자료"** 제목을 새로 둠 (로고 시안, 스크린샷, 와이어프레임, 프론트엔드 코드 등. 모아 보기는 3-7)
+
+12/08 산업 배치 결정: 새 산업은 만들지 않음(허브 8개 유지). "~Pulse" CRM 7개는 모두 **Sales and Marketing의 "AI CRM" 에디션**으로 두고, 맞는 업종 페이지(Health, Education, Childcare, Real Estate)에 교차 노출. Iceman은 Security, Picker는 Sales and Marketing(임시). 이름은 대표님이 만든 그대로 씀
 
 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
@@ -48,17 +50,17 @@
 | 16 | Course Design (Course guide) | Education · `course-design` | 새 과정을 사업 제안서부터 인가 매핑, 과목, 수업 자료까지 AI 초안 + 사람 검토로 만드는 4단계 커리큘럼 설계 도구 | 호주/NZ 고등교육(일부 VET) 기관의 과정 개발 책임자, 학술 교원, 학사위원회, 품질/인가 담당 | 단일 HTML React 프로토타입. 백엔드·저장·연동 없음, AI 3곳만 Claude 아티팩트 안에서 실제 호출, 나머지 스캔·벤치마크·내보내기·승인은 목업 | 허브가 승인 게이트·실시간 구인 데이터·인가 패키지·Word 내보내기를 약속하지만 원본에선 목업이거나 삭제된 기능 |
 | 17 | Marking & Grading Tool (LMS Build 안) | Education · `grading` | 루브릭 기준별로 AI가 점수와 피드백 초안을 쓰고 채점자가 수락·수정·거절, 코디네이터가 공개하는 채점 보조 기능 | 고등교육기관의 채점자, 과목 코디네이터, 학생 | 코드 일부 동작 (LMS 안에서만, 채점 흐름 실코드 + 테스트, AI는 가짜 모델로만 테스트, 실제 제출물 UAT 0) | 단독 제품처럼 보이지만 LMS 없이 안 돎. 검증 안 된 속도·일관성 문구 |
 | 18 | Pulse (AI Social Media, 우리 제품) | Sales and Marketing · `pulse` (외부 링크) | 브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼 | 브랜드, 마케팅 담당자, 여러 브랜드 운영 팀 | 실제 운영 중 (자체 사이트에서 결제·로그인) | 허브 공통 플랜과 같은 이름, 다른 가격 (연간 15% vs 20%) |
-| 19 | BuildPulse (CRM_BuildPulse) | Construction · **새로 추가 필요** (대안 Real Estate) | 호주 건설·엔지니어링 회사용 AI CRM 백엔드 (문의 응답, 입찰·견적, 계약·대금 청구, 현장·안전, 재무, 고객 포털) + 부동산·교육·헬스·요양 설정 팩 | 주거 빌더, 전문 시공업체, 상업 원도급사, 엔지니어링 컨설팅, 개발사 | 코드 일부 동작 (테스트 154, 단계별 개수 문서와 정확히 일치. UI 0, AI는 규칙 기반 stand-in, 외부 연동 전부 stand-in, 배포·고객 0) | 완성 제품처럼 읽히지만 화면·실연동 없음. 법적 책임 큰 기능(대금 청구, WHS, BAS)을 준수처럼 보일 위험. "~Pulse" 이름이 우리 Pulse와 겹침 |
-| 20 | CarePulse (CRM_CarePulse) | Health · 새로 추가 필요 (`carepulse`) | 호주 병원·요양원·치과·GP 등을 위한 AI 우선 CRM: 문의 응대·예약·리마인더·리콜·마케팅을 동의·광고 규정 검사와 함께, 기능 141개를 지점별 스위치로 | 호주 다지점 의료 그룹, 요양원, 치과, GP·allied health, 병원 | 코드 일부 동작 (테스트 319, 문서와 정확히 일치·parametrize로 98개 함수에서 늘어남. AI·외부 연동 전부 stand-in, UI 없음, 실고객·배포 0) | 응급 감지 100%·광고 차단 100%·ISO 27001 같은 숫자가 stand-in 위 결과라 의료 과장 광고 위험. 이름과 소셜 기능이 Pulse와 겹침 |
-| 21 | EduPulse CRM (CRM_EduPulse) | Education · **새로 추가 필요** (제안 slug edupulse, 가칭) | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM | 칼리지·대학 입학·마케팅팀, 상담사 (+ 학생·유학원 포털). 파일럿 SCEI | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, React 화면 + 스크린샷 8장 있음, 배포 0) | 허브 SMS와 업무 중복, "Pulse" 이름 충돌, BuildPulse 안 EduPulse 팩과 정본 불명 |
-| 22 | EstatePulse (CRM_EstatePulse) | Real Estate · **새로 추가 필요** (slug 제안 `estatepulse`) | 호주 중개사무소용 AI CRM: 리드, 매물, 인스펙션, 계약, 임대 관리, 상업·분양, 신탁 회계 + 모든 발송에 동의·DNCR·underquoting 검사 | 호주 부동산 중개사무소(주거, 임대 관리, 상업, 분양, 구매자 대리인, 프랜차이즈) | 코드 일부 동작 (테스트 99, README와 정확히 일치. AI는 stub, 외부 연동 전부 stand-in, UI 없음, 배포·고객 0) | "176 features built"처럼 보이지만 연동은 가짜. 신탁·AML·주별 법을 준수처럼 쓰면 법적 위험. 이름·소셜 기능이 Pulse와, 중개인 고객이 Plotara와 겹침 |
-| 23 | HospitalityPulse (Hospitalitypulse · CRM_Hospitalitypulse 2는 동일 사본) | Hospitality(새 산업 제안) · **새로 추가 필요** | 호텔·레스토랑·이벤트장·여행사용 AI CRM 백엔드 (손님 통합 프로필, 다채널 AI 예약, 소셜·마케팅, 단체 영업, 예측) | 호텔·리조트, 레스토랑·바 그룹, 이벤트 장소, 투어 운영자 (7개국) | 코드 일부 동작 (테스트 170, README와 정확히 일치. UI 없음, 외부 연동은 가짜 기본값·파트너 승인 0, 배포·실고객 0) | "212/212 complete"라지만 화면 없는 API이고 연동 대부분 가짜. Pulse와 이름·소셜 기능 겹침, 파일럿 목록에 실존 회사명 |
-| 24 | RetailPulse (CRM_RetailPulse) | Retail(새 산업 제안) 또는 Sales and Marketing · **새로 추가 필요** | 리테일 브랜드용 AI CRM: 고객 프로필·동의, 이메일·SMS·WhatsApp, 소셜, AI 상담·쇼핑·협상 에이전트, 로열티, POS·마켓플레이스·B2B까지 기능 183개 토글 | DTC 브랜드, 옴니채널 리테일러, 소셜·마켓플레이스 셀러, B2B 도매, 멀티 브랜드 그룹 (미국·영국·아시아·호주) | 코드 일부 동작 (테스트 214, 문서는 개수 주장 없음. 연동 전부 Fake, UI·배포·고객 0) | "Pulse family" 이름이 우리 Pulse와 충돌하고 소셜 기능도 겹침. 큰 코드라 완성품처럼 보이지만 연동은 가짜 |
-| 25 | KinderPulse CRM (CRM_kinderpulse) | Childcare · **새로 추가 필요** (slug 제안 `kinderpulse`) | 호주 어린이집 운영 전체(문의·대기자·입학·CCS 수납·출석·비율·가족 소통·SNS)를 121개 기능 스위치로 묶은 플랫폼 백엔드 | 호주 어린이집 원장, 오너(다지점), 입학·마케팅 담당, 교사, 학부모 | 코드 일부 동작 (테스트 134, 개수 일치. 외부 연동 전부 가짜, AI 대부분 규칙 기반, 배포·앱 0, requirements·kp.js 누락) | 아동 사진·개인정보 제품인데 "Privacy Act, onshore data" 주장이 근거 없음(지역 하드코딩, 원본 사진 비암호화). Pulse와 이름·SNS 기능 중복 |
+| 19 | BuildPulse (CRM_BuildPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 호주 건설·엔지니어링 회사용 AI CRM 백엔드 (문의 응답, 입찰·견적, 계약·대금 청구, 현장·안전, 재무, 고객 포털) + 부동산·교육·헬스·요양 설정 팩 | 주거 빌더, 전문 시공업체, 상업 원도급사, 엔지니어링 컨설팅, 개발사 | 코드 일부 동작 (테스트 154, 단계별 개수 문서와 정확히 일치. UI 0, AI는 규칙 기반 stand-in, 외부 연동 전부 stand-in, 배포·고객 0) | 완성 제품처럼 읽히지만 화면·실연동 없음. 법적 책임 큰 기능(대금 청구, WHS, BAS)을 준수처럼 보일 위험. "~Pulse" 이름이 우리 Pulse와 겹침 |
+| 20 | CarePulse (CRM_CarePulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Health) · **새로 추가 필요** | 호주 병원·요양원·치과·GP 등을 위한 AI 우선 CRM: 문의 응대·예약·리마인더·리콜·마케팅을 동의·광고 규정 검사와 함께, 기능 141개를 지점별 스위치로 | 호주 다지점 의료 그룹, 요양원, 치과, GP·allied health, 병원 | 코드 일부 동작 (테스트 319, 문서와 정확히 일치·parametrize로 98개 함수에서 늘어남. AI·외부 연동 전부 stand-in, UI 없음, 실고객·배포 0) | 응급 감지 100%·광고 차단 100%·ISO 27001 같은 숫자가 stand-in 위 결과라 의료 과장 광고 위험. 이름과 소셜 기능이 Pulse와 겹침 |
+| 21 | EduPulse CRM (CRM_EduPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Education) · **새로 추가 필요** | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM | 칼리지·대학 입학·마케팅팀, 상담사 (+ 학생·유학원 포털). 파일럿 SCEI | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, React 화면 + 스크린샷 8장 있음, 배포 0) | 허브 SMS와 업무 중복, "Pulse" 이름 충돌, BuildPulse 안 EduPulse 팩과 정본 불명 |
+| 22 | EstatePulse (CRM_EstatePulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Real Estate) · **새로 추가 필요** | 호주 중개사무소용 AI CRM: 리드, 매물, 인스펙션, 계약, 임대 관리, 상업·분양, 신탁 회계 + 모든 발송에 동의·DNCR·underquoting 검사 | 호주 부동산 중개사무소(주거, 임대 관리, 상업, 분양, 구매자 대리인, 프랜차이즈) | 코드 일부 동작 (테스트 99, README와 정확히 일치. AI는 stub, 외부 연동 전부 stand-in, UI 없음, 배포·고객 0) | "176 features built"처럼 보이지만 연동은 가짜. 신탁·AML·주별 법을 준수처럼 쓰면 법적 위험. 이름·소셜 기능이 Pulse와, 중개인 고객이 Plotara와 겹침 |
+| 23 | HospitalityPulse (Hospitalitypulse · CRM_Hospitalitypulse 2는 동일 사본) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 호텔·레스토랑·이벤트장·여행사용 AI CRM 백엔드 (손님 통합 프로필, 다채널 AI 예약, 소셜·마케팅, 단체 영업, 예측) | 호텔·리조트, 레스토랑·바 그룹, 이벤트 장소, 투어 운영자 (7개국) | 코드 일부 동작 (테스트 170, README와 정확히 일치. UI 없음, 외부 연동은 가짜 기본값·파트너 승인 0, 배포·실고객 0) | "212/212 complete"라지만 화면 없는 API이고 연동 대부분 가짜. Pulse와 이름·소셜 기능 겹침, 파일럿 목록에 실존 회사명 |
+| 24 | RetailPulse (CRM_RetailPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 리테일 브랜드용 AI CRM: 고객 프로필·동의, 이메일·SMS·WhatsApp, 소셜, AI 상담·쇼핑·협상 에이전트, 로열티, POS·마켓플레이스·B2B까지 기능 183개 토글 | DTC 브랜드, 옴니채널 리테일러, 소셜·마켓플레이스 셀러, B2B 도매, 멀티 브랜드 그룹 (미국·영국·아시아·호주) | 코드 일부 동작 (테스트 214, 문서는 개수 주장 없음. 연동 전부 Fake, UI·배포·고객 0) | "Pulse family" 이름이 우리 Pulse와 충돌하고 소셜 기능도 겹침. 큰 코드라 완성품처럼 보이지만 연동은 가짜 |
+| 25 | KinderPulse CRM (CRM_kinderpulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Childcare) · **새로 추가 필요** | 호주 어린이집 운영 전체(문의·대기자·입학·CCS 수납·출석·비율·가족 소통·SNS)를 121개 기능 스위치로 묶은 플랫폼 백엔드 | 호주 어린이집 원장, 오너(다지점), 입학·마케팅 담당, 교사, 학부모 | 코드 일부 동작 (테스트 134, 개수 일치. 외부 연동 전부 가짜, AI 대부분 규칙 기반, 배포·앱 0, requirements·kp.js 누락) | 아동 사진·개인정보 제품인데 "Privacy Act, onshore data" 주장이 근거 없음(지역 하드코딩, 원본 사진 비암호화). Pulse와 이름·SNS 기능 중복 |
 | 26 | ClinicOS (ClinicOS) | Health · **새로 추가 필요** (slug 제안 clinicos) | 전화·WhatsApp·이메일·SMS를 24시간 받고 환자와 시간을 맞춰 바로 예약하는 클리닉용 AI 접수 + 진료 관리 시스템 | 의사 2~15명 GP·가정의학 클리닉, 다지점 의료 그룹, 전문의·allied health | 코드 일부 동작 (테스트 133, 개수 정확. AI 모델 호출 0, 규칙 파서·영어만, 실시간 음성·UI·PMS 연동·배포 0) | 의료 AI 접수를 완성 제품처럼 보이게 할 위험 + 규정 목록·자기 채점 과장, Reception 24:7과 정체 중복 |
-| 27 | Iceman (Iceman) | 새 산업 Construction and Infrastructure 제안 (임시 Security) · **새로 추가 필요** (`iceman`) | 도로공사·건설 현장에서 신호수(STOP/SLOW), 콘 설치, 자재 운반, 결빙 제거, 현장 차량 운전 5가지 역할을 바꿔 가며 하는 휴머노이드 + 클라우드 관제 플랫폼 (스키장 정설 플러그인은 장기) | 도로·건설 공사 회사 (파일럿 후보: 말레이시아 대형 건설사 6곳, 접촉 근거 없음) | 코드 일부 동작 (테스트 Python 239 + 콘솔 14, 전체 개수 주장 없음. 로봇·센서·안전 펌웨어·배포 0, 전부 시뮬레이션. 풀린 폴더는 중간본, 최신은 phase-10-sim.zip) | 생명 안전 핵심 기능인데 실제 하드웨어·안전 평가 0, 교통 통제원 자격 OPEN. "Iceman" 마블 이름, Aegis와 같은 구조라 혼동 |
-| 28 | Picker (Picker) | 새 산업 Retail and Commerce(가칭) · **새로 추가 필요** (또는 Pulse처럼 외부 링크형) | 타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인) | 가족 단위 소비자 + 도매업체 + Picker 운영 직원 (9개 시장) | 코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0) | 공급업체 0인데 "9개 시장 live" 설정. 주문 상한이 문서와 코드에서 4배 넘게 다름, 소비자 결제·미성년자·총액 표시 규정 미검토 |
-| 29 | Reception 24/7 (Reception 24:7, 코드명 Project Concierge) | 새로 추가 필요 · Sales and Marketing 또는 새 산업(고객 응대), Health cross-link | 전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크 | 클리닉·치과·미용실·현장 기술업·법률·교육 센터 등 사장이 직접 운영하는 서비스업 (1차 말레이시아) | 코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0) | "사람 없이 다 처리" 약속 + HIPAA·SOC 2·99.5% 같은 목표를 쓰는데 실연동 0. Crew OS 리셉션 에이전트와 겹치고 "사람이 결정" 메시지와 충돌. 이름 미확정 |
+| 27 | Iceman (Iceman) | Security (12/08 결정, 새 산업 안 만듦. Aegis와 "work-zone safety"로 구분) · **새로 추가 필요** (`iceman`) | 도로공사·건설 현장에서 신호수(STOP/SLOW), 콘 설치, 자재 운반, 결빙 제거, 현장 차량 운전 5가지 역할을 바꿔 가며 하는 휴머노이드 + 클라우드 관제 플랫폼 (스키장 정설 플러그인은 장기) | 도로·건설 공사 회사 (파일럿 후보: 말레이시아 대형 건설사 6곳, 접촉 근거 없음) | 코드 일부 동작 (테스트 Python 239 + 콘솔 14, 전체 개수 주장 없음. 로봇·센서·안전 펌웨어·배포 0, 전부 시뮬레이션. 풀린 폴더는 중간본, 최신은 phase-10-sim.zip) | 생명 안전 핵심 기능인데 실제 하드웨어·안전 평가 0, 교통 통제원 자격 OPEN. "Iceman" 마블 이름, Aegis와 같은 구조라 혼동 |
+| 28 | Picker (Picker) | Sales and Marketing (12/08 임시, 새 산업 안 만듦. 소비자 앱이라 외부 링크형 검토) · **새로 추가 필요** | 타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인) | 가족 단위 소비자 + 도매업체 + Picker 운영 직원 (9개 시장) | 코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0) | 공급업체 0인데 "9개 시장 live" 설정. 주문 상한이 문서와 코드에서 4배 넘게 다름, 소비자 결제·미성년자·총액 표시 규정 미검토 |
+| 29 | Reception 24/7 (Reception 24:7, 코드명 Project Concierge) | Sales and Marketing (12/08 결정) · Health 교차 노출 · **새로 추가 필요** | 전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크 | 클리닉·치과·미용실·현장 기술업·법률·교육 센터 등 사장이 직접 운영하는 서비스업 (1차 말레이시아) | 코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0) | "사람 없이 다 처리" 약속 + HIPAA·SOC 2·99.5% 같은 목표를 쓰는데 실연동 0. Crew OS 리셉션 에이전트와 겹치고 "사람이 결정" 메시지와 충돌. 이름 미확정 |
 | 30 | SoloPilot (SoloPilot) | Sales and Marketing · **새로 추가 필요** (slug 제안 solopilot, 내부용이면 제외) | 1인 서비스 사업자의 콘텐츠 준비, 리드 응답·예약, 견적·계약금, 성과 학습을 AI 에이전트 56개가 하고 오너는 Slack에서 승인만 하는 영업·마케팅 시스템 | 고가 서비스를 통화로 파는 1~3인 사업자(컨설턴트, 시공업체, 코치) | 코드 일부 동작 (테스트 41, 개수 정확, 13개는 Postgres 필요. 에이전트 실제 실행·외부 툴 연동·배포 0, 컨트롤 파일은 빈 템플릿) | 내부용/판매용 미정 시스템을 완성 SaaS처럼 보이게 할 위험, Pulse(콘텐츠)·Crew OS(AI 팀)와 메시지 충돌 |
 
 공통으로 보이는 것
@@ -2964,6 +2966,8 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - SoloPilot, Picker, Iceman: 이름만으로는 판단 불가(확인 안 함)
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션 (Construction 새 산업은 만들지 않음). 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: BuildPulse (이름 확정 전이면 "Pulse"와의 관계 정리 필요)
 - short-name chip: BuildPulse
@@ -3160,6 +3164,8 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - CRM_kinderpulse(어린이집), CRM_EduPulse(교육)와는 업종이 달라 기능 겹침은 이름상 시리즈 관계 정도(확인 안 함)
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션, Health 페이지에 교차 노출. 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: CarePulse (이름 확정 전, Pulse와의 관계 결정 필요)
 - short-name chip: CarePulse
@@ -3362,6 +3368,8 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
   - ClinicOS, Iceman, Picker, Reception 24:7, SoloPilot: 이름상 겹칠 수 있음(확인 안 함). Reception 24:7은 이름상 Qualifier(24시간 문의 응대)·음성 에이전트와 겹칠 수 있음(확인 안 함)
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션, Education 페이지에 교차 노출. 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: EduPulse CRM (가칭, 이름 확정 전이면 공개 여부 확인)
 - short-name chip: EduPulse
@@ -3555,6 +3563,8 @@ README의 단계별 표 기준. Phase 0~4는 **개발 단계**이고 제품 모�
   - ClinicOS, Iceman, Picker, Reception 24:7, SoloPilot: 이름상 겹칠 수 있음(확인 안 함). Reception 24:7은 이름상 EstatePulse의 AI ISA·음성 에이전트(문의 즉답·예약)와 겹칠 수 있음(확인 안 함)
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션, Real Estate 페이지에 교차 노출. 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: EstatePulse (이름 확정 전. Pulse와의 관계 결정 필요)
 - short-name chip: EstatePulse
@@ -3736,6 +3746,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 기존 허브 18개 중 Primeform·Sportsman(스포츠), LMS·SMS 등과는 겹침 없음
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션 (Hospitality 새 산업은 만들지 않음). 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: HospitalityPulse (상표 확인 전 working name. 공개 이름 결정 필요)
 - short-name chip: HospitalityPulse
@@ -3922,6 +3934,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - Plotara, Primeform 등 다른 기존 제품과는 겹침 없음
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션 (Retail 새 산업은 만들지 않음). 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: RetailPulse (상표 확인 D-6과 Pulse 이름 정리 전이면 이름 확정 필요)
 - short-name chip: RetailPulse
@@ -4117,6 +4131,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 이번 새 폴더: CRM_BuildPulse, CRM_CarePulse, CRM_EduPulse, CRM_EstatePulse, CRM_RetailPulse, CRM_Hospitalitypulse 2, Hospitalitypulse는 이름과 폴더 구조(Phase0 Foundations zip 등)상 **같은 "업종별 AI CRM" 시리즈로 보임(내용 확인 안 함)**. 특히 CRM_EduPulse가 유아·유치원을 다루면 겹칠 수 있음(확인 안 함). ClinicOS, Iceman, Picker, Reception 24:7, SoloPilot은 이름상 겹칠 근거 없음(확인 안 함). Reception 24:7은 이름상 Module A 문의 응대 에이전트와 겹칠 수 있음(확인 안 함)
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션, Childcare 페이지에 교차 노출. 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - 산업: Childcare (새로 추가 필요, slug 제안 `kinderpulse`. 이름이 임시라 확정 필요)
 - name: KinderPulse (가칭)
@@ -4494,6 +4510,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - Pulse(우리 제품): 이름 겹침 없음. 단 "~Pulse" 새 폴더들이 Pulse와 이름이 겹치는 문제는 Iceman과 무관
 
 #### 사이트 배치안
+
+- **12/08 결정:** Security (Construction 새 산업은 만들지 않음). Aegis와 "work-zone safety"로 구분. 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: Iceman (공개 이름은 상표 확인 후)
 - short-name chip: Iceman
@@ -4712,6 +4730,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
   - "~Pulse" 이름 묶음이 우리 팀 제품 Pulse(AI 소셜미디어)와 이름이 겹치는 문제는 Picker에는 해당 없음
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing 임시 (Retail 새 산업은 만들지 않음). 소비자 앱이라 외부 링크형 검토. 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - 전제: 허브에 넣는다면 새 산업 "Retail and Commerce"(가칭). 소비자 앱이라 Pulse처럼 외부 링크형이 더 맞을 수 있음(CEO 확인)
 - name: Picker
@@ -4906,6 +4926,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
   - Iceman, Picker, SoloPilot: 이름만으로 판단 불가(확인 안 함). SoloPilot은 이름상 1인 사업자용일 수 있어 Reception의 "사장 혼자 운영하는 업체" 대상과 겹칠 수 있음(확인 안 함)
 
 #### 사이트 배치안
+
+- **12/08 결정:** Sales and Marketing, Health 교차 노출. 아래 업종 제안은 12/05 검토 기록
 ##### Tool row (업종 페이지)
 - name: Reception 24/7 (이름 확정 전이면 확인 필요. 코드·문서는 Concierge)
 - short-name chip: Reception 24/7
@@ -5158,20 +5180,21 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 | Sales and Marketing | bluegen, pulse | 유지, BlueGen 설명 교체. Pulse는 우리 제품이라 외부 링크 + 자체 가격 유지 (2-16) |
 | HR | hr-module, crew-os | HR Module은 유지 (실제로는 SCEI 사내 HR 포털 재구축 빌드, 2-12). **Crew OS는 업종 횡단 제품** (HR Manager는 22개 역할 중 하나)이라 HR과 HR bundle에 둘지, Operations 같은 별도 자리로 옮길지 확인 (2-13). 참고: Watchdog의 HR 감독, Childcare 노동권 매뉴얼이 HR과 연결될 수 있음 |
 
-12/05 추가 (새 13개 폴더, 전부 허브에 없음)
+12/08 결정 (새 13개 폴더, 전부 허브에 없음): **새 산업은 만들지 않음.** 허브 산업 8개 유지
 
-| 산업 | 새 제품 | 제안 |
+| 산업 | 새 제품 | 배치 |
 |---|---|---|
-| Health | CarePulse, ClinicOS | CarePulse(병원·요양 CRM), ClinicOS(클리닉 AI 접수)를 Health에 추가. AI Human Rights Stack과 합쳐 3개. ClinicOS와 Reception 24/7은 정체가 거의 같아 하나만 올리거나 역할을 나눠야 함 |
-| Education | EduPulse CRM | 학생모집 CRM. 허브 SMS와 문의·입학·수납 업무가 겹쳐 경계 결정 필요 |
-| Childcare | KinderPulse CRM | Childcare의 첫 소프트웨어 툴 (지금은 로봇 1개뿐) |
-| Real Estate | EstatePulse | Plotara(사는 사람 쪽) 옆에 중개사무소 쪽 CRM으로 |
-| Sales and Marketing | Reception 24/7, SoloPilot | Reception 24/7은 업종 횡단 AI 프런트 데스크(Health cross-link). SoloPilot은 내부용으로 결정되면 제외 |
-| Retail (새 산업, 이름 CEO 확인) | RetailPulse, Picker | RetailPulse(리테일 브랜드 CRM). Picker는 B2B 툴이 아니라 소비자 마켓플레이스라 새 산업 또는 Pulse처럼 외부 링크형 |
-| Hospitality (새 산업) | HospitalityPulse | 맞는 산업이 없음. 대안은 Sales and Marketing |
-| Construction (새 산업) | BuildPulse, Iceman | BuildPulse(건설사 CRM), Iceman(도로공사 현장 휴머노이드). Iceman을 임시로 Security에 두면 Aegis와 구분 문구 필요 |
+| Sales and Marketing | **AI CRM 에디션 7개** (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM), Reception 24/7, SoloPilot, Picker(임시) | CRM은 툴 7개를 따로 늘어놓지 않고 "AI CRM" 툴 하나 안에서 업종 에디션을 고르는 방식. Retail, Hospitality, Construction 에디션은 여기에만 있음. Reception 24/7은 업종 횡단 AI 프런트 데스크(Health 교차 노출). SoloPilot은 내부용으로 결정되면 제외. Picker는 소비자 마켓플레이스라 Pulse처럼 외부 링크형 검토 |
+| Health | ClinicOS (+ CarePulse 교차 노출) | ClinicOS(클리닉 AI 접수)는 Health 소속. CarePulse는 기본 위치 Sales and Marketing, Health 페이지에도 표시. ClinicOS와 Reception 24/7은 정체가 거의 같아 하나만 올리거나 역할을 나눠야 함 |
+| Education | (EduPulse CRM 교차 노출) | 학생모집 CRM. 허브 SMS와 문의·입학·수납 업무가 겹쳐 경계 결정 필요 |
+| Childcare | (KinderPulse CRM 교차 노출) | Childcare의 첫 소프트웨어 툴 (지금은 로봇 1개뿐). 성격은 CRM보다 운영 시스템(CCS 수납, 출석, 비율)에 가까움 |
+| Real Estate | (EstatePulse 교차 노출) | Plotara(사는 사람 쪽) 옆에 중개사무소 쪽 CRM으로 표시 |
+| Security | Iceman | 도로공사 현장 휴머노이드. Aegis(경비 로봇 + 관제)와 "work-zone safety"로 구분 |
 
-- 묶는 방식 결정 필요: "~Pulse" CRM 7개를 업종별로 흩을지, 업종 횡단 "AI CRM" 묶음 하나로 보여줄지. 새 산업을 셋(Retail, Hospitality, Construction) 만들면 허브 산업이 8개에서 11개가 됨
+- 결과: Sales and Marketing 툴이 2개(BlueGen, Pulse)에서 최대 7개 자리(BlueGen, Pulse, AI CRM, Reception 24/7, SoloPilot, Picker)로 늘어남. CRM 에디션을 툴 7개로 따로 펼치면 13개가 되므로 "AI CRM" 하나로 묶는 것이 전제
+- 허브 반영 시 필요: 한 툴을 여러 산업 페이지에 보여주는 교차 노출(지금 `data.js`는 툴 하나가 산업 하나에만 속함), AI CRM 툴 페이지 안 에디션 선택
+- 이름: "~Pulse" 이름은 대표님이 만든 그대로 씀 (12/08). 우리 Pulse와 이름이 겹치는 점은 Sales and Marketing 안에서 설명 문구로 구분
+- (참고) 12/05 안: Retail, Hospitality, Construction 새 산업 3개를 만들고 CRM을 업종별로 흩는 안이었음. 12/08 결정으로 대체
 
 ### 3-2. 겹치거나 중복되는 제품
 
@@ -5240,17 +5263,18 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - `PULSE_URL`: 지금 디자인 프로토타입 랜딩으로 연결됨. 출시 전 실제 서비스 주소(ai.formeeholdings.com)로 바꿀지 확인
 
 12/05 추가 (새 13개 폴더, 전부 새 항목. 이름은 대부분 working name이라 CEO 확인 후)
-- `buildpulse` (Construction, 새 산업 · 대안 Real Estate): "An AI-first CRM for builders, trades and engineering firms."
-- `carepulse` (Health): "A CRM for health and aged care, from first enquiry to follow-up."
-- `edupulse` (Education): "A student recruitment CRM with an AI team you supervise."
-- `estatepulse` (Real Estate): "A CRM for Australian real estate agencies, with compliance checks on every message."
-- `hospitalitypulse` (Hospitality, 새 산업 · 대안 Sales and Marketing): "One guest record for hotels, restaurants and venues, with AI that answers and books."
-- `retailpulse` (Retail, 새 산업 · 대안 Sales and Marketing): "An AI-first CRM for retail brands, online and in store."
-- `kinderpulse` (Childcare): "Enquiries, enrolments, billing and safety for childcare centres in one place."
+- (12/08) CRM 7개는 slug 7개를 따로 만들지 `ai-crm` 툴 하나 + 에디션 7개로 둘지는 허브 구조 작업 때 결정. 아래 한 줄 설명은 에디션 설명으로 그대로 쓸 수 있음
+- `buildpulse` (Sales and Marketing · AI CRM 에디션): "An AI-first CRM for builders, trades and engineering firms."
+- `carepulse` (Sales and Marketing · AI CRM 에디션, Health 교차 노출): "A CRM for health and aged care, from first enquiry to follow-up."
+- `edupulse` (Sales and Marketing · AI CRM 에디션, Education 교차 노출): "A student recruitment CRM with an AI team you supervise."
+- `estatepulse` (Sales and Marketing · AI CRM 에디션, Real Estate 교차 노출): "A CRM for Australian real estate agencies, with compliance checks on every message."
+- `hospitalitypulse` (Sales and Marketing · AI CRM 에디션): "One guest record for hotels, restaurants and venues, with AI that answers and books."
+- `retailpulse` (Sales and Marketing · AI CRM 에디션): "An AI-first CRM for retail brands, online and in store."
+- `kinderpulse` (Sales and Marketing · AI CRM 에디션, Childcare 교차 노출): "Enquiries, enrolments, billing and safety for childcare centres in one place."
 - `clinicos` (Health): "An AI front desk for clinics that never closes."
-- `iceman` (Construction, 새 산업 · 임시 Security): "A work-zone robot that switches between road-work roles."
-- `picker` (Retail, 새 산업 또는 외부 링크): "One cart for groceries, meals and everyday goods, ordered by text, photo, handwriting or voice."
-- `reception-24-7` (Sales and Marketing, Health cross-link): "An AI front desk that answers every call and message, day and night."
+- `iceman` (Security): "A work-zone robot that switches between road-work roles."
+- `picker` (Sales and Marketing 임시, 외부 링크형 검토): "One cart for groceries, meals and everyday goods, ordered by text, photo, handwriting or voice."
+- `reception-24-7` (Sales and Marketing, Health 교차 노출): "An AI front desk that answers every call and message, day and night."
 - `solopilot` (Sales and Marketing, 내부용이면 제외): "A sales and marketing team for one-person businesses."
 - 가격: 폴더에 가격이 있는 ClinicOS, Reception 24/7, Picker도 전부 제안가·임시값. 나머지 9개는 금액 없음. CEO 결정 전까지 `pricing: "contact"` 권장 (3-4)
 
@@ -5416,8 +5440,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 31. Pulse: 허브 링크를 실제 서비스 주소로 바꿀지, Formee 계정과 Pulse 계정을 합칠 시점, Sales and Marketing 번들에 넣을지 따로 팔지
 
 ### 12/05 추가 제품 (Others_261204)
-32. "~Pulse" CRM 7개(Build, Care, Edu, Estate, Hospitality, Retail, Kinder): 우리 Pulse와 같은 패밀리 브랜드로 공식화할지 이름을 바꿀지, 7개 모두에 있는 소셜 콘텐츠 기능을 Pulse 연동으로 대체할지, 업종별로 흩을지 "AI CRM" 한 묶음으로 보여줄지
-33. 새 산업: Retail, Hospitality, Construction을 만들지 (만들면 8개에서 11개), 아니면 기존 산업(Sales and Marketing, Real Estate, Security)에 넣을지
+32. "~Pulse" CRM 7개(Build, Care, Edu, Estate, Hospitality, Retail, Kinder): 우리 Pulse와 같은 패밀리 브랜드로 공식화할지 이름을 바꿀지, 7개 모두에 있는 소셜 콘텐츠 기능을 Pulse 연동으로 대체할지, 업종별로 흩을지 "AI CRM" 한 묶음으로 보여줄지 → **12/08: 이름은 대표님이 만든 그대로 씀.** 7개가 한 제품의 에디션인지 각각 따로 파는 제품인지는 아직 확인 필요
+33. 새 산업: Retail, Hospitality, Construction을 만들지 (만들면 8개에서 11개), 아니면 기존 산업(Sales and Marketing, Real Estate, Security)에 넣을지 → **12/08 결정: 새 산업 안 만듦.** CRM 7개는 Sales and Marketing(AI CRM 에디션, 업종 페이지 교차 노출), Iceman은 Security, Picker는 Sales and Marketing(임시)
 34. 근거 문서: 여러 폴더 README가 근거로 드는 System Architecture, Concept, Benchmarking, Stakeholder Deck 문서가 ~Pulse 폴더와 Iceman 폴더에는 없음. 받을 수 있는지
 35. BuildPulse: 화면 없는 API 백엔드인데 UI 계획과 공개 시점, 요금제 4단계 금액, 코드 안 EstatePulse·EduPulse·CarePulse 팩과 각 폴더 제품의 관계
 36. CarePulse: Health 배치와 ClinicOS·Reception 24/7과의 구분, 의료 광고·개인정보 법률 검토와 트리아지 파트너 일정
