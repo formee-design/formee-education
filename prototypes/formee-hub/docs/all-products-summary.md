@@ -75,9 +75,9 @@
 | 29 | Reception 24/7 (Reception 24:7, 코드명 Project Concierge) | Sales and Marketing (12/08 결정) · Health 교차 노출 · **새로 추가 필요** | 전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크 | 클리닉·치과·미용실·현장 기술업·법률·교육 센터 등 사장이 직접 운영하는 서비스업 (1차 말레이시아) | 코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0) | "사람 없이 다 처리" 약속 + HIPAA·SOC 2·99.5% 같은 목표를 쓰는데 실연동 0. Crew OS 리셉션 에이전트와 겹치고 "사람이 결정" 메시지와 충돌. 이름 미확정 |
 | 30 | SoloPilot (SoloPilot) | Sales and Marketing · **새로 추가 필요** (slug 제안 solopilot, 내부용이면 제외) | 1인 서비스 사업자의 콘텐츠 준비, 리드 응답·예약, 견적·계약금, 성과 학습을 AI 에이전트 56개가 하고 오너는 Slack에서 승인만 하는 영업·마케팅 시스템 | 고가 서비스를 통화로 파는 1~3인 사업자(컨설턴트, 시공업체, 코치) | 코드 일부 동작 (테스트 41, 개수 정확, 13개는 Postgres 필요. 에이전트 실제 실행·외부 툴 연동·배포 0, 컨트롤 파일은 빈 템플릿) | 내부용/판매용 미정 시스템을 완성 SaaS처럼 보이게 할 위험, Pulse(콘텐츠)·Crew OS(AI 팀)와 메시지 충돌 |
 | 31 | Logistics CRM (12/08 `Logistics`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출 없음) · **새로 추가 필요** | 말레이시아 물류(포워더, 운송사, 3PL)용 CRM 겸 운영 시스템: 견적·예약·추적·배차·창고·통관·청구·클레임, 모듈 15·기능 103·에이전트 8, 오프라인 기사 앱 | 포워더, 운송사, 3PL (말레이시아 먼저) | 코드 일부 동작 (테스트 103 문서 일치, 웹·포털·기사 앱, AI 기본 local, uCustoms·운송사·전화 연결 0, MyInvois 테스트 서버, 배포 0). **가격이 코드에도 있음:** 사용자당 US$95/150/220 + 플랫폼 요금, 최소 10명 | 출시 직전처럼 보이지만 핵심 연동 0. 최소 월 약 US$1,250으로 출시 임시가와 수십 배 차이. 제품 이름 없음 |
-| 32 | Kinetic Recreation Cloud (12/08 `Recreation (Kinetic)`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 헬스장·클럽·지자체 체육시설·공원·액티비티 운영사용 AI-first CRM: 공통 코어 + 모듈 1 Well-being & Fitness + 모듈 2 Recreation(코트, 트레일, 공원), 에이전트 15개 | 헬스장, 패들·테니스 클럽, 지자체, 공원, 액티비티 운영사, 프랜차이즈 | 코드 일부 동작 (기초 빌드 약 4,500줄, 테스트 37 일치, AI 기본 꺼짐, WhatsApp 외 연동 스텁, 목업 PNG 21장, 배포 0). 가격 제안: 사이트당 약 US$149/349/699+ | 목업은 완성품, 코드는 기초. 33행(웰빙·피트니스)과 대상이 겹치는 두 번째 제품. 이름 가칭 |
+| 32 | Kinetic Recreation Cloud (12/08 `Recreation (Kinetic)`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 헬스장·클럽·지자체 체육시설·공원·액티비티 운영사용 AI-first CRM: 공통 코어 + 모듈 1 Well-being & Fitness + 모듈 2 Recreation(코트, 트레일, 공원), 에이전트 15개 | 헬스장, 패들·테니스 클럽, 지자체, 공원, 액티비티 운영사, 프랜차이즈 | 코드 일부 동작 (기초 빌드 약 4,500줄, 테스트 37 일치, AI 기본 꺼짐, WhatsApp 외 연동 스텁, 목업 PNG 21장, 배포 0). 가격 제안: 사이트당 약 US$149/349/699+ | 목업은 완성품, 코드는 기초. 대표님 표기 "Recreation CRM". 12/09: 34행 Fitness CRM과 별개 에디션, 허브는 레크리에이션 중심. 이름 가칭 |
 | 33 | MarketPulse (12/08 `Sales & Marketing (MarketPulse)`) | Sales and Marketing · AI CRM 에디션(업종 없는 기본형) · **새로 추가 필요, Pulse 관계 확정 전 공개 보류 권장** | 호주·말레이시아 중소기업용 마케팅·영업 CRM: 받은편지함, 리드, 파이프라인, 견적, 예측, **SNS 게시 캘린더·콘텐츠 생성 에이전트**, 에이전트 16개 | 호주·말레이시아 중소·중견기업 마케팅·영업팀 | 코드 일부 동작 (테스트 85 직접 셈·주장 없음, 채널 기본 sandbox, AI 기본 오프라인 대체, 웹 화면 약 415줄, 목업 10장, 배포 0). **가격이 코드에도 있음:** A$249/690/1,590, RM549/1,490/3,490 | **우리 Pulse와 이름("Pulse CRM family")·SNS 콘텐츠 생성·승인 게시 기능이 정면으로 겹침** |
-| 34 | Well-being & Fitness CRM (12/08 `Well-being & Fitness (Harbour Fitness)`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 헬스장·PT·스튜디오·웰니스용 AI-first CRM("Recreational CRM"의 웰빙·피트니스 모듈을 별도 코드로): 회원, 수업 예약, 체크인, 결제, 회원 앱, 에이전트 13개. **"Harbour Fitness"는 가상 데모 고객 이름** | 1인 PT부터 다지점 헬스장·프랜차이즈 (호주·뉴질랜드, 말레이시아·동남아) | 코드 일부 동작 (테스트 57 직접 셈·주장 없음, 화면 템플릿 44개, 실제 화면 캡처 docx 안 28장, AI 기본 오프라인, 결제 기본 가짜, 배포 0). 가격 두 벌: 코드 지점당 $79/199/399, 보고서 $149/329/549 | 32행 Kinetic과 같은 영역의 별도 코드. 제품 이름 없음, 가격 두 벌 |
+| 34 | Well-being & Fitness CRM (12/08 `Well-being & Fitness (Harbour Fitness)`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 헬스장·PT·스튜디오·웰니스용 AI-first CRM("Recreational CRM"의 웰빙·피트니스 모듈을 별도 코드로): 회원, 수업 예약, 체크인, 결제, 회원 앱, 에이전트 13개. **"Harbour Fitness"는 가상 데모 고객 이름** | 1인 PT부터 다지점 헬스장·프랜차이즈 (호주·뉴질랜드, 말레이시아·동남아) | 코드 일부 동작 (테스트 57 직접 셈·주장 없음, 화면 템플릿 44개, 실제 화면 캡처 docx 안 28장, AI 기본 오프라인, 결제 기본 가짜, 배포 0). 가격 두 벌: 코드 지점당 $79/199/399, 보고서 $149/329/549 | 12/09: 32행 Kinetic과 별개 에디션(피트니스 담당). 제품 이름 없음, 가격 두 벌 |
 | 35 | Defence CRM (12/08 `Defence`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Security 교차 노출 검토) · **새로 추가 필요, 문의형 공개 권장** | 방산업체·군 고객·탄약 공급망용 CRM: 입찰·계약, 수출 통제(제한 당사자 심사, 분류, 허가), 절충교역, 사이버 증거, 탄약(로트, 저장 거리, 리콜), 정비, 오프라인 현장 앱, 보안 등급별 열람 제한, 에이전트 17개 | 방산업체 수주·계약·규정·정비팀 (말레이시아 중심으로 보임) | 코드 일부 동작 (v2 테스트 164 일치, React UI, 화면 캡처 영어 37·말레이어 36장, AI 기본 echo 가짜, Keycloak·OPA·Temporal·Vault 실서버 없이 시험, 배포 0). 가격 제안: 사용자당 US$110/165/225 + Light $30, 최소 10명 | 법적 책임이 가장 큰 영역(수출 통제, 탄약)인데 인증·판매 자격 없음. 규정 이름이 많아 "준수 제품"으로 읽힐 위험 |
 
 공통으로 보이는 것
@@ -138,6 +138,14 @@
   - Analytics: 일일 요약 메일, 히트맵, 다지점 번호판 이력, 사각지대 지도
 - 플랫폼 공통: 기능별 on/off 스위치(오너·매장 단위), P1~P4 라우팅·자동 에스컬레이션, 증거 legal hold, 타임라인·프레임 단위 재생, 역할 기반 접근
 - 정책: 000(호주 긴급번호) 자동 발신 절대 안 함. P1은 인가 관제센터 사람이 확인 후 신고. 얼굴인식 없음
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (모든 문서가 "No prices are quoted")
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 문의형(Talk to Our Team)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **BigBrother** | All plans | Talk to Our Team | Talk to Our Team | - | - | Priced per site with the Formee team |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 제안서, 빌드 가이드, 클라우드 스펙, 코드 README 모두 "No prices are quoted" (Azure 비용은 견적 때 계산기로)라고 명시. 판매 가격, 구독료 0
@@ -314,6 +322,16 @@
   - Phase 3 확장(주 11-16): M365 발견, Entra 레버, CRM/Slack/Teams 전용 커넥터(미구현)
   - Phase 4 기기와 확장(17주~): Wazuh/osquery/Falco, 네이티브 앱(미구현), 레드팀
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Watchdog** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 문서와 코드에 판매 가격 없음 (코드의 price 단어는 고객사 AI가 가격을 바꿀 때 승인받게 하는 규칙 예시)
 - "rogue call refused in 0.04 s, upstream never executed it" (README, 빌드 환경 로컬 3프로세스 시연 1회)
@@ -483,6 +501,14 @@
 - Phase 4 (m1..m6): 전용 DB 테넌트 · 지역 셀+글로벌 플레인 · 모델 재학습 루프 · ISO 27001 프로그램 · 고급 분석 · 파트너 API 마켓플레이스
 - camera-plugin-v2 / ADR 0035: NVR 녹화 재생(ONVIF Profile G), 카메라 프리셋, talk-back (꺼진 상태)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (제안가: Patrol A$4,900/월~, Invigilate A$690/회, Platform A$25/카메라/월. Product Concept 6장, 코드 pricebook)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 문의형(Talk to Our Team). 폴더 제안가는 사이트에 보이지 않음
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Aegis** | All plans | Talk to Our Team | Talk to Our Team | - | - | Robots, software and operations team. Folder proposal from A$4,900 a month, not shown |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (제안가).** `Formee_Aegis_Product_Concept.pdf` 6장 "Pricing model proposal" (PROPOSAL ONLY), Sales Deck Outline 14번 슬라이드, 코드 `pricebook.py`와 `0020-billing-and-metering.md`: Patrol A$4,900/월 (RM 9,900), 상위 A$8,900 / A$16,500 /월, Invigilate A$690 (RM 1,450) /회, Platform A$25 (RM 45) /카메라/월. 미국 가격은 "decided 전"
 - 피치: "the security officer that never sleeps" (Deck slide 1), 데이터는 MY/AU 국내에만, 무자본(capex 없음) 월 구독
@@ -642,6 +668,16 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
   - Part 5: 일일 납품(CSV/JSON/Mock CRM/Mock Webhook) + 이메일/SMS/WhatsApp 아웃리치. 2인 승인, 수신거부(STOP) 처리, 발송 한도, 야간 금지 시간. **발송기는 전부 mock**
   - Part 6: KPI 리포트, 관리자 도구(역할, 감사 로그 append-only), 읽기 전용 웹 대시보드, Docker
 - 일일 흐름: 가져오기 → LinkedIn 점검 → 에이전트 → 세그먼트 → 납품 → 메시지 준비 → 다른 사람 승인 → 발송(mock) → 수신거부/결과 기록 → 리포트
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **BlueGen** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 문서와 코드 어디에도 판매 가격 없음
@@ -838,6 +874,14 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 - 판매 책자 기능 묶음: 방 안 보조, 안전, 퇴근 후 순찰, 학습 활동, 일일 리포트, 교실 화면, 교사 주도, 개인정보, 충전/배터리
 - 서비스 흐름 (책자 "How we buy it for you works"): Listen → Source → Set up → Train → Manage → Review (예: 12주 시범)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (칩·보드 부품 참고가만)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 문의형(Talk to Our Team)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Childcare Humanoid Robotics** | All plans | Talk to Our Team | Talk to Our Team | - | - | Managed service, planned per centre |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 로봇 서비스 가격 없음. 아키텍처 초안에 칩·보드 부품 참고가(NVIDIA Jetson 공식가 등, 일부 UNVERIFIED)만 있음
 - "Give your educators time back" (책자 헤드라인)
@@ -1027,6 +1071,18 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 - P7 교사 도구 (과제, 학급 진도, 보고서 공유 링크)
 - P8 하드닝·배포 코드 (Azure Bicep, Alibaba Terraform, 보존 정책)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (suggested: Pitch Deck, Benchmark)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 자체 요금제, 연 단위 결제만, 결제 즉시(무료 체험 없음)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Lumina for Kids** | Family | - | - | $129 | - | Up to 5 children. Yearly only, paid today, no trial |
+| | Student (one child) | - | - | $59 | | |
+| | Teacher | - | - | Free | | |
+| | Teacher Pro | - | - | $79 | | |
+| | School | - | - | $2,990 | | 10 teachers. Larger plans on request |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (suggested).** Pitch Deck p.16, Benchmark §6.3: 학생 US$59/년, 가족 US$129/년, 교사 Pro US$79/년, 학교 US$2,990~ (아래). 코드에는 가격 없음 ("No prices are built in")
 - 가격 (Pitch p.16, Benchmark §6.3, 모두 "suggested estimates", USD, 연간 결제)
@@ -1194,6 +1250,19 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - Lumina for Kids: 겹침 없음 (성인 고등교육 전용).
 - Watchdog: DECISIONS Q12 "Watchdog not integrated" 로 언급만 있음.
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (AI 토큰 단가 설정칸만)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험, Education bundle(25% 할인)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **LMS** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Education bundle (이 제품 포함)** | Basic | $87 (was $116) | $69 (was $92) | $828 | Save 20% | 4 tools, 25% off |
+|  | Standard | $237 (was $316) | $189 (was $252) | $2,268 |  |  |
+|  | Premium | $597 (was $796) | $477 (was $636) | $5,724 |  |  |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 판매 가격 없음. 코드의 AUD 값은 AI 토큰 단가 입력칸(기본 0)과 AI 월 예산 설정
 - 가격: **없음**. 유일한 금액은 AI 월 예산 제안치 "grader 1500, tutor 800, authoring 600, risk 200, admin 100 AUD/month" 인데 DECISIONS.md 에 스스로 "not in any source" 라고 적음. 가격으로 쓰면 안 됨.
@@ -1354,6 +1423,19 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 감사 로그, 인앱 알림, 이메일 아웃박스, 스케줄러(중복 실행 방지).
 - 교직원 포털 메뉴: Dashboard, Student leads, Offer letters, Students, Courses & units, Campuses, Academic calendars, Timetable & attendance, Student finance, Requests, Document library, Placements, Incidents, Reports, Audit log, Staff users.
 - 학생 포털 메뉴: Dashboard, My details, Units & classes, Timetable, Attendance, Account, Requests, Documents, Placement (+ 공개 페이지: Apply, 제안서 수락, 서류 업로드, 실습처 응답).
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (학비 청구 데이터만)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험, Education bundle(25% 할인)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **SMS** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Education bundle (이 제품 포함)** | Basic | $87 (was $116) | $69 (was $92) | $828 | Save 20% | 4 tools, 25% off |
+|  | Standard | $237 (was $316) | $189 (was $252) | $2,268 |  |  |
+|  | Premium | $597 (was $796) | $477 (was $636) | $5,724 |  |  |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 판매 가격 없음. 코드의 금액은 학생 학비 청구(수납 기능) 데이터
@@ -1536,6 +1618,17 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
   - 14 Commerce (브랜드 마켓, 가격 비교, 제휴)
   - 15 Monetisation BI & 리전 확장, DR
   - 문서상 로드맵은 별개: 덱 5단계 (1 MVP 5 sports, 2 Tenant & pay, 3 Commerce, 4 Sponsor & AI, 5 Full 30 sports), Cloud doc P0~P12 (13 build phases). 코드는 문서 순서를 바꿔 테넌트/결제를 먼저 구현.
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (두 벌: 덱 $49~$1,999 vs 코드 $29/79/199/999. 허브·피그마는 코드값)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 자체 요금제, 연간 = 월 × 10(2개월 무료)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Primeform** | Grassroots | $29 | $24 | $290 | 2 months free | 14-day free trial |
+| | Club | $79 | $66 | $790 | | |
+| | Pro / Academy | $199 | $166 | $1,990 | | |
+| | Elite / League | $999 | $833 | $9,990 | | Talk to Our Team |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (두 벌).** Investor Deck "Tenant tier subscriptions $49~$1,999/mo" (Grassroots, Club, Pro/Academy, Elite) vs 코드 PRICING.md $29/79/199/999. Cloud Architecture의 월 $3,388 / $19,312 / $125,558는 운영비 추정이지 판매가 아님
@@ -1762,6 +1855,14 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
     - 2.1: 휴머노이드 어댑터 (Unitree, Booster, Digit 백엔드)
     - 2.2: 로봇 브리지 별도 프로세스 + 커미셔닝(정지거리 측정 기록)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (지불 방식 아이디어만)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 문의형(Talk to Our Team)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Sportsman** | All plans | Talk to Our Team | Talk to Our Team | - | - | Priced per venue with the Formee team |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음 (숫자 없음).** Stakeholder and Customer Stack이 "ways they might pay are indicative options... not quotes"라고 명시 (팀 수 기준 클럽 구독, 구장 단위 가격 등 방식만). 로봇 구매가 참고(Agility 약 US$200,000, 1X NEO US$20,000 등)만 있음
 - 슬로건: "The best sportsman in the market", "One humanoid team. Thirty sports. Every player seen, coached and kept safe, and every close call made right." (Concept, Deck)
@@ -1963,6 +2064,17 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - M19-M27 (v2 신규, 계획): M19 다중 통화, M20 중개사무소 좌석 요금, M21 에퀴티 빌더(포트폴리오), M22 시공 마켓, M23 리모델링 견적 흐름, M24 중개 수수료 분배, M25 은행 온보딩, M26 매물 통합 검색(타 포털/중개사 매물 모으기 + 집주인 연락 3가지 방식), M27 10개국 출시
 - 코드 P1-P11 (README): P1 기반 · P2 셀 플랫폼 · P3 웹앱 · P4 AI 프레임워크 · P5 핵심 제품(M1-M10 재구현) · P6 M11-M18 · P7 M19-M25 · P8 M26 매물(법률 잠금) · P9 CI/CD·DR·관측·AWS 경로 · P10 2단계 셀(us, ca, uk, nz) · P11 3단계 셀(jp, kr, in, my, cn)
   - 주의: 클라우드 문서의 빌드 단계는 P1-P8 뿐이고 내용도 다름 (코드 P 번호와 문서 P 번호가 일치하지 않음)
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (LOCKED + 권장가)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 자체 요금제, 연간 = 월 × 10(2개월 무료), Trades는 연 단위만, 무료 체험 30일
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Plotara** | Owners and buyers | $15 | $13 | $150 | 2 months free | 30-day free trial |
+| | Agent Professional | $149 per seat | $124 per seat | $1,490 per seat | | Agency seat prices on request |
+| | Trades | - | - | $500 | | Yearly only. A fee applies to jobs won |
+| | Trades · Priority listing | - | - | $1,000 | | |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음 (LOCKED + 권장가).** `plans.yaml` "LOCKED prices": Consumer US$15/월, US$150/년 + Customer Manual, Full System Doc v2, Deck의 사업자 가격 (아래)
@@ -2168,6 +2280,19 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 출퇴근(Phase 6): 포털에서 출퇴근 기록, 근무 시간표 기준 Present/Late/Early leave/Absent/On leave/Missing punch 판정, 정정 요청과 승인, 사무실/외부 판정(IP는 저장 안 함, 라벨만), 다른 기기 데이터는 CSV 가져오기. **범위는 HR 미확정, 기본값으로 만듦** (D-72).
 - 화면: 포털 페이지 38개(page.tsx 기준). Jobs, Applications, Talent pool, Blocked, Staff, Organisation, Work shifts, Attendance, Approvals, Events, Communications, Documents, Staff ratio, What's New, Admin › LinkedIn, Me › Requests/Attendance, Careers, Upload, Invite, Login.
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험, HR bundle(25% 할인)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **HR Module** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **HR bundle (이 제품 포함)** | Basic | $43.50 (was $58) | $34.50 (was $46) | $414 | Save 20% | 2 tools, 25% off |
+|  | Standard | $118.50 (was $158) | $94.50 (was $126) | $1,134 |  |  |
+|  | Premium | $298.50 (was $398) | $238.50 (was $318) | $2,862 |  |  |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** HR Build(hr~hr 6, 컨셉 문서) 어디에도 판매 가격 없음. 코드의 금액은 경비 청구 테스트 값과 채용 공고 연봉 필드
 - 컨셉 문서는 내부 빌드 명세라 **마케팅 소구점, 가격, 효과 수치 없음**.
@@ -2340,6 +2465,19 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - Reporting / Admin: 플랫폼·에이전트별 KPI, 검토 샘플링, CEO agent 일일 요약, 사용자 권한, 조직도 재배치(순환 검사), 해시 체인 감사 로그(seal/verify), 읽기 전용 콘솔
 - 제안서의 화면(목업): Create Agent 마법사, 역할 배정·조직도, 업종 설정, 에이전트 훈련, 운영 대시보드 5개 + 업종별 워크스페이스 20개. **코드에는 UI 없음**(아래 참고)
 - Part 1~6은 **개발 단계**이지 제품 모듈 아님. 로드맵 Phase 0~6도 일정 단계(Foundations 4-6주, Designer 6주, Training 6주, Console 4주, Pilots 8주, Scale)
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (경쟁사 crewos.ai US$49/월만)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험, HR bundle(25% 할인)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Crew OS** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **HR bundle (이 제품 포함)** | Basic | $43.50 (was $58) | $34.50 (was $46) | $414 | Save 20% | 2 tools, 25% off |
+|  | Standard | $118.50 (was $158) | $94.50 (was $126) | $1,134 |  |  |
+|  | Premium | $298.50 (was $398) | $238.50 (was $318) | $2,862 |  |  |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 제안서 PDF·docx, 코드 part1~6, full 모두 확인. 유일한 금액은 경쟁사 crewos.ai의 US$49/Slack 워크스페이스/월과 업종 예시 속 예외 금액($15/user 등)
@@ -2521,6 +2659,19 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - Phase 4 Teaching & Delivery: Assessment Tasks & Rubrics(HD~F 5단계 기준표, Phase 3에서 확정 안 된 과제는 잠김), Marker Guide(모범 HD 답안, 흔한 오류, 모더레이션 절차), Study Guide(주차별 읽기, 자가점검 질문, 핵심 용어), Lecture Decks(주차별 슬라이드 개요 → .pptx 생성, Canva 편집 안내).
 - 전역: 플로팅 "Ask Formee" 패널(섹션별 빠른 실행 칩 3~4개 + 자유 프롬프트, Apply/Regenerate/Copy), 상단 검색, Export 버튼, 토스트.
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (대학 학비 샘플만)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험, Education bundle(25% 할인)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Course Design** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Education bundle (이 제품 포함)** | Basic | $87 (was $116) | $69 (was $92) | $828 | Save 20% | 4 tools, 25% off |
+|  | Standard | $237 (was $316) | $189 (was $252) | $2,268 |  |  |
+|  | Premium | $597 (was $796) | $477 (was $636) | $5,724 |  |  |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** HTML 한 파일 전체 확인. 화면의 A$39,800/yr, $48,500/yr 등은 대학 학비 샘플 데이터
 - 가격: **원본에 없음.** 허브 data.js의 course-design에도 전용 `prices`가 없어 공용 PRICING.tiers(CEO pricing.json, "illustrative starter prices, NOT final")를 씀.
@@ -2683,6 +2834,19 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - Feedback Explainer (Part 6 학생 도구): 공개된 점수에서만 동작. 채점자 피드백을 쉬운 영어로 풀고 다음 단계 3~4개. "Do not inflate or second-guess the mark"
 - 월간 AI 품질 샘플 (`ai_quality_sample`, 매월 1일): AI 초안 총점 vs 공개 점수가 총점 10% 안이면 일치로 세고, 국내/유학생 코호트별 CSV. DECISIONS D-99 스스로 "not a statistical audit"
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. 공통 요금제 Basic / Standard / Premium(12/07 출시 임시가), 연간 20% 할인, 14일 무료 체험, Education bundle(25% 할인)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Marking & Grading Tool** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Education bundle (이 제품 포함)** | Basic | $87 (was $116) | $69 (was $92) | $828 | Save 20% | 4 tools, 25% off |
+|  | Standard | $237 (was $316) | $189 (was $252) | $2,268 |  |  |
+|  | Premium | $597 (was $796) | $477 (was $636) | $5,724 |  |  |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **없음.** 전용 폴더가 없어 LMS Build 기준. 판매 가격 없음 (AI 월 예산 "grader 1500 AUD/month" 제안은 DECISIONS가 스스로 근거 없다고 적음)
 - 가격: **없음**. data.js grading 항목에도 `prices` 필드 없음 (공용 PRICING 티어로 떨어짐). 유일한 금액은 LMS AI 월 예산 제안 "grader 1500 AUD/month"인데 DECISIONS에 "not in any source"라고 스스로 적음.
@@ -2806,6 +2970,17 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 음악 생성, 라이브러리 음성과 커스텀 음성(보이스 클론), 영상 내 보이스오버
 - 콘텐츠 기획·일정·게시 (Plan and publish)
 - 트렌드, 분석(Analytics), 여러 브랜드·팀원 관리
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (우리 실제 서비스, ai.formeeholdings.com/pricing, 12/04 확인)
+- **사이트 표기:** 피그마 Pricing reference(223:90754)와 같음. Pulse 자체 요금제, Pulse 사이트에서 결제(버튼 Visit Pulse), 연간 15% 할인
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Pulse** | Free Trial | $0 once | - | - | Save 15% | 40 credits, one time |
+| | Basic | $49 | $42 | $500 | | Own plans, 15% off yearly. Button: Visit Pulse |
+| | Standard | $129 | $110 | $1,316 | | |
+| | Premium | $299 | $254 | $3,050 | | |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보 (12/04 폴더 전체 재확인):** **있음.** 실제 서비스 가격 페이지 (아래). 대표님 폴더 없음, 우리 제품
@@ -2934,6 +3109,18 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 시공·재무(M~R): 공정표와 지연 예측, 음성 현장 일지(비로 인한 지연 자동 기록), RFI 초안(프로젝트 문서 인용), 제출물 사양 대조, 하자·검사, 배차, 지오펜스 근태, 자격증 없는 작업자 투입 차단, 장비 예약, SWMS(서명 2개 필수), 신고 대상 사고 표시, 하도급 사전 심사·평가, 발주서(A$20,000 초과 매니저 승인), 원가·WIP, 세금계산서 인식, 미수금 독촉(3·10·21일), BAS·TPAR 보고, 급여 CSV, 고객 포털·주간 보고·인도 서류·NPS
 - 세그먼트·연동(U~X): 역할별 대시보드, 보고서 빌더, 멀티터치 기여 분석, 익명 벤치마크(5곳 이상일 때만), 수요 대비 인력 용량, 엔지니어링 수수료 제안·가동률·시간 청구·자격 CPD, 개발사 부지 검토·잔여 토지가 타당성·분양 로트·구매자 피드, Procore·Autodesk·Aconex·M365·Google·Bluebeam 연동, 서명된 웹훅
 - 에이전트 템플릿 26개(코드 기준): 기초 2, 프런트 도어 2(문자·웹챗, 협상), 리드 생성 12, 운영 10(견적, 입찰 평준화, 제안서, 현장 일지, RFI, 변경·청구, 컴플라이언스, 고객 보고, 공정 위험, 미수금)
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (두 벌: 12/06 Pricing Benchmark 회사당 A$299 / 749 / 1,690, 11/28 사용자당 A$79 / 149 / 249. 최신 12/06 사용)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `latest build/docs/buildpulse-pricing-benchmark` 6장(12/06, 최신). 11/28 사용자당 A$79 / 149 / 249는 이전 빌드
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **BuildPulse** | Starter | A$344 | A$299 | A$3,588 | Monthly +15% | 회사당, 사용자 5명 포함(추가 A$35), AI 사용액 월 A$50 |
+| | Builder | A$861 | A$749 | A$8,988 | | 사용자 15명 포함(추가 A$39), AI 월 A$150 |
+| | Complete | A$1,944 | A$1,690 | A$20,280 | | 사용자 40명 포함(추가 A$45), AI 월 A$400 |
+| | Enterprise | - | - | from A$45,000 | | 연간만, 견적 |
+| | 말레이시아 | - | RM690 / RM1,690 / RM3,890 | - | | Starter / Builder / Complete, 연간, SST 별도 |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (12/08 새 파일 `latest build/docs/buildpulse-pricing-benchmark.md`·`.pdf`, 2026-12-06, 6장 "Recommended BuildPulse pricing"의 자사 제안가)
@@ -3198,6 +3385,16 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 분석 (N1~N8), AI 플랫폼 (O1~O8: 로코드 에이전트 빌더, 사전 구축 에이전트, 코파일럿, 승인 대기열, MCP, 스크라이브 인계), 보안·관리 (P1~P10: 권한, 감사, 호주 보관, ISO 27001, FHIR/HL7, PMS 마켓플레이스, REST·웹훅, 멀티 사이트, SSO·MFA, 설정 마법사)
 - PMS 연동 이름 13개(Core Practice, Dental4Windows, Praktika, Exact, Best Practice, MedicalDirector, Halaxy, Nookal, Splose, Zanda, Cliniko, 요양 RMS, stand-in): **전부 stand-in 클래스 상속**. Cliniko만 자격증명이 있으면 실제 API를 부르는 코드가 있음(테스트 안 됨)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (11/28 문서만: 사이트당 A$299 / 699, illustrative. 12/05 새 빌드 문서·코드에는 없음)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Archive/documents` 11/28 Concept Document 11장·Customer Deck 15장(illustrative). 12/05 새 빌드에는 가격 없음
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **CarePulse** | Essentials | A$299 | - | - | - | 사이트당, illustrative(11/28 빌드 문서) |
+| | Growth | A$699 | - | - | | 사이트당 |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 병원·그룹, 요양 병상당 옵션(11/28 빌드) |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (12/08 폴더 `Archive/documents/`의 11/28 문서. 단 "illustrative")
   - `CarePulse_Healthcare_CRM_Concept_Document.docx` 11장 "Pricing options" A안: Essentials / Growth **A$299 / A$699 사이트당 월**, Enterprise 견적. B안: 요양 병상당·클리닉 의사당 과금(금액 없음)
@@ -3443,6 +3640,19 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 확장(Phase 4): 등록 인원 예측(백테스트), Insights 에이전트(질문 → SQL), 연동 허브(SIS는 CSV/JSON 계약, Canvas LMS, SurveyMonkey, Google Forms), Microsoft 365, 설문·NPS, 플랜별 기능, CRICOS·ABN 조회, 음성 통화 **샌드박스**, 지원서 읽기 점수·중복 신원 검사, 학생 성공 알림, 오픈 API·웹훅, 보존 기간, 테넌트 내보내기, 지역 고정
 - 프론트(12/03~): 아래 "디자인 시각 자료" 참고
 - Phase 0~4는 **개발 단계**이지 제품 모듈이 아님
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (12/06 Price Benchmark: 학생당 월 A$0.75~1.00, 사이트당 최저 약 A$149)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Education_CRM_Price_Benchmark_2026` 8장 "indicative, for planning"
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **EduPulse CRM** | Core | A$0.75~1.00 / 학생 | - | - | Annual 10~15% off | 활성 학생당 월, 사이트당 최저 약 A$149, 직원 무제한 |
+| | Growth + AI | + A$0.40~0.60 / 학생 | - | - | | 합계 약 A$1.15~1.60 |
+| | 호주 규정 팩 | + A$0.25 / 학생 | - | - | | 또는 사이트당 A$99 |
+| | Agency edition | A$15~25 / 상담사 | - | - | | 유학원판 |
+| | Enterprise | 학생당 공개 단가 | - | - | | 물량 할인 |
+| | 말레이시아 | RM2.00~2.75 / 학생 | - | - | | 최저 약 RM399, SST 별도 |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (12/08 새 파일 `Education_CRM_Price_Benchmark_2026.md`·`.pdf` 8장 "Suggested pricing position (indicative, for planning)")
@@ -3701,6 +3911,16 @@ README의 단계별 표 기준. Phase 0~4는 **개발 단계**이고 제품 모�
 - AI 플랫폼(S): 내 데이터 Copilot, 승인 대기열(수정 후 승인), 지식 베이스, 에이전트 라이브러리(자율 상한), MCP 서버, 문서 추출, 노코드 에이전트 빌더
 - 컴플라이언스·연동(T): AML/CTF CDD, DNCR 30일 캐시, 호주 데이터 위치, 해시 체인 감사 로그, Entra ID SSO·MFA, API 키, 서명된 웹훅, 통합 마켓플레이스, 주거 광고 차별 검사, 주별 중개법 규칙
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (1.0 문서: 사용자당 A$99 / 249 / 399, illustrative. v2 문서에는 없음)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Archive/docs` 1.0 Concept 12장·Stakeholder Deck("Pricing to test", illustrative)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **EstatePulse** | Starter | A$99 / 사용자 | - | - | - | 사용자당 월 + 사용량 크레딧, illustrative |
+| | Growth | A$249 / 사용자 | - | - | | 광고비는 직접 결제(마크업 없음) |
+| | Pro | A$399 / 사용자 | - | - | | |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (12/08 폴더 `Archive/docs/`의 1.0 문서. "illustrative")
   - `EstatePulse_Real_Estate_CRM_Concept_Document.docx` 12장 "Pricing options": Starter / Growth / Pro **A$99 / A$249 / A$399 사용자당 월**
@@ -3948,6 +4168,17 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - U AI 워크스페이스: 코파일럿, 에이전트 스튜디오(커스텀 에이전트, L2까지), 에이전트 템플릿, "디지털 직원", 프롬프트 단축어
 - README의 Phase 0~3, increment 1.1~3.2는 **개발 단계**이지 제품 모듈이 아님
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (12/06 Pricing Benchmark는 틀만, 금액 전부 TBC, 단위는 숙소당 월)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품), **폴더에 가격이 없어 대표님 12/07 메일 CRM 출시가(A)를 임시 표기**
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **HospitalityPulse** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+|  | Growth | $99 | $79 | $948 |  |  |
+|  | Scale | $199 | $159 | $1,908 |  |  |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | |  |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 없음 (12/08 폴더 전체 확인. 참고: 새 `HospitalityPulse_Pricing_and_Subscription_Benchmark.docx`·`.pdf`(12/06)는 요금표 틀만 있음)
   - 플랜 Starter / Growth / 그 위 단계(Concept v1.3 14장 기준), 과금 단위 "Price per property per month", 연간가, 포함 사용량 칸이 모두 **"[TBC - proposed for approval]"**
@@ -4190,6 +4421,17 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
   - B2B: 회사·신용 한도·가격표, 견적(정책 내 가격 설명), 결제 조건 협상, 영업 시퀀스(근거 기록 필수), WhatsApp 재주문
   - 플랫폼: REST API + OpenAPI 생성 SDK(Python, TS), 서명된 웹훅, Zapier/Make, MCP 서버, 에이전트 스튜디오, 디지털 직원, 앱 마켓, 샌드박스, 모바일 웹 앱(PWA 셸)
 - Phase·Slice는 **개발 단계**이지 제품 모듈이 아님. 사이트에는 "183 features"보다 위 기능 묶음으로 보여야 함
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (1.0·2.0 문서 모두 금액 없음)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품), **폴더에 가격이 없어 대표님 12/07 메일 CRM 출시가(A)를 임시 표기**
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **RetailPulse** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+|  | Growth | $99 | $79 | $948 |  |  |
+|  | Scale | $199 | $159 | $1,908 |  |  |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | |  |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 없음 (12/08 폴더 81개 파일 전체 확인)
@@ -4438,6 +4680,17 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - N 플랫폼·거버넌스 (8개): 원장용 AI 코파일럿(읽기·초안만), 정부 지원금 연동 상태 감시, 급여 시스템 연동, 오픈 API·웹훅·MCP 접근(쓰기는 전부 승인 대기), 다른 플랫폼에서 이관, 그리고 잠금 3개(N113 사람 승인, N114 AI 공개, N115 개인정보·아동 안전)
 - 추가(gap) 기능 6개: G116~G119, I120, F121 (위 목록에 포함)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (두 벌: 11/27 센터당 A$149 / 299 / 499, 12/06 아동당 A$2.00~2.50. 최신 12/06 사용)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Childcare_Software_Price_Benchmark_2026` 8장(12/06, 최신, indicative). 11/27 센터당 A$149 / 299 / 499는 이전 문서
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **KinderPulse CRM** | Core | A$2.00~2.50 / 아동 | - | - | Annual 10~15% off | 아동당 월, 센터당 최저 약 A$79·상한 약 A$299 |
+| | Growth + AI | + A$1.00~1.50 / 아동 | - | - | | 합계 약 A$3.00~4.00 |
+| | Group / Enterprise | 아동당 공개 단가 | - | - | | 물량 할인 |
+| | 말레이시아 | RM5~7 / 아동 | - | - | | 최저 약 RM199 |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (12/08 폴더, 두 종류)
   - KinderPulse 11/27 문서(`Archive/docs/Childcare_CRM_Concept_Document.docx`, `Childcare_CRM_Stakeholder_Tech_Deck.pptx`): Starter / Growth / Group **A$149 / A$299 / A$499 센터당 월**, "illustrative ... to validate"
@@ -4658,6 +4911,17 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 로드맵 Phase 0~3은 **일정 단계**(0~3개월 기반, 3~9개월 MVP, 9~15개월 자체 PMS, 15~24개월 성장·해외)이지 제품 모듈 아님
 - 덱의 요청 사항: 2027년 1월 착수 위한 Phase 0~1 예산(9개월) 승인, 호주 디자인 파트너 클리닉 3곳 모집, Best Practice·MedicalDirector 파트너 협의 시작, 음성 파이프라인 직접 구축 vs 구매 결정
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (제안가 "hypotheses": Concept Design 7장, 덱 14번. 코드에 요금제 없음)
+- **사이트 표기:** 피그마에 없음(허브에 아직 없음) → 대표님 폴더 문서 가격(12/07 메일: 폴더 가격 그대로 사용). 폴더에 연간 할인 정보 없음
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **ClinicOS** | Reception | $499 / 지점 | - | - | - | AI 1,500분 포함, 초과 분당 약 $0.12 |
+| | Practice | + $149 / 의사 | - | - | | Reception에 추가 |
+| | Growth | $199 / 지점 | - | - | | |
+| | Network | Talk to Our Team | Talk to Our Team | - | - | 맞춤 |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (Concept_Design.docx 7장 + Stakeholder_Deck.pptx 14번 슬라이드, 제안가: Reception US$499/지점/월(AI 1,500분 포함), Practice +US$149/의사/월, Growth add-on US$199/지점/월, Network 맞춤, 추가 AI 분당 약 US$0.12). 코드에는 요금제 정의 없음
   - 문서 스스로 "All figures are working hypotheses in USD to be validated with design partners", 덱은 "All prices are hypotheses to validate"라고 명시. 확정가 아님
@@ -4859,6 +5123,14 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 콘솔: Fleet, Worksites, Signal pairs, Incidents, Modules, Fleet admin, Sign in (아래 디자인 시각 자료)
 - Phase 0~10은 **개발 단계**이지 제품 모듈 아님. 사이트에는 5개 역할 + 플러그인으로 보여 줄 것
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (가격 모델 6가지만, 요금표는 placeholder)
+- **사이트 표기:** 피그마에 없음(허브에 아직 없음) → 하드웨어·현장 서비스라 문의형(12/07 대표님 답변 없음, 기존 원칙 유지)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Iceman** | All plans | Talk to Our Team | Talk to Our Team | - | - | 허브에 아직 없음. 현장 서비스 |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 없음. 판매 가격은 어디에도 없음. 가격 "모델" 6가지만 결정(D-009: 톤당 처리량, 건당 대응 수수료, 월 구독, 역할별 로봇-시간, 차로 폐쇄·현장 교대당, 가동률 보장 연간 리스). 대표 지시 "Final prices not needed now", 요금표는 `placeholder` 표시, 명세서에 "PLACEHOLDER prices: not for invoicing" 문구(ADR 0027, migrations/0014, billing-service). 콘솔 Fleet admin 문구도 "Prices are to be confirmed"
 - 참고가만 (판매 가격 아님)
@@ -5054,6 +5326,15 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 직원: 컴플라이언스 대기열(허용/거절 + 상품 유형 지정), 카테고리 신청 승인, 공급업체 커버리지 표(도매업체 0곳인 부서·시장), 도매업체 등록·수수료 조건·계약 발송, 주문(고액 보류 해제), 배달 문제, 정산 장부(시산표), 정산 실행, 은행 이체 정산 배치(내보내기·확인), 나이 확인 처리, 해시 체인 감사 로그
 - 카탈로그 분류(Phase 4): 29개 부서, 148 카테고리, 877 상품 유형 + 63 차단·보류 항목. SKU를 상품 유형에 매핑(도매업체 지정, 키워드, AI 보조), 확신 0.60 미만은 사람 검토
 - Phase 0~4.1은 **개발 단계**(Foundations, MVP, Expand, Asia, Scale, 4.1 주문 상한 변경)이지 제품 모듈 아님
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (임시값, 거래 수수료형: business.yaml, 전부 TODO-CONFIRM)
+- **사이트 표기:** 피그마에 없음(허브에 아직 없음) → 대표님 폴더 문서 값(12/07 메일: 폴더 가격 그대로). 구독 없음, 거래 수수료형
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Picker** | 고객 서비스 수수료 | 주문액의 6% (최소 3.00) | - | - | - | 구독 없음 |
+| | 도매업체 수수료 | 0~40% (기본 0) | - | - | | |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (임시값, 확정 아님). Picker는 구독형이 아니라 **거래 수수료 모델**: `config/business.yaml`과 `docs/INSTALLER_CONFIGURATION_GUIDE.md` Part C
@@ -5258,6 +5539,17 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 플랫폼: 테넌트 웹훅(Stripe식 서명), MCP 서버(Pro 이상), 감사 로그(append-only), 데이터 지역 고정(동남아, 서유럽, 미국 동부, 호주 동부)
 - "Phase 1~7"은 **개발 단계**이지 제품 모듈이 아님(Scaffolding, Core, Agents, Microsoft 365, WhatsApp, Lead gen, UI). 덱 로드맵의 Q1 2027~2028도 일정 단계
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (제안가: Concept Design 9장, Deck 14장, 코드 shared/plans.py 세 곳 같음)
+- **사이트 표기:** 피그마에 없음(허브에 아직 없음) → 대표님 폴더 문서 가격(12/07 메일: 폴더 가격 그대로 사용). 연간 2개월 무료는 피그마의 Plotara·Primeform 계산법(연 = 월 × 10, 연간 · 월 = 연 ÷ 12 반올림)으로 적용
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Reception 24/7** | Starter | $39 | $33 | $390 | 2 months free | overage per minute $0.18 / $0.12 / $0.10 |
+|  | Growth | $129 | $108 | $1,290 |  |  |
+|  | Pro | $299 | $249 | $2,990 |  |  |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | Custom |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (Concept Design 9장, Stakeholder Deck 14장, 코드 `src/concierge/shared/plans.py`: Starter US$39 / Growth US$129 / Pro US$299 /월, Enterprise Custom(연간 계약)). 문서 스스로 "All figures are proposals for validation"
   - 포함량: Starter 음성 250분·메시지 500건·지점 1 / Growth 1,000분·3,000건·지점 1 / Pro 3,000분·10,000건·지점 3 / Enterprise 약정량·무제한 지점
@@ -5460,6 +5752,15 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 런칭 릴 계획: 75초, "Comment PILOT" CTA를 SoloPilot 자신이 DM으로 처리
 - 롤아웃 Phase 1~4(8주: 기반 → 영업 → 마케팅 → 러닝)는 **일정 단계**이지 제품 모듈 아님
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (운영비 추정만: 월 약 US$389 / 754 / 1,669)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품), **폴더에 가격이 없어 대표님 12/07 메일 SoloPilot 출시가(A)를 임시 표기**
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **SoloPilot** | Starter | $97 | $78 | $936 | Save 20% | 14-day free trial |
+|  | Pro | $297 | $238 | $2,856 |  |  |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 없음 (SoloPilot 자체 판매 가격·요금제 없음. 문서·덱·코드 v1·v2 모두 확인. 문서의 금액은 운영 비용 추정, 대안·툴 가격, 예시 고객의 상품 가격뿐)
   - 참고가만 (판매 가격 아님)
@@ -5642,6 +5943,18 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 멀티테넌시: 데이터 내보내기, 삭제 증명서, 고객사 도메인, 격리 수준 간 실시간 이동
 - 화면(빌드 보고서 주장): 직원 화면 44개, 고객 포털, 배송 시간 선택 페이지, 오프라인 기사·창고 앱. 화면 수는 직접 세지 않음(페이지 묶음 JS 파일 10개: home, sell, move, ops, finance, inbox, automation, admin, platform, docs)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (문서 + 코드: 사용자당 US$95 / 150 / 220 + 플랫폼 요금, 최소 10명)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Logistics CRM Pricing Benchmark`·`Price Benchmark`(12/07), 코드 `catalogue.py`에도 같은 값
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Logistics CRM** | Starter (Base) | - | US$95 / 사용자 | US$1,140 / 사용자 | 3-yr 10%, 5-yr 15% | 연간, 최소 10명, + 회사당 플랫폼 US$300/월 |
+| | Professional (Mid) | - | US$150 / 사용자 | US$1,800 / 사용자 | | + 플랫폼 US$750/월 |
+| | Full | - | US$220 / 사용자 | US$2,640 / 사용자 | | + 플랫폼 US$1,500/월 |
+| | Field user | - | US$20 / 사용자 | US$240 / 사용자 | | 기사·창고 |
+| | 말레이시아 | - | RM390 / 615 / 900 | - | | 현장 사용자 RM80 |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (`docs/Logistics CRM Pricing Benchmark.docx`, `docs/Logistics CRM - Price Benchmark.docx`·`.xlsx`, 7 Dec 2026. **코드 `app/platform/catalogue.py`에도 같은 가격 상수가 들어 있음**)
   - 사무실 사용자 1명당 월(연간 결제): **Base US$95 / Mid US$150 / Full US$220** (RM 390 / 615 / 900, 환율 USD 1 = RM 4.10). 판매 이름은 Starter / Professional / Full
@@ -5754,6 +6067,12 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 
 ### 2-30. Kinetic Recreation Cloud (Recreation (Kinetic))
 
+#### 12/09 정리 방향 (사용자 결정)
+- **Recreation CRM(Kinetic)과 Well-being & Fitness CRM(2-32)은 별개 에디션으로 둠.** 대표님 CRM 목록에서도 "Recreation CRM (Kinetic Recreation Cloud)"와 "Well-being & Fitness CRM"이 따로 있고, 구글 드라이브 폴더도 recreation과 well-being & fitness가 따로 있음
+- 두 폴더 모두 `Others_CRM_261208` 최신본(둘 다 12/06 생성)이라 각 폴더 내용을 각 제품의 최종으로 봄
+- Kinetic은 설계상 공통 코어 + 모듈 1(웰빙·피트니스) + 모듈 2(레크리에이션)를 모두 담고 있지만, **허브에서는 레크리에이션(코트, 트레일, 공원, 액티비티) 쪽을 이 에디션의 중심으로 소개**하고 피트니스는 2-32가 맡음. Kinetic 안의 피트니스 모듈을 Fitness CRM으로 대체하는지는 CEO 확인(4장 51번)
+- Fitness CRM(2-32)이 Kinetic에서 가져와야 할 정보는 없음(Fitness 폴더 안에 문서·코드·화면이 다 있음)
+
 #### 읽은 파일
 - 경로: `Others_CRM_261208/Recreation (Kinetic)/` (12/08 새로 받은 폴더, 파일 58개. 읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
 - **사본 정리 (중복이 매우 많음)**
@@ -5769,6 +6088,8 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 #### 무엇인지
 - **헬스장·클럽·지자체 체육시설·공원·액티비티 운영사용 AI-first 멀티테넌트 CRM.** Concept 표현: "the AI-first operating system for everyday movement and play"
 - 구조: 공통 코어(회원, 멤버십, 일정, 결제, 소통) + **모듈 1 Well-being & Fitness** + **모듈 2 Recreation**(코트, 트레일, 공원, 액티비티·어드벤처 예약). 고객사별로 모듈을 켜고 끔
+- **모듈 2 Recreation 기능(Concept 4장, 허브에서 이 에디션의 중심):** 코트·경기장(테니스, 패들, 피클볼, 스쿼시, 배드민턴, 풋볼, 다종목), 리그·래더·토너먼트·오픈 플레이와 실력 기반 매칭, 트레일·공원(허가, 일일 패스, 캠프장·피크닉 예약, 구역별 수용 인원), 액티비티·어드벤처(투어, 가이드 세션, 자전거·카약·보트 대여, 장비 재고), 가이드·강사 근무표와 자격, 날씨·트레일 상태·폐쇄 관리, OTA·리셀러 판매(Viator, GetYourGuide, Reserve with Google), 캠프·방학 프로그램·학교·기업 단체 예약
+- 공통 코어 중 레크리에이션에 중요한 것: 전자 면책 동의서(waiver), 멤버십·패스·크레딧·기프트카드, 모든 예약 자원을 다루는 일정 엔진, 결제·POS
 - "Agents first, screens second": AI 에이전트 15개가 예약, 상담, 온보딩, 안전, 연동, 마케팅 등을 처리하고 화면은 감독·설정·예외용
 - 이름 "Kinetic Recreation Cloud"는 문서 스스로 "working name"(가칭)
 - 용어 설명
@@ -5799,6 +6120,16 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
   - v1.1: Operations(규칙 먼저), Review, Analytics, Marketing
   - v2: Dynamic Pricing, Voice, Negotiation, Lead Generation
 - 그 밖에: REST API v1, WhatsApp·이메일·Stripe 웹훅, MCP 엔드포인트, 플랫폼 관리(테넌트 생성), 작업자(outbox → Service Bus)
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (사이트당 약 US$149 / 349 / 699~, proposal)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `06 Price Benchmark Report` 7장 "proposal, to validate with pilots"
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Kinetic Recreation Cloud** | Starter | - | ~US$149 / 사이트 | ~US$1,788 / 사이트 | - | 연간, v1 에이전트 L3까지 |
+| | Growth | - | ~US$349 / 사이트 | ~US$4,188 / 사이트 | | 에이전트 L4 |
+| | Enterprise | - | from ~US$699 / 사이트 | - | | 모듈(Fitness, Recreation) 별도 라이선스, AI 행동 허용량 + 초과 과금 |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (`06 Price Benchmark Report`(docx·pdf, 12/06) 7장 "Recommended model (proposal, to validate with pilots)")
@@ -5854,7 +6185,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 12/08 결정: **Sales and Marketing의 AI CRM 에디션**, 허브 **Sports 산업 교차 노출 검토**(인수인계 문서 제안. CEO 확인 필요)
 
 #### 겹침
-- **Harbour Fitness (2-32 예정, 같은 12/08 폴더):** 모듈 1 Well-being & Fitness가 그대로 겹침. 같은 제품의 다른 판인지 확인 필요
+- **Well-being & Fitness CRM (2-32):** Kinetic의 모듈 1 Well-being & Fitness와 대상이 겹침. 12/09 결정으로 별개 에디션으로 두고 피트니스는 2-32가 맡음. 코드는 서로 별도(Fitness가 Kinetic 코드를 쓰지 않음)
 - **Sportsman (허브 Sports):** 지역 경기장 운영 시스템(카메라, 휴머노이드 등 하드웨어 중심). Kinetic의 코트·시설 예약, 체크인과 고객층(지역 경기장·클럽)이 겹침, 성격은 다름(소프트웨어 CRM vs 현장 장비)
 - **Primeform (허브 Sports):** 선수 기록·훈련·클럽 운영 AI 스포츠 클럽 플랫폼. 클럽 회원·일정 관리가 겹치고, Kinetic은 시설 예약·체크인·결제 쪽이 더 큼
 - **BlueGen, Crew OS, Watchdog:** 리드 생성, AI 에이전트 + 승인 + 자율 수준, 행동 기록 개념이 겹침
@@ -5865,33 +6196,35 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 #### 사이트 배치안
 
 - **12/08 결정:** Sales and Marketing의 AI CRM 에디션. Sports 산업 교차 노출 검토(CEO 확인)
+- **12/09:** Well-being & Fitness CRM과 별개 에디션. 아래 카피는 레크리에이션 중심으로 정리(헬스장·스튜디오 문구는 2-32로)
 ##### Tool row
-- name: Kinetic Recreation Cloud (가칭)
+- name: Kinetic Recreation Cloud (가칭, 대표님 목록 표기 "Recreation CRM")
 - short-name chip: Kinetic
-- summary: A CRM for gyms, clubs, councils and activity operators.
-- desc: Kinetic brings members, bookings, check-in, payments and messages for fitness and recreation into one system, with AI agents that handle routine requests and ask your team before anything outside your limits.
+- summary: A CRM for courts, trails, parks and activity operators.
+- desc: Kinetic brings bookings, passes, waivers, payments and messages for courts, trails, parks and activities into one system, with AI agents that handle routine requests and ask your team before anything outside your limits.
 - highlights
-  - [Courts, classes and trails, "Book studios, courts, trails and activities from one calendar.", calendar-check]
+  - [Courts, trails and activities, "Courts, campsites, tours and rentals from one calendar.", calendar-check]
   - [Agents with limits, "Refund caps, discount bands and price floors are set by you.", shield-check]
   - [Members book themselves, "A mobile booking flow and WhatsApp booking for members.", smartphone]
 
 ##### Tool page
-- hero desc: Operators often run gyms, courts, pools and trails on several disconnected systems. Kinetic keeps members, bookings, payments and messages together, and its AI agents handle routine requests while staff approve anything outside the limits they set.
+- hero desc: Clubs, councils and activity operators often run courts, trails, camps and tours on several disconnected systems. Kinetic keeps bookings, passes, waivers, payments and messages together, and its AI agents handle routine requests while staff approve anything outside the limits they set.
 - journey: Discover → Book a slot → Pay → Check in → Follow-up
 - 섹션 4개
-  1. One calendar for every space · "Studios, courts, trails and activities in one place." · 시각: 오늘 도착 목록 + 코트 현황
+  1. One calendar for every space · "Courts, campsites, trails, tours and rentals in one place." · 시각: 코트 현황 + 오늘 도착 목록
   2. Agents that propose, staff who approve · "A rain-out plan or a refund waits for one click." · 시각: Operations Agent 제안 카드
   3. Members book on their phone · "Find, book and pay, or book through WhatsApp." · 시각: 모바일 예약 흐름
   4. Every switch per site · "Modules, agents and channels on or off for each site." · 시각: 기능 스위치 화면
 - FAQ
   - Q: Does it work without AI switched on? A: Yes. Every agent has a rule-based fallback, so bookings and messages keep working.
   - Q: Is it for one club or many sites? A: Both. One account can manage many sites with separate settings.
+  - Q: Is this for gyms too? A: For gyms and studios, see Well-being & Fitness CRM.
   - Q: How can I try Kinetic? A: Request a demo and the Formee team will walk you through it.
 - 쓰면 안 되는 주장: "73% handled by AI" 등 목업 숫자를 실적처럼, 결제·SMS·음성 연동이 연결된 것처럼, "GDPR / PCI DSS compliant", "15 AI agents"를 전부 출시된 것처럼(v1.1·v2 단계 포함), "AI-first"를 AI가 켜져 있는 것처럼
-- 필요 아이콘(lucide): calendar-check, shield-check, smartphone, dumbbell, trees
+- 필요 아이콘(lucide): calendar-check, shield-check, smartphone, trees, tent
 
 #### CEO에게 확인할 것
-- Harbour Fitness(2-32)와의 관계: Kinetic의 모듈 1 Well-being & Fitness와 같은 제품인지, 따로 판매하는지
+- Well-being & Fitness CRM(2-32)과의 관계: 12/09 별개 에디션으로 정리. Kinetic 안의 피트니스 모듈은 Fitness CRM으로 대체하는지(Kinetic은 레크리에이션만 판매하는지)
 - 이름: "Kinetic Recreation Cloud"(가칭)를 그대로 쓸지, "~Pulse" 이름으로 바꿀지
 - 가격: 사이트당 약 US$149 / 349 / 699부터(문서 제안)와 12/07 출시 임시가 US$49 / 99 / 199 중 무엇을 쓸지. 통화(USD, AUD, MYR)
 - 허브 배치: Sports 교차 노출 여부
@@ -5899,7 +6232,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - Authorship Verdict 문서를 공유 폴더에 두는 것이 의도인지(내부 작성 경위 기록)
 
 #### 가장 큰 리스크
-- 목업 21장과 문서 8종은 완성 제품처럼 보이지만 코드는 "Foundation build"(약 4,500줄, 테스트 37개)이고 결제·이메일·SMS·음성은 스텁, AI는 기본 꺼짐. 또 Harbour Fitness와 대상이 겹쳐 같은 영역에 제품이 둘인 채로 허브에 올라갈 위험
+- 목업 21장과 문서 8종은 완성 제품처럼 보이지만 코드는 "Foundation build"(약 4,500줄, 테스트 37개)이고 결제·이메일·SMS·음성은 스텁, AI는 기본 꺼짐. Kinetic 안의 피트니스 모듈이 Well-being & Fitness CRM과 겹치므로 허브 카피는 레크리에이션 중심으로 유지해야 함
 
 ### 2-31. MarketPulse (Sales & Marketing (MarketPulse))
 
@@ -5942,6 +6275,18 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 영업: 파이프라인, 시퀀스, 전화(통화 분석), 견적(GST·SST), 매출 예측, 협상(사람 승인 필수)
 - 마케팅: 이메일, 자동화 여정, 랜딩 페이지, 점수, 기여 분석, ABM
 - 관리: 테넌트 격리 화면, 스위치·AI 설정, 전용 DB(silo), BYOK, SSO
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (문서 + 코드: A$249 / 690 / 1,590, RM549 / 1,490 / 3,490)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `marketpulse-pricing-benchmark` 7장(12/06), 코드 `catalog.py`에도 같은 값
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **MarketPulse** | Starter | A$286 | A$249 | A$2,988 | Monthly +15% | 사용자 3명·연락처 2,500, AI 월 A$40 |
+| | Growth | A$793 | A$690 | A$8,280 | | 사용자 10명·연락처 10,000, AI 월 A$140 |
+| | Complete | A$1,828 | A$1,590 | A$19,080 | | 사용자 25명·연락처 50,000, AI 월 A$360 |
+| | Enterprise | - | - | from A$36,000 | | 견적 |
+| | 말레이시아 | - | RM549 / 1,490 / 3,490 | - | | Enterprise RM78,000/년부터 |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (`docs/marketpulse-pricing-benchmark.md`·`.pdf` 7장 "Recommended MarketPulse pricing", `MarketPulse-Price-Benchmarking-Guide`, 6 Dec 2026. **코드 `src/marketpulse/catalog.py`에도 같은 금액**: `Plan("starter", "Starter", 249, 549, 3, 2_500, 40, 60)` 등)
@@ -6047,6 +6392,11 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 
 ### 2-32. Well-being & Fitness CRM (Well-being & Fitness (Harbour Fitness))
 
+#### 12/09 정리 방향 (사용자 결정)
+- **Recreation CRM(Kinetic, 2-30)과 별개 에디션.** 대표님 CRM 목록 표기 "Well-being & Fitness CRM"(제품 이름 없음), 구글 드라이브 폴더 well-being & fitness
+- 이 폴더(`Others_CRM_261208`, 12/06)를 최종으로 봄. Kinetic에서 가져올 정보 없음: 벤치마크, Concept v1·v2, Deck, Architecture, 가격 보고서, 관리자 매뉴얼, 코드 v5.1, 화면 캡처가 모두 이 폴더 안에 있음
+- 헬스장·PT·스튜디오·웰니스는 이 에디션이 맡고, Kinetic은 레크리에이션 중심으로 소개
+
 #### 읽은 파일
 - 경로: `Others_CRM_261208/Well-being & Fitness (Harbour Fitness)/` (12/08 새로 받은 폴더, 파일 34개. 읽기만 함. 실행, 설치, 빌드, 테스트 안 함)
 - `code/`: zip 6개(`Phase 1 - Multi-tenant foundation`, `Phase 2 - Fitness operations`, `Phase 3 - AI agents`, `Phase 4 - Channels and integrations`, `Phase 5 - Complete CRM (hardening and Azure)`, `Complete CRM v5.1 - per-tenant integrations`)
@@ -6086,6 +6436,17 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 화면: 직원 웹 앱, 회원 PWA(`/m`), 키오스크(`/kiosk`), 플랫폼 콘솔(`/platform`)
 - v5.1: 고객사별 연동 설정(자기 키 사용 또는 관리형 발송)
 
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (두 벌: 코드 지점당 $79 / 199 / 399(placeholder), 보고서 $149 / 329 / 549. 보고서 사용)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Price Benchmark Report` 9장(12/06, "benchmark-derived" 추천). 코드 `catalog.json`의 $79 / 199 / 399는 스스로 placeholder라 제외
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Well-being & Fitness CRM** | Essentials | $149 / 지점 | - | - | Annual 10~20% off | 2번째 지점부터 20% 할인, 30일 체험(sandbox) |
+| | Growth | $329 / 지점 | - | - | | AI 행동 2,000 |
+| | Pro | $549 / 지점 | - | - | | AI 행동 6,000, 브랜드 앱 포함 |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 기준 $700+ |
+
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (두 벌, 서로 다름)
   - **코드 `app/core/toggles/catalog.json` `plans`:** 지점당 월 **Starter $79 / Growth $199 / Pro $399**, Enterprise 금액 없음. ASSUMPTIONS 6번: "indicative per-location prices are placeholders for commercial confirmation"
@@ -6117,7 +6478,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 
 #### 근거 없거나 문서끼리 안 맞는 부분
 - **가격 두 벌:** 코드 placeholder $79 / 199 / 399(Starter / Growth / Pro)와 가격 보고서 추천 $149 / 329 / 549(Essentials / Growth / Pro). 요금제 이름과 금액 모두 다름
-- **Kinetic(2-30)과 관계 설명 없음:** 둘 다 "Recreational CRM"의 일부라고 하는데 코드베이스가 완전히 다름(Kinetic `kinetic/`, 이 폴더 `crm/`), 에이전트 수(15 vs 13), 자율 수준(L0~L4 vs L0~L3), 가격(사이트당 $149 / 349 / 699 vs 지점당 $149 / 329 / 549 또는 $79 / 199 / 399)도 다름. 같은 날(12/06) 같은 대상(웰빙·피트니스)을 두 번 만든 것으로 보임
+- **Kinetic(2-30)과의 관계(문서에 직접 설명 없음, 12/09 별개 에디션으로 정리):** 둘 다 "Recreational CRM"의 일부라고 하는데 코드베이스가 완전히 다름(Kinetic `kinetic/`, 이 폴더 `crm/`), 에이전트 수(15 vs 13), 자율 수준(L0~L4 vs L0~L3), 가격(사이트당 $149 / 349 / 699 vs 지점당 $149 / 329 / 549 또는 $79 / 199 / 399)도 다름. 같은 날(12/06) 같은 대상(웰빙·피트니스)을 두 번 만든 것으로 보임
 - 폴더 이름 "Harbour Fitness"는 데모 고객 이름. 제품 이름으로 쓰면 안 됨
 - 가격 보고서 스스로 "Wodify가 11월에 입문가를 두 배 이상 올림", "공개 전 모든 숫자 재확인"이라고 경고
 - "AI-first"와 달리 기본 AI는 오프라인 대체
@@ -6135,7 +6496,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 12/08 결정: **Sales and Marketing의 AI CRM 에디션**, 허브 **Sports 산업 교차 노출 검토**(CEO 확인)
 
 #### 겹침
-- **Kinetic Recreation Cloud (2-30): 가장 큰 겹침.** Kinetic의 모듈 1 Well-being & Fitness와 같은 대상·같은 기능(회원, 수업 예약, 체크인, 결제, 이탈 방지). 한 묶음 "Recreational CRM"으로 합칠지, 하나를 고를지 정해야 함
+- **Kinetic Recreation Cloud (2-30): 가장 큰 겹침.** Kinetic의 모듈 1 Well-being & Fitness와 같은 대상·같은 기능(회원, 수업 예약, 체크인, 결제, 이탈 방지). 12/09 결정으로 별개 에디션: 피트니스는 이 에디션, 레크리에이션은 Kinetic
 - **Primeform (허브 Sports):** 클럽 회원·일정 관리가 일부 겹침(Primeform은 선수 기록·훈련 중심)
 - **Sportsman (허브 Sports):** 지역 경기장 장비 중심이라 겹침 적음
 - **다른 12/08 CRM 공통 뼈대:** 표준 에이전트 5개(Lead Generation, Email, WhatsApp, Negotiation, Voice), 스위치, 승인 대기열, 오프라인 대체
@@ -6145,9 +6506,10 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 
 #### 사이트 배치안
 
-- **12/08 결정:** Sales and Marketing의 AI CRM 에디션. Sports 교차 노출 검토. **Kinetic과 하나로 합칠지 CEO 결정 전에는 둘 중 하나만 올리는 것을 권장**
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션. Sports 교차 노출 검토. 
+- **12/09:** Recreation CRM(Kinetic)과 별개 에디션으로 올림. 이 에디션은 헬스장·PT·스튜디오·웰니스 중심
 ##### Tool row
-- name: Well-being & Fitness CRM (이름 확정 전, "Harbour Fitness"는 쓰지 않음)
+- name: Well-being & Fitness CRM (대표님 목록 표기 그대로, 제품 이름 없음. "Harbour Fitness"는 쓰지 않음)
 - short-name chip: Fitness CRM
 - summary: A CRM for gyms, personal trainers and studios.
 - desc: Bookings, memberships, check-in, payments and member messages in one place, with AI agents that spot members at risk of leaving and draft a check-in for your team to approve.
@@ -6167,19 +6529,20 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - FAQ
   - Q: Does the AI message members on its own? A: Only within the limits you set. Drafts wait for approval outside quiet hours and contact limits.
   - Q: Can I run more than one location? A: Yes. Each location has its own settings, and later locations are priced lower.
+  - Q: Does it handle courts, trails or tours? A: For courts, parks and activities, see Recreation CRM.
   - Q: How can I try it? A: Request a demo and the Formee team will walk you through it.
 - 쓰면 안 되는 주장: "Harbour Fitness"를 제품명으로, 경쟁사보다 "$283 cheaper" 등 문서 계산, 결제·SMS 연동이 연결된 것처럼, "GDPR / PDPA compliant", "13 AI agents"를 모두 실제 AI로 동작하는 것처럼
 - 필요 아이콘(lucide): heart-pulse, calendar-check, palette, dumbbell, shield-check
 
 #### CEO에게 확인할 것
-- **Kinetic(2-30)과의 관계:** 같은 "Recreational CRM"인데 코드가 둘. 하나로 합칠지, 피트니스는 이 폴더, 레크리에이션은 Kinetic으로 나눌지
+- **Kinetic(2-30)과의 관계:** 12/09 별개 에디션으로 정리(피트니스는 이 폴더, 레크리에이션은 Kinetic). Kinetic 안의 피트니스 모듈을 이 제품으로 대체하는지만 확인
 - 이름: 폴더 이름 "Harbour Fitness"는 데모 고객 이름. 실제 제품 이름(가칭 포함)
 - 가격: 코드 $79 / 199 / 399, 보고서 $149 / 329 / 549, 12/07 출시 임시가 US$49 / 99 / 199 중 무엇을 쓸지. 요금제 이름(Starter vs Essentials)
 - 허브 배치: Sports 교차 노출 여부
 - 출시 시장: 호주·뉴질랜드와 말레이시아·동남아 동시인지
 
 #### 가장 큰 리스크
-- 같은 웰빙·피트니스 영역에 코드·가격·에이전트 수가 다른 제품이 둘(Kinetic, 이 폴더) 있고, 이 폴더는 제품 이름 없이 데모 고객 이름("Harbour Fitness")으로 불리고 있어, 허브에 올릴 이름·가격·범위가 정해지지 않은 상태. 화면 캡처는 실제 화면이지만 AI·결제 기본값은 오프라인·가짜
+- Kinetic 안에도 피트니스 모듈이 있어 범위가 겹치고, 이 폴더는 제품 이름 없이 데모 고객 이름("Harbour Fitness")으로 불리고 있어 이름·가격이 정해지지 않은 상태. 화면 캡처는 실제 화면이지만 AI·결제 기본값은 오프라인·가짜
 
 ### 2-33. Defence CRM (Defence)
 
@@ -6229,6 +6592,18 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 현장: 오프라인 기술자 앱(PIN 로그인, 기기별 서명 번들, 정비 기록 동기화, 문제 해결 도우미)
 - 관리: 기능 스위치, 고객 도메인(DNS TXT 자동 확인), 연결, 기기, 감사, 사용량
 - AI 에이전트 17개(v2 "all 17 AI agents")
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (사용자당 US$110 / 165 / 225 + Light $30, 최소 10명)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Defence CRM Pricing Benchmark` 6장(12/07)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Defence CRM** | Core | - | US$110 / 사용자 | US$1,320 / 사용자 | - | 연간, 최소 정사용자 10명 |
+| | Professional | - | US$165 / 사용자 | US$1,980 / 사용자 | | |
+| | Enterprise | - | US$225 / 사용자 | US$2,700 / 사용자 | | |
+| | Light user | - | US$30 / 사용자 | US$360 / 사용자 | | 읽기·승인·현장 메모 |
+| | 말레이시아 | - | RM450 / 680 / 920 | - | | Light RM125 |
 
 #### 소구점 · 숫자 · 가격
 - **폴더 안 가격 정보:** 있음 (`Defence CRM Pricing Benchmark.docx`, Issue 1, 7 Dec 2026, 6장 "Recommended pricing position")
@@ -6372,7 +6747,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 | Education | EduPulse CRM 교차 노출 | 변동 없음 |
 | Childcare | KinderPulse CRM 교차 노출 | 12/09 결정으로 표기는 KinderPulse(대표님 폴더·코드 이름은 "CarePulse"). 의료 CarePulse(Health)와 표기상 구분됨 |
 | Real Estate | EstatePulse 교차 노출 | 변동 없음 |
-| Sports | **Kinetic Recreation Cloud, Well-being & Fitness CRM 교차 노출 검토** | 둘 다 같은 "Recreational CRM"의 피트니스 영역을 다룸(코드는 따로). 둘 중 하나만 올리거나 하나로 합치는 결정 필요 |
+| Sports | **Recreation CRM(Kinetic), Well-being & Fitness CRM 교차 노출 검토** | 12/09 결정: 두 개를 별개 에디션으로 둠(대표님 목록·구글 폴더도 따로). Recreation = 코트·트레일·공원·액티비티, Fitness = 헬스장·PT·스튜디오 |
 | Security | **Defence CRM 교차 노출 검토** | 방산 판매 자격·법률 검토 전에는 "Talk to our team" 문의형 권장 |
 | (교차 노출 없음) | Logistics CRM, HospitalityPulse, RetailPulse, MarketPulse | 허브에 물류·숙박·리테일 산업 없음 |
 
@@ -6417,7 +6792,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - **MarketPulse vs 우리 Pulse (가장 큼):** 이름("Pulse CRM family"), 분홍 "Pulse" 워드마크, 에이전트 7 Campaign Content Generator(FB·IG·TikTok·LinkedIn 게시물·릴스 대본·캡션), 콘텐츠 캘린더 + 승인 후 예약 게시. Pulse의 핵심과 같은 일. 차이는 MarketPulse가 CRM 중심이고 이미지·영상 생성 코드는 없음(2-31)
 - **MarketPulse vs BlueGen vs SoloPilot:** 리드 수집·점수·배정·승인 발송(BlueGen), 1인 사업자 콘텐츠·리드·예약·견적(SoloPilot)과 기능 묶음이 거의 같음. 대상 규모만 다름(SoloPilot 1인, MarketPulse 3~25명)
 - **CarePulse(의료) vs KinderPulse(어린이집):** 대표님 폴더·코드에서는 둘 다 "CarePulse"인 다른 제품. 12/09 결정으로 문서·허브 표기는 어린이집 = KinderPulse(2-18, 2-23)
-- **Kinetic vs Well-being & Fitness CRM:** 둘 다 "Recreational CRM"의 웰빙·피트니스 모듈을 다루지만 코드·에이전트 수(15 vs 13)·자율 수준(L0~L4 vs L0~L3)·가격이 모두 다름(2-30, 2-32). (12/09 추가 확인) Fitness Concept v2가 스스로를 "Unified, multi-tenant Recreational CRM"의 한 모듈로, 레크리에이션 모듈을 "Recreational module (sister)"로 부르고, Kinetic Concept는 "Module 1 Well-being & Fitness · Module 2 Recreation"를 함께 다룸. 즉 같은 제품 설계(코어 + 모듈 2개) 아래 Kinetic = 전체를 넓고 얕게, Fitness CRM = 모듈 1만 깊게 만든 **병렬 빌드**로 보임(둘 다 12/06 저녁 생성, Fitness가 Kinetic 코드를 가져다 쓴 흔적 없음). 한쪽이 다른 쪽의 업데이트판이라는 근거는 없음 Primeform(선수·클럽), Sportsman(구장 장비)과도 Sports 안에서 구분 필요
+- **Kinetic vs Well-being & Fitness CRM:** 둘 다 "Recreational CRM"의 웰빙·피트니스 모듈을 다루지만 코드·에이전트 수(15 vs 13)·자율 수준(L0~L4 vs L0~L3)·가격이 모두 다름(2-30, 2-32). (12/09 추가 확인) Fitness Concept v2가 스스로를 "Unified, multi-tenant Recreational CRM"의 한 모듈로, 레크리에이션 모듈을 "Recreational module (sister)"로 부르고, Kinetic Concept는 "Module 1 Well-being & Fitness · Module 2 Recreation"를 함께 다룸. 즉 같은 제품 설계(코어 + 모듈 2개) 아래 Kinetic = 전체를 넓고 얕게, Fitness CRM = 모듈 1만 깊게 만든 **병렬 빌드**로 보임(둘 다 12/06 저녁 생성, Fitness가 Kinetic 코드를 가져다 쓴 흔적 없음). 한쪽이 다른 쪽의 업데이트판이라는 근거는 없음. **12/09 결정: 별개 에디션으로 정리**(Recreation = Kinetic, 레크리에이션 중심 / Fitness = 2-32) Primeform(선수·클럽), Sportsman(구장 장비)과도 Sports 안에서 구분 필요
 - **Defence vs Aegis·BigBrother·Iceman:** 같은 Security 후보. Defence는 방산 업무 소프트웨어(수출 통제, 탄약, 정비), 나머지 셋은 하드웨어·카메라. 기능 겹침은 적고 고객층이 겹칠 수 있음
 - **Logistics vs Defence:** 같은 날(12/07) 같은 틀의 가격 문서(환율 USD 1 = RM 4.10, 사용자당 3단계 + 최소 10명 + 구축 US$30,000부터 + 격리 수준 유료). 통관·위험물과 수출 통제·탄약이 일부 겹침
 - **CRM 12개 공통 뼈대:** 기능 스위치(고객사·지점·역할·사용자), 자율 수준 + 승인 대기열, AI 예산 상한, AI 없이 규칙 기반 대체, 테넌트 격리(PostgreSQL RLS), 감사 기록. 표준 에이전트 이름(Lead Generation, Email, WhatsApp, Negotiation, Voice)이 BuildPulse·EstatePulse·KinderPulse·Logistics·Kinetic·MarketPulse·Fitness에 반복. 같은 지시문으로 업종만 바꿔 만든 시리즈로 보임
@@ -6474,7 +6849,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 12/08 추가 (Others_CRM_261208, 제안만. 허브 코드는 수정하지 않음)
 - `ai-crm` 툴 하나 + 에디션 12개 전제. 에디션 한 줄 설명(영어, 각 섹션 Tool row summary)
   - `logistics-crm` (교차 노출 없음): "A CRM and operations system for forwarders, carriers and 3PLs."
-  - `kinetic` (Sports 교차 노출 검토): "A CRM for gyms, clubs, councils and activity operators."
+  - `kinetic` (Sports 교차 노출 검토, 대표님 표기 Recreation CRM): "A CRM for courts, trails, parks and activity operators."
   - `marketpulse` (업종 없는 기본형, Pulse 관계 확정 전 보류): "A marketing and sales CRM with AI agents for small teams."
   - `fitness-crm` (Sports 교차 노출 검토, "Harbour Fitness"는 데모 고객 이름이라 slug에 쓰지 않음): "A CRM for gyms, personal trainers and studios."
   - `defence-crm` (Security 교차 노출 검토, 문의형): "A CRM for defence contractors with export control and need-to-know built in."
@@ -6487,6 +6862,198 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - 교차 노출 구현 필요(툴 하나를 여러 산업 페이지에): Health, Education, Childcare, Real Estate, Sports(검토), Security(검토)
 
 ### 3-4. 가격
+#### 3-4-0. 사이트 가격 한눈에 보기 (12/09, 피그마 Pricing reference 기준)
+
+- **피그마 Pricing reference(ZwCJ 223:90754)에 있는 제품은 피그마와 같은 값**(12/09 대조 완료). 피그마에 없는 제품(새로 추가할 제품: AI CRM 12개, Reception 24/7, ClinicOS, Picker, SoloPilot, Iceman)은 **대표님 폴더 문서 제안가(B)**(12/09 결정). 폴더에 가격이 없으면 12/07 메일 출시가(A)를 임시 표기하고 표시함(HospitalityPulse, RetailPulse, SoloPilot), 하드웨어는 Talk to Our Team(Iceman). 허브 `data.js` PRICING·page.plans와도 같음. 미국 달러, 세금 별도. 연간 · 월은 허브에 적힌 값(반올림), 연간 · 년은 연간 · 월 × 12(2개월 무료 플랜은 월 × 10). 2개월 무료 플랜(Plotara, Primeform, Reception 24/7)은 연 = 월 × 10, Pulse는 연 = 월 × 12 × 0.85. 빈칸은 "-"(피그마와 같음)
+- "폴더 가격" 열: 대표님 폴더에 판매 가격이 있었는지. 사이트 가격과 다를 수 있음(자세한 값은 아래 기존 표와 각 2-N 섹션 "가격 한눈에 보기")
+- 제품마다 같은 표가 2-N 섹션 "가격 한눈에 보기"에 있음
+
+##### HR
+Bundle = HR Module + Crew OS, 25% off
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **HR bundle** | Basic | $43.50 (was $58) | $34.50 (was $46) | $414 | Save 20% | 2 tools, 25% off |
+|  | Standard | $118.50 (was $158) | $94.50 (was $126) | $1,134 |  |  |
+|  | Premium | $298.50 (was $398) | $238.50 (was $318) | $2,862 |  |  |
+| **HR Module** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Crew OS** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+
+폴더 가격: HR Module 없음 · Crew OS 없음
+
+##### Sales and Marketing
+No bundle. Pulse has its own plans on the Pulse site. (피그마: BlueGen, Pulse까지. Reception 24/7·Picker는 폴더 문서 가격(B), SoloPilot은 폴더 가격이 없어 12/07 메일 가격(A) 임시)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **BlueGen** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Pulse** | Free Trial | $0 once | - | - | Save 15% | 40 credits, one time |
+| | Basic | $49 | $42 | $500 | | Own plans, 15% off yearly. Button: Visit Pulse |
+| | Standard | $129 | $110 | $1,316 | | |
+| | Premium | $299 | $254 | $3,050 | | |
+| **Reception 24/7** | Starter | $39 | $33 | $390 | 2 months free | overage per minute $0.18 / $0.12 / $0.10 |
+|  | Growth | $129 | $108 | $1,290 |  |  |
+|  | Pro | $299 | $249 | $2,990 |  |  |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | Custom |
+| **SoloPilot** | Starter | $97 | $78 | $936 | Save 20% | 14-day free trial |
+|  | Pro | $297 | $238 | $2,856 |  |  |
+| **Picker** | 고객 서비스 수수료 | 주문액의 6% (최소 3.00) | - | - | - | 구독 없음 |
+| | 도매업체 수수료 | 0~40% (기본 0) | - | - | | |
+
+폴더 가격: BlueGen 없음 · Pulse 있음 · Reception 24/7 있음 · SoloPilot 없음 · Picker 있음
+
+##### Sales and Marketing · AI CRM 에디션 (12개)
+피그마에 없음(새로 추가할 제품) → 12/09 결정: **대표님 폴더 문서 제안가(B)**. 폴더에 가격이 없는 HospitalityPulse, RetailPulse는 12/07 메일 CRM 출시가(A)를 임시 표기. 통화·단위가 제품마다 다름(회사당, 사용자당, 사이트당, 학생당, 아동당, 지점당)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **BuildPulse** | Starter | A$344 | A$299 | A$3,588 | Monthly +15% | 회사당, 사용자 5명 포함(추가 A$35), AI 사용액 월 A$50 |
+| | Builder | A$861 | A$749 | A$8,988 | | 사용자 15명 포함(추가 A$39), AI 월 A$150 |
+| | Complete | A$1,944 | A$1,690 | A$20,280 | | 사용자 40명 포함(추가 A$45), AI 월 A$400 |
+| | Enterprise | - | - | from A$45,000 | | 연간만, 견적 |
+| | 말레이시아 | - | RM690 / RM1,690 / RM3,890 | - | | Starter / Builder / Complete, 연간, SST 별도 |
+| **CarePulse** | Essentials | A$299 | - | - | - | 사이트당, illustrative(11/28 빌드 문서) |
+| | Growth | A$699 | - | - | | 사이트당 |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 병원·그룹, 요양 병상당 옵션(11/28 빌드) |
+| **EduPulse CRM** | Core | A$0.75~1.00 / 학생 | - | - | Annual 10~15% off | 활성 학생당 월, 사이트당 최저 약 A$149, 직원 무제한 |
+| | Growth + AI | + A$0.40~0.60 / 학생 | - | - | | 합계 약 A$1.15~1.60 |
+| | 호주 규정 팩 | + A$0.25 / 학생 | - | - | | 또는 사이트당 A$99 |
+| | Agency edition | A$15~25 / 상담사 | - | - | | 유학원판 |
+| | Enterprise | 학생당 공개 단가 | - | - | | 물량 할인 |
+| | 말레이시아 | RM2.00~2.75 / 학생 | - | - | | 최저 약 RM399, SST 별도 |
+| **EstatePulse** | Starter | A$99 / 사용자 | - | - | - | 사용자당 월 + 사용량 크레딧, illustrative |
+| | Growth | A$249 / 사용자 | - | - | | 광고비는 직접 결제(마크업 없음) |
+| | Pro | A$399 / 사용자 | - | - | | |
+| **HospitalityPulse** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+|  | Growth | $99 | $79 | $948 |  |  |
+|  | Scale | $199 | $159 | $1,908 |  |  |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | |  |
+| **RetailPulse** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+|  | Growth | $99 | $79 | $948 |  |  |
+|  | Scale | $199 | $159 | $1,908 |  |  |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | |  |
+| **KinderPulse CRM** | Core | A$2.00~2.50 / 아동 | - | - | Annual 10~15% off | 아동당 월, 센터당 최저 약 A$79·상한 약 A$299 |
+| | Growth + AI | + A$1.00~1.50 / 아동 | - | - | | 합계 약 A$3.00~4.00 |
+| | Group / Enterprise | 아동당 공개 단가 | - | - | | 물량 할인 |
+| | 말레이시아 | RM5~7 / 아동 | - | - | | 최저 약 RM199 |
+| **Logistics CRM** | Starter (Base) | - | US$95 / 사용자 | US$1,140 / 사용자 | 3-yr 10%, 5-yr 15% | 연간, 최소 10명, + 회사당 플랫폼 US$300/월 |
+| | Professional (Mid) | - | US$150 / 사용자 | US$1,800 / 사용자 | | + 플랫폼 US$750/월 |
+| | Full | - | US$220 / 사용자 | US$2,640 / 사용자 | | + 플랫폼 US$1,500/월 |
+| | Field user | - | US$20 / 사용자 | US$240 / 사용자 | | 기사·창고 |
+| | 말레이시아 | - | RM390 / 615 / 900 | - | | 현장 사용자 RM80 |
+| **Kinetic Recreation Cloud** | Starter | - | ~US$149 / 사이트 | ~US$1,788 / 사이트 | - | 연간, v1 에이전트 L3까지 |
+| | Growth | - | ~US$349 / 사이트 | ~US$4,188 / 사이트 | | 에이전트 L4 |
+| | Enterprise | - | from ~US$699 / 사이트 | - | | 모듈(Fitness, Recreation) 별도 라이선스, AI 행동 허용량 + 초과 과금 |
+| **MarketPulse** | Starter | A$286 | A$249 | A$2,988 | Monthly +15% | 사용자 3명·연락처 2,500, AI 월 A$40 |
+| | Growth | A$793 | A$690 | A$8,280 | | 사용자 10명·연락처 10,000, AI 월 A$140 |
+| | Complete | A$1,828 | A$1,590 | A$19,080 | | 사용자 25명·연락처 50,000, AI 월 A$360 |
+| | Enterprise | - | - | from A$36,000 | | 견적 |
+| | 말레이시아 | - | RM549 / 1,490 / 3,490 | - | | Enterprise RM78,000/년부터 |
+| **Well-being & Fitness CRM** | Essentials | $149 / 지점 | - | - | Annual 10~20% off | 2번째 지점부터 20% 할인, 30일 체험(sandbox) |
+| | Growth | $329 / 지점 | - | - | | AI 행동 2,000 |
+| | Pro | $549 / 지점 | - | - | | AI 행동 6,000, 브랜드 앱 포함 |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 기준 $700+ |
+| **Defence CRM** | Core | - | US$110 / 사용자 | US$1,320 / 사용자 | - | 연간, 최소 정사용자 10명 |
+| | Professional | - | US$165 / 사용자 | US$1,980 / 사용자 | | |
+| | Enterprise | - | US$225 / 사용자 | US$2,700 / 사용자 | | |
+| | Light user | - | US$30 / 사용자 | US$360 / 사용자 | | 읽기·승인·현장 메모 |
+| | 말레이시아 | - | RM450 / 680 / 920 | - | | Light RM125 |
+
+##### Security
+No bundle. (피그마: Watchdog, BigBrother, Aegis. Iceman은 피그마에 없음 → 문의형. Defence CRM은 AI CRM 에디션)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **BigBrother** | All plans | Talk to Our Team | Talk to Our Team | - | - | Priced per site with the Formee team |
+| **Watchdog** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Aegis** | All plans | Talk to Our Team | Talk to Our Team | - | - | Robots, software and operations team. Folder proposal from A$4,900 a month, not shown |
+| **Iceman** | All plans | Talk to Our Team | Talk to Our Team | - | - | 허브에 아직 없음. 현장 서비스 |
+
+폴더 가격: BigBrother 없음 · Watchdog 없음 · Aegis 있음 · Iceman 없음
+
+##### Education
+Bundle = LMS + SMS + Course Design + Marking & Grading (Lumina not included), 25% off
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Education bundle** | Basic | $87 (was $116) | $69 (was $92) | $828 | Save 20% | 4 tools, 25% off |
+|  | Standard | $237 (was $316) | $189 (was $252) | $2,268 |  |  |
+|  | Premium | $597 (was $796) | $477 (was $636) | $5,724 |  |  |
+| **LMS** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **SMS** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Course Design** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Marking & Grading Tool** | Basic | $29 | $23 | $276 | Save 20% | 14-day free trial |
+|  | Standard | $79 | $63 | $756 |  |  |
+|  | Premium | $199 | $159 | $1,908 |  |  |
+| **Lumina for Kids** | Family | - | - | $129 | - | Up to 5 children. Yearly only, paid today, no trial |
+| | Student (one child) | - | - | $59 | | |
+| | Teacher | - | - | Free | | |
+| | Teacher Pro | - | - | $79 | | |
+| | School | - | - | $2,990 | | 10 teachers. Larger plans on request |
+
+폴더 가격: LMS 없음 · SMS 없음 · Course Design 없음 · Marking & Grading Tool 없음 · Lumina for Kids 있음
+
+##### Health
+One tool, no toggle. (피그마: AI Human Rights Stack. ClinicOS는 피그마에 없음 → 대표님 폴더 문서 가격. CarePulse는 AI CRM 에디션)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **AI Human Rights Stack** | All plans | Talk to Our Team | Talk to Our Team | - | - | Priced per site with the Formee team |
+| **ClinicOS** | Reception | $499 / 지점 | - | - | - | AI 1,500분 포함, 초과 분당 약 $0.12 |
+| | Practice | + $149 / 의사 | - | - | | Reception에 추가 |
+| | Growth | $199 / 지점 | - | - | | |
+| | Network | Talk to Our Team | Talk to Our Team | - | - | 맞춤 |
+
+폴더 가격: ClinicOS 있음
+
+##### Childcare
+One tool, no toggle. (KinderPulse CRM은 AI CRM 에디션)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Childcare Humanoid Robotics** | All plans | Talk to Our Team | Talk to Our Team | - | - | Managed service, planned per centre |
+
+폴더 가격: Childcare Humanoid Robotics 없음
+
+##### Real Estate
+Plotara only, its own plans. Annual = monthly × 10 (2 months free), Trades yearly only. (EstatePulse는 AI CRM 에디션)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Plotara** | Owners and buyers | $15 | $13 | $150 | 2 months free | 30-day free trial |
+| | Agent Professional | $149 per seat | $124 per seat | $1,490 per seat | | Agency seat prices on request |
+| | Trades | - | - | $500 | | Yearly only. A fee applies to jobs won |
+| | Trades · Priority listing | - | - | $1,000 | | |
+
+폴더 가격: Plotara 있음
+
+##### Sports
+No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, Well-being & Fitness CRM은 AI CRM 에디션)
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Primeform** | Grassroots | $29 | $24 | $290 | 2 months free | 14-day free trial |
+| | Club | $79 | $66 | $790 | | |
+| | Pro / Academy | $199 | $166 | $1,990 | | |
+| | Elite / League | $999 | $833 | $9,990 | | Talk to Our Team |
+| **Sportsman** | All plans | Talk to Our Team | Talk to Our Team | - | - | Priced per venue with the Formee team |
+
+폴더 가격: Primeform 있음 · Sportsman 없음
+
 
 - **대표님 확정 (2026-12-07 메일, 출시용 임시 가격, 1분기 후 재검토)**
   - 소프트웨어 툴 (Watchdog, BlueGen, LMS, SMS, HR Module, Course Design, Marking & Grading Tool, Crew OS): Basic US$29 / Standard US$79 / Premium US$199 /월, 연간 20% 할인, 업종 번들 25% 할인
@@ -6573,6 +7140,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 | Well-being & Fitness CRM | 있음 (두 벌, 서로 다름) | 코드 `catalog.json`: 지점당 월 $79 / 199 / 399(placeholder). Price Benchmark 9장: $149 / 329 / 549 | 코드값은 Growth·Scale 근처, 보고서값은 높음 |
 | Defence CRM | 있음 | 사용자당 월 US$110 / 165 / 225 + Light US$30, **최소 10명**, 격리 T2 US$3,000/월, 구축 US$30,000~ | 수십 배 차이 |
 
+  - **(12/09 결정)** 피그마에 없는 새 CRM은 위 폴더 가격(B)으로 문서에 기록(3-4-0 표). 아래 문장은 12/08 판단 기록
   - **허브 반영 판단:** 12/07 출시 임시가(US$49 / 99 / 199)는 위 폴더 가격과 거의 다 다름(단위: 회사당·사용자당·사이트당·학생당·아동당이 섞여 있음). 툴 페이지에 가격을 넣기 전에 CEO에게 "CRM 12개 모두 출시 임시가로 통일할지, 폴더 가격을 쓸지, Logistics·Defence처럼 최소 인원이 있는 것은 문의형으로 둘지"를 확인해야 함(4장 48번)
   - 경쟁사 가격(벤치마크 문서마다 15곳 내외)은 판매 가격으로 치지 않음
 
@@ -6709,10 +7277,10 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 47. 디자인 자료: EduPulse 스크린샷과 Reception 24/7 와이어프레임을 허브 비주얼 참고로 써도 되는지, 로고 시안(EduPulse 20장, Reception 9장, ClinicOS 5장, SoloPilot 5장) 중 최종안이 정해진 것이 있는지
 
 ### 12/08 CRM 폴더 (Others_CRM_261208)
-48. **CRM 가격 통일:** 12개 CRM 폴더 가격(회사당·사용자당·사이트당·학생당·아동당, 대부분 출시 임시가보다 높음)과 12/07 출시 임시가 US$49 / 99 / 199 중 무엇을 툴 페이지에 쓸지. Logistics·Defence처럼 최소 10명 사용자당 가격은 문의형으로 둘지. `launchPricing.crm.tools`에 새 5개를 넣을지
+48. **CRM 가격(12/09 사용자 결정 반영):** 피그마 Pricing reference에 있는 제품은 피그마 값(12/07 출시가), 피그마에 없는 새 제품(AI CRM 12개, ClinicOS, Reception 24/7, Picker, SoloPilot, Iceman)은 대표님 폴더 문서 제안가로 문서에 기록함. 대표님께 확인할 것: (1) 이 기준이 맞는지(12/07 메일의 CRM US$49 / 99 / 199 대신 폴더 제안가), (2) 폴더 가격이 없는 HospitalityPulse·RetailPulse·SoloPilot 가격, (3) 통화(A$·US$·RM)와 과금 단위(회사·사용자·사이트·학생·아동·지점)를 사이트에서 통일할지
 49. **CarePulse 이름 충돌:** 의료(Healthcare 폴더)와 어린이집(Childcare 폴더) 빌드가 둘 다 "CarePulse". (12/09: 문서·허브에서는 어린이집을 KinderPulse로 표기하기로 함. 대표님께는 어린이집 빌드 이름을 KinderPulse로 되돌려도 되는지만 확인) 의료 CarePulse에서 요양을 뺀 것이 의도인지, 11/28 빌드와 12/05 HC 빌드 중 기준
 50. **MarketPulse와 Pulse:** MarketPulse가 우리 Pulse의 CRM판인지 별개인지. SNS 콘텐츠 생성·게시를 어느 제품이 맡을지. 정해지기 전 허브 공개 보류 동의
-51. **Kinetic과 Well-being & Fitness:** 같은 "Recreational CRM"의 피트니스 영역을 코드 두 벌로 만듦. 하나로 합칠지, 역할을 나눌지. "Harbour Fitness"는 데모 고객 이름이라 제품 이름이 필요
+51. **Kinetic과 Well-being & Fitness:** (12/09 별개 에디션으로 정리) Kinetic 안의 피트니스 모듈을 Well-being & Fitness CRM으로 대체하고 Kinetic은 레크리에이션만 파는지. Fitness CRM의 제품 이름("Harbour Fitness"는 데모 고객 이름)
 52. **교차 노출:** Kinetic·Fitness → Sports, Defence → Security 교차 노출 여부
 53. **Defence 판매 자격:** 방산 소프트웨어 판매에 필요한 업체 보안 인가·국가 인증 계획, 탄약 모듈 공개 여부, 첫 시장(말레이시아로 보임)
 54. **Logistics 이름·시장:** "Logistics CRM" 일반 명칭 유지 여부, 말레이시아 먼저가 확정인지, uCustoms·MyInvois·운송사 연동 계획, Defence와 같은 시리즈인지
