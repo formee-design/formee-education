@@ -2538,6 +2538,8 @@ body[data-page] .ind-pricing.tp-sec--band { margin-top: 0; padding: calc(var(--s
 .pr-head .tp-title { margin-left: auto; margin-right: auto; font-size: var(--hub-font-size-d3); line-height: 1.06; letter-spacing: -.025em; font-weight: var(--font-weight-medium); }
 .pr-head .tp-sub { margin: var(--spacing-2xl) auto 0; max-width: 720px; font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); color: var(--color-neutral-700); }
 .ind-pricing .pr-controls { justify-content: center; margin-top: var(--spacing-6xl); }
+/* Industry pages: the billing switch sits on the left, like Figma (12/08); tool pages stay centred */
+body[data-page="industry"] .ind-pricing .pr-controls { justify-content: flex-start; }
 .ind-pricing .pr-controls .segment { padding: var(--spacing-xs); border-radius: var(--radius-lg); background: var(--color-neutral-100); box-shadow: none; }
 .ind-pricing .pr-controls .segment__ind { border-radius: var(--radius-lg); background: var(--color-neutral-0); box-shadow: var(--shadow-cell-action); }
 .ind-pricing .pr-controls .segment__btn { height: auto; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-lg); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-medium); }

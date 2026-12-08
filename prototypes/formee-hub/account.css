@@ -80,6 +80,32 @@
 .buy-card > p { font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); color: var(--color-neutral-600); }
 .buy-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-md); align-items: end; }
 .buy-add .btn { height: var(--spacing-5xl); }
+/* Add picker (12/08, Figma 223:45542): button like the select field, checkbox menu grouped by industry (Menu / Item Header_small + Checkbox) */
+.buy-pick { position: relative; }
+.buy-pick__btn { display: flex; align-items: center; width: 100%; height: var(--spacing-5xl); padding: 0 var(--spacing-4xl) 0 var(--spacing-md); border-radius: var(--radius-lg); border: var(--border-width-1) solid var(--color-neutral-400);
+  background: var(--color-neutral-0) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%238a93a8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right var(--spacing-md) center;
+  font: inherit; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-900); text-align: left; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.buy-pick__btn > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.buy-pick__btn:hover { border-color: var(--color-neutral-500); }
+.buy-pick__btn:focus-visible, .buy-pick__btn[aria-expanded="true"] { outline: none; border-color: var(--color-brand-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary) 15%, transparent); }
+.buy-pick__menu { position: absolute; z-index: 20; top: calc(100% + var(--spacing-xs)); left: 0; right: 0; display: flex; flex-direction: column; gap: var(--spacing-2);
+  padding: calc(var(--spacing-xs) + var(--spacing-2)); border-radius: var(--radius-md-lg); border: var(--border-width-1) solid var(--color-neutral-400); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); }
+.buy-pick__menu[hidden] { display: none; }
+/* The cards fade in (animation keeps a transform), so each one is its own layer: lift the card holding the open menu above the Data region card */
+.buy-card:has(.buy-pick__menu:not([hidden])) { position: relative; z-index: 20; }
+.buy-pick__group { padding: calc(var(--spacing-sm) - var(--spacing-1)) var(--spacing-sm); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-500); }
+.buy-pick__item { display: flex; align-items: center; gap: calc(var(--spacing-sm) + var(--spacing-2)); padding: calc(var(--spacing-sm) - var(--spacing-1)) var(--spacing-md); border-radius: var(--radius-md); cursor: pointer;
+  font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-900); }
+.buy-pick__item:hover { background: var(--color-neutral-50); }
+.buy-pick__item.is-on { background: var(--color-neutral-100); font-weight: var(--font-weight-medium); }
+.buy-pick__item .check { flex: none; }
+.buy-pick__item .check input { position: absolute; opacity: 0; pointer-events: none; }
+.buy-pick__item .check__box { width: var(--spacing-lg); height: var(--spacing-lg); margin-top: 0; }
+.buy-pick__name { flex: 1; min-width: 0; }
+.buy-pick__item small { flex: none; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+.buy-pick__item.is-off { cursor: default; color: var(--color-neutral-500); }
+.buy-pick__item.is-off:hover { background: none; }
+.buy-pick__item.is-off .check__box { background: var(--color-neutral-100); border-color: var(--color-neutral-300); }
 .buy-add__msg { min-height: var(--line-height-text-sm); margin-top: var(--spacing-sm); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-badge-green-text); }
 .buy-empty { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs); margin-top: var(--spacing-md); padding: var(--spacing-3xl); border-radius: var(--radius-2xl); border: var(--border-width-1) dashed var(--color-neutral-300); text-align: center; color: var(--color-neutral-500); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
 .buy-empty svg { margin-bottom: var(--spacing-sm); color: var(--color-neutral-400); }

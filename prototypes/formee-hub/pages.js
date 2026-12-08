@@ -870,7 +870,7 @@
     const annualRow = { label: `Annual billing, ${PRICING.annualDiscount}% off`, values: Object.fromEntries(PRICING.tiers.map(t => [t.id, t.contact_sales ? 'By arrangement' : true])) };
     const CMP_GROUPS = [
       ['Trial and billing', [cmpRow('Free trial'), cmpRow('30-day money-back guarantee'), annualRow, cmpRow('Industry bundles at 25% off')]],
-      ['Account and data', [cmpRow('One Formee account for every tool'), cmpRow('Choice of Azure data region')]],
+      ['Account and data', [cmpRow('One Formee account for every tool'), cmpRow('Hosted on Microsoft Azure')]],
       ['Usage and support', [cmpRow('Credits and usage'), cmpRow('Features included'), cmpRow('Support')]]
     ];
     const cmpCell = v => v === true ? `<span class="cmp2-yes" aria-label="Included">${S.I('check', 18)}</span>` : v === false ? '<span class="cmp2-no">-</span>' : /^To be set/.test(v) ? '<span class="cmp2-tbd">To be set</span>' : `<b>${v}</b>`;
@@ -902,7 +902,7 @@
         <div class="plan-foot r up">
           <div class="plan-foot__inc">
             <h3>Every plan includes</h3>
-            <ul>${[`${PRICING.trialDays}-day free trial on most tools`, `${PRICING.moneyBackDays}-day money-back guarantee`, `Save ${PRICING.annualDiscount}% with annual billing`, 'One account for every tool', 'Choice of Azure data region'].map(t => `<li>${S.I('check', 16)}${t}</li>`).join('')}</ul>
+            <ul>${[`${PRICING.trialDays}-day free trial on most tools`, `${PRICING.moneyBackDays}-day money-back guarantee`, `Save ${PRICING.annualDiscount}% with annual billing`, 'One account for every tool', 'Hosted on Microsoft Azure'].map(t => `<li>${S.I('check', 16)}${t}</li>`).join('')}</ul>
           </div>
           <div class="plan-foot__ent">
             <div><h3>Enterprise</h3><p>Custom terms, billing and onboarding for larger organisations.</p></div>
@@ -934,7 +934,7 @@
           <article class="pay-card r up" style="--rd:.06s"><span class="pay-card__icon">${S.I('receipt', 20)}</span><h3>Tax and currency</h3><p>Prices are in US dollars. Tax, GST or VAT is calculated from your billing address and shown before you submit payment. One invoice for your whole stack.</p></article>
           <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('rotate-ccw', 20)}</span><h3>Free trial and refunds</h3><p>Most tools start with a free trial (14 days, Plotara 30): add a card to start, nothing is charged until the trial ends. ${PRICING.moneyBackDays}-day money-back guarantee on your first payment.</p></article>
           <article class="pay-card r up"><span class="pay-card__icon">${S.I('lock', 20)}</span><h3>Secure payments</h3><p>Payments are handled by Stripe. Formee never sees or stores your card details. Hosted on Microsoft Azure.</p></article>
-          <article class="pay-card r up" style="--rd:.06s"><span class="pay-card__icon">${S.I('map-pin', 20)}</span><h3>Choose your data region</h3><p>Pick the Azure region your data is kept in when you check out:</p><ul class="pay-list">${PRICING.regions.map(r => `<li>${r.name}</li>`).join('')}</ul></article>
+          <article class="pay-card r up" style="--rd:.06s"><span class="pay-card__icon">${S.I('map-pin', 20)}</span><h3>Where your data is kept</h3><p>Formee tools are hosted on Microsoft Azure. If your organisation needs its data kept in a particular country, talk to the Formee team before you buy.</p></article>
           <article class="pay-card r up" style="--rd:.12s"><span class="pay-card__icon">${S.I('coins', 20)}</span><h3>Credits and usage</h3><p>What a credit or usage unit covers is set per tool. Amounts per plan are still to be set by Formee.</p></article>
         </div>
       </div>
@@ -1226,7 +1226,8 @@
         ann.hidden = noAnnual; bill.hidden = false;
         dispatchEvent(new Event('resize')); // re-measure the sliding indicator
       }
-      const own = b && b.products.find(p => p.page && p.page.plans && p.page.plans.saveLabel);
+      // Own wording only when no shared-tier tool sits beside it (12/08: Sales and Marketing = BlueGen 20% + Pulse 15% -> Save 20%)
+      const own = b && !apHasTiers(b) && b.products.find(p => p.page && p.page.plans && p.page.plans.saveLabel);
       if (pill) pill.textContent = own ? own.page.plans.saveLabel : 'Save 20%';
       const u = new URL(location.href); if (v) u.searchParams.set('industry', v); else u.searchParams.delete('industry'); history.replaceState(null, '', u);
     };

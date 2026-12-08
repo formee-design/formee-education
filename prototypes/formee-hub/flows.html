@@ -69,7 +69,7 @@
       ['Cart and checkout', [
         ['Empty cart', '', 'cart.html', { cart: { items: [], region: '' } }],
         ['Cart, logged out', 'Tool, bundle and own-plan tool; per-line plan and Monthly / Yearly with savings', 'cart.html', { user: null, cart: MIXED, order: null }],
-        ['Cart, no data region yet', 'Continue to checkout is off until a region is chosen', 'cart.html', { user: null, cart: { ...MIXED, region: '' }, order: null }],
+        ['Cart, region picked for you', 'First purchase: the data region is picked from the location and can be changed', 'cart.html', { user: null, cart: { ...MIXED, region: '' }, order: null }],
         ['Cart with Lumina only', 'Paid today, no region card', 'cart.html', { user: null, cart: LUMINA, order: null }],
         ['Log in modal', 'Continue to checkout when logged out', 'cart.html?auth=login', { user: null, cart: MIXED, order: null }],
         ['Create account modal', '"Create an account" in the modal', 'cart.html?auth=signup', { user: null, cart: MIXED, order: null }],
@@ -78,7 +78,7 @@
         ['Payment, logged in', 'Account, order and Check out (goes to Stripe Checkout in production)', 'cart.html?step=payment', { user: USER, cart: MIXED, order: null }],
         ['Confirmation, free trials', 'Per-tool trial end dates', 'cart.html?step=done', { user: USER, cart: MIXED }],
         ['Confirmation, paid today', 'Lumina for Kids', 'cart.html?step=done', { user: USER, cart: LUMINA }],
-        ['Second purchase: a tool you already have', 'Warning on the line, checkout off; region fixed to the account', 'cart.html', { user: USER, order: ORDER, state: null, cart: { items: [{ id: 'hr-module', plan: 'standard', period: 'month' }, { id: 'bluegen', plan: 'standard', period: 'month' }], region: '' } }]
+        ['Second purchase: a tool you already have', 'Warning on the line, checkout off; the account region is used, so no region card', 'cart.html', { user: USER, order: ORDER, state: null, cart: { items: [{ id: 'hr-module', plan: 'standard', period: 'month' }, { id: 'bluegen', plan: 'standard', period: 'month' }], region: '' } }]
       ], 'Stripe Checkout itself (card, Apple Pay, tax) is Stripe\'s hosted page and is not drawn here.'],
       ['Log in and sign up', [
         ['Log in', '', 'login.html', { user: null }],

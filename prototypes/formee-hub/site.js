@@ -299,7 +299,7 @@ window.FSite = (() => {
       <h3>${t.name}</h3>
       <p class="plan__lead">Custom terms for larger organisations.</p>
       <div class="plan__price"><b>Custom</b><small>talk to the Formee team</small></div>
-      <ul class="plan__list plan__list--check"><li>Every tool, bundles by arrangement</li><li>Choice of Azure data region</li><li>Trial by arrangement</li></ul>
+      <ul class="plan__list plan__list--check"><li>Every tool, bundles by arrangement</li><li>Hosted on Microsoft Azure</li><li>Trial by arrangement</li></ul>
       <a class="btn btn--md btn--outline" href="${URL_.contact()}"><span>Talk to Our Team</span></a>
     </article>` : `
     <article class="plan${t.id === recommended ? ' plan--rec' : ''} r up" style="--rd:${i * .06}s">

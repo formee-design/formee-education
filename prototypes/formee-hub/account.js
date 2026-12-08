@@ -35,8 +35,16 @@ window.FAccount = (() => {
   const BUNDLES = PRICING.bundles.map(bd => ({ bd, b: BUSINESSES.find(x => x.id === bd.industry), tools: bd.tools.map(s => TOOLS.find(t => t.p.slug === s)).filter(Boolean) })).filter(x => x.b && x.tools.length);
   const TIERS = PRICING.tiers.filter(t => !t.contact_sales);
   const REGIONS = ['Southeast Asia (Singapore)', 'Australia East (Sydney)', 'West Europe (Netherlands)', 'East US (Virginia)'];
+  // First purchase (12/08): the region is picked for the customer from the browser time zone (stand-in for the server's
+  // IP country) and can be changed; after that the account's region is fixed and the card is hidden. Assumes all four
+  // Azure regions are offered (to confirm with the CEO).
+  const guessRegion = () => { let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* no Intl */ }
+    return /^(Australia|Pacific)\//.test(tz) ? REGIONS[1] : /^(Europe|Africa)\//.test(tz) ? REGIONS[2] : /^America\//.test(tz) ? REGIONS[3] : /^Asia\//.test(tz) ? REGIONS[0] : REGIONS[1]; };
   // Lumina keeps children's data in the family's own country (Lumina Pitch Deck: "Data stays in-country"), so it needs no region choice
   const NO_REGION = ['lumina-for-kids'];
+  // Data region choice hidden (12/08, user): every tool would have to run in all four Azure regions, which is not realistic
+  // for 30 to 50 tools. Set true to bring back the region card, the summary row and the region rules above.
+  const REGION_ON = false;
 
   const tierOf = k => TIERS.find(t => t.id === k) || TIERS[1];
   const tier = () => tierOf(cart.tier); // kept for the account page sample and old carts
@@ -70,7 +78,7 @@ window.FAccount = (() => {
     const month = sum(l => l.period === 'month'), year = sum(l => l.period === 'year');
     const today = sum(l => !l.trial);
     const bundleSave = +ls.filter(l => l.kind === 'bundle').reduce((n, l) => n + (l.full - l.price), 0).toFixed(2);
-    return { ls, month, year, today, bundleSave, needsRegion: ls.some(l => l.region), trials: [...new Set(ls.filter(l => l.trial).map(l => l.trial))].sort((a, b) => a - b) };
+    return { ls, month, year, today, bundleSave, needsRegion: REGION_ON && ls.some(l => l.region), trials: [...new Set(ls.filter(l => l.trial).map(l => l.trial))].sort((a, b) => a - b) };
   };
   const usd = n => { n = +(+n).toFixed(2); return '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }); };
   // "$79/month and $129/year" for whatever periods are in the cart
@@ -267,13 +275,25 @@ window.FAccount = (() => {
     </dialog>`;
 
   /* ---------- Cart ---------- */
-  const optionHTML = () => `
-    <option value="" selected disabled>Choose a tool or bundle</option>
-    <optgroup label="Bundles (save ${PRICING.bundleDiscount}%)">${BUNDLES.map(x => `<option value="${x.bd.id}">${x.bd.name}: ${x.tools.map(t => t.p.short || t.p.name).join(', ')}</option>`).join('')}</optgroup>
-    ${BUSINESSES.map(b => { const ts = TOOLS.concat(OWN).filter(t => t.b === b); return ts.length ? `<optgroup label="${b.name}">${ts.map(t => `<option value="${t.p.slug}">${t.p.name}</option>`).join('')}</optgroup>` : ''; }).join('')}`;
+  // Add picker (12/08, Figma 223:45542 "Sort menu (Tool)"): a checkbox menu grouped by industry (bundle first), so several tools
+  // can be added at once. Team-priced tools and Pulse are listed for the full picture but cannot be ticked; lines already in
+  // the cart show "In cart".
+  const pickName = x => x.kind === 'bundle' ? `${x.bd.name} (save ${PRICING.bundleDiscount}%): ${x.tools.map(t => t.p.short || t.p.name).join(', ')}` : x.p.name;
+  const pickGroups = () => S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).map(b => ({ b, items: [
+    ...BUNDLES.filter(x => x.b === b).map(x => ({ kind: 'bundle', id: x.bd.id, ...x })),
+    ...b.products.filter(p => !p.status).map(p => ({ kind: 'tool', id: p.slug, p,
+      off: p.external ? `On the ${p.name} site` : TOOLS.concat(OWN).some(x => x.p === p) ? '' : 'Talk to Our Team' }))
+  ] })).filter(g => g.items.length);
+  const pickMenuHTML = picked => { const own = ownedIds(); return pickGroups().map(g => `
+    <div class="buy-pick__group" role="presentation">${g.b.name}</div>
+    ${g.items.map(x => { const inCart = cart.items.some(i => i.id === x.id), inBd = x.kind === 'tool' && BUNDLES.find(bu => cart.items.some(i => i.id === bu.bd.id) && bu.tools.some(t => t.p === x.p)),
+        has = x.kind === 'bundle' ? x.tools.every(t => own.has(t.p.slug)) : own.has(x.id),
+        off = x.off || (has ? 'Already purchased' : inCart ? 'In cart' : inBd ? `In ${inBd.bd.name}` : ''), on = !off && picked.includes(x.id);
+      return `<label class="buy-pick__item${on ? ' is-on' : ''}${off ? ' is-off' : ''}"><span class="check"><input type="checkbox" value="${x.id}"${on ? ' checked' : ''}${off ? ' disabled' : ''}><span class="check__box">${I('check', 12)}</span></span><span class="buy-pick__name">${pickName(x)}</span>${off ? `<small>${off}</small>` : ''}</label>`; }).join('')}`).join(''); };
   const cartPage = () => {
     const step = q.get('step');
     if (acctRegion() && cart.region !== acctRegion()) { cart.region = acctRegion(); save('formeeCart', cart); } // one region per account
+    else if (REGION_ON && !acctRegion() && !cart.region) { cart.region = guessRegion(); save('formeeCart', cart); } // first purchase: picked for them
     if (step === 'done') {
       // The order is placed, so the cart empties here (flow audit 12/07). The lines are kept for this tab so a reload still shows them.
       if (cart.items.length) { try { sessionStorage.setItem('formeeDone', JSON.stringify(cart.items)); } catch (e) { /* storage unavailable */ } }
@@ -295,19 +315,19 @@ window.FAccount = (() => {
             <section class="buy-card fade-in">
               <div class="buy-card__head"><h2>Tools and bundles</h2><span class="buy-card__meta" id="cartCount"></span></div>
               <div class="buy-add">
-                <div class="field"><label for="addSel" class="sr-only">Add a tool or bundle</label><select id="addSel">${optionHTML()}</select></div>
+                <div class="field buy-pick" id="addPick"><button class="buy-pick__btn" type="button" id="addSel" aria-haspopup="listbox" aria-expanded="false"><span>Choose a tool or bundle</span></button><div class="buy-pick__menu" role="listbox" aria-multiselectable="true" aria-label="Tools and bundles" hidden></div></div>
                 <button class="btn btn--md btn--outline" type="button" id="addBtn"><span>Add to cart</span></button>
               </div>
               <p class="buy-add__msg" id="addMsg" role="status"></p>
               <div id="cartList"></div>
               <!-- The list of team-priced tools was removed (12/07, user): the cart only talks about what is in it -->
             </section>
-            <section class="buy-card fade-in" id="regionCard">
+            <section class="buy-card fade-in" id="regionCard"${REGION_ON ? '' : ' hidden'}>
               <div class="buy-card__head"><h2>Data region</h2></div>
               ${acctRegion() ? `<p class="buy-region-fixed">${I('map-pin', 18)}<span>New tools use your account's region: <b>${acctRegion()}</b></span></p>
               <p class="buy-card__foot">Every tool on one account keeps its data in the same region. To move regions, <a href="${S.URL.contact()}">contact us</a>.</p>` : `
               <div class="field"><label for="regionSel">Where should your data be kept?</label><select id="regionSel"><option value=""${cart.region ? '' : ' selected'} disabled>Choose a region</option>${REGIONS.map(r => `<option${r === cart.region ? ' selected' : ''}>${r}</option>`).join('')}</select></div>
-              <p class="buy-card__foot">Hosted on Microsoft Azure. You can ask to move regions later. Lumina for Kids keeps children's data in your own country, so it needs no region.</p>`}
+              <p class="buy-card__foot">Picked from your location. Every Formee tool on your account keeps its data in this region on Microsoft Azure. Lumina for Kids keeps children's data in your own country, so it needs no region.</p>`}
             </section>
           </div>
           <aside class="buy__side">
@@ -423,7 +443,7 @@ window.FAccount = (() => {
     return `
     <section class="buy">
       <div class="container">
-        ${stepsHTML(2)}
+        ${/* No step bar on Confirmation (12/08, user): the order is done and the cart is emptied, so there is nothing to step back to */ ''}
         <div class="buy-card buy-done fade-in">
           <span class="buy-done__icon">${I('check', 30)}</span>
           <h1>You're all set${u && u.name ? `, ${u.name.split(' ')[0]}` : ''}.</h1>
@@ -804,17 +824,30 @@ window.FAccount = (() => {
         $('#cartList').innerHTML = listHTML();
         $('#summary').innerHTML = summaryHTML();
         const tt = totals(), n = tt.ls.length; $('#cartCount').textContent = n ? `${n} item${n > 1 ? 's' : ''}` : '';
-        $('#regionCard').hidden = !tt.needsRegion; // only Lumina in the cart: no region to choose
+        $('#regionCard').hidden = !tt.needsRegion || !!acctRegion(); // only Lumina in the cart, or the account already has its region (12/08): no card
         // Checkout (2026-12-07, BUY_ON): Continue to checkout goes to payment, or opens the Log in modal first when logged out.
         // With BUY_ON false it is the 12/02 inactive "Checkout coming soon" button.
         if ($('#toCheckout')) $('#toCheckout').addEventListener('click', () => { if (user()) location.href = 'cart.html?step=payment'; else openAuth('login'); });
       };
       const msg = t => { $('#addMsg').textContent = t; clearTimeout(msg.t); msg.t = setTimeout(() => { $('#addMsg').textContent = ''; }, 3500); };
+      let picked = [];
+      const pick = $('#addPick'), pickBtn = $('#addSel'), pickMenu = $('.buy-pick__menu', pick);
+      const pickLabel = () => { const names = picked.map(id => { const x = findItem(id); return x.kind === 'bundle' ? x.bd.name : x.p.name; });
+        pickBtn.classList.toggle('has-value', !!names.length); pickBtn.firstElementChild.textContent = names.length ? names.join(', ') : 'Choose a tool or bundle'; };
+      const pickOpen = open => { pickMenu.hidden = !open; pickBtn.setAttribute('aria-expanded', open); if (open) pickMenu.innerHTML = pickMenuHTML(picked); };
+      pickBtn.addEventListener('click', () => pickOpen(pickMenu.hidden));
+      pickMenu.addEventListener('change', e => { const c = e.target; picked = c.checked ? picked.concat(c.value) : picked.filter(v => v !== c.value);
+        c.closest('.buy-pick__item').classList.toggle('is-on', c.checked); pickLabel(); });
+      document.addEventListener('click', e => { if (!pick.contains(e.target)) pickOpen(false); });
+      pick.addEventListener('keydown', e => { if (e.key === 'Escape') { pickOpen(false); pickBtn.focus(); } });
       $('#addBtn').addEventListener('click', () => {
-        const v = $('#addSel').value; if (!v) return msg('Choose a tool or bundle first.');
-        const it = findItem(v), first = plansFor(v)[it && it.kind === 'own' ? 0 : 1];
-        const r = addItem(v, first && first.key, first && first.month == null ? 'year' : 'month'); msg(r === 'inBundle' ? 'That tool is already in a bundle in your cart.' : `${findItem(v).kind === 'bundle' ? findItem(v).bd.name : findItem(v).p.name} added.`);
-        $('#addSel').selectedIndex = 0; paint();
+        if (!picked.length) return msg('Choose a tool or bundle first.');
+        const done = [], skipped = [];
+        picked.forEach(v => { const it = findItem(v), first = plansFor(v)[it && it.kind === 'own' ? 0 : 1], name = it.kind === 'bundle' ? it.bd.name : it.p.name;
+          (addItem(v, first && first.key, first && first.month == null ? 'year' : 'month') === 'inBundle' ? skipped : done).push(name); });
+        const list = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0];
+        msg([done.length ? `${list(done)} added.` : '', skipped.length ? `${list(skipped)} ${skipped.length > 1 ? 'are' : 'is'} already in a bundle in your cart.` : ''].filter(Boolean).join(' '));
+        picked = []; pickLabel(); pickOpen(false); paint();
       });
       $('#cartList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; cart.items = cart.items.filter(i => i.id !== b.dataset.rm); save('formeeCart', cart); paint(); });
       // Each line has its own plan and billing (2026-12-07)

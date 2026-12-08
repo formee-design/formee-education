@@ -4747,6 +4747,8 @@ window.FD = (() => {
             ]
           ],
           "plans": {
+            "toggle": true,
+            "saveLabel": "2 months free",
             "trialDays": 30,
             "buy": { "trialDays": 30, "source": "Plotara code config/plans.yaml (LOCKED prices, USD): every plan has a 30-day trial", "items": [
               { "key": "owners", "name": "Owners and buyers", "month": 15, "year": 150 },
@@ -4755,15 +4757,15 @@ window.FD = (() => {
               { "key": "trades-priority", "name": "Trades Priority", "year": 1000 }
             ] },
             "sub": "Home owners and buyers subscribe. Agents and trades pay for their own seats.",
-            "foot": "Prices in US dollars before tax, shown in local currency at checkout.",
+            "foot": "Prices in US dollars before tax, shown in local currency at checkout. Annual billing is two months free.",
             "items": [
               {
                 "name": "Owners and buyers",
                 "buy": "owners",
                 "lead": "For buyers, owners and investors.",
-                "price": "$15",
-                "unit": "/month",
-                "note": "Or $150 a year.",
+                "m": 15,
+                "a": 13,
+                "note": "Billed $150 a year on Annual.",
                 "rec": true,
                 "checks": [
                   "Property files for every home you track",
@@ -4775,9 +4777,10 @@ window.FD = (() => {
                 "name": "Agent Professional",
                 "buy": "agent-pro",
                 "lead": "For agents working with Plotara buyers.",
-                "price": "$149",
+                "m": 149,
+                "a": 124,
                 "unit": "/month per seat",
-                "note": "Or $1,490 a year. Agency seat prices on request.",
+                "note": "Billed $1,490 a year on Annual.",
                 "cta": "contact",
                 "checks": [
                   "Buyer leads from Plotara",
@@ -5160,7 +5163,7 @@ window.FD = (() => {
                 "buy": "grassroots",
                 "lead": "For a small community club.",
                 "m": 29,
-                "a": 24.17,
+                "a": 24,
                 "checks": [
                   "Athlete records and availability",
                   "Session plans",
@@ -5172,7 +5175,7 @@ window.FD = (() => {
                 "buy": "club",
                 "lead": "For clubs with several teams.",
                 "m": 79,
-                "a": 65.83,
+                "a": 66,
                 "rec": true,
                 "checks": [
                   "Everything in Grassroots",
@@ -5185,7 +5188,7 @@ window.FD = (() => {
                 "buy": "pro",
                 "lead": "For academies and pathway programmes.",
                 "m": 199,
-                "a": 165.83,
+                "a": 166,
                 "checks": [
                   "Everything in Club",
                   "Video review",
@@ -5196,7 +5199,7 @@ window.FD = (() => {
                 "name": "Elite / League",
                 "lead": "For leagues and elite programmes.",
                 "m": 999,
-                "a": 832.5,
+                "a": 833,
                 "cta": "contact",
                 "checks": [
                   "Everything in Pro",
@@ -5984,7 +5987,7 @@ window.FD = (() => {
     "confirmed": "2026-12-07, CEO email",
     "software": { "tools": ["watchdog", "bluegen", "lms", "sms", "hr-module", "course-design", "grading", "crew-os"], "plans": [["Basic", 29], ["Standard", 79], ["Premium", 199]], "annualDiscount": 20, "bundleDiscount": 25 },
     "crm": { "tools": ["BuildPulse", "CarePulse", "EduPulse CRM", "EstatePulse", "HospitalityPulse", "RetailPulse", "KinderPulse CRM"], "plans": [["Starter", 49], ["Growth", 99], ["Scale", 199], ["Enterprise", "contact"]], "annualDiscount": 20, "bundleDiscount": 25 },
-    "solopilot": { "tools": ["SoloPilot"], "plans": [["Starter", 97], ["Pro", 297]] }
+    "solopilot": { "tools": ["SoloPilot"], "plans": [["Starter", 97], ["Pro", 297]], "annualDiscount": 20 }
   },
   "bundles": [
     {
@@ -6085,7 +6088,7 @@ window.FD = (() => {
       }
     },
     {
-      "label": "Choice of Azure data region",
+      "label": "Hosted on Microsoft Azure",
       "values": {
         "basic": true,
         "standard": true,
@@ -6157,7 +6160,7 @@ window.FD = (() => {
     ['Can I get a refund?', 'Yes, within 30 days of your first payment. Contact us and we will refund the card you paid with.'],
     ['Where are my invoices?', 'They are listed in Billing in your account and emailed to you.'],
     ['How is tax handled?', 'Stripe calculates tax, GST or VAT from your billing address and shows it before you pay. Prices on this page exclude tax.'],
-    ['Where is my data kept?', 'You choose your Microsoft Azure data region at checkout, and your data stays in that region.'],
+    ['Where is my data kept?', 'On Microsoft Azure. If your organisation needs its data kept in a particular country, talk to the Formee team.'],
     ['Which payment methods can I use?', 'Cards, Apple Pay and Google Pay through Stripe. Formee never stores card details.'],
     ['How are robot and on-site services priced?', 'With the Formee team, for your site.']
   ];
