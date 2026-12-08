@@ -1,5 +1,5 @@
 /* Prototype index — shared by the product index pages (index.html = AI Social Media, prototypes/hr-tool/index.html =
-   HR Tool). Change the look here once and both pages follow. */
+   HR Tool, prototypes/formee-com/, prototypes/scei-website/). Change the look here once and every page follows. */
 *{box-sizing:border-box;}
 body{
   margin:0; font-family:var(--font-family-text, -apple-system, sans-serif);
@@ -87,13 +87,16 @@ html{scroll-behavior:smooth;}
 .group, .section-label{scroll-margin-top:36px;}
 @media (max-width:1180px){ .side-nav{display:none;} }
 
-/* Product switch — AI Social Media | HR Tool. Two pages, one look: each product keeps its own index
-   (this root page / prototypes/hr-tool/index.html), so each team only edits its own file. */
-.product-switch{display:flex; gap:0; padding:4px; margin:0 0 8px; background:var(--color-neutral-100); border-radius:12px;}
-.product-switch a{flex:1 0 0; justify-content:center; padding:6px 8px; border-radius:8px; font-size:12.5px; font-weight:600; color:var(--color-neutral-500); white-space:nowrap;}
-.product-switch a:hover{background:transparent; color:var(--color-neutral-900);}
-.product-switch a.is-current{background:var(--color-neutral-0); color:var(--color-neutral-900); box-shadow:var(--shadow-cell-action);}
-.product-switch--top{display:none; max-width:320px; margin-bottom:24px;} /* shown above the title when the side nav is hidden */
-@media (max-width:1180px){ .product-switch--top{display:flex;} }
+/* Products — a card per product at the top of every product index (root = AI Social Media, prototypes/hr-tool,
+   prototypes/formee-com, prototypes/scei-website). Each product keeps its own index page, so each team only edits
+   its own file; the card row is the shared frame (12/08). */
+.products{margin:0 0 var(--spacing-3xl);}
+.products__label{margin:0 0 var(--spacing-md); font-size:var(--font-size-text-xs); line-height:var(--line-height-text-xs); font-weight:var(--font-weight-bold); letter-spacing:.06em; text-transform:uppercase; color:var(--color-neutral-500);}
+.products__grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:var(--spacing-md);}
+a.product-card{display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:var(--spacing-xs); padding:var(--spacing-lg); border-radius:var(--radius-xl); background:var(--color-neutral-0); box-shadow:inset 0 0 0 1px var(--color-neutral-200); transition:box-shadow .15s ease;}
+a.product-card:hover{background:var(--color-neutral-0); box-shadow:inset 0 0 0 1px var(--color-neutral-400), var(--shadow-cell-action);}
+.product-card b{font-size:var(--font-size-text-md); line-height:var(--line-height-text-md); font-weight:var(--font-weight-semibold); color:var(--color-neutral-900);}
+.product-card span{font-size:var(--font-size-text-xs); line-height:var(--line-height-text-xs); font-weight:var(--font-weight-regular); color:var(--color-neutral-500);}
+a.product-card.is-current{background:var(--color-brand-primary-light); box-shadow:inset 0 0 0 1.5px var(--color-brand-primary);}
 /* a section that has nothing in it yet */
 .empty-note{margin:0; padding:20px 16px; font-size:13px; color:var(--color-neutral-500); background:var(--color-neutral-0); border:1px dashed var(--color-neutral-300); border-radius:12px;}
