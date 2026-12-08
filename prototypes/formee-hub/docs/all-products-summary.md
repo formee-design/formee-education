@@ -1,4 +1,4 @@
-# Formee hub 전체 제품 정리 (2026-11-28, 12-04 보강, 12-05 새 제품 추가, 12-08 산업 배치, 12-08 CRM 폴더 반영)
+# Formee hub 전체 제품 정리 (최종 업데이트 2026-12-09)
 
 대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서 (11/28). Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
 
@@ -21,7 +21,7 @@
   - 이전 `Others_261204` CRM 폴더 8개의 파일은 전부 새 폴더(주로 `Archive/`)에 그대로 있음(md5 일치, docx 15개는 텍스트 동일, 풀린 코드는 zip과 동일)
   - BuildPulse, CarePulse, HospitalityPulse, RetailPulse, 어린이집(KinderPulse)은 **코드를 새로 짬**. EstatePulse는 1.0 확장(v2), EduPulse는 코드 변경 없음
   - 근거 문서(Concept, Architecture, Benchmark, Deck)가 거의 모든 폴더에 생겨 4장 34번 질문은 대부분 해결
-  - **어린이집 제품 이름이 "CarePulse"로 바뀌어 의료 CarePulse와 이름이 같아짐**(2-23)
+  - 어린이집 제품은 대표님 폴더·코드에서 "CarePulse"로 이름이 바뀌어 의료 CarePulse와 같아졌으나, **12/09 결정으로 문서·허브 표기는 KinderPulse로 둠**(2-23)
 - **새 섹션 5개 추가:** 2-29 Logistics CRM, 2-30 Kinetic Recreation Cloud(Recreation), 2-31 MarketPulse(Sales & Marketing), 2-32 Well-being & Fitness CRM(폴더 이름 "Harbour Fitness"는 데모 고객 이름), 2-33 Defence CRM
 - **가격:** 12개 중 11개 폴더에 가격 정보가 생김(대부분 제안가, 단위가 제각각). 12/07 출시 임시가 US$49/99/199와 대부분 다름 → 3-4 표, 4장 48번
 - **MarketPulse는 우리 Pulse와 이름·SNS 콘텐츠 기능이 정면으로 겹쳐 공개 보류 권장**(2-31, 3-2)
@@ -63,12 +63,12 @@
 | 17 | Marking & Grading Tool (LMS Build 안) | Education · `grading` | 루브릭 기준별로 AI가 점수와 피드백 초안을 쓰고 채점자가 수락·수정·거절, 코디네이터가 공개하는 채점 보조 기능 | 고등교육기관의 채점자, 과목 코디네이터, 학생 | 코드 일부 동작 (LMS 안에서만, 채점 흐름 실코드 + 테스트, AI는 가짜 모델로만 테스트, 실제 제출물 UAT 0) | 단독 제품처럼 보이지만 LMS 없이 안 돎. 검증 안 된 속도·일관성 문구 |
 | 18 | Pulse (AI Social Media, 우리 제품) | Sales and Marketing · `pulse` (외부 링크) | 브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼 | 브랜드, 마케팅 담당자, 여러 브랜드 운영 팀 | 실제 운영 중 (자체 사이트에서 결제·로그인) | 허브 공통 플랜과 같은 이름, 다른 가격 (연간 15% vs 20%) |
 | 19 | BuildPulse (12/08 `Construction (BuildPulse)`, 이전 CRM_BuildPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 호주·말레이시아 빌더용 건설 CRM + 공사 관리(프로젝트, 견적, 현장, 안전, 품질, 장비), AI 에이전트 16개를 하나씩 켜는 구조. 12/08에 코드를 새로 짬(B0~B5.1) | 주거·상업 빌더, 전문 시공업체 (호주, 말레이시아) | 코드 일부 동작 (12/08: 테스트 172, React 웹 앱, Foundry·메일·WhatsApp·Xero 실제 어댑터 코드 있으나 기본 가짜, 배포·고객 0). 가격 제안 있음 A$299/749/1,690 | 목업·웹 앱·가격표까지 있어 완성품처럼 보이지만 실연결 0. Concept는 2027~2028 로드맵인데 코드는 전부 완료라고 함. 문서 가격이 출시 임시가의 약 4배. "~Pulse" 이름 겹침 |
-| 20 | CarePulse · 의료 (12/08 `Healthcare (CarePulse)`, 이전 CRM_CarePulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Health) · **새로 추가 필요** | 병원·GP·치과·allied health용 진료·수납 CRM(접수, 청구, 진료 기록, 케어 코디네이션, 분석), 기능 184개, AI 에이전트 5개 + 규칙 대체. 12/05에 새로 짬(CarePulse HC), **요양 빠짐** | 병원, GP·클리닉, 치과, allied health (호주 + HIPAA·GDPR 팩) | 코드 일부 동작 (12/08: 테스트 318 계산 일치, 웹 앱 + 화면 캡처 13장, AI·메시지·청구 전부 샌드박스, DB 기본 SQLite, 배포 0). 가격: 11/28 문서 사이트당 A$299/699만 | 같은 이름으로 대상·시장·가격이 다른 두 빌드. 어린이집 제품도 "CarePulse"로 바뀌어 이름 충돌(25행) |
+| 20 | CarePulse · 의료 (12/08 `Healthcare (CarePulse)`, 이전 CRM_CarePulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Health) · **새로 추가 필요** | 병원·GP·치과·allied health용 진료·수납 CRM(접수, 청구, 진료 기록, 케어 코디네이션, 분석), 기능 184개, AI 에이전트 5개 + 규칙 대체. 12/05에 새로 짬(CarePulse HC), **요양 빠짐** | 병원, GP·클리닉, 치과, allied health (호주 + HIPAA·GDPR 팩) | 코드 일부 동작 (12/08: 테스트 318 계산 일치, 웹 앱 + 화면 캡처 13장, AI·메시지·청구 전부 샌드박스, DB 기본 SQLite, 배포 0). 가격: 11/28 문서 사이트당 A$299/699만 | 같은 이름으로 대상·시장·가격이 다른 두 빌드. 어린이집 제품의 폴더·코드 이름도 "CarePulse"(문서 표기는 12/09부터 KinderPulse, 25행) |
 | 21 | EduPulse CRM (12/08 `Education (EduPulse)`, 이전 CRM_EduPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Education) · **새로 추가 필요** | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM. 12/08 코드 변경 없음, 관리자 매뉴얼·가격 벤치마크 추가 | 칼리지·대학 입학·마케팅팀, 상담사 (+ 학생·유학원 포털). 파일럿 SCEI | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, 배포 0). 가격 제안 있음: 학생당 월 A$0.75~1.00 | 허브 SMS와 업무 중복, "Pulse" 이름 충돌, 팀 공지 메일 "BUILT, Ready for Azure"와 실제 상태 차이 |
 | 22 | EstatePulse (12/08 `Real Estate (EstatePulse)`, 이전 CRM_EstatePulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Real Estate) · **새로 추가 필요** | 호주 중개사무소용 AI CRM. 12/08 v2: 1.0(기능 176)을 확장해 227개, AI 에이전트 5개, 기능마다 AI/자동화 전환, 웹·모바일 앱 | 호주 부동산 중개사무소(주거, 임대 관리, 상업, 분양) | 코드 일부 동작 (12/08: 테스트 백엔드 170·웹 15·모바일 10 일치, WhatsApp·Twilio·Graph 실제 어댑터 코드 있으나 기본 standin, 출시 전 계약 13개 필요, 배포 0). 가격: 1.0 문서 사용자당 A$99/249/399 | 가장 완성도 높아 보이지만 포털·전화·신분 확인·신탁 감사 계약 0. 신탁·AML 법적 위험. 이름·소셜 기능이 Pulse와 겹침 |
 | 23 | HospitalityPulse (12/08 `Hospitality (HospitalityPulse)`, 이전 두 폴더는 동일 사본) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 숙박·관광 CRM. 12/08 v1.4.0: 새로 짠 코드로 호텔 운영 화면(예약, 객실, 요금, 야간 감사) + 투숙객 포털 + 예약 위젯, 기능 스위치 227개 | 호텔·리조트, 레스토랑, 이벤트 장소, 투어 운영자 (데모 말레이시아) | 코드 일부 동작 (12/08: 테스트 백엔드 106·프론트 27 일치, 화면 캡처 56장, Mews·Rezdy·Stripe 어댑터 실연결 시험 0, OTA·PMS 계약 0, 배포 0). 가격 문서는 전부 TBC | v1.2(UI 없음)와 v1.4.0 두 코드 공존. 핵심 OTA 연동 없음, 가격 미정 |
 | 24 | RetailPulse (12/08 `Retail (RetailPulse_`, 이전 CRM_RetailPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 12/08 2.0: 매장 POS·클라이언텔링 중심 리테일 CRM(고객 360, 재고·주문·반품, 로열티, 캠페인, 상담), 기능 스위치 120개, 세 번째 코드베이스 | 매장 + 온라인 몰 운영 소매점 (데모·파일럿 말레이시아) | 코드 일부 동작 (12/08: 테스트 190 직접 셈·문서 주장 없음, 웹 화면, 운영·보안·파일럿 문서, 파일럿 매장은 가상, AI 기본 꺼짐, 메시지 기록만). 가격 없음 | 코드가 세 번 바뀌며 범위 축소(183 → 120). 로고(분홍·보라)와 목업 로고(파랑) 다름. 가격 없음 |
-| 25 | KinderPulse CRM → 12/05부터 "CarePulse"(어린이집) (12/08 `Childcare (CarePulse)`, 이전 CRM_kinderpulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Childcare) · **새로 추가 필요** | 호주 어린이집 CRM(문의·대기자·입학, 출석·비율·수면 체크, CCS 수납, 부모 소통, 근무표). 12/05 KinderPulse v1.1 기반으로 "CarePulse" 이름으로 새로 짬, 기능 95개 | 호주 어린이집 원장·교사·부모 (말레이시아·싱가포르 준비) | 코드 일부 동작 (12/08: CarePulse 테스트 54 일치, 웹 화면 10개, 규정 값 "unverified", AI 오프라인, 배포 0. KinderPulse v1.0·v1.1 테스트 139·154 일치, 의존성 v1.0에서 해결. 12/05 "kp.js 누락"은 기록 오류). 가격: 센터당 A$149/299/499(11/27), 아동당 A$2.00~2.50(12/06) | **Healthcare CarePulse(20행)와 이름이 같은 다른 제품.** 아동 안전·CCS 규정 값 미검증 |
+| 25 | KinderPulse CRM (12/08 `Childcare (CarePulse)`, 이전 CRM_kinderpulse. 12/05 빌드의 폴더·코드 이름은 "CarePulse"지만 12/09 결정으로 표기는 KinderPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Childcare) · **새로 추가 필요** | 호주 어린이집 CRM(문의·대기자·입학, 출석·비율·수면 체크, CCS 수납, 부모 소통, 근무표). 12/05 KinderPulse v1.1 기반으로 "CarePulse" 이름으로 새로 짬, 기능 95개 | 호주 어린이집 원장·교사·부모 (말레이시아·싱가포르 준비) | 코드 일부 동작 (12/08: CarePulse 테스트 54 일치, 웹 화면 10개, 규정 값 "unverified", AI 오프라인, 배포 0. KinderPulse v1.0·v1.1 테스트 139·154 일치, 의존성 v1.0에서 해결. 12/05 "kp.js 누락"은 기록 오류). 가격: 센터당 A$149/299/499(11/27), 아동당 A$2.00~2.50(12/06) | 폴더·코드 이름이 Healthcare CarePulse(20행)와 같은 다른 제품(문서 표기는 KinderPulse로 구분). 아동 안전·CCS 규정 값 미검증 |
 | 26 | ClinicOS (ClinicOS) | Health · **새로 추가 필요** (slug 제안 clinicos) | 전화·WhatsApp·이메일·SMS를 24시간 받고 환자와 시간을 맞춰 바로 예약하는 클리닉용 AI 접수 + 진료 관리 시스템 | 의사 2~15명 GP·가정의학 클리닉, 다지점 의료 그룹, 전문의·allied health | 코드 일부 동작 (테스트 133, 개수 정확. AI 모델 호출 0, 규칙 파서·영어만, 실시간 음성·UI·PMS 연동·배포 0) | 의료 AI 접수를 완성 제품처럼 보이게 할 위험 + 규정 목록·자기 채점 과장, Reception 24:7과 정체 중복 |
 | 27 | Iceman (Iceman) | Security (12/08 결정, 새 산업 안 만듦. Aegis와 "work-zone safety"로 구분) · **새로 추가 필요** (`iceman`) | 도로공사·건설 현장에서 신호수(STOP/SLOW), 콘 설치, 자재 운반, 결빙 제거, 현장 차량 운전 5가지 역할을 바꿔 가며 하는 휴머노이드 + 클라우드 관제 플랫폼 (스키장 정설 플러그인은 장기) | 도로·건설 공사 회사 (파일럿 후보: 말레이시아 대형 건설사 6곳, 접촉 근거 없음) | 코드 일부 동작 (테스트 Python 239 + 콘솔 14, 전체 개수 주장 없음. 로봇·센서·안전 펌웨어·배포 0, 전부 시뮬레이션. 풀린 폴더는 중간본, 최신은 phase-10-sim.zip) | 생명 안전 핵심 기능인데 실제 하드웨어·안전 평가 0, 교통 통제원 자격 OPEN. "Iceman" 마블 이름, Aegis와 같은 구조라 혼동 |
 | 28 | Picker (Picker) | Sales and Marketing (12/08 임시, 새 산업 안 만듦. 소비자 앱이라 외부 링크형 검토) · **새로 추가 필요** | 타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인) | 가족 단위 소비자 + 도매업체 + Picker 운영 직원 (9개 시장) | 코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0) | 공급업체 0인데 "9개 시장 live" 설정. 주문 상한이 문서와 코드에서 4배 넘게 다름, 소비자 결제·미성년자·총액 표시 규정 미검토 |
@@ -4360,8 +4360,9 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 ### 2-23. KinderPulse CRM (CRM_kinderpulse)
 
 #### 12/08 업데이트 (Others_CRM_261208)
+- **12/09 결정(사용자): 이 제품은 문서·허브에서 "KinderPulse"로 표기.** 아래 "CarePulse(어린이집)"는 대표님 폴더·코드에 적힌 이름 그대로 적은 것
 - 새 폴더: `Others_CRM_261208/Childcare (CarePulse)/` (파일 50개). **폴더 이름이 "CarePulse"인 이유가 확인됨:** 최신 빌드가 KinderPulse를 바탕으로 **"CarePulse"라는 이름으로 다시 만든 어린이집 CRM**임(12/05, `CarePulse Build Summary.md`: "carried forward from KinderPulse v1.1"). 즉 폴더 이름 오기가 아니라 제품 이름이 바뀐 것
-- **같은 이름 "CarePulse"가 두 제품:** 2-18 CarePulse(병원·GP·치과, Healthcare 폴더)와 이 어린이집 CarePulse는 코드·문서가 전부 다른 별개 제품(두 `carepulse_complete.zip` md5 다름). 허브에 둘 다 올리면 이름이 충돌함
+- **같은 이름 "CarePulse"가 두 제품:** 2-18 CarePulse(병원·GP·치과, Healthcare 폴더)와 이 어린이집 CarePulse는 코드·문서가 전부 다른 별개 제품(두 `carepulse_complete.zip` md5 다름). 허브에 둘 다 올리면 이름이 충돌함. (12/09) 문서·허브 표기를 KinderPulse로 정해 표기상 충돌은 해소
 - **이전 폴더의 풀린 코드 182개 = 새 폴더 `Archive/code/kinderpulse_module_N.zip`** (`diff -rq` 차이 0)
 - **12/05에 못 본 KinderPulse 후속판이 있음:** `kinderpulse_complete_v1.0.zip`(테스트 139), `v1.1.zip`(테스트 154, Azure 배포 설정·스케줄러 추가), 설치 매뉴얼 v1.0·v1.1, `AZURE_DEPLOYMENT.md`. **v1.0부터 requirements에 OpenCV·NumPy·Pillow·ReportLab 등 추가** → 12/05에 지적한 "의존성 누락"은 module_N까지의 문제이고 v1.0에서 고쳐짐
 - **12/05 기록 정정:** "정적 화면 2개가 불러오는 `kp.js`가 없음"은 **틀린 기록.** 이전 폴더에도 `app/static/kp.js`(11/28, 2,357바이트)가 있었고 module_N·v1.0·v1.1 모두 있음
@@ -4598,7 +4599,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 - Childcare Support Robot과 같은 산업 페이지에 나란히 둘지, BlueGen·Crew OS 어린이집 내용과의 관계
 
 #### 가장 큰 리스크
-- (12/08) 어린이집 제품 이름이 "CarePulse"로 바뀌어 Healthcare CarePulse와 정면으로 겹침. 허브에 두 "CarePulse"가 다른 산업 페이지에 뜨면 고객과 팀 모두 혼동. 또 아동 안전·비율·CCS 규정 값이 "unverified" 상태라 규정 준수처럼 소개하면 위험
+- (12/08) 어린이집 제품의 폴더·코드 이름이 "CarePulse"로 바뀌어 Healthcare CarePulse와 겹침. (12/09 결정으로 문서·허브 표기는 KinderPulse. 대표님 쪽 파일 이름이 그대로면 팀 안에서 계속 혼동될 수 있음) 또 아동 안전·비율·CCS 규정 값이 "unverified" 상태라 규정 준수처럼 소개하면 위험
 - (12/05 기록) 아동 개인정보와 얼굴을 다루는 제품인데, 잠금 기능 이름이 "Privacy Act, Spam Act, onshore data"를 약속하고 거버넌스 화면은 저장 위치를 "australiaeast"로 하드코딩해 보여 줌. 실제로는 배포·국내 저장소가 없고, 원본 아동 사진은 로컬 디스크에 암호화 없이 저장되며, 얼굴 흐림은 가짜 검출기로만 테스트됨. 이 문구를 그대로 사이트에 쓰면 아동 개인정보 관련 과장·허위 표시가 되고, 여기에 우리 Pulse와의 이름·기능 중복까지 겹침.
 
 ### 2-24. ClinicOS (ClinicOS)
@@ -6366,10 +6367,10 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 
 | 산업 | AI CRM 에디션 / 교차 노출 | 메모 |
 |---|---|---|
-| Sales and Marketing | **AI CRM 에디션 12개**: BuildPulse, CarePulse(의료), EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse(12/05부터 어린이집 "CarePulse"), **Logistics CRM, Kinetic Recreation Cloud, MarketPulse, Well-being & Fitness CRM, Defence CRM** | 새 산업 없음(12/08 결정 유지). MarketPulse는 업종 없는 기본형이라 에디션 목록의 "General" 자리. **MarketPulse는 우리 Pulse와 이름·SNS 콘텐츠 기능이 겹쳐 Pulse 관계 확정 전 공개 보류 권장** |
+| Sales and Marketing | **AI CRM 에디션 12개**: BuildPulse, CarePulse(의료), EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse(폴더·코드 이름은 "CarePulse", 12/09 표기 결정), **Logistics CRM, Kinetic Recreation Cloud, MarketPulse, Well-being & Fitness CRM, Defence CRM** | 새 산업 없음(12/08 결정 유지). MarketPulse는 업종 없는 기본형이라 에디션 목록의 "General" 자리. **MarketPulse는 우리 Pulse와 이름·SNS 콘텐츠 기능이 겹쳐 Pulse 관계 확정 전 공개 보류 권장** |
 | Health | CarePulse(의료) 교차 노출 | 12/08 새 빌드는 요양이 빠지고 병원·GP·치과·allied health 중심 |
 | Education | EduPulse CRM 교차 노출 | 변동 없음 |
-| Childcare | KinderPulse / 어린이집 "CarePulse" 교차 노출 | **의료 CarePulse와 이름이 같은 다른 제품.** 둘 다 교차 노출하면 같은 이름이 Health와 Childcare에 동시에 뜸. 이름 정리 전 하나는 표시 이름을 바꿔야 함 |
+| Childcare | KinderPulse CRM 교차 노출 | 12/09 결정으로 표기는 KinderPulse(대표님 폴더·코드 이름은 "CarePulse"). 의료 CarePulse(Health)와 표기상 구분됨 |
 | Real Estate | EstatePulse 교차 노출 | 변동 없음 |
 | Sports | **Kinetic Recreation Cloud, Well-being & Fitness CRM 교차 노출 검토** | 둘 다 같은 "Recreational CRM"의 피트니스 영역을 다룸(코드는 따로). 둘 중 하나만 올리거나 하나로 합치는 결정 필요 |
 | Security | **Defence CRM 교차 노출 검토** | 방산 판매 자격·법률 검토 전에는 "Talk to our team" 문의형 권장 |
@@ -6415,12 +6416,12 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 12/08 추가 (Others_CRM_261208, CRM 12개)
 - **MarketPulse vs 우리 Pulse (가장 큼):** 이름("Pulse CRM family"), 분홍 "Pulse" 워드마크, 에이전트 7 Campaign Content Generator(FB·IG·TikTok·LinkedIn 게시물·릴스 대본·캡션), 콘텐츠 캘린더 + 승인 후 예약 게시. Pulse의 핵심과 같은 일. 차이는 MarketPulse가 CRM 중심이고 이미지·영상 생성 코드는 없음(2-31)
 - **MarketPulse vs BlueGen vs SoloPilot:** 리드 수집·점수·배정·승인 발송(BlueGen), 1인 사업자 콘텐츠·리드·예약·견적(SoloPilot)과 기능 묶음이 거의 같음. 대상 규모만 다름(SoloPilot 1인, MarketPulse 3~25명)
-- **CarePulse(의료) vs CarePulse(어린이집):** 이름이 같은 두 제품. 어린이집 제품이 12/05에 KinderPulse에서 이름이 바뀜(2-18, 2-23)
-- **Kinetic vs Well-being & Fitness CRM:** 둘 다 "Recreational CRM"의 웰빙·피트니스 모듈을 다루지만 코드·에이전트 수(15 vs 13)·자율 수준(L0~L4 vs L0~L3)·가격이 모두 다름(2-30, 2-32). Primeform(선수·클럽), Sportsman(구장 장비)과도 Sports 안에서 구분 필요
+- **CarePulse(의료) vs KinderPulse(어린이집):** 대표님 폴더·코드에서는 둘 다 "CarePulse"인 다른 제품. 12/09 결정으로 문서·허브 표기는 어린이집 = KinderPulse(2-18, 2-23)
+- **Kinetic vs Well-being & Fitness CRM:** 둘 다 "Recreational CRM"의 웰빙·피트니스 모듈을 다루지만 코드·에이전트 수(15 vs 13)·자율 수준(L0~L4 vs L0~L3)·가격이 모두 다름(2-30, 2-32). (12/09 추가 확인) Fitness Concept v2가 스스로를 "Unified, multi-tenant Recreational CRM"의 한 모듈로, 레크리에이션 모듈을 "Recreational module (sister)"로 부르고, Kinetic Concept는 "Module 1 Well-being & Fitness · Module 2 Recreation"를 함께 다룸. 즉 같은 제품 설계(코어 + 모듈 2개) 아래 Kinetic = 전체를 넓고 얕게, Fitness CRM = 모듈 1만 깊게 만든 **병렬 빌드**로 보임(둘 다 12/06 저녁 생성, Fitness가 Kinetic 코드를 가져다 쓴 흔적 없음). 한쪽이 다른 쪽의 업데이트판이라는 근거는 없음 Primeform(선수·클럽), Sportsman(구장 장비)과도 Sports 안에서 구분 필요
 - **Defence vs Aegis·BigBrother·Iceman:** 같은 Security 후보. Defence는 방산 업무 소프트웨어(수출 통제, 탄약, 정비), 나머지 셋은 하드웨어·카메라. 기능 겹침은 적고 고객층이 겹칠 수 있음
 - **Logistics vs Defence:** 같은 날(12/07) 같은 틀의 가격 문서(환율 USD 1 = RM 4.10, 사용자당 3단계 + 최소 10명 + 구축 US$30,000부터 + 격리 수준 유료). 통관·위험물과 수출 통제·탄약이 일부 겹침
 - **CRM 12개 공통 뼈대:** 기능 스위치(고객사·지점·역할·사용자), 자율 수준 + 승인 대기열, AI 예산 상한, AI 없이 규칙 기반 대체, 테넌트 격리(PostgreSQL RLS), 감사 기록. 표준 에이전트 이름(Lead Generation, Email, WhatsApp, Negotiation, Voice)이 BuildPulse·EstatePulse·KinderPulse·Logistics·Kinetic·MarketPulse·Fitness에 반복. 같은 지시문으로 업종만 바꿔 만든 시리즈로 보임
-- **코드베이스 교체:** BuildPulse, CarePulse(의료), HospitalityPulse(v1.3), RetailPulse(2.0, 세 번째), KinderPulse → 어린이집 CarePulse는 12/04 이후 코드를 새로 짬. EstatePulse만 1.0 확장, EduPulse는 코드 변경 없음
+- **코드베이스 교체:** BuildPulse, CarePulse(의료), HospitalityPulse(v1.3), RetailPulse(2.0, 세 번째), KinderPulse(12/05 빌드 이름 "CarePulse")는 12/04 이후 코드를 새로 짬. EstatePulse만 1.0 확장, EduPulse는 코드 변경 없음
 
 ### 3-3. data.js 수정 목록 (제안만, 아직 수정 안 함)
 
@@ -6479,7 +6480,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
   - `defence-crm` (Security 교차 노출 검토, 문의형): "A CRM for defence contractors with export control and need-to-know built in."
 - 기존 7개 에디션 설명 갱신
   - `carepulse`: 12/08 새 빌드는 요양이 없음 → "A CRM for hospitals, GP clinics, dental and allied health, from first enquiry to follow-up."
-  - `kinderpulse`: 어린이집 제품 이름이 "CarePulse"로 바뀜. 의료 CarePulse와 이름 정리 전까지 slug는 `kinderpulse` 유지 권장
+  - `kinderpulse`: 12/09 결정으로 표기·slug 모두 KinderPulse 유지(12/05 빌드의 폴더·코드 이름은 "CarePulse")
   - `retailpulse`: 2.0은 매장·POS 중심 → "A CRM for retailers with stores and an online shop, from the till to the inbox."
   - `hospitalitypulse`: v1.4.0은 호텔 운영 화면·투숙객 포털·예약 위젯까지 → "Bookings, guests, rooms and tours in one system, with a guest portal and booking widget."
 - **`PRICING.launchPricing.crm.tools`에 새 CRM 5개 추가 필요**(지금은 BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM 7개만): Logistics CRM, Kinetic Recreation Cloud, MarketPulse, Well-being & Fitness CRM, Defence CRM. 단 폴더 가격이 출시 임시가와 크게 달라(3-4) CEO 확인 후
@@ -6565,7 +6566,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 | EstatePulse (Real Estate) | 있음 (1.0 문서만) | Archive 1.0 Concept·Deck: Starter A$99 / Growth A$249 / Pro A$399 사용자당 월(illustrative). v2 문서·코드 없음 | 단위(사용자당)가 다름 |
 | HospitalityPulse (Hospitality) | 없음 | 12/06 Pricing and Subscription Benchmark는 틀만, 금액 전부 "[TBC - proposed for approval]", 단위는 숙소당 월 | 비교 불가 |
 | RetailPulse (Retail) | 없음 | 1.0·2.0 문서 모두 금액 없음, 2.0 Deck은 과금 단위(매장당·좌석당)를 질문으로 남김 | 비교 불가 |
-| KinderPulse / 어린이집 CarePulse (Childcare) | 있음 (두 벌) | 11/27 KinderPulse 문서: 센터당 월 A$149 / 299 / 499(illustrative). 12/06 Price Benchmark: 아동당 월 A$2.00~2.50(센터당 최저 약 A$79) | 단위가 다름, 센터당이면 높음 |
+| KinderPulse (Childcare, 빌드 이름 "CarePulse") | 있음 (두 벌) | 11/27 KinderPulse 문서: 센터당 월 A$149 / 299 / 499(illustrative). 12/06 Price Benchmark: 아동당 월 A$2.00~2.50(센터당 최저 약 A$79) | 단위가 다름, 센터당이면 높음 |
 | Logistics CRM | 있음 (문서 + **코드**) | 사용자당 월 US$95 / 150 / 220 + 현장 사용자 US$20, 회사당 플랫폼 US$300 / 750 / 1,500, **최소 10명**(최소 월 약 US$1,250), 구축 US$30,000~180,000 | 수십 배 차이 |
 | Kinetic Recreation Cloud | 있음 | 06 Price Benchmark 7장: 사이트당 월 약 US$149 / 349 / 699~(proposal) | 높음, 단위(사이트당) |
 | MarketPulse | 있음 (문서 + **코드**) | A$249 / 690 / 1,590 회사당 월(연간), Enterprise A$36,000/년~, 말레이시아 RM549 / 1,490 / 3,490, BuildPulse와 함께 15% 할인 | Starter는 Scale 근처, 나머지는 높음 |
@@ -6634,7 +6635,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 | EstatePulse | **v2 목업 8화면**(HTML 8 + PNG 8, 흰 배경 + 남색, Inter) + 웹·모바일 앱 코드 | `latest build/docs/latest/` |
 | HospitalityPulse | **실제 화면 캡처 56장**(직원 앱, 설정, 플랫폼, 투숙객 포털, 예약 위젯. 진남색 + 베이지, 세리프 제목) | `v1.4.0_Complete/docs/new_v1.4.0/screenshots/` |
 | RetailPulse | **로고 png·svg 6개**(분홍→보라, 1.0) + **2.0 목업 PNG 5장**(파랑) + Interface Design HTML·PDF. 로고와 목업 로고가 다름 | `Archive/logos/`, `Latest Build/docs/` |
-| KinderPulse / 어린이집 CarePulse | **목업 7장**(크림 + 파스텔, 해 로고 "CarePulse", 날짜 2025년 5월) + **KinderPulse 로고 시안 5장** | `Latest Build/Interface Design/`, `Latest Build/logos/` |
+| KinderPulse (빌드 이름 "CarePulse") | **목업 7장**(크림 + 파스텔, 해 로고 "CarePulse", 날짜 2025년 5월) + **KinderPulse 로고 시안 5장** | `Latest Build/Interface Design/`, `Latest Build/logos/` |
 | Logistics CRM | **목업·캡처 없음.** 앱 아이콘 SVG 1개(진남색 + 금색 L), 아키텍처 흐름도 4장 | `phase12.zip`, System Architecture docx |
 | Kinetic Recreation Cloud | **목업 PNG 21장**(직원 14 + 회원 모바일 7, 진남색 + 에메랄드) + Mockup Pack PDF | `docs/... UI Mockup Screens PNG.zip` |
 | MarketPulse | **목업 PNG 10장**(진보라 + 분홍 "Pulse", 콘텐츠 캘린더 포함) | `docs/MarketPulse_Client_Mockups.zip` |
@@ -6642,7 +6643,7 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 | Defence CRM | **실제 화면 캡처 영어 37 + 말레이어 36장**(1440×900, 진남색 + 노란 등급 띠) + 같은 화면 HTML. `logos/`는 빈 폴더 | `docs/Defence CRM v2 Interface Mockups.zip` |
 
 - 12/04 폴더에서 "없음"이던 BuildPulse, CarePulse, EstatePulse, HospitalityPulse가 12/08에는 모두 목업이나 실제 화면 캡처를 가짐
-- 툴 페이지 비주얼 참고로 가장 쓸 만한 것: 실제 코드 화면 캡처(HospitalityPulse 56장, Defence 73장, CarePulse 의료 13장, Fitness docx 안 캡처). 목업 중에는 AI 생성으로 보이는 것(CarePulse 의료 승인본, 어린이집 CarePulse)이 있어 "시안" 표기 필요
+- 툴 페이지 비주얼 참고로 가장 쓸 만한 것: 실제 코드 화면 캡처(HospitalityPulse 56장, Defence 73장, CarePulse 의료 13장, Fitness docx 안 캡처). 목업 중에는 AI 생성으로 보이는 것(CarePulse 의료 승인본, KinderPulse 목업)이 있어 "시안" 표기 필요
 - 로고: 최종안이 있는 제품 없음. RetailPulse·MarketPulse의 분홍·보라 계열은 우리 Pulse 색과 혼동될 수 있음
 - Figma 링크·영상: 12개 폴더 모두 없음
 
@@ -6709,13 +6710,13 @@ README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 
 
 ### 12/08 CRM 폴더 (Others_CRM_261208)
 48. **CRM 가격 통일:** 12개 CRM 폴더 가격(회사당·사용자당·사이트당·학생당·아동당, 대부분 출시 임시가보다 높음)과 12/07 출시 임시가 US$49 / 99 / 199 중 무엇을 툴 페이지에 쓸지. Logistics·Defence처럼 최소 10명 사용자당 가격은 문의형으로 둘지. `launchPricing.crm.tools`에 새 5개를 넣을지
-49. **CarePulse 이름 충돌:** 의료(Healthcare 폴더)와 어린이집(Childcare 폴더, 전 KinderPulse) 둘 다 "CarePulse". 어느 쪽 이름을 바꿀지. 의료 CarePulse에서 요양을 뺀 것이 의도인지, 11/28 빌드와 12/05 HC 빌드 중 기준
+49. **CarePulse 이름 충돌:** 의료(Healthcare 폴더)와 어린이집(Childcare 폴더) 빌드가 둘 다 "CarePulse". (12/09: 문서·허브에서는 어린이집을 KinderPulse로 표기하기로 함. 대표님께는 어린이집 빌드 이름을 KinderPulse로 되돌려도 되는지만 확인) 의료 CarePulse에서 요양을 뺀 것이 의도인지, 11/28 빌드와 12/05 HC 빌드 중 기준
 50. **MarketPulse와 Pulse:** MarketPulse가 우리 Pulse의 CRM판인지 별개인지. SNS 콘텐츠 생성·게시를 어느 제품이 맡을지. 정해지기 전 허브 공개 보류 동의
 51. **Kinetic과 Well-being & Fitness:** 같은 "Recreational CRM"의 피트니스 영역을 코드 두 벌로 만듦. 하나로 합칠지, 역할을 나눌지. "Harbour Fitness"는 데모 고객 이름이라 제품 이름이 필요
 52. **교차 노출:** Kinetic·Fitness → Sports, Defence → Security 교차 노출 여부
 53. **Defence 판매 자격:** 방산 소프트웨어 판매에 필요한 업체 보안 인가·국가 인증 계획, 탄약 모듈 공개 여부, 첫 시장(말레이시아로 보임)
 54. **Logistics 이름·시장:** "Logistics CRM" 일반 명칭 유지 여부, 말레이시아 먼저가 확정인지, uCustoms·MyInvois·운송사 연동 계획, Defence와 같은 시리즈인지
-55. **코드베이스 교체:** BuildPulse·CarePulse·HospitalityPulse·RetailPulse·어린이집 CarePulse가 12/04 이후 코드를 새로 짬. 허브 설명은 최신 빌드 기준으로 하면 되는지, 이전 빌드는 폐기인지
+55. **코드베이스 교체:** BuildPulse·CarePulse·HospitalityPulse·RetailPulse·KinderPulse(빌드 이름 "CarePulse")가 12/04 이후 코드를 새로 짬. 허브 설명은 최신 빌드 기준으로 하면 되는지, 이전 빌드는 폐기인지
 56. **출시 상태 표기:** 여러 문서가 "complete", "BUILT", "production ready"라고 쓰지만 실제 연결·배포·고객 0. 허브에서 "Available now" 대신 "Request a demo"·파일럿 모집으로 표기할지
 57. **공유 폴더 정리:** Defence 빈 `logos/`, 깨진 iMac 충돌 사본, Kinetic의 "Authorship Verdict"(내부 작성 경위 문서), 폴더마다 많은 "- Copy 1·2" 사본
 
