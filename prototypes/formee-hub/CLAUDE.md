@@ -622,3 +622,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-08 (Figma ZwCJ): Cart & Checkout 02 높이 1981 → 1707(지역 카드 숨긴 만큼, 장바구니 그리드 줄 높이 Hug). 02 → 05 화살표를 늘려 계속 이어지게 함.
 - 2026-12-08: 완료 화면(cart.html?step=done)에서 Cart · Payment · Confirmation 단계 표시 제거(주문 끝, 돌아갈 곳 없음). Cart·Payment에는 유지. 피그마 11도 동일.
 - 2026-12-08 (Figma ZwCJ): motion interaction spec(46:81503) 홈 화면에 How it works 섹션 추가(홈 1921과 동일). 주석 번호 08 How it works(새 카드, 초록) · 09 Pricing · 10 FAQ · 11 Page reveal and footer로 다시 매기고 박스·배지·연결선·카드 위치 재배치. 섹션 높이 10510 → 10836.
+- 2026-12-08: 홈 How it works · Pricing · FAQ 간격을 피그마(223:68958)처럼: How it works·Pricing 위아래 128, FAQ 위 128(전에는 위 160·아래 0이라 섹션끼리 붙어 보였음). 홈 Pricing의 "Pricing" eyebrow 숨김(피그마 Show eyebrow 꺼짐).

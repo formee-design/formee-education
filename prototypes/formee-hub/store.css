@@ -5746,6 +5746,10 @@ body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-
 
 /* Home: Get started in three steps (2026-12-04). Cards like the industry tool cards: drawing on top, number + dashed line, title, text, link. */
 .gs-sec { padding: var(--hub-section-space) 0 0; scroll-margin-top: var(--hub-nav-h); }
+/* Home How it works, Pricing, FAQ spacing like Figma (223:68958, 12/08): 128 top and bottom, FAQ 128 top */
+.gs-sec, .gs-sec + .pricing { padding: calc(var(--spacing-7xl) * 2) 0; }
+.gs-sec + .pricing + .faq { padding-top: calc(var(--spacing-7xl) * 2); }
+.gs-sec + .pricing .section-head > h2:first-child { margin-top: 0; } /* no eyebrow above it */
 .gs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-2xl); margin: var(--spacing-5xl) 0 0; padding: 0; list-style: none; }
 .gs-step { --c1: var(--color-badge-blue-bg); --c2: var(--color-badge-blue-text); display: flex; flex-direction: column; overflow: hidden; border: var(--border-width-1) solid var(--color-neutral-200); border-radius: var(--radius-3xl); background: var(--color-neutral-0); }
 .gs-art { position: relative; height: 220px; border-bottom: var(--border-width-1) solid var(--color-neutral-200);
