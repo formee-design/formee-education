@@ -18,21 +18,23 @@ for a, b in [('대표님이', 'Zubair가'), ('대표님과', 'Zubair와'), ('대
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
 sec = {n: sid for sid, n in ids}
 OVERVIEW = '1-전체-한눈에-보기'
-NEW = set(range(17, 29))
+NEW = set(range(17, 34))
 # (label, section number or None) · 'x' = shown here as a cross-listed AI CRM edition
 GROUPS = [
     ('HR', [('HR Module', 12), ('Crew OS', 13)]),
     ('Sales and Marketing', [('BlueGen', 4), ('Pulse', 16), ('Reception 24/7', 27), ('SoloPilot', 28), ('Picker', 26),
         ('#AI CRM 에디션', None),
-        ('BuildPulse', 17), ('CarePulse', 18), ('EduPulse CRM', 19), ('EstatePulse', 20),
-        ('HospitalityPulse', 21), ('RetailPulse', 22), ('KinderPulse CRM', 23)]),
-    ('Security', [('BigBrother', 1), ('Watchdog', 2), ('Aegis', 3), ('Iceman', 25)]),
+        ('BuildPulse', 17), ('CarePulse (의료)', 18), ('EduPulse CRM', 19), ('EstatePulse', 20),
+        ('HospitalityPulse', 21), ('RetailPulse', 22), ('KinderPulse / CarePulse (어린이집)', 23),
+        ('Logistics CRM', 29), ('Kinetic Recreation Cloud', 30), ('MarketPulse', 31),
+        ('Well-being &amp; Fitness CRM', 32), ('Defence CRM', 33)]),
+    ('Security', [('BigBrother', 1), ('Watchdog', 2), ('Aegis', 3), ('Iceman', 25), ('Defence CRM', '33x')]),
     ('Education', [('Learning Management System', 7), ('Student Management System', 8), ('Lumina for Kids', 6),
         ('Course Design', 14), ('Marking &amp; Grading Tool', 15), ('EduPulse CRM', '19x')]),
-    ('Health', [('AI Human Rights Stack', None), ('ClinicOS', 24), ('CarePulse', '18x')]),
-    ('Childcare', [('Childcare Humanoid Robotics', 5), ('KinderPulse CRM', '23x')]),
+    ('Health', [('AI Human Rights Stack', None), ('ClinicOS', 24), ('CarePulse (의료)', '18x')]),
+    ('Childcare', [('Childcare Humanoid Robotics', 5), ('KinderPulse / CarePulse (어린이집)', '23x')]),
     ('Real Estate', [('Plotara', 11), ('EstatePulse', '20x')]),
-    ('Sports', [('Primeform', 9), ('Sportsman', 10)]),
+    ('Sports', [('Primeform', 9), ('Sportsman', 10), ('Kinetic Recreation Cloud', '30x'), ('Well-being &amp; Fitness CRM', '32x')]),
 ]
 out = ['<div class="pn"><div class="pt">제품 한눈에 보기</div>']
 for g, items in GROUPS:
@@ -46,7 +48,7 @@ for g, items in GROUPS:
         tag = '<span class="xl">AI CRM</span>' if cross else ('<span class="nw">new</span>' if num in NEW else '')
         out.append('<a class="pi%s" href="#%s">%s%s</a>' % (' xc' if cross else '', href, name, tag))
     out.append('</div>')
-out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. "AI CRM" 표시는 Sales and Marketing 소속, 업종 페이지에도 보여줄 에디션</div>')
+out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. AI CRM 에디션 12개는 Sales and Marketing 소속. "AI CRM" 표시는 업종 페이지에도 보여줄 에디션(Sports, Security는 교차 노출 검토)</div>')
 out.append('<div class="pt pt2">문서 목차</div></div>')
 panel = ''.join(out)
 body = re.sub(r'<div class="pn">.*?<div class="pt pt2">문서 목차</div></div>', '', body, flags=re.S)
