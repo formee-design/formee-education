@@ -18,23 +18,23 @@ for a, b in [('대표님이', 'Zubair가'), ('대표님과', 'Zubair와'), ('대
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
 sec = {n: sid for sid, n in ids}
 OVERVIEW = '1-전체-한눈에-보기'
-NEW = set(range(17, 34))
+NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
 # (label, section number or None) · 'x' = shown here as a cross-listed AI CRM edition
 GROUPS = [
-    ('HR', [('HR Module', 12), ('Crew OS', 13)]),
-    ('Sales and Marketing', [('BlueGen', 4), ('Pulse', 16), ('Reception 24/7', 27), ('SoloPilot', 28), ('Picker', 26),
+    ('HR', [('HR Module', 15), ('Crew OS', 10)]),
+    ('Sales and Marketing', [('BlueGen', 4), ('Pulse', 27), ('Reception 24/7', 28), ('SoloPilot', 31), ('Picker', 24),
         ('#AI CRM 에디션', None),
-        ('BuildPulse', 17), ('CarePulse', 18), ('EduPulse CRM', 19), ('EstatePulse', 20),
-        ('HospitalityPulse', 21), ('RetailPulse', 22), ('KinderPulse CRM', 23),
-        ('Logistics CRM', 29), ('Kinetic Recreation Cloud', 30), ('MarketPulse', 31),
-        ('Well-being &amp; Fitness CRM', 32), ('Defence CRM', 33)]),
-    ('Security', [('BigBrother', 1), ('Watchdog', 2), ('Aegis', 3), ('Iceman', 25), ('Defence CRM', '33x')]),
-    ('Education', [('Learning Management System', 7), ('Student Management System', 8), ('Lumina for Kids', 6),
-        ('Course Design', 14), ('Marking &amp; Grading Tool', 15), ('EduPulse CRM', '19x')]),
-    ('Health', [('AI Human Rights Stack', None), ('ClinicOS', 24), ('CarePulse', '18x')]),
-    ('Childcare', [('Childcare Humanoid Robotics', 5), ('KinderPulse CRM', '23x')]),
-    ('Real Estate', [('Plotara', 11), ('EstatePulse', '20x')]),
-    ('Sports', [('Primeform', 9), ('Sportsman', 10), ('Kinetic Recreation Cloud', '30x'), ('Well-being &amp; Fitness CRM', '32x')]),
+        ('BuildPulse', 5), ('CarePulse', 6), ('EduPulse CRM', 12), ('EstatePulse', 13),
+        ('HospitalityPulse', 14), ('RetailPulse', 29), ('KinderPulse CRM', 17),
+        ('Logistics CRM', 20), ('Kinetic Recreation Cloud', 18), ('MarketPulse', 22),
+        ('Well-being &amp; Fitness CRM', 34), ('Defence CRM', 11)]),
+    ('Security', [('BigBrother', 3), ('Watchdog', 33), ('Aegis', 2), ('Iceman', 16), ('Defence CRM', '11x')]),
+    ('Education', [('Learning Management System', 19), ('Student Management System', 30), ('Lumina for Kids', 21),
+        ('Course Design', 9), ('Marking &amp; Grading Tool', 23), ('EduPulse CRM', '12x')]),
+    ('Health', [('AI Human Rights Stack', 1), ('ClinicOS', 8), ('CarePulse', '6x')]),
+    ('Childcare', [('Childcare Humanoid Robotics', 7), ('KinderPulse CRM', '17x')]),
+    ('Real Estate', [('Plotara', 25), ('EstatePulse', '13x')]),
+    ('Sports', [('Primeform', 26), ('Sportsman', 32), ('Kinetic Recreation Cloud', '18x'), ('Well-being &amp; Fitness CRM', '34x')]),
 ]
 # total = unique products: skip section headers ('#...') and cross-listed editions ('Nx')
 TOTAL = sum(1 for _, items in GROUPS for nm, n in items if not nm.startswith('#') and not isinstance(n, str))
@@ -77,7 +77,7 @@ body = re.sub(r'<h4 id="[^"]*">읽은 파일</h4>(.*?)(?=<h[2-4][ >])',
 
 # 7) product section layout (12/09 trial: 2-12 only). Summary card on top (from the chapter 1 table row), then the h4 blocks
 #    grouped into cards. The md stays as is; only the HTML is rearranged. Add section numbers to LAYOUT to roll it out.
-LAYOUT = {'2-%d' % i for i in range(1, 34)}   # batches 1~5 (2-1~2-33)
+LAYOUT = {'2-%d' % i for i in range(1, 35)}   # batches 1~5 (2-1~2-33)
 GORDER = [('understand', '제품 이해'), ('price', '가격'), ('facts', '사실 확인'), ('extra', '추가 메모'), ('site', '사이트 반영'), ('decide', '결정 필요')]
 GROUPS7 = [
     ('understand', '제품 이해', ['무엇인지', '누구를 위한 것인지', '핵심 특징', '주요 기능']),
@@ -102,44 +102,126 @@ _txt = lambda x: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x)).strip()
 # "화면" chip (12/09): can you see something? Taken only from each section's own text ("디자인 시각 자료", code state).
 # kind: live / shot (captures of the built screens) / both (screen code + mockups) / code (screen code, no images) / mock / none / unk
 SCREEN = {
-    '2-1': ('shot', '대시보드 React 코드 + 스크린샷 13장(존재만 확인)'),
-    '2-2': ('code', '바닐라 JS 대시보드(frontend/index.html)'),
-    '2-3': ('code', 'Next.js 관제 콘솔(console/, TS 약 2,400줄)'),
+    '2-1': ('code', '대시보드 화면 템플릿(Jinja2 HTML)만, 화면 캡처·목업 없음'),
+    '2-3': ('shot', '대시보드 React 코드 + 스크린샷 13장(존재만 확인)'),
+    '2-33': ('code', '바닐라 JS 대시보드(frontend/index.html)'),
+    '2-2': ('code', 'Next.js 관제 콘솔(console/, TS 약 2,400줄)'),
     '2-4': ('code', 'CLI + 읽기 전용 웹 대시보드(표준 라이브러리 http.server)'),
-    '2-5': ('code', 'v0.4 교실 표시 화면(웹 브라우저용 카드)'),
-    '2-6': ('shot', 'React + TS PWA, 스크린샷(phase5-ask-lumi.png 등)'),
-    '2-7': ('code', 'Next.js 스태프 /lms 화면, Part 6 학생 포털'),
-    '2-8': ('code', 'Next.js 포털 2개(교직원/학생), 목록·필터 위주로 얇음'),
-    '2-9': ('code', 'Next.js 15 웹 + Expo 모바일 앱 shell'),
-    '2-10': ('unk', 'README에 개발용 대시보드("Run simulated session") 언급만. 화면 코드 확인 안 됨'),
-    '2-11': ('both', 'Next.js 14 웹(데모 데이터) + 홈 목업'),
-    '2-12': ('code', 'Next.js 포털 + 우리 팀 FME_HR-Tool 디자인(Figma, HTML 프로토타입)'),
-    '2-13': ('mock', '제안서 UI 목업 25개, 코드에는 화면 없음(읽기 전용 JSON, CLI)'),
-    '2-14': ('code', '단일 HTML React 프로토타입(브라우저에서 바로 열림)'),
-    '2-15': ('code', 'LMS 안 채점 큐·학생 성적 화면(Next.js)'),
-    '2-16': ('live', '실제 운영 중인 서비스 화면(ai.formeeholdings.com)'),
-    '2-17': ('both', '목업 PNG 8장 + React 웹 앱(B5.1)'),
-    '2-18': ('shot', '실제 웹 앱 화면 캡처 13장 + 목업 6화면 × 4벌'),
-    '2-19': ('shot', '앱 스크린샷 8장 + React 화면 코드'),
-    '2-20': ('both', 'v2 목업 8화면(HTML·PNG) + 웹·모바일 코드'),
-    '2-21': ('shot', '실제 웹 앱 화면 캡처 56장(v1.4.0)'),
-    '2-22': ('both', '2.0 목업 PNG 5장 + 웹 화면 코드(HTML·JS)'),
-    '2-23': ('both', '목업 7장 + 어린이집 CarePulse 웹 화면 10개(HTML)'),
-    '2-24': ('none', 'UI 없음(FastAPI 문서와 터미널 시뮬레이터), 로고 시안만'),
-    '2-25': ('code', 'Next.js 관제 콘솔(console/, 10화면)'),
-    '2-26': ('code', 'Next.js 웹 8화면 + Expo 모바일 8화면'),
-    '2-27': ('both', '바닐라 JS 웹 앱 + Concept 와이어프레임 5장'),
-    '2-28': ('none', '웹 화면 없음(Slack 승인 카드, Remotion 영상 템플릿 코드)'),
-    '2-29': ('code', '웹 앱 HTML·JS(직원·포털·기사 앱), 캡처 없음'),
-    '2-30': ('both', '목업 PNG 21장 + Jinja2 화면 템플릿 19개'),
-    '2-31': ('both', '목업 PNG 10장 + 작은 웹 클라이언트(약 415줄)'),
-    '2-32': ('shot', '만든 화면 캡처(Concept v2 안 28장, 매뉴얼 안 46장) + 화면 템플릿 44개'),
-    '2-33': ('shot', '실제 UI 캡처 영어 37 + 말레이어 36장 + React UI'),
+    '2-7': ('code', 'v0.4 교실 표시 화면(웹 브라우저용 카드)'),
+    '2-21': ('shot', 'React + TS PWA, 스크린샷(phase5-ask-lumi.png 등)'),
+    '2-19': ('code', 'Next.js 스태프 /lms 화면, Part 6 학생 포털'),
+    '2-30': ('code', 'Next.js 포털 2개(교직원/학생), 목록·필터 위주로 얇음'),
+    '2-26': ('code', 'Next.js 15 웹 + Expo 모바일 앱 shell'),
+    '2-32': ('unk', 'README에 개발용 대시보드("Run simulated session") 언급만. 화면 코드 확인 안 됨'),
+    '2-25': ('both', 'Next.js 14 웹(데모 데이터) + 홈 목업'),
+    '2-15': ('code', 'Next.js 포털 + 우리 팀 FME_HR-Tool 디자인(Figma, HTML 프로토타입)'),
+    '2-10': ('mock', '제안서 UI 목업 25개, 코드에는 화면 없음(읽기 전용 JSON, CLI)'),
+    '2-9': ('code', '단일 HTML React 프로토타입(브라우저에서 바로 열림)'),
+    '2-23': ('code', 'LMS 안 채점 큐·학생 성적 화면(Next.js)'),
+    '2-27': ('live', '실제 운영 중인 서비스 화면(ai.formeeholdings.com)'),
+    '2-5': ('both', '목업 PNG 8장 + React 웹 앱(B5.1)'),
+    '2-6': ('shot', '실제 웹 앱 화면 캡처 13장 + 목업 6화면 × 4벌'),
+    '2-12': ('shot', '앱 스크린샷 8장 + React 화면 코드'),
+    '2-13': ('both', 'v2 목업 8화면(HTML·PNG) + 웹·모바일 코드'),
+    '2-14': ('shot', '실제 웹 앱 화면 캡처 56장(v1.4.0)'),
+    '2-29': ('both', '2.0 목업 PNG 5장 + 웹 화면 코드(HTML·JS)'),
+    '2-17': ('both', '목업 7장 + 어린이집 CarePulse 웹 화면 10개(HTML)'),
+    '2-8': ('none', 'UI 없음(FastAPI 문서와 터미널 시뮬레이터), 로고 시안만'),
+    '2-16': ('code', 'Next.js 관제 콘솔(console/, 10화면)'),
+    '2-24': ('code', 'Next.js 웹 8화면 + Expo 모바일 8화면'),
+    '2-28': ('both', '바닐라 JS 웹 앱 + Concept 와이어프레임 5장'),
+    '2-31': ('none', '웹 화면 없음(Slack 승인 카드, Remotion 영상 템플릿 코드)'),
+    '2-20': ('code', '웹 앱 HTML·JS(직원·포털·기사 앱), 캡처 없음'),
+    '2-18': ('both', '목업 PNG 21장 + Jinja2 화면 템플릿 19개'),
+    '2-22': ('both', '목업 PNG 10장 + 작은 웹 클라이언트(약 415줄)'),
+    '2-34': ('shot', '만든 화면 캡처(Concept v2 안 28장, 매뉴얼 안 46장) + 화면 템플릿 44개'),
+    '2-11': ('shot', '실제 UI 캡처 영어 37 + 말레이어 36장 + React UI'),
 }
 # "화면 자료" strip (12/09): about 5 representative screens per product for look & feel, logos where there is no screen.
 # Files are resized copies in docs/img/<2-N>/ (originals stay in the CEO folder, read only). (file, caption)
 GALLERY = {
-    '2-12': ('HR_Module_Concept_Document_v1.docx 그림 (Yejin의 FME_HR-Tool HTML 프로토타입 화면, 샘플 데이터)', [
+    '2-1': ('Aged Care Build 문서 안 그림 (화면 캡처·목업 없음, 도식만)', [
+        ('1.jpg', '6개 층 (Owner and Investor Booklet)'),
+        ('2.jpg', '시스템 구조 (Architecture Specification)'),
+    ]),
+    '2-5': ('Construction (BuildPulse)/latest build/Interface Design (목업 PNG 8장 중 5장)', [
+        ('1.jpg', 'Dashboard (01)'), ('2.jpg', 'Projects (02)'), ('3.jpg', 'Field work (04)'),
+        ('4.jpg', 'Procurement (05)'), ('5.jpg', 'AI agents (08)'),
+    ]),
+    '2-6': ('Healthcare (CarePulse)/carepulse_complete.zip › screenshots (실제 웹 앱 캡처 13장 중 5장, 데모 데이터)', [
+        ('1.jpg', 'Dashboard'), ('2.jpg', 'Patient 360'), ('3.jpg', 'Schedule'),
+        ('4.jpg', 'Intake'), ('5.jpg', 'AI agents'),
+    ]),
+    '2-12': ('Education (EduPulse)/EduPulse_CRM_Phase0-4_with_frontend.zip › frontend/screenshots (앱 캡처)', [
+        ('1.jpg', 'Home (01)'), ('2.jpg', 'Pipeline (05)'), ('3.jpg', 'Inbox, 승인 대기 (06)'),
+        ('4.jpg', '학생 레코드 (08)'), ('5.jpg', 'Agents (16)'),
+    ]),
+    '2-13': ('Real Estate (EstatePulse)/latest build/docs/latest (v2 목업 8장 중 5장)', [
+        ('1.jpg', 'Today'), ('2.jpg', 'Lead board'), ('3.jpg', 'Inbox'),
+        ('4.jpg', 'Call console'), ('5.jpg', 'Agents'),
+    ]),
+    '2-14': ('Hospitality (HospitalityPulse)/HospitalityPulse_v1.4.0_Complete.zip › docs/new_v1.4.0/screenshots (실제 웹 앱 캡처 56장 중 5장)', [
+        ('1.jpg', 'Home (02)'), ('2.jpg', 'Approvals (03)'), ('3.jpg', 'Reservations (05)'),
+        ('4.jpg', 'Rooms, housekeeping (10)'), ('5.jpg', 'Dining floor (23)'),
+    ]),
+    '2-17': ('Childcare (CarePulse)/Latest Build/Interface Design (목업 7장 중 5장, 화면 안 이름은 CarePulse)', [
+        ('1.jpg', 'Director dashboard (01)'), ('2.jpg', 'Enquiry pipeline, agents (02)'), ('3.jpg', 'Educator 모바일 앱 (03)'),
+        ('4.jpg', 'Billing (05)'), ('5.jpg', '부모 메시지 모바일 (07)'),
+    ]),
+    '2-29': ('Retail (RetailPulse)/Latest Build/docs (2.0 Interface Mockup 5장)', [
+        ('1.jpg', 'Mockup screen 1'), ('2.jpg', 'Mockup screen 2'), ('3.jpg', 'Mockup screen 3'),
+        ('4.jpg', 'Mockup screen 4'), ('5.jpg', 'Mockup screen 5'),
+    ]),
+    '2-3': ('BigBrother_Full_Build_v1.0.zip › docs/screenshots (웹 대시보드 v1.1 캡처, 데모 데이터)', [
+        ('1.jpg', 'Overview (01)'),
+        ('2.jpg', 'Incidents 목록 (02)'),
+        ('3.jpg', 'Incident 상세 P1 (03)'),
+        ('4.jpg', 'Analytics (05)'),
+        ('5.jpg', 'Coverage map (07)'),
+    ]),
+    '2-33': ('watchdog/frontend/logo.svg (화면 캡처 없음, 로고만)', [
+        ('logo.svg', 'Watchdog 로고', 'logo'),
+    ]),
+    '2-21': ('Kids Build/Code/lumina-phase8.zip › web/docs/screenshots (앱 캡처)', [
+        ('1.jpg', '홈 · Sprouts 연령대, 태블릿 (phase2)'),
+        ('2.jpg', 'Learn · Navigators 연령대, 태블릿 (phase2)'),
+        ('3.jpg', 'Ask Lumi AI 질문 (phase5)'),
+        ('4.jpg', 'Family dashboard (phase3)'),
+        ('5.jpg', '책 읽기 화면, 태블릿 (phase6)'),
+    ]),
+    '2-32': ('Sportsman/Docs 문서 안 그림 (화면 캡처·목업 없음, 로고와 컨셉 도식만)', [
+        ('logo.jpg', 'Stakeholder Deck에 쓰인 로고 (Logos 폴더 16안 중 확정 표시 없음)', 'logo'),
+        ('2.jpg', 'Six-zone field map (Concept Document)'),
+        ('3.jpg', '30 skill modules (Concept Document)'),
+        ('4.jpg', 'Medical escalation workflow (Stakeholder Deck)'),
+        ('5.jpg', 'Sportsman system architecture (Concept Document)'),
+    ]),
+    '2-25': ('Property Build 폴더 PDF (홈 목업 1장 + Stakeholder Presentation Deck 슬라이드, 웹 앱 캡처는 없음)', [
+        ('1.jpg', '홈페이지 목업 (Plotara_Homepage_Mockup.pdf)'),
+        ('2.jpg', '덱 표지 (슬라이드 1)'),
+        ('3.jpg', '플랫폼 기능 한 장 (슬라이드 2)'),
+        ('4.jpg', '구매자 여정 (슬라이드 3)'),
+        ('5.jpg', '구독 플랜 (슬라이드 5)'),
+    ]),
+    '2-10': ('CrewOS_Proposal.pdf 14장 Core Interface Mockups (제안서 목업, 코드에는 화면 없음)', [
+        ('1.jpg', 'Create Agent wizard (14.1)'),
+        ('2.jpg', 'Role assignment, org chart (14.2)'),
+        ('3.jpg', 'Industry configuration (14.3)'),
+        ('4.jpg', 'Agent training (14.4)'),
+        ('5.jpg', 'Workforce operations dashboard (14.5)'),
+    ]),
+    '2-9': ('Course guide/Formee_Education_Course_Design_V3_17.html을 브라우저에서 열어 찍은 화면 (폴더에 캡처 없음, 샘플 데이터)', [
+        ('1.jpg', 'Dashboard (첫 화면)'),
+        ('2.jpg', 'Course library (전체 강좌 목록)'),
+    ]),
+    '2-27': ('실제 운영 중인 Pulse 화면 캡처 (Yejin 제공, 12/09, 데모 계정)', [
+        ('1.jpg', 'Home'),
+        ('2.jpg', 'New content · Brief & Style'),
+        ('3.jpg', 'Content library'),
+        ('4.jpg', 'Analytics · Meta Ads'),
+        ('5.jpg', 'Characters'),
+    ]),
+    '2-15': ('HR_Module_Concept_Document_v1.docx 그림 (Yejin의 FME_HR-Tool HTML 프로토타입 화면, 샘플 데이터)', [
         ('1.jpg', 'Jobs Management · Overview (그림 2)'),
         ('2.jpg', '공고 지원자 목록: AI 매치, 단계, 리스크 (그림 4)'),
         ('3.jpg', '지원자 상세: 스크리닝 답변, AI Match Analysis (그림 5)'),
@@ -147,6 +229,27 @@ GALLERY = {
         ('5.jpg', 'Approvals · Requests (그림 12)'),
     ]),
 }
+
+# products with nothing to show: one muted line instead of the strip
+GALLERY_NONE = {
+    '2-2': '폴더에 화면 캡처, 목업, 로고 이미지 없음 (문서 안 이미지는 테스트 수 그래프 1장뿐). 화면은 콘솔 코드를 실행해야 볼 수 있음',
+    '2-4': '폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)',
+    '2-7': '폴더에 이미지 없음 (문서 안에도 그림 없음)',
+    '2-19': '폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)',
+    '2-30': '폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)',
+    '2-23': '전용 폴더 없음 (LMS Build 안의 기능). zip 안에도 화면 캡처 없음',
+    '2-26': '폴더에 화면 캡처 없음. 디자인 PDF(Kit Shop, Social Connectors)는 글과 표뿐이고 와이어프레임도 글로 된 설명',
+}
+
+# date chip at the right end of each product title (12/09).
+# 추가 = the day the section went into this document (11/28 first review, 12/04 hub gap fill, 12/05 Others_261204, 12/08 CRM folder).
+# 업데이트 = latest "MM/DD 업데이트|결정|정리" mark in the section's own text, shown only when later than 추가.
+# The 12/09 price tables went into every section, so they do not count.
+ADDED = {}
+for d, nums in [('12/09', [1]), ('11/28', [2, 3, 4, 7, 19, 21, 25, 26, 30, 32, 33]), ('12/04', [9, 10, 15, 23, 27]),
+                ('12/05', [5, 6, 8, 12, 13, 14, 16, 17, 24, 28, 29, 31]), ('12/08', [11, 18, 20, 22, 34])]:
+    for n in nums: ADDED['2-%d' % n] = d
+assert len(ADDED) == 34
 
 SCREEN_LABEL = {'live': '실제 서비스 화면', 'shot': '화면 캡처 있음', 'both': '화면 코드 + 목업', 'code': '화면 코드 있음',
                 'mock': '목업만', 'none': '볼 수 있는 화면 없음', 'unk': '화면 확인 안 됨'}
@@ -226,7 +329,10 @@ def _layout(m):
         src, shots = GALLERY[num]
         gal = ('<div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 %d장</span><span class="gl-src">출처: %s</span></div><div class="gl-row">%s</div></div>'
                % (len(shots), src, ''.join('<a class="gl-i" href="img/%s/%s" target="_blank"><img src="img/%s/%s" alt="%s" loading="lazy"><span>%s</span></a>'
-                                          % (num, f, num, f, c.replace('"', "'"), c) for f, c in shots)))
+                                          % (num, f[0], num, f[0], f[1].replace('"', "'"), f[1]) for f in shots))).replace('<a class="gl-i" href="img/%s/logo' % num, '<a class="gl-i logo" href="img/%s/logo' % num)
+        gal = re.sub(r'(<a class="gl-i)(" href="img/[^"]+/logo)', r'\1 logo\2', gal)
+    elif num in GALLERY_NONE:
+        gal = '<div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">%s</span></div></div>' % GALLERY_NONE[num]
     hero = ('<div class="pv"><div class="pv-chips">%s</div>%s<div class="pv-grid">%s</div>%s</div>'
             % (''.join(chips), ('<p class="pv-one">%s</p>' % row[3]) if row else '', ''.join(kf), gal))
     out = []
@@ -242,6 +348,12 @@ def _layout(m):
         out.append('<section class="pg" id="%s-%s"><div class="pg-t">%s</div><div class="pg-grid">%s</div></section>' % (num, gid, gname, ''.join(_card(t, blocks[t]) for t in ts)))
     navh = '<div class="pgnav">%s%s</div>' % (''.join(nav), '<a href="#%s-files">읽은 파일</a>' % num if rf else '')
     files = ('<section class="pg" id="%s-files">%s</section>' % (num, rf.group(0))) if rf else ''
+    if num in ADDED:
+        marks = re.findall(r'(1[12]/[0-3]\d)\s*(?:업데이트|결정|정리)', re.sub(r'<h4 id="[^"]*">가격 한눈에 보기</h4>.*?(?=<h4 )', '', m.group(3), flags=re.S))
+        upd = max(marks, key=lambda d: (int(d[:2]), int(d[3:]))) if marks else ''
+        add = ADDED[num]
+        later = upd and (int(upd[:2]), int(upd[3:])) > (int(add[:2]), int(add[3:]))
+        h3 = h3.replace('</h3>', '<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 %s%s</span></h3>' % (add, ' · 업데이트 %s' % upd if later else ''), 1)
     return h3 + '<div class="psec">' + hero + navh + ''.join(out) + files + '</div>'
 
 body = re.sub(r'(<h3 id="(2-\d+)-[^"]*">.*?</h3>)(.*?)(?=<h3 |<h2 )', _layout, body, flags=re.S)
@@ -270,6 +382,7 @@ CSS = ('h1 .upd{display:block;margin-top:6px;font-size:14px;font-weight:400;colo
        '.kf-l{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--mute);margin-bottom:4px}'
        '.sc{cursor:help}.sc-live,.sc-shot{background:#DCFCE7;border-color:#BBF7D0;color:#166534}.sc-both,.sc-code{background:#E0F2FE;border-color:#BAE6FD;color:#075985}'
        '.sc-mock{background:#FEF3C7;border-color:#FDE68A;color:#92400E}.sc-none{background:#FEE2E2;border-color:#FECACA;color:#991B1B}.sc-unk{background:var(--soft);color:var(--mute)}'
+       'h3:has(.h3d){display:flex;align-items:baseline;gap:16px}.h3d{margin-left:auto;flex:none;font-size:12px;font-weight:400;color:var(--mute);white-space:nowrap;cursor:help}'
        '.gl{margin-top:14px}.gl-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}.gl-src{font-size:12px;color:var(--mute)}'
        '.gl-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}'
        '.gl-i{flex:none;width:300px;scroll-snap-align:start;text-decoration:none;color:var(--mute);font-size:12px;line-height:1.4}'
@@ -303,7 +416,7 @@ CSS = ('h1 .upd{display:block;margin-top:6px;font-size:14px;font-weight:400;colo
        'nav .pt .tc{margin-left:8px;font-size:11px;font-weight:500;color:var(--mute)}'
        'nav .il2{font-size:11px;font-weight:600;color:var(--mute);padding:8px 8px 2px 8px;margin-left:8px;border-left:2px solid var(--line)}'
        'nav .xc{color:var(--mute)}'
-       'nav .ps{position:relative;margin:10px 0 6px}'
+       'nav .srch{position:relative;margin:10px 0 6px}'
        '.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;gap:16px;padding:24px}'
        '.lb[hidden]{display:none}'
        '.lb-f{margin:0;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}'
@@ -311,8 +424,8 @@ CSS = ('h1 .upd{display:block;margin-top:6px;font-size:14px;font-weight:400;colo
        '.lb-f figcaption{display:flex;gap:12px;align-items:baseline;color:#fff;font-size:14px}.lb-n{font-size:12px;opacity:.7}'
        '.lb-b{flex:none;width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}'
        '.lb-b:hover{background:rgba(255,255,255,.28)}.lb-x{position:absolute;top:18px;right:18px}'
-       'nav .ps input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}'
-       'nav .ps input:focus{outline:none;border-color:var(--accent)}'
+       'nav .srch input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}'
+       'nav .srch input:focus{outline:none;border-color:var(--accent)}'
        'nav .psr{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;max-height:320px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.08);padding:4px}'
        'nav .psr a{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:6px;font-size:13px;color:var(--fg);text-decoration:none}'
        'nav .psr a span{font-size:11px;color:var(--mute);white-space:nowrap}nav .psr a b{color:var(--accent)}'
@@ -323,7 +436,7 @@ head = re.sub(r'nav \.il2\{.*?(?=</style></head>)', '', head, flags=re.S)
 head = head.replace('</style></head>', CSS + '</style></head>', 1)
 # 8) product / industry search (12/09): box at the top of the sidebar. Type part of a name ("pri" -> Primeform), Enter or click jumps to the section.
 #    Matches the product name first, then the full heading (folder names like "Kids Build", "HR Build"). Name prefix ranks above contains.
-SEARCH = ('<div class="ps"><input id="psq" type="search" placeholder="제품 또는 산업 검색 (예: pri, health)" autocomplete="off" aria-label="제품 또는 산업 검색">'
+SEARCH = ('<div class="srch"><input id="psq" type="search" placeholder="제품 또는 산업 검색 (예: pri, health)" autocomplete="off" aria-label="제품 또는 산업 검색">'
           '<div id="psr" class="psr" role="listbox"></div></div>')
 JS = r"""<script>(function(){
 var q=document.getElementById('psq'),box=document.getElementById('psr');if(!q)return;
@@ -374,7 +487,7 @@ document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='
 })();</script>"""
 body = re.sub(r'<div id="lb" class="lb".*?</div>(?=<script|</body>|$)', '', body, flags=re.S)
 body = body.replace('</body>', LB + '</body>', 1) if '</body>' in body else body + LB
-body = re.sub(r'<div class="ps">.*?</div></div>', '', body, flags=re.S)
+body = re.sub(r'<div class="srch">.*?</div></div>', '', body, flags=re.S)
 body = re.sub(r'<script>\(function\(\)\{\nvar q=.*?</script>', '', body, flags=re.S)
 body = body.replace('<div class="pn"><div class="pt">제품 한눈에 보기', SEARCH + '<div class="pn"><div class="pt">제품 한눈에 보기', 1)
 body = body.replace('</body>', JS + '</body>', 1) if '</body>' in body else body + JS
