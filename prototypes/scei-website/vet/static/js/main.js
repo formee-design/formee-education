@@ -990,7 +990,7 @@
       if (e.key === "Escape" && show.hasAttribute("data-open")) { setOpen(false); showBtn.focus(); }
     });
 
-    // A query in the URL (or a prefilled field on the /_states/ preview) is applied on load.
+    // A query in the URL (or a prefilled field on the /states/ preview) is applied on load.
     var urlQ = new URLSearchParams(window.location.search).get("q");
     if (urlQ) input.value = urlQ;
     render();
