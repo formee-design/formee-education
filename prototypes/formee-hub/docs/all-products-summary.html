@@ -5029,93 +5029,7 @@ decisions-backlog-1 457 (= 풀린 폴더) → pricing-metering-1 461 (+ ADR 0027
 </li><li>
 클라우드 전용 문제 없이 폴더 전체를 읽음
 </li></ul>
-</div></div><section class="pg" id="2-17-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>12/08 기준 (CarePulse 어린이집판):</strong> "AI-first childcare CRM and centre-management platform for long day care, kindergartens and preschools, built first for Australia (CCS) and ready for Malaysia and Singapore"(새 Concept). 문의·대기자·입학, 출석·비율·수면 체크, 일일 보고·학습 기록, CCS 보조금 청구·수납, 부모 소통, 근무표, 규정 준수, 마케팅, 분석
-</li><li>
-기능 스위치 95개 중 91개가 AI 사용, 나머지 4개(감사, 아동 안전 에스컬레이션, 데이터 보관, 자동화 안전망)는 일부러 비AI. 모든 AI 기능에 자동화 대체(스위치 꺼짐, AI 실패, 가족의 AI 거부, 예산 소진 시)
-</li><li>
-안전 규칙(Build Summary): 아동 안전 위험 문구는 AI보다 먼저 사람에게, 미승인 인수자는 하원 거부 + 원장 알림, 투약은 용량 일치·간격·제2 증인, AI는 수면 체크 간격을 줄일 수만 있음
-</li><li>
-아래 12/05 내용은 KinderPulse(module_N) 설명
-</li><li>
-<strong>호주 어린이집(Long day care, 유치원 kindergarten, 방과후 OSHC, 가정 보육 FDC)용 "AI-first CRM"을 표방하는 운영 플랫폼 백엔드.</strong> README 첫 줄에 이름이 "KinderPulse CRM (placeholder name)", 즉 <strong>이름은 임시</strong>라고 적혀 있음.
-</li><li>
-CRM이라는 이름보다 범위가 훨씬 넓음: 입학 문의·리드 관리, SNS 콘텐츠·광고, 마케팅·리뷰, 견학·대기자, 입학 서류, 수납·정부 보육료 지원금(CCS), 출석·교사 대 아동 비율·안전, 근무표·급여 기준, 가족 앱·메시지, 학습 기록(EYLF), 규정·품질 평가, 분석, 다지점 그룹, AI 거버넌스까지 <strong>어린이집 운영 전체(14개 모듈, 121개 기능)</strong>.
-</li><li>
-모든 기능이 각자 켜고 끄는 스위치(toggle)를 갖고, 14개 모듈 스위치로 묶임. 요금제 등급(Starter, Growth, Group)에 따라 켤 수 있는 기능이 다름.
-</li><li>
-기술: Python 3.12, FastAPI, PostgreSQL 16 행 단위 보안(RLS, 조직·센터·가족별로 데이터가 섞이지 않게 DB가 막음), Redis(실제로는 미사용), Azure(설계만, 미배포).
-</li><li>
-용어 설명
-<ul><li>
-CCS (Child Care Subsidy): 호주 정부 보육료 지원금. 센터가 매주 출석 기록(session report)을 정부 시스템에 제출해야 함. ACCS는 추가 지원.
-</li><li>
-PRODA: 정부 시스템 접속용 기기 인증.
-</li><li>
-CWA (Complying Written Arrangement): CCS를 받기 위한 가족·센터 간 서면 약정.
-</li><li>
-EYLF / MTOP: 호주 국가 영유아·방과후 학습 프레임워크. NQS: 국가 품질 기준 7개 영역. QIP: 품질 개선 계획. ACECQA: 국가 규제 기관. NQA ITS: 중대 사고 신고 포털.
-</li><li>
-Children's Services Award 2010: 보육 교사 근로 기준(임금, 가산, 초과근무).
-</li><li>
-MCP: AI 도구가 외부 시스템을 쓰게 하는 표준 프로토콜.
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-호주 어린이집 운영자: 원장(director), 오너(여러 센터), 입학 담당, 마케팅 담당, 교사(educator), 학부모(parent). 코드의 역할 7개(super admin, owner, director, enrolment officer, marketing, educator, parent) 그대로.
-</li><li>
-단일 센터부터 여러 센터 그룹까지 (Module M은 Group 요금제 전용).
-</li><li>
-외부 판매 SaaS 전제(요금제 3단계, 설치 마법사, 멀티 테넌트). 실제 고객·파일럿 언급은 없음. 샘플 조직은 가상("Little Gumnuts Group", Parramatta).
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-기능 하나하나가 스위치: 121개 기능 + 14개 모듈 스위치, 의존 관계 자동 검사(켜면 필요한 것 같이 켜짐, 끄면 기대던 것 같이 꺼짐), 센터별 덮어쓰기, 변경마다 감사 기록
-</li><li>
-사람 승인 우선(Human-in-the-loop): 가족에게 가는 글, 마케팅 발송, 아동 기록, 게시물, 광고 집행, 자리 제안 등은 승인 대기열(N113)을 거침. N113·N114(AI임을 밝힘·사람 연결)·N115(개인정보·아동 안전 가드레일) 3개는 <strong>잠금(항상 켜짐)</strong>
-</li><li>
-사진 동의 우선: 아이별·목적별(가족 공유, 마케팅) 사진 동의를 한 곳(E50)에서 받고, 동의 없는 아이가 찍힌 사진은 <strong>얼굴 검출 후 전부 흐림 처리</strong>하거나 게시 차단. 얼굴로 아이를 <strong>식별하지는 않음</strong>(아래 "코드 실제 상태" 참고)
-</li><li>
-호주 규정 업무를 설정 파일로: CCS 요율, 주별 교사 대 아동 비율, 주별 무상 유치원 지원금, 근로 기준 요율, 공휴일·기념일이 전부 yaml에 있고 각각 <code>status: unverified</code>
-</li><li>
-문의 응대 AI는 기본값이 규칙 기반(무료, 결정론적). LLM(Anthropic)은 선택이고 문장 다듬기만 함
-</li></ul>
-</div></div><details class="pc pcd"><summary><span class="pc-t">주요 기능</span><span class="pc-p">A 리드·문의 (17개): 웹챗·SMS·WhatsApp·이메일·Messenger·Instagram·TikTok DM을 받는 문의 응대 에이전트 하나, 음성 접수, 맞춤 문의 폼, 리드 자동 생성·중복 병합, 유입 경로 추적, 자격 파악, CCS 후 본…</span></summary><div class="pc-b">
-<p>14개 모듈(A~N)은 <strong>제품 기능 묶음</strong>이며 개발 단계가 아님 (기존 문서의 "단계 번호는 모듈 아님" 규칙의 예외. FEATURE_STATUS의 기능 ID와 1:1)</p>
-<ul><li>
-A 리드·문의 (17개): 웹챗·SMS·WhatsApp·이메일·Messenger·Instagram·TikTok DM을 받는 문의 응대 에이전트 하나, 음성 접수, 맞춤 문의 폼, 리드 자동 생성·중복 병합, 유입 경로 추적, 자격 파악, CCS 후 본인 부담금 즉시 추정, 입학 확률 점수, 원장용 다음 행동 목록, 후속 연락·장기 육성, 공석 생기면 놓친 리드 재연락, 지역 수요 지도, 고용주 제휴, 경쟁 센터 관찰
-</li><li>
-B SNS 스튜디오 (11개): 동의 기반 사진 보관함 + 얼굴 검출·흐림, 월간 콘텐츠 캘린더, 게시물·릴스·TikTok 영상(ffmpeg) 생성, 브랜드 말투·소비자법 표현 검사, 승인 후 예약 게시, 최적 게시 시간, 댓글 관리, 공석 연동 Meta·TikTok 광고(성인만 타기팅)·A/B 테스트, SNS에서 입학까지 비용
-</li><li>
-C 마케팅·평판 (7개): 동의 확인 이메일·SMS 캠페인, 센터·반별 랜딩 페이지(실시간 공석), 자동 최적화 여정, 추천 요청, 구글 리뷰 요청·답글 초안, 구글 비즈니스 프로필 점검, 주간 소식지
-</li><li>
-D 견학·대기자 (7개): 셀프 견학 예약, 노쇼 위험 기반 리마인더, 원장 음성 메모 정리, 견학 후 맞춤 요약, 대기자 입학 예상일, 우선 배정 규칙 엔진(원장이 모든 제안 승인), 공석-가족 자동 매칭과 순차 제안
-</li><li>
-E 입학·온보딩 (8개): 리드 정보로 미리 채운 입학 서류, 누락·불일치 검사, 서류 읽기(예방접종, 의료 계획, 법원 명령, OCR) + 만료 추적, 약정서·CWA 생성과 서명 독촉, CCS 입학 신고 사전 점검, 반·요일 배정, 적응 계획, 사진·마케팅 동의
-</li><li>
-F 수납·CCS·지원금 (11개): CCS 출석 보고 매일 제출, 제출 전 이상 감지, 허용 결석일 추적, 주별 유치원 지원금 규칙, 쉬운 말로 설명한 청구서, 결제 재시도·실패 예측, 사람이 승인하는 연체 관리, 어려움 가정 분할 납부, 보육료 변경 시나리오, 회계 연동(Xero/MYOB/QuickBooks), 학부모 자동이체 신청
-</li><li>
-G 출석·비율·안전 (11개): QR·위치 기반 등하원 + 인계 허용자 확인(제한 인물 차단), 반별 인원, 주별 비율 실시간 계산·위반 사전 경고, 결석 자리 임시 이용 채우기, 늦은 픽업·미도착 알림, 견학 외출 인원 확인·실종 경보, 낮잠·안전 점검 일정, 알레르기 명부, 식단 알레르기 교차 확인, OSHC 예약, 방학 프로그램 예약
-</li><li>
-H 근무·인력 (7개): 예상 출석·비율·자격·임금 기준으로 AI 근무표, 출퇴근 기록 대조, 근로 기준(Award) 해석과 급여 전 점검, 자격증 추적(OCR), 결원 대체 추천, 교육 추천, 교대 인계 요약
-</li><li>
-I 가족 앱·소통 (9개): 아이별 하루 요약, 교사 답장 초안·메시지 분류, 음성으로 하루 기록(식사·낮잠·기저귀), 동의 기반 사진 공유(다른 아이 흐림), 메시지 자동 번역(Azure, 유료라 꺼짐), 행사 RSVP, 가족 감정 분석·원장 경고, 이탈 예측, 학부모 추가 등원 신청
-</li><li>
-J 학습·커리큘럼 (7개): 음성·사진으로 관찰 기록 초안(교사 승인), EYLF/MTOP 성과 제안(키워드 표), 다음 주 프로그램 초안, 포트폴리오, 발달 추세 표시(진단 아님 명시), 교사 팀 성찰 질문, 초등학교 전환 기록 초안
-</li><li>
-K 규정·품질 (8개): 음성으로 사고·부상·질병 보고, 투약 승인과 용량 확인, 규정 변경 시 정책 초안·확인 추적, 규제 소식 감시, NQS 7개 영역 QIP 근거 초안, 평가 준비도 점수, 중대 사고 감지와 NQA ITS 신고 초안, 변조 확인 가능한 감사 로그·감사 패키지
-</li><li>
-L 분석 (5개): 12주 반별·요일별 정원 예측, 입학 퍼널 분석, AI 재무 코멘트, 쉬운 말 질문 리포트(정해진 리포트로만 매핑, SQL 생성 없음), 정원 최적화 아이디어
-</li><li>
-M 다지점 그룹 (5개): 그룹 대시보드·저성과 알림, 중앙 입학팀 리드 배분, 그룹 공통 콘텐츠·승인, 센터 간 비교, 신규 센터 타당성
-</li><li>
-N 플랫폼·거버넌스 (8개): 원장용 AI 코파일럿(읽기·초안만), 정부 지원금 연동 상태 감시, 급여 시스템 연동, 오픈 API·웹훅·MCP 접근(쓰기는 전부 승인 대기), 다른 플랫폼에서 이관, 그리고 잠금 3개(N113 사람 승인, N114 AI 공개, N115 개인정보·아동 안전)
-</li><li>
-추가(gap) 기능 6개: G116~G119, I120, F121 (위 목록에 포함)
-</li></ul>
-</div></details></div></section><section class="pg" id="2-17-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-17-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>12/08 기준 (CarePulse 어린이집판):</strong> "AI-first childcare CRM and centre-management platform for long day care, kindergartens and preschools, built first for Australia (CCS) and ready for Malaysia and Singapore"(새 Concept). 문의·대기자·입학, 출석·비율·수면 체크, 일일 보고·학습 기록, CCS 보조금 청구·수납, 부모 소통, 근무표, 규정 준수, 마케팅, 분석</p><p class="ux-p ux-dot">기능 스위치 95개 중 91개가 AI 사용, 나머지 4개(감사, 아동 안전 에스컬레이션, 데이터 보관, 자동화 안전망)는 일부러 비AI. 모든 AI 기능에 자동화 대체(스위치 꺼짐, AI 실패, 가족의 AI 거부, 예산 소진 시)</p><div class="ux-row"><div class="ux-l">안전 규칙(Build Summary)</div><div><p class="ux-p">아동 안전 위험 문구는 AI보다 먼저 사람에게, 미승인 인수자는 하원 거부 + 원장 알림, 투약은 용량 일치·간격·제2 증인, AI는 수면 체크 간격을 줄일 수만 있음</p></div></div><div class="ux-h ux-div">아래 12/05 내용은 KinderPulse(module_N) 설명</div><p class="ux-p ux-dot"><strong>호주 어린이집(Long day care, 유치원 kindergarten, 방과후 OSHC, 가정 보육 FDC)용 "AI-first CRM"을 표방하는 운영 플랫폼 백엔드.</strong> README 첫 줄에 이름이 "KinderPulse CRM (placeholder name)", 즉 <strong>이름은 임시</strong>라고 적혀 있음.</p><div class="ux-row"><div class="ux-l">CRM이라는 이름보다 범위가 훨씬 넓음</div><div><div class="ux-chips"><span class="ux-c">입학 문의·리드 관리</span><span class="ux-c">SNS 콘텐츠·광고</span><span class="ux-c">마케팅·리뷰</span><span class="ux-c">견학·대기자</span><span class="ux-c">입학 서류</span><span class="ux-c">수납·정부 보육료 지원금(CCS)</span><span class="ux-c">출석·교사 대 아동 비율·안전</span><span class="ux-c">근무표·급여 기준</span><span class="ux-c">가족 앱·메시지</span><span class="ux-c">학습 기록(EYLF)</span><span class="ux-c">규정·품질 평가</span><span class="ux-c">분석</span><span class="ux-c">다지점 그룹</span><span class="ux-c">AI 거버넌스까지 <strong>어린이집 운영 전체(14개 모듈, 121개 기능)</strong></span></div></div></div><p class="ux-p ux-dot">모든 기능이 각자 켜고 끄는 스위치(toggle)를 갖고, 14개 모듈 스위치로 묶임. 요금제 등급(Starter, Growth, Group)에 따라 켤 수 있는 기능이 다름.</p><div class="ux-row"><div class="ux-l">기술</div><div><p class="ux-p">Python 3.12, FastAPI, PostgreSQL 16 행 단위 보안(RLS, 조직·센터·가족별로 데이터가 섞이지 않게 DB가 막음), Redis(실제로는 미사용), Azure(설계만, 미배포).</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>CCS (Child Care Subsidy)</dt><dd>호주 정부 보육료 지원금. 센터가 매주 출석 기록(session report)을 정부 시스템에 제출해야 함. ACCS는 추가 지원.</dd><dt>PRODA</dt><dd>정부 시스템 접속용 기기 인증.</dd><dt>CWA (Complying Written Arrangement)</dt><dd>CCS를 받기 위한 가족·센터 간 서면 약정.</dd><dt>EYLF / MTOP</dt><dd>호주 국가 영유아·방과후 학습 프레임워크. NQS: 국가 품질 기준 7개 영역. QIP: 품질 개선 계획. ACECQA: 국가 규제 기관. NQA ITS: 중대 사고 신고 포털.</dd><dt>Children's Services Award 2010</dt><dd>보육 교사 근로 기준(임금, 가산, 초과근무).</dd><dt>MCP</dt><dd>AI 도구가 외부 시스템을 쓰게 하는 표준 프로토콜.</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-row"><div class="ux-l">호주 어린이집 운영자</div><div><div class="ux-chips"><span class="ux-c">원장(director)</span><span class="ux-c">오너(여러 센터)</span><span class="ux-c">입학 담당</span><span class="ux-c">마케팅 담당</span><span class="ux-c">교사(educator)</span><span class="ux-c">학부모(parent)</span></div><p class="ux-p">코드의 역할 7개(super admin, owner, director, enrolment officer, marketing, educator, parent) 그대로.</p></div></div><p class="ux-p ux-dot">단일 센터부터 여러 센터 그룹까지 (Module M은 Group 요금제 전용).</p><p class="ux-p ux-dot">외부 판매 SaaS 전제(요금제 3단계, 설치 마법사, 멀티 테넌트). 실제 고객·파일럿 언급은 없음. 샘플 조직은 가상("Little Gumnuts Group", Parramatta).</p></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">기능 하나하나가 스위치</div><div><p class="ux-p">121개 기능 + 14개 모듈 스위치, 의존 관계 자동 검사(켜면 필요한 것 같이 켜짐, 끄면 기대던 것 같이 꺼짐), 센터별 덮어쓰기, 변경마다 감사 기록</p></div></div><div class="ux-row"><div class="ux-l">사람 승인 우선(Human-in-the-loop)</div><div><p class="ux-p">가족에게 가는 글, 마케팅 발송, 아동 기록, 게시물, 광고 집행, 자리 제안 등은 승인 대기열(N113)을 거침.</p><p class="ux-p">N113·N114(AI임을 밝힘·사람 연결)·N115(개인정보·아동 안전 가드레일) 3개는 <strong>잠금(항상 켜짐)</strong></p></div></div><div class="ux-row"><div class="ux-l">사진 동의 우선</div><div><p class="ux-p">아이별·목적별(가족 공유, 마케팅) 사진 동의를 한 곳(E50)에서 받고, 동의 없는 아이가 찍힌 사진은 <strong>얼굴 검출 후 전부 흐림 처리</strong>하거나 게시 차단.</p><p class="ux-p">얼굴로 아이를 <strong>식별하지는 않음</strong>(아래 "코드 실제 상태" 참고)</p></div></div><div class="ux-row"><div class="ux-l">호주 규정 업무를 설정 파일로</div><div><div class="ux-chips"><span class="ux-c">CCS 요율</span><span class="ux-c">주별 교사 대 아동 비율</span><span class="ux-c">주별 무상 유치원 지원금</span><span class="ux-c">근로 기준 요율</span><span class="ux-c">공휴일·기념일이 전부 yaml에 있고 각각 <code>status: unverified</code></span></div></div></div><p class="ux-p ux-dot">문의 응대 AI는 기본값이 규칙 기반(무료, 결정론적). LLM(Anthropic)은 선택이고 문장 다듬기만 함</p></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-h">14개 모듈(A~N)은 <strong>제품 기능 묶음</strong>이며 개발 단계가 아님 (기존 문서의 "단계 번호는 모듈 아님" 규칙의 예외. FEATURE_STATUS의 기능 ID와 1:1)</div><div class="ux-rows"><div class="ux-row"><div class="ux-l">A 리드·문의 (17개)</div><div><p class="ux-p">웹챗·SMS·WhatsApp·이메일·Messenger·Instagram·TikTok DM을 받는 문의 응대 에이전트 하나, 음성 접수, 맞춤 문의 폼, 리드 자동 생성·중복 병합, 유입 경로 추적, 자격 파악, CCS 후 본인 부담금 즉시 추정, 입학 확률 점수, 원장용 다음 행동 목록, 후속 연락·장기 육성, 공석 생기면 놓친 리드 재연락, 지역 수요 지도, 고용주 제휴, 경쟁 센터 관찰</p></div></div><div class="ux-row"><div class="ux-l">B SNS 스튜디오 (11개)</div><div><div class="ux-chips"><span class="ux-c">동의 기반 사진 보관함 + 얼굴 검출·흐림</span><span class="ux-c">월간 콘텐츠 캘린더</span><span class="ux-c">게시물·릴스·TikTok 영상(ffmpeg) 생성</span><span class="ux-c">브랜드 말투·소비자법 표현 검사</span><span class="ux-c">승인 후 예약 게시</span><span class="ux-c">최적 게시 시간</span><span class="ux-c">댓글 관리</span><span class="ux-c">공석 연동 Meta·TikTok 광고(성인만 타기팅)·A/B 테스트</span><span class="ux-c">SNS에서 입학까지 비용</span></div></div></div><div class="ux-row"><div class="ux-l">C 마케팅·평판 (7개)</div><div><div class="ux-chips"><span class="ux-c">동의 확인 이메일·SMS 캠페인</span><span class="ux-c">센터·반별 랜딩 페이지(실시간 공석)</span><span class="ux-c">자동 최적화 여정</span><span class="ux-c">추천 요청</span><span class="ux-c">구글 리뷰 요청·답글 초안</span><span class="ux-c">구글 비즈니스 프로필 점검</span><span class="ux-c">주간 소식지</span></div></div></div><div class="ux-row"><div class="ux-l">D 견학·대기자 (7개)</div><div><div class="ux-chips"><span class="ux-c">셀프 견학 예약</span><span class="ux-c">노쇼 위험 기반 리마인더</span><span class="ux-c">원장 음성 메모 정리</span><span class="ux-c">견학 후 맞춤 요약</span><span class="ux-c">대기자 입학 예상일</span><span class="ux-c">우선 배정 규칙 엔진(원장이 모든 제안 승인)</span><span class="ux-c">공석-가족 자동 매칭과 순차 제안</span></div></div></div><div class="ux-row"><div class="ux-l">E 입학·온보딩 (8개)</div><div><div class="ux-chips"><span class="ux-c">리드 정보로 미리 채운 입학 서류</span><span class="ux-c">누락·불일치 검사</span><span class="ux-c">서류 읽기(예방접종, 의료 계획, 법원 명령, OCR) + 만료 추적</span><span class="ux-c">약정서·CWA 생성과 서명 독촉</span><span class="ux-c">CCS 입학 신고 사전 점검</span><span class="ux-c">반·요일 배정</span><span class="ux-c">적응 계획</span><span class="ux-c">사진·마케팅 동의</span></div></div></div><div class="ux-row"><div class="ux-l">F 수납·CCS·지원금 (11개)</div><div><p class="ux-p">CCS 출석 보고 매일 제출, 제출 전 이상 감지, 허용 결석일 추적, 주별 유치원 지원금 규칙, 쉬운 말로 설명한 청구서, 결제 재시도·실패 예측, 사람이 승인하는 연체 관리, 어려움 가정 분할 납부, 보육료 변경 시나리오, 회계 연동(Xero/MYOB/QuickBooks), 학부모 자동이체 신청</p></div></div><div class="ux-row"><div class="ux-l">G 출석·비율·안전 (11개)</div><div><p class="ux-p">QR·위치 기반 등하원 + 인계 허용자 확인(제한 인물 차단), 반별 인원, 주별 비율 실시간 계산·위반 사전 경고, 결석 자리 임시 이용 채우기, 늦은 픽업·미도착 알림, 견학 외출 인원 확인·실종 경보, 낮잠·안전 점검 일정, 알레르기 명부, 식단 알레르기 교차 확인, OSHC 예약, 방학 프로그램 예약</p></div></div><div class="ux-row"><div class="ux-l">H 근무·인력 (7개)</div><div><div class="ux-chips"><span class="ux-c">예상 출석·비율·자격·임금 기준으로 AI 근무표</span><span class="ux-c">출퇴근 기록 대조</span><span class="ux-c">근로 기준(Award) 해석과 급여 전 점검</span><span class="ux-c">자격증 추적(OCR)</span><span class="ux-c">결원 대체 추천</span><span class="ux-c">교육 추천</span><span class="ux-c">교대 인계 요약</span></div></div></div><div class="ux-row"><div class="ux-l">I 가족 앱·소통 (9개)</div><div><p class="ux-p">아이별 하루 요약, 교사 답장 초안·메시지 분류, 음성으로 하루 기록(식사·낮잠·기저귀), 동의 기반 사진 공유(다른 아이 흐림), 메시지 자동 번역(Azure, 유료라 꺼짐), 행사 RSVP, 가족 감정 분석·원장 경고, 이탈 예측, 학부모 추가 등원 신청</p></div></div><div class="ux-row"><div class="ux-l">J 학습·커리큘럼 (7개)</div><div><div class="ux-chips"><span class="ux-c">음성·사진으로 관찰 기록 초안(교사 승인)</span><span class="ux-c">EYLF/MTOP 성과 제안(키워드 표)</span><span class="ux-c">다음 주 프로그램 초안</span><span class="ux-c">포트폴리오</span><span class="ux-c">발달 추세 표시(진단 아님 명시)</span><span class="ux-c">교사 팀 성찰 질문</span><span class="ux-c">초등학교 전환 기록 초안</span></div></div></div><div class="ux-row"><div class="ux-l">K 규정·품질 (8개)</div><div><p class="ux-p">음성으로 사고·부상·질병 보고, 투약 승인과 용량 확인, 규정 변경 시 정책 초안·확인 추적, 규제 소식 감시, NQS 7개 영역 QIP 근거 초안, 평가 준비도 점수, 중대 사고 감지와 NQA ITS 신고 초안, 변조 확인 가능한 감사 로그·감사 패키지</p></div></div><div class="ux-row"><div class="ux-l">L 분석 (5개)</div><div><div class="ux-chips"><span class="ux-c">12주 반별·요일별 정원 예측</span><span class="ux-c">입학 퍼널 분석</span><span class="ux-c">AI 재무 코멘트</span><span class="ux-c">쉬운 말 질문 리포트(정해진 리포트로만 매핑, SQL 생성 없음)</span><span class="ux-c">정원 최적화 아이디어</span></div></div></div><div class="ux-row"><div class="ux-l">M 다지점 그룹 (5개)</div><div><div class="ux-chips"><span class="ux-c">그룹 대시보드·저성과 알림</span><span class="ux-c">중앙 입학팀 리드 배분</span><span class="ux-c">그룹 공통 콘텐츠·승인</span><span class="ux-c">센터 간 비교</span><span class="ux-c">신규 센터 타당성</span></div></div></div><div class="ux-row"><div class="ux-l">N 플랫폼·거버넌스 (8개)</div><div><p class="ux-p">원장용 AI 코파일럿(읽기·초안만), 정부 지원금 연동 상태 감시, 급여 시스템 연동, 오픈 API·웹훅·MCP 접근(쓰기는 전부 승인 대기), 다른 플랫폼에서 이관, 그리고 잠금 3개(N113 사람 승인, N114 AI 공개, N115 개인정보·아동 안전)</p></div></div><div class="ux-row"><div class="ux-l">추가(gap) 기능 6개</div><div><p class="ux-p">G116~G119, I120, F121 (위 목록에 포함)</p></div></div></div></div></div></div></section><section class="pg" id="2-17-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (두 벌: 11/27 센터당 A$149 / 299 / 499, 12/06 아동당 A$2.00~2.50. 최신 12/06 사용)
 </li><li>
@@ -5486,73 +5400,7 @@ Kinetic은 설계상 공통 코어 + 모듈 1(웰빙·피트니스) + 모듈 2(�
 </li><li>
 Fitness CRM(2-34)이 Kinetic에서 가져와야 할 정보는 없음(Fitness 폴더 안에 문서·코드·화면이 다 있음)
 </li></ul>
-</div></div><section class="pg" id="2-18-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>헬스장·클럽·지자체 체육시설·공원·액티비티 운영사용 AI-first 멀티테넌트 CRM.</strong> Concept 표현: "the AI-first operating system for everyday movement and play"
-</li><li>
-구조: 공통 코어(회원, 멤버십, 일정, 결제, 소통) + <strong>모듈 1 Well-being &amp; Fitness</strong> + <strong>모듈 2 Recreation</strong>(코트, 트레일, 공원, 액티비티·어드벤처 예약). 고객사별로 모듈을 켜고 끔
-</li><li>
-<strong>모듈 2 Recreation 기능(Concept 4장, 허브에서 이 에디션의 중심):</strong> 코트·경기장(테니스, 패들, 피클볼, 스쿼시, 배드민턴, 풋볼, 다종목), 리그·래더·토너먼트·오픈 플레이와 실력 기반 매칭, 트레일·공원(허가, 일일 패스, 캠프장·피크닉 예약, 구역별 수용 인원), 액티비티·어드벤처(투어, 가이드 세션, 자전거·카약·보트 대여, 장비 재고), 가이드·강사 근무표와 자격, 날씨·트레일 상태·폐쇄 관리, OTA·리셀러 판매(Viator, GetYourGuide, Reserve with Google), 캠프·방학 프로그램·학교·기업 단체 예약
-</li><li>
-공통 코어 중 레크리에이션에 중요한 것: 전자 면책 동의서(waiver), 멤버십·패스·크레딧·기프트카드, 모든 예약 자원을 다루는 일정 엔진, 결제·POS
-</li><li>
-"Agents first, screens second": AI 에이전트 15개가 예약, 상담, 온보딩, 안전, 연동, 마케팅 등을 처리하고 화면은 감독·설정·예외용
-</li><li>
-이름 "Kinetic Recreation Cloud"는 문서 스스로 "working name"(가칭)
-</li><li>
-용어 설명
-<ul><li>
-테넌트: 이 시스템을 쓰는 운영사 하나. 프랜차이즈·지자체는 하위 사이트를 여러 개 둠
-</li><li>
-자율 수준 L0~L4: 꺼짐 / 관찰 / 초안 / 승인 후 실행 / 한도 안에서 실행(환불 상한, 할인 폭, 가격 하한·상한을 숫자로 설정)
-</li><li>
-HTMX: 서버에서 만든 HTML 조각을 바꿔 끼우는 방식의 웹 화면(React 같은 별도 앱 없음)
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-헬스장·스튜디오, 테니스·패들 클럽, 지자체(코트, 수영장, 트레일, 캠프를 함께 운영), 공원 관리 부서, 카약·투어 같은 액티비티 운영사, 프랜차이즈 본사
-</li><li>
-"From a single padel club to a national franchise or city parks department"
-</li><li>
-사용자: 운영사 직원(프런트, 운영, 마케팅, 관리자), 플랫폼 관리자, 회원(셀프 예약 모바일 화면, WhatsApp 예약)
-</li><li>
-시장: 출시 언어 "UK and US English", 벤치마크·가격 출처는 미국·영국 중심, 목업 데모는 "Harbour Leisure Group / Marina Bay Club"(31°C 날씨). 특정 첫 시장을 정한 문장은 없음
-</li><li>
-실제 고객 없음. 데모 테넌트 <code>harbour-leisure</code>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-모든 기능을 테넌트 단위 스위치로: 모듈, 기능, 에이전트 15개(켜기·끄기 + 자율 수준), 채널, 연동, AI 정책. 해석 순서: 플랫폼 → 요금제 → 파트너 → 테넌트 → 사이트 → 역할
-</li><li>
-AI 먼저, 자동화로 대체: 모든 에이전트에 규칙 기반 대체 경로. 운영, 안전, 연동 에이전트는 규칙 먼저
-</li><li>
-PostgreSQL 행 단위 보안(ENABLE + FORCE)을 첫 마이그레이션부터 모든 테넌트 테이블에
-</li><li>
-연동 비밀번호는 Key Vault 참조(<code>kv://</code>)만 허용, 에이전트는 비밀번호를 받지 않음. AI 호출 전 개인정보 가림(끄려면 플랫폼 승인 필요)
-</li><li>
-모든 도구 호출을 행동 기록(action ledger)에 남기고, 한도 밖 행동은 승인함으로
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-공통 코어: 회원·CRM, 멤버십, 수업·활동 일정, 코트·시설 예약, 체크인, 결제, 마케팅, 보고서
-</li><li>
-모듈 1 Well-being &amp; Fitness: 수업, 스튜디오 점유, 회원 프로필
-</li><li>
-모듈 2 Recreation: 코트·시설, 트레일·공원, 액티비티 슬롯, 날씨 기반 일정 변경
-</li><li>
-에이전트 15개(README 출시 단계)
-<ul><li>
-v1: Integration(가장 먼저, 규칙 먼저), Booking, Email, Member Support, Onboarding, WhatsApp, Safety(규칙 먼저)
-</li><li>
-v1.1: Operations(규칙 먼저), Review, Analytics, Marketing
-</li><li>
-v2: Dynamic Pricing, Voice, Negotiation, Lead Generation
-</li></ul>
-</li><li>
-그 밖에: REST API v1, WhatsApp·이메일·Stripe 웹훅, MCP 엔드포인트, 플랫폼 관리(테넌트 생성), 작업자(outbox → Service Bus)
-</li></ul>
-</div></div></div></section><section class="pg" id="2-18-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-18-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>헬스장·클럽·지자체 체육시설·공원·액티비티 운영사용 AI-first 멀티테넌트 CRM.</strong> Concept 표현: "the AI-first operating system for everyday movement and play"</p><div class="ux-row"><div class="ux-l">구조</div><div><p class="ux-p">공통 코어(회원, 멤버십, 일정, 결제, 소통) + <strong>모듈 1 Well-being &amp; Fitness</strong> + <strong>모듈 2 Recreation</strong>(코트, 트레일, 공원, 액티비티·어드벤처 예약).</p><p class="ux-p">고객사별로 모듈을 켜고 끔</p></div></div><p class="ux-p ux-dot"><strong>모듈 2 Recreation 기능(Concept 4장, 허브에서 이 에디션의 중심):</strong> 코트·경기장(테니스, 패들, 피클볼, 스쿼시, 배드민턴, 풋볼, 다종목), 리그·래더·토너먼트·오픈 플레이와 실력 기반 매칭, 트레일·공원(허가, 일일 패스, 캠프장·피크닉 예약, 구역별 수용 인원), 액티비티·어드벤처(투어, 가이드 세션, 자전거·카약·보트 대여, 장비 재고), 가이드·강사 근무표와 자격, 날씨·트레일 상태·폐쇄 관리, OTA·리셀러 판매(Viator, GetYourGuide, Reserve with Google), 캠프·방학 프로그램·학교·기업 단체 예약</p><div class="ux-row"><div class="ux-l">공통 코어 중 레크리에이션에 중요한 것</div><div><p class="ux-p">전자 면책 동의서(waiver), 멤버십·패스·크레딧·기프트카드, 모든 예약 자원을 다루는 일정 엔진, 결제·POS</p></div></div><div class="ux-row"><div class="ux-l">"Agents first, screens second"</div><div><p class="ux-p">AI 에이전트 15개가 예약, 상담, 온보딩, 안전, 연동, 마케팅 등을 처리하고 화면은 감독·설정·예외용</p></div></div><p class="ux-p ux-dot">이름 "Kinetic Recreation Cloud"는 문서 스스로 "working name"(가칭)</p><details class="ux-gl"><summary>용어 설명</summary><dl><dt>테넌트</dt><dd>이 시스템을 쓰는 운영사 하나. 프랜차이즈·지자체는 하위 사이트를 여러 개 둠</dd><dt>자율 수준 L0~L4</dt><dd>꺼짐 / 관찰 / 초안 / 승인 후 실행 / 한도 안에서 실행(환불 상한, 할인 폭, 가격 하한·상한을 숫자로 설정)</dd><dt>HTMX</dt><dd>서버에서 만든 HTML 조각을 바꿔 끼우는 방식의 웹 화면(React 같은 별도 앱 없음)</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><p class="ux-p ux-dot">헬스장·스튜디오, 테니스·패들 클럽, 지자체(코트, 수영장, 트레일, 캠프를 함께 운영), 공원 관리 부서, 카약·투어 같은 액티비티 운영사, 프랜차이즈 본사</p><p class="ux-p ux-dot">"From a single padel club to a national franchise or city parks department"</p><div class="ux-row"><div class="ux-l">사용자</div><div><p class="ux-p">운영사 직원(프런트, 운영, 마케팅, 관리자), 플랫폼 관리자, 회원(셀프 예약 모바일 화면, WhatsApp 예약)</p></div></div><div class="ux-row"><div class="ux-l">시장</div><div><p class="ux-p">출시 언어 "UK and US English", 벤치마크·가격 출처는 미국·영국 중심, 목업 데모는 "Harbour Leisure Group / Marina Bay Club"(31°C 날씨).</p><p class="ux-p">특정 첫 시장을 정한 문장은 없음</p></div></div><p class="ux-p ux-dot">실제 고객 없음. 데모 테넌트 <code>harbour-leisure</code></p></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-row"><div class="ux-l">모든 기능을 테넌트 단위 스위치로</div><div><div class="ux-chips"><span class="ux-c">모듈</span><span class="ux-c">기능</span><span class="ux-c">에이전트 15개(켜기·끄기 + 자율 수준)</span><span class="ux-c">채널</span><span class="ux-c">연동</span><span class="ux-c">AI 정책</span></div><p class="ux-p">해석 순서: 플랫폼 → 요금제 → 파트너 → 테넌트 → 사이트 → 역할</p></div></div><div class="ux-row"><div class="ux-l">AI 먼저, 자동화로 대체</div><div><p class="ux-p">모든 에이전트에 규칙 기반 대체 경로.</p><p class="ux-p">운영, 안전, 연동 에이전트는 규칙 먼저</p></div></div><p class="ux-p ux-dot">PostgreSQL 행 단위 보안(ENABLE + FORCE)을 첫 마이그레이션부터 모든 테넌트 테이블에</p><p class="ux-p ux-dot">연동 비밀번호는 Key Vault 참조(<code>kv://</code>)만 허용, 에이전트는 비밀번호를 받지 않음. AI 호출 전 개인정보 가림(끄려면 플랫폼 승인 필요)</p><p class="ux-p ux-dot">모든 도구 호출을 행동 기록(action ledger)에 남기고, 한도 밖 행동은 승인함으로</p></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">공통 코어</div><div><div class="ux-chips"><span class="ux-c">회원·CRM</span><span class="ux-c">멤버십</span><span class="ux-c">수업·활동 일정</span><span class="ux-c">코트·시설 예약</span><span class="ux-c">체크인</span><span class="ux-c">결제</span><span class="ux-c">마케팅</span><span class="ux-c">보고서</span></div></div></div><div class="ux-row"><div class="ux-l">모듈 1 Well-being &amp; Fitness</div><div><p class="ux-p">수업, 스튜디오 점유, 회원 프로필</p></div></div><div class="ux-row"><div class="ux-l">모듈 2 Recreation</div><div><p class="ux-p">코트·시설, 트레일·공원, 액티비티 슬롯, 날씨 기반 일정 변경</p></div></div><div class="ux-sub"><div class="ux-l">에이전트 15개(README 출시 단계)</div><div class="ux-tiles n3"><div class="ux-t"><b>v1</b><span>Integration(가장 먼저, 규칙 먼저), Booking, Email, Member Support, Onboarding, WhatsApp, Safety(규칙 먼저)</span></div><div class="ux-t"><b>v1.1</b><span>Operations(규칙 먼저), Review, Analytics, Marketing</span></div><div class="ux-t"><b>v2</b><span>Dynamic Pricing, Voice, Negotiation, Lead Generation</span></div></div></div><div class="ux-row"><div class="ux-l">그 밖에</div><div><div class="ux-chips"><span class="ux-c">REST API v1</span><span class="ux-c">WhatsApp·이메일·Stripe 웹훅</span><span class="ux-c">MCP 엔드포인트</span><span class="ux-c">플랫폼 관리(테넌트 생성)</span><span class="ux-c">작업자(outbox → Service Bus)</span></div></div></div></div></div></div></div></section><section class="pg" id="2-18-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (사이트당 약 US$149 / 349 / 699~, proposal)
 </li><li>
@@ -5761,59 +5609,7 @@ Stakeholder Deck pptx: 원본과 <code>Archive/... Copy 2</code>는 텍스트 �
 </li><li>
 규모: 파이썬 48개 약 4,500줄, Jinja2 HTML 템플릿 19개, CSS 1개, Bicep 1개, 마이그레이션 1개
 </li></ul>
-</details></section></div><h3 id="2-19-lms-lms-build">2-19. LMS (LMS Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>lms</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 스태프 /lms 화면, Part 6 학생 포털">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">호주 고등교육기관용 학습관리시스템 (AI 채점, 과목 초안, 학업 위험 학생, AI 튜터)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>기관 한 곳 (SCEI-HE)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>한 기관(SCEI-HE) 맞춤 빌드이고 SMS 실코드·실제 AI 모델·배포 어느 것도 검증 안 된 상태라, 허브에 범용 "완성 LMS"로 보이면 과장이 됨.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)</span></div></div></div><div class="pgnav"><a href="#2-19-understand">제품 이해</a><a href="#2-19-price">가격</a><a href="#2-19-facts">사실 확인</a><a href="#2-19-site">사이트 반영</a><a href="#2-19-decide">결정 필요</a><a href="#2-19-files">읽은 파일</a></div><section class="pg" id="2-19-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc half"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-호주 고등교육기관(HE provider)용 학습관리시스템(LMS). 강의 콘텐츠, 과제 제출, 채점, 성적 공개, 학업 위험 학생 관리, 규제 증빙, 학생 포털 + AI 튜터를 한 곳에서.
-</li><li>
-특정 고객 하나를 위해 만든 형태: "Formee LMS for SCEI-HE", 기관명 "Southern Cross Institute of Higher Education (SCEI-HE)" 가 코드 안에 하드코딩 (backend/app/settings_store.py, ai/catalogue.py <code>INSTITUTION</code>). 학생 포털 사이드바 브랜드도 "SCEI-HE".
-</li><li>
-구매자: 대학/사립 고등교육기관 경영진, 학사관리(Registrar), 컴플라이언스 담당. 사용자: 교수/튜터(teacher), 과목 코디네이터, 학부 관리자, 레지스트라, 컴플라이언스 담당, 학생.
-</li><li>
-Formee SMS(학생관리시스템) 옆에서 도는 별도 앱. SMS가 신원/등록/시간표/성적의 원본(system of record), LMS는 이벤트로 동기화 받음. 즉 <strong>SMS 없이는 단독 동작 안 함</strong>.
-</li><li>
-용어 풀이:
-<ul><li>
-Unit = 과목(한 학기 13주), ULO = 과목 학습성과, AQF = 호주 학위 수준 체계, WAM = 가중 평균 점수, HD/D/C/P/F = 호주 성적 등급.
-</li><li>
-CRICOS = 유학생 받는 기관/과정 등록제도. National Code 2018 Standard 8 = 유학생 출석/학업 모니터링 규정.
-</li><li>
-TEQSA = 호주 고등교육 규제기관, HESF 2021 = 고등교육 기준 프레임워크. ESOS Act = 유학생 교육 서비스법.
-</li><li>
-SAP = Satisfactory Academic Progress (학업 부진 단계 관리).
-</li><li>
-Special consideration = 질병 등으로 인한 기한 연장 신청.
-</li></ul>
-</li></ul>
-</div></div><details class="pc pcd"><summary><span class="pc-t">핵심 특징 / 주요 기능</span><span class="pc-p">Part 1 기반: SMS 신원/권한 공유, SMS 이벤트 동기화(HMAC 웹훅, 재시도), AI 게이트웨이(LiteLLM 경유, 프롬프트 레지스트리, 예산, 개인정보 가명화, 호주 리전 강제), 스태프 /lms 화면 뼈대, AI Settings.…</span></summary><div class="pc-b">
-<p>part1~6은 <strong>빌드 단계(build stage)</strong> 이자 기능 묶음. 누적이라 제품 모듈처럼 나눠 팔 수 있는 구조는 아님 (뒤 part가 앞 part 위에 얹힘).</p>
-<ul><li>
-Part 1 기반: SMS 신원/권한 공유, SMS 이벤트 동기화(HMAC 웹훅, 재시도), AI 게이트웨이(LiteLLM 경유, 프롬프트 레지스트리, 예산, 개인정보 가명화, 호주 리전 강제), 스태프 /lms 화면 뼈대, AI Settings.
-</li><li>
-Part 2 AI 저작: 과목 개요(PDF/DOCX/PPTX)에서 13주 초안 + unit guide + 연습 퀴즈 생성, 콘텐츠 "접근성 점검"(4개 항목 + 리라이트), 평가 과제/루브릭/채점 가이드 생성. 사람 승인 후에만 게시(draft→in_review→approved→published).
-</li><li>
-Part 3 제출·채점: 파일 제출 + AI 사용 신고서(declaration), 표절 검사 인터페이스(실제 공급자 없음), AI Grader(2회 채점 후 불일치/경계점수면 우선 검토), 채점자 검토 큐, 성적 공개(코디네이터), 특별고려(연장), 이의신청(appeal), 학업 진실성(integrity) 케이스.
-</li><li>
-Part 4 위험 학생: 접속/출석/성적 기반 야간 위험 점수, 개입(체크인 메시지 초안, 지원 연계, SAP 시작), CRICOS 출석 80% 미만 통지서 초안 → 컴플라이언스 담당 승인 후 발송, SAP 단계 서신.
-</li><li>
-Part 5 컴플라이언스: HESF 도메인별 증빙 등록부, AI 갭 분석(예비 판단), 증빙 팩 ZIP(index.pdf + 체크섬), 과정별 TEQSA 단계/CRICOS 만료 추적, 보고서 7종(CSV/XLSX/PDF, 예약 발송), 알림 규칙 8종, 교직원 휴가 대리.
-</li><li>
-Part 6 학생 포털: 대시보드, 내 과목/수강신청, 과제, 성적(WAM, GPA, 비공식 성적증명 PDF), 시간표, 캘린더(iCal), 토론, 라이브러리, 지원(위기 배너), 프로필. "Formee AI" 소크라테스식 튜터(게시된 자료만 검색, 인용 표시) + 도구 7종(Study Assistant, Feedback Explainer, Writing Coach, Study Planner, Practice Quiz, Discussion Drafter, 요약). 공지(AI 주간 다이제스트), 토론 자동답변.
-</li><li>
-공통 원칙: H1~H7 "사람 필수" 게이트 (판정, 성적 공개, 이의 결정, 연장 결정, 게시, 공식 서신, 컴플라이언스 완료는 AI/서비스 토큰 불가, 403 human_required).
-</li></ul>
-<h5 id="다른-허브-툴과의-겹침-요청-확인-사항">다른 허브 툴과의 겹침 (요청 확인 사항)</h5>
-<ul><li>
-<strong>Marking &amp; Grading 겹침: 큼.</strong> LMS 안에 AI Grader(grade_draft 프롬프트, 2-pass, 기준별 0.5점 반올림), 채점자 검토 큐(accept/edit/reject), 루브릭, assessor guide, 성적 공개, Feedback Explainer가 다 들어 있음 (backend/app/marking/, README_PART3.md).
-</li><li>
-<strong>Course Design 겹침: 중간.</strong> unit_draft(개요→13주 과목 초안), assessment_generate(과제+루브릭+가이드), learning_outcomes(ULO) 테이블, 접근성 리라이트가 있음. 단 프롬프트 카탈로그에 있는 <code>skills_graph</code>, <code>draft_ulo</code>(프로그램 수준 스킬 맵핑/ULO 작성)는 코드 어디서도 호출 안 됨 (catalogue.py에만 존재). <code>progress_report</code>도 미사용.
-</li><li>
-<strong>SMS 겹침/의존: 강함.</strong> sms_changes/ 에 SMS 쪽 패치 킷(C1~C4, C7, C8) 포함. 출석, 성적 원본, 문서 발급, 시간표 모두 SMS 호출.
-</li><li>
-Lumina for Kids: 겹침 없음 (성인 고등교육 전용).
-</li><li>
-Watchdog: DECISIONS Q12 "Watchdog not integrated" 로 언급만 있음.
-</li></ul>
-</div></details></div></section><section class="pg" id="2-19-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-19-lms-lms-build">2-19. LMS (LMS Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>lms</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 스태프 /lms 화면, Part 6 학생 포털">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">호주 고등교육기관용 학습관리시스템 (AI 채점, 과목 초안, 학업 위험 학생, AI 튜터)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>기관 한 곳 (SCEI-HE)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>한 기관(SCEI-HE) 맞춤 빌드이고 SMS 실코드·실제 AI 모델·배포 어느 것도 검증 안 된 상태라, 허브에 범용 "완성 LMS"로 보이면 과장이 됨.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)</span></div></div></div><div class="pgnav"><a href="#2-19-understand">제품 이해</a><a href="#2-19-price">가격</a><a href="#2-19-facts">사실 확인</a><a href="#2-19-site">사이트 반영</a><a href="#2-19-decide">결정 필요</a><a href="#2-19-files">읽은 파일</a></div><section class="pg" id="2-19-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b"><p class="ux-lead">호주 고등교육기관(HE provider)용 학습관리시스템(LMS). 강의 콘텐츠, 과제 제출, 채점, 성적 공개, 학업 위험 학생 관리, 규제 증빙, 학생 포털 + AI 튜터를 한 곳에서.</p><div class="ux-row"><div class="ux-l">특정 고객 하나를 위해 만든 형태</div><div><p class="ux-p">"Formee LMS for SCEI-HE", 기관명 "Southern Cross Institute of Higher Education (SCEI-HE)" 가 코드 안에 하드코딩 (backend/app/settings_store.py, ai/catalogue.py <code>INSTITUTION</code>).</p><p class="ux-p">학생 포털 사이드바 브랜드도 "SCEI-HE".</p></div></div><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">대학/사립 고등교육기관 경영진, 학사관리(Registrar), 컴플라이언스 담당.</p><div class="ux-chips"><span class="ux-c">사용자: 교수/튜터(teacher)</span><span class="ux-c">과목 코디네이터</span><span class="ux-c">학부 관리자</span><span class="ux-c">레지스트라</span><span class="ux-c">컴플라이언스 담당</span><span class="ux-c">학생</span></div></div></div><p class="ux-p ux-dot">Formee SMS(학생관리시스템) 옆에서 도는 별도 앱. SMS가 신원/등록/시간표/성적의 원본(system of record), LMS는 이벤트로 동기화 받음. 즉 <strong>SMS 없이는 단독 동작 안 함</strong>.</p><div class="ux-sub"><div class="ux-l">용어 풀이:</div><div class="ux-tiles n3"><div class="ux-t"><span>Unit = 과목(한 학기 13주), ULO = 과목 학습성과, AQF = 호주 학위 수준 체계, WAM = 가중 평균 점수, HD/D/C/P/F = 호주 성적 등급.</span></div><div class="ux-t"><span>CRICOS = 유학생 받는 기관/과정 등록제도. National Code 2018 Standard 8 = 유학생 출석/학업 모니터링 규정.</span></div><div class="ux-t"><span>TEQSA = 호주 고등교육 규제기관, HESF 2021 = 고등교육 기준 프레임워크. ESOS Act = 유학생 교육 서비스법.</span></div><div class="ux-t"><span>SAP = Satisfactory Academic Progress (학업 부진 단계 관리).</span></div><div class="ux-t"><span>Special consideration = 질병 등으로 인한 기한 연장 신청.</span></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b"><div class="ux-h">part1~6은 <strong>빌드 단계(build stage)</strong> 이자 기능 묶음. 누적이라 제품 모듈처럼 나눠 팔 수 있는 구조는 아님 (뒤 part가 앞 part 위에 얹힘).</div><div class="ux-rows"><div class="ux-row"><div class="ux-l">Part 1 기반</div><div><p class="ux-p">SMS 신원/권한 공유, SMS 이벤트 동기화(HMAC 웹훅, 재시도), AI 게이트웨이(LiteLLM 경유, 프롬프트 레지스트리, 예산, 개인정보 가명화, 호주 리전 강제), 스태프 /lms 화면 뼈대, AI Settings.</p></div></div><div class="ux-row"><div class="ux-l">Part 2 AI 저작</div><div><p class="ux-p">과목 개요(PDF/DOCX/PPTX)에서 13주 초안 + unit guide + 연습 퀴즈 생성, 콘텐츠 "접근성 점검"(4개 항목 + 리라이트), 평가 과제/루브릭/채점 가이드 생성.</p><p class="ux-p">사람 승인 후에만 게시(draft→in_review→approved→published).</p></div></div><div class="ux-row"><div class="ux-l">Part 3 제출·채점</div><div><div class="ux-chips"><span class="ux-c">파일 제출 + AI 사용 신고서(declaration)</span><span class="ux-c">표절 검사 인터페이스(실제 공급자 없음)</span><span class="ux-c">AI Grader(2회 채점 후 불일치/경계점수면 우선 검토)</span><span class="ux-c">채점자 검토 큐</span><span class="ux-c">성적 공개(코디네이터)</span><span class="ux-c">특별고려(연장)</span><span class="ux-c">이의신청(appeal)</span><span class="ux-c">학업 진실성(integrity) 케이스</span></div></div></div><div class="ux-row"><div class="ux-l">Part 4 위험 학생</div><div><p class="ux-p">접속/출석/성적 기반 야간 위험 점수, 개입(체크인 메시지 초안, 지원 연계, SAP 시작), CRICOS 출석 80% 미만 통지서 초안 → 컴플라이언스 담당 승인 후 발송, SAP 단계 서신.</p></div></div><div class="ux-row"><div class="ux-l">Part 5 컴플라이언스</div><div><p class="ux-p">HESF 도메인별 증빙 등록부, AI 갭 분석(예비 판단), 증빙 팩 ZIP(index.pdf + 체크섬), 과정별 TEQSA 단계/CRICOS 만료 추적, 보고서 7종(CSV/XLSX/PDF, 예약 발송), 알림 규칙 8종, 교직원 휴가 대리.</p></div></div><div class="ux-row"><div class="ux-l">Part 6 학생 포털</div><div><div class="ux-chips"><span class="ux-c">대시보드</span><span class="ux-c">내 과목/수강신청</span><span class="ux-c">과제</span><span class="ux-c">성적(WAM, GPA, 비공식 성적증명 PDF)</span><span class="ux-c">시간표</span><span class="ux-c">캘린더(iCal)</span><span class="ux-c">토론</span><span class="ux-c">라이브러리</span><span class="ux-c">지원(위기 배너)</span><span class="ux-c">프로필</span></div><p class="ux-p">"Formee AI" 소크라테스식 튜터(게시된 자료만 검색, 인용 표시) + 도구 7종(Study Assistant, Feedback Explainer, Writing Coach, Study Planner, Practice Quiz, Discussion Drafter, 요약).</p><p class="ux-p">공지(AI 주간 다이제스트), 토론 자동답변.</p></div></div><div class="ux-row"><div class="ux-l">공통 원칙</div><div><p class="ux-p">H1~H7 "사람 필수" 게이트 (판정, 성적 공개, 이의 결정, 연장 결정, 게시, 공식 서신, 컴플라이언스 완료는 AI/서비스 토큰 불가, 403 human_required).</p></div></div></div><div class="ux-h">다른 허브 툴과의 겹침 (요청 확인 사항)</div><div class="ux-rows"><div class="ux-row"><div class="ux-l"><strong>Marking &amp; Grading 겹침</div><div><p class="ux-p">큼.</strong> LMS 안에 AI Grader(grade_draft 프롬프트, 2-pass, 기준별 0.5점 반올림), 채점자 검토 큐(accept/edit/reject), 루브릭, assessor guide, 성적 공개, Feedback Explainer가 다 들어 있음 (backend/app/marking/, README_PART3.md).</p></div></div><div class="ux-row"><div class="ux-l"><strong>Course Design 겹침</div><div><p class="ux-p">중간.</strong> unit_draft(개요→13주 과목 초안), assessment_generate(과제+루브릭+가이드), learning_outcomes(ULO) 테이블, 접근성 리라이트가 있음.</p><p class="ux-p">단 프롬프트 카탈로그에 있는 <code>skills_graph</code>, <code>draft_ulo</code>(프로그램 수준 스킬 맵핑/ULO 작성)는 코드 어디서도 호출 안 됨 (catalogue.py에만 존재).</p><p class="ux-p"><code>progress_report</code>도 미사용.</p></div></div><div class="ux-row"><div class="ux-l"><strong>SMS 겹침/의존</div><div><p class="ux-p">강함.</strong> sms_changes/ 에 SMS 쪽 패치 킷(C1~C4, C7, C8) 포함.</p><p class="ux-p">출석, 성적 원본, 문서 발급, 시간표 모두 SMS 호출.</p></div></div><div class="ux-row"><div class="ux-l">Lumina for Kids</div><div><p class="ux-p">겹침 없음 (성인 고등교육 전용).</p></div></div><div class="ux-row"><div class="ux-l">Watchdog</div><div><p class="ux-p">DECISIONS Q12 "Watchdog not integrated" 로 언급만 있음.</p></div></div></div></div></div></div></section><section class="pg" id="2-19-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (AI 토큰 단가 설정칸만)
 </li><li>
@@ -6027,73 +5823,7 @@ Moodle/LTI 방향 (Q1), 표절 공급자 계약 (G7) 계획.
 </li><li>
 원본 스펙 "SCEI-HE LMS Design Report v1 and Build Specification" 은 폴더에 없음 (코드가 섹션 번호로만 참조). 프로토타입 HTML도 없음 (D-08).
 </li></ul>
-</details></section></div><h3 id="2-20-logistics-crm-logistics">2-20. Logistics CRM (Logistics)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출 없음) · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="웹 앱 HTML·JS(직원·포털·기사 앱), 캡처 없음">화면: 화면 코드 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Starter (Base) US$95 / 사용자 · Professional (Mid) US$150 / 사용자 · Full US$220 / 사용자 …</span></div><p class="pv-one">말레이시아 물류(포워더, 운송사, 3PL)용 CRM 겸 운영 시스템: 견적·예약·추적·배차·창고·통관·청구·클레임, 모듈 15·기능 103·에이전트 8, 오프라인 기사 앱</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>포워더, 운송사, 3PL (말레이시아 먼저)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 103 문서 일치, 웹·포털·기사 앱, AI 기본 local, uCustoms·운송사·전화 연결 0, MyInvois 테스트 서버, 배포 0). <strong>가격이 코드에도 있음:</strong> 사용자당 US$95/150/220 + 플랫폼 요금, 최소 10명</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>코드에 가격까지 들어 있고 화면·오프라인 앱·운영 문서가 갖춰져 출시 직전 제품처럼 보이지만, AI는 기본 오프라인이고 통관·운송사·전화 연동은 하나도 연결되지 않았으며 MyInvois도 테스트 서버뿐. 문서 가격(최소 월 약 US$1,250)이 허브 출시 임시가(US$49~199)와 수십 배 차이 나 허브 가격 표기와 충돌할 위험</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: logistics/docs/Logistics CRM - System Architecture.docx 그림 1~4 + code/phase12.zip 앱 아이콘 (화면 캡처·목업 없음, logos 폴더 비어 있음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-20/1.jpg" target="_blank"><img src="img/2-20/1.jpg" alt="논리 아키텍처 (그림 1)" loading="lazy"><span>논리 아키텍처 (그림 1)</span></a><a class="gl-i" href="img/2-20/2.jpg" target="_blank"><img src="img/2-20/2.jpg" alt="에이전트 실행 흐름 · 정책 확인, 승인, 감사 (그림 2)" loading="lazy"><span>에이전트 실행 흐름 · 정책 확인, 승인, 감사 (그림 2)</span></a><a class="gl-i" href="img/2-20/3.jpg" target="_blank"><img src="img/2-20/3.jpg" alt="테넌트 분리 수준별 라우팅 (그림 3)" loading="lazy"><span>테넌트 분리 수준별 라우팅 (그림 3)</span></a><a class="gl-i" href="img/2-20/4.jpg" target="_blank"><img src="img/2-20/4.jpg" alt="오프라인 동기화 (그림 4)" loading="lazy"><span>오프라인 동기화 (그림 4)</span></a><a class="gl-i logo" href="img/2-20/logo1.jpg" target="_blank"><img src="img/2-20/logo1.jpg" alt="앱 아이콘 (app/web/app/icon.svg)" loading="lazy"><span>앱 아이콘 (app/web/app/icon.svg)</span></a></div></div></div><div class="pgnav"><a href="#2-20-understand">제품 이해</a><a href="#2-20-price">가격</a><a href="#2-20-facts">사실 확인</a><a href="#2-20-site">사이트 반영</a><a href="#2-20-decide">결정 필요</a><a href="#2-20-files">읽은 파일</a></div><section class="pg" id="2-20-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>물류 회사(포워더, 운송사, 3PL)용 "AI-complete" 멀티테넌트 CRM 겸 운영 시스템.</strong> Concept 표현: "One AI-complete, multi-tenant system for forwarders, carriers and 3PLs that runs the whole customer and shipment lifecycle, from the first lead to the last invoice"
-</li><li>
-영업(리드, 견적, 요율)부터 예약·선적, 추적, 배차·경로, 차량·기사, 창고, 통관, 서류, 청구, 클레임, 고객 포털, 오프라인 기사·창고 앱, 분석, 관리·AI 통제까지 <strong>모듈 15개</strong>를 한 시스템에 묶음
-</li><li>
-제품 이름이 따로 없음. 모든 문서와 코드가 "Logistics CRM". 다른 12/08 CRM과 달리 "~Pulse" 이름이 아님. Full 요금제는 화이트라벨(고객사 이름·로고로 교체) 가능
-</li><li>
-용어 설명
-<ul><li>
-포워더(freight forwarder): 화주 대신 운송·통관을 주선하는 회사. 3PL: 보관·배송을 대신 운영하는 물류 대행사
-</li><li>
-테넌트(tenant): 이 시스템을 쓰는 고객 회사 하나. 3PL은 자기 고객사를 "하위 테넌트"로 둘 수 있음
-</li><li>
-자율 수준 A1 / A2 / A3: 사용자에게 초안 / 승인 대기열 / 한도 안에서 직접 실행
-</li><li>
-격리 수준 L1~L4: 공유 DB에서 전용 DB·전용 인프라까지, 고객사 데이터를 얼마나 떼어 놓는지
-</li><li>
-MyInvois: 말레이시아 국세청 전자세금계산서 시스템. uCustoms: 말레이시아 관세청 시스템
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-1차: 말레이시아의 포워더, 운송사, 3PL. 다음 시장 싱가포르, 태국, 베트남, 인도네시아(Concept 12장 가정)
-</li><li>
-사용자: 대표·총괄, 영업·키어카운트, 견적 데스크, 고객 서비스, 운영·배차, 창고, 통관, 재무, 기사(오프라인 앱), 고객사 담당자(포털, 무료)
-</li><li>
-첫 파일럿 제안: 사용자 20~40명 포워더 2곳(그중 1곳은 3PL 사업 포함)
-</li><li>
-언어: 영어·말레이어 먼저, 음성·기사 앱은 이후 중국어·타밀어
-</li><li>
-문서 수신: "Azeezur Rahaman (Zubair), Director, Formee / SCEI". 실제 고객 이름 없음, 데모 회사 "demo"
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-모든 모듈·기능·에이전트를 테넌트, 하위 테넌트, 역할, 사용자 단위로 켜고 끔
-</li><li>
-"People commit, AI prepares": 가격, 책임, 통관 상태, 안전을 확정하는 일은 고객사가 정한 한도 밖이면 지정 승인자에게
-</li><li>
-받은 것으로 만들기: 이메일·WhatsApp·서류(B/L, 인보이스)에서 예약, 서류, 청구를 자동 생성. 컨테이너 번호는 ISO 6346 체크 숫자로 검증
-</li><li>
-고객사(테넌트)별 데이터, 설정, 프롬프트, 지식, 키, AI 예산, 감사 기록 분리. 테넌트 데이터로 공용 모델을 학습하지 않음
-</li><li>
-오프라인 기사·창고 앱(설치형 웹 앱): 신호 없이 일하고 나중에 동기화, 배송 증빙이 같은 시간에 청구로
-</li><li>
-프롬프트 인젝션 방어: 이메일·서류·메시지는 항상 <code>&lt;untrusted_content&gt;</code>로 넘기고 도구는 허용 목록만
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-모듈 15개(괄호는 최소 요금제): 1 선적·예약(Base), 2 CRM(Base), 3 견적·요율(Base), 4 추적·가시성(Base), 5 배차·경로(Mid), 6 차량·기사(Mid), 7 창고(Full), 8 통관·컴플라이언스(Full), 9 서류(Base), 10 청구·지급(Base), 11 클레임·사고(Mid), 12 고객 포털(Mid), 13 오프라인 기사·창고 앱(Mid), 14 대시보드·분석(Base), 15 관리·AI 통제 센터(Base)
-</li><li>
-AI 에이전트 8개(코드 <code>catalogue_data.json</code>)
-<ul><li>
-고객 응대 5개: AG-01 Lead Generation, AG-02 Email, AG-03 WhatsApp, AG-04 Negotiation, AG-05 Voice
-</li><li>
-시스템 3개: AG-06 Routing, AG-07 Exception Handling, AG-08 Monitoring
-</li></ul>
-</li><li>
-내장 AI: 예약 접수, 선적 코파일럿, 거래처 요약, 메시지 초안, 요율표 읽기, 서류 질의응답, 고정 데이터셋 위 자연어 질문(SQL 직접 실행 안 함), 서술형 보고서, 관리자 코파일럿, 운전면허 읽기, 파손 사진 확인, 통화·회의 요약, "기능 도우미"(말로 설정 변경)
-</li><li>
-자동화: 결제 독촉, 견적 후속·만료, 허가·면허 만료 알림, 서비스 수준 알림, 주간 보고, 사용자 규칙과 서명된 웹훅, CSV 가져오기·내보내기, MyInvois QR이 들어간 PDF 인보이스, 초대·비밀번호 재설정, 2단계 인증
-</li><li>
-멀티테넌시: 데이터 내보내기, 삭제 증명서, 고객사 도메인, 격리 수준 간 실시간 이동
-</li><li>
-화면(빌드 보고서 주장): 직원 화면 44개, 고객 포털, 배송 시간 선택 페이지, 오프라인 기사·창고 앱. 화면 수는 직접 세지 않음(페이지 묶음 JS 파일 10개: home, sell, move, ops, finance, inbox, automation, admin, platform, docs)
-</li></ul>
-</div></div></div></section><section class="pg" id="2-20-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-20-logistics-crm-logistics">2-20. Logistics CRM (Logistics)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출 없음) · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="웹 앱 HTML·JS(직원·포털·기사 앱), 캡처 없음">화면: 화면 코드 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Starter (Base) US$95 / 사용자 · Professional (Mid) US$150 / 사용자 · Full US$220 / 사용자 …</span></div><p class="pv-one">말레이시아 물류(포워더, 운송사, 3PL)용 CRM 겸 운영 시스템: 견적·예약·추적·배차·창고·통관·청구·클레임, 모듈 15·기능 103·에이전트 8, 오프라인 기사 앱</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>포워더, 운송사, 3PL (말레이시아 먼저)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 103 문서 일치, 웹·포털·기사 앱, AI 기본 local, uCustoms·운송사·전화 연결 0, MyInvois 테스트 서버, 배포 0). <strong>가격이 코드에도 있음:</strong> 사용자당 US$95/150/220 + 플랫폼 요금, 최소 10명</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>코드에 가격까지 들어 있고 화면·오프라인 앱·운영 문서가 갖춰져 출시 직전 제품처럼 보이지만, AI는 기본 오프라인이고 통관·운송사·전화 연동은 하나도 연결되지 않았으며 MyInvois도 테스트 서버뿐. 문서 가격(최소 월 약 US$1,250)이 허브 출시 임시가(US$49~199)와 수십 배 차이 나 허브 가격 표기와 충돌할 위험</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: logistics/docs/Logistics CRM - System Architecture.docx 그림 1~4 + code/phase12.zip 앱 아이콘 (화면 캡처·목업 없음, logos 폴더 비어 있음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-20/1.jpg" target="_blank"><img src="img/2-20/1.jpg" alt="논리 아키텍처 (그림 1)" loading="lazy"><span>논리 아키텍처 (그림 1)</span></a><a class="gl-i" href="img/2-20/2.jpg" target="_blank"><img src="img/2-20/2.jpg" alt="에이전트 실행 흐름 · 정책 확인, 승인, 감사 (그림 2)" loading="lazy"><span>에이전트 실행 흐름 · 정책 확인, 승인, 감사 (그림 2)</span></a><a class="gl-i" href="img/2-20/3.jpg" target="_blank"><img src="img/2-20/3.jpg" alt="테넌트 분리 수준별 라우팅 (그림 3)" loading="lazy"><span>테넌트 분리 수준별 라우팅 (그림 3)</span></a><a class="gl-i" href="img/2-20/4.jpg" target="_blank"><img src="img/2-20/4.jpg" alt="오프라인 동기화 (그림 4)" loading="lazy"><span>오프라인 동기화 (그림 4)</span></a><a class="gl-i logo" href="img/2-20/logo1.jpg" target="_blank"><img src="img/2-20/logo1.jpg" alt="앱 아이콘 (app/web/app/icon.svg)" loading="lazy"><span>앱 아이콘 (app/web/app/icon.svg)</span></a></div></div></div><div class="pgnav"><a href="#2-20-understand">제품 이해</a><a href="#2-20-price">가격</a><a href="#2-20-facts">사실 확인</a><a href="#2-20-site">사이트 반영</a><a href="#2-20-decide">결정 필요</a><a href="#2-20-files">읽은 파일</a></div><section class="pg" id="2-20-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>물류 회사(포워더, 운송사, 3PL)용 "AI-complete" 멀티테넌트 CRM 겸 운영 시스템.</strong> Concept 표현: "One AI-complete, multi-tenant system for forwarders, carriers and 3PLs that runs the whole customer and shipment lifecycle, from the first lead to the last invoice"</p><p class="ux-p ux-dot">영업(리드, 견적, 요율)부터 예약·선적, 추적, 배차·경로, 차량·기사, 창고, 통관, 서류, 청구, 클레임, 고객 포털, 오프라인 기사·창고 앱, 분석, 관리·AI 통제까지 <strong>모듈 15개</strong>를 한 시스템에 묶음</p><p class="ux-p ux-dot">제품 이름이 따로 없음. 모든 문서와 코드가 "Logistics CRM". 다른 12/08 CRM과 달리 "~Pulse" 이름이 아님. Full 요금제는 화이트라벨(고객사 이름·로고로 교체) 가능</p><details class="ux-gl"><summary>용어 설명</summary><dl><dt>포워더(freight forwarder)</dt><dd>화주 대신 운송·통관을 주선하는 회사. 3PL: 보관·배송을 대신 운영하는 물류 대행사</dd><dt>테넌트(tenant)</dt><dd>이 시스템을 쓰는 고객 회사 하나. 3PL은 자기 고객사를 "하위 테넌트"로 둘 수 있음</dd><dt>자율 수준 A1 / A2 / A3</dt><dd>사용자에게 초안 / 승인 대기열 / 한도 안에서 직접 실행</dd><dt>격리 수준 L1~L4</dt><dd>공유 DB에서 전용 DB·전용 인프라까지, 고객사 데이터를 얼마나 떼어 놓는지</dd><dt>MyInvois</dt><dd>말레이시아 국세청 전자세금계산서 시스템. uCustoms: 말레이시아 관세청 시스템</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">1차</div><div><p class="ux-p">말레이시아의 포워더, 운송사, 3PL.</p><p class="ux-p">다음 시장 싱가포르, 태국, 베트남, 인도네시아(Concept 12장 가정)</p></div></div><div class="ux-row"><div class="ux-l">사용자</div><div><div class="ux-chips"><span class="ux-c">대표·총괄</span><span class="ux-c">영업·키어카운트</span><span class="ux-c">견적 데스크</span><span class="ux-c">고객 서비스</span><span class="ux-c">운영·배차</span><span class="ux-c">창고</span><span class="ux-c">통관</span><span class="ux-c">재무</span><span class="ux-c">기사(오프라인 앱)</span><span class="ux-c">고객사 담당자(포털, 무료)</span></div></div></div><div class="ux-row"><div class="ux-l">첫 파일럿 제안</div><div><p class="ux-p">사용자 20~40명 포워더 2곳(그중 1곳은 3PL 사업 포함)</p></div></div><div class="ux-row"><div class="ux-l">언어</div><div><p class="ux-p">영어·말레이어 먼저, 음성·기사 앱은 이후 중국어·타밀어</p></div></div><div class="ux-row"><div class="ux-l">문서 수신</div><div><p class="ux-p">"Azeezur Rahaman (Zubair), Director, Formee / SCEI".</p><p class="ux-p">실제 고객 이름 없음, 데모 회사 "demo"</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><p class="ux-p ux-dot">모든 모듈·기능·에이전트를 테넌트, 하위 테넌트, 역할, 사용자 단위로 켜고 끔</p><div class="ux-row"><div class="ux-l">"People commit, AI prepares"</div><div><p class="ux-p">가격, 책임, 통관 상태, 안전을 확정하는 일은 고객사가 정한 한도 밖이면 지정 승인자에게</p></div></div><div class="ux-row"><div class="ux-l">받은 것으로 만들기</div><div><p class="ux-p">이메일·WhatsApp·서류(B/L, 인보이스)에서 예약, 서류, 청구를 자동 생성.</p><p class="ux-p">컨테이너 번호는 ISO 6346 체크 숫자로 검증</p></div></div><p class="ux-p ux-dot">고객사(테넌트)별 데이터, 설정, 프롬프트, 지식, 키, AI 예산, 감사 기록 분리. 테넌트 데이터로 공용 모델을 학습하지 않음</p><div class="ux-row"><div class="ux-l">오프라인 기사·창고 앱(설치형 웹 앱)</div><div><p class="ux-p">신호 없이 일하고 나중에 동기화, 배송 증빙이 같은 시간에 청구로</p></div></div><div class="ux-row"><div class="ux-l">프롬프트 인젝션 방어</div><div><p class="ux-p">이메일·서류·메시지는 항상 <code>&lt;untrusted_content&gt;</code>로 넘기고 도구는 허용 목록만</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">모듈 15개(괄호는 최소 요금제)</div><div><div class="ux-chips"><span class="ux-c">1 선적·예약(Base)</span><span class="ux-c">2 CRM(Base)</span><span class="ux-c">3 견적·요율(Base)</span><span class="ux-c">4 추적·가시성(Base)</span><span class="ux-c">5 배차·경로(Mid)</span><span class="ux-c">6 차량·기사(Mid)</span><span class="ux-c">7 창고(Full)</span><span class="ux-c">8 통관·컴플라이언스(Full)</span><span class="ux-c">9 서류(Base)</span><span class="ux-c">10 청구·지급(Base)</span><span class="ux-c">11 클레임·사고(Mid)</span><span class="ux-c">12 고객 포털(Mid)</span><span class="ux-c">13 오프라인 기사·창고 앱(Mid)</span><span class="ux-c">14 대시보드·분석(Base)</span><span class="ux-c">15 관리·AI 통제 센터(Base)</span></div></div></div><div class="ux-sub"><div class="ux-l">AI 에이전트 8개(코드 <code>catalogue_data.json</code>)</div><div class="ux-tiles n2"><div class="ux-t"><b>고객 응대 5개</b><span>AG-01 Lead Generation, AG-02 Email, AG-03 WhatsApp, AG-04 Negotiation, AG-05 Voice</span></div><div class="ux-t"><b>시스템 3개</b><span>AG-06 Routing, AG-07 Exception Handling, AG-08 Monitoring</span></div></div></div><div class="ux-row"><div class="ux-l">내장 AI</div><div><div class="ux-chips"><span class="ux-c">예약 접수</span><span class="ux-c">선적 코파일럿</span><span class="ux-c">거래처 요약</span><span class="ux-c">메시지 초안</span><span class="ux-c">요율표 읽기</span><span class="ux-c">서류 질의응답</span><span class="ux-c">고정 데이터셋 위 자연어 질문(SQL 직접 실행 안 함)</span><span class="ux-c">서술형 보고서</span><span class="ux-c">관리자 코파일럿</span><span class="ux-c">운전면허 읽기</span><span class="ux-c">파손 사진 확인</span><span class="ux-c">통화·회의 요약</span><span class="ux-c">"기능 도우미"(말로 설정 변경)</span></div></div></div><div class="ux-row"><div class="ux-l">자동화</div><div><div class="ux-chips"><span class="ux-c">결제 독촉</span><span class="ux-c">견적 후속·만료</span><span class="ux-c">허가·면허 만료 알림</span><span class="ux-c">서비스 수준 알림</span><span class="ux-c">주간 보고</span><span class="ux-c">사용자 규칙과 서명된 웹훅</span><span class="ux-c">CSV 가져오기·내보내기</span><span class="ux-c">MyInvois QR이 들어간 PDF 인보이스</span><span class="ux-c">초대·비밀번호 재설정</span><span class="ux-c">2단계 인증</span></div></div></div><div class="ux-row"><div class="ux-l">멀티테넌시</div><div><p class="ux-p">데이터 내보내기, 삭제 증명서, 고객사 도메인, 격리 수준 간 실시간 이동</p></div></div><div class="ux-row"><div class="ux-l">화면(빌드 보고서 주장)</div><div><p class="ux-p">직원 화면 44개, 고객 포털, 배송 시간 선택 페이지, 오프라인 기사·창고 앱.</p><p class="ux-p">화면 수는 직접 세지 않음(페이지 묶음 JS 파일 10개: home, sell, move, ops, finance, inbox, automation, admin, platform, docs)</p></div></div></div></div></div></div></section><section class="pg" id="2-20-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (문서 + 코드: 사용자당 US$95 / 150 / 220 + 플랫폼 요금, 최소 10명)
 </li><li>
@@ -6316,63 +6046,7 @@ Defence CRM과 같은 시기·방식으로 만든 문서인지(같은 환율 근
 </li><li>
 규모(phase12): 파이썬 100개, 웹 HTML·JS·CSS 약 3,700줄, 기능 103개(모듈 15개), 에이전트 8개
 </li></ul>
-</details></section></div><h3 id="2-21-lumina-kids-build">2-21. Lumina (Kids Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>lumina-for-kids</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-shot" title="React + TS PWA, 스크린샷(phase5-ask-lumi.png 등)">화면: 화면 캡처 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Family $129 · Student (one child) $59 · Teacher Free …</span></div><p class="pv-one">Prep부터 Year 12까지 아이용 AI 학습 앱 (AI 튜터, 책 읽기, 교사 도구)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>부모, 학생, 교사, 학교</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (AI·결제 시뮬레이션, 과목 레슨 미구현)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>아동 대상 AI 앱인데 법률 검토·실모델 안전성 평가가 모두 미완이고, 덱이 내세우는 차별점 (in-country 데이터, BM·산스크리트·타밀, PE, 10개 교육과정) 대부분이 코드에 없어 사이트에 쓰면 과장 광고가 됨.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Kids Build/Code/lumina-phase8.zip › web/docs/screenshots (앱 캡처)</span></div><div class="gl-row"><a class="gl-i" href="img/2-21/1.jpg" target="_blank"><img src="img/2-21/1.jpg" alt="홈 · Sprouts 연령대, 태블릿 (phase2)" loading="lazy"><span>홈 · Sprouts 연령대, 태블릿 (phase2)</span></a><a class="gl-i" href="img/2-21/2.jpg" target="_blank"><img src="img/2-21/2.jpg" alt="Learn · Navigators 연령대, 태블릿 (phase2)" loading="lazy"><span>Learn · Navigators 연령대, 태블릿 (phase2)</span></a><a class="gl-i" href="img/2-21/3.jpg" target="_blank"><img src="img/2-21/3.jpg" alt="Ask Lumi AI 질문 (phase5)" loading="lazy"><span>Ask Lumi AI 질문 (phase5)</span></a><a class="gl-i" href="img/2-21/4.jpg" target="_blank"><img src="img/2-21/4.jpg" alt="Family dashboard (phase3)" loading="lazy"><span>Family dashboard (phase3)</span></a><a class="gl-i" href="img/2-21/5.jpg" target="_blank"><img src="img/2-21/5.jpg" alt="책 읽기 화면, 태블릿 (phase6)" loading="lazy"><span>책 읽기 화면, 태블릿 (phase6)</span></a></div></div></div><div class="pgnav"><a href="#2-21-understand">제품 이해</a><a href="#2-21-price">가격</a><a href="#2-21-facts">사실 확인</a><a href="#2-21-site">사이트 반영</a><a href="#2-21-decide">결정 필요</a><a href="#2-21-files">읽은 파일</a></div><section class="pg" id="2-21-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc half"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-아이용 AI 학습 앱. 한 프로필로 Prep(초등 입학 전후)부터 Year 12(고3)까지, 전 과목 + 언어 + 체육(PE)을 AI 튜터 "버디"와 함께 배운다는 비전
-</li><li>
-CEO 비전 문구: "the best kid-friendly AI learning app in the world, with every feature and no real competitor" (Spec v6)
-</li><li>
-구매자: 부모(가족 플랜), 학생 개인, 교사 개인, 학교(교사 수 기준). 사용자: 아이 4~18세 (코드는 3~18세)
-</li><li>
-회사: Formee Pty Ltd (호주). 문서는 "Prepared for Azeezur Rahaman (Zubair), Director, SCEI / Formee Holdings"
-</li><li>
-용어
-<ul><li>
-Socratic tutoring: 답을 바로 주지 않고 질문·힌트로 스스로 풀게 유도하는 방식 (Khanmigo 방식)
-</li><li>
-VPC (Verifiable Parental Consent): 부모임을 검증한 동의 (COPPA 요구)
-</li><li>
-Parent gate: 아이가 못 넘어가게 어른용 문제로 막는 화면
-</li><li>
-Curriculum alignment: 각 나라 교육과정 성취기준에 콘텐츠·답변을 맞추는 것
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b">
-<p>문서상 기능 (계획)</p>
-<ul><li>
-연령별 4개 UI 모드 (한 앱): Sprout 4-6 · Explorer 7-9 · Navigator 10-13 · Scholar 14-18 (Pitch, Arch §1.1)
-</li><li>
-Socratic AI 튜터 (힌트 먼저, 2번 시도 후 풀이), 숙제 사진 → 힌트
-</li><li>
-Language Speaking Studio: 말레이어(BM), 산스크리트, 타밀, 중국어 성조, 일본어, 한국어, 프랑스어 발음 피드백
-</li><li>
-PE &amp; Movement Coach: 기기 내 동작 피드백
-</li><li>
-부모 대시보드: 과목별 시간, 대화 기록 전체 열람, 안전 알림, 시간 제한, 주간 이메일
-</li><li>
-교사/학교 도구, 10개 교육과정 정렬, 무료 오픈 라이브러리 읽기, 10개국 동시 출시, 앱 언어 4개 (en, 简体中文, 日本語, 한국어)
-</li><li>
-로드맵 (Pitch): Phase 1 Pilot (SCEI 협력 학교, Prep-Y6 수학·영어·BM) → 2 Grow → 3 Scale (Scholar, PE, 오프라인) → 4 Expand (10개국, China cell). 시점 미정
-</li></ul>
-<p>코드 Phase 1~8 = <strong>빌드 단계</strong> (제품 모듈 아님, 누적 zip). README 기준</p>
-<ul><li>
-P1 백엔드 기초 (FastAPI): 시장/교육과정/연령대/플랜 카탈로그, AI 라우터
-</li><li>
-P2 아이용 인터페이스 (React + TS PWA)
-</li><li>
-P3 계정·가족·학교·동의 (아이는 계정 없음, 클래스 코드 + 그림 3개 로그인)
-</li><li>
-P4 결제 (Stripe·PayPal·Alipay 어댑터, 시뮬레이션) + 결제를 성인 확인으로 사용
-</li><li>
-P5 AI 튜터 "Ask Lumi" (안전 필터, 헬프라인, 부모 알림)
-</li><li>
-P6 라이브러리 (CC BY/퍼블릭 도메인 책 리더, Read to me)
-</li><li>
-P7 교사 도구 (과제, 학급 진도, 보고서 공유 링크)
-</li><li>
-P8 하드닝·배포 코드 (Azure Bicep, Alibaba Terraform, 보존 정책)
-</li></ul>
-</div></div></div></section><section class="pg" id="2-21-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-21-lumina-kids-build">2-21. Lumina (Kids Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>lumina-for-kids</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-shot" title="React + TS PWA, 스크린샷(phase5-ask-lumi.png 등)">화면: 화면 캡처 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Family $129 · Student (one child) $59 · Teacher Free …</span></div><p class="pv-one">Prep부터 Year 12까지 아이용 AI 학습 앱 (AI 튜터, 책 읽기, 교사 도구)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>부모, 학생, 교사, 학교</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (AI·결제 시뮬레이션, 과목 레슨 미구현)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>아동 대상 AI 앱인데 법률 검토·실모델 안전성 평가가 모두 미완이고, 덱이 내세우는 차별점 (in-country 데이터, BM·산스크리트·타밀, PE, 10개 교육과정) 대부분이 코드에 없어 사이트에 쓰면 과장 광고가 됨.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Kids Build/Code/lumina-phase8.zip › web/docs/screenshots (앱 캡처)</span></div><div class="gl-row"><a class="gl-i" href="img/2-21/1.jpg" target="_blank"><img src="img/2-21/1.jpg" alt="홈 · Sprouts 연령대, 태블릿 (phase2)" loading="lazy"><span>홈 · Sprouts 연령대, 태블릿 (phase2)</span></a><a class="gl-i" href="img/2-21/2.jpg" target="_blank"><img src="img/2-21/2.jpg" alt="Learn · Navigators 연령대, 태블릿 (phase2)" loading="lazy"><span>Learn · Navigators 연령대, 태블릿 (phase2)</span></a><a class="gl-i" href="img/2-21/3.jpg" target="_blank"><img src="img/2-21/3.jpg" alt="Ask Lumi AI 질문 (phase5)" loading="lazy"><span>Ask Lumi AI 질문 (phase5)</span></a><a class="gl-i" href="img/2-21/4.jpg" target="_blank"><img src="img/2-21/4.jpg" alt="Family dashboard (phase3)" loading="lazy"><span>Family dashboard (phase3)</span></a><a class="gl-i" href="img/2-21/5.jpg" target="_blank"><img src="img/2-21/5.jpg" alt="책 읽기 화면, 태블릿 (phase6)" loading="lazy"><span>책 읽기 화면, 태블릿 (phase6)</span></a></div></div></div><div class="pgnav"><a href="#2-21-understand">제품 이해</a><a href="#2-21-price">가격</a><a href="#2-21-facts">사실 확인</a><a href="#2-21-site">사이트 반영</a><a href="#2-21-decide">결정 필요</a><a href="#2-21-files">읽은 파일</a></div><section class="pg" id="2-21-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b"><p class="ux-lead">아이용 AI 학습 앱. 한 프로필로 Prep(초등 입학 전후)부터 Year 12(고3)까지, 전 과목 + 언어 + 체육(PE)을 AI 튜터 "버디"와 함께 배운다는 비전</p><div class="ux-rows"><div class="ux-row"><div class="ux-l">CEO 비전 문구</div><div><p class="ux-p">"the best kid-friendly AI learning app in the world, with every feature and no real competitor" (Spec v6)</p></div></div><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">부모(가족 플랜), 학생 개인, 교사 개인, 학교(교사 수 기준).</p><p class="ux-p">사용자: 아이 4~18세 (코드는 3~18세)</p></div></div><div class="ux-row"><div class="ux-l">회사</div><div><p class="ux-p">Formee Pty Ltd (호주).</p><p class="ux-p">문서는 "Prepared for Azeezur Rahaman (Zubair), Director, SCEI / Formee Holdings"</p></div></div><div class="ux-sub"><div class="ux-l">용어</div><div class="ux-tiles n3"><div class="ux-t"><b>Socratic tutoring</b><span>답을 바로 주지 않고 질문·힌트로 스스로 풀게 유도하는 방식 (Khanmigo 방식)</span></div><div class="ux-t"><b>VPC (Verifiable Parental Consent)</b><span>부모임을 검증한 동의 (COPPA 요구)</span></div><div class="ux-t"><b>Parent gate</b><span>아이가 못 넘어가게 어른용 문제로 막는 화면</span></div><div class="ux-t"><b>Curriculum alignment</b><span>각 나라 교육과정 성취기준에 콘텐츠·답변을 맞추는 것</span></div></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b"><div class="ux-h">문서상 기능 (계획)</div><div class="ux-rows"><div class="ux-row"><div class="ux-l">연령별 4개 UI 모드 (한 앱)</div><div><p class="ux-p">Sprout 4-6 · Explorer 7-9 · Navigator 10-13 · Scholar 14-18 (Pitch, Arch §1.1)</p></div></div><p class="ux-p ux-dot">Socratic AI 튜터 (힌트 먼저, 2번 시도 후 풀이), 숙제 사진 → 힌트</p><div class="ux-row"><div class="ux-l">Language Speaking Studio</div><div><div class="ux-chips"><span class="ux-c">말레이어(BM)</span><span class="ux-c">산스크리트</span><span class="ux-c">타밀</span><span class="ux-c">중국어 성조</span><span class="ux-c">일본어</span><span class="ux-c">한국어</span><span class="ux-c">프랑스어 발음 피드백</span></div></div></div><div class="ux-row"><div class="ux-l">PE &amp; Movement Coach</div><div><p class="ux-p">기기 내 동작 피드백</p></div></div><div class="ux-row"><div class="ux-l">부모 대시보드</div><div><div class="ux-chips"><span class="ux-c">과목별 시간</span><span class="ux-c">대화 기록 전체 열람</span><span class="ux-c">안전 알림</span><span class="ux-c">시간 제한</span><span class="ux-c">주간 이메일</span></div></div></div><p class="ux-p ux-dot">교사/학교 도구, 10개 교육과정 정렬, 무료 오픈 라이브러리 읽기, 10개국 동시 출시, 앱 언어 4개 (en, 简体中文, 日本語, 한국어)</p><div class="ux-row"><div class="ux-l">로드맵 (Pitch)</div><div><p class="ux-p">Phase 1 Pilot (SCEI 협력 학교, Prep-Y6 수학·영어·BM) → 2 Grow → 3 Scale (Scholar, PE, 오프라인) → 4 Expand (10개국, China cell).</p><p class="ux-p">시점 미정</p></div></div></div><div class="ux-h">코드 Phase 1~8 = <strong>빌드 단계</strong> (제품 모듈 아님, 누적 zip). README 기준</div><div class="ux-row"><div class="ux-l">P1 백엔드 기초 (FastAPI)</div><div><p class="ux-p">시장/교육과정/연령대/플랜 카탈로그, AI 라우터</p></div></div><p class="ux-p ux-dot">P2 아이용 인터페이스 (React + TS PWA)</p><p class="ux-p ux-dot">P3 계정·가족·학교·동의 (아이는 계정 없음, 클래스 코드 + 그림 3개 로그인)</p><p class="ux-p ux-dot">P4 결제 (Stripe·PayPal·Alipay 어댑터, 시뮬레이션) + 결제를 성인 확인으로 사용</p><p class="ux-p ux-dot">P5 AI 튜터 "Ask Lumi" (안전 필터, 헬프라인, 부모 알림)</p><p class="ux-p ux-dot">P6 라이브러리 (CC BY/퍼블릭 도메인 책 리더, Read to me)</p><p class="ux-p ux-dot">P7 교사 도구 (과제, 학급 진도, 보고서 공유 링크)</p><p class="ux-p ux-dot">P8 하드닝·배포 코드 (Azure Bicep, Alibaba Terraform, 보존 정책)</p></div></div></div></section><section class="pg" id="2-21-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (suggested: Pitch Deck, Benchmark)
 </li><li>
@@ -6639,60 +6313,7 @@ Archive/ (ls만): <code>03_Sprout_to_Scholar_Pitch_Deck.pdf/.pptx</code>, <code>
 </li><li>
 못 읽은 것 없음. 코드는 실행 안 함 (테스트 통과 여부 미확인)
 </li></ul>
-</details></section></div><h3 id="2-22-marketpulse-sales-marketing-marketpulse">2-22. MarketPulse (Sales &amp; Marketing (MarketPulse))<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · AI CRM 에디션(업종 없는 기본형) · <strong>새로 추가 필요, Pulse 관계 확정 전 공개 보류 권장</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-both" title="목업 PNG 10장 + 작은 웹 클라이언트(약 415줄)">화면: 화면 코드 + 목업</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Starter A$286 · Growth A$793 · Complete A$1,828 …</span></div><p class="pv-one">호주·말레이시아 중소기업용 마케팅·영업 CRM: 받은편지함, 리드, 파이프라인, 견적, 예측, <strong>SNS 게시 캘린더·콘텐츠 생성 에이전트</strong>, 에이전트 16개</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>호주·말레이시아 중소·중견기업 마케팅·영업팀</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 85 직접 셈·주장 없음, 채널 기본 sandbox, AI 기본 오프라인 대체, 웹 화면 약 415줄, 목업 10장, 배포 0). <strong>가격이 코드에도 있음:</strong> A$249/690/1,590, RM549/1,490/3,490</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>이름("Pulse CRM family"), 색, SNS 콘텐츠 캘린더·생성 에이전트까지 운영 중인 우리 Pulse와 겹쳐, 허브에 올리면 고객이 Pulse와 MarketPulse를 같은 제품이나 대체 제품으로 읽을 위험이 가장 큼. 목업은 완성 SaaS처럼 보이지만 실제 웹 화면은 작고 채널은 기본 sandbox</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Sales & Marketing (MarketPulse)/docs/MarketPulse_Client_Mockups.zip (클라이언트용 목업 10장 중 5장, 데모 데이터)</span></div><div class="gl-row"><a class="gl-i" href="img/2-22/1.jpg" target="_blank"><img src="img/2-22/1.jpg" alt="Home dashboard (01)" loading="lazy"><span>Home dashboard (01)</span></a><a class="gl-i" href="img/2-22/2.jpg" target="_blank"><img src="img/2-22/2.jpg" alt="Unified inbox (02)" loading="lazy"><span>Unified inbox (02)</span></a><a class="gl-i" href="img/2-22/3.jpg" target="_blank"><img src="img/2-22/3.jpg" alt="Pipeline (03)" loading="lazy"><span>Pipeline (03)</span></a><a class="gl-i" href="img/2-22/4.jpg" target="_blank"><img src="img/2-22/4.jpg" alt="Approvals · 협상 (04)" loading="lazy"><span>Approvals · 협상 (04)</span></a><a class="gl-i" href="img/2-22/5.jpg" target="_blank"><img src="img/2-22/5.jpg" alt="Campaign · 소셜 캘린더 (09)" loading="lazy"><span>Campaign · 소셜 캘린더 (09)</span></a></div></div></div><div class="pgnav"><a href="#2-22-understand">제품 이해</a><a href="#2-22-price">가격</a><a href="#2-22-facts">사실 확인</a><a href="#2-22-site">사이트 반영</a><a href="#2-22-decide">결정 필요</a><a href="#2-22-files">읽은 파일</a></div><section class="pg" id="2-22-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>호주·말레이시아 중소기업용 AI-first 마케팅·영업 CRM.</strong> README 첫 줄: "AI-first, multi-tenant marketing and sales CRM for Australia and Malaysia (Pulse CRM family)"
-</li><li>
-특정 업종이 아니라 <strong>일반 중소기업(마케터 1~3명, 영업팀)</strong> 대상. 다른 12/08 CRM이 업종별(건설, 의료, 교육 등)인 것과 달리 MarketPulse는 업종 없는 "기본형"
-</li><li>
-리드 수집·점수·배정, 통합 받은편지함(이메일, WhatsApp, SMS, Facebook, Instagram, TikTok, LinkedIn, 전화), 파이프라인·시퀀스, <strong>캠페인·SNS 게시 캘린더</strong>, 견적, 매출 예측, 기여 분석, AI 에이전트 16개
-</li><li>
-데모 회사: "Lumen Interiors"(시드니·쿠알라룸푸르, Complete), "Kedai Kopi Rimba Sdn Bhd"(말레이시아, Starter)
-</li><li>
-용어 설명
-<ul><li>
-자율 수준 L0~L3: L0·L1은 승인 대기열에 올림, L2는 실행 후 알림, L3는 실행. 에이전트마다 최대치가 있음(협상 에이전트 최대 L1 = 항상 사람 승인)
-</li><li>
-BYOK: 고객사가 자기 암호화 키를 가져와 쓰는 방식
-</li><li>
-기여 분석(attribution): 매출이 어느 채널·캠페인에서 왔는지 나누어 보는 분석
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-호주·말레이시아의 중소·중견기업. 페르소나: 대표, 마케터(1~3명, Meta·TikTok·LinkedIn·이메일 캠페인), 영업 담당, 이중 언어 팀(WhatsApp·TikTok 중심, 말레이어·중국어)
-</li><li>
-말레이시아 정부 보조금(MSME Digital Grant MADANI, 최대 50%·RM5,000) 활용을 판매 전략에 포함
-</li><li>
-실제 고객 없음
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-모든 기능을 스위치로(<code>crm.<em></code>, <code>mkt.</em></code>, <code>chan.<em></code>, <code>soc.</em></code>, <code>ai.*</code> 키), 요금제가 켤 수 있는 범위를 정함
-</li><li>
-AI 게이트웨이 하나: 권한(스위치) → 정책(개인정보 가림, 버전 관리 프롬프트) → 예산(80% 알림, 100% 정지) → 호출 → 실패 시 오프라인 대체 → 과금
-</li><li>
-오프라인 대체가 영어·말레이어·중국어 규칙·템플릿으로 답함
-</li><li>
-수신거부는 에이전트 수준과 관계없이 항상 적용. WhatsApp 24시간 창 밖은 승인된 템플릿만
-</li><li>
-플랫폼 계정 하나는 한 고객사에만 연결 가능(데이터 섞임 방지)
-</li><li>
-이벤트 훅 3개(<code>lead.created</code>, <code>message.received</code>, <code>deal.stage_changed</code>)를 서명된 웹훅으로 전달
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-에이전트 16개(<code>catalog.py</code>): 1 Lead Capture &amp; Enrichment, 2 Lead Scoring &amp; Routing, 3 Personalised Outreach Writer, 4 Meeting Scheduler, 5 Data Hygiene &amp; De-dup, 6 Churn &amp; Upsell Predictor, <strong>7 Campaign Content Generator</strong>, <strong>8 Social Listening &amp; Competitor Tracker</strong>, 9 Analytics Narrator, 10 Onboarding &amp; Customer Success Check-ins, 11 Proposal &amp; Quote Generator, 12 Lead Generation Agent, 13 Email Agent, 14 WhatsApp Agent, 15 Negotiation Agent, 16 Voice Agent
-</li><li>
-SNS(Concept 7장): Facebook·Instagram(게시물, 릴스, 스토리 게시·예약, 댓글·DM, 리드 광고, 경쟁사 공개 페이지 모니터링), TikTok(영상·이미지 게시, 댓글, 리드 광고), LinkedIn(Growth부터)
-</li><li>
-영업: 파이프라인, 시퀀스, 전화(통화 분석), 견적(GST·SST), 매출 예측, 협상(사람 승인 필수)
-</li><li>
-마케팅: 이메일, 자동화 여정, 랜딩 페이지, 점수, 기여 분석, ABM
-</li><li>
-관리: 테넌트 격리 화면, 스위치·AI 설정, 전용 DB(silo), BYOK, SSO
-</li></ul>
-</div></div></div></section><section class="pg" id="2-22-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-22-marketpulse-sales-marketing-marketpulse">2-22. MarketPulse (Sales &amp; Marketing (MarketPulse))<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · AI CRM 에디션(업종 없는 기본형) · <strong>새로 추가 필요, Pulse 관계 확정 전 공개 보류 권장</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-both" title="목업 PNG 10장 + 작은 웹 클라이언트(약 415줄)">화면: 화면 코드 + 목업</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Starter A$286 · Growth A$793 · Complete A$1,828 …</span></div><p class="pv-one">호주·말레이시아 중소기업용 마케팅·영업 CRM: 받은편지함, 리드, 파이프라인, 견적, 예측, <strong>SNS 게시 캘린더·콘텐츠 생성 에이전트</strong>, 에이전트 16개</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>호주·말레이시아 중소·중견기업 마케팅·영업팀</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 85 직접 셈·주장 없음, 채널 기본 sandbox, AI 기본 오프라인 대체, 웹 화면 약 415줄, 목업 10장, 배포 0). <strong>가격이 코드에도 있음:</strong> A$249/690/1,590, RM549/1,490/3,490</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>이름("Pulse CRM family"), 색, SNS 콘텐츠 캘린더·생성 에이전트까지 운영 중인 우리 Pulse와 겹쳐, 허브에 올리면 고객이 Pulse와 MarketPulse를 같은 제품이나 대체 제품으로 읽을 위험이 가장 큼. 목업은 완성 SaaS처럼 보이지만 실제 웹 화면은 작고 채널은 기본 sandbox</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Sales & Marketing (MarketPulse)/docs/MarketPulse_Client_Mockups.zip (클라이언트용 목업 10장 중 5장, 데모 데이터)</span></div><div class="gl-row"><a class="gl-i" href="img/2-22/1.jpg" target="_blank"><img src="img/2-22/1.jpg" alt="Home dashboard (01)" loading="lazy"><span>Home dashboard (01)</span></a><a class="gl-i" href="img/2-22/2.jpg" target="_blank"><img src="img/2-22/2.jpg" alt="Unified inbox (02)" loading="lazy"><span>Unified inbox (02)</span></a><a class="gl-i" href="img/2-22/3.jpg" target="_blank"><img src="img/2-22/3.jpg" alt="Pipeline (03)" loading="lazy"><span>Pipeline (03)</span></a><a class="gl-i" href="img/2-22/4.jpg" target="_blank"><img src="img/2-22/4.jpg" alt="Approvals · 협상 (04)" loading="lazy"><span>Approvals · 협상 (04)</span></a><a class="gl-i" href="img/2-22/5.jpg" target="_blank"><img src="img/2-22/5.jpg" alt="Campaign · 소셜 캘린더 (09)" loading="lazy"><span>Campaign · 소셜 캘린더 (09)</span></a></div></div></div><div class="pgnav"><a href="#2-22-understand">제품 이해</a><a href="#2-22-price">가격</a><a href="#2-22-facts">사실 확인</a><a href="#2-22-site">사이트 반영</a><a href="#2-22-decide">결정 필요</a><a href="#2-22-files">읽은 파일</a></div><section class="pg" id="2-22-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>호주·말레이시아 중소기업용 AI-first 마케팅·영업 CRM.</strong> README 첫 줄: "AI-first, multi-tenant marketing and sales CRM for Australia and Malaysia (Pulse CRM family)"</p><p class="ux-p ux-dot">특정 업종이 아니라 <strong>일반 중소기업(마케터 1~3명, 영업팀)</strong> 대상. 다른 12/08 CRM이 업종별(건설, 의료, 교육 등)인 것과 달리 MarketPulse는 업종 없는 "기본형"</p><p class="ux-p ux-dot">리드 수집·점수·배정, 통합 받은편지함(이메일, WhatsApp, SMS, Facebook, Instagram, TikTok, LinkedIn, 전화), 파이프라인·시퀀스, <strong>캠페인·SNS 게시 캘린더</strong>, 견적, 매출 예측, 기여 분석, AI 에이전트 16개</p><div class="ux-row"><div class="ux-l">데모 회사</div><div><p class="ux-p">"Lumen Interiors"(시드니·쿠알라룸푸르, Complete), "Kedai Kopi Rimba Sdn Bhd"(말레이시아, Starter)</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>자율 수준 L0~L3</dt><dd>L0·L1은 승인 대기열에 올림, L2는 실행 후 알림, L3는 실행. 에이전트마다 최대치가 있음(협상 에이전트 최대 L1 = 항상 사람 승인)</dd><dt>BYOK</dt><dd>고객사가 자기 암호화 키를 가져와 쓰는 방식</dd><dt>기여 분석(attribution)</dt><dd>매출이 어느 채널·캠페인에서 왔는지 나누어 보는 분석</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><p class="ux-p ux-dot">호주·말레이시아의 중소·중견기업. 페르소나: 대표, 마케터(1~3명, Meta·TikTok·LinkedIn·이메일 캠페인), 영업 담당, 이중 언어 팀(WhatsApp·TikTok 중심, 말레이어·중국어)</p><p class="ux-p ux-dot">말레이시아 정부 보조금(MSME Digital Grant MADANI, 최대 50%·RM5,000) 활용을 판매 전략에 포함</p><p class="ux-p ux-dot">실제 고객 없음</p></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><p class="ux-p ux-dot">모든 기능을 스위치로(<code>crm.<em></code>, <code>mkt.</em></code>, <code>chan.<em></code>, <code>soc.</em></code>, <code>ai.*</code> 키), 요금제가 켤 수 있는 범위를 정함</p><div class="ux-row"><div class="ux-l">AI 게이트웨이 하나</div><div><p class="ux-p">권한(스위치) → 정책(개인정보 가림, 버전 관리 프롬프트) → 예산(80% 알림, 100% 정지) → 호출 → 실패 시 오프라인 대체 → 과금</p></div></div><p class="ux-p ux-dot">오프라인 대체가 영어·말레이어·중국어 규칙·템플릿으로 답함</p><p class="ux-p ux-dot">수신거부는 에이전트 수준과 관계없이 항상 적용. WhatsApp 24시간 창 밖은 승인된 템플릿만</p><p class="ux-p ux-dot">플랫폼 계정 하나는 한 고객사에만 연결 가능(데이터 섞임 방지)</p><p class="ux-p ux-dot">이벤트 훅 3개(<code>lead.created</code>, <code>message.received</code>, <code>deal.stage_changed</code>)를 서명된 웹훅으로 전달</p></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">에이전트 16개(<code>catalog.py</code>)</div><div><p class="ux-p">1 Lead Capture &amp; Enrichment, 2 Lead Scoring &amp; Routing, 3 Personalised Outreach Writer, 4 Meeting Scheduler, 5 Data Hygiene &amp; De-dup, 6 Churn &amp; Upsell Predictor, <strong>7 Campaign Content Generator</strong>, <strong>8 Social Listening &amp; Competitor Tracker</strong>, 9 Analytics Narrator, 10 Onboarding &amp; Customer Success Check-ins, 11 Proposal &amp; Quote Generator, 12 Lead Generation Agent, 13 Email Agent, 14 WhatsApp Agent, 15 Negotiation Agent, 16 Voice Agent</p></div></div><div class="ux-row"><div class="ux-l">SNS(Concept 7장)</div><div><p class="ux-p">Facebook·Instagram(게시물, 릴스, 스토리 게시·예약, 댓글·DM, 리드 광고, 경쟁사 공개 페이지 모니터링), TikTok(영상·이미지 게시, 댓글, 리드 광고), LinkedIn(Growth부터)</p></div></div><div class="ux-row"><div class="ux-l">영업</div><div><div class="ux-chips"><span class="ux-c">파이프라인</span><span class="ux-c">시퀀스</span><span class="ux-c">전화(통화 분석)</span><span class="ux-c">견적(GST·SST)</span><span class="ux-c">매출 예측</span><span class="ux-c">협상(사람 승인 필수)</span></div></div></div><div class="ux-row"><div class="ux-l">마케팅</div><div><div class="ux-chips"><span class="ux-c">이메일</span><span class="ux-c">자동화 여정</span><span class="ux-c">랜딩 페이지</span><span class="ux-c">점수</span><span class="ux-c">기여 분석</span><span class="ux-c">ABM</span></div></div></div><div class="ux-row"><div class="ux-l">관리</div><div><div class="ux-chips"><span class="ux-c">테넌트 격리 화면</span><span class="ux-c">스위치·AI 설정</span><span class="ux-c">전용 DB(silo)</span><span class="ux-c">BYOK</span><span class="ux-c">SSO</span></div></div></div></div></div></div></div></section><section class="pg" id="2-22-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (문서 + 코드: A$249 / 690 / 1,590, RM549 / 1,490 / 3,490)
 </li><li>
@@ -6897,66 +6518,7 @@ SoloPilot과의 구분(1인 vs 팀)
 </li></ul>
 </details></section></div><h3 id="2-23-marking-grading-tool-lms-build-안의-채점-기능">2-23. Marking &amp; Grading Tool (LMS Build 안의 채점 기능)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/04</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>grading</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="LMS 안 채점 큐·학생 성적 화면(Next.js)">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">루브릭 기준별로 AI가 점수와 피드백 초안을 쓰고 채점자가 수락·수정·거절, 코디네이터가 공개하는 채점 보조 기능</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>고등교육기관의 채점자, 과목 코디네이터, 학생</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (LMS 안에서만, 채점 흐름 실코드 + 테스트, AI는 가짜 모델로만 테스트, 실제 제출물 UAT 0)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>별도 폴더도 코드도 없는 LMS 내부 기능을 허브가 단독 툴처럼 팔고 있고, 실제 AI 모델로 채점해 본 적이 한 번도 없는데 "Mark faster and more consistently" 같은 성과 문구가 붙어 있음.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">전용 폴더 없음 (LMS Build 안의 기능). zip 안에도 화면 캡처 없음</span></div></div></div><div class="pgnav"><a href="#2-23-understand">제품 이해</a><a href="#2-23-price">가격</a><a href="#2-23-facts">사실 확인</a><a href="#2-23-site">사이트 반영</a><a href="#2-23-decide">결정 필요</a><a href="#2-23-files">읽은 파일</a></div><div class="pc pc-upd"><div class="pc-t">머리말</div><div class="pc-b">
 <p><strong>출처: LMS Build 안의 채점 기능 (별도 제품 폴더 없음)</strong>. <code>Others/</code> 아래에 Marking &amp; Grading 전용 폴더, 문서, 가격표, 피치 덱이 없음. 아래 내용은 전부 LMS Build의 Part 3 (제출, 채점, 성적 공개)와 Part 6 (Feedback Explainer)에서 채점에 해당하는 부분만 떼어 읽은 것.</p>
-</div></div><section class="pg" id="2-23-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-고등교육 과제를 <strong>루브릭 기준(criterion)별로 AI가 점수와 피드백 초안을 쓰고, 채점자(marker)가 기준마다 수락/수정/거절한 뒤, 과목 코디네이터가 성적을 공개</strong>하는 채점 보조 흐름.
-</li><li>
-독립 앱이 아님. LMS의 과제(assessment), 제출(submission), 루브릭, 채점 가이드(assessor guide), 학업 진실성(integrity), 성적 공개, SMS 성적 전송에 그대로 붙어 있음.
-</li><li>
-흐름: 마감 → AI Grader가 최신 제출물마다 2번 채점 (seed 1, 2) → 기준별 점수는 두 번의 평균을 0.5점 단위 반올림 → 우선순위 1/2로 분류 → 채점자 검토 큐 → 코디네이터 공개 → 학생 알림 + Feedback Explainer 열림 → 과목 최종 성적을 SMS로 1건 이벤트 전송.
-</li><li>
-용어
-<ul><li>
-Assessor guide: 채점자용 채점 기준 설명서. AI 채점 때 저장소에서 읽고 체크섬 확인 (깨지면 AI 채점 중단).
-</li><li>
-HD/D/C/P/F: 호주 대학 성적 등급 (85/75/65/50 경계).
-</li><li>
-Priority 1: 사람이 하나씩 봐야 하는 건. 일괄 수락 불가.
-</li><li>
-H2: "사람 필수" 게이트 중 성적 공개. 서비스 토큰이나 시스템은 403 human_required.
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-코드 기준 사용자: 채점자 (튜터, 교수: <code>lms_marking:update</code>), 과목 코디네이터 (공개: <code>lms_marking:approve</code>), 레지스트라 (이의신청 결정, 코디네이터나 채점자는 불가), 학생 (공개 후 점수, 피드백, Feedback Explainer).
-</li><li>
-대상 기관: 호주 고등교육기관 (코드 기관명 SCEI-HE 하드코딩, HD/D/C/P/F, AQF 7). 초중고(K-12) 학교용 등급 체계나 화면은 없음.
-</li><li>
-구매자: 문서 없음. LMS를 사는 기관이 곧 사용자.
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-AI 초안은 "시작점일 뿐 최종 성적 아님" (프롬프트 원문: "never a final grade", "Do not inflate marks")
-</li><li>
-2회 채점 + 불확실하면 사람 우선 검토: 신뢰도 &lt; 0.80, 두 번 채점 차이 &gt; 총점의 10%, 등급 경계 ±2점 이내, 열린 표절/진실성 플래그 중 하나라도 있으면 priority 1
-</li><li>
-기준별 수락/수정/거절, 모든 변경 전후값 감사 로그
-</li><li>
-성적 공개는 코디네이터만, 사람만 (H2). 열린 진실성 플래그가 있는 학생은 공개 보류
-</li><li>
-공개 후 점수 변경은 이의신청(appeal)으로만
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-AI Grader (<code>grade_draft</code>): 과제 지시문, 루브릭 (기준별 HD~F 설명), assessor guide (최대 6만 자), 제출 파일 텍스트 (최대 10만 자), AI 사용 신고서, 지각 분을 함께 보냄. 출력 JSON: 기준별 점수 + 2~4문장 피드백, 전체 코멘트, 신뢰도 0~1
-</li><li>
-실행 시점: 과제 마감 시 매분 도는 <code>close_assessments</code> 잡이 자동 큐잉, 또는 버튼으로 수동 실행. 채점자가 먼저 점수를 넣었으면 AI 결과는 버림
-</li><li>
-채점자 검토 큐: 우선순위 → 제출 시간 순 정렬. 기준별 점수 입력칸 (0.5 단위), 피드백 편집, Accept / Save edit / Reject. priority 2만 일괄 수락
-</li><li>
-수동 채점: AI 초안이 없거나 거절됐거나, AI가 읽을 수 없는 파일이면 채점자가 직접 입력
-</li><li>
-성적 공개: 과제 단위 공개 → 학생 알림 "Feedback released". 과목 성적 = 공개된 과제 (점수/총점 × 가중치) 합, 등급 라벨, SMS에 <code>results.released</code> 1건 전송, SMS가 수락/거절 응답
-</li><li>
-리마인더: 검토 큐가 48시간 넘게 쌓이면 코디네이터에게 알림
-</li><li>
-관련 흐름 (같은 Part 3): 표절 점수 플래그 (기본 임계 25, 실제 공급자 없음), AI 진실성 분석 (권고만), 특별고려 (AI는 요약만, 결정 안 함), 이의신청 (AI 케이스 파일, 결과 권고 안 함)
-</li><li>
-Feedback Explainer (Part 6 학생 도구): 공개된 점수에서만 동작. 채점자 피드백을 쉬운 영어로 풀고 다음 단계 3~4개. "Do not inflate or second-guess the mark"
-</li><li>
-월간 AI 품질 샘플 (<code>ai_quality_sample</code>, 매월 1일): AI 초안 총점 vs 공개 점수가 총점 10% 안이면 일치로 세고, 국내/유학생 코호트별 CSV. DECISIONS D-99 스스로 "not a statistical audit"
-</li></ul>
-</div></div></div></section><section class="pg" id="2-23-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-23-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead">고등교육 과제를 <strong>루브릭 기준(criterion)별로 AI가 점수와 피드백 초안을 쓰고, 채점자(marker)가 기준마다 수락/수정/거절한 뒤, 과목 코디네이터가 성적을 공개</strong>하는 채점 보조 흐름.</p><p class="ux-p ux-dot">독립 앱이 아님. LMS의 과제(assessment), 제출(submission), 루브릭, 채점 가이드(assessor guide), 학업 진실성(integrity), 성적 공개, SMS 성적 전송에 그대로 붙어 있음.</p><div class="ux-row"><div class="ux-l">흐름</div><div><p class="ux-p">마감 → AI Grader가 최신 제출물마다 2번 채점 (seed 1, 2) → 기준별 점수는 두 번의 평균을 0.5점 단위 반올림 → 우선순위 1/2로 분류 → 채점자 검토 큐 → 코디네이터 공개 → 학생 알림 + Feedback Explainer 열림 → 과목 최종 성적을 SMS로 1건 이벤트 전송.</p></div></div><div class="ux-sub"><div class="ux-l">용어</div><div class="ux-tiles n3"><div class="ux-t"><b>Assessor guide</b><span>채점자용 채점 기준 설명서. AI 채점 때 저장소에서 읽고 체크섬 확인 (깨지면 AI 채점 중단).</span></div><div class="ux-t"><b>HD/D/C/P/F</b><span>호주 대학 성적 등급 (85/75/65/50 경계).</span></div><div class="ux-t"><b>Priority 1</b><span>사람이 하나씩 봐야 하는 건. 일괄 수락 불가.</span></div><div class="ux-t"><b>H2</b><span>"사람 필수" 게이트 중 성적 공개. 서비스 토큰이나 시스템은 403 human_required.</span></div></div></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">코드 기준 사용자</div><div><p class="ux-p">채점자 (튜터, 교수: <code>lms_marking:update</code>), 과목 코디네이터 (공개: <code>lms_marking:approve</code>), 레지스트라 (이의신청 결정, 코디네이터나 채점자는 불가), 학생 (공개 후 점수, 피드백, Feedback Explainer).</p></div></div><div class="ux-row"><div class="ux-l">대상 기관</div><div><p class="ux-p">호주 고등교육기관 (코드 기관명 SCEI-HE 하드코딩, HD/D/C/P/F, AQF 7).</p><p class="ux-p">초중고(K-12) 학교용 등급 체계나 화면은 없음.</p></div></div><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">문서 없음.</p><p class="ux-p">LMS를 사는 기관이 곧 사용자.</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><p class="ux-p ux-dot">AI 초안은 "시작점일 뿐 최종 성적 아님" (프롬프트 원문: "never a final grade", "Do not inflate marks")</p><div class="ux-row"><div class="ux-l">2회 채점 + 불확실하면 사람 우선 검토</div><div><p class="ux-p">신뢰도 &lt; 0.80, 두 번 채점 차이 &gt; 총점의 10%, 등급 경계 ±2점 이내, 열린 표절/진실성 플래그 중 하나라도 있으면 priority 1</p></div></div><p class="ux-p ux-dot">기준별 수락/수정/거절, 모든 변경 전후값 감사 로그</p><p class="ux-p ux-dot">성적 공개는 코디네이터만, 사람만 (H2). 열린 진실성 플래그가 있는 학생은 공개 보류</p><p class="ux-p ux-dot">공개 후 점수 변경은 이의신청(appeal)으로만</p></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">AI Grader (<code>grade_draft</code>)</div><div><p class="ux-p">과제 지시문, 루브릭 (기준별 HD~F 설명), assessor guide (최대 6만 자), 제출 파일 텍스트 (최대 10만 자), AI 사용 신고서, 지각 분을 함께 보냄.</p><p class="ux-p">출력 JSON: 기준별 점수 + 2~4문장 피드백, 전체 코멘트, 신뢰도 0~1</p></div></div><div class="ux-row"><div class="ux-l">실행 시점</div><div><p class="ux-p">과제 마감 시 매분 도는 <code>close_assessments</code> 잡이 자동 큐잉, 또는 버튼으로 수동 실행.</p><p class="ux-p">채점자가 먼저 점수를 넣었으면 AI 결과는 버림</p></div></div><div class="ux-row"><div class="ux-l">채점자 검토 큐</div><div><p class="ux-p">우선순위 → 제출 시간 순 정렬.</p><p class="ux-p">기준별 점수 입력칸 (0.5 단위), 피드백 편집, Accept / Save edit / Reject.</p><p class="ux-p">priority 2만 일괄 수락</p></div></div><div class="ux-row"><div class="ux-l">수동 채점</div><div><p class="ux-p">AI 초안이 없거나 거절됐거나, AI가 읽을 수 없는 파일이면 채점자가 직접 입력</p></div></div><div class="ux-row"><div class="ux-l">성적 공개</div><div><p class="ux-p">과제 단위 공개 → 학생 알림 "Feedback released".</p><p class="ux-p">과목 성적 = 공개된 과제 (점수/총점 × 가중치) 합, 등급 라벨, SMS에 <code>results.released</code> 1건 전송, SMS가 수락/거절 응답</p></div></div><div class="ux-row"><div class="ux-l">리마인더</div><div><p class="ux-p">검토 큐가 48시간 넘게 쌓이면 코디네이터에게 알림</p></div></div><div class="ux-row"><div class="ux-l">관련 흐름 (같은 Part 3)</div><div><p class="ux-p">표절 점수 플래그 (기본 임계 25, 실제 공급자 없음), AI 진실성 분석 (권고만), 특별고려 (AI는 요약만, 결정 안 함), 이의신청 (AI 케이스 파일, 결과 권고 안 함)</p></div></div><div class="ux-row"><div class="ux-l">Feedback Explainer<span class="ux-tag">Part 6 학생 도구</span></div><div><p class="ux-p">공개된 점수에서만 동작.</p><p class="ux-p">채점자 피드백을 쉬운 영어로 풀고 다음 단계 3~4개.</p><p class="ux-p">"Do not inflate or second-guess the mark"</p></div></div><div class="ux-row"><div class="ux-l">월간 AI 품질 샘플 (<code>ai_quality_sample</code>, 매월 1일)</div><div><p class="ux-p">AI 초안 총점 vs 공개 점수가 총점 10% 안이면 일치로 세고, 국내/유학생 코호트별 CSV.</p><p class="ux-p">DECISIONS D-99 스스로 "not a statistical audit"</p></div></div></div></div></div></div></section><section class="pg" id="2-23-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음
 </li><li>
@@ -7153,82 +6715,7 @@ Marking &amp; Grading Tool은 LMS의 하위 기능인가, 같은 엔진을 떼�
 </li><li>
 못 읽은 것: LMS 원본 스펙 "SCEI-HE LMS Design Report v1" (폴더에 없음, 코드가 Section 6.6, 9.6, 19.6.6 등 번호로만 인용)
 </li></ul>
-</details></section></div><h3 id="2-24-picker-picker">2-24. Picker (Picker)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05 · 업데이트 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing (12/08 임시, 새 산업 안 만듦. 소비자 앱이라 외부 링크형 검토) · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 웹 8화면 + Expo 모바일 8화면">화면: 화면 코드 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 고객 서비스 수수료 주문액의 6% (최소 3.00) · 도매업체 수수료 0~40% (기본 0)</span></div><p class="pv-one">타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>가족 단위 소비자 + 도매업체 + Picker 운영 직원 (9개 시장)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>하루 만에 Phase 0~4.1까지 만든 코드로, 규칙 엔진과 장부는 테스트(210개, 개수 정확)가 있지만 결제·AI·택배·서명은 전부 mock이고 도매업체·상품·고객이 0인데 설정상 "9개 시장 전체 카테고리 live"라 운영 중인 서비스처럼 보이기 쉬움. 게다가 주문 상한이 문서(USD 약 4,858)와 최종 코드(USD 20,000 등)에서 4배 넘게 다르고, 소비자 대상 결제·미성년자·세금·총액 표시 규정 위험을 문서 스스로 "변호사 확인 필요"로 남겨 둔 상태.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 7개와 docx·xlsx 안에도 화면 캡처, 목업, 로고 없음). 화면은 웹·모바일 코드(각 8화면)를 실행해야 볼 수 있음</span></div></div></div><div class="pgnav"><a href="#2-24-understand">제품 이해</a><a href="#2-24-price">가격</a><a href="#2-24-facts">사실 확인</a><a href="#2-24-site">사이트 반영</a><a href="#2-24-decide">결정 필요</a><a href="#2-24-files">읽은 파일</a></div><section class="pg" id="2-24-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>여러 도매업체(wholesaler)의 상품을 한 장바구니에 담아 주문하는 소비자용 마켓플레이스 앱.</strong> 태그라인 "Order anything, any way, safely." 장바구니는 도매업체마다 주문이 나뉘고(one order per wholesaler), 결제는 한 번.
-</li><li>
-주문 방법 4가지: 타이핑, 상품 사진, 손글씨 목록 사진, 음성 ("say it, snap it, type it or write it"). AI가 초안 목록을 만들고, 확신이 낮은 줄은 자동으로 담지 않고 사람이 확인해야 함.
-</li><li>
-가치 기반 카탈로그: 판매 금지 6개 카테고리(술, 돼지고기와 돼지 유래 성분, 무기, 전자담배, 도박, 성인물)를 모든 상품 등록·검색·결제 때 검사. 장난감은 시장별 안전 인증 마크 필요, 성인용 상품은 나이 확인, 처방약은 판매 안 함.
-</li><li>
-18세 미만 결제는 매번 보호자 승인 (푸시 + 서명된 1회용 링크, 시간 초과).
-</li><li>
-포털 4개: Customer(+ Parent), Retailer(B2B, 지금은 도매가 열람만), Wholesaler(카탈로그 업로드, 주문 처리, 계약 서명, 정산), Staff/Admin(컴플라이언스 대기열, 정산 장부, 감사 로그 등).
-</li><li>
-시장 9개: 호주, 말레이시아, 영국, 미국, 캐나다, 뉴질랜드, 일본, 인도, 한국 (설정상 모두 "live"). 중국은 소비자 시장 아님.
-</li><li>
-기반 문서: 폴더에 없는 "Picker - Concept Plan"(v2)과 "Picker - System Architecture"(v2)를 근거로 만들었다고 README가 밝힘. 두 문서는 이 폴더에 없음.
-</li><li>
-용어 설명
-<ul><li>
-Wholesaler cut: 계약한 도매업체가 Picker에 내는 수수료 비율(0~40%). 서명 전에는 0%.
-</li><li>
-Service fee(surcharge): 고객이 주문마다 내는 Picker 수수료.
-</li><li>
-White-glove: 가구·가전을 두 사람이 예약 시간에 배달하는 방식.
-</li><li>
-Double-entry ledger: 모든 돈의 이동을 차변·대변으로 기록하는 복식부기 장부.
-</li><li>
-Stripe Connect: 마켓플레이스가 판매자에게 돈을 나눠 주는 Stripe 기능.
-</li><li>
-TCS: 인도 전자상거래 운영자가 판매자 정산에서 떼는 세금(Tax Collected at Source).
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-구매자: 일반 소비자, 특히 가족(아이가 주문하고 부모가 승인). 손글씨·음성 주문과 Atkinson Hyperlegible 글꼴 선택 이유로 "저문해·다국어 사용자"를 명시(DESIGN.md).
-</li><li>
-판매자: 도매업체(카탈로그를 CSV/Excel로 올리고 계약·정산). 소매점(Retailer)은 도매가 열람만 가능, 주문 불가.
-</li><li>
-운영자: Picker 직원(컴플라이언스, 재무, 운영, 지원, 슈퍼관리자 역할).
-</li><li>
-첫 시장: 문서상 Phase 1은 호주·말레이시아 식료품과 음식. 현재 설정은 9개 시장 전체 카테고리.
-</li><li>
-주체: 모든 문서가 "Prepared for Zubair (Azeezur Rahaman)". Status 문서에 "Zee"라는 사람이 Phase 1 zip을 갖고 있다는 언급. <strong>Formee, SCEI 이름은 폴더 어디에도 없음.</strong>
-</li><li>
-<strong>우리 허브의 다른 제품과 성격이 다름:</strong> 허브 제품은 업종별 B2B 소프트웨어 툴인데, Picker는 소비자가 쓰는 쇼핑 앱(마켓플레이스 사업 자체).
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-한 장바구니로 식료품, 식당 음식, 가구·가전 등 여러 카테고리와 여러 도매업체를 한 번에 결제
-</li><li>
-말하기, 사진, 타이핑, 손글씨로 주문하고, AI 초안은 고객이 확인해야 주문됨 ("Nothing is ordered until you confirm.")
-</li><li>
-판매 금지 6개 카테고리를 코드에 고정(설정으로 못 바꿈), 장난감 안전 마크, 나이 확인, 처방약 금지
-</li><li>
-미성년자 결제마다 보호자 승인, 금융(BNPL)은 미성년자에게 안 보임
-</li><li>
-9개 시장 결제 현지화: 카드, PayPal, Afterpay/Clearpay, Klarna, Affirm, Alipay, PayPay(일본), Kakao Pay·Naver Pay(한국), UPI(인도, Razorpay)
-</li><li>
-결제는 체크아웃 때 승인만 하고 발송 시 청구, 도매업체 정산은 배달 후
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-고객: 텍스트·사진·손글씨·음성 주문(음성은 읽어 주기 확인), 초안 목록 편집, 견적(수수료·세금 포함), 결제 수단 선택, 주문 추적(배달 시간대, ETA, 추적 링크, 배달 증빙, 지연·실패 표시), Browse(부서·카테고리·상품 유형 필터 + 제한 배지 "Safety mark checked", "Age check needed", "Two-person delivery", "Licensed partner only")
-</li><li>
-보호자: 승인 대기 목록(주문 줄, 수수료, 합계, 배송지), 승인/거절, 승인용 카드 저장(인도는 그 자리에서 UPI 결제)
-</li><li>
-도매업체: 카탈로그 CSV/XLSX 업로드(열 이름 매핑, 줄별 오류, 50% 넘는 가격 변경은 사람 검토), 거절 사유 확인, 공급 카테고리 신청과 승인 상태, 주문 처리와 택배 예약 기록 또는 "Book a courier for me"(Uber Direct), DocuSign 계약 서명, 정산 계좌 설정, 정산 내역
-</li><li>
-소매점: 시장·검색어로 도매가 목록 보기 (견적·주문·세금계산서는 "later release")
-</li><li>
-직원: 컴플라이언스 대기열(허용/거절 + 상품 유형 지정), 카테고리 신청 승인, 공급업체 커버리지 표(도매업체 0곳인 부서·시장), 도매업체 등록·수수료 조건·계약 발송, 주문(고액 보류 해제), 배달 문제, 정산 장부(시산표), 정산 실행, 은행 이체 정산 배치(내보내기·확인), 나이 확인 처리, 해시 체인 감사 로그
-</li><li>
-카탈로그 분류(Phase 4): 29개 부서, 148 카테고리, 877 상품 유형 + 63 차단·보류 항목. SKU를 상품 유형에 매핑(도매업체 지정, 키워드, AI 보조), 확신 0.60 미만은 사람 검토
-</li><li>
-Phase 0~4.1은 <strong>개발 단계</strong>(Foundations, MVP, Expand, Asia, Scale, 4.1 주문 상한 변경)이지 제품 모듈 아님
-</li></ul>
-</div></div></div></section><section class="pg" id="2-24-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-24-picker-picker">2-24. Picker (Picker)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05 · 업데이트 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing (12/08 임시, 새 산업 안 만듦. 소비자 앱이라 외부 링크형 검토) · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 웹 8화면 + Expo 모바일 8화면">화면: 화면 코드 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 고객 서비스 수수료 주문액의 6% (최소 3.00) · 도매업체 수수료 0~40% (기본 0)</span></div><p class="pv-one">타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>가족 단위 소비자 + 도매업체 + Picker 운영 직원 (9개 시장)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>하루 만에 Phase 0~4.1까지 만든 코드로, 규칙 엔진과 장부는 테스트(210개, 개수 정확)가 있지만 결제·AI·택배·서명은 전부 mock이고 도매업체·상품·고객이 0인데 설정상 "9개 시장 전체 카테고리 live"라 운영 중인 서비스처럼 보이기 쉬움. 게다가 주문 상한이 문서(USD 약 4,858)와 최종 코드(USD 20,000 등)에서 4배 넘게 다르고, 소비자 대상 결제·미성년자·세금·총액 표시 규정 위험을 문서 스스로 "변호사 확인 필요"로 남겨 둔 상태.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 7개와 docx·xlsx 안에도 화면 캡처, 목업, 로고 없음). 화면은 웹·모바일 코드(각 8화면)를 실행해야 볼 수 있음</span></div></div></div><div class="pgnav"><a href="#2-24-understand">제품 이해</a><a href="#2-24-price">가격</a><a href="#2-24-facts">사실 확인</a><a href="#2-24-site">사이트 반영</a><a href="#2-24-decide">결정 필요</a><a href="#2-24-files">읽은 파일</a></div><section class="pg" id="2-24-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>여러 도매업체(wholesaler)의 상품을 한 장바구니에 담아 주문하는 소비자용 마켓플레이스 앱.</strong> 태그라인 "Order anything, any way, safely." 장바구니는 도매업체마다 주문이 나뉘고(one order per wholesaler), 결제는 한 번.</p><div class="ux-rows"><div class="ux-row"><div class="ux-l">주문 방법 4가지</div><div><p class="ux-p">타이핑, 상품 사진, 손글씨 목록 사진, 음성 ("say it, snap it, type it or write it").</p><p class="ux-p">AI가 초안 목록을 만들고, 확신이 낮은 줄은 자동으로 담지 않고 사람이 확인해야 함.</p></div></div><div class="ux-row"><div class="ux-l">가치 기반 카탈로그</div><div><p class="ux-p">판매 금지 6개 카테고리(술, 돼지고기와 돼지 유래 성분, 무기, 전자담배, 도박, 성인물)를 모든 상품 등록·검색·결제 때 검사.</p><p class="ux-p">장난감은 시장별 안전 인증 마크 필요, 성인용 상품은 나이 확인, 처방약은 판매 안 함.</p></div></div><p class="ux-p ux-dot">18세 미만 결제는 매번 보호자 승인 (푸시 + 서명된 1회용 링크, 시간 초과).</p><div class="ux-row"><div class="ux-l">포털 4개</div><div><p class="ux-p">Customer(+ Parent), Retailer(B2B, 지금은 도매가 열람만), Wholesaler(카탈로그 업로드, 주문 처리, 계약 서명, 정산), Staff/Admin(컴플라이언스 대기열, 정산 장부, 감사 로그 등).</p></div></div><div class="ux-row"><div class="ux-l">시장 9개</div><div><div class="ux-chips"><span class="ux-c">호주</span><span class="ux-c">말레이시아</span><span class="ux-c">영국</span><span class="ux-c">미국</span><span class="ux-c">캐나다</span><span class="ux-c">뉴질랜드</span><span class="ux-c">일본</span><span class="ux-c">인도</span><span class="ux-c">한국 (설정상 모두 "live")</span></div><p class="ux-p">중국은 소비자 시장 아님.</p></div></div><div class="ux-row"><div class="ux-l">기반 문서</div><div><p class="ux-p">폴더에 없는 "Picker - Concept Plan"(v2)과 "Picker - System Architecture"(v2)를 근거로 만들었다고 README가 밝힘.</p><p class="ux-p">두 문서는 이 폴더에 없음.</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>Wholesaler cut</dt><dd>계약한 도매업체가 Picker에 내는 수수료 비율(0~40%). 서명 전에는 0%.</dd><dt>Service fee(surcharge)</dt><dd>고객이 주문마다 내는 Picker 수수료.</dd><dt>White-glove</dt><dd>가구·가전을 두 사람이 예약 시간에 배달하는 방식.</dd><dt>Double-entry ledger</dt><dd>모든 돈의 이동을 차변·대변으로 기록하는 복식부기 장부.</dd><dt>Stripe Connect</dt><dd>마켓플레이스가 판매자에게 돈을 나눠 주는 Stripe 기능.</dd><dt>TCS</dt><dd>인도 전자상거래 운영자가 판매자 정산에서 떼는 세금(Tax Collected at Source).</dd></dl></details></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">일반 소비자, 특히 가족(아이가 주문하고 부모가 승인).</p><p class="ux-p">손글씨·음성 주문과 Atkinson Hyperlegible 글꼴 선택 이유로 "저문해·다국어 사용자"를 명시(DESIGN.md).</p></div></div><div class="ux-row"><div class="ux-l">판매자</div><div><p class="ux-p">도매업체(카탈로그를 CSV/Excel로 올리고 계약·정산).</p><p class="ux-p">소매점(Retailer)은 도매가 열람만 가능, 주문 불가.</p></div></div><div class="ux-row"><div class="ux-l">운영자</div><div><p class="ux-p">Picker 직원(컴플라이언스, 재무, 운영, 지원, 슈퍼관리자 역할).</p></div></div><div class="ux-row"><div class="ux-l">첫 시장</div><div><p class="ux-p">문서상 Phase 1은 호주·말레이시아 식료품과 음식.</p><p class="ux-p">현재 설정은 9개 시장 전체 카테고리.</p></div></div><div class="ux-row"><div class="ux-l">주체</div><div><p class="ux-p">모든 문서가 "Prepared for Zubair (Azeezur Rahaman)".</p><p class="ux-p">Status 문서에 "Zee"라는 사람이 Phase 1 zip을 갖고 있다는 언급.</p><p class="ux-p"><strong>Formee, SCEI 이름은 폴더 어디에도 없음.</strong></p></div></div><p class="ux-p ux-dot"><strong>우리 허브의 다른 제품과 성격이 다름:</strong> 허브 제품은 업종별 B2B 소프트웨어 툴인데, Picker는 소비자가 쓰는 쇼핑 앱(마켓플레이스 사업 자체).</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><p class="ux-p ux-dot">한 장바구니로 식료품, 식당 음식, 가구·가전 등 여러 카테고리와 여러 도매업체를 한 번에 결제</p><p class="ux-p ux-dot">말하기, 사진, 타이핑, 손글씨로 주문하고, AI 초안은 고객이 확인해야 주문됨 ("Nothing is ordered until you confirm.")</p><p class="ux-p ux-dot">판매 금지 6개 카테고리를 코드에 고정(설정으로 못 바꿈), 장난감 안전 마크, 나이 확인, 처방약 금지</p><p class="ux-p ux-dot">미성년자 결제마다 보호자 승인, 금융(BNPL)은 미성년자에게 안 보임</p><div class="ux-row"><div class="ux-l">9개 시장 결제 현지화</div><div><div class="ux-chips"><span class="ux-c">카드</span><span class="ux-c">PayPal</span><span class="ux-c">Afterpay/Clearpay</span><span class="ux-c">Klarna</span><span class="ux-c">Affirm</span><span class="ux-c">Alipay</span><span class="ux-c">PayPay(일본)</span><span class="ux-c">Kakao Pay·Naver Pay(한국)</span><span class="ux-c">UPI(인도, Razorpay)</span></div></div></div><p class="ux-p ux-dot">결제는 체크아웃 때 승인만 하고 발송 시 청구, 도매업체 정산은 배달 후</p></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">고객</div><div><p class="ux-p">텍스트·사진·손글씨·음성 주문(음성은 읽어 주기 확인), 초안 목록 편집, 견적(수수료·세금 포함), 결제 수단 선택, 주문 추적(배달 시간대, ETA, 추적 링크, 배달 증빙, 지연·실패 표시), Browse(부서·카테고리·상품 유형 필터 + 제한 배지 "Safety mark checked", "Age check needed", "Two-person delivery", "Licensed partner only")</p></div></div><div class="ux-row"><div class="ux-l">보호자</div><div><p class="ux-p">승인 대기 목록(주문 줄, 수수료, 합계, 배송지), 승인/거절, 승인용 카드 저장(인도는 그 자리에서 UPI 결제)</p></div></div><div class="ux-row"><div class="ux-l">도매업체</div><div><p class="ux-p">카탈로그 CSV/XLSX 업로드(열 이름 매핑, 줄별 오류, 50% 넘는 가격 변경은 사람 검토), 거절 사유 확인, 공급 카테고리 신청과 승인 상태, 주문 처리와 택배 예약 기록 또는 "Book a courier for me"(Uber Direct), DocuSign 계약 서명, 정산 계좌 설정, 정산 내역</p></div></div><div class="ux-row"><div class="ux-l">소매점</div><div><p class="ux-p">시장·검색어로 도매가 목록 보기 (견적·주문·세금계산서는 "later release")</p></div></div><div class="ux-row"><div class="ux-l">직원</div><div><div class="ux-chips"><span class="ux-c">컴플라이언스 대기열(허용/거절 + 상품 유형 지정)</span><span class="ux-c">카테고리 신청 승인</span><span class="ux-c">공급업체 커버리지 표(도매업체 0곳인 부서·시장)</span><span class="ux-c">도매업체 등록·수수료 조건·계약 발송</span><span class="ux-c">주문(고액 보류 해제)</span><span class="ux-c">배달 문제</span><span class="ux-c">정산 장부(시산표)</span><span class="ux-c">정산 실행</span><span class="ux-c">은행 이체 정산 배치(내보내기·확인)</span><span class="ux-c">나이 확인 처리</span><span class="ux-c">해시 체인 감사 로그</span></div></div></div><div class="ux-row"><div class="ux-l">카탈로그 분류<span class="ux-tag">Phase 4</span></div><div><p class="ux-p">29개 부서, 148 카테고리, 877 상품 유형 + 63 차단·보류 항목.</p><p class="ux-p">SKU를 상품 유형에 매핑(도매업체 지정, 키워드, AI 보조), 확신 0.60 미만은 사람 검토</p></div></div><p class="ux-p ux-dot">Phase 0~4.1은 <strong>개발 단계</strong>(Foundations, MVP, Expand, Asia, Scale, 4.1 주문 상한 변경)이지 제품 모듈 아님</p></div></div></div></div></section><section class="pg" id="2-24-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (임시값, 거래 수수료형: business.yaml, 전부 TODO-CONFIRM)
 </li><li>
@@ -7555,77 +7042,7 @@ Status docx의 "phase1.zip has 179 files"는 zip 항목 수(디렉터리 41개 �
 </li><li>
 시간: zip 7개 파일 시각이 모두 11/26 01:00~04:24, 문서도 모두 11/26. Phase 0부터 4.1까지 <strong>하루 만에</strong> 만든 기록
 </li></ul>
-</details></section></div><h3 id="2-25-plotara-property-build">2-25. Plotara (Property Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Real Estate · <code>plotara</code></span><span class="ch st st-code">코드 있음</span><span class="ch sc sc-both" title="Next.js 14 웹(데모 데이터) + 홈 목업">화면: 화면 코드 + 목업</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Owners and buyers $15 · Agent Professional $149 per seat · Trades $500 …</span></div><p class="pv-one">집 사는 사람용 부동산 정보와 거래 마켓플레이스 (검색, 시세, 대출, 보험, 시공 견적)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>구매자, 집주인, 투자자 + 중개인, 은행, 보험사</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 있음 (데이터, 분석 전부 합성)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브 문구가 실제 없는 "부지 개발 분석"을 약속하고, 실제 핵심(시세·성장 예측·권장가)은 단순 공식 + 합성 데이터인데 금융 조언처럼 보일 수 있음</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Property Build 폴더 PDF (홈 목업 1장 + Stakeholder Presentation Deck 슬라이드, 웹 앱 캡처는 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-25/1.jpg" target="_blank"><img src="img/2-25/1.jpg" alt="홈페이지 목업 (Plotara_Homepage_Mockup.pdf)" loading="lazy"><span>홈페이지 목업 (Plotara_Homepage_Mockup.pdf)</span></a><a class="gl-i" href="img/2-25/2.jpg" target="_blank"><img src="img/2-25/2.jpg" alt="덱 표지 (슬라이드 1)" loading="lazy"><span>덱 표지 (슬라이드 1)</span></a><a class="gl-i" href="img/2-25/3.jpg" target="_blank"><img src="img/2-25/3.jpg" alt="플랫폼 기능 한 장 (슬라이드 2)" loading="lazy"><span>플랫폼 기능 한 장 (슬라이드 2)</span></a><a class="gl-i" href="img/2-25/4.jpg" target="_blank"><img src="img/2-25/4.jpg" alt="구매자 여정 (슬라이드 3)" loading="lazy"><span>구매자 여정 (슬라이드 3)</span></a><a class="gl-i" href="img/2-25/5.jpg" target="_blank"><img src="img/2-25/5.jpg" alt="구독 플랜 (슬라이드 5)" loading="lazy"><span>구독 플랜 (슬라이드 5)</span></a></div></div></div><div class="pgnav"><a href="#2-25-understand">제품 이해</a><a href="#2-25-price">가격</a><a href="#2-25-facts">사실 확인</a><a href="#2-25-site">사이트 반영</a><a href="#2-25-decide">결정 필요</a><a href="#2-25-files">읽은 파일</a></div><section class="pg" id="2-25-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc half"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-한 줄: 부동산 "사는 사람" 쪽 올인원 플랫폼. 매물 검색, 시세 추정, 소유 이력, 대출 비교, 보험, 리모델링 견적까지 한 곳에서. 슬로건 "Find, finance, insure and improve property"
-</li><li>
-사용자 (B2C): 집 사는 사람, 집주인, 투자자 (구독 USD 15/월)
-</li><li>
-사업자 (B2B, 성과형으로 돈 냄): 부동산 중개인(agent)과 중개사무소(agency), 시공/전문가(trades: 빌더, 건축가, 구조/기계/전기 엔지니어, 일반 시공), 은행/대출기관, 보험사
-</li><li>
-대상국: 10개국 (미국, 캐나다, 영국, 호주, 뉴질랜드, 말레이시아, 중국, 인도, 일본, 한국), 10개 통화. 처음엔 호주 전용(퀸즐랜드/브리즈번 예시)으로 시작해 7개국 → 10개국으로 확장된 흔적
-</li><li>
-용어 설명
-<ul><li>
-AVM (Automated Valuation Model): 비슷한 거래 사례로 집값을 자동 추정
-</li><li>
-Comparables (comps): 비교 대상 실거래 사례
-</li><li>
-GCI (Gross Commission Income): 중개인이 받는 총 수수료. Plotara는 여기서 20%/30%를 떼감
-</li><li>
-LVR (Loan to Value Ratio): 집값 대비 대출 비율 (한국 LTV와 같음)
-</li><li>
-Usable equity: 집값 x 은행 최대 LVR - 남은 대출. 추가로 빌릴 수 있는 여력
-</li><li>
-Masked call: 서로 번호를 안 보이게 중계하는 전화
-</li><li>
-Cell: 나라별로 완전히 분리된 서버 묶음 (개인정보가 그 나라 밖으로 안 나가게)
-</li></ul>
-</li><li>
-이름 변경 PropertyHub → Plotara
-<ul><li>
-"PropertyHub"는 보관본 요약 PDF와 현재 HTML 요약에만 "Plotara (PropertyHub)"로 등장. 홈 목업 로고도 "Plotara PropertyHub"
-</li><li>
-v2 문서(11/22)와 코드에는 PropertyHub가 전혀 없음 → 초기 작업명/부제였다가 Plotara로 정리된 것으로 보임. 바뀐 이유를 설명하는 문서는 없음 (CEO 확인 필요)
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b">
-<ul><li>
-마일스톤 M1-M27 = 제품 모듈 겸 빌드 순서 (문서 기준 기능 단위). 코드 zip의 P1-P11 = 빌드 단계 (Azure로 새로 짜면서 붙인 번호)
-</li><li>
-M1-M10 (문서상 "완료")
-<ul><li>
-M1 기반 (FastAPI, DB, 로그인, MFA, 권한)
-</li><li>
-M2 플러그인 SDK (데이터 소스를 끼우는 구조)
-</li><li>
-M3 핵심 데이터: 매매 이력, 현/과거 소유자, 소유 체인 (호주 라이선스 데이터)
-</li><li>
-M4 검색과 부동산 프로필, 편의시설 거리, 용도지역(zoning)
-</li><li>
-M5 시세 추정 (80% 범위), 임대료/수익률, 비교 사례, PDF 평가 리포트
-</li><li>
-M6 금융: 관리비/재산세(council rates), 대출 가능액, 대출 상품 비교
-</li><li>
-M7 권장 매입가 + 5년 성장 예측
-</li><li>
-M8 건물 정보: 항공사진 기반 건물 모양, 높이, 건물/지붕 연식
-</li><li>
-M9 기록: 시청(council) 아카이브, 인허가, 과거 도면, OCR
-</li><li>
-M10 운영 준비: 보안, 모니터링, 백업, 개인정보 요청 처리
-</li></ul>
-</li><li>
-M11-M18 (계획): 구독/체험판, 은행 대출 신청, 보험, 중개인 마켓, AI 자동입력·AI 전화/메일, AI/쇼핑 플랫폼 연동, 국가 확장
-</li><li>
-M19-M27 (v2 신규, 계획): M19 다중 통화, M20 중개사무소 좌석 요금, M21 에퀴티 빌더(포트폴리오), M22 시공 마켓, M23 리모델링 견적 흐름, M24 중개 수수료 분배, M25 은행 온보딩, M26 매물 통합 검색(타 포털/중개사 매물 모으기 + 집주인 연락 3가지 방식), M27 10개국 출시
-</li><li>
-코드 P1-P11 (README): P1 기반 · P2 셀 플랫폼 · P3 웹앱 · P4 AI 프레임워크 · P5 핵심 제품(M1-M10 재구현) · P6 M11-M18 · P7 M19-M25 · P8 M26 매물(법률 잠금) · P9 CI/CD·DR·관측·AWS 경로 · P10 2단계 셀(us, ca, uk, nz) · P11 3단계 셀(jp, kr, in, my, cn)
-<ul><li>
-주의: 클라우드 문서의 빌드 단계는 P1-P8 뿐이고 내용도 다름 (코드 P 번호와 문서 P 번호가 일치하지 않음)
-</li></ul>
-</li></ul>
-</div></div></div></section><section class="pg" id="2-25-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-25-plotara-property-build">2-25. Plotara (Property Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Real Estate · <code>plotara</code></span><span class="ch st st-code">코드 있음</span><span class="ch sc sc-both" title="Next.js 14 웹(데모 데이터) + 홈 목업">화면: 화면 코드 + 목업</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Owners and buyers $15 · Agent Professional $149 per seat · Trades $500 …</span></div><p class="pv-one">집 사는 사람용 부동산 정보와 거래 마켓플레이스 (검색, 시세, 대출, 보험, 시공 견적)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>구매자, 집주인, 투자자 + 중개인, 은행, 보험사</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 있음 (데이터, 분석 전부 합성)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브 문구가 실제 없는 "부지 개발 분석"을 약속하고, 실제 핵심(시세·성장 예측·권장가)은 단순 공식 + 합성 데이터인데 금융 조언처럼 보일 수 있음</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Property Build 폴더 PDF (홈 목업 1장 + Stakeholder Presentation Deck 슬라이드, 웹 앱 캡처는 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-25/1.jpg" target="_blank"><img src="img/2-25/1.jpg" alt="홈페이지 목업 (Plotara_Homepage_Mockup.pdf)" loading="lazy"><span>홈페이지 목업 (Plotara_Homepage_Mockup.pdf)</span></a><a class="gl-i" href="img/2-25/2.jpg" target="_blank"><img src="img/2-25/2.jpg" alt="덱 표지 (슬라이드 1)" loading="lazy"><span>덱 표지 (슬라이드 1)</span></a><a class="gl-i" href="img/2-25/3.jpg" target="_blank"><img src="img/2-25/3.jpg" alt="플랫폼 기능 한 장 (슬라이드 2)" loading="lazy"><span>플랫폼 기능 한 장 (슬라이드 2)</span></a><a class="gl-i" href="img/2-25/4.jpg" target="_blank"><img src="img/2-25/4.jpg" alt="구매자 여정 (슬라이드 3)" loading="lazy"><span>구매자 여정 (슬라이드 3)</span></a><a class="gl-i" href="img/2-25/5.jpg" target="_blank"><img src="img/2-25/5.jpg" alt="구독 플랜 (슬라이드 5)" loading="lazy"><span>구독 플랜 (슬라이드 5)</span></a></div></div></div><div class="pgnav"><a href="#2-25-understand">제품 이해</a><a href="#2-25-price">가격</a><a href="#2-25-facts">사실 확인</a><a href="#2-25-site">사이트 반영</a><a href="#2-25-decide">결정 필요</a><a href="#2-25-files">읽은 파일</a></div><section class="pg" id="2-25-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">한 줄</div><div><p class="ux-p">부동산 "사는 사람" 쪽 올인원 플랫폼.</p><div class="ux-chips"><span class="ux-c">매물 검색</span><span class="ux-c">시세 추정</span><span class="ux-c">소유 이력</span><span class="ux-c">대출 비교</span><span class="ux-c">보험</span><span class="ux-c">리모델링 견적까지 한 곳에서</span></div><p class="ux-p">슬로건 "Find, finance, insure and improve property"</p></div></div><div class="ux-row"><div class="ux-l">사용자 (B2C)</div><div><p class="ux-p">집 사는 사람, 집주인, 투자자 (구독 USD 15/월)</p></div></div><div class="ux-row"><div class="ux-l">사업자 (B2B, 성과형으로 돈 냄)</div><div><p class="ux-p">부동산 중개인(agent)과 중개사무소(agency), 시공/전문가(trades: 빌더, 건축가, 구조/기계/전기 엔지니어, 일반 시공), 은행/대출기관, 보험사</p></div></div><div class="ux-row"><div class="ux-l">대상국</div><div><p class="ux-p">10개국 (미국, 캐나다, 영국, 호주, 뉴질랜드, 말레이시아, 중국, 인도, 일본, 한국), 10개 통화.</p><p class="ux-p">처음엔 호주 전용(퀸즐랜드/브리즈번 예시)으로 시작해 7개국 → 10개국으로 확장된 흔적</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>AVM (Automated Valuation Model)</dt><dd>비슷한 거래 사례로 집값을 자동 추정</dd><dt>Comparables (comps)</dt><dd>비교 대상 실거래 사례</dd><dt>GCI (Gross Commission Income)</dt><dd>중개인이 받는 총 수수료. Plotara는 여기서 20%/30%를 떼감</dd><dt>LVR (Loan to Value Ratio)</dt><dd>집값 대비 대출 비율 (한국 LTV와 같음)</dd><dt>Usable equity</dt><dd>집값 x 은행 최대 LVR - 남은 대출. 추가로 빌릴 수 있는 여력</dd><dt>Masked call</dt><dd>서로 번호를 안 보이게 중계하는 전화</dd><dt>Cell</dt><dd>나라별로 완전히 분리된 서버 묶음 (개인정보가 그 나라 밖으로 안 나가게)</dd></dl></details><div class="ux-sub"><div class="ux-l">이름 변경 PropertyHub → Plotara</div><div class="ux-tiles n2"><div class="ux-t"><span>"PropertyHub"는 보관본 요약 PDF와 현재 HTML 요약에만 "Plotara (PropertyHub)"로 등장. 홈 목업 로고도 "Plotara PropertyHub"</span></div><div class="ux-t"><span>v2 문서(11/22)와 코드에는 PropertyHub가 전혀 없음 → 초기 작업명/부제였다가 Plotara로 정리된 것으로 보임. 바뀐 이유를 설명하는 문서는 없음 (CEO 확인 필요)</span></div></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b"><div class="ux-rows"><p class="ux-p ux-dot">마일스톤 M1-M27 = 제품 모듈 겸 빌드 순서 (문서 기준 기능 단위). 코드 zip의 P1-P11 = 빌드 단계 (Azure로 새로 짜면서 붙인 번호)</p><div class="ux-sub"><div class="ux-l">M1-M10 (문서상 "완료")</div><ul class="ux-ul"><li>M1 기반 (FastAPI, DB, 로그인, MFA, 권한)</li><li>M2 플러그인 SDK (데이터 소스를 끼우는 구조)</li><li>M3 핵심 데이터: 매매 이력, 현/과거 소유자, 소유 체인 (호주 라이선스 데이터)</li><li>M4 검색과 부동산 프로필, 편의시설 거리, 용도지역(zoning)</li><li>M5 시세 추정 (80% 범위), 임대료/수익률, 비교 사례, PDF 평가 리포트</li><li>M6 금융: 관리비/재산세(council rates), 대출 가능액, 대출 상품 비교</li><li>M7 권장 매입가 + 5년 성장 예측</li><li>M8 건물 정보: 항공사진 기반 건물 모양, 높이, 건물/지붕 연식</li><li>M9 기록: 시청(council) 아카이브, 인허가, 과거 도면, OCR</li><li>M10 운영 준비: 보안, 모니터링, 백업, 개인정보 요청 처리</li></ul></div><div class="ux-row"><div class="ux-l">M11-M18 (계획)</div><div><p class="ux-p">구독/체험판, 은행 대출 신청, 보험, 중개인 마켓, AI 자동입력·AI 전화/메일, AI/쇼핑 플랫폼 연동, 국가 확장</p></div></div><div class="ux-row"><div class="ux-l">M19-M27 (v2 신규, 계획)</div><div><div class="ux-chips"><span class="ux-c">M19 다중 통화</span><span class="ux-c">M20 중개사무소 좌석 요금</span><span class="ux-c">M21 에퀴티 빌더(포트폴리오)</span><span class="ux-c">M22 시공 마켓</span><span class="ux-c">M23 리모델링 견적 흐름</span><span class="ux-c">M24 중개 수수료 분배</span><span class="ux-c">M25 은행 온보딩</span><span class="ux-c">M26 매물 통합 검색(타 포털/중개사 매물 모으기 + 집주인 연락 3가지 방식)</span><span class="ux-c">M27 10개국 출시</span></div></div></div><div class="ux-sub"><div class="ux-l">코드 P1-P11 (README): P1 기반 · P2 셀 플랫폼 · P3 웹앱 · P4 AI 프레임워크 · P5 핵심 제품(M1-M10 재구현) · P6 M11-M18 · P7 M19-M25 · P8 M26 매물(법률 잠금) · P9 CI/CD·DR·관측·AWS 경로 · P10 2단계 셀(us, ca, uk, nz) · P11 3단계 셀(jp, kr, in, my, cn)</div><div class="ux-tiles n1"><div class="ux-t"><b>주의</b><span>클라우드 문서의 빌드 단계는 P1-P8 뿐이고 내용도 다름 (코드 P 번호와 문서 P 번호가 일치하지 않음)</span></div></div></div></div></div></div></div></section><section class="pg" id="2-25-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (LOCKED + 권장가)
 </li><li>
