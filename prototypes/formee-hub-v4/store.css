@@ -6186,10 +6186,13 @@ body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-
 .pk-badge { display: flex; align-items: center; gap: var(--spacing-sm); }
 .pk-badge > span:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-2); }
 
-/* 17px body text on the new tool pages (12/09, user: 16 -> 17, Reception 24/7 and Picker first, then each new tool page). Buttons and badges
-   keep the shared 16. Uses the --font-size-text-17 token added to assets/tokens.css. */
-:is(body[data-tool="reception-24-7"], body[data-tool="picker"], body[data-tool="clinicos"], body[data-tool="iceman"], body[data-tool="hospitalitypulse"], body[data-tool="ai-crm"], body[data-tool="carepulse"], body[data-tool="kinderpulse"], body[data-tool="edupulse"], body[data-tool="retailpulse"], body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="logistics-crm"], body[data-tool="defence-crm"], body[data-tool="kinetic"], body[data-tool="fitness-crm"], body[data-tool="solopilot"]) :is(.tp-points li, .feed__body b, .tp-photo p, .pr-foot > span, .cta-band__box p, .pr-card__note, .tp-statement__pills > *,
-  .pr-cards--plans .pr-card > p, .pr-cards--plans .pr-card__price small, .pr-cards--plans .pr-card__checks li) { font-size: var(--font-size-text-17); }
+/* 17px plain text (12/09, user: 16 -> 17 for a 14-inch laptop; matches Figma Text/17 Regular / Medium / SemiBold). Every tool page, plus the
+   shared components wherever they appear (price cards, price footnote, CTA). Buttons, chips, badges, menus, footer and the "$0 today"
+   line (13px in Figma) keep their own sizes. Uses the --font-size-text-17 token in assets/tokens.css. */
+body[data-tool] :is(.tp-points li, .tp-type p, .tp-photo p, .feed__body b, .rec__top b, .lanes__name b, .zones__head b, .mini h3, .phz__card p,
+  .tp-statement__pills > *),
+body :is(.pr-card > p:not(.pr-card__today), .pr-card__price small, .pr-card__checks li, .pr-card__note, .pr-card__bundle > span, .pr-card__bundle > small,
+  .pr-card__bundle > b, .pr-card__lines li > span, .pr-card__lines li > b, .pr-foot > span, .pr-note-card p, .cta-band__box p) { font-size: var(--font-size-text-17); }
 
 /* ---------- ClinicOS graphics (v4, 12/09, scenes.js ci*) ---------- */
 .ci .ed-h + * { margin-top: var(--spacing-md); }
