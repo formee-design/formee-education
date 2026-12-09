@@ -1,5 +1,5 @@
 """Post-process all-products-summary.html after md2html.py (HTML-only changes, md stays as is).
-1) drop the 11/28 intro paragraph  2) 대표님 -> Zubair in the body (with particle fixes)
+1) drop the 11/28 intro paragraph  2) 대표님 / CEO -> Zubair in the body (with particle fixes; CEO agent and CEO 역할 kept)
 3) left nav panel "제품 한눈에 보기" grouped by hub industry (12/08: no new industries, CRM editions in Sales and Marketing).
 Usage: python3 md2html.py <md> <html> && python3 html_post.py <html>"""
 import re, sys
@@ -13,6 +13,9 @@ i = h.index('<body')
 head, body = h[:i], h[i:]
 for a, b in [('대표님이', 'Zubair가'), ('대표님과', 'Zubair와'), ('대표님은', 'Zubair는'), ('대표님을', 'Zubair를'), ('대표님', 'Zubair')]:
     body = body.replace(a, b)
+# 12/09: CEO -> Zubair too, except product terms (Crew OS "CEO agent", the AI "CEO 역할")
+body = body.replace('CEO(Zubair)', 'Zubair')
+body = re.sub(r'CEO(?! agent| 역할)', 'Zubair', body)
 
 # 3) nav panel
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
@@ -84,7 +87,7 @@ GROUPS7 = [
     ('price', '가격', ['가격 한눈에 보기', '소구점 · 숫자 · 가격']),
     ('facts', '사실 확인', ['코드 실제 상태', '디자인 시각 자료', '규정/컴플라이언스 주장', '근거 없거나 문서끼리 안 맞는 부분', '업종', '겹침', '이름', '브랜딩']),
     ('site', '사이트 반영', ['사이트 배치안']),
-    ('decide', '결정 필요', ['CEO에게 확인할 것']),
+    ('decide', '결정 필요', ['Zubair에게 확인할 것', 'CEO에게 확인할 것']),
 ]
 HALF_KEYS = ('누구를 위한', '핵심 특징', '규정', '업종', '겹침', '중복', '이름', '브랜딩', '차이')
 def _group(t, multi_risk=False):
@@ -93,7 +96,7 @@ def _group(t, multi_risk=False):
     if any(k in t for k in ('무엇인지', '누구를', '핵심 특징', '주요 기능')): return 'understand'
     if '가격' in t or '소구점' in t: return 'price'
     if '사이트 배치안' in t: return 'site'
-    if 'CEO' in t: return 'decide'
+    if 'CEO' in t or 'Zubair' in t: return 'decide'
     if any(k in t for k in ('코드 실제', '디자인 시각', '규정', '근거 없거나', '업종', '겹침', '중복', '차이', '이름', '브랜딩')): return 'facts'
     return 'extra'
 FOLD = 1800   # longer cards start folded, with the first point as a preview
