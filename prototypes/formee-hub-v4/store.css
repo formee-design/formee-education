@@ -6504,7 +6504,8 @@ body :is(.pr-card > p:not(.pr-card__today), .pr-card__price small, .pr-card__che
 .crm-chip { display: inline-flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-neutral-0); box-shadow: var(--shadow-cell-action); font-size: var(--font-size-text-2xs); line-height: var(--line-height-text-2xs); }
 .crm-chip svg { color: var(--c2); }
 .crm-chip--more { background: var(--c1); }
-.mega-sub { margin-left: var(--spacing-xs); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); font-weight: var(--font-weight-regular); color: var(--color-neutral-500); }
+.mega-sub { display: inline-flex; align-items: center; height: 22px; margin-left: var(--spacing-sm); padding: 0 var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-badge-blue-bg); color: var(--color-badge-blue-text); font-size: var(--font-size-badge-md); line-height: 1; font-weight: var(--font-weight-semibold); letter-spacing: 0; vertical-align: middle; white-space: nowrap; }
+.mega-across__list a, .mega-list a { display: inline-flex; align-items: center; }
 
 /* ---------- AI CRM edition graphics (v4, 12/09): CarePulse cp-, KinderPulse kp-, EduPulse ep- ---------- */
 .cp .ed-h + *, .kp .ed-h + *, .ep .ed-h + * { margin-top: var(--spacing-md); }
@@ -8039,3 +8040,54 @@ body[data-tool="marketpulse"] .stages__out b { color: var(--c2); }
 .gy .gy-lim__g small { white-space: nowrap; color: var(--color-neutral-700); }
 .gy-lim__g b { white-space: nowrap; font-size: var(--font-size-text-2xs); line-height: var(--line-height-text-2xs); }
 .gy-bud .ui-bar i { background: var(--c2); }
+
+/* AI CRM core diagram (12/10): statement.type 'core' on tool.html?id=ai-crm */
+.tp-statement--core .cx { margin: var(--spacing-4xl) auto 0; padding: var(--spacing-3xl); border-radius: var(--radius-3xl); background: var(--color-neutral-50); text-align: left; }
+.cx__label { display: block; margin-bottom: var(--spacing-lg); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); font-weight: var(--font-weight-medium); letter-spacing: .08em; text-transform: uppercase; color: var(--color-neutral-500); }
+.cx__tier { text-align: center; }
+.cx-eds { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-md); margin: 0; padding: 0; list-style: none; }
+.cx-eds li { display: inline-flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-xs) var(--spacing-lg) var(--spacing-xs) var(--spacing-xs); border: var(--border-width-1) solid var(--color-neutral-200); border-radius: var(--radius-full); background: var(--color-neutral-0); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.cx-eds .app-icon--xs { width: 28px; height: 28px; border-radius: var(--radius-full); box-shadow: none; }
+.cx-eds__more { padding-left: var(--spacing-lg) !important; background: transparent !important; border-style: dashed !important; color: var(--color-neutral-600) !important; font-weight: var(--font-weight-medium) !important; }
+.cx__wire { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spacing-lg); padding: 0 calc(var(--spacing-2xl) + var(--border-width-1)); height: var(--spacing-3xl); }
+.cx__wire i { justify-self: center; width: 0; height: 100%; border-left: calc(var(--border-width-1) * 1.5) dashed color-mix(in srgb, var(--c2) 45%, var(--color-neutral-300)); }
+.cx__core { padding: var(--spacing-2xl); border: var(--border-width-1) solid var(--color-neutral-200); border-radius: var(--radius-2xl); background: var(--color-neutral-0); }
+.cx__core .cx__label { text-align: center; }
+.cx-mods { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spacing-lg); margin: 0; padding: 0; list-style: none; }
+.cx-mods li { display: flex; flex-direction: column; }
+.cx-mods__ico { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c1) 28%, var(--color-neutral-0)); color: color-mix(in srgb, var(--c2) 70%, var(--color-neutral-900)); }
+.cx-mods b { display: block; margin-top: var(--spacing-lg); font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.cx-mods p { min-height: calc(var(--line-height-text-sm) * 2); margin: var(--spacing-xs) 0 var(--spacing-lg); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-600); }
+.cx-mods__ui { flex: 1; min-height: 124px; padding: var(--spacing-md); border-radius: var(--radius-lg); background: var(--color-neutral-50); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: var(--color-neutral-700); }
+.cx-mods__ui b { margin: 0; font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); }
+.cx-mods__ui small { display: block; font-size: var(--font-size-badge-sm); color: var(--color-neutral-500); }
+/* switches */
+.cx-sw { display: grid; gap: var(--spacing-sm); }
+.cx-sw > span { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-md); background: var(--color-neutral-0); }
+.cx-sw small { grid-column: 1; }
+.cx-tg { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 28px; height: 16px; border-radius: var(--radius-full); background: var(--color-neutral-300); }
+.cx-tg::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: var(--radius-full); background: var(--color-neutral-0); }
+.cx-tg.is-on { background: var(--color-brand-primary); }
+.cx-tg.is-on::after { left: 14px; }
+/* approval queue */
+.cx-q { padding: var(--spacing-sm); border-radius: var(--radius-md); background: var(--color-neutral-0); }
+.cx-q__tag { display: inline-block; margin-bottom: var(--spacing-xs); padding: 0 var(--spacing-xs); border-radius: var(--radius-sm); background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); font-size: var(--font-size-badge-sm); font-weight: var(--font-weight-semibold); }
+.cx-q__acts { display: flex; gap: var(--spacing-xs); margin-top: var(--spacing-sm); }
+.cx-q em { padding: 2px var(--spacing-sm); border-radius: var(--radius-sm); font-style: normal; font-size: var(--font-size-badge-sm); font-weight: var(--font-weight-semibold); background: var(--color-neutral-900); color: var(--color-neutral-0); }
+.cx-q em + em { background: var(--color-neutral-0); color: var(--color-neutral-700); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); }
+/* AI cap */
+.cx-cap { padding: var(--spacing-sm); border-radius: var(--radius-md); background: var(--color-neutral-0); }
+.cx-cap > span { display: flex; justify-content: space-between; align-items: baseline; }
+.cx-cap > span small { font-size: var(--font-size-text-xs); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.cx-cap i { display: block; height: 6px; margin: var(--spacing-sm) 0; border-radius: var(--radius-full); background: var(--color-neutral-100); overflow: hidden; }
+.cx-cap s { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+/* works without AI */
+.cx-fb { display: grid; gap: var(--spacing-xs); }
+.cx-fb > span { display: flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-md); background: var(--color-neutral-0); }
+.cx-fb > span svg { color: var(--color-badge-green-text); }
+.cx-fb .cx-fb__off { background: var(--color-neutral-100); color: var(--color-neutral-600); }
+.cx-fb .cx-fb__off svg { color: var(--color-neutral-500); }
+/* audit log */
+.cx-log { display: grid; gap: var(--spacing-xs); margin: 0; padding: 0; list-style: none; }
+.cx-log li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--spacing-sm); white-space: nowrap; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-md); background: var(--color-neutral-0); }
+.cx-log time { display: inline; margin: 0; font-variant-numeric: tabular-nums; color: var(--color-neutral-500); }

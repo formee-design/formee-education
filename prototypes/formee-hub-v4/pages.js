@@ -724,6 +724,39 @@
             ${j.note ? `<small class="oc__note">${j.note}</small>` : ''}
           </div>
         </div>`;
+    // AI CRM core diagram (12/10): a few editions on top, the shared core below with five modules, each with a small still example.
+    const coreUI = {
+      switches: () => `<div class="cx-sw"><span><b>AI replies</b><small>Sydney site</small><i class="cx-tg is-on"></i></span><span><b>Campaigns</b><small>Front desk role</small><i class="cx-tg"></i></span></div>`,
+      queue: () => `<div class="cx-q"><span class="cx-q__tag">Needs approval</span><b>Refund for booking 1042</b><small>Drafted by an agent</small><span class="cx-q__acts"><em>Approve</em><em>Decline</em></span></div>`,
+      cap: () => `<div class="cx-cap"><span><b>AI use this month</b><small>62%</small></span><i><s style="width:62%"></s></i><small>Pauses at the cap you set</small></div>`,
+      fallback: () => `<div class="cx-fb"><span class="cx-fb__off">${S.I('pause', 12)}AI paused</span><span>${S.I('check', 12)}Booking replies</span><span>${S.I('check', 12)}Reminders</span></div>`,
+      log: () => `<ol class="cx-log"><li><time>09:42</time>Agent drafted a reply</li><li><time>09:44</time>Sam approved</li><li><time>09:45</time>Reply sent</li></ol>`,
+    };
+    const coreSec = (st, b) => {
+      const eds = (st.editions || []).map(sl => CRM_EDITIONS.find(e => e.slug === sl)).filter(Boolean);
+      const more = CRM_EDITIONS.length - eds.length;
+      return `
+  <section class="tp-sec tp-statement tp-statement--core" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="cx r up">
+        <div class="cx__tier">
+          <span class="cx__label">Editions</span>
+          <ul class="cx-eds">${eds.map(e => `<li><span class="app-icon app-icon--xs" style="--c1:${b.c1};--c2:${b.c2}">${S.I(e.icon, 14)}</span>${e.name}</li>`).join('')}${more > 0 ? `<li class="cx-eds__more">+${more} more</li>` : ''}</ul>
+        </div>
+        <div class="cx__wire" aria-hidden="true">${st.items.map(() => '<i></i>').join('')}</div>
+        <div class="cx__core">
+          <span class="cx__label">Shared core</span>
+          <ul class="cx-mods">${st.items.map(([ic, t, d, ui]) => `<li>
+            <span class="cx-mods__ico">${S.I(ic, 18)}</span><b>${t}</b><p>${d}</p>
+            <div class="cx-mods__ui">${coreUI[ui] ? coreUI[ui]() : ''}</div>
+          </li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+  </section>`;
+    };
     const SEC = {
       journey: pg.journey ? `
     <section class="tp-sec">
@@ -828,7 +861,7 @@
         </ul>
       </div>
     </section>` : '',
-      statement: pg.statement ? `
+      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement ? `
     <section class="tp-sec tp-statement" style="${vars(b)}">
       <div class="container">
         <h2 class="tp-statement__title r up">${pg.statement.title}</h2>

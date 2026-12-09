@@ -7532,35 +7532,21 @@ window.FD = (() => {
           "order": [
             "statement",
             "editions",
-            "principles",
-          "pricing",
+            "pricing",
             "faq"
           ],
           "salesNote": "Each edition shows where its plans start on its card and its full plans on its page, in its own currency and unit. HospitalityPulse and RetailPulse use the shared AI CRM launch prices: US$49, US$99 and US$199 a month, 20% off with annual billing, and Enterprise with the Formee team.",
           "statement": {
+            "type": "core",
             "title": "One core, an edition for each industry.",
-            "text": "Every edition shares the same core, so the rules work the same wherever you use it.",
+            "text": "Every edition runs on the same core, so the rules work the same wherever you use it.",
+            "editions": ["hospitalitypulse", "carepulse", "edupulse", "estatepulse", "logistics-crm"],
             "items": [
-              [
-                "toggle-right",
-                "Feature switches"
-              ],
-              [
-                "users",
-                "Approval queue"
-              ],
-              [
-                "coins",
-                "Monthly AI cap"
-              ],
-              [
-                "list-checks",
-                "Works without AI"
-              ],
-              [
-                "file-check",
-                "Audit log"
-              ]
+              ["toggle-right", "Feature switches", "On or off for the company, a site, a role or one person.", "switches"],
+              ["users", "Approval queue", "Money, contracts and campaigns wait for a person.", "queue"],
+              ["coins", "Monthly AI cap", "AI use stays within a budget you set.", "cap"],
+              ["list-checks", "Works without AI", "Rule-based fallbacks keep core tasks running.", "fallback"],
+              ["file-check", "Audit log", "What agents and people did, on the record.", "log"]
             ]
           },
           "editions": {
@@ -7612,6 +7598,12 @@ window.FD = (() => {
           ]
         },
         "archived": [
+          {
+            "date": "2026-12-10",
+            "reason": "AI CRM hub upgrade: the statement pills became a core diagram (statement.type 'core': sample editions on top, five shared modules with a small example each), and the rules section was dropped from order because the diagram now says the same thing. Restore by copying these fields back.",
+            "page.order": ["statement", "editions", "principles", "pricing", "faq"],
+            "page.statement": {"title": "One core, an edition for each industry.", "text": "Every edition shares the same core, so the rules work the same wherever you use it.", "items": [["toggle-right", "Feature switches"], ["users", "Approval queue"], ["coins", "Monthly AI cap"], ["list-checks", "Works without AI"], ["file-check", "Audit log"]]}
+          },
           {
             "date": "2026-12-09",
             "reason": "AI CRM hub refine (12/09 rules): rules 5 to 3 (orphan in the 3-col grid; switches + AI cap merged, works without AI + audit log merged), sales note and editions text now point to the price line on each card and the shared 12/07 CEO email CRM prices (HospitalityPulse, RetailPulse) instead of 'priced per customer record' (no edition is), Pulse FAQ now names every Pulse edition as a different product, Kinetic vs Fitness FAQ added (12/09 decision), crmRow '+3 more' to '+4 more' (12 editions)",
