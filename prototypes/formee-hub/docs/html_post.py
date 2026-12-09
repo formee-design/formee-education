@@ -221,6 +221,31 @@ GALLERY = {
         ('4.jpg', 'Analytics · Meta Ads'),
         ('5.jpg', 'Characters'),
     ]),
+    '2-28': ('Reception 24:7/docs/03_Concept_Design.docx 그림 3~7 (와이어프레임, 화면 안 이름은 Concierge. 코드에 웹 화면 11개가 있지만 캡처 파일은 없음)', [
+        ('1.jpg', 'Home (그림 3)'),
+        ('2.jpg', 'Conversations, 통합 받은편지함 (그림 4)'),
+        ('3.jpg', 'Agent Studio (그림 5)'),
+        ('4.jpg', 'Channels (그림 6)'),
+        ('5.jpg', 'Settings · Feature visibility (그림 7)'),
+    ]),
+    '2-8': ('ClinicOS/Docs 문서 안 그림 + ClinicOS/Logos (화면 캡처·목업·프론트엔드 없음, 로고는 시안 5안 중 확정 없음)', [
+        ('1.jpg', '가상 리셉션 6단계 흐름 (System Architecture 그림 2, 덱 10번)'),
+        ('2.jpg', '논리 아키텍처 (System Architecture 그림 1, 덱 12번)'),
+        ('logo1.jpg', '로고 시안 1 · Wordmark', 'logo'),
+        ('logo2.jpg', '로고 시안 2 · Badge Emblem', 'logo'),
+        ('logo3.jpg', '로고 시안 3 · Lockup', 'logo'),
+        ('logo4.jpg', '로고 시안 4 · Abstract Mark', 'logo'),
+        ('logo5.jpg', '로고 시안 5 · App Icon', 'logo'),
+    ]),
+    '2-31': ('SoloPilot/Docs 문서 안 그림 + SoloPilot/Logo (웹 화면·캡처 없음, 로고는 시안 5안 중 확정 없음)', [
+        ('1.jpg', '오너가 딜마다 세 번만 손대는 흐름 (Concept Design Document)'),
+        ('2.jpg', '3루프 아키텍처 (System Architecture)'),
+        ('logo1.jpg', '로고 시안 1 · Wordmark Flight', 'logo'),
+        ('logo2.jpg', '로고 시안 2 · Geometric Icon', 'logo'),
+        ('logo3.jpg', '로고 시안 3 · Bold Lockup', 'logo'),
+        ('logo4.jpg', '로고 시안 4 · Abstract Symbol', 'logo'),
+        ('logo5.jpg', '로고 시안 5 · Light / Dark', 'logo'),
+    ]),
     '2-15': ('HR_Module_Concept_Document_v1.docx 그림 (Yejin의 FME_HR-Tool HTML 프로토타입 화면, 샘플 데이터)', [
         ('1.jpg', 'Jobs Management · Overview (그림 2)'),
         ('2.jpg', '공고 지원자 목록: AI 매치, 단계, 리스크 (그림 4)'),
@@ -239,6 +264,8 @@ GALLERY_NONE = {
     '2-30': '폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)',
     '2-23': '전용 폴더 없음 (LMS Build 안의 기능). zip 안에도 화면 캡처 없음',
     '2-26': '폴더에 화면 캡처 없음. 디자인 PDF(Kit Shop, Social Connectors)는 글과 표뿐이고 와이어프레임도 글로 된 설명',
+    '2-16': '폴더에 이미지 없음 (zip 19개와 docx 안에도 화면 캡처, 목업, 로고 없음). 화면은 관제 콘솔 코드(Next.js 10화면)를 실행해야 볼 수 있음',
+    '2-24': '폴더에 이미지 없음 (zip 7개와 docx·xlsx 안에도 화면 캡처, 목업, 로고 없음). 화면은 웹·모바일 코드(각 8화면)를 실행해야 볼 수 있음',
 }
 
 # date chip at the right end of each product title (12/09).
