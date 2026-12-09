@@ -6070,6 +6070,9 @@ body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-
 /* Trial line, light version (2026-12-07, user): no box, one blue line under the price */
 .pr-card__today { padding: 0; margin-top: var(--spacing-xs); border-radius: 0; background: none; color: var(--color-brand-primary); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); }
 .pr-card__today span { color: var(--color-neutral-500); }
+/* "$0 today" line at 13px like Figma (Text/sm SemiBold + Text/sm Regular, 12/09, user). The card description rules (.pr-card > p) were
+   overriding it to 15/16px. */
+.pr-card > p.pr-card__today, .pr-cards--plans .pr-card > p.pr-card__today { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); }
 
 /* ---------- Reception 24/7 graphics (v4, 12/09, scenes.js rc*) ---------- */
 .rc .ed-h + * { margin-top: var(--spacing-md); }
