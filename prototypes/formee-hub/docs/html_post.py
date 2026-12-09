@@ -266,6 +266,11 @@ GALLERY = {
         ('1.jpg', 'Staff dashboard (01)'), ('2.jpg', 'Court & facility booking (04)'), ('3.jpg', 'Trails & parks (05)'),
         ('4.jpg', 'AI agents hub (10)'), ('5.jpg', 'Member booking flow · 앱과 WhatsApp (15)'),
     ]),
+    '2-34': ('Well-being & Fitness (Harbour Fitness)/Concept and Design Document v2 (with mockups).docx (목업 22장 중 5장, 데모 스튜디오 Harbour Fitness)', [
+        ('1.jpg', 'Home dashboard (Mockup 3)'), ('2.jpg', 'Weekly timetable (Mockup 10)'),
+        ('3.jpg', 'AI agents · Insight / Draft / Act (Mockup 17)'), ('4.jpg', 'Approval queue (Mockup 18)'),
+        ('5.jpg', 'Member app · 홈, 예약, AI 채팅 (Mockup 21)'),
+    ]),
     '2-15': ('HR_Module_Concept_Document_v1.docx 그림 (Yejin의 FME_HR-Tool HTML 프로토타입 화면, 샘플 데이터)', [
         ('1.jpg', 'Jobs Management · Overview (그림 2)'),
         ('2.jpg', '공고 지원자 목록: AI 매치, 단계, 리스크 (그림 4)'),
