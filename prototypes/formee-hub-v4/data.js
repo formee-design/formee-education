@@ -6187,7 +6187,7 @@ window.FD = (() => {
     "name": "Sales and Marketing",
     "headline": "AI tools for Sales and Marketing.",
     "tagline": "Lead data and on-brand social content.",
-    "desc": "Lead data checking and approved outreach with BlueGen, on-brand social content with Pulse, an AI front desk with Reception 24/7, one-cart shopping with Picker, and AI CRM editions for each industry.",
+    "desc": "Lead data checking and approved outreach with BlueGen, on-brand social content with Pulse, an AI front desk with Reception 24/7, one-cart shopping with Picker, a sales and marketing team for one-person businesses with SoloPilot, and AI CRM editions for each industry.",
     "comingSoon": false,
     "products": [
       {
@@ -7077,6 +7077,213 @@ window.FD = (() => {
         "archived": []
       },
       {
+        "slug": "solopilot",
+        "name": "SoloPilot",
+        "short": "SoloPilot",
+        "rowScene": "soRow",
+        "scene": "soBatch",
+        "summary": "A sales and marketing team for one-person businesses.",
+        "desc": "SoloPilot prepares your posts, replies to new leads within minutes, books calls and drafts quotes. You approve every post, quote and price in Slack before anything goes out.",
+        "highlights": [
+          [
+            "Replies while you work",
+            "New calls, messages and form leads get a reply and a booking link within minutes.",
+            "send"
+          ],
+          [
+            "You approve what goes out",
+            "Posts, quotes and discounts wait for one tap from you in Slack.",
+            "shield-check"
+          ],
+          [
+            "Learns what sells",
+            "Each week it shows which posts led to paid deposits and plans more of those.",
+            "trending-up"
+          ]
+        ],
+        "page": {
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "lanes",
+            "title": "You touch each deal three times.",
+            "text": "SoloPilot does the work in between. You approve the content, take the call and approve the quote.",
+            "lanes": [
+              [
+                "The lead",
+                "Finds you and gets in touch",
+                "users"
+              ],
+              [
+                "SoloPilot",
+                "Prepares, replies and follows up",
+                "sparkles"
+              ],
+              [
+                "You",
+                "Approve and close",
+                "shield-check"
+              ]
+            ],
+            "steps": [
+              {
+                "t": "Content drafted",
+                "d": "Topics, posts and a short video, each morning.",
+                "lane": 1
+              },
+              {
+                "t": "You approve",
+                "d": "One tap on the day's batch.",
+                "lane": 2
+              },
+              {
+                "t": "Gets in touch",
+                "d": "A call, message or form.",
+                "lane": 0
+              },
+              {
+                "t": "Reply and booking",
+                "d": "Scored, answered and booked.",
+                "lane": 1
+              },
+              {
+                "t": "You take the call",
+                "d": "With a brief ready beforehand.",
+                "lane": 2
+              },
+              {
+                "t": "Quote drafted",
+                "d": "From your voice note, inside your prices.",
+                "lane": 1
+              },
+              {
+                "t": "You approve",
+                "d": "Send, edit or hold.",
+                "lane": 2
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "Content, prepared daily",
+              "text": "Research, posts and short videos drafted in your voice, and scheduled once you approve.",
+              "points": [
+                "Written to your own voice file",
+                "Checked against your rules",
+                "Approve all, edit or reject"
+              ],
+              "visual": "scene:soBatch",
+              "still": true
+            },
+            {
+              "title": "Every lead answered fast",
+              "text": "New leads are scored and sent a booking link, with text confirmations and reminders.",
+              "points": [
+                "Hot leads sent to you straight away",
+                "Quiet hours respected",
+                "STOP honoured at once"
+              ],
+              "visual": "scene:soLead",
+              "still": true
+            },
+            {
+              "title": "Quotes inside your prices",
+              "text": "Quotes are drafted from your call notes and checked against your price range.",
+              "points": [
+                "Discounts capped by your rules",
+                "Deposit worked out automatically",
+                "Sent only after you tap Send"
+              ],
+              "visual": "scene:soQuote",
+              "still": true
+            },
+            {
+              "title": "See what earns money",
+              "text": "A weekly report links paid deposits to the posts and channels behind them.",
+              "points": [
+                "Deposits by topic and channel",
+                "Suggested changes to your files",
+                "Never applied without you"
+              ],
+              "visual": "scene:soLearn",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Rules SoloPilot always keeps.",
+            "items": [
+              [
+                "shield-check",
+                "You approve what goes out.",
+                "Content batches, quotes, discounts and messages outside your templates wait for you."
+              ],
+              [
+                "tag",
+                "Prices stay in your range.",
+                "Quotes outside your price range or above your discount cap are refused."
+              ],
+              [
+                "users",
+                "Refunds stay with you.",
+                "Refunds, cancellations, contract changes and complaints are never automated."
+              ],
+              [
+                "pause",
+                "One command to pause.",
+                "A single Slack command stops all marketing and outbound work at once."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does SoloPilot post or send anything on its own?",
+              "Only the message templates you approve in advance. Every content batch, quote and discount waits for your approval in Slack."
+            ],
+            [
+              "How do I tell it how to work?",
+              "Through three short text files: your voice, your offer and price range, and your rules. Change them in plain English."
+            ],
+            [
+              "Can it change my prices?",
+              "No. Quotes must stay inside the range you set, and refunds and contract changes are never automated."
+            ],
+            [
+              "Can I stop it?",
+              "Yes. One Slack command pauses all marketing and outbound work at once."
+            ]
+          ],
+          "plans": {
+            "toggle": true,
+            "source": "No price in the SoloPilot folder (only running-cost estimates, about US$389 / 754 / 1,669 a month). 12/07 CEO email launch price used: Starter US$97, Pro US$297 a month, annual 20% off (temporary, 12/09). Internal system or product for sale is still an open question in the Concept document.",
+            "sub": "Temporary launch prices while plans are confirmed.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "For a solo consultant or coach.",
+                "m": 97,
+                "a": 78,
+                "cta": "demo"
+              },
+              {
+                "name": "Pro",
+                "lead": "For a small team of up to three.",
+                "m": 297,
+                "a": 238,
+                "cta": "demo"
+              }
+            ]
+          }
+        },
+        "archived": []
+      },
+      {
         "slug": "ai-crm",
         "name": "AI CRM",
         "short": "AI CRM",
@@ -7716,7 +7923,292 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Retail",
       "icon": "store",
-      "summary": "A CRM for retailers with stores and an online shop, from the till to the inbox."
+      "summary": "A CRM for retailers with stores and an online shop, from the till to the inbox.",
+      "rowScene": "rtRow",
+      "scene": "rtTill",
+      "desc": "RetailPulse brings the till, the shop floor, the online shop and the marketing team into one retail CRM. Five AI agents prepare the work within your rules, a rule-based fallback takes over when AI is off, and your team approves what matters.",
+      "highlights": [
+        [
+          "Know who is at the till",
+          "Shopper profile, points and in-stock picks before you take payment.",
+          "shopping-bag"
+        ],
+        [
+          "Agents that ask first",
+          "Five agents prepare the work, and your team approves, edits or rejects.",
+          "shield-check"
+        ],
+        [
+          "Works with AI off",
+          "Every AI feature has a rule-based fallback, so the store keeps running.",
+          "toggle-right"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "ai",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "record",
+          "title": "One shopper record, from the till to the inbox.",
+          "text": "Every visit, order, return and message adds to the same record, so the next person who serves the shopper starts with the full picture.",
+          "base": "Nadia A.",
+          "sub": "Belongs to the brand she first bought from",
+          "steps": [
+            {
+              "t": "At the till",
+              "who": "Store associate",
+              "d": "A purchase is linked to her profile by phone, email or loyalty ID.",
+              "fields": [
+                [
+                  "Bought",
+                  "Linen shirt, M"
+                ],
+                [
+                  "Points",
+                  "Added"
+                ]
+              ]
+            },
+            {
+              "t": "Online",
+              "who": "Online shop",
+              "d": "Browsing and wishlist items join the same record.",
+              "fields": [
+                [
+                  "Browsed",
+                  "Wide-leg trousers"
+                ],
+                [
+                  "Wishlist",
+                  "Saved"
+                ]
+              ]
+            },
+            {
+              "t": "Service",
+              "who": "Support team",
+              "d": "A return is logged with the reason she gave.",
+              "fields": [
+                [
+                  "Return",
+                  "Runs small"
+                ],
+                [
+                  "Outcome",
+                  "Exchanged"
+                ]
+              ]
+            },
+            {
+              "t": "Marketing",
+              "who": "Marketing team",
+              "d": "Campaigns reach her only on the channels she agreed to.",
+              "fields": [
+                [
+                  "Consent",
+                  "Email, WhatsApp"
+                ],
+                [
+                  "Journey",
+                  "Win-back"
+                ]
+              ]
+            },
+            {
+              "t": "Back in store",
+              "who": "Store associate",
+              "d": "The associate sees what she likes and what is in stock.",
+              "fields": [
+                [
+                  "Suggested",
+                  "In-stock picks"
+                ],
+                [
+                  "Reward",
+                  "Ready to redeem"
+                ]
+              ]
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "Clienteling at the till",
+            "text": "Associates see who is at the counter, what they like and what is in stock, before they take payment.",
+            "points": [
+              "Find a shopper by phone, email or loyalty ID",
+              "Rewards and missing details suggested at checkout",
+              "Keeps selling offline and syncs when back online"
+            ],
+            "visual": "scene:rtTill",
+            "still": true
+          },
+          {
+            "title": "Five agents, one approval queue",
+            "text": "Sales, Support, Marketing, Analytics and Operations agents prepare the work. Your team approves, edits or rejects it.",
+            "points": [
+              "Each proposal shows the data it used",
+              "Agent actions can be undone",
+              "AI switched off by business, brand or store"
+            ],
+            "visual": "scene:rtQueue",
+            "still": true
+          },
+          {
+            "title": "The same screen with AI on or off",
+            "text": "When AI is off, a rule-based twin fills the same screen, so nobody learns two ways of working.",
+            "points": [
+              "Rule-based summaries and timelines",
+              "Exact-match duplicate checks",
+              "Consent shown in both modes"
+            ],
+            "visual": "scene:rtTwin",
+            "still": true
+          },
+          {
+            "title": "Switch on what each store needs",
+            "text": "Every feature has its own switch at business, brand or store level, and the most specific setting wins.",
+            "points": [
+              "Store, then brand, then business",
+              "Some switches locked at business level",
+              "Every change written to the audit log"
+            ],
+            "visual": "scene:rtSwitches",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "feed",
+          "title": "A day with the five agents.",
+          "text": "Each agent works in its own area. Anything involving stock, money or a message to many shoppers waits for a person.",
+          "items": [
+            [
+              "8:05 am",
+              "Analytics agent",
+              "Flagged that returns of one shirt are up and explained the most common reason.",
+              "Explained",
+              "trending-up"
+            ],
+            [
+              "9:30 am",
+              "Operations",
+              "AI was switched off at one store, so its reorder rules kept running on their own.",
+              "Rule-based",
+              "toggle-right"
+            ],
+            [
+              "10:15 am",
+              "Operations agent",
+              "Suggested moving 18 pairs of jeans from another store. A manager approved it.",
+              "Approved",
+              "truck"
+            ],
+            [
+              "10:42 am",
+              "Support agent",
+              "Offered an exchange on a return, with the refund shown alongside.",
+              "Approved",
+              "undo-2"
+            ],
+            [
+              "11:20 am",
+              "Marketing agent",
+              "Drafted a win-back email for lapsed buyers. It is waiting for approval.",
+              "Waiting",
+              "megaphone"
+            ]
+          ]
+        },
+        "principles": {
+          "type": "rules",
+          "title": "Rules RetailPulse always keeps.",
+          "items": [
+            [
+              "tag",
+              "Money follows your rules.",
+              "Discounts, refunds and store credit follow the rules you set, and anything outside them waits for a person."
+            ],
+            [
+              "toggle-right",
+              "AI off still works.",
+              "Every AI feature has a rule-based fallback, so the till and the back office keep running."
+            ],
+            [
+              "users",
+              "Shoppers stay with their brand.",
+              "A shopper belongs to the brand they first bought from, and sales at another brand's store are marked cross-brand."
+            ],
+            [
+              "mail",
+              "Consent before every message.",
+              "Email, SMS and WhatsApp go only to shoppers who agreed, on that channel."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does RetailPulse include checkout at the till?",
+            "Yes. RetailPulse covers checkout, stock, orders and returns for your stores and online shop, and is designed to keep selling offline and sync later. Talk to the Formee team about your current setup."
+          ],
+          [
+            "Can the AI give away discounts on its own?",
+            "No. Discounts, refunds and store credit follow the rules you set, and anything outside them waits for a person to approve."
+          ],
+          [
+            "What happens when AI is switched off?",
+            "Every AI feature has a rule-based fallback, so screens and daily work carry on without AI. You can switch AI off for the whole business, one brand or one store."
+          ],
+          [
+            "Is RetailPulse related to Pulse?",
+            "RetailPulse is an AI CRM edition for retailers. Pulse is Formee's separate tool for social media content."
+          ]
+        ],
+        "plans": {
+          "toggle": true,
+          "source": "No folder price (1.0 and 2.0 documents name Starter / Growth / Scale / Enterprise with no amounts; 2.0 Deck asks per location, per seat or both). 12/07 CEO email CRM launch price used as a temporary value: Starter US$49, Growth US$99, Scale US$199, Enterprise contact, annual 20% off (12/09).",
+          "sub": "Temporary launch prices while plans are confirmed.",
+          "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For a single store.",
+              "m": 49,
+              "a": 39,
+              "cta": "demo"
+            },
+            {
+              "name": "Growth",
+              "lead": "For growing retailers.",
+              "m": 99,
+              "a": 79,
+              "cta": "demo"
+            },
+            {
+              "name": "Scale",
+              "lead": "For several stores and brands.",
+              "m": 199,
+              "a": 159,
+              "cta": "demo"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For retail groups.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "Planned with the Formee team"
+              ]
+            }
+          ]
+        }
+      },
+      "archived": []
     },
     {
       "slug": "carepulse",
@@ -8456,7 +8948,286 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Real estate",
       "icon": "house",
-      "summary": "A CRM for Australian real estate agencies."
+      "summary": "A CRM for Australian real estate agencies, with checks on every message.",
+      "rowScene": "esRow",
+      "scene": "esInbox",
+      "desc": "EstatePulse brings an agency's daily work into one place: enquiries, listings, inspections, offers, rentals and trust accounts. Five AI agents draft and book within your limits, switch to rule-based automation when they should, and every message is checked before it goes out.",
+      "highlights": [
+        [
+          "Answer enquiries fast",
+          "Enquiries get a reply and an inspection time, and harder questions go to an agent.",
+          "message-circle"
+        ],
+        [
+          "Checks before anything is sent",
+          "Every email, SMS, post and ad is checked for consent, opt-outs and price wording first.",
+          "shield-check"
+        ],
+        [
+          "Set up for how you work",
+          "Switch modules on for sales, rentals, commercial or projects, office by office.",
+          "toggle-right"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "principles",
+          "extra",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "gates",
+          "title": "Checked before anything goes out.",
+          "text": "Every email, SMS, post and ad passes the same checks when it is queued and again when it is sent. If one fails, it waits for a person.",
+          "askLabel": "Ready to send",
+          "cols": [
+            [
+              "mail",
+              "Consent"
+            ],
+            [
+              "file-check",
+              "Sender and opt-out"
+            ],
+            [
+              "phone",
+              "Do Not Call"
+            ],
+            [
+              "receipt",
+              "Price wording"
+            ]
+          ],
+          "cases": [
+            {
+              "ask": "New listing email",
+              "sub": "Buyers matched to 15 Elm Road",
+              "checks": [
+                [
+                  "ok",
+                  "Consent on record"
+                ],
+                [
+                  "ok",
+                  "Agency and unsubscribe link"
+                ],
+                [
+                  "skip",
+                  "Email only"
+                ],
+                [
+                  "ok",
+                  "Matches the price guide"
+                ]
+              ],
+              "out": [
+                "ok",
+                "Sent",
+                "Logged on each buyer's record"
+              ]
+            },
+            {
+              "ask": "Social ad for an open home",
+              "sub": "27 Auburn Grove",
+              "checks": [
+                [
+                  "ok",
+                  "Audience allowed"
+                ],
+                [
+                  "ok",
+                  "Agency named"
+                ],
+                [
+                  "skip",
+                  "Not a call"
+                ],
+                [
+                  "no",
+                  "Price below the guide range"
+                ]
+              ],
+              "out": [
+                "no",
+                "Held for the agent",
+                "Wording sent back with the reason"
+              ]
+            },
+            {
+              "ask": "Follow-up call list",
+              "sub": "Last month's open home visitors",
+              "checks": [
+                [
+                  "ok",
+                  "Consent on record"
+                ],
+                [
+                  "ok",
+                  "Caller identified"
+                ],
+                [
+                  "no",
+                  "Two numbers on the register"
+                ],
+                [
+                  "skip",
+                  "No price mentioned"
+                ]
+              ],
+              "out": [
+                "no",
+                "Two numbers removed",
+                "The rest go to the agent's call list"
+              ]
+            }
+          ],
+          "foot": "Withdrawn consent also stops messages that are already queued."
+        },
+        "features": [
+          {
+            "title": "Enquiries answered, agents in charge",
+            "text": "AI drafts the factual reply and offers inspection times. Questions about price, negotiation or legal matters go to the agent.",
+            "points": [
+              "Replies drafted from the listing details",
+              "Price and legal questions handed to a person",
+              "Consent and contact preferences shown beside the thread"
+            ],
+            "visual": "scene:esInbox",
+            "still": true
+          },
+          {
+            "title": "Five agents, on AI or automation",
+            "text": "Lead generation, email, WhatsApp, negotiation and calling agents each run on AI or on rule-based automation, with the autonomy you choose.",
+            "points": [
+              "From suggest only to act and report",
+              "Falls back to automation when AI fails or runs out of budget",
+              "The reason is shown when it falls back"
+            ],
+            "visual": "scene:esAgents",
+            "still": true
+          },
+          {
+            "title": "Inspections from the mobile app",
+            "text": "Property managers run entry, routine and exit inspections on a phone, even without signal.",
+            "points": [
+              "Checklists by inspection type",
+              "Photos and notes on each item",
+              "Syncs when back online"
+            ],
+            "visual": "scene:esInspect",
+            "still": true
+          },
+          {
+            "title": "Trust accounts that balance",
+            "text": "Ledgers for sales and rentals that cannot go below zero, with a reconciliation that must balance before the licensee signs off.",
+            "points": [
+              "Receipts numbered in order",
+              "Reversals instead of edits",
+              "Sign-off by the licensee"
+            ],
+            "visual": "scene:esTrust",
+            "still": true
+          }
+        ],
+        "principles": {
+          "type": "rules",
+          "title": "Things the agents never do.",
+          "items": [
+            [
+              "file-check",
+              "Contracts and offers stay with people.",
+              "Agents cannot send a contract, accept an offer or select a tenant."
+            ],
+            [
+              "receipt",
+              "Trust money needs the licensee.",
+              "Withdrawals and reconciliations are signed off by a person."
+            ],
+            [
+              "mail",
+              "Notices come from a person.",
+              "State notices to tenants and landlords are issued only by your team."
+            ],
+            [
+              "tag",
+              "Advertised prices are set by people.",
+              "An agent cannot change an advertised price or price guide."
+            ]
+          ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "Set up for your kind of agency.",
+          "text": "Start from a ready-made setup, then switch modules on or off for each office.",
+          "items": [
+            [
+              "house",
+              "Sales agencies",
+              "Leads, listings, inspections, offers and vendor reports in one pipeline."
+            ],
+            [
+              "building-2",
+              "Property managers",
+              "Rent roll, arrears, maintenance and inspections by each state's rules."
+            ],
+            [
+              "briefcase",
+              "Commercial and project teams",
+              "Leases and key dates, or lots, holds and buyer updates for off-the-plan projects."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Who is EstatePulse for?",
+            "Real estate agencies in Australia, from single offices to franchise groups, including property management, commercial and project sales teams."
+          ],
+          [
+            "Does the AI send messages on its own?",
+            "Only within the limits you set. Replies and posts go through the same checks, and risky actions wait for a person to approve."
+          ],
+          [
+            "Can we turn off features we do not use?",
+            "Yes. Each office can switch modules on or off. A small set of features, such as consent records and the audit log, always stays on."
+          ],
+          [
+            "Is EstatePulse related to Pulse?",
+            "EstatePulse is an AI CRM edition for real estate agencies. Pulse is Formee's separate tool for social media content."
+          ]
+        ],
+        "plans": {
+          "source": "EstatePulse 1.0 docs (Archive/docs: Concept Document s.12, Stakeholder Deck 'Pricing to test', illustrative): Starter A$99, Growth A$249, Pro A$399 per user a month plus usage credits; ad spend paid direct, never marked up. v2 docs have no price. 12/09: folder price used.",
+          "sub": "Priced per user, plus usage credits.",
+          "foot": "Prices in Australian dollars per user per month, before tax, plus usage credits. Ad spend is paid directly and never marked up. Indicative prices from the product documents.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For a single office.",
+              "price": "A$99",
+              "unit": "/user a month",
+              "cta": "demo"
+            },
+            {
+              "name": "Growth",
+              "lead": "For growing agencies.",
+              "price": "A$249",
+              "unit": "/user a month",
+              "cta": "demo"
+            },
+            {
+              "name": "Pro",
+              "lead": "For multi-office and franchise groups.",
+              "price": "A$399",
+              "unit": "/user a month",
+              "cta": "demo"
+            }
+          ]
+        }
+      },
+      "archived": []
     },
     {
       "slug": "buildpulse",
@@ -8465,7 +9236,256 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Construction",
       "icon": "construction",
-      "summary": "An AI-first CRM for builders, trades and engineering firms."
+      "summary": "An AI-first CRM for builders, trades and engineering firms.",
+      "rowScene": "bpRow",
+      "scene": "bpEnquiry",
+      "desc": "BuildPulse answers new enquiries, books site visits, helps with quotes and estimates, and keeps projects, site logs and purchasing in one place. AI agents draft the work, and anything that leaves the company waits for a person to approve it.",
+      "highlights": [
+        [
+          "Every enquiry answered",
+          "New enquiries get a reply and a choice of site-visit times, within your permitted hours.",
+          "message-square"
+        ],
+        [
+          "Quotes to handover",
+          "Compare subcontractor quotes, draft estimates and keep site logs in one system.",
+          "clipboard-list"
+        ],
+        [
+          "Drafts, then approval",
+          "Agents start switched off, and nothing leaves the company until a person approves it.",
+          "shield-check"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "ai",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "phases",
+          "title": "From enquiry to payment, a person at every gate.",
+          "text": "Agents draft the work at each stage. Your team approves before anything moves on or leaves the company.",
+          "steps": [
+            {
+              "t": "Enquiry",
+              "icon": "message-square",
+              "d": "A reply and site-visit times.",
+              "items": [
+                "Reply",
+                "Site-visit times"
+              ],
+              "gate": "Booked"
+            },
+            {
+              "t": "Estimate",
+              "icon": "calculator",
+              "d": "Quantities, line items and quotes.",
+              "items": [
+                "Takeoff from the plans",
+                "Line items",
+                "Quote comparison",
+                "Missing-item check"
+              ],
+              "gate": "Approved"
+            },
+            {
+              "t": "On site",
+              "icon": "clipboard-check",
+              "d": "Daily logs, questions and safety.",
+              "items": [
+                "Daily log",
+                "RFI",
+                "Safety documents"
+              ],
+              "gate": "Signed off"
+            },
+            {
+              "t": "Paid",
+              "icon": "receipt",
+              "d": "Claims, variations and follow-ups.",
+              "items": [
+                "Payment claim",
+                "Variation",
+                "Invoice reminder"
+              ],
+              "gate": "Sent"
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "A front door for every enquiry",
+            "text": "Forms, texts, emails and calls land in one inbox, and new enquiries get a reply with times to visit.",
+            "points": [
+              "Site-visit times that allow for travel",
+              "Replies held until permitted hours",
+              "A person can take over at any time"
+            ],
+            "visual": "scene:bpEnquiry",
+            "still": true
+          },
+          {
+            "title": "Quotes compared like for like",
+            "text": "Subcontractor and supplier quotes are lined up item by item, so gaps show before you choose.",
+            "points": [
+              "Items left unpriced flagged",
+              "Lowest complete quote marked",
+              "Counter-offers drafted for approval"
+            ],
+            "visual": "scene:bpLevel",
+            "still": true
+          },
+          {
+            "title": "Site logs from a voice note",
+            "text": "Supervisors talk through the day, and BuildPulse drafts the daily log with weather, labour, work done and issues.",
+            "points": [
+              "Issues turned into tasks",
+              "Photos and notes on the log",
+              "Signed off and locked by the supervisor"
+            ],
+            "visual": "scene:bpDiary",
+            "still": true
+          },
+          {
+            "title": "Agents you switch on one by one",
+            "text": "Each agent and each of its abilities has its own switch for the company, a project or a person.",
+            "points": [
+              "Every agent starts off",
+              "Works inside or sends outside after approval",
+              "A monthly AI spending cap"
+            ],
+            "visual": "scene:bpAgents",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "ask",
+          "title": "Answers from your own project documents.",
+          "text": "Every answer cites its source. When the documents do not say, BuildPulse says it does not know.",
+          "label": "Ask BuildPulse",
+          "who": "Site supervisor · Townhouses, units 5 to 8",
+          "q": "What concrete strength is specified for the slab on units 5 to 8?",
+          "a": "32 MPa, from the structural drawings. The specification also asks for test cylinders at 7 and 28 days.",
+          "sources": [
+            "Structural drawings S-201",
+            "Concrete specification 4.2"
+          ],
+          "side": [
+            [
+              "mic",
+              "Site diary",
+              "Turns a voice note into a daily log with weather, labour and deliveries."
+            ],
+            [
+              "file-text",
+              "RFIs",
+              "Drafts a question to the designer, citing the project's own documents."
+            ],
+            [
+              "calculator",
+              "Estimates",
+              "Builds a first estimate from the room schedule on the plans."
+            ],
+            [
+              "send",
+              "Follow-ups",
+              "Drafts reminders for quotes and overdue invoices for you to approve."
+            ]
+          ]
+        },
+        "principles": {
+          "type": "rules",
+          "title": "Rules BuildPulse always keeps.",
+          "items": [
+            [
+              "send",
+              "Agents draft, people send.",
+              "Anything that leaves the company waits in Approvals and goes out exactly as a person approved it."
+            ],
+            [
+              "toggle-right",
+              "Every agent starts off.",
+              "Each agent and ability has its own switch for the company, a project and a person."
+            ],
+            [
+              "calculator",
+              "Margins and spend need a manager.",
+              "Estimates below your margin floor and large purchase orders go to a manager first."
+            ],
+            [
+              "shield-check",
+              "Checked before it is sent.",
+              "Consent, Do Not Call and calling hours are checked, and messages outside hours wait until they are allowed."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does BuildPulse send messages on its own?",
+            "Only within the limits you set. Agents can suggest, draft for approval or act, and every message is checked for consent and permitted hours first."
+          ],
+          [
+            "Is it built for Australia?",
+            "Yes. It uses ABNs, GST and state rules for payment claims and calling hours."
+          ],
+          [
+            "Does it replace legal or tax advice?",
+            "No. Deadlines and reports are worked out for you, but your lawyer or accountant should confirm them."
+          ],
+          [
+            "Is BuildPulse related to Pulse?",
+            "BuildPulse is an AI CRM edition for builders and trades. Pulse is Formee's separate tool for social media content."
+          ]
+        ],
+        "plans": {
+          "source": "BuildPulse Pricing Benchmark 12/06 (latest build/docs/buildpulse-pricing-benchmark s.6, recommended): per company, billed yearly A$299 / A$749 / A$1,690 a month (monthly +15%: A$344 / A$861 / A$1,944), 5 / 15 / 40 users included (extra A$35 / 39 / 45), AI use A$50 / 150 / 400 a month, Enterprise from A$45,000 a year. Malaysia RM690 / 1,690 / 3,890 not shown. 11/28 per-user A$79 / 149 / 249 is the older build. 12/09: folder price used.",
+          "sub": "Priced per company, with users and AI use included.",
+          "foot": "Prices in Australian dollars per company, before GST. Monthly billing costs about 15% more. Indicative prices from the product documents.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For small builders and trades.",
+              "price": "A$299",
+              "unit": "/month, billed yearly",
+              "note": "5 users and A$50 of AI use a month included. Extra users A$35.",
+              "cta": "demo"
+            },
+            {
+              "name": "Builder",
+              "lead": "For growing builders.",
+              "price": "A$749",
+              "unit": "/month, billed yearly",
+              "note": "15 users and A$150 of AI use a month included. Extra users A$39.",
+              "cta": "demo"
+            },
+            {
+              "name": "Complete",
+              "lead": "For commercial contractors.",
+              "price": "A$1,690",
+              "unit": "/month, billed yearly",
+              "note": "40 users and A$400 of AI use a month included. Extra users A$45.",
+              "cta": "demo"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For large groups.",
+              "price": "From A$45,000",
+              "unit": "/year",
+              "cta": "contact",
+              "checks": [
+                "Billed yearly",
+                "Planned with the Formee team"
+              ]
+            }
+          ]
+        }
+      },
+      "archived": []
     },
     {
       "slug": "logistics-crm",
@@ -8474,7 +9494,222 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Logistics",
       "icon": "truck",
-      "summary": "A CRM and operations system for forwarders, carriers and 3PLs."
+      "summary": "A CRM and operations system for forwarders, carriers and 3PLs.",
+      "rowScene": "lgRow",
+      "scene": "lgShipment",
+      "desc": "Logistics CRM keeps each shipment in one record, from the first quote to the last invoice. AI reads emails and documents and prepares bookings and replies, and people approve anything that commits price, liability or customs status.",
+      "highlights": [
+        [
+          "Quote to invoice",
+          "Quotes, bookings, documents and invoices in one record for each shipment.",
+          "package"
+        ],
+        [
+          "Reads what arrives",
+          "Emails and documents become draft bookings and fields for your team to check.",
+          "file-text"
+        ],
+        [
+          "Works offline",
+          "Drivers and warehouse staff keep working with no signal and sync later.",
+          "truck"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "zones",
+          "title": "From the sales desk to the last invoice.",
+          "text": "One shipment record moves between the office, the road and the back office, so nobody keys the same details twice.",
+          "links": [
+            "Booking confirmed",
+            "Proof of delivery"
+          ],
+          "zones": [
+            {
+              "t": "Sales and customer desk",
+              "sub": "Quotes, bookings and replies",
+              "icon": "mail",
+              "steps": [
+                [
+                  "Quote",
+                  "Rates drafted from your rate sheets, with your margin rules."
+                ],
+                [
+                  "Book",
+                  "Emails and documents become a draft booking to check."
+                ]
+              ]
+            },
+            {
+              "t": "On the road and in the warehouse",
+              "sub": "Drivers, dispatch and warehouse staff",
+              "icon": "truck",
+              "steps": [
+                [
+                  "Dispatch",
+                  "Jobs planned into routes and sent to the driver app."
+                ],
+                [
+                  "Deliver",
+                  "Photos, seal checks and signatures captured, even offline."
+                ]
+              ]
+            },
+            {
+              "t": "Back office",
+              "sub": "Documents, billing and claims",
+              "icon": "receipt",
+              "steps": [
+                [
+                  "Bill",
+                  "Proof of delivery turns into an invoice the same day."
+                ],
+                [
+                  "Follow up",
+                  "Payment reminders and claims tracked to the end."
+                ]
+              ]
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "One record per shipment",
+            "text": "Quotes, bookings, tracking, documents and billing stay together, so anyone can answer where a shipment is.",
+            "points": [
+              "Status from quote to invoice",
+              "Documents read and checked",
+              "Container numbers validated"
+            ],
+            "visual": "scene:lgShipment",
+            "still": true
+          },
+          {
+            "title": "AI prepares, people commit",
+            "text": "Draft bookings and replies are prepared from what arrives. Anything outside the limits you set waits for the right approver.",
+            "points": [
+              "Draft, approval queue or act within limits",
+              "Discounts and liability checked against limits",
+              "Customs declarations prepared for a licensed agent"
+            ],
+            "visual": "scene:lgApproval",
+            "still": true
+          },
+          {
+            "title": "A field app that works offline",
+            "text": "Drivers and warehouse staff keep working with no signal, and proof of delivery reaches billing when they reconnect.",
+            "points": [
+              "Photos, seal checks and signatures",
+              "Installs from the browser",
+              "Syncs when back online"
+            ],
+            "visual": "scene:lgField",
+            "still": true
+          },
+          {
+            "title": "Each company kept separate",
+            "text": "Data, settings, AI budgets and audit records are separate for every company, and a 3PL can run its own clients underneath.",
+            "points": [
+              "3PL clients as their own accounts",
+              "AI budget alerts at 80% and 100%",
+              "Your data never trains shared models"
+            ],
+            "visual": "scene:lgTenants",
+            "still": true
+          }
+        ],
+        "principles": {
+          "type": "rules",
+          "title": "People commit, AI prepares.",
+          "items": [
+            [
+              "tag",
+              "Price stays with people.",
+              "Quotes and discounts outside your limits go to a named approver."
+            ],
+            [
+              "file-check",
+              "Customs filed by a licensed agent.",
+              "Logistics CRM prepares the declaration. A licensed customs agent submits it."
+            ],
+            [
+              "shield-check",
+              "What arrives is never trusted blindly.",
+              "Emails and documents are read as content only, and agents can use only the tools you allow."
+            ],
+            [
+              "toggle-right",
+              "Switch on what each team needs.",
+              "Modules, features and agents switch on by company, client, role or person."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does it file customs declarations?",
+            "It prepares declarations for a licensed agent to submit through an approved gateway."
+          ],
+          [
+            "Which markets is it for?",
+            "It is designed for Malaysia first, with other Southeast Asian markets planned."
+          ],
+          [
+            "Can a 3PL give its own clients access?",
+            "Yes. A 3PL can run each client as its own account, with a free portal for the client's team."
+          ],
+          [
+            "How can I try Logistics CRM?",
+            "Request a demo and the Formee team will walk you through it."
+          ]
+        ],
+        "plans": {
+          "source": "Logistics CRM Pricing Benchmark and Price Benchmark (docs, 7 Dec 2026; same values in app/platform/catalogue.py): per office user a month billed yearly US$95 / 150 / 220 (Starter / Professional / Full), field user US$20, platform fee per company US$300 / 750 / 1,500 a month, minimum 10 users, 3-year 10% and 5-year 15% off. Malaysia RM390 / 615 / 900 not shown. 12/09: folder price used.",
+          "sub": "Priced per user, plus a platform fee per company.",
+          "foot": "Prices in US dollars per month, billed yearly, before tax. Minimum 10 office users. 3-year terms save 10% and 5-year terms 15%. Indicative prices from the product documents.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "Sales, bookings, tracking and billing.",
+              "price": "US$95",
+              "unit": "/office user a month",
+              "note": "Plus a platform fee of US$300 a month per company.",
+              "cta": "demo"
+            },
+            {
+              "name": "Professional",
+              "lead": "Adds dispatch, fleet, claims and the field app.",
+              "price": "US$150",
+              "unit": "/office user a month",
+              "note": "Plus a platform fee of US$750 a month per company.",
+              "cta": "demo"
+            },
+            {
+              "name": "Full",
+              "lead": "Adds warehouse, customs and white label.",
+              "price": "US$220",
+              "unit": "/office user a month",
+              "note": "Plus a platform fee of US$1,500 a month per company.",
+              "cta": "demo"
+            },
+            {
+              "name": "Field users",
+              "lead": "Drivers and warehouse staff.",
+              "price": "US$20",
+              "unit": "/user a month",
+              "note": "On any plan.",
+              "cta": "demo"
+            }
+          ]
+        }
+      },
+      "archived": []
     },
     {
       "slug": "defence-crm",
@@ -8483,7 +9718,210 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Defence",
       "icon": "shield",
-      "summary": "A CRM for defence contractors, designed to support export control and need-to-know."
+      "summary": "A CRM for defence contractors, designed to support export control and need-to-know.",
+      "rowScene": "dfRow",
+      "scene": "dfClear",
+      "desc": "Defence CRM brings capture, tenders, contracts, export screening, offsets and sustainment into one system. It shows each person only what they are cleared to see, and keeps AI to preparing work for a named approver.",
+      "highlights": [
+        [
+          "Need-to-know first",
+          "Records above a user's clearance or outside their programmes never reach the screen.",
+          "shield"
+        ],
+        [
+          "Every party screened",
+          "Accounts and contacts are checked against restricted-party lists when they are saved.",
+          "search"
+        ],
+        [
+          "People decide",
+          "AI drafts and prepares, and a named approver commits.",
+          "users"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "signoff",
+          "title": "AI prepares each step. A named person signs it off.",
+          "text": "Anything that commits the company or releases controlled information waits for the right approver.",
+          "steps": [
+            {
+              "t": "Capture",
+              "d": "Opportunities qualified and the bid decision prepared.",
+              "checks": [
+                "Win likelihood explained",
+                "Parties screened"
+              ],
+              "who": "Capture manager"
+            },
+            {
+              "t": "Tender",
+              "d": "A compliance matrix drafted from the solicitation.",
+              "checks": [
+                "Every clause mapped",
+                "Owners assigned"
+              ],
+              "who": "Bid manager"
+            },
+            {
+              "t": "Contract",
+              "d": "Clauses extracted and obligations dated.",
+              "checks": [
+                "Risky clauses flagged",
+                "Due dates tracked"
+              ],
+              "who": "Contracts officer"
+            },
+            {
+              "t": "Export",
+              "d": "Classification suggested and licences tracked.",
+              "checks": [
+                "Suggestion confirmed",
+                "Licence checked"
+              ],
+              "who": "Export compliance officer"
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "Tenders and contracts",
+            "text": "A compliance matrix drafted from the solicitation, and contract obligations tracked to their due dates.",
+            "points": [
+              "Each requirement linked to its clause",
+              "Gaps marked for the capture team",
+              "Obligation reminders before they fall due"
+            ],
+            "visual": "scene:dfMatrix",
+            "still": true
+          },
+          {
+            "title": "Export screening when a party is saved",
+            "text": "Accounts and contacts are checked against restricted-party lists, and possible matches are held for review.",
+            "points": [
+              "Quotes and shipments held on a possible match",
+              "Classification suggestions for a person to confirm",
+              "Licences tracked to expiry"
+            ],
+            "visual": "scene:dfScreen",
+            "still": true
+          },
+          {
+            "title": "Sustainment and field work",
+            "text": "Asset readiness from maintenance records, and an offline app for technicians on site.",
+            "points": [
+              "Readiness shown for each asset",
+              "Reliability forecasts from maintenance history",
+              "Technician records sync when back online"
+            ],
+            "visual": "scene:dfSustain",
+            "still": true
+          },
+          {
+            "title": "Clearance-aware by design",
+            "text": "The server filters every request by clearance, nationality and programme before anything reaches the screen or the AI.",
+            "points": [
+              "Records above a user's clearance are never shown",
+              "Filtered before AI searches",
+              "Every prompt, source and approval logged"
+            ],
+            "visual": "scene:dfClear",
+            "still": true
+          }
+        ],
+        "principles": {
+          "type": "rules",
+          "title": "Humans decide, AI prepares.",
+          "items": [
+            [
+              "users",
+              "A named approver commits.",
+              "Anything that binds the company, releases controlled information or affects safety needs an approver."
+            ],
+            [
+              "shield",
+              "Need-to-know before AI.",
+              "Clearance, nationality and programme are checked before the AI searches any record."
+            ],
+            [
+              "lock",
+              "Safety and legal features stay on.",
+              "Party screening and the audit log cannot be switched off. External channels are opt-in."
+            ],
+            [
+              "globe",
+              "You choose where data lives.",
+              "Data and AI processing stay in the location your organisation chooses."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Is Defence CRM accredited?",
+            "Not yet. Accreditation depends on each market and customer, and is planned with the Formee team."
+          ],
+          [
+            "Can it run in our own environment?",
+            "Dedicated and customer-operated deployments are available by quote."
+          ],
+          [
+            "Does the AI make decisions?",
+            "No. AI prepares drafts and suggestions, and a named person approves anything that commits the company or releases controlled information."
+          ],
+          [
+            "How can I find out more?",
+            "Talk to the Formee team. Defence CRM is planned with each organisation before it is set up."
+          ]
+        ],
+        "plans": {
+          "source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page.",
+          "sub": "Planned with each organisation before it is set up.",
+          "foot": "Priced per user with a minimum number of users, plus dedicated deployments by quote. Talk to the Formee team about your organisation.",
+          "items": [
+            {
+              "name": "Core",
+              "lead": "For capture and contracts teams.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "CRM, tenders and compliance matrix",
+                "Contracts and obligations",
+                "Audit log"
+              ]
+            },
+            {
+              "name": "Professional",
+              "lead": "Adds export control and offsets.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "Restricted-party screening",
+                "Classification suggestions",
+                "Offsets and cyber evidence"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "lead": "Adds sustainment and connections.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "Asset readiness and reliability",
+                "Offline technician app",
+                "Dedicated deployment options"
+              ]
+            }
+          ]
+        }
+      },
+      "archived": []
     },
     {
       "slug": "kinetic",
@@ -8492,7 +9930,299 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Recreation",
       "icon": "map-pin",
-      "summary": "A CRM for courts, trails, parks and activity operators."
+      "summary": "A CRM for courts, trails, parks and activity operators.",
+      "rowScene": "knRow",
+      "scene": "knCourts",
+      "desc": "Kinetic brings bookings, passes, waivers, payments and messages for courts, trails, parks and activities into one system. AI agents handle routine requests and ask your team before anything outside your limits.",
+      "highlights": [
+        [
+          "Courts, trails and activities",
+          "Courts, campsites, tours and rentals from one calendar.",
+          "calendar-check"
+        ],
+        [
+          "Agents with limits",
+          "Refund caps, discount bands and price floors are set by you.",
+          "shield-check"
+        ],
+        [
+          "Members book themselves",
+          "A mobile booking flow, and booking by WhatsApp.",
+          "smartphone"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "day",
+          "title": "One Saturday across every space.",
+          "text": "Courts, trails and tours run on one calendar, so a change in one place reaches everyone it affects.",
+          "start": 7,
+          "end": 19,
+          "tracks": [
+            {
+              "name": "Courts",
+              "sub": "Padel, tennis and pickleball",
+              "icon": "calendar-check",
+              "items": [
+                [
+                  7,
+                  10,
+                  "Open play",
+                  "",
+                  "kids"
+                ],
+                [
+                  10,
+                  12,
+                  "Junior league",
+                  "",
+                  "kids"
+                ],
+                [
+                  12,
+                  14,
+                  "Rain-out plan",
+                  "Approved",
+                  "bot"
+                ],
+                [
+                  14,
+                  17,
+                  "Indoor courts",
+                  "3 bookings moved",
+                  "kids"
+                ],
+                [
+                  17,
+                  19,
+                  "Ladder night",
+                  "",
+                  "kids"
+                ]
+              ]
+            },
+            {
+              "name": "Trails and campsites",
+              "sub": "Day passes and zone limits",
+              "icon": "trees",
+              "items": [
+                [
+                  7,
+                  12,
+                  "Day passes",
+                  "Within zone limits",
+                  "kids"
+                ],
+                [
+                  12,
+                  15,
+                  "Upper trail closed",
+                  "Weather",
+                  "park"
+                ],
+                [
+                  15,
+                  19,
+                  "Campsite arrivals",
+                  "Waivers checked",
+                  "kids"
+                ]
+              ]
+            },
+            {
+              "name": "Tours and rentals",
+              "sub": "Guides, kayaks and bikes",
+              "icon": "bike",
+              "items": [
+                [
+                  8,
+                  11,
+                  "Kayak tour",
+                  "",
+                  "kids"
+                ],
+                [
+                  11,
+                  13,
+                  "Bike hire",
+                  "",
+                  "kids"
+                ],
+                [
+                  13,
+                  15,
+                  "Tour paused",
+                  "Wind",
+                  "park"
+                ],
+                [
+                  15,
+                  17.5,
+                  "Sunset tour",
+                  "",
+                  "kids"
+                ],
+                [
+                  17.5,
+                  19,
+                  "Day summary",
+                  "",
+                  "report"
+                ]
+              ]
+            }
+          ],
+          "notes": [
+            [
+              "cloud-rain",
+              "Weather changes the plan",
+              "The operations agent proposes moves, and staff approve them in one click."
+            ],
+            [
+              "file-check",
+              "Waivers before arrival",
+              "Expired waivers are flagged before guests check in."
+            ],
+            [
+              "toggle-right",
+              "Rules when AI is off",
+              "Every agent has a rule-based fallback."
+            ]
+          ]
+        },
+        "features": [
+          {
+            "title": "One calendar for every space",
+            "text": "Courts, campsites, trails, tours and rentals in one place, with today's arrivals beside them.",
+            "points": [
+              "Courts, campsites, tours and rentals",
+              "Leagues, ladders and open play",
+              "Zone limits for trails and parks"
+            ],
+            "visual": "scene:knCourts",
+            "still": true
+          },
+          {
+            "title": "Agents that propose, staff who approve",
+            "text": "A rain-out plan or a refund is prepared for you, and waits for one click.",
+            "points": [
+              "Moves, pauses and messages in one plan",
+              "Refunds offered within your rules",
+              "Messages only on channels members agreed to"
+            ],
+            "visual": "scene:knRain",
+            "still": true
+          },
+          {
+            "title": "Members book on their phone",
+            "text": "Find an activity, pick a time and pay, or book through WhatsApp.",
+            "points": [
+              "Waivers signed before the visit",
+              "Passes, credits and gift cards",
+              "Bookings shown in My bookings"
+            ],
+            "visual": "scene:knBook",
+            "still": true
+          },
+          {
+            "title": "Limits you set for every agent",
+            "text": "Choose how far each agent may go, from observing only to acting within your limits.",
+            "points": [
+              "Refund caps and discount bands",
+              "Price floors and ceilings",
+              "Everything else goes to Approvals"
+            ],
+            "visual": "scene:knLimits",
+            "still": true
+          }
+        ],
+        "principles": {
+          "type": "rules",
+          "title": "Rules Kinetic always keeps.",
+          "items": [
+            [
+              "shield-check",
+              "Agents stay within your limits.",
+              "Refunds, discounts and prices outside the numbers you set wait for a person."
+            ],
+            [
+              "toggle-right",
+              "Bookings work with AI off.",
+              "Every agent has a rule-based fallback, so bookings and messages keep working."
+            ],
+            [
+              "file-check",
+              "Safety rules come first.",
+              "Waiver checks and closures follow your rules before any AI suggestion."
+            ],
+            [
+              "layers",
+              "Each site set up its own way.",
+              "Modules, agents and channels switch on or off for each site."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does it work without AI switched on?",
+            "Yes. Every agent has a rule-based fallback, so bookings and messages keep working."
+          ],
+          [
+            "Is it for one club or many sites?",
+            "Both. One account can manage many sites, each with its own settings."
+          ],
+          [
+            "Is this for gyms too?",
+            "For gyms and studios, see Well-being & Fitness CRM."
+          ],
+          [
+            "How can I try Kinetic?",
+            "Request a demo and the Formee team will walk you through it."
+          ]
+        ],
+        "plans": {
+          "source": "Kinetic 06 Price Benchmark Report (12/06) s.7 'Recommended model (proposal, to validate with pilots)': per site a month billed yearly, Starter about US$149 (v1 agents up to L3), Growth about US$349 (L4), Enterprise from about US$699; modules (Well-being & Fitness, Recreation) licensed separately; monthly AI action allowance plus metered overage; no guest booking fees. 12/09: folder price used.",
+          "sub": "Priced per site, proposed for the first pilots.",
+          "foot": "Prices in US dollars per site per month, billed yearly, before tax. Modules are licensed separately, with a monthly AI allowance. Proposed prices, confirmed with the first pilots.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For a single club or venue.",
+              "price": "US$149",
+              "unit": "/site a month",
+              "note": "Agents can draft and act after approval.",
+              "cta": "demo"
+            },
+            {
+              "name": "Growth",
+              "lead": "For busy venues and several sites.",
+              "price": "US$349",
+              "unit": "/site a month",
+              "note": "Agents can also act within your limits.",
+              "cta": "demo"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For councils and franchise groups.",
+              "price": "From US$699",
+              "unit": "/site a month",
+              "cta": "contact",
+              "checks": [
+                "Multi-year terms for councils",
+                "Planned with the Formee team"
+              ]
+            }
+          ]
+        }
+      },
+      "archived": []
     },
     {
       "slug": "fitness-crm",
@@ -8501,7 +10231,204 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Fitness",
       "icon": "heart-pulse",
-      "summary": "A CRM for gyms, personal trainers and studios."
+      "summary": "A CRM for gyms, personal trainers and studios.",
+      "rowScene": "wfRow",
+      "scene": "wfApprove",
+      "desc": "Bookings, memberships, check-in, payments and member messages in one place, with AI agents that spot members at risk of leaving and draft a check-in for your team to approve.",
+      "highlights": [
+        [
+          "Members who stay",
+          "Spot members who are fading and send a check-in you approve.",
+          "heart-pulse"
+        ],
+        [
+          "Classes and check-in",
+          "Class bookings, waitlists and a self check-in kiosk.",
+          "calendar-check"
+        ],
+        [
+          "Your brand",
+          "Your logo, colours and web address on the member app.",
+          "palette"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "stages",
+          "title": "From the first enquiry to members who stay.",
+          "text": "Every step of a member's time with you sits in one record, so nobody falls through the gaps.",
+          "steps": [
+            {
+              "t": "Enquiry",
+              "d": "Leads from your website and messages get a reply and a trial offer.",
+              "out": "Trial booked",
+              "outSub": "Drafted for approval"
+            },
+            {
+              "t": "Trial",
+              "d": "Intake answers and goals are saved, and health notes kept private.",
+              "out": "Member",
+              "outSub": "Membership started"
+            },
+            {
+              "t": "Classes",
+              "d": "Members book, join waitlists and check in at the kiosk.",
+              "out": "Check-in",
+              "outSub": "Visits counted"
+            },
+            {
+              "t": "Payments",
+              "d": "Memberships billed on schedule, with sales at the front desk.",
+              "out": "Paid",
+              "outSub": "Receipts sent"
+            },
+            {
+              "t": "Retention",
+              "d": "Members who are fading are flagged, and a check-in is drafted.",
+              "out": "Back in class",
+              "outSub": "You approve"
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "Approvals you can edit",
+            "text": "Every AI draft can be edited, and your edit is checked again before it goes out.",
+            "points": [
+              "Members at risk flagged with the reason",
+              "Approve, edit or dismiss",
+              "Quiet hours and weekly contact limits"
+            ],
+            "visual": "scene:wfApprove",
+            "still": true
+          },
+          {
+            "title": "Class schedule and kiosk",
+            "text": "Capacity, waitlists and late-cancel rules for each class, with a self check-in kiosk at the door.",
+            "points": [
+              "Waitlists fill spots automatically",
+              "Late-cancel fees by your rules",
+              "Check in with a member code"
+            ],
+            "visual": "scene:wfClasses",
+            "still": true
+          },
+          {
+            "title": "A member app in your brand",
+            "text": "Members book, pay and update their details on their phone, under your logo and colours.",
+            "points": [
+              "Installs from the browser",
+              "Your own web address",
+              "Bookings and membership in one place"
+            ],
+            "visual": "scene:wfApp",
+            "still": true
+          },
+          {
+            "title": "Health notes kept private",
+            "text": "Only coaches with permission see health notes. Agents see a flag, never the notes themselves.",
+            "points": [
+              "Intake answers stored separately",
+              "Medical advice caught before sending",
+              "Privacy requests handled on schedule"
+            ],
+            "visual": "scene:wfHealth",
+            "still": true
+          }
+        ],
+        "principles": {
+          "type": "rules",
+          "title": "Rules this CRM always keeps.",
+          "items": [
+            [
+              "heart-pulse",
+              "No medical advice.",
+              "Replies that read as medical advice are held for a coach."
+            ],
+            [
+              "mail",
+              "Consent and contact limits.",
+              "Messages go only on channels members agreed to, within a weekly limit across every agent."
+            ],
+            [
+              "shield-check",
+              "Approval runs what you saw.",
+              "An approved action runs exactly as shown, and edits are checked again."
+            ],
+            [
+              "toggle-right",
+              "Works with AI off.",
+              "If AI is off or the monthly budget is used up, rule-based fallbacks keep things running."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does the AI message members on its own?",
+            "Only within the limits you set. Drafts wait for approval outside quiet hours and contact limits."
+          ],
+          [
+            "Can I run more than one location?",
+            "Yes. Each location has its own settings, and later locations are priced lower."
+          ],
+          [
+            "Does it handle courts, trails or tours?",
+            "For courts, parks and activities, see Kinetic Recreation Cloud."
+          ],
+          [
+            "How can I try it?",
+            "Request a demo and the Formee team will walk you through it."
+          ]
+        ],
+        "plans": {
+          "source": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used.",
+          "sub": "Priced per location, with a 30-day trial.",
+          "foot": "Prices in US dollars per location per month, before tax. Second and later locations save 20%, and annual billing saves 10 to 20%. Indicative prices from the product documents.",
+          "items": [
+            {
+              "name": "Essentials",
+              "lead": "For personal trainers and small studios.",
+              "price": "US$149",
+              "unit": "/location a month",
+              "note": "Bookings, memberships, check-in and payments.",
+              "cta": "demo"
+            },
+            {
+              "name": "Growth",
+              "lead": "For busy gyms and studios.",
+              "price": "US$329",
+              "unit": "/location a month",
+              "note": "Includes 2,000 AI actions a month.",
+              "cta": "demo"
+            },
+            {
+              "name": "Pro",
+              "lead": "For multi-location gyms.",
+              "price": "US$549",
+              "unit": "/location a month",
+              "note": "Includes 6,000 AI actions a month and a branded member app.",
+              "cta": "demo"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For franchise groups.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "Planned with the Formee team"
+              ]
+            }
+          ]
+        }
+      },
+      "archived": []
     }
   ];
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; }

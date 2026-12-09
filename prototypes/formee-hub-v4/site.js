@@ -583,7 +583,7 @@ window.FSite = (() => {
     'childcare-humanoid-robotics': 'bot',
     'aged-care-platform': 'hand-heart', 'ai-human-rights-stack': 'scale',
     plotara: 'building-2', primeform: 'activity',
-    bluegen: 'list-checks', pulse: 'megaphone', 'reception-24-7': 'headset', picker: 'shopping-cart', clinicos: 'stethoscope', iceman: 'traffic-cone', 'ai-crm': 'layers'
+    bluegen: 'list-checks', pulse: 'megaphone', 'reception-24-7': 'headset', picker: 'shopping-cart', solopilot: 'send', clinicos: 'stethoscope', iceman: 'traffic-cone', 'ai-crm': 'layers'
   };
   const appIcon = (p, b, size = 24, cls = '') => `<span class="app-icon${cls ? ' ' + cls : ''}" style="--c1:${b.c1};--c2:${b.c2}">${I(TOOL_ICON[p.slug] || b.icon, size)}</span>`;
   const IND_ORDER = ['hr', 'sales-marketing', 'security', 'education', 'health', 'childcare', 'real-estate', 'sports'];

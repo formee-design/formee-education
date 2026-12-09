@@ -135,6 +135,548 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    // RetailPulse (v4, 12/09, rt-): store-first retail CRM. Names, items and amounts are examples.
+    // RetailPulse: clienteling at the till, with the shopper, an AI summary, a reward to redeem and the basket
+    rtTill: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx rt">
+        <div class="ed-card rt-shopper">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--blue">NA</span><span><b>Nadia A.</b><small>Gold member · home store Main Street</small></span><span class="rt-pts"><small>Points</small><b>3,480</b></span></div>
+          <div class="rt-sum"><small>${I('sparkles', 12)}Sales agent summary</small><p>Wears size M tops. Visits about every five weeks. Browsed wide-leg trousers online this week.</p></div>
+          <div class="rt-tip"><span><small>Suggest redeeming</small><b>$30 off for 3,000 points</b></span><span class="rc-btn rc-btn--dark">Apply reward</span></div>
+        </div>
+        <div class="ed-card rt-basket">
+          <div class="ed-h">${I('shopping-bag', 16)}<span><b>Basket</b><small>Till 2</small></span></div>
+          <div class="pk-cart__sum"><span>Linen shirt, M</span><b>$129.00</b><span>Slim jeans, 28</span><b>$179.00</b><span>Gold reward</span><b class="rt-minus">−$30.00</b><span>Total</span><b>$278.00</b></div>
+        </div>
+        <div class="ed-card rt-stock">${I('package', 14)}<span><b>Size 30 is out here</b><small>Store 2 has 6 · order and ship to Nadia</small></span></div>
+      </div>`;
+    },
+    // RetailPulse: five agents with their state, and one approval queue for the work they prepare
+    rtQueue: () => {
+      const I = window.FI.icon;
+      const ag = [['Sales', 'AI on'], ['Support', 'AI on'], ['Marketing', 'AI on'], ['Analytics', 'AI on'], ['Operations', 'Rules only']];
+      const rows = [['Marketing', 'Win-back email to lapsed denim buyers', 'Segment, consent'], ['Operations', 'Move 18 slim jeans from Store 2', 'Stock, sales'], ['Support', 'Exchange offered on a return, refund shown', 'Order, policy']];
+      return `
+      <div class="lx rt">
+        <div class="rt-agents">${ag.map(([t, st]) => `<div class="ed-card rt-agent"><b>${t}</b><span class="ui-chip ui-chip--${st === 'AI on' ? 'green' : 'blue'}">${st}</span></div>`).join('')}</div>
+        <div class="ed-card rt-queue">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Waiting for your approval</b><small>Each proposal shows the data it used</small></span></div>
+          ${rows.map(([who, t, data]) => `<div class="ci-con__row"><span class="ui-chip ui-chip--violet">${who}</span><span class="ci-con__txt"><b>${t}</b><small>Data used: ${data}</small></span><span class="rt-acts"><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Edit</span></span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // RetailPulse: the same shopper panel with AI on, and with AI off where the rule-based twin fills it
+    rtTwin: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx rt">
+        <div class="ed-card rt-mode">
+          <div class="rt-mode__h"><b>AI on</b><span class="ui-chip ui-chip--green">Sales agent</span></div>
+          <div class="rt-sum"><small>${I('sparkles', 12)}AI summary</small><p>Loyal tops buyer, size M. Visits about every five weeks and is now a week late.</p></div>
+          <ul class="rt-list"><li>Returned a linen shirt: runs small, offer size L</li><li>Wishlist item back in stock here</li></ul>
+          <div class="hp-guest__chips"><span class="ui-chip ui-chip--green">Email: yes</span><span class="ui-chip ui-chip--green">WhatsApp: yes</span><span class="ui-chip">SMS: no</span></div>
+        </div>
+        <div class="ed-card rt-mode rt-mode--off">
+          <div class="rt-mode__h"><b>AI off</b><span class="ui-chip ui-chip--blue">Rule-based twin</span></div>
+          <div class="rt-last"><small>Last purchases</small><span>Knit top, M</span><span>Linen shirt, M (returned)</span><span>Slim jeans, 28</span></div>
+          <ul class="rt-list"><li>Last visit 38 days ago</li><li>Return reason: runs small</li></ul>
+          <div class="hp-guest__chips"><span class="ui-chip ui-chip--green">Email: yes</span><span class="ui-chip ui-chip--green">WhatsApp: yes</span><span class="ui-chip">SMS: no</span></div>
+        </div>
+      </div>`;
+    },
+    // RetailPulse: feature switches at business, brand or store level; the most specific setting wins
+    rtSwitches: () => {
+      const I = window.FI.icon;
+      const rows = [['AI shopper summary at the till', 'Default', 1], ['Client book for associates', 'Set here', 1], ['WhatsApp messaging', 'From brand', 1], ['Referral programme', 'Default', 0], ['Approval before AI actions', 'Business only', 'L']];
+      return `
+      <div class="lx rt">
+        <div class="ed-card rt-sw">
+          <div class="rt-sw__top"><span><b>Switches</b><small>Store, then brand, then business</small></span><div class="rc-seg"><span>Business</span><span>Brand</span><span class="is-on">Store</span></div></div>
+          ${rows.map(([t, from, v]) => `<div class="ci-con__row"><span class="ci-con__txt"><b>${t}</b></span><span class="rt-from">${from}</span>${v === 'L' ? `<i class="rt-lock">${I('lock', 12)}</i>` : `<i class="rc-tgl${v ? ' is-on' : ''}"><i></i></i>`}</div>`).join('')}
+        </div>
+        <span class="rc-note">${I('file-check', 14)}Every change is written to the audit log</span>
+      </div>`;
+    },
+    // RetailPulse industry card
+    rtRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx rt">
+        <div class="ed-card rt-shopper rt-shopper--row">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--blue">NA</span><span><b>Nadia A.</b><small>Gold member · 3,480 points</small></span></div>
+          <div class="rt-sum"><small>${I('sparkles', 12)}Sales agent summary</small><p>Wears size M tops. Browsed wide-leg trousers online this week.</p></div>
+        </div>
+      </div>`;
+    },
+    // EstatePulse (v4, 12/09, es-): CRM for Australian real estate agencies. Names, addresses and amounts are examples.
+    // EstatePulse: a buyer enquiry; the AI drafts the factual answer and hands the price question to the agent
+    esInbox: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx es">
+        <div class="ed-card es-thread">
+          <div class="ed-h">${I('mail', 16)}<span><b>Aisha R. · 15 Elm Road</b><small>Buyer enquiry by email</small></span></div>
+          <p class="rc-say">What are the strata fees, and would the vendor consider $1.85M?</p>
+          <div class="es-hand">${I('users', 14)}<span><b>Price question handed to James</b><small>The reply answers the facts only</small></span></div>
+          <div class="es-draft"><small>${I('sparkles', 12)}Email agent draft · approve first</small><p>Hi Aisha, the strata fees are $1,140 a quarter and the report is attached. James will call you this afternoon about price.</p><span><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Edit</span></span></div>
+        </div>
+      </div>`;
+    },
+    // EstatePulse: five agents, each set to AI or automation; one has fallen back to automation with the reason shown
+    esAgents: () => {
+      const I = window.FI.icon;
+      const ag = [['target', 'Lead generation', 'L2 · Act with guardrails', 'ai'], ['mail', 'Email', 'L1 · Approve first', 'ai'], ['message-circle', 'WhatsApp', 'L2 · Act with guardrails', 'ai'], ['scale', 'Negotiation', 'L1 · Approve first', 'ai'], ['phone', 'Calling', 'Provider timed out', 'auto']];
+      return `
+      <div class="lx es">
+        <div class="ed-card es-ag">
+          <div class="ed-h"><span><b>Agents</b><small>Each one runs on AI or on automation</small></span></div>
+          ${ag.map(([ic, t, d, m]) => `<div class="ci-con__row"><span class="rc-ico">${I(ic, 14)}</span><span class="ci-con__txt"><b>${t}</b><small>${m === 'auto' ? `<span class="es-why">${I('clock', 11)}${d}</span>` : d}</small></span><div class="rc-seg es-mode"><span class="${m === 'ai' ? 'is-on' : ''}">AI</span><span class="${m === 'auto' ? 'is-on' : ''}">Automation</span></div></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // EstatePulse: a routine inspection on the mobile app, working offline and syncing later
+    esInspect: () => {
+      const I = window.FI.icon;
+      const items = [['Smoke alarms tested', 1], ['Kitchen and laundry', 1], ['Bathroom: grout needs repair', 'n'], ['Garden and outside', 0]];
+      return `
+      <div class="lx es">
+        <div class="es-phone">
+          <div class="es-phone__bar"><b>Routine inspection</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
+          <small class="es-phone__sub">8/41 Power Street · Unit 8</small>
+          ${items.map(([t, s]) => `<div class="es-chk${s === 'n' ? ' is-note' : ''}">${s === 1 ? I('circle-check', 16) : s === 'n' ? I('triangle-alert', 16) : '<i></i>'}<span>${t}</span></div>`).join('')}
+          <div class="es-photo">${I('camera', 14)}3 photos added</div>
+        </div>
+        <div class="ed-card es-sync">${I('refresh-cw', 14)}<span><b>Syncs when back online</b><small>Report drafted for the landlord</small></span></div>
+      </div>`;
+    },
+    // EstatePulse: trust account ledger with sequential receipts, and a reconciliation that must balance before sign-off
+    esTrust: () => {
+      const I = window.FI.icon;
+      const rows = [['R-1042', 'Deposit · 15 Elm Road', '+$185,000.00'], ['R-1043', 'Rent · Unit 8', '+$2,600.00'], ['R-1044', 'Reversal of R-1041', '−$450.00']];
+      return `
+      <div class="lx es">
+        <div class="ed-card es-ledger">
+          <div class="ed-h">${I('receipt', 16)}<span><b>Sales trust account</b><small>Receipts in order, reversals instead of edits</small></span></div>
+          ${rows.map(([n, t, a]) => `<div class="es-led__row"><span class="es-led__n">${n}</span><span>${t}</span><b>${a}</b></div>`).join('')}
+        </div>
+        <div class="ed-card es-rec">
+          <div class="es-rec__cols">${['Bank statement', 'Cash book', 'Ledgers'].map(t => `<span><small>${t}</small><b>$412,880.00</b></span>`).join('')}</div>
+          <div class="es-rec__foot"><span class="ui-chip ui-chip--green">${I('check', 11)}Balanced</span><span class="rc-btn rc-btn--dark">Sign off as licensee</span></div>
+        </div>
+      </div>`;
+    },
+    // EstatePulse industry card
+    esRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx es">
+        <div class="ed-card es-thread es-thread--row">
+          <div class="ed-h">${I('mail', 16)}<span><b>Enquiry · 15 Elm Road</b><small>Reply drafted, price question handed to James</small></span></div>
+          <div class="hp-guest__chips">${['Consent checked', 'Not on DNCR', 'Price wording checked'].map(t => `<span class="ui-chip ui-chip--green">${I('check', 11)}${t}</span>`).join('')}</div>
+        </div>
+      </div>`;
+    },
+    // BuildPulse (v4, 12/09, bp-): CRM and operations for builders and trades. Company, supplier and project names are invented examples.
+    // BuildPulse: a new enquiry by text gets a reply with three site-visit times, sent within permitted hours
+    bpEnquiry: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx bp">
+        <div class="ed-card bp-chat">
+          <div class="ed-h">${I('message-square', 16)}<span><b>New enquiry · Tom B.</b><small>Text message</small></span><span class="ui-chip ui-chip--green">Within calling hours</span></div>
+          <p class="rc-say">Hi, I'm after a quote for a deck and a pergola out the back.</p>
+          <div class="rc-say rc-say--ai bp-reply"><small>${I('sparkles', 12)}Drafted and sent by the front-door agent</small><p>Thanks Tom. We can come and measure up at one of these times. Reply 1, 2 or 3.</p>
+            <div class="bp-slots">${[['1', 'Tue', '8:30 am'], ['2', 'Wed', '1:00 pm'], ['3', 'Thu', '4:00 pm']].map(([n, d, t]) => `<span class="bp-slot"><b>${n}</b><span>${d}<small>${t}</small></span></span>`).join('')}</div>
+          </div>
+          <p class="rc-say">2 please</p>
+        </div>
+        <span class="rc-note">${I('calendar-check', 14)}Site visit booked, travel time allowed</span>
+      </div>`;
+    },
+    // BuildPulse: three subcontractor quotes compared line by line, with gaps flagged and a counter-offer waiting for approval
+    bpLevel: () => {
+      const I = window.FI.icon;
+      const sup = ['Northline Steel', 'Ridge Reo', 'Coastway Metals'];
+      const rows = [['N12 bar, 1,200 m', ['A$5.10', 'A$4.50', 'A$5.05']], ['Mesh, 60 sheets', ['A$91.00', 'gap', 'A$88.50']], ['Bar chairs, 2,000', ['A$0.42', 'A$0.39', 'A$0.61']]];
+      return `
+      <div class="lx bp">
+        <div class="ed-card bp-lev">
+          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Reinforcement quotes · units 5 to 8</b><small>Compared like for like</small></span></div>
+          <div class="bp-lev__grid"><span></span>${sup.map(s => `<b>${s}</b>`).join('')}
+            ${rows.map(([t, v]) => `<span>${t}</span>${v.map(x => x === 'gap' ? '<i class="bp-gap">Not priced</i>' : `<i>${x}</i>`).join('')}`).join('')}
+            <span class="bp-lev__tot">Total</span><i class="bp-lev__tot"><b>A$12,420</b><small class="ui-chip ui-chip--green">Lowest complete</small></i><i class="bp-lev__tot"><b>A$6,180</b><small class="ui-chip ui-chip--orange">Incomplete</small></i><i class="bp-lev__tot"><b>A$12,590</b></i>
+          </div>
+        </div>
+        <div class="ed-card bp-counter">${I('scale', 14)}<span><b>Counter-offer drafted</b><small>Waiting for the estimator to approve</small></span><span class="rc-btn rc-btn--dark">Review</span></div>
+      </div>`;
+    },
+    // BuildPulse: a daily site log drafted from a voice note, signed off and locked by the supervisor
+    bpDiary: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx bp">
+        <div class="ed-card bp-log">
+          <div class="ed-h">${I('clipboard-check', 16)}<span><b>Daily log · Monday</b><small>Townhouses, units 5 to 8</small></span><span class="ui-chip ui-chip--orange">Draft</span></div>
+          <div class="bp-voice">${I('mic', 14)}<span>“Bracing short on grid C, six pieces re-ordered, should land Wednesday morning.”</span></div>
+          <div class="bp-log__grid"><span><small>Weather</small><b>${I('sun', 12)}24°C, fine</b></span><span><small>On site</small><b>13 workers</b></span><span><small>Work</small><b>Roof trusses, units 5 to 8</b></span></div>
+          <div class="bp-issue"><span class="ui-chip ui-chip--orange">Delay</span><span>Truss bracing short on grid C, re-ordered</span></div>
+          <div class="bp-log__foot"><span class="rc-btn">Edit</span><span class="rc-btn rc-btn--dark">Sign off and lock</span></div>
+        </div>
+      </div>`;
+    },
+    // BuildPulse: agents switched on one by one; anything leaving the company is sent only after approval
+    bpAgents: () => {
+      const I = window.FI.icon;
+      const ag = [['Estimating', 'Sends outside only after approval', 1], ['Field reporting', 'Works inside the company', 1], ['Client updates', 'Sends outside only after approval', 1], ['Procurement', 'Sends outside only after approval', 1], ['Safety documents', 'Works inside the company', 0], ['Negotiation', 'Sends outside only after approval', 0]];
+      return `
+      <div class="lx bp">
+        <div class="bp-ag">${ag.map(([t, d, on]) => `<div class="ed-card bp-ag__card"><span class="bp-ag__top"><b>${t}</b><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></span><small>${d.startsWith('Sends') ? I('send', 11) : I('building-2', 11)}${d}</small></div>`).join('')}</div>
+        <span class="rc-note">${I('lock', 14)}Every agent starts off, for the company, a project or a person</span>
+      </div>`;
+    },
+    // BuildPulse industry card
+    bpRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx bp">
+        <div class="ed-card bp-chat bp-chat--row">
+          <div class="ed-h">${I('message-square', 16)}<span><b>New enquiry · deck and pergola</b><small>Three site-visit times offered</small></span></div>
+          <div class="bp-slots">${[['1', 'Tue', '8:30 am'], ['2', 'Wed', '1:00 pm'], ['3', 'Thu', '4:00 pm']].map(([n, d, t], i) => `<span class="bp-slot${i === 1 ? ' is-on' : ''}"><b>${n}</b><span>${d}<small>${t}</small></span></span>`).join('')}</div>
+        </div>
+      </div>`;
+    },
+    // Logistics CRM (v4, 12/09, lg-): CRM and operations for forwarders, carriers and 3PLs. Companies, shipments and numbers are invented examples.
+    // Logistics CRM: one shipment record from quote to invoice, with its status timeline and documents
+    lgShipment: () => {
+      const I = window.FI.icon;
+      const steps = [['Quoted', 'Mon', 1], ['Booked', 'Mon', 1], ['Picked up', 'Tue', 1], ['At port', 'Wed', 2], ['Delivered', '', 0], ['Invoiced', '', 0]];
+      return `
+      <div class="lx lg">
+        <div class="ed-card lg-ship">
+          <div class="ed-h">${I('container', 16)}<span><b>SHP-24817 · Port Klang to Penang</b><small>Northwind Traders · 2 × 40 ft</small></span><span class="ui-chip ui-chip--blue">At port</span></div>
+          <ol class="lg-line">${steps.map(([t, d, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i></i><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+          <div class="lg-docs">${[['Quote', 'Accepted'], ['Bill of lading', 'Checked'], ['Commercial invoice', 'Read by AI'], ['Customer invoice', 'Waiting']].map(([t, s]) => `<span>${I('file-text', 12)}<b>${t}</b><small>${s}</small></span>`).join('')}</div>
+        </div>
+      </div>`;
+    },
+    // Logistics CRM: a booking drafted from an email; a discount outside the limit waits for the approver
+    lgApproval: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lg">
+        <div class="ed-card lg-mail">
+          <div class="ed-h">${I('mail', 16)}<span><b>Email · Northwind Traders</b><small>Two containers to Penang next week, can you do 8% off?</small></span></div>
+          <div class="lg-fields">${[['Origin', 'Port Klang'], ['Destination', 'Penang'], ['Containers', '2 × 40 ft'], ['Ready', 'Mon 14 Dec']].map(([l, v]) => `<span><small>${l}</small><b>${v}</b></span>`).join('')}</div>
+          <small class="lg-src">${I('sparkles', 12)}Draft booking prepared from the email</small>
+        </div>
+        <div class="ed-card lg-hold">
+          <div class="lg-hold__h"><span class="ui-chip ui-chip--orange">Outside your limit</span><small>Sales desk limit: 5% discount</small></div>
+          <b>8% discount on this quote</b>
+          <span class="lg-hold__acts"><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Counter at 5%</span></span>
+        </div>
+      </div>`;
+    },
+    // Logistics CRM: the driver app keeps working offline; proof of delivery reaches billing when it syncs
+    lgField: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lg">
+        <div class="lg-phone">
+          <div class="lg-phone__bar"><b>Stop 4 of 7</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
+          <small class="lg-phone__sub">${I('map-pin', 12)}Juru warehouse, gate 3</small>
+          <div class="lg-pod">${[['Photo of goods', 1], ['Seal number checked', 1], ['Receiver signature', 1]].map(([t]) => `<span>${I('circle-check', 14)}${t}</span>`).join('')}</div>
+          <span class="lg-phone__btn">Complete delivery</span>
+        </div>
+        <div class="ed-card lg-sync">${I('refresh-cw', 14)}<span><b>Synced at 3:42 pm</b><small>Proof of delivery sent to billing</small></span></div>
+      </div>`;
+    },
+    // Logistics CRM: each company kept separate, with its own AI budget; a 3PL's clients sit under it
+    lgTenants: () => {
+      const I = window.FI.icon;
+      const rows = [['Harbourline Freight', 'Your company', 62, ''], ['Client: Meranti Foods', '3PL client', 38, 'is-sub'], ['Client: Tanjung Parts', '3PL client', 84, 'is-sub is-warn']];
+      return `
+      <div class="lx lg">
+        <div class="ed-card lg-ten">
+          <div class="ed-h">${I('layers', 16)}<span><b>Companies and clients</b><small>Data, settings and AI budget kept separate</small></span></div>
+          ${rows.map(([t, d, pct, cls]) => `<div class="lg-ten__row ${cls}"><span class="ci-con__txt"><b>${t}</b><small>${d}</small></span><span class="lg-ten__bar"><small>AI budget ${pct}%</small><span class="ui-bar"><i style="--w:${pct}%"></i></span></span></div>`).join('')}
+        </div>
+        <span class="rc-note">${I('bell-ring', 14)}Alerts at 80% and 100% of each budget</span>
+      </div>`;
+    },
+    // Logistics CRM industry card
+    lgRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lg">
+        <div class="ed-card lg-ship lg-ship--row">
+          <div class="ed-h">${I('container', 16)}<span><b>SHP-24817 · Port Klang to Penang</b><small>2 × 40 ft</small></span><span class="ui-chip ui-chip--blue">At port</span></div>
+          <ol class="lg-line">${[['Quoted', 1], ['Booked', 1], ['Picked up', 1], ['At port', 2], ['Delivered', 0]].map(([t, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i></i><b>${t}</b></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // Defence CRM (v4, 12/09, df-): CRM for defence contractors. Programmes, parties and documents are invented examples.
+    // Defence CRM: a compliance matrix drafted from a solicitation, each requirement linked to its source and an owner
+    dfMatrix: () => {
+      const I = window.FI.icon;
+      const rows = [['3.2.1', 'Spares support for 10 years', 'Sustainment', 'ok'], ['3.4.6', 'Local industry participation plan', 'Offsets', 'ok'], ['4.1.2', 'Security plan for controlled data', 'Security', 'gap'], ['5.3', 'Delivery within 18 months', 'Programme', 'ok']];
+      return `
+      <div class="lx df">
+        <div class="ed-card df-mx">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Compliance matrix · Tender T-208</b><small>Drafted from the solicitation, for the capture team to check</small></span></div>
+          <div class="df-mx__head"><span>Clause</span><span>Requirement</span><span>Owner</span><span>Status</span></div>
+          ${rows.map(([c, t, o, st]) => `<div class="df-mx__row"><span class="df-ref">${c}</span><span>${t}</span><span>${o}</span>${st === 'ok' ? '<span class="ui-chip ui-chip--green">Answered</span>' : '<span class="ui-chip ui-chip--orange">Needs input</span>'}</div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Defence CRM: a new party is screened when it is saved; a possible match is held for the compliance officer
+    dfScreen: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx df">
+        <div class="ed-card df-scr">
+          <div class="ed-h">${I('shield', 16)}<span><b>New account · Orion Marine Systems</b><small>Screened when it was saved</small></span><span class="ui-chip ui-chip--orange">Possible match</span></div>
+          <div class="df-hit"><span><small>Saved as</small><b>Orion Marine Systems Ltd</b></span><span>${I('arrow-left-right', 14)}</span><span><small>Restricted list entry</small><b>Orion Maritime Systems</b></span></div>
+          <div class="df-hold">${I('lock', 14)}<span><b>Quotes and shipments held</b><small>Until the compliance officer reviews the match</small></span><span class="rc-btn rc-btn--dark">Review</span></div>
+        </div>
+        <div class="ed-card df-cls">${I('sparkles', 14)}<span><b>Classification suggestions</b><small>Ranked for a person to confirm, never applied on their own</small></span></div>
+      </div>`;
+    },
+    // Defence CRM: an asset's readiness and a maintenance job from the offline technician app
+    dfSustain: () => {
+      const I = window.FI.icon;
+      const assets = [['Patrol vessel 3', 'Fully mission capable', 'green'], ['Radar unit R-14', 'Partly mission capable', 'orange'], ['Generator G-2', 'Not mission capable', 'red']];
+      return `
+      <div class="lx df">
+        <div class="ed-card df-assets">
+          <div class="ed-h">${I('gauge', 16)}<span><b>Fleet readiness</b><small>From maintenance records and reliability forecasts</small></span></div>
+          ${assets.map(([t, s, k]) => `<div class="ci-con__row"><span class="ci-con__txt"><b>${t}</b></span><span class="ui-chip ui-chip--${k}">${s}</span></div>`).join('')}
+        </div>
+        <div class="ed-card df-job">
+          <div class="df-job__h"><b>Job · Radar unit R-14</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
+          <small>Replace cooling fan, test and record</small>
+          <span class="df-job__ok">${I('refresh-cw', 12)}Record syncs when back online</span>
+        </div>
+      </div>`;
+    },
+    // Defence CRM: the classification banner, and records above the user's clearance kept off the screen
+    dfClear: () => {
+      const I = window.FI.icon;
+      const rows = [['Coastal radar upgrade', 'Programme A'], ['Training simulator support', 'Programme B'], ['Spares framework', 'Programme A']];
+      return `
+      <div class="lx df">
+        <div class="ed-card df-list">
+          <div class="df-band">${I('shield', 12)}Commercial in confidence · records above your clearance are not shown</div>
+          <div class="ed-h"><span><b>Opportunities</b><small>Filtered by clearance, nationality and programme</small></span></div>
+          ${rows.map(([t, pg]) => `<div class="ci-con__row"><span class="ci-con__txt"><b>${t}</b><small>${pg}</small></span><span class="ui-chip">Open</span></div>`).join('')}
+          <div class="df-hidden">${I('eye-off', 14)}2 records hidden: outside your programmes</div>
+        </div>
+      </div>`;
+    },
+    // Defence CRM industry card
+    dfRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx df">
+        <div class="ed-card df-list df-list--row">
+          <div class="df-band">${I('shield', 12)}Records above your clearance are not shown</div>
+          <div class="ci-con__row"><span class="ci-con__txt"><b>Coastal radar upgrade</b><small>Programme A</small></span><span class="ui-chip ui-chip--green">Screened</span></div>
+          <div class="df-hidden">${I('eye-off', 14)}2 records hidden</div>
+        </div>
+      </div>`;
+    },
+    // Kinetic Recreation Cloud (v4, 12/09, kn-): CRM for courts, trails, parks and activity operators. Venues, names and numbers are invented examples.
+    // Kinetic: courts at a glance, with the next arrivals and a waiver that needs renewing before check-in
+    knCourts: () => {
+      const I = window.FI.icon;
+      const courts = [['Court 1', 'Padel', 'busy'], ['Court 2', 'Padel', 'busy'], ['Court 3', 'Tennis', 'free'], ['Court 4', 'Tennis', 'busy'], ['Court 5', 'Pickleball', 'free'], ['Court 6', 'Pickleball', 'hold']];
+      return `
+      <div class="lx kn">
+        <div class="ed-card kn-courts">
+          <div class="ed-h">${I('calendar-check', 16)}<span><b>Courts now</b><small>Riverside Park · Saturday 10:30</small></span></div>
+          <div class="kn-grid">${courts.map(([c, s, st]) => `<span class="kn-court is-${st}"><b>${c}</b><small>${s}</small><i>${st === 'busy' ? 'In play' : st === 'free' ? 'Free' : 'Held'}</i></span>`).join('')}</div>
+        </div>
+        <div class="ed-card kn-arr">
+          <div class="ed-h"><span><b>Arriving in 30 minutes</b></span></div>
+          <div class="ci-con__row"><span class="ui-avatar ui-avatar--blue">JM</span><span class="ci-con__txt"><b>Jade M.</b><small>Court 3 · 11:00</small></span></div>
+          <div class="ci-con__row"><span class="ui-avatar ui-avatar--amber">LP</span><span class="ci-con__txt"><b>Leo P.</b><small>Kayak hire · 11:00</small></span><span class="ui-chip ui-chip--orange">Waiver expired</span></div>
+        </div>
+      </div>`;
+    },
+    // Kinetic: the operations agent proposes a rain-out plan; staff approve it in one click
+    knRain: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx kn">
+        <div class="ed-card kn-rain">
+          <div class="ed-h">${I('cloud-rain', 16)}<span><b>Rain expected from 2 pm</b><small>Operations agent · proposal</small></span><span class="ui-chip ui-chip--orange">Waiting for you</span></div>
+          <ol class="kn-plan">${[['Move 3 outdoor tennis bookings to indoor courts', 'Courts 7 to 9 are free'], ['Pause the 2 pm kayak tour', 'Offer the 4 pm tour or a refund'], ['Tell everyone affected by WhatsApp', 'Only members who agreed to WhatsApp']].map(([t, d], i) => `<li><span class="ci-ladder__n">${i + 1}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
+          <div class="kn-acts"><span class="rc-btn rc-btn--dark">Approve plan</span><span class="rc-btn">Edit</span></div>
+        </div>
+      </div>`;
+    },
+    // Kinetic: members find, book and pay on their phone
+    knBook: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx kn">
+        <div class="kn-phones">
+          <div class="kn-phone"><small>1 · Find</small><b>Kayak hire</b>${['Single kayak', 'Double kayak', 'Paddleboard'].map((t, i) => `<span class="kn-opt${i === 0 ? ' is-on' : ''}">${t}</span>`).join('')}</div>
+          <div class="kn-phone"><small>2 · Pick a time</small><b>Saturday</b><div class="kn-times">${['9:00', '11:00', '1:00', '4:00'].map((t, i) => `<span class="${i === 1 ? 'is-on' : i === 2 ? 'is-off' : ''}">${t}</span>`).join('')}</div></div>
+          <div class="kn-phone"><small>3 · Pay</small><b>Single kayak · 11:00</b><span class="kn-line"><span>2 hours</span><b>$40.00</b></span><span class="kn-line"><span>Waiver</span><b class="kn-ok">${I('check', 11)}Signed</b></span><span class="kn-pay">Pay and book</span></div>
+        </div>
+      </div>`;
+    },
+    // Kinetic: each agent's autonomy level and the limits it works within
+    knLimits: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx kn">
+        <div class="ed-card kn-pol">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Member support agent</b><small>Limits you set</small></span></div>
+          <div class="rc-seg kn-lvl">${['Off', 'Observe', 'Draft', 'Approve first', 'Within limits'].map((t, i) => `<span class="${i === 4 ? 'is-on' : ''}">${t}</span>`).join('')}</div>
+          <div class="kn-lims">${[['Refund cap', '$50 per booking'], ['Discount band', 'Up to 10%'], ['Price floor', 'Never below the listed rate']].map(([l, v]) => `<span><small>${l}</small><b>${v}</b></span>`).join('')}</div>
+          <small class="kn-pol__foot">${I('file-check', 12)}Anything outside these limits goes to Approvals</small>
+        </div>
+      </div>`;
+    },
+    // Kinetic industry card
+    knRow: () => {
+      const courts = [['Court 1', 'busy'], ['Court 2', 'busy'], ['Court 3', 'free'], ['Court 4', 'hold']];
+      return `
+      <div class="lx kn">
+        <div class="ed-card kn-courts kn-courts--row">
+          <div class="kn-grid kn-grid--row">${courts.map(([c, st]) => `<span class="kn-court is-${st}"><b>${c}</b><i>${st === 'busy' ? 'In play' : st === 'free' ? 'Free' : 'Held'}</i></span>`).join('')}</div>
+        </div>
+      </div>`;
+    },
+    // Well-being & Fitness CRM (v4, 12/09, wf-): CRM for gyms, personal trainers and studios. Gym, members and numbers are invented examples.
+    // Fitness CRM: the retention agent drafts a check-in for a member who is fading; staff can edit, and the edit is checked again
+    wfApprove: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx wf">
+        <div class="ed-card wf-appr">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--mint">SK</span><span><b>Sam K. · member for 2 years</b><small>No visit in 18 days, usually 3 a week</small></span><span class="ui-chip ui-chip--orange">At risk</span></div>
+          <div class="wf-draft"><small>${I('sparkles', 12)}Member retention agent · draft by WhatsApp</small><p>Hi Sam, we have missed you at the 6 am class. Want us to save you a spot on Thursday?</p></div>
+          <div class="wf-foot"><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Edit</span><span class="rc-btn">Dismiss</span><small>${I('shield-check', 12)}Your edits are checked again before sending</small></div>
+        </div>
+      </div>`;
+    },
+    // Fitness CRM: today's classes with capacity, waitlist and late-cancel rule, and the self check-in kiosk
+    wfClasses: () => {
+      const I = window.FI.icon;
+      const cls = [['6:00 am', 'Strength', 20, 20, 3], ['9:30 am', 'Pilates', 12, 9, 0], ['12:15 pm', 'Spin', 18, 14, 0], ['6:00 pm', 'HIIT', 24, 24, 5]];
+      return `
+      <div class="lx wf">
+        <div class="ed-card wf-cls">
+          <div class="ed-h">${I('calendar-check', 16)}<span><b>Today's classes</b><small>Late cancel under 4 hours: fee applies</small></span></div>
+          ${cls.map(([t, n, cap, b, wl]) => `<div class="wf-cls__row"><span class="wf-cls__t">${t}</span><b>${n}</b><span class="wf-cls__bar"><span class="ui-bar"><i style="--w:${Math.round(b / cap * 100)}%"></i></span><small>${b} of ${cap}${wl ? ` · ${wl} waiting` : ''}</small></span></div>`).join('')}
+        </div>
+        <div class="ed-card wf-kiosk">${I('qr-code', 26)}<span><b>Check in</b><small>Scan your member code</small></span></div>
+      </div>`;
+    },
+    // Fitness CRM: the member app in the gym's own brand: next class, membership and booking
+    wfApp: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx wf">
+        <div class="wf-phone">
+          <div class="wf-phone__brand"><span class="wf-logo">N</span><b>Northside Strength</b></div>
+          <div class="wf-next"><small>Your next class</small><b>Pilates · Thu 9:30 am</b><span>${I('check', 11)}Booked</span></div>
+          ${[['Book a class', 'calendar-check'], ['Membership', 'credit-card'], ['My details', 'users']].map(([t, ic]) => `<span class="wf-menu">${I(ic, 14)}${t}</span>`).join('')}
+        </div>
+        <div class="ed-card wf-tag">${I('palette', 14)}<span><b>Your logo and colours</b><small>On the member app and your own web address</small></span></div>
+      </div>`;
+    },
+    // Fitness CRM: health notes visible only to permitted coaches; agents see a flag, and medical advice is caught before sending
+    wfHealth: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx wf">
+        <div class="ed-card wf-hn">
+          <div class="ed-h">${I('heart-pulse', 16)}<span><b>Health notes · Priya D.</b><small>Coaches with permission only</small></span><span class="ui-chip">${I('lock', 11)}Private</span></div>
+          <div class="wf-hn__note"><i></i><i></i><i style="width:60%"></i></div>
+          <div class="wf-flag">${I('eye-off', 14)}<span><b>What the AI sees</b><small>“Health flag: check with a coach before suggesting classes”</small></span></div>
+        </div>
+        <div class="ed-card wf-block">${I('shield-check', 14)}<span><b>Medical advice held</b><small>A draft reply about an injury went to a coach instead</small></span></div>
+      </div>`;
+    },
+    // Fitness CRM industry card
+    wfRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx wf">
+        <div class="ed-card wf-appr wf-appr--row">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--mint">SK</span><span><b>Sam K.</b><small>No visit in 18 days</small></span><span class="ui-chip ui-chip--orange">At risk</span></div>
+          <div class="wf-draft"><small>${I('sparkles', 12)}Check-in drafted for approval</small></div>
+        </div>
+      </div>`;
+    },
+    // SoloPilot (v4, 12/09, so-): a sales and marketing team for one-person businesses. Business, leads and amounts are invented examples.
+    // SoloPilot: the morning content batch arrives as one approval card
+    soBatch: () => {
+      const I = window.FI.icon;
+      const posts = [['LinkedIn', 'Three signs your fit-out quote is missing something'], ['Instagram', 'Before and after: a kitchen in five days'], ['Short video', '30 seconds on choosing a benchtop']];
+      return `
+      <div class="lx so">
+        <div class="ed-card so-card">
+          <div class="so-card__h"><span class="so-app">${I('sparkles', 12)}</span><span><b>Today's content · 3 items</b><small>Written in your voice, checked against your rules</small></span></div>
+          ${posts.map(([ch, t]) => `<div class="so-post"><span class="so-post__ch">${ch === 'Short video' ? I('video', 12) : I('pen-line', 12)}${ch}</span><span>${t}</span></div>`).join('')}
+          <div class="so-acts"><span class="rc-btn rc-btn--dark">Approve all</span><span class="rc-btn">Edit</span><span class="rc-btn">Reject</span></div>
+        </div>
+      </div>`;
+    },
+    // SoloPilot: a new lead is answered, scored and booked, with a text confirmation inside allowed hours
+    soLead: () => {
+      const I = window.FI.icon;
+      const steps = [['phone', 'Missed call · Chris W.', '2:14 pm'], ['message-square', 'Text reply with a booking link', '2:16 pm'], ['target', 'Scored 82 · kitchen renovation', 'Matches your offer'], ['calendar-check', 'Call booked · Thu 10:00 am', '2:31 pm'], ['bell-ring', 'Reminder by text', 'Wed 6:00 pm, inside allowed hours']];
+      return `
+      <div class="lx so">
+        <div class="ed-card so-lead">
+          <div class="ed-h">${I('send', 16)}<span><b>New lead, handled</b><small>You get a ping only for hot leads</small></span></div>
+          <ol class="so-tl">${steps.map(([ic, t, d]) => `<li><span class="rc-ico">${I(ic, 13)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // SoloPilot: a quote drafted from the owner's voice note, checked against the price range, waiting for Send
+    soQuote: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx so">
+        <div class="ed-card so-card so-quote">
+          <div class="so-card__h"><span class="so-app">${I('file-text', 12)}</span><span><b>Quote · Chris W. kitchen</b><small>Drafted from your voice note after the call</small></span></div>
+          <div class="pk-cart__sum"><span>Kitchen renovation</span><b>$12,400</b><span>Discount</span><b>−$620 (5%)</b><span>Deposit, 30%</span><b>$3,534</b></div>
+          <div class="so-checks"><span class="ui-chip ui-chip--green">${I('check', 11)}Inside your price range</span><span class="ui-chip ui-chip--green">${I('check', 11)}Discount under your 10% cap</span></div>
+          <div class="so-acts"><span class="rc-btn rc-btn--dark">Send</span><span class="rc-btn">Edit</span><span class="rc-btn">Hold</span></div>
+        </div>
+      </div>`;
+    },
+    // SoloPilot: the weekly report traces paid deposits back to topics, and suggests a change to the owner's rules
+    soLearn: () => {
+      const I = window.FI.icon;
+      const topics = [['Before and after posts', 82], ['Quote tips', 54], ['Material guides', 26], ['Team photos', 8]];
+      return `
+      <div class="lx so">
+        <div class="ed-card so-rep">
+          <div class="ed-h">${I('trending-up', 16)}<span><b>Deposits by topic · last 4 weeks</b><small>Traced from each post to the paid deposit</small></span></div>
+          ${topics.map(([t, w]) => `<div class="so-bar"><span>${t}</span><span class="ui-bar"><i style="--w:${w}%"></i></span></div>`).join('')}
+        </div>
+        <div class="ed-card so-diff"><small>Suggested change to your offer file</small><span class="so-diff__del">− Post material guides twice a week</span><span class="so-diff__add">+ Post before and after twice a week</span><span class="so-acts"><span class="rc-btn rc-btn--dark">Accept</span><span class="rc-btn">Reject</span></span></div>
+      </div>`;
+    },
+    // SoloPilot industry card
+    soRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx so">
+        <div class="ed-card so-card so-card--row">
+          <div class="so-card__h"><span class="so-app">${I('file-text', 12)}</span><span><b>Quote ready · $12,400</b><small>Inside your price range</small></span></div>
+          <div class="so-acts"><span class="rc-btn rc-btn--dark">Send</span><span class="rc-btn">Edit</span><span class="rc-btn">Hold</span></div>
+        </div>
+      </div>`;
+    },
     // AI CRM (v4, 12/09) industry card: one core, edition chips around it
     crmRow: () => {
       const I = window.FI.icon;
