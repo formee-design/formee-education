@@ -8292,8 +8292,41 @@ window.FD = (() => {
           }
         ],
         "principles": {
-          "type": "rules",
+          "type": "chat",
           "title": "Rules the agents always keep.",
+          "text": "One guest conversation, and the three rules behind every reply.",
+          "head": [
+            "Booking agent",
+            "Guest chat · Harbour View Hotel"
+          ],
+          "msgs": [
+            [
+              "guest",
+              "Hi, can you do $150 a night for 12 to 14 March?"
+            ],
+            [
+              "ai",
+              "Hi Emma, I am the hotel’s AI assistant. Our best rate for those nights is $189, breakfast included.",
+              1
+            ],
+            [
+              "guest",
+              "Great, book it. My card is •••• •••• •••• 4821",
+              3,
+              "Masked"
+            ],
+            [
+              "ai",
+              "Booked. Please pay the deposit with this secure link.",
+              3,
+              "Pay deposit"
+            ],
+            [
+              "sys",
+              "Emma agreed to offers · No messages from 9 pm to 8 am",
+              2
+            ]
+          ],
           "items": [
             [
               "receipt",
@@ -8313,24 +8346,75 @@ window.FD = (() => {
           ]
         },
         "extra": {
-          "type": "roles",
+          "type": "teams",
           "title": "Built for every part of hospitality.",
-          "text": "From the front office to the events team.",
+          "text": "Each team opens HospitalityPulse to its own first screen.",
           "items": [
             [
               "building-2",
               "General managers and owners",
-              "One view of guests, bookings and revenue across properties."
+              "One view of guests, bookings and revenue across properties.",
+              [
+                [
+                  "receipt",
+                  "Rate change for March",
+                  "Approve"
+                ],
+                [
+                  "layers",
+                  "Bookings across properties",
+                  "3 sites"
+                ],
+                [
+                  "file-check",
+                  "Overnight agent summary",
+                  "Ready"
+                ]
+              ]
             ],
             [
               "headset",
               "Front office and reservations",
-              "Fewer repeat questions, with AI handling routine requests."
+              "Fewer repeat questions, with AI handling routine requests.",
+              [
+                [
+                  "users",
+                  "Arrivals today",
+                  "VIP marked"
+                ],
+                [
+                  "message-circle",
+                  "Late checkout request",
+                  "Agent replied"
+                ],
+                [
+                  "circle-alert",
+                  "Room 214 complaint",
+                  "Handed to you"
+                ]
+              ]
             ],
             [
               "calendar",
               "Sales and events teams",
-              "Enquiries, proposals and event orders in one pipeline."
+              "Enquiries, proposals and event orders in one pipeline.",
+              [
+                [
+                  "mail",
+                  "Wedding enquiry, 120 guests",
+                  "New"
+                ],
+                [
+                  "file-check",
+                  "Proposal for the Lee family",
+                  "Signature"
+                ],
+                [
+                  "calendar",
+                  "Event order, Saturday",
+                  "Confirmed"
+                ]
+              ]
             ]
           ]
         },
@@ -8421,6 +8505,7 @@ window.FD = (() => {
           }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles looked the same as each other. Rules became one guest chat with the rules pinned (type chat), roles became team first screens (type teams). Restore by copying back.", "principles": {"type": "rules", "title": "Rules the agents always keep.", "items": [["receipt", "Prices only from your rates.", "Agents quote your live rates and policy, and never reveal your floor price."], ["mail", "Consent on every send.", "Marketing goes only to guests who agreed, with quiet hours at night and a cap on how often."], ["credit-card", "Card numbers are masked.", "Deposits go through a payment link, and card details are never shown to the AI."]]}, "extra": {"type": "roles", "title": "Built for every part of hospitality.", "text": "From the front office to the events team.", "items": [["building-2", "General managers and owners", "One view of guests, bookings and revenue across properties."], ["headset", "Front office and reservations", "Fewer repeat questions, with AI handling routine requests."], ["calendar", "Sales and events teams", "Enquiries, proposals and event orders in one pipeline."]]}},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From $49 a month", "page.plans": {"toggle": true, "source": "No folder price: the 12/06 Pricing and Subscription Benchmark is a template with every amount \"[TBC - proposed for approval]\" and no competitor research; it sets the unit as per property per month. v1.2 code has plan names only (starter / growth / scale / enterprise). Sample room rates in MYR (demo data) are not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).", "sub": "Temporary launch prices while plans are confirmed.", "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.", "items": [{"name": "Starter", "lead": "To get started.", "m": 49, "a": 39, "cta": "demo"}, {"name": "Growth", "lead": "For growing teams.", "m": 99, "a": 79, "cta": "demo"}, {"name": "Scale", "lead": "For larger operations.", "m": 199, "a": 159, "cta": "demo"}, {"name": "Enterprise", "lead": "For hospitality groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",
@@ -9172,8 +9257,9 @@ window.FD = (() => {
           }
         ],
         "principles": {
-          "type": "rules",
+          "type": "locks",
           "title": "Rules CarePulse always keeps.",
+          "text": "Most switches are yours to set for each site. The ones behind these rules are locked.",
           "items": [
             [
               "stethoscope",
@@ -9190,29 +9276,127 @@ window.FD = (() => {
               "Consent and audit are always on.",
               "These switches cannot be turned off for any site."
             ]
-          ]
+          ],
+          "panel": {
+            "title": "Site settings",
+            "sub": "Northside Clinic · GP and allied health",
+            "rows": [
+              [
+                "AI booking replies",
+                "Access agent",
+                "on",
+                0
+              ],
+              [
+                "Telehealth links",
+                "Video visits",
+                "off",
+                0
+              ],
+              [
+                "Visit note drafts",
+                "Saved only after a clinician signs off",
+                "sign",
+                1
+              ],
+              [
+                "Urgent word alerts",
+                "Sent to the front desk lead",
+                "lock",
+                2
+              ],
+              [
+                "Consent records",
+                "Locked on for every site",
+                "lock",
+                3
+              ],
+              [
+                "Audit log",
+                "Locked on for every site",
+                "lock",
+                3
+              ]
+            ]
+          }
         },
         "extra": {
-          "type": "roles",
+          "type": "presets",
           "title": "Built for health services.",
-          "text": "One system, set up for each kind of service.",
-          "items": [
+          "text": "One system. Each kind of service starts from its own preset, then each site switches features on or off.",
+          "cols": [
             [
               "stethoscope",
-              "GP and allied health",
-              "Online booking, intake forms, telehealth links and recalls."
+              "GP and allied health"
             ],
             [
               "clipboard-list",
-              "Dental",
-              "A tooth chart, treatment plans, recalls and reminders."
+              "Dental"
             ],
             [
               "building-2",
-              "Hospitals",
-              "Beds, admissions and care pathways, with follow-up after discharge."
+              "Hospitals"
             ]
-          ]
+          ],
+          "rows": [
+            [
+              "Online booking and waitlist",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "Pre-visit intake forms",
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            [
+              "Telehealth links",
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            [
+              "Recalls and reminders",
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            [
+              "Tooth chart and treatment plans",
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            [
+              "Beds and admissions",
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            [
+              "Care pathways and follow-up after discharge",
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          ],
+          "foot": "Consent and audit are on in every preset."
         },
         "faq": [
           [
@@ -9347,6 +9531,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles looked the same as each other. Rules became a locked site settings panel (type locks), roles became a preset matrix (type presets). Restore by copying back.", "principles": {"type": "rules", "title": "Rules CarePulse always keeps.", "items": [["stethoscope", "Clinical decisions stay with clinicians.", "AI prepares drafts. Clinicians check and sign off."], ["circle-alert", "Urgent messages go to people.", "Urgent words raise an alert for your team, and CarePulse does not give clinical advice."], ["lock", "Consent and audit are always on.", "These switches cannot be turned off for any site."]]}, "extra": {"type": "roles", "title": "Built for health services.", "text": "One system, set up for each kind of service.", "items": [["stethoscope", "GP and allied health", "Online booking, intake forms, telehealth links and recalls."], ["clipboard-list", "Dental", "A tooth chart, treatment plans, recalls and reminders."], ["building-2", "Hospitals", "Beds, admissions and care pathways, with follow-up after discharge."]]}},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$299 per site a month", "page.plans": {"source": "CarePulse folder 11/28 Concept Document s.11 and Customer Deck slide 15 (illustrative, per site): Essentials A$299, Growth A$699 a month, Enterprise contact. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma); 12/07 CEO email CRM $49 / $99 / $199 not used because the folder has a price. Enterprise stays contact (hospitals and groups, quoted in the folder).", "sub": "Priced per site.", "foot": "Prices in Australian dollars per site per month, before tax. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Essentials", "lead": "For a single practice.", "price": "A$299", "unit": "/month per site", "cta": "demo"}, {"name": "Growth", "lead": "For busy and growing sites.", "price": "A$699", "unit": "/month per site", "cta": "demo"}, {"name": "Enterprise", "lead": "For hospitals and groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",

@@ -659,6 +659,39 @@
             <ol class="zones__steps">${z.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
           </div>`).join('')}
         </div>`;
+    // 12/10 (CarePulse): rules beside a site settings panel; the rows the rules lock carry the rule number. panel.rows: [label, sub, 'on' | 'off' | 'sign' | 'lock', rule number or 0]
+    const locks = pr => `
+        <div class="lk r up" style="${vars(b)}">
+          <ol class="lk__rules">${pr.items.map(([ic, t, d], i) => `<li><span class="lk__n">${i + 1}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
+          <div class="lk__panel">
+            <div class="lk__head"><b>${pr.panel.title}</b><small>${pr.panel.sub}</small></div>
+            ${pr.panel.rows.map(([t, sub, st, n]) => `<div class="lk__row is-${st}">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : '<i></i>'}<span><b>${t}</b><small>${sub}</small></span><span class="lk__ctl">${st === 'lock' ? `${S.I('lock', 14)}Locked on` : st === 'sign' ? `${S.I('stethoscope', 14)}Sign-off` : ''}<span class="lk__sw"></span></span></div>`).join('')}
+          </div>
+        </div>`;
+    // 12/10 (CarePulse): which features each kind of service starts with. cols: [[icon, name]]; rows: [label, [0 | 1 per col]]
+    const presets = ex => `
+        <div class="pz r up" style="--n:${ex.cols.length};${vars(b)}">
+          <div class="pz__row pz__row--head"><span>Preset</span>${ex.cols.map(([ic, t]) => `<span><span class="pz__ico">${S.I(ic, 20)}</span>${t}</span>`).join('')}</div>
+          ${ex.rows.map(([t, on]) => `<div class="pz__row"><span>${t}</span>${on.map(v => `<span class="pz__cell is-${v ? 'on' : 'off'}">${v ? S.I('circle-check', 20) : '<i></i>'}</span>`).join('')}</div>`).join('')}
+          ${ex.foot ? `<p class="pz__foot">${S.I('lock', 14)}${ex.foot}</p>` : ''}
+        </div>`;
+    // 12/10 (HospitalityPulse): one guest chat; replies that a rule shapes carry its number, the rules are listed beside it. msgs: [who 'guest' | 'ai' | 'sys', text, rule, chip]
+    const chatRules = pr => `
+        <div class="gc r up" style="${vars(b)}">
+          <div class="gc__chat">
+            <div class="gc__head"><span class="gc__av">${S.I('sparkles', 16)}</span><span><b>${pr.head[0]}</b><small>${pr.head[1]}</small></span></div>
+            ${pr.msgs.map(([w, t, n, chip]) => `<div class="gc__msg gc__msg--${w}">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : ''}<p>${w === 'sys' ? S.I('mail', 14) : ''}${t}${chip ? `<span class="gc__chip">${chip === 'Pay deposit' ? S.I('credit-card', 14) : S.I('lock', 12)}${chip}</span>` : ''}</p></div>`).join('')}
+          </div>
+          <ol class="lk__rules gc__rules">${pr.items.map(([ic, t, d], i) => `<li><span class="lk__n">${i + 1}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
+        </div>`;
+    // 12/10 (HospitalityPulse): each team's first screen. items: [icon, title, text, [[icon, line, status]]]
+    const teams = ex => `
+        <div class="tm" style="${vars(b)}">${ex.items.map(([ic, t, d, rows], i) => `
+          <article class="tm__card r up" style="--rd:${i * .06}s">
+            <div class="tm__screen"><span class="tm__label">${S.I(ic, 14)}Today</span>${rows.map(([ri, l, st]) => `<div class="tm__line"><span class="tm__ico">${S.I(ri, 16)}</span><span>${l}</span><em>${st}</em></div>`).join('')}</div>
+            <h3>${t}</h3><p>${d}</p>
+          </article>`).join('')}
+        </div>`;
     // Mini visuals (AI section type 'minis'): bento cards whose top is a small drawing instead of an icon. items: [title, text, scene]
     const minis = a => `
         <div class="minis" style="${vars(b)}">${a.items.map(([t, d, sc], i) => `
@@ -770,7 +803,7 @@
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
       <div class="cx r up">
         <div class="cx__tier">
-          <a class="cx-hub" href="#editions"><span><b>${CRM_EDITIONS.length} AI CRM editions</b><small>One for each industry</small></span></a>
+          <a class="cx-hub" href="#editions"><span><b>Formee AI CRM editions</b></span></a>
         </div>
         <div class="cx__stem" aria-hidden="true"></div>
         <div class="cx__wire" aria-hidden="true">${st.items.map(() => '<i></i>').join('')}</div>
@@ -840,7 +873,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.extra.title}</h2>
         ${pg.extra.text ? `<p class="tp-sub r up">${pg.extra.text}</p>` : ''}
-        ${pg.extra.type === 'views' ? `
+        ${pg.extra.type === 'presets' ? presets(pg.extra) : pg.extra.type === 'teams' ? teams(pg.extra) : pg.extra.type === 'views' ? `
         <div class="tp-views">${pg.extra.items.map(([t, d, sc, chip], i) => `
           <article class="tp-view r up" style="--rd:${i * .06}s">
             ${SCENES[sc] ? `<div class="tp-view__stage" style="${vars(b)}"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc]()}</div></div>` : `<div class="tp-view__stage tp-view__stage--photo">${ph(sc, 'ph-visual--photo')}${chip ? `<span class="tp-view__chip">${chip}</span>` : ''}</div>`}
@@ -902,7 +935,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.principles.title}</h2>
         ${pg.principles.text ? `<p class="tp-sub r up">${pg.principles.text}</p>` : ''}
-        ${pg.principles.type === 'rules' ? `<ol class="rules r up">${pg.principles.items.map(([ic, t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>` : `<div class="tp-cards tp-cards--3">${pg.principles.items.map(([ic, t, d], i) => `
+        ${pg.principles.type === 'locks' ? locks(pg.principles) : pg.principles.type === 'chat' ? chatRules(pg.principles) : pg.principles.type === 'rules' ? `<ol class="rules r up">${pg.principles.items.map(([ic, t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>` : `<div class="tp-cards tp-cards--3">${pg.principles.items.map(([ic, t, d], i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h2>${t}</h2><p>${d}</p></article>`).join('')}
         </div>`}
       </div>
