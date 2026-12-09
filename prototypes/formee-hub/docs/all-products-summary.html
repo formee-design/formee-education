@@ -1191,7 +1191,7 @@ part1..6은 <code>unzip -l</code> / <code>unzip -v</code>(CRC)로만 비교
 </li><li>
 <strong>11/28 문서 4개(<code>Archive/docs/</code>)도 새로 확인:</strong> 이전 빌드의 근거 문서(Concept Document "deliverable 4a", System Architecture "4b", Benchmark Report "4c", Stakeholder Deck 11/28). 기능 253개, 경쟁사 14곳, <strong>사용자당 가격 A$79 / 149 / 249</strong> 제안이 들어 있었음. 12/05 섹션에서 "근거 문서가 폴더에 없음"이라고 적은 문서가 이것
 </li></ul>
-</div></div><section class="pg" id="2-5-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>12/08 기준:</strong> 호주·말레이시아 빌더용 건설 CRM 겸 공사 관리 시스템. 문의부터 인도까지 한 프로젝트 기록으로 묶고, AI 에이전트 16개를 하나씩 켜는 구조. Concept Design 표현: "The construction CRM that runs the whole job, with 16 AI agents the builder switches on one at a time and stays in charge of"</p><p class="ux-p ux-dot">문서 표지에 <strong>"Part of the Pulse CRM family · SCEI / Formee"</strong>, 수신인 "Zubair (Azeezur Rahaman), Director, SCEI and Formee"</p><p class="ux-p ux-dot">모듈 20개(핵심 13 + 확장 7: CRM, 커뮤니케이션, 조달, 하도급, 장비, 안전, 품질), 기능 209개, 에이전트 16개(기능 70개). 모든 기능·에이전트·에이전트 기능에 회사·프로젝트·사용자 3단계 스위치(총 295개)</p><p class="ux-p ux-dot">잠긴 안전장치 3개(로그인, 관리자 최소 1명, 감사 로그)는 끌 수 없음(12/06 대표 결정으로 문서에 기록). B5.1에서 끌 수는 있지만 기본 켜짐인 안전장치 4개 추가(AI 전 비밀 가리기, 월 AI 상한, 호주 마케팅 규칙, 광고 면허 번호)</p><div class="ux-row"><div class="ux-l">이전 빌드와 달라진 방향</div><div><p class="ux-p">입찰·견적·계약 중심 → <strong>공사 관리(Procore·Buildertrend류) + CRM</strong>.</p><p class="ux-p">원칙 "에이전트는 초안만, 회사 밖으로 나가는 것은 사람이 승인"</p></div></div><div class="ux-h ux-div">아래 12/05 내용은 11/28 빌드 설명</div><p class="ux-p ux-dot"><strong>호주 건설·엔지니어링 회사용 AI CRM 겸 운영 시스템의 백엔드 API.</strong> 문의 접수부터 입찰, 견적, 계약, 현장, 정산, 하자·AS까지 한 시스템으로 묶는 것을 목표로 함. 매뉴얼 표현: "AI-first CRM and operating system for Australian construction and engineering businesses"</p><div class="ux-row"><div class="ux-l">대상 세그먼트(프리셋 5개)</div><div><div class="ux-chips"><span class="ux-c">주거 빌더</span><span class="ux-c">전문 시공업체(trade)</span><span class="ux-c">상업 원도급사(commercial GC)</span><span class="ux-c">엔지니어링 컨설팅</span><span class="ux-c">개발사</span></div></div></div><p class="ux-p ux-dot">같은 코어를 설정 팩으로 다른 업종 4개(부동산, 교육, 헬스케어, 요양)에도 쓸 수 있게 만듦. 코드 주석에 부동산 팩 = "EstatePulse pack", 교육 = "EduPulse pack", 헬스케어·요양 = "CarePulse pack". README 첫 줄: "KinderPulse, EduPulse, CarePulse, EstatePulse와 같은 패밀리"</p><p class="ux-p ux-dot"><strong>화면(UI)이 전혀 없음.</strong> 매뉴얼이 굵게 "there is no user interface yet"라고 명시. 직원 화면과 모바일 앱은 이 API 위에 앞으로 만들어야 함. 외부 공개 페이지(견적 서명, 고객 포털 등)도 JSON 응답이고, 유일한 HTML은 마케팅 랜딩 페이지 문자열 생성기</p><p class="ux-p ux-dot">개발 단계 6개(Phase 0~5, 모듈 A~X 24개, 기능 257개)는 <strong>개발 단계</strong>이지 제품 모듈 묶음이 아님</p><details class="ux-gl"><summary>용어 설명</summary><dl><dt>RLS(Row-level security)</dt><dd>데이터베이스가 직접 "이 회사 데이터만 보이게" 막는 방식. 여러 고객사를 한 DB에 두는 SaaS의 격리 장치</dd><dt>Stand-in</dt><dd>외부 서비스(문자, 이메일, SNS, 결제, 회계 등)를 실제로 부르지 않고 흉내만 내는 대체 부품. 이 폴더의 모든 외부 연동이 stand-in</dd><dt>Compliance guardian</dt><dd>문자·이메일·전화를 보내기 전에 호주 스팸법(Spam Act) 동의, 전화 거부 등록부(DNCR), 통화 가능 시간, 과장 광고 문구, 면허 번호 표기를 검사하는 규칙 엔진</dd><dt>Security of Payment</dt><dd>호주 주별 건설 대금 지급법. 청구 후 지급 일정 기한을 법으로 정함</dd><dt>SWMS</dt><dd>고위험 작업 안전 작업 절차서(호주 WHS 법)</dd><dt>자율 수준 Suggest / Draft / Act</dt><dd>제안만 / 초안 작성 후 사람 승인 / 직접 실행</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">1차</div><div><div class="ux-chips"><span class="ux-c">호주 주거 빌더</span><span class="ux-c">전문 시공업체·하도급사</span><span class="ux-c">상업 원도급사</span><span class="ux-c">엔지니어링 컨설팅</span><span class="ux-c">부동산 개발사(매뉴얼 1장)</span></div></div></div><div class="ux-row"><div class="ux-l">사용자 역할 5개</div><div><div class="ux-chips"><span class="ux-c">owner</span><span class="ux-c">admin</span><span class="ux-c">manager</span><span class="ux-c">staff</span><span class="ux-c">readonly</span></div></div></div><div class="ux-row"><div class="ux-l">외부 사용자(공개 링크)</div><div><p class="ux-p">건축주(견적 서명, 고객 포털, 결제 링크), 하도급사(입찰 포털, 하도급 포털), 분양 구매자(공정 진행 피드)</p></div></div><div class="ux-row"><div class="ux-l">업종 팩</div><div><p class="ux-p">부동산 중개, 유학생 모집 교육기관, 클리닉, 요양 시설</p></div></div><p class="ux-p ux-dot">판매용 SaaS 전제(요금제 4단계, 멀티테넌트, Azure 배포 템플릿). 실제 고객사 이름 없음. 예시 회사 "Harbour Homes"는 가상</p><p class="ux-p ux-dot">작성자·주체 표기 없음(Formee, SCEI 이름도 없음). README가 "Concept Document", "System Architecture Document"를 근거로 들지만 그 문서는 폴더에 없음</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-feats"><div class="ux-f"><div class="ux-ft">문의 응답 자동화</div><div class="ux-fb">웹폼, 문자, WhatsApp, 이메일, 전화, 리드 마켓플레이스(hipages, ServiceSeeking, Oneflare, Houzz) 문의에 수십 초 안에 답하고, 현장 방문 시간 3개를 제시해 답장 번호로 예약. AI 음성 리셉션(통화 후 문자 확인) </div></div><div class="ux-f"><div class="ux-ft">모든 발신 전 법규 검사</div><div class="ux-fb">스팸법 동의, DNCR, 통화 가능 시간(평일 9~20시, 토 9~17시, 일요일·공휴일 금지), 문자 조용한 시간, 과장 문구("guaranteed", "cheapest", "100%" 등) 차단. 시간 때문에 막히면 버리지 않고 다음 허용 시간으로 미룸 </div></div><div class="ux-f"><div class="ux-ft">AI 안전장치</div><div class="ux-fb">모든 AI 호출이 한 게이트웨이를 지남(전체 킬 스위치, 회사별 일시정지, 월 AI 비용 상한, 카드번호·TFN·BSB·비밀번호 마스킹, 호출 기록). 에이전트 자율 수준은 에이전트 설정·요금제 상한·회사 상한 중 가장 낮은 값 </div></div><div class="ux-f"><div class="ux-ft">건설 업무 전 과정</div><div class="ux-fb">입찰 문서 읽기와 위험 조항 표시, 하도급 견적 비교(평준화), 평면도 방 목록으로 물량 산출과 견적 초안, 표준 계약서(AS 4000 등) 조항 검토, 주별 대금 청구 기한 계산, 공정표 크리티컬 패스, 음성 현장 일지, 근태 지오펜스(300m), SWMS, 세금 신고(BAS·TPAR) 보조, 고객 포털 </div></div><div class="ux-f"><div class="ux-ft">기능 스위치</div><div class="ux-fb">257개 기능을 회사별·지점별로 켜고 끔. 끄면 데이터는 남기고 API는 <code>feature_disabled</code> </div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">플랫폼<span class="ux-tag">A, T</span></div><div><p class="ux-p">멀티테넌시(RLS), 지점·사용자·역할·API 키, 수정 불가 감사 로그, 기능 카탈로그와 토글, AI 게이트웨이, 근거를 인용하는 지식 어시스턴트(출처 없으면 "모른다"), 에이전트 런타임과 승인함, MCP 엔드포인트, 커스텀 객체, 모바일 오프라인 동기화(충돌은 사람이 병합), 법인 여러 개(ABN별 BAS), 샌드박스(고객 데이터 복사 안 함, 발송 안 함), 자연어 분석(SQL을 쓰지 않고 정해진 데이터셋 6개 중 고름), 문서 분류·추출, 에이전트 빌더, 기계 번역 9개 언어</p></div></div><div class="ux-row"><div class="ux-l">연락처·리드·영업<span class="ux-tag">B, C, G, S</span></div><div><p class="ux-p">중복 병합, ABN 체크섬, 리드 점수(설명 가능한 점수 모델), 라우팅, 넛처 시퀀스, 현장 방문 예약(이동 시간 반영), 파이프라인, 회사별 수주 확률 로지스틱 회귀(종결 20건 이후), 견적서(GST 10%) 온라인 서명, 통합 받은편지함, 통화 요약·코칭 점수, 회의록</p></div></div><div class="ux-row"><div class="ux-l">v1.1 추가</div><div><p class="ux-p">플러그인 훅 4개, 협상 에이전트(승인된 할인·분납 범위 안에서 4턴까지, 그 이상은 사람), 음성 접수(동의 먼저, 말로 한 전화번호·이메일 해석), 매출 예측</p></div></div><div class="ux-row"><div class="ux-l">성장<span class="ux-tag">D, E, F</span></div><div><p class="ux-p">페이스북·인스타그램·틱톡·링크드인 게시물 작성(현장 사진 → 네트워크별 문구), 릴스 편집 계획(ffmpeg 명령), 게시 전 검사(고객 사진 동의, 과장 문구, 면허 번호), 승인과 콘텐츠 캘린더, 댓글 → 리드, 광고 오디언스(해시 처리), 이메일·문자·우편 캠페인과 A/B 테스트, 여정, 랜딩 페이지와 SEO 점검, 구글 리뷰 답글 초안, 추천 코드, 이벤트 QR 체크인, 날씨 트리거, 리드 생성 에이전트(개발 승인 신호, B2B 탐색, 재활성화, 광고 예산 조정 제안 등)</p></div></div><div class="ux-row"><div class="ux-l">사전 시공<span class="ux-tag">H~L</span></div><div><div class="ux-chips"><span class="ux-c">입찰 등록·읽기·적합도</span><span class="ux-c">입찰 스카우트</span><span class="ux-c">하도급 입찰 패키지와 NDA</span><span class="ux-c">견적 평준화와 위험 표시</span><span class="ux-c">원가 DB·조립 단가</span><span class="ux-c">물량 산출</span><span class="ux-c">견적 생성·검토(마진 하한 미만은 매니저 승인)</span><span class="ux-c">good/better/best 옵션</span><span class="ux-c">제안서 작성과 요건 매트릭스</span><span class="ux-c">계약 조항 검토</span><span class="ux-c">대금 청구(주별 기한, 크리스마스 제외 기간)</span><span class="ux-c">변경 계약</span><span class="ux-c">유보금</span><span class="ux-c">보험 만료</span><span class="ux-c">EOT 통지 기한</span><span class="ux-c">자재 선택·허용 금액 초과 시 변경 계약</span><span class="ux-c">도면 개정 비교</span><span class="ux-c">인허가 조건</span></div></div></div><div class="ux-row"><div class="ux-l">시공·재무<span class="ux-tag">M~R</span></div><div><div class="ux-chips"><span class="ux-c">공정표와 지연 예측</span><span class="ux-c">음성 현장 일지(비로 인한 지연 자동 기록)</span><span class="ux-c">RFI 초안(프로젝트 문서 인용)</span><span class="ux-c">제출물 사양 대조</span><span class="ux-c">하자·검사</span><span class="ux-c">배차</span><span class="ux-c">지오펜스 근태</span><span class="ux-c">자격증 없는 작업자 투입 차단</span><span class="ux-c">장비 예약</span><span class="ux-c">SWMS(서명 2개 필수)</span><span class="ux-c">신고 대상 사고 표시</span><span class="ux-c">하도급 사전 심사·평가</span><span class="ux-c">발주서(A$20,000 초과 매니저 승인)</span><span class="ux-c">원가·WIP</span><span class="ux-c">세금계산서 인식</span><span class="ux-c">미수금 독촉(3·10·21일)</span><span class="ux-c">BAS·TPAR 보고</span><span class="ux-c">급여 CSV</span><span class="ux-c">고객 포털·주간 보고·인도 서류·NPS</span></div></div></div><div class="ux-row"><div class="ux-l">세그먼트·연동<span class="ux-tag">U~X</span></div><div><p class="ux-p">역할별 대시보드, 보고서 빌더, 멀티터치 기여 분석, 익명 벤치마크(5곳 이상일 때만), 수요 대비 인력 용량, 엔지니어링 수수료 제안·가동률·시간 청구·자격 CPD, 개발사 부지 검토·잔여 토지가 타당성·분양 로트·구매자 피드, Procore·Autodesk·Aconex·M365·Google·Bluebeam 연동, 서명된 웹훅</p></div></div><div class="ux-row"><div class="ux-l">에이전트 템플릿 26개(코드 기준)</div><div><p class="ux-p">기초 2, 프런트 도어 2(문자·웹챗, 협상), 리드 생성 12, 운영 10(견적, 입찰 평준화, 제안서, 현장 일지, RFI, 변경·청구, 컴플라이언스, 고객 보고, 공정 위험, 미수금)</p></div></div></div></div></div></div></section><section class="pg" id="2-5-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-5-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>12/08 기준:</strong> 호주·말레이시아 빌더용 건설 CRM 겸 공사 관리 시스템. 문의부터 인도까지 한 프로젝트 기록으로 묶고, AI 에이전트 16개를 하나씩 켜는 구조. Concept Design 표현: "The construction CRM that runs the whole job, with 16 AI agents the builder switches on one at a time and stays in charge of"</p><p class="ux-p ux-dot">문서 표지에 <strong>"Part of the Pulse CRM family · SCEI / Formee"</strong>, 수신인 "Zubair (Azeezur Rahaman), Director, SCEI and Formee"</p><p class="ux-p ux-dot">모듈 20개(핵심 13 + 확장 7: CRM, 커뮤니케이션, 조달, 하도급, 장비, 안전, 품질), 기능 209개, 에이전트 16개(기능 70개). 모든 기능·에이전트·에이전트 기능에 회사·프로젝트·사용자 3단계 스위치(총 295개)</p><p class="ux-p ux-dot">잠긴 안전장치 3개(로그인, 관리자 최소 1명, 감사 로그)는 끌 수 없음(12/06 대표 결정으로 문서에 기록). B5.1에서 끌 수는 있지만 기본 켜짐인 안전장치 4개 추가(AI 전 비밀 가리기, 월 AI 상한, 호주 마케팅 규칙, 광고 면허 번호)</p><div class="ux-row"><div class="ux-l">이전 빌드와 달라진 방향</div><div><p class="ux-p">입찰·견적·계약 중심 → <strong>공사 관리(Procore·Buildertrend류) + CRM</strong>.</p><p class="ux-p">원칙 "에이전트는 초안만, 회사 밖으로 나가는 것은 사람이 승인"</p></div></div><div class="ux-h ux-div">아래 12/05 내용은 11/28 빌드 설명</div><p class="ux-p ux-dot"><strong>호주 건설·엔지니어링 회사용 AI CRM 겸 운영 시스템의 백엔드 API.</strong> 문의 접수부터 입찰, 견적, 계약, 현장, 정산, 하자·AS까지 한 시스템으로 묶는 것을 목표로 함. 매뉴얼 표현: "AI-first CRM and operating system for Australian construction and engineering businesses"</p><div class="ux-row"><div class="ux-l">대상 세그먼트(프리셋 5개)</div><div><div class="ux-chips"><span class="ux-c">주거 빌더</span><span class="ux-c">전문 시공업체(trade)</span><span class="ux-c">상업 원도급사(commercial GC)</span><span class="ux-c">엔지니어링 컨설팅</span><span class="ux-c">개발사</span></div></div></div><p class="ux-p ux-dot">같은 코어를 설정 팩으로 다른 업종 4개(부동산, 교육, 헬스케어, 요양)에도 쓸 수 있게 만듦. 코드 주석에 부동산 팩 = "EstatePulse pack", 교육 = "EduPulse pack", 헬스케어·요양 = "CarePulse pack". README 첫 줄: "KinderPulse, EduPulse, CarePulse, EstatePulse와 같은 패밀리"</p><p class="ux-p ux-dot"><strong>화면(UI)이 전혀 없음.</strong> 매뉴얼이 굵게 "there is no user interface yet"라고 명시. 직원 화면과 모바일 앱은 이 API 위에 앞으로 만들어야 함. 외부 공개 페이지(견적 서명, 고객 포털 등)도 JSON 응답이고, 유일한 HTML은 마케팅 랜딩 페이지 문자열 생성기</p><p class="ux-p ux-dot">개발 단계 6개(Phase 0~5, 모듈 A~X 24개, 기능 257개)는 <strong>개발 단계</strong>이지 제품 모듈 묶음이 아님</p><details class="ux-gl"><summary>용어 설명</summary><dl><dt>RLS(Row-level security)</dt><dd>데이터베이스가 직접 "이 회사 데이터만 보이게" 막는 방식. 여러 고객사를 한 DB에 두는 SaaS의 격리 장치</dd><dt>Stand-in</dt><dd>외부 서비스(문자, 이메일, SNS, 결제, 회계 등)를 실제로 부르지 않고 흉내만 내는 대체 부품. 이 폴더의 모든 외부 연동이 stand-in</dd><dt>Compliance guardian</dt><dd>문자·이메일·전화를 보내기 전에 호주 스팸법(Spam Act) 동의, 전화 거부 등록부(DNCR), 통화 가능 시간, 과장 광고 문구, 면허 번호 표기를 검사하는 규칙 엔진</dd><dt>Security of Payment</dt><dd>호주 주별 건설 대금 지급법. 청구 후 지급 일정 기한을 법으로 정함</dd><dt>SWMS</dt><dd>고위험 작업 안전 작업 절차서(호주 WHS 법)</dd><dt>자율 수준 Suggest / Draft / Act</dt><dd>제안만 / 초안 작성 후 사람 승인 / 직접 실행</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">1차</div><div><div class="ux-chips"><span class="ux-c">호주 주거 빌더</span><span class="ux-c">전문 시공업체·하도급사</span><span class="ux-c">상업 원도급사</span><span class="ux-c">엔지니어링 컨설팅</span><span class="ux-c">부동산 개발사(매뉴얼 1장)</span></div></div></div><div class="ux-row"><div class="ux-l">사용자 역할 5개</div><div><div class="ux-chips"><span class="ux-c">owner</span><span class="ux-c">admin</span><span class="ux-c">manager</span><span class="ux-c">staff</span><span class="ux-c">readonly</span></div></div></div><div class="ux-row"><div class="ux-l">외부 사용자(공개 링크)</div><div><p class="ux-p">건축주(견적 서명, 고객 포털, 결제 링크), 하도급사(입찰 포털, 하도급 포털), 분양 구매자(공정 진행 피드)</p></div></div><div class="ux-row"><div class="ux-l">업종 팩</div><div><p class="ux-p">부동산 중개, 유학생 모집 교육기관, 클리닉, 요양 시설</p></div></div><p class="ux-p ux-dot">판매용 SaaS 전제(요금제 4단계, 멀티테넌트, Azure 배포 템플릿). 실제 고객사 이름 없음. 예시 회사 "Harbour Homes"는 가상</p><p class="ux-p ux-dot">작성자·주체 표기 없음(Formee, SCEI 이름도 없음). README가 "Concept Document", "System Architecture Document"를 근거로 들지만 그 문서는 폴더에 없음</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-feats"><div class="ux-f"><div class="ux-ft">문의 응답 자동화</div><div class="ux-fb">웹폼, 문자, WhatsApp, 이메일, 전화, 리드 마켓플레이스(hipages, ServiceSeeking, Oneflare, Houzz) 문의에 수십 초 안에 답하고, 현장 방문 시간 3개를 제시해 답장 번호로 예약. AI 음성 리셉션(통화 후 문자 확인) </div></div><div class="ux-f"><div class="ux-ft">모든 발신 전 법규 검사</div><div class="ux-fb">스팸법 동의, DNCR, 통화 가능 시간(평일 9~20시, 토 9~17시, 일요일·공휴일 금지), 문자 조용한 시간, 과장 문구("guaranteed", "cheapest", "100%" 등) 차단. 시간 때문에 막히면 버리지 않고 다음 허용 시간으로 미룸 </div></div><div class="ux-f"><div class="ux-ft">AI 안전장치</div><div class="ux-fb">모든 AI 호출이 한 게이트웨이를 지남(전체 킬 스위치, 회사별 일시정지, 월 AI 비용 상한, 카드번호·TFN·BSB·비밀번호 마스킹, 호출 기록). 에이전트 자율 수준은 에이전트 설정·요금제 상한·회사 상한 중 가장 낮은 값 </div></div><div class="ux-f"><div class="ux-ft">건설 업무 전 과정</div><div class="ux-fb">입찰 문서 읽기와 위험 조항 표시, 하도급 견적 비교(평준화), 평면도 방 목록으로 물량 산출과 견적 초안, 표준 계약서(AS 4000 등) 조항 검토, 주별 대금 청구 기한 계산, 공정표 크리티컬 패스, 음성 현장 일지, 근태 지오펜스(300m), SWMS, 세금 신고(BAS·TPAR) 보조, 고객 포털 </div></div><div class="ux-f"><div class="ux-ft">기능 스위치</div><div class="ux-fb">257개 기능을 회사별·지점별로 켜고 끔. 끄면 데이터는 남기고 API는 <code>feature_disabled</code> </div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">플랫폼<span class="ux-tag">A, T</span></div><div><p class="ux-p">멀티테넌시(RLS), 지점·사용자·역할·API 키, 수정 불가 감사 로그, 기능 카탈로그와 토글, AI 게이트웨이, 근거를 인용하는 지식 어시스턴트(출처 없으면 "모른다"), 에이전트 런타임과 승인함, MCP 엔드포인트, 커스텀 객체, 모바일 오프라인 동기화(충돌은 사람이 병합), 법인 여러 개(ABN별 BAS), 샌드박스(고객 데이터 복사 안 함, 발송 안 함), 자연어 분석(SQL을 쓰지 않고 정해진 데이터셋 6개 중 고름), 문서 분류·추출, 에이전트 빌더, 기계 번역 9개 언어</p></div></div><div class="ux-row"><div class="ux-l">연락처·리드·영업<span class="ux-tag">B, C, G, S</span></div><div><p class="ux-p">중복 병합, ABN 체크섬, 리드 점수(설명 가능한 점수 모델), 라우팅, 넛처 시퀀스, 현장 방문 예약(이동 시간 반영), 파이프라인, 회사별 수주 확률 로지스틱 회귀(종결 20건 이후), 견적서(GST 10%) 온라인 서명, 통합 받은편지함, 통화 요약·코칭 점수, 회의록</p></div></div><div class="ux-row"><div class="ux-l">v1.1 추가</div><div><p class="ux-p">플러그인 훅 4개, 협상 에이전트(승인된 할인·분납 범위 안에서 4턴까지, 그 이상은 사람), 음성 접수(동의 먼저, 말로 한 전화번호·이메일 해석), 매출 예측</p></div></div><div class="ux-row"><div class="ux-l">성장<span class="ux-tag">D, E, F</span></div><div><p class="ux-p">페이스북·인스타그램·틱톡·링크드인 게시물 작성(현장 사진 → 네트워크별 문구), 릴스 편집 계획(ffmpeg 명령), 게시 전 검사(고객 사진 동의, 과장 문구, 면허 번호), 승인과 콘텐츠 캘린더, 댓글 → 리드, 광고 오디언스(해시 처리), 이메일·문자·우편 캠페인과 A/B 테스트, 여정, 랜딩 페이지와 SEO 점검, 구글 리뷰 답글 초안, 추천 코드, 이벤트 QR 체크인, 날씨 트리거, 리드 생성 에이전트(개발 승인 신호, B2B 탐색, 재활성화, 광고 예산 조정 제안 등)</p></div></div><div class="ux-row"><div class="ux-l">사전 시공<span class="ux-tag">H~L</span></div><div><p class="ux-p">입찰 등록·읽기·적합도, 입찰 스카우트, 하도급 입찰 패키지와 NDA, 견적 평준화와 위험 표시, 원가 DB·조립 단가, 물량 산출, 견적 생성·검토(마진 하한 미만은 매니저 승인), good/better/best 옵션, 제안서 작성과 요건 매트릭스, 계약 조항 검토, 대금 청구(주별 기한, 크리스마스 제외 기간), 변경 계약, 유보금, 보험 만료, EOT 통지 기한, 자재 선택·허용 금액 초과 시 변경 계약, 도면 개정 비교, 인허가 조건</p></div></div><div class="ux-row"><div class="ux-l">시공·재무<span class="ux-tag">M~R</span></div><div><p class="ux-p">공정표와 지연 예측, 음성 현장 일지(비로 인한 지연 자동 기록), RFI 초안(프로젝트 문서 인용), 제출물 사양 대조, 하자·검사, 배차, 지오펜스 근태, 자격증 없는 작업자 투입 차단, 장비 예약, SWMS(서명 2개 필수), 신고 대상 사고 표시, 하도급 사전 심사·평가, 발주서(A$20,000 초과 매니저 승인), 원가·WIP, 세금계산서 인식, 미수금 독촉(3·10·21일), BAS·TPAR 보고, 급여 CSV, 고객 포털·주간 보고·인도 서류·NPS</p></div></div><div class="ux-row"><div class="ux-l">세그먼트·연동<span class="ux-tag">U~X</span></div><div><p class="ux-p">역할별 대시보드, 보고서 빌더, 멀티터치 기여 분석, 익명 벤치마크(5곳 이상일 때만), 수요 대비 인력 용량, 엔지니어링 수수료 제안·가동률·시간 청구·자격 CPD, 개발사 부지 검토·잔여 토지가 타당성·분양 로트·구매자 피드, Procore·Autodesk·Aconex·M365·Google·Bluebeam 연동, 서명된 웹훅</p></div></div><div class="ux-row"><div class="ux-l">에이전트 템플릿 26개(코드 기준)</div><div><p class="ux-p">기초 2, 프런트 도어 2(문자·웹챗, 협상), 리드 생성 12, 운영 10(견적, 입찰 평준화, 제안서, 현장 일지, RFI, 변경·청구, 컴플라이언스, 고객 보고, 공정 위험, 미수금)</p></div></div></div></div></div></div></section><section class="pg" id="2-5-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (두 벌: 12/06 Pricing Benchmark 회사당 A$299 / 749 / 1,690, 11/28 사용자당 A$79 / 149 / 249. 최신 12/06 사용)
 </li><li>
@@ -2605,87 +2605,7 @@ Best Practice·MedicalDirector 파트너 협의 진행 여부, 디자인 파트�
 </li><li>
 가격 검색: 문서 4개 텍스트 + 코드 전체를 <code>price|pricing|$숫자|AUD|USD|US$|A$|per month|subscription|plan|tier|billing|stripe|seat|licen|fee|cost</code> 로 검색, 결과 하나씩 확인
 </li></ul>
-</details></section></div><h3 id="2-9-course-design-course-guide">2-9. Course Design (Course guide)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/04</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>course-design</code></span><span class="ch st st-other">단일 HTML React 프로토타입</span><span class="ch sc sc-code" title="단일 HTML React 프로토타입(브라우저에서 바로 열림)">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">새 과정을 사업 제안서부터 인가 매핑, 과목, 수업 자료까지 AI 초안 + 사람 검토로 만드는 4단계 커리큘럼 설계 도구</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>호주/NZ 고등교육(일부 VET) 기관의 과정 개발 책임자, 학술 교원, 학사위원회, 품질/인가 담당</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>단일 HTML React 프로토타입. 백엔드·저장·연동 없음, AI 3곳만 Claude 아티팩트 안에서 실제 호출, 나머지 스캔·벤치마크·내보내기·승인은 목업</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브가 "승인 게이트, 실시간 구인 데이터, 인가 패키지, Word 내보내기"를 기능처럼 말하지만 원본은 AI 호출 3곳(Claude 런타임 전용)을 빼면 전부 하드코딩 목업이고, 그중 인가 패키지와 Unit Outlines는 최신본에서 아예 빠져 있음.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 2장</span><span class="gl-src">출처: Course guide/Formee_Education_Course_Design_V3_17.html을 브라우저에서 열어 찍은 화면 (폴더에 캡처 없음, 샘플 데이터)</span></div><div class="gl-row"><a class="gl-i" href="img/2-9/1.jpg" target="_blank"><img src="img/2-9/1.jpg" alt="Dashboard (첫 화면)" loading="lazy"><span>Dashboard (첫 화면)</span></a><a class="gl-i" href="img/2-9/2.jpg" target="_blank"><img src="img/2-9/2.jpg" alt="Course library (전체 강좌 목록)" loading="lazy"><span>Course library (전체 강좌 목록)</span></a></div></div></div><div class="pgnav"><a href="#2-9-understand">제품 이해</a><a href="#2-9-price">가격</a><a href="#2-9-facts">사실 확인</a><a href="#2-9-site">사이트 반영</a><a href="#2-9-decide">결정 필요</a><a href="#2-9-files">읽은 파일</a></div><section class="pg" id="2-9-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>고등교육/직업교육 기관이 새 과정(course)을 기획부터 인가(accreditation) 제출 직전까지 만드는 AI 보조 커리큘럼 설계 도구</strong>의 클릭형 프로토타입. 앱 이름은 사이드바 기준 "Formee Education", AI 이름은 "Ask Formee".
-</li><li>
-흐름: Course Setup(과정 정보, 입학 요건) → Phase 1 Business Proposal → (Phase Bridge: 벤치마크 기관 3~5곳 선택) → Phase 2 Course Builder → Phase 3 Unit Builder → Phase 4 Teaching &amp; Delivery. 하단 고정 바에서 "Save &amp; Next"로 23개 섹션을 순서대로 이동.
-</li><li>
-대시보드 문구: "Four phases, gated by approval", "Start from a business case. Formee handles the rest."
-</li><li>
-데모 과정: SCEI-HE의 Master of Occupational Therapy(AQF Level 9, OT)가 거의 모든 화면의 샘플 데이터. 그 외 목록에 Social Work, Nursing, Early Childhood, Counselling, Accounting, IT, Pacific Maritime Institute(NZQA) 등 9개 과정이 정적 데이터로 있음.
-</li><li>
-용어 풀이
-<ul><li>
-AQF: 호주 학위 수준 체계(Level 5 Diploma ~ Level 9 Masters). CLO/ULO: 과정/과목 학습성과. GA: 졸업생 역량(Graduate Attributes).
-</li><li>
-TEQSA HESF 2021: 호주 고등교육 규제기관과 기준. NZQA: 뉴질랜드 자격청. OTC/AASW/AHPRA/AITSL: 작업치료, 사회복지, 보건인력, 교사 전문 인가 기관.
-</li><li>
-CRICOS: 유학생 과정 등록. HEIMS basis codes: 정부 보고용 입학 근거 코드. ASCED: 호주 학문 분야 분류.
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-구매자: 호주(일부 NZ) 사립 고등교육기관/대학의 학사 책임자, 신규 과정 개발 부서, 품질/인가 담당.
-</li><li>
-사용자(화면 기준): Course Director(로그인 사용자 "Dr Elena Patel, Course Director"), 학술 교원(과목 설계), 검토자 역할 5종(Director, Academic Board, Industry Advisor, External Reviewer, TEQSA Reviewer: 제안서 댓글 역할).
-</li><li>
-결재 흐름(제안서 상단 approval rail): AI Draft → Director Review → Academic Board → Submit to TEQSA.
-</li><li>
-사실상 첫 고객 상정: SCEI-HE(교육기관명이 샘플 데이터 전반에 하드코딩). 구버전 잔재 코드에 <code>admin@acaihe.com</code>도 남아 있음.
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-4단계 + 브리지 구조로 "사업 타당성 → 과정 구조 → 과목 → 수업 자료"를 한 흐름으로 연결.
-</li><li>
-모든 AI 생성이 Course Information(과정명, AQF 레벨, 전달 방식, 분야, 학비)을 문맥으로 읽는다는 설계("Every AI generation across all four phases reads this form for context").
-</li><li>
-벤치마크 기관 선택이 Phase 2 진입 필수 조건(최소 3곳, 화면 문구). 기관 세트를 바꾸면 관련 섹션에 "outdated !" 표시가 붙고 재생성 요구.
-</li><li>
-인가 매핑을 프레임워크별 매트릭스(표준 × 과목)로 여러 개 동시에 관리 + Cross-framework summary.
-</li><li>
-제안서 문서에 문장 단위 앵커 댓글 + 선택 구간 AI 재작성 + AI 제안 추가문 Accept/Edit/Discard.
-</li><li>
-사람 검토 상태 표시: CLO/평가 "Approved/Draft" 토글, "Applied to document. Marked as needs review." 토스트.
-</li></ul>
-</div></div><details class="pc pcd"><summary><span class="pc-t">주요 기능</span><span class="pc-p">Course Setup…</span></summary><div class="pc-b">
-<ul><li>
-Course Setup
-<ul><li>
-Course Information: 과정명, AQF 레벨(Certificate IV~Masters by Research), CRICOS 코드, 기간(주), 전달 방식, 국내/유학생 학비, 비수업료, 총비용 자동계산, ASCED 분야(대/세부), Work Component 시간 자동계산. "Autofill with AI" 버튼.
-</li><li>
-Course Admission: 국내/유학생 탭, HEIMS 입학 근거 7종, 최소 학력, ATAR/가산점(지역, EAS), IELTS/PTE/TOEFL/Cambridge 기준, 선수과목, 제출서류, 비자(Subclass 500/590), OSHC, GTE 진술서, 재정 증빙.
-</li></ul>
-</li><li>
-Phase 1 Business Proposal
-<ul><li>
-Industry Scan: 공석 수, 중위 연봉, 취업률, 2028 수요 KPI, 수요 동인 3개, 5년 성장 차트, 구인공고 표(SEEK/LinkedIn/Indeed 표기), "84개 스킬 용어 → 8개 역량 그룹으로 군집, Phase 2 GA로 전달".
-</li><li>
-Environmental Scan: 경쟁 기관 4곳 비교표(기간, 연 학비, 정원, 방식, 차별점), 시장 공백, 차별화 전략 3개.
-</li><li>
-Consultation Log: 이해관계자 협의 기록 표(날짜, 기관, 담당자, 유형, 방식, 결과, 증빙 파일). 입력 3가지: 표에 직접, CSV 가져오기(템플릿 다운로드), <strong>메모 붙여넣기 → AI가 행으로 추출</strong>. 행별 "AI Summarise"로 제안서용 공식 문단 작성.
-</li><li>
-Business Proposal: 편집 가능 문서(5개 장), 목차, 문장 하이라이트 댓글, 댓글별 "AI update/Resolve/Decline", 버전, Export .docx, approval rail.
-</li></ul>
-</li><li>
-Phase Bridge: Select Education Provider(검색 → 선택 3~5곳, 수동 추가). 이후 모든 Phase 2 AI 제안의 문맥으로 사용.
-</li><li>
-Phase 2 Course Builder
-<ul><li>
-Course Overview(목적, 입학요건, 대상 학습자, AQF 디스크립터 정렬표), CLO(Bloom 분포, AQF L9 임계 체크), Graduate Attributes 8개(근거 출처, OT Board 표준 매핑), Unit Configuration 16개 과목(코어/선택, 선수/동시수강 2단계 입력).
-</li><li>
-Accreditation Mapping: 프레임워크 라이브러리 6종(TEQSA HESF 2021, AASW ASWEAS 2024, OTC 2018, AHPRA 등록기준, AITSL, NZQA Programme Approval). 템플릿 업로드 또는 선택 → 매트릭스, 셀에 증거 코드 입력, 진행률, 복제/이름변경/내보내기, Cross-framework 커버리지 요약.
-</li><li>
-Benchmarking Report: 과목 수, 학점, CLO 수, GA 정렬, 평가 유형, 실습 시간, 전달 방식, 연 학비를 선택 기관과 비교 + 항목별 분석 문구.
-</li></ul>
-</li><li>
-Phase 3 Unit Builder: Unit Overviews, ULO(Bloom 동사, CLO 참조 수), Unit Content(주제 체크리스트), Weekly Teaching Schedule(12주, 2단계 입력, PDF 다운로드 버튼), Assessments(과목당 3~4개, 가중치 합 100% 검증, ULO/CLO 매핑, Approved/Draft).
-</li><li>
-Phase 4 Teaching &amp; Delivery: Assessment Tasks &amp; Rubrics(HD~F 5단계 기준표, Phase 3에서 확정 안 된 과제는 잠김), Marker Guide(모범 HD 답안, 흔한 오류, 모더레이션 절차), Study Guide(주차별 읽기, 자가점검 질문, 핵심 용어), Lecture Decks(주차별 슬라이드 개요 → .pptx 생성, Canva 편집 안내).
-</li><li>
-전역: 플로팅 "Ask Formee" 패널(섹션별 빠른 실행 칩 3~4개 + 자유 프롬프트, Apply/Regenerate/Copy), 상단 검색, Export 버튼, 토스트.
-</li></ul>
-</div></details></div></section><section class="pg" id="2-9-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-9-course-design-course-guide">2-9. Course Design (Course guide)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/04</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>course-design</code></span><span class="ch st st-other">단일 HTML React 프로토타입</span><span class="ch sc sc-code" title="단일 HTML React 프로토타입(브라우저에서 바로 열림)">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">새 과정을 사업 제안서부터 인가 매핑, 과목, 수업 자료까지 AI 초안 + 사람 검토로 만드는 4단계 커리큘럼 설계 도구</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>호주/NZ 고등교육(일부 VET) 기관의 과정 개발 책임자, 학술 교원, 학사위원회, 품질/인가 담당</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>단일 HTML React 프로토타입. 백엔드·저장·연동 없음, AI 3곳만 Claude 아티팩트 안에서 실제 호출, 나머지 스캔·벤치마크·내보내기·승인은 목업</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브가 "승인 게이트, 실시간 구인 데이터, 인가 패키지, Word 내보내기"를 기능처럼 말하지만 원본은 AI 호출 3곳(Claude 런타임 전용)을 빼면 전부 하드코딩 목업이고, 그중 인가 패키지와 Unit Outlines는 최신본에서 아예 빠져 있음.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 2장</span><span class="gl-src">출처: Course guide/Formee_Education_Course_Design_V3_17.html을 브라우저에서 열어 찍은 화면 (폴더에 캡처 없음, 샘플 데이터)</span></div><div class="gl-row"><a class="gl-i" href="img/2-9/1.jpg" target="_blank"><img src="img/2-9/1.jpg" alt="Dashboard (첫 화면)" loading="lazy"><span>Dashboard (첫 화면)</span></a><a class="gl-i" href="img/2-9/2.jpg" target="_blank"><img src="img/2-9/2.jpg" alt="Course library (전체 강좌 목록)" loading="lazy"><span>Course library (전체 강좌 목록)</span></a></div></div></div><div class="pgnav"><a href="#2-9-understand">제품 이해</a><a href="#2-9-price">가격</a><a href="#2-9-facts">사실 확인</a><a href="#2-9-site">사이트 반영</a><a href="#2-9-decide">결정 필요</a><a href="#2-9-files">읽은 파일</a></div><section class="pg" id="2-9-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>고등교육/직업교육 기관이 새 과정(course)을 기획부터 인가(accreditation) 제출 직전까지 만드는 AI 보조 커리큘럼 설계 도구</strong>의 클릭형 프로토타입. 앱 이름은 사이드바 기준 "Formee Education", AI 이름은 "Ask Formee".</p><div class="ux-rows"><div class="ux-row"><div class="ux-l">흐름</div><div><p class="ux-p">Course Setup(과정 정보, 입학 요건) → Phase 1 Business Proposal → (Phase Bridge: 벤치마크 기관 3~5곳 선택) → Phase 2 Course Builder → Phase 3 Unit Builder → Phase 4 Teaching &amp; Delivery.</p><p class="ux-p">하단 고정 바에서 "Save &amp; Next"로 23개 섹션을 순서대로 이동.</p></div></div><div class="ux-row"><div class="ux-l">대시보드 문구</div><div><p class="ux-p">"Four phases, gated by approval", "Start from a business case. Formee handles the rest."</p></div></div><div class="ux-row"><div class="ux-l">데모 과정</div><div><p class="ux-p">SCEI-HE의 Master of Occupational Therapy(AQF Level 9, OT)가 거의 모든 화면의 샘플 데이터.</p><p class="ux-p">그 외 목록에 Social Work, Nursing, Early Childhood, Counselling, Accounting, IT, Pacific Maritime Institute(NZQA) 등 9개 과정이 정적 데이터로 있음.</p></div></div><div class="ux-sub"><div class="ux-l">용어 풀이</div><div class="ux-tiles n3"><div class="ux-t"><b>AQF</b><span>호주 학위 수준 체계(Level 5 Diploma ~ Level 9 Masters). CLO/ULO: 과정/과목 학습성과. GA: 졸업생 역량(Graduate Attributes).</span></div><div class="ux-t"><b>TEQSA HESF 2021</b><span>호주 고등교육 규제기관과 기준. NZQA: 뉴질랜드 자격청. OTC/AASW/AHPRA/AITSL: 작업치료, 사회복지, 보건인력, 교사 전문 인가 기관.</span></div><div class="ux-t"><b>CRICOS</b><span>유학생 과정 등록. HEIMS basis codes: 정부 보고용 입학 근거 코드. ASCED: 호주 학문 분야 분류.</span></div></div></div></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">호주(일부 NZ) 사립 고등교육기관/대학의 학사 책임자, 신규 과정 개발 부서, 품질/인가 담당.</p></div></div><div class="ux-row"><div class="ux-l">사용자(화면 기준)</div><div><p class="ux-p">Course Director(로그인 사용자 "Dr Elena Patel, Course Director"), 학술 교원(과목 설계), 검토자 역할 5종(Director, Academic Board, Industry Advisor, External Reviewer, TEQSA Reviewer: 제안서 댓글 역할).</p></div></div><div class="ux-row"><div class="ux-l">결재 흐름(제안서 상단 approval rail)</div><div><p class="ux-p">AI Draft → Director Review → Academic Board → Submit to TEQSA.</p></div></div><div class="ux-row"><div class="ux-l">사실상 첫 고객 상정</div><div><p class="ux-p">SCEI-HE(교육기관명이 샘플 데이터 전반에 하드코딩).</p><p class="ux-p">구버전 잔재 코드에 <code>admin@acaihe.com</code>도 남아 있음.</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><p class="ux-p ux-dot">4단계 + 브리지 구조로 "사업 타당성 → 과정 구조 → 과목 → 수업 자료"를 한 흐름으로 연결.</p><p class="ux-p ux-dot">모든 AI 생성이 Course Information(과정명, AQF 레벨, 전달 방식, 분야, 학비)을 문맥으로 읽는다는 설계("Every AI generation across all four phases reads this form for context").</p><p class="ux-p ux-dot">벤치마크 기관 선택이 Phase 2 진입 필수 조건(최소 3곳, 화면 문구). 기관 세트를 바꾸면 관련 섹션에 "outdated !" 표시가 붙고 재생성 요구.</p><p class="ux-p ux-dot">인가 매핑을 프레임워크별 매트릭스(표준 × 과목)로 여러 개 동시에 관리 + Cross-framework summary.</p><p class="ux-p ux-dot">제안서 문서에 문장 단위 앵커 댓글 + 선택 구간 AI 재작성 + AI 제안 추가문 Accept/Edit/Discard.</p><div class="ux-row"><div class="ux-l">사람 검토 상태 표시</div><div><p class="ux-p">CLO/평가 "Approved/Draft" 토글, "Applied to document. Marked as needs review." 토스트.</p></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-sub"><div class="ux-l">Course Setup</div><div class="ux-tiles n2"><div class="ux-t"><b>Course Information</b><span>과정명, AQF 레벨(Certificate IV~Masters by Research), CRICOS 코드, 기간(주), 전달 방식, 국내/유학생 학비, 비수업료, 총비용 자동계산, ASCED 분야(대/세부), Work Component 시간 자동계산. "Autofill with AI" 버튼.</span></div><div class="ux-t"><b>Course Admission</b><span>국내/유학생 탭, HEIMS 입학 근거 7종, 최소 학력, ATAR/가산점(지역, EAS), IELTS/PTE/TOEFL/Cambridge 기준, 선수과목, 제출서류, 비자(Subclass 500/590), OSHC, GTE 진술서, 재정 증빙.</span></div></div></div><div class="ux-sub"><div class="ux-l">Phase 1 Business Proposal</div><div class="ux-tiles n3"><div class="ux-t"><b>Industry Scan</b><span>공석 수, 중위 연봉, 취업률, 2028 수요 KPI, 수요 동인 3개, 5년 성장 차트, 구인공고 표(SEEK/LinkedIn/Indeed 표기), "84개 스킬 용어 → 8개 역량 그룹으로 군집, Phase 2 GA로 전달".</span></div><div class="ux-t"><b>Environmental Scan</b><span>경쟁 기관 4곳 비교표(기간, 연 학비, 정원, 방식, 차별점), 시장 공백, 차별화 전략 3개.</span></div><div class="ux-t"><b>Consultation Log</b><span>이해관계자 협의 기록 표(날짜, 기관, 담당자, 유형, 방식, 결과, 증빙 파일). 입력 3가지: 표에 직접, CSV 가져오기(템플릿 다운로드), <strong>메모 붙여넣기 → AI가 행으로 추출</strong>. 행별 "AI Summarise"로 제안서용 공식 문단 작성.</span></div><div class="ux-t"><b>Business Proposal</b><span>편집 가능 문서(5개 장), 목차, 문장 하이라이트 댓글, 댓글별 "AI update/Resolve/Decline", 버전, Export .docx, approval rail.</span></div></div></div><div class="ux-row"><div class="ux-l">Phase Bridge</div><div><p class="ux-p">Select Education Provider(검색 → 선택 3~5곳, 수동 추가).</p><p class="ux-p">이후 모든 Phase 2 AI 제안의 문맥으로 사용.</p></div></div><div class="ux-sub"><div class="ux-l">Phase 2 Course Builder</div><div class="ux-tiles n3"><div class="ux-t"><span>Course Overview(목적, 입학요건, 대상 학습자, AQF 디스크립터 정렬표), CLO(Bloom 분포, AQF L9 임계 체크), Graduate Attributes 8개(근거 출처, OT Board 표준 매핑), Unit Configuration 16개 과목(코어/선택, 선수/동시수강 2단계 입력).</span></div><div class="ux-t"><b>Accreditation Mapping</b><span>프레임워크 라이브러리 6종(TEQSA HESF 2021, AASW ASWEAS 2024, OTC 2018, AHPRA 등록기준, AITSL, NZQA Programme Approval). 템플릿 업로드 또는 선택 → 매트릭스, 셀에 증거 코드 입력, 진행률, 복제/이름변경/내보내기, Cross-framework 커버리지 요약.</span></div><div class="ux-t"><b>Benchmarking Report</b><span>과목 수, 학점, CLO 수, GA 정렬, 평가 유형, 실습 시간, 전달 방식, 연 학비를 선택 기관과 비교 + 항목별 분석 문구.</span></div></div></div><div class="ux-row"><div class="ux-l">Phase 3 Unit Builder</div><div><p class="ux-p">Unit Overviews, ULO(Bloom 동사, CLO 참조 수), Unit Content(주제 체크리스트), Weekly Teaching Schedule(12주, 2단계 입력, PDF 다운로드 버튼), Assessments(과목당 3~4개, 가중치 합 100% 검증, ULO/CLO 매핑, Approved/Draft).</p></div></div><div class="ux-row"><div class="ux-l">Phase 4 Teaching &amp; Delivery</div><div><p class="ux-p">Assessment Tasks &amp; Rubrics(HD~F 5단계 기준표, Phase 3에서 확정 안 된 과제는 잠김), Marker Guide(모범 HD 답안, 흔한 오류, 모더레이션 절차), Study Guide(주차별 읽기, 자가점검 질문, 핵심 용어), Lecture Decks(주차별 슬라이드 개요 → .pptx 생성, Canva 편집 안내).</p></div></div><div class="ux-row"><div class="ux-l">전역</div><div><p class="ux-p">플로팅 "Ask Formee" 패널(섹션별 빠른 실행 칩 3~4개 + 자유 프롬프트, Apply/Regenerate/Copy), 상단 검색, Export 버튼, 토스트.</p></div></div></div></div></div></section><section class="pg" id="2-9-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (대학 학비 샘플만)
 </li><li>
@@ -2925,72 +2845,7 @@ JSX 전체에서 화면 문구와 데이터 상수(PHASES_TEMPLATE, COURSES, FRA
 </li><li>
 없는 것: 기획서/PRD/요구사항 문서 없음. 버전 이력(V3_17 이전 버전) 없음. 백엔드 코드 없음.
 </li></ul>
-</details></section></div><h3 id="2-10-crew-os-crewos-build">2-10. Crew OS (CrewOS Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/04</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">HR · <code>crew-os</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-mock" title="제안서 UI 목업 25개, 코드에는 화면 없음(읽기 전용 JSON, CLI)">화면: 목업만</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">회사를 말로 설명하면 AI 역할 팀(CEO agent, 회계, HR, 리셉션 등)을 설계·훈련해 반복 백오피스 업무를 맡기고 예외만 사람에게 올리는 플랫폼</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>어린이집, 요양원, 리테일, 클리닉, 칼리지 등 반복 업무가 많은 중소 조직의 사업주</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 58, 개수 정확. AI 모델·연동·UI 전부 없음 또는 mock, 평가 점수는 placeholder 위 결과)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브가 "AI 팀이 일상 업무를 대신 처리한다"는 완성 제품처럼 소개하고 가격까지 달았지만, 실제로는 AI 모델 호출 0, 연동 0, UI 0인 뼈대이고 평가 점수와 90% 자율률은 가짜 모델 위의 순환 검증 결과임. 여기에 같은 카테고리의 "CrewOS" 상표 충돌까지 있어, 공개 이름과 숫자를 그대로 쓰면 과장 광고와 이름 분쟁 두 가지 위험이 겹침.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: CrewOS_Proposal.pdf 14장 Core Interface Mockups (제안서 목업, 코드에는 화면 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-10/1.jpg" target="_blank"><img src="img/2-10/1.jpg" alt="Create Agent wizard (14.1)" loading="lazy"><span>Create Agent wizard (14.1)</span></a><a class="gl-i" href="img/2-10/2.jpg" target="_blank"><img src="img/2-10/2.jpg" alt="Role assignment, org chart (14.2)" loading="lazy"><span>Role assignment, org chart (14.2)</span></a><a class="gl-i" href="img/2-10/3.jpg" target="_blank"><img src="img/2-10/3.jpg" alt="Industry configuration (14.3)" loading="lazy"><span>Industry configuration (14.3)</span></a><a class="gl-i" href="img/2-10/4.jpg" target="_blank"><img src="img/2-10/4.jpg" alt="Agent training (14.4)" loading="lazy"><span>Agent training (14.4)</span></a><a class="gl-i" href="img/2-10/5.jpg" target="_blank"><img src="img/2-10/5.jpg" alt="Workforce operations dashboard (14.5)" loading="lazy"><span>Workforce operations dashboard (14.5)</span></a></div></div></div><div class="pgnav"><a href="#2-10-understand">제품 이해</a><a href="#2-10-price">가격</a><a href="#2-10-facts">사실 확인</a><a href="#2-10-site">사이트 반영</a><a href="#2-10-decide">결정 필요</a><a href="#2-10-files">읽은 파일</a></div><section class="pg" id="2-10-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>AI 직원 팀(AI workforce)을 만들어 주는 플랫폼.</strong> 사업주가 회사를 평범한 말로 설명하면(open prompt), CrewOS가 업종을 알아내고, 조직도를 만들고, AI 에이전트 역할(CEO agent, CFO, Accountant, HR Manager, People &amp; Culture, IT Manager / Programmer, Operations Manager, Admin Manager, Receptionist, Lecturer, Dentist clinical assistant 등)을 만들고, 회사 SOP로 훈련시킨 뒤, 매일 반복 업무를 자동으로 돌리게 함. 사람에게는 예외(exceptions)만 올라옴.
-</li><li>
-각 에이전트 = 역할 카드(직함, 목적, 보고 라인, 근무 시간, KPI) + 책임(트리거, 입력, 출력, 완료 정의, 에스컬레이션 규칙) + 지식(SOP, 승인된 공개 자료) + 도구 권한(읽기/쓰기) + 모델 프로필 + 자율 수준 + 메모리.
-</li><li>
-자율 수준 3단계: Suggest only(초안만, 사람이 승인) → Act and report(실행 후 보고) → Full auto(저위험 루틴만). 처음엔 전부 Suggest only, 평가와 샌드박스를 통과해야 한 단계씩 승급.
-</li><li>
-기술 방향: 상용 AI API(OpenAI, Anthropic, Google) 안 쓰고, 오픈웨이트 모델(Qwen, DeepSeek, GLM, gpt-oss, Gemma)을 자체 서버의 <strong>Colibri 게이트웨이</strong>로 돌림 = "no paid tokens". 제안서 스스로 "토큰 요금이 없을 뿐 GPU, 서버, 운영비는 든다"고 정직하게 적음.
-</li><li>
-위치: 제안서 표현으로 "BlueGen AI 다음 AI 프로젝트". BlueGen과 같은 Colibri 스택, 같은 프로젝트 구조를 따름. BlueGen 첫 릴리스 이후 착수 예정(Phase 0).
-</li><li>
-용어 설명
-<ul><li>
-Colibri: GitHub의 오픈소스 추론 엔진(github.com/JustVugg/colibri, Apache 2.0)으로 추정. 큰 MoE 모델을 자체 하드웨어에서 돌리고 OpenAI 호환 API를 제공. 제안서도 "이게 팀이 고른 Colibri라고 가정함, 확인 바람"이라고 적음.
-</li><li>
-LiteLLM: 여러 모델 앞에 두는 라우터. 에이전트별 예산, 모델 선택, 장애 시 다른 인스턴스로 전환.
-</li><li>
-CrewAI / LangGraph: 여러 에이전트를 협업시키는 오픈소스 프레임워크(MIT). 제안서 권장, <strong>코드에는 미적용</strong>.
-</li><li>
-RACI: 누가 실행, 책임, 협의, 통보하는지 정리한 책임 매트릭스.
-</li><li>
-Exceptions queue: 에이전트가 혼자 처리하면 안 되는 건(금액 초과, 안전 사고, 불확실, 화난 고객)이 쌓이는 사람용 승인함.
-</li><li>
-Kill switch: 에이전트 하나, 책임 하나, 또는 전체 팀을 일시정지.
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-반복 백오피스 업무(로스터, 문의, 인보이스, 보고, 후속 연락)가 많은 중소 조직: 어린이집, 요양원, 병원/의원, 리테일, 칼리지 등 (제안서 2장)
-</li><li>
-구매자/사용자: 사업주(owner), 승인자(approver), 운영자(operator), 조회자(viewer). 코드 admin/users.py의 4개 권한 그대로.
-</li><li>
-파일럿 후보: 어린이집, 요양원, 리테일 (제안서가 "BlueGen AI를 통해 이미 업종 지식이 있다"고 근거를 댐). 샘플 회사는 전부 가상(Sunny Days Early Learning, Harbourview Aged Care, FreshMart Tarneit 등).
-</li><li>
-외부 판매용인지 사내용인지: 제안서는 "client", "workspaces renewing month on month", "billing"을 말하므로 <strong>외부 판매 SaaS 전제</strong>. 단 문서 자체는 내부 제안서.
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-설명 한 번으로 조직도까지: 10단계 파이프라인(프롬프트 → 업종 감지 → 조직 설계 → 역할 생성 → 책임 매핑(RACI, 빈칸·중복 표시) → 도구 권한 → 훈련 → 샌드박스 → 단계적 배포 → 모니터링)
-</li><li>
-사람이 끝까지 쥐는 구조: Suggest only에서 시작, 한 단계씩 승급, Full auto는 저위험만, "항상 사람" 카테고리(안전 사고, 임상·법률 판단, 채용·해고, 한도 초과 결제, 회사를 공개적으로 약속하는 일)는 설정과 무관하게 사람에게
-</li><li>
-업종 템플릿 20개 + 역할 라이브러리 22개 + 업종 간 공통 패턴 6개(비율 로스터링, 자격증 만료 추적, 예약 리마인더·대기자 채우기, 3-way 인보이스 매칭, 리드 육성, 사고 보고)
-</li><li>
-윤리적 공개 학습: 승인된 출처만, robots.txt 존중, 로그인/유료벽 자료 제외, 개인정보 수집 금지, 출처 로그, 검토 대기열
-</li><li>
-상용 모델 API 차단: 코드가 OpenAI, Anthropic, Google, Mistral, OpenRouter, Cohere 주소를 아예 거부
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-Workforce Designer: 업종 감지(신뢰도, 하위 유형 예: long day care vs OSHC, 복합 업종 결합), 조직도 초안, 역할 카드, 커스텀 역할 생성
-</li><li>
-Role and Industry Library: 22개 역할(제안서 18개 + Quality Officer, Recruiter, Payroll, Grants Officer), 20개 업종 템플릿(역할, 용어집, 문서 유형, KPI, 연동 시스템, 일일 스케줄, 핸드오프 체인, 항상-에스컬레이션 규칙, 대표 예외)
-</li><li>
-Training Studio: SOP 업로드(.txt/.md/.csv/.docx)와 키워드 검색, 승인된 공개 출처 + 검토 대기열, 작업 예시(10~30개, 사람의 수정이 새 예시가 됨), 역할 평가(90/100 통과, SOP 변경 시 재평가 표시), 가상 1주 샌드박스(일부러 장애 주입), 승급
-</li><li>
-Operations: 스케줄(예: 06:00 로스터 확인, 17:30 일일 요약), 이벤트 트리거(새 문의, 입금, 재고 부족 등), 에이전트 간 핸드오프 체인, 공유 작업 보드(중복 방지), 정책(금액, 위험, 불확실성, 감정), 예외 대기열(승인, 거절, 답장, 재배정, 시간 초과 시 재전송 후 백업 승인자, 무응답 고위험 건은 절대 실행 안 함), 킬 스위치
-</li><li>
-Reporting / Admin: 플랫폼·에이전트별 KPI, 검토 샘플링, CEO agent 일일 요약, 사용자 권한, 조직도 재배치(순환 검사), 해시 체인 감사 로그(seal/verify), 읽기 전용 콘솔
-</li><li>
-제안서의 화면(목업): Create Agent 마법사, 역할 배정·조직도, 업종 설정, 에이전트 훈련, 운영 대시보드 5개 + 업종별 워크스페이스 20개. <strong>코드에는 UI 없음</strong>(아래 참고)
-</li><li>
-Part 1~6은 <strong>개발 단계</strong>이지 제품 모듈 아님. 로드맵 Phase 0~6도 일정 단계(Foundations 4-6주, Designer 6주, Training 6주, Console 4주, Pilots 8주, Scale)
-</li></ul>
-</div></div></div></section><section class="pg" id="2-10-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-10-crew-os-crewos-build">2-10. Crew OS (CrewOS Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/04</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">HR · <code>crew-os</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-mock" title="제안서 UI 목업 25개, 코드에는 화면 없음(읽기 전용 JSON, CLI)">화면: 목업만</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">회사를 말로 설명하면 AI 역할 팀(CEO agent, 회계, HR, 리셉션 등)을 설계·훈련해 반복 백오피스 업무를 맡기고 예외만 사람에게 올리는 플랫폼</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>어린이집, 요양원, 리테일, 클리닉, 칼리지 등 반복 업무가 많은 중소 조직의 사업주</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 58, 개수 정확. AI 모델·연동·UI 전부 없음 또는 mock, 평가 점수는 placeholder 위 결과)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브가 "AI 팀이 일상 업무를 대신 처리한다"는 완성 제품처럼 소개하고 가격까지 달았지만, 실제로는 AI 모델 호출 0, 연동 0, UI 0인 뼈대이고 평가 점수와 90% 자율률은 가짜 모델 위의 순환 검증 결과임. 여기에 같은 카테고리의 "CrewOS" 상표 충돌까지 있어, 공개 이름과 숫자를 그대로 쓰면 과장 광고와 이름 분쟁 두 가지 위험이 겹침.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: CrewOS_Proposal.pdf 14장 Core Interface Mockups (제안서 목업, 코드에는 화면 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-10/1.jpg" target="_blank"><img src="img/2-10/1.jpg" alt="Create Agent wizard (14.1)" loading="lazy"><span>Create Agent wizard (14.1)</span></a><a class="gl-i" href="img/2-10/2.jpg" target="_blank"><img src="img/2-10/2.jpg" alt="Role assignment, org chart (14.2)" loading="lazy"><span>Role assignment, org chart (14.2)</span></a><a class="gl-i" href="img/2-10/3.jpg" target="_blank"><img src="img/2-10/3.jpg" alt="Industry configuration (14.3)" loading="lazy"><span>Industry configuration (14.3)</span></a><a class="gl-i" href="img/2-10/4.jpg" target="_blank"><img src="img/2-10/4.jpg" alt="Agent training (14.4)" loading="lazy"><span>Agent training (14.4)</span></a><a class="gl-i" href="img/2-10/5.jpg" target="_blank"><img src="img/2-10/5.jpg" alt="Workforce operations dashboard (14.5)" loading="lazy"><span>Workforce operations dashboard (14.5)</span></a></div></div></div><div class="pgnav"><a href="#2-10-understand">제품 이해</a><a href="#2-10-price">가격</a><a href="#2-10-facts">사실 확인</a><a href="#2-10-site">사이트 반영</a><a href="#2-10-decide">결정 필요</a><a href="#2-10-files">읽은 파일</a></div><section class="pg" id="2-10-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>AI 직원 팀(AI workforce)을 만들어 주는 플랫폼.</strong> 사업주가 회사를 평범한 말로 설명하면(open prompt), CrewOS가 업종을 알아내고, 조직도를 만들고, AI 에이전트 역할(CEO agent, CFO, Accountant, HR Manager, People &amp; Culture, IT Manager / Programmer, Operations Manager, Admin Manager, Receptionist, Lecturer, Dentist clinical assistant 등)을 만들고, 회사 SOP로 훈련시킨 뒤, 매일 반복 업무를 자동으로 돌리게 함. 사람에게는 예외(exceptions)만 올라옴.</p><div class="ux-rows"><p class="ux-p ux-dot">각 에이전트 = 역할 카드(직함, 목적, 보고 라인, 근무 시간, KPI) + 책임(트리거, 입력, 출력, 완료 정의, 에스컬레이션 규칙) + 지식(SOP, 승인된 공개 자료) + 도구 권한(읽기/쓰기) + 모델 프로필 + 자율 수준 + 메모리.</p><div class="ux-row"><div class="ux-l">자율 수준 3단계</div><div><p class="ux-p">Suggest only(초안만, 사람이 승인) → Act and report(실행 후 보고) → Full auto(저위험 루틴만).</p><p class="ux-p">처음엔 전부 Suggest only, 평가와 샌드박스를 통과해야 한 단계씩 승급.</p></div></div><div class="ux-row"><div class="ux-l">기술 방향</div><div><p class="ux-p">상용 AI API(OpenAI, Anthropic, Google) 안 쓰고, 오픈웨이트 모델(Qwen, DeepSeek, GLM, gpt-oss, Gemma)을 자체 서버의 <strong>Colibri 게이트웨이</strong>로 돌림 = "no paid tokens".</p><p class="ux-p">제안서 스스로 "토큰 요금이 없을 뿐 GPU, 서버, 운영비는 든다"고 정직하게 적음.</p></div></div><div class="ux-row"><div class="ux-l">위치</div><div><p class="ux-p">제안서 표현으로 "BlueGen AI 다음 AI 프로젝트".</p><p class="ux-p">BlueGen과 같은 Colibri 스택, 같은 프로젝트 구조를 따름.</p><p class="ux-p">BlueGen 첫 릴리스 이후 착수 예정(Phase 0).</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>Colibri</dt><dd>GitHub의 오픈소스 추론 엔진(github.com/JustVugg/colibri, Apache 2.0)으로 추정. 큰 MoE 모델을 자체 하드웨어에서 돌리고 OpenAI 호환 API를 제공. 제안서도 "이게 팀이 고른 Colibri라고 가정함, 확인 바람"이라고 적음.</dd><dt>LiteLLM</dt><dd>여러 모델 앞에 두는 라우터. 에이전트별 예산, 모델 선택, 장애 시 다른 인스턴스로 전환.</dd><dt>CrewAI / LangGraph</dt><dd>여러 에이전트를 협업시키는 오픈소스 프레임워크(MIT). 제안서 권장, <strong>코드에는 미적용</strong>.</dd><dt>RACI</dt><dd>누가 실행, 책임, 협의, 통보하는지 정리한 책임 매트릭스.</dd><dt>Exceptions queue</dt><dd>에이전트가 혼자 처리하면 안 되는 건(금액 초과, 안전 사고, 불확실, 화난 고객)이 쌓이는 사람용 승인함.</dd><dt>Kill switch</dt><dd>에이전트 하나, 책임 하나, 또는 전체 팀을 일시정지.</dd></dl></details></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><p class="ux-p ux-dot">반복 백오피스 업무(로스터, 문의, 인보이스, 보고, 후속 연락)가 많은 중소 조직: 어린이집, 요양원, 병원/의원, 리테일, 칼리지 등 (제안서 2장)</p><div class="ux-row"><div class="ux-l">구매자/사용자</div><div><p class="ux-p">사업주(owner), 승인자(approver), 운영자(operator), 조회자(viewer).</p><p class="ux-p">코드 admin/users.py의 4개 권한 그대로.</p></div></div><div class="ux-row"><div class="ux-l">파일럿 후보</div><div><p class="ux-p">어린이집, 요양원, 리테일 (제안서가 "BlueGen AI를 통해 이미 업종 지식이 있다"고 근거를 댐).</p><p class="ux-p">샘플 회사는 전부 가상(Sunny Days Early Learning, Harbourview Aged Care, FreshMart Tarneit 등).</p></div></div><div class="ux-row"><div class="ux-l">외부 판매용인지 사내용인지</div><div><p class="ux-p">제안서는 "client", "workspaces renewing month on month", "billing"을 말하므로 <strong>외부 판매 SaaS 전제</strong>.</p><p class="ux-p">단 문서 자체는 내부 제안서.</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">설명 한 번으로 조직도까지</div><div><p class="ux-p">10단계 파이프라인(프롬프트 → 업종 감지 → 조직 설계 → 역할 생성 → 책임 매핑(RACI, 빈칸·중복 표시) → 도구 권한 → 훈련 → 샌드박스 → 단계적 배포 → 모니터링)</p></div></div><div class="ux-row"><div class="ux-l">사람이 끝까지 쥐는 구조</div><div><p class="ux-p">Suggest only에서 시작, 한 단계씩 승급, Full auto는 저위험만, "항상 사람" 카테고리(안전 사고, 임상·법률 판단, 채용·해고, 한도 초과 결제, 회사를 공개적으로 약속하는 일)는 설정과 무관하게 사람에게</p></div></div><p class="ux-p ux-dot">업종 템플릿 20개 + 역할 라이브러리 22개 + 업종 간 공통 패턴 6개(비율 로스터링, 자격증 만료 추적, 예약 리마인더·대기자 채우기, 3-way 인보이스 매칭, 리드 육성, 사고 보고)</p><div class="ux-row"><div class="ux-l">윤리적 공개 학습</div><div><div class="ux-chips"><span class="ux-c">승인된 출처만</span><span class="ux-c">robots.txt 존중</span><span class="ux-c">로그인/유료벽 자료 제외</span><span class="ux-c">개인정보 수집 금지</span><span class="ux-c">출처 로그</span><span class="ux-c">검토 대기열</span></div></div></div><div class="ux-row"><div class="ux-l">상용 모델 API 차단</div><div><p class="ux-p">코드가 OpenAI, Anthropic, Google, Mistral, OpenRouter, Cohere 주소를 아예 거부</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">Workforce Designer</div><div><p class="ux-p">업종 감지(신뢰도, 하위 유형 예: long day care vs OSHC, 복합 업종 결합), 조직도 초안, 역할 카드, 커스텀 역할 생성</p></div></div><div class="ux-row"><div class="ux-l">Role and Industry Library</div><div><p class="ux-p">22개 역할(제안서 18개 + Quality Officer, Recruiter, Payroll, Grants Officer), 20개 업종 템플릿(역할, 용어집, 문서 유형, KPI, 연동 시스템, 일일 스케줄, 핸드오프 체인, 항상-에스컬레이션 규칙, 대표 예외)</p></div></div><div class="ux-row"><div class="ux-l">Training Studio</div><div><div class="ux-chips"><span class="ux-c">SOP 업로드(.txt/.md/.csv/.docx)와 키워드 검색</span><span class="ux-c">승인된 공개 출처 + 검토 대기열</span><span class="ux-c">작업 예시(10~30개, 사람의 수정이 새 예시가 됨)</span><span class="ux-c">역할 평가(90/100 통과, SOP 변경 시 재평가 표시)</span><span class="ux-c">가상 1주 샌드박스(일부러 장애 주입)</span><span class="ux-c">승급</span></div></div></div><div class="ux-row"><div class="ux-l">Operations</div><div><p class="ux-p">스케줄(예: 06:00 로스터 확인, 17:30 일일 요약), 이벤트 트리거(새 문의, 입금, 재고 부족 등), 에이전트 간 핸드오프 체인, 공유 작업 보드(중복 방지), 정책(금액, 위험, 불확실성, 감정), 예외 대기열(승인, 거절, 답장, 재배정, 시간 초과 시 재전송 후 백업 승인자, 무응답 고위험 건은 절대 실행 안 함), 킬 스위치</p></div></div><div class="ux-row"><div class="ux-l">Reporting / Admin</div><div><div class="ux-chips"><span class="ux-c">플랫폼·에이전트별 KPI</span><span class="ux-c">검토 샘플링</span><span class="ux-c">CEO agent 일일 요약</span><span class="ux-c">사용자 권한</span><span class="ux-c">조직도 재배치(순환 검사)</span><span class="ux-c">해시 체인 감사 로그(seal/verify)</span><span class="ux-c">읽기 전용 콘솔</span></div></div></div><div class="ux-row"><div class="ux-l">제안서의 화면(목업)</div><div><div class="ux-chips"><span class="ux-c">Create Agent 마법사</span><span class="ux-c">역할 배정·조직도</span><span class="ux-c">업종 설정</span><span class="ux-c">에이전트 훈련</span><span class="ux-c">운영 대시보드 5개 + 업종별 워크스페이스 20개</span></div><p class="ux-p"><strong>코드에는 UI 없음</strong>(아래 참고)</p></div></div><p class="ux-p ux-dot">Part 1~6은 <strong>개발 단계</strong>이지 제품 모듈 아님. 로드맵 Phase 0~6도 일정 단계(Foundations 4-6주, Designer 6주, Training 6주, Console 4주, Pilots 8주, Scale)</p></div></div></div></div></section><section class="pg" id="2-10-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (경쟁사 crewos.ai US$49/월만)
 </li><li>
@@ -3260,74 +3115,7 @@ part1~5의 README는 진행 중 스냅샷(34줄)이고 part6/full의 README(100�
 </li><li>
 허브 비교: <code>Formee hub (Yejin)/data.js</code>의 <code>crew-os</code> 항목 전체, HR bundle
 </li></ul>
-</details></section></div><h3 id="2-11-defence-crm-defence">2-11. Defence CRM (Defence)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · AI CRM 에디션 (12/08 결정, Security 교차 노출 검토) · <strong>새로 추가 필요, 문의형 공개 권장</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-shot" title="실제 UI 캡처 영어 37 + 말레이어 36장 + React UI">화면: 화면 캡처 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Core US$110 / 사용자 · Professional US$165 / 사용자 · Enterprise US$225 / 사용자 …</span></div><p class="pv-one">방산업체·군 고객·탄약 공급망용 CRM: 입찰·계약, 수출 통제(제한 당사자 심사, 분류, 허가), 절충교역, 사이버 증거, 탄약(로트, 저장 거리, 리콜), 정비, 오프라인 현장 앱, 보안 등급별 열람 제한, 에이전트 17개</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>방산업체 수주·계약·규정·정비팀 (말레이시아 중심으로 보임)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (v2 테스트 164 일치, React UI, 화면 캡처 영어 37·말레이어 36장, AI 기본 echo 가짜, Keycloak·OPA·Temporal·Vault 실서버 없이 시험, 배포 0). 가격 제안: 사용자당 US$110/165/225 + Light $30, 최소 10명</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>방산·수출 통제·탄약 안전처럼 법적 책임이 가장 큰 영역을 다루면서 인증·판매 자격은 없고, AI는 가짜 공급자, 핵심 인프라는 실서버 없이 시험된 상태. 규정 이름(ITAR, CMMC 등)이 화면과 문서에 많이 나와서 허브에 올리면 "준수 제품"으로 읽힐 위험이 매우 큼</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Defence/docs/Defence CRM v2 Interface Mockups.zip › English (실제 UI 캡처 영어 37장 중 5장, 데모 데이터)</span></div><div class="gl-row"><a class="gl-i" href="img/2-11/1.jpg" target="_blank"><img src="img/2-11/1.jpg" alt="Dashboard (en-01)" loading="lazy"><span>Dashboard (en-01)</span></a><a class="gl-i" href="img/2-11/2.jpg" target="_blank"><img src="img/2-11/2.jpg" alt="Tenders (en-03a)" loading="lazy"><span>Tenders (en-03a)</span></a><a class="gl-i" href="img/2-11/3.jpg" target="_blank"><img src="img/2-11/3.jpg" alt="Compliance · 제한 당사자 심사 (en-04a)" loading="lazy"><span>Compliance · 제한 당사자 심사 (en-04a)</span></a><a class="gl-i" href="img/2-11/4.jpg" target="_blank"><img src="img/2-11/4.jpg" alt="Ammunition lots (en-06a)" loading="lazy"><span>Ammunition lots (en-06a)</span></a><a class="gl-i" href="img/2-11/5.jpg" target="_blank"><img src="img/2-11/5.jpg" alt="Approval queue (en-07b)" loading="lazy"><span>Approval queue (en-07b)</span></a></div></div></div><div class="pgnav"><a href="#2-11-understand">제품 이해</a><a href="#2-11-price">가격</a><a href="#2-11-facts">사실 확인</a><a href="#2-11-site">사이트 반영</a><a href="#2-11-decide">결정 필요</a><a href="#2-11-files">읽은 파일</a></div><section class="pg" id="2-11-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>방산업체, 군 고객, 탄약 공급망을 위한 멀티테넌트 CRM + 규정 관리 + 정비(sustainment) 시스템.</strong> README: "A multi-tenant CRM for defence contractors, armed forces customers and ammunition supply chains. It includes governed AI agents"
-</li><li>
-Concept 비전: 수출 통제, 보안 등급(clearance), 절충교역(offset), 사이버 규정, 전투 준비태세, 탄약 안전 같은 "방산 업무의 규칙을 아는 CRM"
-</li><li>
-영업 CRM(계정, 연락처, 기회, 리드) 위에 입찰·계약, <strong>수출 통제(제한 당사자 심사, 수출 분류, 허가)</strong>, 절충교역(offset/ICP), 사이버 증거 수집, <strong>탄약·폭발물 관리(로트, 저장 거리 계산, 리콜, 감시)</strong>, 정비·신뢰성 예측, 오프라인 현장 기술자 앱, AI 에이전트 17개를 묶음
-</li><li>
-이름: 제품 이름이 따로 없음("Defence CRM")
-</li><li>
-용어 설명
-<ul><li>
-ITAR / EAR: 미국 무기·이중용도 품목 수출 규정. USML / CCL: 각각의 통제 목록. Wassenaar ML: 다국가 무기 통제 목록
-</li><li>
-제한 당사자 심사(restricted-party screening): 거래 상대가 제재 명단에 있는지 확인
-</li><li>
-Q-D(quantity-distance): 폭발물 양에 따라 건물·사람과 떨어져야 하는 거리 규칙
-</li><li>
-보안 등급·국적·프로그램 클레임: 사용자 로그인 토큰에 붙은 정보로, 볼 수 있는 기록을 서버가 거름(need-to-know)
-</li><li>
-격리 수준 T1~T4: 공유 DB(RLS) / 전용 스키마 / 전용 배포 / 주권(sovereign)·분리망 배포
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-방산업체의 수주(capture)·계약·규정 준수·정비 팀, 군 고객 대응 조직, 탄약 공급·저장 담당
-</li><li>
-사용자 역할(목업 기준): capture manager, contracts officer, compliance officer, empowered official, ammunition officer, sustainment engineer, tenant admin, security officer, 현장 기술자
-</li><li>
-시장: <strong>말레이시아 중심으로 보임</strong>(링깃 고정가, 화면 전체 말레이어 번역 689문장, 목업 사용자 보안 등급 "CONTROLLED · MY", 말레이시아 Strategic Trade Act 언급). 규정·목록은 미국·영국·호주·EU도 다룸. 첫 시장을 못박은 문장은 찾지 못함
-</li><li>
-실제 고객 없음. 데모 테넌트 <code>demo.defcrm.localhost</code>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-Need-to-know 우선: 사용자의 보안 등급, 국적, 프로그램, 역할을 <strong>AI가 검색하기 전에</strong> 서버가 확인. 등급 위 기록은 화면에 아예 안 나옴
-</li><li>
-"Humans decide, AI prepares": 회사를 구속하거나 통제 정보를 내보내거나 안전에 영향을 주는 일은 지정 승인자 필요. 자율은 A3까지, 되돌릴 수 있는 행동만
-</li><li>
-안전·법 관련 기능은 LOCKED-ON(끌 수 없음), 외부 채널·개인정보 기능은 OPT-IN
-</li><li>
-모든 프롬프트, 출처, 모델, 도구 호출, 결과, 승인을 고객사별 변조 방지 감사 기록에
-</li><li>
-고객사가 데이터·AI 처리 위치를 고름(주권 설계)
-</li><li>
-방산 용어 사용(USML, ECCN, CDRL, DEFCON, ICP, FMC/PMC/NMC, 호환 그룹)
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-CRM: 계정, 연락처(WhatsApp 동의 기록), 기회(설명 가능한 수주 확률), 리드
-</li><li>
-입찰·계약: 입찰, 규정 대응표(compliance matrix), 암호화된 계약 조건, 조항 추출·위험 표시, 의무 기한
-</li><li>
-수출 통제: 모든 거래 상대 저장 시 제한 당사자 심사(LOCKED-ON), 수출 분류 도우미(Wassenaar ML1~22, USML I~XXI, CCL 600/500 계열, 이중용도 목록 검색 + 순위), 허가 관리, 라이선스 명단 가져오기 후 재심사
-</li><li>
-절충교역(offset/ICP), 사이버 증거 모음
-</li><li>
-탄약: 로트, 저장 위치별 위험 등급 허가, Q-D 표(49 CFR 177.848 혼적 표, JSP 482·AASTP-1 기본값), 리콜, 이상 징후, 보충
-</li><li>
-정비: 자산, 신뢰성 예측(Crow-AMSAA 고장 강도 + 몬테카를로 가용도), ERP·MRO 연결(CSV, REST, SAP S/4HANA OData)
-</li><li>
-현장: 오프라인 기술자 앱(PIN 로그인, 기기별 서명 번들, 정비 기록 동기화, 문제 해결 도우미)
-</li><li>
-관리: 기능 스위치, 고객 도메인(DNS TXT 자동 확인), 연결, 기기, 감사, 사용량
-</li><li>
-AI 에이전트 17개(v2 "all 17 AI agents")
-</li></ul>
-</div></div></div></section><section class="pg" id="2-11-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-11-defence-crm-defence">2-11. Defence CRM (Defence)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · AI CRM 에디션 (12/08 결정, Security 교차 노출 검토) · <strong>새로 추가 필요, 문의형 공개 권장</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-shot" title="실제 UI 캡처 영어 37 + 말레이어 36장 + React UI">화면: 화면 캡처 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Core US$110 / 사용자 · Professional US$165 / 사용자 · Enterprise US$225 / 사용자 …</span></div><p class="pv-one">방산업체·군 고객·탄약 공급망용 CRM: 입찰·계약, 수출 통제(제한 당사자 심사, 분류, 허가), 절충교역, 사이버 증거, 탄약(로트, 저장 거리, 리콜), 정비, 오프라인 현장 앱, 보안 등급별 열람 제한, 에이전트 17개</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>방산업체 수주·계약·규정·정비팀 (말레이시아 중심으로 보임)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (v2 테스트 164 일치, React UI, 화면 캡처 영어 37·말레이어 36장, AI 기본 echo 가짜, Keycloak·OPA·Temporal·Vault 실서버 없이 시험, 배포 0). 가격 제안: 사용자당 US$110/165/225 + Light $30, 최소 10명</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>방산·수출 통제·탄약 안전처럼 법적 책임이 가장 큰 영역을 다루면서 인증·판매 자격은 없고, AI는 가짜 공급자, 핵심 인프라는 실서버 없이 시험된 상태. 규정 이름(ITAR, CMMC 등)이 화면과 문서에 많이 나와서 허브에 올리면 "준수 제품"으로 읽힐 위험이 매우 큼</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Defence/docs/Defence CRM v2 Interface Mockups.zip › English (실제 UI 캡처 영어 37장 중 5장, 데모 데이터)</span></div><div class="gl-row"><a class="gl-i" href="img/2-11/1.jpg" target="_blank"><img src="img/2-11/1.jpg" alt="Dashboard (en-01)" loading="lazy"><span>Dashboard (en-01)</span></a><a class="gl-i" href="img/2-11/2.jpg" target="_blank"><img src="img/2-11/2.jpg" alt="Tenders (en-03a)" loading="lazy"><span>Tenders (en-03a)</span></a><a class="gl-i" href="img/2-11/3.jpg" target="_blank"><img src="img/2-11/3.jpg" alt="Compliance · 제한 당사자 심사 (en-04a)" loading="lazy"><span>Compliance · 제한 당사자 심사 (en-04a)</span></a><a class="gl-i" href="img/2-11/4.jpg" target="_blank"><img src="img/2-11/4.jpg" alt="Ammunition lots (en-06a)" loading="lazy"><span>Ammunition lots (en-06a)</span></a><a class="gl-i" href="img/2-11/5.jpg" target="_blank"><img src="img/2-11/5.jpg" alt="Approval queue (en-07b)" loading="lazy"><span>Approval queue (en-07b)</span></a></div></div></div><div class="pgnav"><a href="#2-11-understand">제품 이해</a><a href="#2-11-price">가격</a><a href="#2-11-facts">사실 확인</a><a href="#2-11-site">사이트 반영</a><a href="#2-11-decide">결정 필요</a><a href="#2-11-files">읽은 파일</a></div><section class="pg" id="2-11-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>방산업체, 군 고객, 탄약 공급망을 위한 멀티테넌트 CRM + 규정 관리 + 정비(sustainment) 시스템.</strong> README: "A multi-tenant CRM for defence contractors, armed forces customers and ammunition supply chains. It includes governed AI agents"</p><div class="ux-row"><div class="ux-l">Concept 비전</div><div><p class="ux-p">수출 통제, 보안 등급(clearance), 절충교역(offset), 사이버 규정, 전투 준비태세, 탄약 안전 같은 "방산 업무의 규칙을 아는 CRM"</p></div></div><p class="ux-p ux-dot">영업 CRM(계정, 연락처, 기회, 리드) 위에 입찰·계약, <strong>수출 통제(제한 당사자 심사, 수출 분류, 허가)</strong>, 절충교역(offset/ICP), 사이버 증거 수집, <strong>탄약·폭발물 관리(로트, 저장 거리 계산, 리콜, 감시)</strong>, 정비·신뢰성 예측, 오프라인 현장 기술자 앱, AI 에이전트 17개를 묶음</p><div class="ux-row"><div class="ux-l">이름</div><div><p class="ux-p">제품 이름이 따로 없음("Defence CRM")</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>ITAR / EAR</dt><dd>미국 무기·이중용도 품목 수출 규정. USML / CCL: 각각의 통제 목록. Wassenaar ML: 다국가 무기 통제 목록</dd><dt>제한 당사자 심사(restricted-party screening)</dt><dd>거래 상대가 제재 명단에 있는지 확인</dd><dt>Q-D(quantity-distance)</dt><dd>폭발물 양에 따라 건물·사람과 떨어져야 하는 거리 규칙</dd><dt>보안 등급·국적·프로그램 클레임</dt><dd>사용자 로그인 토큰에 붙은 정보로, 볼 수 있는 기록을 서버가 거름(need-to-know)</dd><dt>격리 수준 T1~T4</dt><dd>공유 DB(RLS) / 전용 스키마 / 전용 배포 / 주권(sovereign)·분리망 배포</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><p class="ux-p ux-dot">방산업체의 수주(capture)·계약·규정 준수·정비 팀, 군 고객 대응 조직, 탄약 공급·저장 담당</p><div class="ux-row"><div class="ux-l">사용자 역할(목업 기준)</div><div><div class="ux-chips"><span class="ux-c">capture manager</span><span class="ux-c">contracts officer</span><span class="ux-c">compliance officer</span><span class="ux-c">empowered official</span><span class="ux-c">ammunition officer</span><span class="ux-c">sustainment engineer</span><span class="ux-c">tenant admin</span><span class="ux-c">security officer</span><span class="ux-c">현장 기술자</span></div></div></div><div class="ux-row"><div class="ux-l">시장</div><div><p class="ux-p"><strong>말레이시아 중심으로 보임</strong>(링깃 고정가, 화면 전체 말레이어 번역 689문장, 목업 사용자 보안 등급 "CONTROLLED · MY", 말레이시아 Strategic Trade Act 언급).</p><p class="ux-p">규정·목록은 미국·영국·호주·EU도 다룸.</p><p class="ux-p">첫 시장을 못박은 문장은 찾지 못함</p></div></div><p class="ux-p ux-dot">실제 고객 없음. 데모 테넌트 <code>demo.defcrm.localhost</code></p></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-row"><div class="ux-l">Need-to-know 우선</div><div><p class="ux-p">사용자의 보안 등급, 국적, 프로그램, 역할을 <strong>AI가 검색하기 전에</strong> 서버가 확인.</p><p class="ux-p">등급 위 기록은 화면에 아예 안 나옴</p></div></div><div class="ux-row"><div class="ux-l">"Humans decide, AI prepares"</div><div><p class="ux-p">회사를 구속하거나 통제 정보를 내보내거나 안전에 영향을 주는 일은 지정 승인자 필요.</p><p class="ux-p">자율은 A3까지, 되돌릴 수 있는 행동만</p></div></div><p class="ux-p ux-dot">안전·법 관련 기능은 LOCKED-ON(끌 수 없음), 외부 채널·개인정보 기능은 OPT-IN</p><p class="ux-p ux-dot">모든 프롬프트, 출처, 모델, 도구 호출, 결과, 승인을 고객사별 변조 방지 감사 기록에</p><p class="ux-p ux-dot">고객사가 데이터·AI 처리 위치를 고름(주권 설계)</p><p class="ux-p ux-dot">방산 용어 사용(USML, ECCN, CDRL, DEFCON, ICP, FMC/PMC/NMC, 호환 그룹)</p></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">CRM</div><div><p class="ux-p">계정, 연락처(WhatsApp 동의 기록), 기회(설명 가능한 수주 확률), 리드</p></div></div><div class="ux-row"><div class="ux-l">입찰·계약</div><div><div class="ux-chips"><span class="ux-c">입찰</span><span class="ux-c">규정 대응표(compliance matrix)</span><span class="ux-c">암호화된 계약 조건</span><span class="ux-c">조항 추출·위험 표시</span><span class="ux-c">의무 기한</span></div></div></div><div class="ux-row"><div class="ux-l">수출 통제</div><div><p class="ux-p">모든 거래 상대 저장 시 제한 당사자 심사(LOCKED-ON), 수출 분류 도우미(Wassenaar ML1~22, USML I~XXI, CCL 600/500 계열, 이중용도 목록 검색 + 순위), 허가 관리, 라이선스 명단 가져오기 후 재심사</p></div></div><p class="ux-p ux-dot">절충교역(offset/ICP), 사이버 증거 모음</p><div class="ux-row"><div class="ux-l">탄약</div><div><p class="ux-p">로트, 저장 위치별 위험 등급 허가, Q-D 표(49 CFR 177.848 혼적 표, JSP 482·AASTP-1 기본값), 리콜, 이상 징후, 보충</p></div></div><div class="ux-row"><div class="ux-l">정비</div><div><p class="ux-p">자산, 신뢰성 예측(Crow-AMSAA 고장 강도 + 몬테카를로 가용도), ERP·MRO 연결(CSV, REST, SAP S/4HANA OData)</p></div></div><div class="ux-row"><div class="ux-l">현장</div><div><p class="ux-p">오프라인 기술자 앱(PIN 로그인, 기기별 서명 번들, 정비 기록 동기화, 문제 해결 도우미)</p></div></div><div class="ux-row"><div class="ux-l">관리</div><div><div class="ux-chips"><span class="ux-c">기능 스위치</span><span class="ux-c">고객 도메인(DNS TXT 자동 확인)</span><span class="ux-c">연결</span><span class="ux-c">기기</span><span class="ux-c">감사</span><span class="ux-c">사용량</span></div></div></div><p class="ux-p ux-dot">AI 에이전트 17개(v2 "all 17 AI agents")</p></div></div></div></div></section><section class="pg" id="2-11-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (사용자당 US$110 / 165 / 225 + Light $30, 최소 10명)
 </li><li>
@@ -3548,76 +3336,7 @@ Logistics CRM과 같은 시리즈로 만든 것인지(가격 문서 틀 동일)
 </li><li>
 클라우드 전용 문제 없이 폴더 전체를 읽음
 </li></ul>
-</div></div><section class="pg" id="2-12-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>교육기관(칼리지)용 AI 우선, 소셜 우선 학생모집 CRM.</strong> 문의(리드) 수집 → 상담 → 지원서 → 입학 제안(offer) → 서명·예치금 → 등록까지 "학생 한 명의 기록"으로 관리. EduPulse는 문서 스스로 "placeholder name"(가칭)
-</li><li>
-리드 수집: Facebook·Instagram·Google·TikTok·LinkedIn 리드폼, 웹폼, 행사 QR. 대화: WhatsApp·이메일·SMS(문자)·Messenger·Instagram DM·웹챗을 학생당 한 스레드(unified inbox)
-</li><li>
-AI 에이전트 팀: 지금 백엔드에 6개(Qualifier, Nurture, Lead finder, Social responder, Copilot, Content). 새로 5개(Lead generation, Email, WhatsApp, Negotiation, Calling/voice)는 <strong>설계만, 코드 없음</strong>, 화면에 "Not built yet"으로 표시
-</li><li>
-차별점으로 내세우는 것: 평범한 말로 대상 학생을 설명하면 세그먼트·캠페인 초안을 만드는 "Audience studio", 여러 에이전트를 한 보드에서 보는 "live agent board", 유학원(education agent) 포털·커미션
-</li><li>
-모든 기능·에이전트가 기관별 스위치(toggle), 기본 꺼짐. 에이전트는 켜면 approval-only(사람 승인)부터, Automatic은 매니저가 확인 후 하나씩
-</li><li>
-개발 경과: 11/27 벤치마크 → 11/28 백엔드 Phase 0-4 zip(API만) → 12/03 IT 담당(Harsh Jha)이 "프론트엔드 코드가 없다"고 메일 → 같은 날 Gap Analysis + Claude 빌드 프롬프트 → 12/03 프론트엔드 시작 → 12/04 프론트 포함 zip
-</li><li>
-용어
-<ul><li>
-SCEI: 문서의 고객/파일럿 기관(데모 테넌트 <code>scei-demo</code>). Formee Holdings와 함께 문서 대상
-</li><li>
-ESOS / National Code: 호주 유학생 교육 서비스 법과 시행 기준. PRISMS: 호주 정부 유학생 등록 시스템. CRICOS: 유학생 과정 등록부. CoE: 입학 확인서
-</li><li>
-Do Not Call Register: 호주 전화 수신거부 명부. PDPA: 말레이시아 개인정보법
-</li><li>
-RLS(row-level security): DB가 직접 기관별 데이터를 분리하는 방식
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-구매자: 유학생·국내생을 모집하는 중규모 칼리지, 대학의 입학·마케팅팀 (벤치마크 갭 5 "Affordable, fast setup for mid-sized colleges")
-</li><li>
-사용자: 상담사(counsellor), 입학 담당(admissions officer), 마케팅, 매니저, 기관 관리자. 별도 포털로 학생(비밀번호 없는 링크 로그인), 유학원(파트너 포털)
-</li><li>
-시장: 호주와 말레이시아(어느 쪽 먼저인지 미정, 문서의 열린 질문). 데이터 위치 Australia East / Southeast Asia
-</li><li>
-실제 대상: 문서는 "for Formee Holdings and SCEI". 데모 테넌트도 SCEI. 사실상 SCEI 1곳 파일럿을 전제로 한 빌드이고, 멀티테넌트·플랜 구조는 외부 판매 SaaS를 전제
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-소셜 채널이 처음부터 내장(Facebook, Instagram, TikTok, LinkedIn, WhatsApp). 단 LinkedIn·TikTok은 리드폼 수신만, 메시징 없음. X/Twitter는 스위치만 있고 코드 0
-</li><li>
-"Just ask": 평범한 문장 → 세그먼트(동의받은 데이터만, 18세 미만·수신거부 자동 제외) → 캠페인은 일시정지 상태로 생성, 광고비·오디언스 동기화는 항상 사람 승인
-</li><li>
-감독받는 AI 팀: 학비·비자·입학 제안·대량 발송·광고비는 모드와 상관없이 항상 사람. 보류된 AI 답장이 인박스 안에 wattle gold(노란색)로 표시, 수정 후 승인
-</li><li>
-동의 우선 발송 큐: 법적 근거 없는 메시지, 조용한 시간, WhatsApp 24시간 창 밖 메시지는 큐가 거부
-</li><li>
-입학 제안은 DB 트리거가 승인 없이는 거부(코드)
-</li><li>
-유학원 채널: 대리 확인, 커미션, 지급, 환수(clawback)
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-리드·파이프라인: 단계 New → Contacted → Engaged → Qualified → Handed off → Nurturing → Lost, 중복 병합, 담당자 배정 규칙, AI 점수(0~100, Cold/Warm/Hot)
-</li><li>
-연락처·학생 기록: 프로필, 채널별 동의, 활동 타임라인, 메모, 커스텀 필드, 가져오기(열 매핑), 전역 검색
-</li><li>
-통합 인박스: 채널 필터, 보류 답장 승인, Copilot 초안, WhatsApp 창 상태
-</li><li>
-여정(journey): JSON 그래프 엔진(트리거, 대기, 조건, 발송, 작업, 필드 수정, 에이전트 호출, 승인). 시각 빌더는 없음(프론트는 세로 흐름 보기만)
-</li><li>
-AI 에이전트 6개(Qualifier, Nurture + 상담 예약, Lead finder, Social responder, Copilot, Content) + 크레딧 원장
-</li><li>
-지원·입학(Phase 3): 학생 포털, 버전 있는 지원서 양식, 문서함(악성코드 검사 격리, 만료 링크), 문서 검사, 담당자 검토, 입학 제안서(Word), 전자서명 웹훅(샌드박스), Stripe 예치금(학비의 25%, 문서 스스로 placeholder), 환불 승인, PRISMS 내보내기, 유학원·커미션
-</li><li>
-확장(Phase 4): 등록 인원 예측(백테스트), Insights 에이전트(질문 → SQL), 연동 허브(SIS는 CSV/JSON 계약, Canvas LMS, SurveyMonkey, Google Forms), Microsoft 365, 설문·NPS, 플랜별 기능, CRICOS·ABN 조회, 음성 통화 <strong>샌드박스</strong>, 지원서 읽기 점수·중복 신원 검사, 학생 성공 알림, 오픈 API·웹훅, 보존 기간, 테넌트 내보내기, 지역 고정
-</li><li>
-프론트(12/03~): 아래 "디자인 시각 자료" 참고
-</li><li>
-Phase 0~4는 <strong>개발 단계</strong>이지 제품 모듈이 아님
-</li></ul>
-</div></div></div></section><section class="pg" id="2-12-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-12-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>교육기관(칼리지)용 AI 우선, 소셜 우선 학생모집 CRM.</strong> 문의(리드) 수집 → 상담 → 지원서 → 입학 제안(offer) → 서명·예치금 → 등록까지 "학생 한 명의 기록"으로 관리. EduPulse는 문서 스스로 "placeholder name"(가칭)</p><div class="ux-rows"><div class="ux-row"><div class="ux-l">리드 수집</div><div><p class="ux-p">Facebook·Instagram·Google·TikTok·LinkedIn 리드폼, 웹폼, 행사 QR.</p><p class="ux-p">대화: WhatsApp·이메일·SMS(문자)·Messenger·Instagram DM·웹챗을 학생당 한 스레드(unified inbox)</p></div></div><div class="ux-row"><div class="ux-l">AI 에이전트 팀</div><div><p class="ux-p">지금 백엔드에 6개(Qualifier, Nurture, Lead finder, Social responder, Copilot, Content).</p><p class="ux-p">새로 5개(Lead generation, Email, WhatsApp, Negotiation, Calling/voice)는 <strong>설계만, 코드 없음</strong>, 화면에 "Not built yet"으로 표시</p></div></div><div class="ux-row"><div class="ux-l">차별점으로 내세우는 것</div><div><p class="ux-p">평범한 말로 대상 학생을 설명하면 세그먼트·캠페인 초안을 만드는 "Audience studio", 여러 에이전트를 한 보드에서 보는 "live agent board", 유학원(education agent) 포털·커미션</p></div></div><p class="ux-p ux-dot">모든 기능·에이전트가 기관별 스위치(toggle), 기본 꺼짐. 에이전트는 켜면 approval-only(사람 승인)부터, Automatic은 매니저가 확인 후 하나씩</p><div class="ux-row"><div class="ux-l">개발 경과</div><div><p class="ux-p">11/27 벤치마크 → 11/28 백엔드 Phase 0-4 zip(API만) → 12/03 IT 담당(Harsh Jha)이 "프론트엔드 코드가 없다"고 메일 → 같은 날 Gap Analysis + Claude 빌드 프롬프트 → 12/03 프론트엔드 시작 → 12/04 프론트 포함 zip</p></div></div><div class="ux-sub"><div class="ux-l">용어</div><div class="ux-tiles n3"><div class="ux-t"><b>SCEI</b><span>문서의 고객/파일럿 기관(데모 테넌트 <code>scei-demo</code>). Formee Holdings와 함께 문서 대상</span></div><div class="ux-t"><b>ESOS / National Code</b><span>호주 유학생 교육 서비스 법과 시행 기준. PRISMS: 호주 정부 유학생 등록 시스템. CRICOS: 유학생 과정 등록부. CoE: 입학 확인서</span></div><div class="ux-t"><b>Do Not Call Register</b><span>호주 전화 수신거부 명부. PDPA: 말레이시아 개인정보법</span></div><div class="ux-t"><b>RLS(row-level security)</b><span>DB가 직접 기관별 데이터를 분리하는 방식</span></div></div></div></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">유학생·국내생을 모집하는 중규모 칼리지, 대학의 입학·마케팅팀 (벤치마크 갭 5 "Affordable, fast setup for mid-sized colleges")</p></div></div><div class="ux-row"><div class="ux-l">사용자</div><div><div class="ux-chips"><span class="ux-c">상담사(counsellor)</span><span class="ux-c">입학 담당(admissions officer)</span><span class="ux-c">마케팅</span><span class="ux-c">매니저</span><span class="ux-c">기관 관리자</span></div><p class="ux-p">별도 포털로 학생(비밀번호 없는 링크 로그인), 유학원(파트너 포털)</p></div></div><div class="ux-row"><div class="ux-l">시장</div><div><p class="ux-p">호주와 말레이시아(어느 쪽 먼저인지 미정, 문서의 열린 질문).</p><p class="ux-p">데이터 위치 Australia East / Southeast Asia</p></div></div><div class="ux-row"><div class="ux-l">실제 대상</div><div><p class="ux-p">문서는 "for Formee Holdings and SCEI".</p><p class="ux-p">데모 테넌트도 SCEI.</p><p class="ux-p">사실상 SCEI 1곳 파일럿을 전제로 한 빌드이고, 멀티테넌트·플랜 구조는 외부 판매 SaaS를 전제</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><p class="ux-p ux-dot">소셜 채널이 처음부터 내장(Facebook, Instagram, TikTok, LinkedIn, WhatsApp). 단 LinkedIn·TikTok은 리드폼 수신만, 메시징 없음. X/Twitter는 스위치만 있고 코드 0</p><div class="ux-row"><div class="ux-l">"Just ask"</div><div><p class="ux-p">평범한 문장 → 세그먼트(동의받은 데이터만, 18세 미만·수신거부 자동 제외) → 캠페인은 일시정지 상태로 생성, 광고비·오디언스 동기화는 항상 사람 승인</p></div></div><div class="ux-row"><div class="ux-l">감독받는 AI 팀</div><div><p class="ux-p">학비·비자·입학 제안·대량 발송·광고비는 모드와 상관없이 항상 사람.</p><p class="ux-p">보류된 AI 답장이 인박스 안에 wattle gold(노란색)로 표시, 수정 후 승인</p></div></div><div class="ux-row"><div class="ux-l">동의 우선 발송 큐</div><div><p class="ux-p">법적 근거 없는 메시지, 조용한 시간, WhatsApp 24시간 창 밖 메시지는 큐가 거부</p></div></div><p class="ux-p ux-dot">입학 제안은 DB 트리거가 승인 없이는 거부(코드)</p><div class="ux-row"><div class="ux-l">유학원 채널</div><div><p class="ux-p">대리 확인, 커미션, 지급, 환수(clawback)</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">리드·파이프라인</div><div><p class="ux-p">단계 New → Contacted → Engaged → Qualified → Handed off → Nurturing → Lost, 중복 병합, 담당자 배정 규칙, AI 점수(0~100, Cold/Warm/Hot)</p></div></div><div class="ux-row"><div class="ux-l">연락처·학생 기록</div><div><div class="ux-chips"><span class="ux-c">프로필</span><span class="ux-c">채널별 동의</span><span class="ux-c">활동 타임라인</span><span class="ux-c">메모</span><span class="ux-c">커스텀 필드</span><span class="ux-c">가져오기(열 매핑)</span><span class="ux-c">전역 검색</span></div></div></div><div class="ux-row"><div class="ux-l">통합 인박스</div><div><p class="ux-p">채널 필터, 보류 답장 승인, Copilot 초안, WhatsApp 창 상태</p></div></div><div class="ux-row"><div class="ux-l">여정(journey)</div><div><p class="ux-p">JSON 그래프 엔진(트리거, 대기, 조건, 발송, 작업, 필드 수정, 에이전트 호출, 승인).</p><p class="ux-p">시각 빌더는 없음(프론트는 세로 흐름 보기만)</p></div></div><p class="ux-p ux-dot">AI 에이전트 6개(Qualifier, Nurture + 상담 예약, Lead finder, Social responder, Copilot, Content) + 크레딧 원장</p><div class="ux-row"><div class="ux-l">지원·입학<span class="ux-tag">Phase 3</span></div><div><p class="ux-p">학생 포털, 버전 있는 지원서 양식, 문서함(악성코드 검사 격리, 만료 링크), 문서 검사, 담당자 검토, 입학 제안서(Word), 전자서명 웹훅(샌드박스), Stripe 예치금(학비의 25%, 문서 스스로 placeholder), 환불 승인, PRISMS 내보내기, 유학원·커미션</p></div></div><div class="ux-row"><div class="ux-l">확장<span class="ux-tag">Phase 4</span></div><div><p class="ux-p">등록 인원 예측(백테스트), Insights 에이전트(질문 → SQL), 연동 허브(SIS는 CSV/JSON 계약, Canvas LMS, SurveyMonkey, Google Forms), Microsoft 365, 설문·NPS, 플랜별 기능, CRICOS·ABN 조회, 음성 통화 <strong>샌드박스</strong>, 지원서 읽기 점수·중복 신원 검사, 학생 성공 알림, 오픈 API·웹훅, 보존 기간, 테넌트 내보내기, 지역 고정</p></div></div><div class="ux-row"><div class="ux-l">프론트(12/03~)</div><div><p class="ux-p">아래 "디자인 시각 자료" 참고</p></div></div><p class="ux-p ux-dot">Phase 0~4는 <strong>개발 단계</strong>이지 제품 모듈이 아님</p></div></div></div></div></section><section class="pg" id="2-12-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (12/06 Price Benchmark: 학생당 월 A$0.75~1.00, 사이트당 최저 약 A$149)
 </li><li>
@@ -4004,111 +3723,7 @@ Archive/ 폴더 없음. Gap Analysis가 말하는 Drive의 Phase 0-1/0-2/0-3 zip
 </li><li>
 클라우드 전용 문제 없이 폴더 전체를 읽음
 </li></ul>
-</div></div><section class="pg" id="2-13-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>12/08 기준 (v2):</strong> 호주 부동산 중개사무소용 AI-first CRM. 1.0의 기능 176개 위에 51개를 더해 227개. 핵심 변화는 <strong>AI 에이전트 5개</strong>(리드 생성, 이메일, WhatsApp, 협상, 전화·음성)와 <strong>기능마다 AI / Automation 스위치</strong>: AI가 실패·시간 초과·예산 소진·확신 부족이거나 같은 항목을 사람이 두 번 거절하면 규칙 기반 자동화로 넘어가고 주황 칩으로 이유를 보여 줌. 기능 26개(법, 돈, 보안, 공정성)는 자동화로 잠김
-</li><li>
-자율 수준 L0 제안 ~ L3 실행 후 보고. 계약, 주별 통지, 신탁 출금, 의심 거래 보고, 오퍼 수락, 세입자 선정, 광고 가격 변경은 에이전트가 할 수 없음(항상 사람)
-</li><li>
-화면: 직원용 웹 앱(Today, Inbox, Leads, Listings, Buyers, Inspections, Deals, Rentals, Agents, Approvals, Call Console 등)과 현장용 모바일 앱(오프라인 인스펙션)
-</li><li>
-아래 12/05 내용은 1.0 설명
-</li><li>
-<strong>호주 부동산 중개사무소용 CRM (AI-first, social-first).</strong> README 첫 줄 "AI-first, social-first real estate CRM". 중개인·중개사무소가 연락처, 리드, 매물, 인스펙션, 계약, 임대 관리, 상업 부동산, 분양(off-the-plan), 신탁 회계까지 한 시스템에서 처리하는 백엔드 API.
-</li><li>
-176개 기능을 20개 모듈(A~T)로 나누고, 사무소마다 켜고 끄는 <strong>기능 토글 + 7개 프리셋</strong>(주거 중개, 개인 중개인, 임대 관리, 상업, 개발사, 구매자 대리인, 프랜차이즈) 구조
-</li><li>
-모든 외부 발송(이메일, SMS, 소셜 게시, 광고)은 하나의 outbox를 지나며 <strong>compliance guardian</strong>이 동의(consent), 발신자 표시, 수신거부 링크, DNCR(호주 텔레마케팅 수신거부 명부), 가격 축소 광고(underquoting), 주거 광고 차별 문구를 검사
-</li><li>
-용어 설명
-<ul><li>
-ISA (Inside Sales Agent): 들어온 문의에 먼저 답하고 인스펙션을 잡아 주는 영업 보조. 여기서는 AI가 함
-</li><li>
-DNCR: 호주 Do Not Call Register. 전화 마케팅 금지 명부
-</li><li>
-Underquoting: 실제 예상가보다 낮게 광고해 사람을 모으는 것. VIC, NSW에서 불법
-</li><li>
-AML/CTF CDD: 자금세탁 방지 고객 확인(신분, PEP·제재 명단 검사, 위험 등급)
-</li><li>
-Trust accounting: 중개사무소가 고객 돈(계약금, 임대료)을 맡아 두는 신탁 계좌 장부. 주마다 법으로 감사
-</li><li>
-FIRB: 호주 외국인 투자 심의. 외국인의 기존 주택 매입 제한
-</li><li>
-WALE: 상업 부동산 임대 잔여 기간 가중 평균
-</li><li>
-MCP (Model Context Protocol): 외부 AI 에이전트가 이 CRM의 도구를 부를 수 있게 하는 표준 인터페이스
-</li></ul>
-</li><li>
-스택: Python 3.12, FastAPI, PostgreSQL 16(행 수준 보안 RLS), SQLAlchemy, Alembic, 배포 목표 Azure Australia East(Container Apps). AI는 Anthropic Claude API(claude-sonnet-4-5, claude-haiku-4-5), 키가 없으면 결정론적 가짜(stub) 응답
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-호주 부동산 중개사무소와 중개인: 주거 매매, 임대 관리(property management), 상업 부동산, 분양 개발사, 구매자 대리인(buyer's agent), 프랜차이즈 본사
-</li><li>
-사무소 안 사용자 역할: 권한 기반(roles and permissions), 여러 사무소·브랜드·조직 계층(multi-office, franchise)
-</li><li>
-외부 사용자(서명 링크 포털): 매도인(vendor), 임대인(landlord), 구매자, 임차인, 채널 파트너, 분양 구매자
-</li><li>
-호주 전용: 주별 규칙(VIC, NSW, QLD, SA, WA, ACT, TAS, NT), 호주 포털(REA, Domain), 호주 법(Spam Act, DNCR, AML/CTF, Privacy Act APP) 기준. 다른 나라 언급 없음
-</li><li>
-실제 고객사 이름 없음. README 예시 조직은 "Harbour Realty"(가상)
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-기능 토글 엔진: 176개 기능 + 20개 모듈, 사무소 &gt; 브랜드 &gt; 조직 &gt; 프리셋 순으로 결정, 상위 잠금(locked), 의존성 검사, 끄면 라우트·OpenAPI·AI 도구·예약 작업이 함께 사라짐. 필수 기능 7개(동의 기록, 수신거부, 권한, 호주 데이터 위치, 감사 로그, SSO·MFA, 설정 마법사)는 끌 수 없음
-</li><li>
-단일 발송 경로 + compliance guardian: 발송 직전 동의를 다시 확인, 철회된 동의는 이미 대기 중인 메시지까지 막음
-</li><li>
-테넌트 격리 3중: ORM 조건, 저장 시 검사, PostgreSQL RLS
-</li><li>
-해시 체인 감사 로그: 모든 쓰기가 감사 행을 남기고 변조 탐지, 신탁 거래는 DB 트리거로 삭제 금지
-</li><li>
-호주 규칙 내장(<code>core/rules.py</code>): 주별 쿨링오프 영업일, VIC 가격 범위 10% 제한, 임대 통지 기간·연체 기준, 경매 vendor bid, 긴급 수리 분류, 주거 광고 금지 타기팅(나이, 성별, 종교, 반경 24km 미만 등)
-</li><li>
-사람이 결정하는 지점: 의심 거래 보고, 강화 CDD, 주 양식 통지서 발급, 신탁 지출·정산 서명, 위험 AI 도구(발송, 지출, 게시, 법률)는 승인 대기열로
-</li></ul>
-</div></div><details class="pc pcd"><summary><span class="pc-t">주요 기능</span><span class="pc-p">연락처·관계(A): 통합 프로필·타임라인, 역할·관계, 중복 병합(동의 이력 보존), 스마트 리스트, 커스텀 필드, 모바일 동기화 API…</span></summary><div class="pc-b">
-<p>README의 단계별 표 기준. Phase 0~4는 <strong>개발 단계</strong>이고 제품 모듈은 A~T 20개 (아래 괄호는 기능 ID)</p>
-<ul><li>
-연락처·관계(A): 통합 프로필·타임라인, 역할·관계, 중복 병합(동의 이력 보존), 스마트 리스트, 커스텀 필드, 모바일 동기화 API
-</li><li>
-리드 수집·배분(B): 서명된 웹폼, REA/Domain 웹훅·포털 이메일 파싱, 라운드로빈·풀 배분, SLA 초과 시 다음 사람, 액션 플랜, 오픈홈 QR, 웹사이트 방문자 추적과 행동 점수
-</li><li>
-AI 리드 생성(C): AI ISA 즉답·인스펙션 예약(협상·법률 질문은 사람에게), Meta·TikTok·LinkedIn 리드 광고 웹훅, 목표와 예산으로 광고·통화 작업을 짜는 growth orchestrator(지출 상한), 매도 가능성, 휴면 리드 재활성화, 리드당 비용
-</li><li>
-프로스펙팅(D): 비교 매매 기반 시세 범위(CMA), 공개 가치 추정 페이지, 집주인 월간 업데이트, 담당 구역, DNCR 번호를 건너뛰는 파워 다이얼러, 동네 시장 리포트
-</li><li>
-소통(E): 통합 인박스, 양방향 SMS(STOP 처리), AI 답장 초안, AI 음성 에이전트(녹음 고지, 감정 예약), WhatsApp·소셜 DM, 통화 요약, 언어 감지·번역
-</li><li>
-마케팅(F): 이메일·SMS 캠페인, 분기 여정(journey), 매물 알림, 가격 경고가 붙은 AI 카피, 브로슈어·윈도우 카드, 매도인 부담 광고 주문
-</li><li>
-Social Studio(G): Facebook, Instagram, TikTok, LinkedIn 계정 연결과 승인 후 게시, AI 게시물·릴 대본, 매물 상태가 바뀌면 자동 초안, 유료 소셜, 댓글→리드 비공개 답장, 세로 매물 영상(FFmpeg 계획), 소셜 분석, 공개 게시물 리스닝
-</li><li>
-웹·포털(H): 중개사무소 웹사이트와 검색, AI 웹 상담, 매도인·임대인·구매자·임차인 포털, SEO 동네 페이지·매물 마이크로사이트
-</li><li>
-매물·매도인(I): 체크리스트, REA/Domain 송출, 공유 링크형 매도인 리포트, 전자서명 계약, AI 매물 설명, 가격 가이드 증거 기록과 underquoting 검사, 오프마켓 선공개
-</li><li>
-구매자·인스펙션(J, K): 구매자 매칭, 투자자 수익률·LVR, 캘린더 충돌 검사·ICS, 오픈홈 명부, 온라인 예약, 피드백 요청·요약, 노쇼 작업
-</li><li>
-오퍼·경매·거래(L): 딜 파이프라인, 체크리스트, AML 미완료 시 계약 발송 차단, 주별 쿨링오프, 디지털 오퍼 순위, 경매(신분 확인 등록, 온라인 입찰, VIC/NSW vendor bid 1회 규칙), 계약금 추적, 변호사·컨베이언서 딜룸
-</li><li>
-임대 관리(M): 렌트 롤, 합법적 항목만 받는 임대 신청, 연체(1·3·7일 SMS, 기준 도달 시 주 통지서 초안), AI 수리 분류와 업체 배정, 입주·정기·퇴거 점검(주별 주기), 사람만 발급하는 통지서, 12개월 1회 임대료 인상 규칙, 화재경보기·가스·전기·보증금 일정, 임대인·임차인 포털
-</li><li>
-상업(N): 임대 스케줄·WALE, 12·6·3개월 중요 날짜 알림, 임대 파이프라인, 비밀유지 동의 후 IM 열람, 법인 조회(stand-in), $/m² 비교, 관리비 예산·정산
-</li><li>
-분양·개발(O): 프로젝트·로트, 가격표 재조정(낙관적 잠금), 동시 홀드 경쟁 방지, EOI·홀딩 디파짓, 채널 파트너 포털, 계약~정산 파이프라인(선셋 경고), 디스플레이 키오스크, 공사 진행 소식·구매자 포털, 대출기관 presales 리포트, FIRB 검사
-</li><li>
-백오피스·신탁(P): 커미션 분배(GST, 프랜차이즈 수수료, 상한), Xero/MYOB 인보이스(stand-in), 매매·임대 신탁 계좌(마이너스 불가, 순차 영수증 번호, 역분개만), 은행 대사(CSV, 자동 매칭, 3-way reconciliation 균형 시에만 서명), 에이전트 정산
-</li><li>
-팀(Q): 목표·점수판, 작업·워크플로 규칙, 브랜드 키트, 공유 리드 풀, 채용 온보딩 체크리스트, AI 통화 코칭 점수
-</li><li>
-분석(R): 대시보드, 퍼널, 자연어 리포트(허용된 의미 계층만), 아침 브리핑, 정산·커미션·공실 예측, 이상 알림
-</li><li>
-AI 플랫폼(S): 내 데이터 Copilot, 승인 대기열(수정 후 승인), 지식 베이스, 에이전트 라이브러리(자율 상한), MCP 서버, 문서 추출, 노코드 에이전트 빌더
-</li><li>
-컴플라이언스·연동(T): AML/CTF CDD, DNCR 30일 캐시, 호주 데이터 위치, 해시 체인 감사 로그, Entra ID SSO·MFA, API 키, 서명된 웹훅, 통합 마켓플레이스, 주거 광고 차별 검사, 주별 중개법 규칙
-</li></ul>
-</div></details></div></section><section class="pg" id="2-13-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-13-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>12/08 기준 (v2):</strong> 호주 부동산 중개사무소용 AI-first CRM. 1.0의 기능 176개 위에 51개를 더해 227개. 핵심 변화는 <strong>AI 에이전트 5개</strong>(리드 생성, 이메일, WhatsApp, 협상, 전화·음성)와 <strong>기능마다 AI / Automation 스위치</strong>: AI가 실패·시간 초과·예산 소진·확신 부족이거나 같은 항목을 사람이 두 번 거절하면 규칙 기반 자동화로 넘어가고 주황 칩으로 이유를 보여 줌. 기능 26개(법, 돈, 보안, 공정성)는 자동화로 잠김</p><p class="ux-p ux-dot">자율 수준 L0 제안 ~ L3 실행 후 보고. 계약, 주별 통지, 신탁 출금, 의심 거래 보고, 오퍼 수락, 세입자 선정, 광고 가격 변경은 에이전트가 할 수 없음(항상 사람)</p><div class="ux-row"><div class="ux-l">화면</div><div><p class="ux-p">직원용 웹 앱(Today, Inbox, Leads, Listings, Buyers, Inspections, Deals, Rentals, Agents, Approvals, Call Console 등)과 현장용 모바일 앱(오프라인 인스펙션)</p></div></div><div class="ux-h ux-div">아래 12/05 내용은 1.0 설명</div><p class="ux-p ux-dot"><strong>호주 부동산 중개사무소용 CRM (AI-first, social-first).</strong> README 첫 줄 "AI-first, social-first real estate CRM". 중개인·중개사무소가 연락처, 리드, 매물, 인스펙션, 계약, 임대 관리, 상업 부동산, 분양(off-the-plan), 신탁 회계까지 한 시스템에서 처리하는 백엔드 API.</p><p class="ux-p ux-dot">176개 기능을 20개 모듈(A~T)로 나누고, 사무소마다 켜고 끄는 <strong>기능 토글 + 7개 프리셋</strong>(주거 중개, 개인 중개인, 임대 관리, 상업, 개발사, 구매자 대리인, 프랜차이즈) 구조</p><p class="ux-p ux-dot">모든 외부 발송(이메일, SMS, 소셜 게시, 광고)은 하나의 outbox를 지나며 <strong>compliance guardian</strong>이 동의(consent), 발신자 표시, 수신거부 링크, DNCR(호주 텔레마케팅 수신거부 명부), 가격 축소 광고(underquoting), 주거 광고 차별 문구를 검사</p><details class="ux-gl"><summary>용어 설명</summary><dl><dt>ISA (Inside Sales Agent)</dt><dd>들어온 문의에 먼저 답하고 인스펙션을 잡아 주는 영업 보조. 여기서는 AI가 함</dd><dt>DNCR</dt><dd>호주 Do Not Call Register. 전화 마케팅 금지 명부</dd><dt>Underquoting</dt><dd>실제 예상가보다 낮게 광고해 사람을 모으는 것. VIC, NSW에서 불법</dd><dt>AML/CTF CDD</dt><dd>자금세탁 방지 고객 확인(신분, PEP·제재 명단 검사, 위험 등급)</dd><dt>Trust accounting</dt><dd>중개사무소가 고객 돈(계약금, 임대료)을 맡아 두는 신탁 계좌 장부. 주마다 법으로 감사</dd><dt>FIRB</dt><dd>호주 외국인 투자 심의. 외국인의 기존 주택 매입 제한</dd><dt>WALE</dt><dd>상업 부동산 임대 잔여 기간 가중 평균</dd><dt>MCP (Model Context Protocol)</dt><dd>외부 AI 에이전트가 이 CRM의 도구를 부를 수 있게 하는 표준 인터페이스</dd></dl></details><div class="ux-row"><div class="ux-l">스택</div><div><div class="ux-chips"><span class="ux-c">Python 3.12</span><span class="ux-c">FastAPI</span><span class="ux-c">PostgreSQL 16(행 수준 보안 RLS)</span><span class="ux-c">SQLAlchemy</span><span class="ux-c">Alembic</span><span class="ux-c">배포 목표 Azure Australia East(Container Apps)</span></div><p class="ux-p">AI는 Anthropic Claude API(claude-sonnet-4-5, claude-haiku-4-5), 키가 없으면 결정론적 가짜(stub) 응답</p></div></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">호주 부동산 중개사무소와 중개인</div><div><div class="ux-chips"><span class="ux-c">주거 매매</span><span class="ux-c">임대 관리(property management)</span><span class="ux-c">상업 부동산</span><span class="ux-c">분양 개발사</span><span class="ux-c">구매자 대리인(buyer's agent)</span><span class="ux-c">프랜차이즈 본사</span></div></div></div><div class="ux-row"><div class="ux-l">사무소 안 사용자 역할</div><div><p class="ux-p">권한 기반(roles and permissions), 여러 사무소·브랜드·조직 계층(multi-office, franchise)</p></div></div><div class="ux-row"><div class="ux-l">외부 사용자(서명 링크 포털)</div><div><div class="ux-chips"><span class="ux-c">매도인(vendor)</span><span class="ux-c">임대인(landlord)</span><span class="ux-c">구매자</span><span class="ux-c">임차인</span><span class="ux-c">채널 파트너</span><span class="ux-c">분양 구매자</span></div></div></div><div class="ux-row"><div class="ux-l">호주 전용</div><div><p class="ux-p">주별 규칙(VIC, NSW, QLD, SA, WA, ACT, TAS, NT), 호주 포털(REA, Domain), 호주 법(Spam Act, DNCR, AML/CTF, Privacy Act APP) 기준.</p><p class="ux-p">다른 나라 언급 없음</p></div></div><p class="ux-p ux-dot">실제 고객사 이름 없음. README 예시 조직은 "Harbour Realty"(가상)</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-feats"><div class="ux-f"><div class="ux-ft">기능 토글 엔진</div><div class="ux-fb">176개 기능 + 20개 모듈, 사무소 &gt; 브랜드 &gt; 조직 &gt; 프리셋 순으로 결정, 상위 잠금(locked), 의존성 검사, 끄면 라우트·OpenAPI·AI 도구·예약 작업이 함께 사라짐. 필수 기능 7개(동의 기록, 수신거부, 권한, 호주 데이터 위치, 감사 로그, SSO·MFA, 설정 마법사)는 끌 수 없음 </div></div><div class="ux-f"><div class="ux-ft">단일 발송 경로 + compliance guardian</div><div class="ux-fb">발송 직전 동의를 다시 확인, 철회된 동의는 이미 대기 중인 메시지까지 막음 </div></div><div class="ux-f"><div class="ux-ft">테넌트 격리 3중</div><div class="ux-fb">ORM 조건, 저장 시 검사, PostgreSQL RLS </div></div><div class="ux-f"><div class="ux-ft">해시 체인 감사 로그</div><div class="ux-fb">모든 쓰기가 감사 행을 남기고 변조 탐지, 신탁 거래는 DB 트리거로 삭제 금지 </div></div><div class="ux-f"><div class="ux-ft">호주 규칙 내장(<code>core/rules.py</code>)</div><div class="ux-fb">주별 쿨링오프 영업일, VIC 가격 범위 10% 제한, 임대 통지 기간·연체 기준, 경매 vendor bid, 긴급 수리 분류, 주거 광고 금지 타기팅(나이, 성별, 종교, 반경 24km 미만 등) </div></div><div class="ux-f"><div class="ux-ft">사람이 결정하는 지점</div><div class="ux-fb">의심 거래 보고, 강화 CDD, 주 양식 통지서 발급, 신탁 지출·정산 서명, 위험 AI 도구(발송, 지출, 게시, 법률)는 승인 대기열로 </div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-h">README의 단계별 표 기준. Phase 0~4는 <strong>개발 단계</strong>이고 제품 모듈은 A~T 20개 (아래 괄호는 기능 ID)</div><div class="ux-rows"><div class="ux-row"><div class="ux-l">연락처·관계<span class="ux-tag">A</span></div><div><div class="ux-chips"><span class="ux-c">통합 프로필·타임라인</span><span class="ux-c">역할·관계</span><span class="ux-c">중복 병합(동의 이력 보존)</span><span class="ux-c">스마트 리스트</span><span class="ux-c">커스텀 필드</span><span class="ux-c">모바일 동기화 API</span></div></div></div><div class="ux-row"><div class="ux-l">리드 수집·배분<span class="ux-tag">B</span></div><div><div class="ux-chips"><span class="ux-c">서명된 웹폼</span><span class="ux-c">REA/Domain 웹훅·포털 이메일 파싱</span><span class="ux-c">라운드로빈·풀 배분</span><span class="ux-c">SLA 초과 시 다음 사람</span><span class="ux-c">액션 플랜</span><span class="ux-c">오픈홈 QR</span><span class="ux-c">웹사이트 방문자 추적과 행동 점수</span></div></div></div><div class="ux-row"><div class="ux-l">AI 리드 생성<span class="ux-tag">C</span></div><div><p class="ux-p">AI ISA 즉답·인스펙션 예약(협상·법률 질문은 사람에게), Meta·TikTok·LinkedIn 리드 광고 웹훅, 목표와 예산으로 광고·통화 작업을 짜는 growth orchestrator(지출 상한), 매도 가능성, 휴면 리드 재활성화, 리드당 비용</p></div></div><div class="ux-row"><div class="ux-l">프로스펙팅<span class="ux-tag">D</span></div><div><p class="ux-p">비교 매매 기반 시세 범위(CMA), 공개 가치 추정 페이지, 집주인 월간 업데이트, 담당 구역, DNCR 번호를 건너뛰는 파워 다이얼러, 동네 시장 리포트</p></div></div><div class="ux-row"><div class="ux-l">소통<span class="ux-tag">E</span></div><div><div class="ux-chips"><span class="ux-c">통합 인박스</span><span class="ux-c">양방향 SMS(STOP 처리)</span><span class="ux-c">AI 답장 초안</span><span class="ux-c">AI 음성 에이전트(녹음 고지, 감정 예약)</span><span class="ux-c">WhatsApp·소셜 DM</span><span class="ux-c">통화 요약</span><span class="ux-c">언어 감지·번역</span></div></div></div><div class="ux-row"><div class="ux-l">마케팅<span class="ux-tag">F</span></div><div><p class="ux-p">이메일·SMS 캠페인, 분기 여정(journey), 매물 알림, 가격 경고가 붙은 AI 카피, 브로슈어·윈도우 카드, 매도인 부담 광고 주문</p></div></div><div class="ux-row"><div class="ux-l">Social Studio<span class="ux-tag">G</span></div><div><p class="ux-p">Facebook, Instagram, TikTok, LinkedIn 계정 연결과 승인 후 게시, AI 게시물·릴 대본, 매물 상태가 바뀌면 자동 초안, 유료 소셜, 댓글→리드 비공개 답장, 세로 매물 영상(FFmpeg 계획), 소셜 분석, 공개 게시물 리스닝</p></div></div><div class="ux-row"><div class="ux-l">웹·포털<span class="ux-tag">H</span></div><div><p class="ux-p">중개사무소 웹사이트와 검색, AI 웹 상담, 매도인·임대인·구매자·임차인 포털, SEO 동네 페이지·매물 마이크로사이트</p></div></div><div class="ux-row"><div class="ux-l">매물·매도인<span class="ux-tag">I</span></div><div><div class="ux-chips"><span class="ux-c">체크리스트</span><span class="ux-c">REA/Domain 송출</span><span class="ux-c">공유 링크형 매도인 리포트</span><span class="ux-c">전자서명 계약</span><span class="ux-c">AI 매물 설명</span><span class="ux-c">가격 가이드 증거 기록과 underquoting 검사</span><span class="ux-c">오프마켓 선공개</span></div></div></div><div class="ux-row"><div class="ux-l">구매자·인스펙션<span class="ux-tag">J, K</span></div><div><div class="ux-chips"><span class="ux-c">구매자 매칭</span><span class="ux-c">투자자 수익률·LVR</span><span class="ux-c">캘린더 충돌 검사·ICS</span><span class="ux-c">오픈홈 명부</span><span class="ux-c">온라인 예약</span><span class="ux-c">피드백 요청·요약</span><span class="ux-c">노쇼 작업</span></div></div></div><div class="ux-row"><div class="ux-l">오퍼·경매·거래<span class="ux-tag">L</span></div><div><p class="ux-p">딜 파이프라인, 체크리스트, AML 미완료 시 계약 발송 차단, 주별 쿨링오프, 디지털 오퍼 순위, 경매(신분 확인 등록, 온라인 입찰, VIC/NSW vendor bid 1회 규칙), 계약금 추적, 변호사·컨베이언서 딜룸</p></div></div><div class="ux-row"><div class="ux-l">임대 관리<span class="ux-tag">M</span></div><div><p class="ux-p">렌트 롤, 합법적 항목만 받는 임대 신청, 연체(1·3·7일 SMS, 기준 도달 시 주 통지서 초안), AI 수리 분류와 업체 배정, 입주·정기·퇴거 점검(주별 주기), 사람만 발급하는 통지서, 12개월 1회 임대료 인상 규칙, 화재경보기·가스·전기·보증금 일정, 임대인·임차인 포털</p></div></div><div class="ux-row"><div class="ux-l">상업<span class="ux-tag">N</span></div><div><div class="ux-chips"><span class="ux-c">임대 스케줄·WALE</span><span class="ux-c">12·6·3개월 중요 날짜 알림</span><span class="ux-c">임대 파이프라인</span><span class="ux-c">비밀유지 동의 후 IM 열람</span><span class="ux-c">법인 조회(stand-in)</span><span class="ux-c">$/m² 비교</span><span class="ux-c">관리비 예산·정산</span></div></div></div><div class="ux-row"><div class="ux-l">분양·개발<span class="ux-tag">O</span></div><div><div class="ux-chips"><span class="ux-c">프로젝트·로트</span><span class="ux-c">가격표 재조정(낙관적 잠금)</span><span class="ux-c">동시 홀드 경쟁 방지</span><span class="ux-c">EOI·홀딩 디파짓</span><span class="ux-c">채널 파트너 포털</span><span class="ux-c">계약~정산 파이프라인(선셋 경고)</span><span class="ux-c">디스플레이 키오스크</span><span class="ux-c">공사 진행 소식·구매자 포털</span><span class="ux-c">대출기관 presales 리포트</span><span class="ux-c">FIRB 검사</span></div></div></div><div class="ux-row"><div class="ux-l">백오피스·신탁<span class="ux-tag">P</span></div><div><p class="ux-p">커미션 분배(GST, 프랜차이즈 수수료, 상한), Xero/MYOB 인보이스(stand-in), 매매·임대 신탁 계좌(마이너스 불가, 순차 영수증 번호, 역분개만), 은행 대사(CSV, 자동 매칭, 3-way reconciliation 균형 시에만 서명), 에이전트 정산</p></div></div><div class="ux-row"><div class="ux-l">팀<span class="ux-tag">Q</span></div><div><div class="ux-chips"><span class="ux-c">목표·점수판</span><span class="ux-c">작업·워크플로 규칙</span><span class="ux-c">브랜드 키트</span><span class="ux-c">공유 리드 풀</span><span class="ux-c">채용 온보딩 체크리스트</span><span class="ux-c">AI 통화 코칭 점수</span></div></div></div><div class="ux-row"><div class="ux-l">분석<span class="ux-tag">R</span></div><div><div class="ux-chips"><span class="ux-c">대시보드</span><span class="ux-c">퍼널</span><span class="ux-c">자연어 리포트(허용된 의미 계층만)</span><span class="ux-c">아침 브리핑</span><span class="ux-c">정산·커미션·공실 예측</span><span class="ux-c">이상 알림</span></div></div></div><div class="ux-row"><div class="ux-l">AI 플랫폼<span class="ux-tag">S</span></div><div><div class="ux-chips"><span class="ux-c">내 데이터 Copilot</span><span class="ux-c">승인 대기열(수정 후 승인)</span><span class="ux-c">지식 베이스</span><span class="ux-c">에이전트 라이브러리(자율 상한)</span><span class="ux-c">MCP 서버</span><span class="ux-c">문서 추출</span><span class="ux-c">노코드 에이전트 빌더</span></div></div></div><div class="ux-row"><div class="ux-l">컴플라이언스·연동<span class="ux-tag">T</span></div><div><div class="ux-chips"><span class="ux-c">AML/CTF CDD</span><span class="ux-c">DNCR 30일 캐시</span><span class="ux-c">호주 데이터 위치</span><span class="ux-c">해시 체인 감사 로그</span><span class="ux-c">Entra ID SSO·MFA</span><span class="ux-c">API 키</span><span class="ux-c">서명된 웹훅</span><span class="ux-c">통합 마켓플레이스</span><span class="ux-c">주거 광고 차별 검사</span><span class="ux-c">주별 중개법 규칙</span></div></div></div></div></div></div></div></section><section class="pg" id="2-13-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (1.0 문서: 사용자당 A$99 / 249 / 399, illustrative. v2 문서에는 없음)
 </li><li>
@@ -4502,107 +4117,7 @@ README가 근거로 든 "승인된 문서 4개"(Architectural System Document, C
 </li><li>
 클라우드 전용 문제 없이 폴더 전체를 읽음
 </li></ul>
-</div></div><section class="pg" id="2-14-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>12/08 기준 (v1.4.0):</strong> 호텔, 예약, 투숙객, 투어, 행사, 다이닝, 운영을 다루는 숙박·관광 AI-first CRM. v1.2의 "CRM 백엔드"에서 <strong>호텔 운영 화면(예약, 객실·하우스키핑, 요금·채널 가격 일치, 야간 감사, 근무표)과 투숙객 포털, 홈페이지용 예약 위젯</strong>까지 넓어짐. 기능 스위치 227개, 에이전트 자율 L0~L3과 승인 대기열, 테넌트 브랜드 키트(로고·색·도메인)
-</li><li>
-아래 12/05 내용은 v1.2 설명
-</li><li>
-<strong>호텔·리조트·레스토랑·바·이벤트 장소·여행사용 "AI 우선, 소셜 우선" CRM의 백엔드 API.</strong> README 첫 줄 그대로 "AI-first, social-first CRM for hotels, resorts, restaurants, bars, venues, events and travel operators"
-</li><li>
-한 시스템 안에 손님 프로필(CRM), 대화형 예약 AI(웹챗·WhatsApp·전화), 소셜 미디어 게시·DM 수신함, 마케팅 자동화, 단체·기업·웨딩 영업(제안서·계약·BEO), 매출 예측, 로열티·리뷰, 컴플라이언스를 다 넣음. 기능 카탈로그 212개, 21개 모듈(A~U)
-</li><li>
-같은 회사의 "Pulse 제품군" 중 하나: 코드가 <code>pulse-hooks/2.1</code>이라는 공통 이벤트 규격을 정의하고 retailpulse, estatepulse, edupulse, kinderpulse, carepulse, buildpulse의 기본값까지 같이 들고 있음(app/core/hookset.py). README는 "RetailPulse와 같은 스택·패턴"이라고 명시
-</li><li>
-이름은 확정 아님: 결정 D-6 "HospitalityPulse, working name pending trademark check"
-</li><li>
-용어 설명
-<ul><li>
-PMS: 호텔 객실·예약 관리 시스템(Mews, Oracle OPERA 등). POS: 식당 계산대 시스템(Square, Toast)
-</li><li>
-OTA: Booking.com, Expedia 같은 온라인 여행사. GDS: 여행사용 예약 네트워크(Amadeus)
-</li><li>
-RMS: 객실 요금 추천 시스템(IDeaS, Duetto). BEO: 행사 주문서(시간표·메뉴·인원·배치도)
-</li><li>
-Regional stamp: 나라별로 따로 띄우는 서버 묶음. 여기선 us, ca, uk, au(NZ 포함), asia(싱가포르), jp 6개
-</li><li>
-RLS: PostgreSQL의 행 단위 보안. 테넌트(고객사) 데이터가 섞이지 않게 DB에서 막음
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-업종 프리셋 5개(catalogue.json presets): Hotel and resort, Restaurant and bar group, Venue and events, Travel and tourism operator, Enterprise hospitality group
-</li><li>
-대상 국가: 미국, 캐나다, 영국, 호주, 뉴질랜드, 말레이시아(및 동남아), 일본 (결정 D-4, regions.py). <strong>호주 단독이 아니라 7개국 동시 전제</strong>
-</li><li>
-사용자: owner, admin, manager, staff, readonly 역할(security.py) + 손님(게스트 포털, 매직 링크) + 웨딩·행사 플래너(30일 링크 포털)
-</li><li>
-파일럿: <code>app/seeds/pilot_profiles.py</code>에 <strong>실제 회사 이름</strong>으로 목표 10곳 + 백업 7곳 + 가상 1곳(예: Lettuce Entertain You, Union Square Hospitality Group, Solotel, YTL Hotels, Hoshino Resorts 등). 코드 주석이 "No contact has been made", "seed/demo tenant profiles and test scenarios ONLY"라고 명시. 데모 테넌트 이름은 "DEMO · &lt;회사명&gt;"으로 만들어짐(scripts/seed_pilots.py)
-</li><li>
-외부 판매 SaaS 전제: 요금제 4개(starter, growth, scale, enterprise), 고객사 프로비저닝 API, 국가별 서버
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-한 손님 기록에 모든 채널: 웹챗, WhatsApp, SMS, 이메일, 전화, Facebook·Instagram DM, OTA 메시지가 하나의 수신함과 손님 프로필로
-</li><li>
-AI 에이전트가 예약까지: 객실·테이블 예약 에이전트, 컨시어지, 고객지원, 단체 RFP 접수, 웨딩 상담, 가격 협상 에이전트. 단 금액·환불·크레딧은 자율 수준(L0~L3)과 승인 대기열로 사람에게
-</li><li>
-AI 안전 규칙이 코드에 있음: 가격은 도구 결과에서만, 알레르기 "free" 주장은 승인된 지식에서만, 카드번호 마스킹, 프롬프트 인젝션 표시(guardrails.py)
-</li><li>
-기능 하나하나 켜고 끄기: 212개 기능 토글(요금제 → 프리셋 → 조직 → 브랜드·호텔 → 아울렛 순서, 의존성 검사)
-</li><li>
-데이터 거주(residency) 설계: 6개 지역 서버, Azure OpenAI는 지역 배포만(Global 금지), 일본 데이터는 일본 안에(APPI)
-</li><li>
-AI는 Azure OpenAI 한 곳만 + 오프라인 규칙 기반 대체. 다른 AI 주소는 시작 시 거부
-</li></ul>
-</div></div><details class="pc pcd"><summary><span class="pc-t">주요 기능</span><span class="pc-p">A 플랫폼: 멀티 호텔·아울렛 테넌시, 역할, 기능 토글, 감사 로그, 샌드박스(데모 조직 복제 후 운영 반영), 직원 모바일 백엔드(푸시)…</span></summary><div class="pc-b">
-<p>README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 212개 전부 "delivered"로 등록됨</p>
-<ul><li>
-A 플랫폼: 멀티 호텔·아울렛 테넌시, 역할, 기능 토글, 감사 로그, 샌드박스(데모 조직 복제 후 운영 반영), 직원 모바일 백엔드(푸시)
-</li><li>
-B 손님 데이터: 통합 프로필 + AI 요약, 동일인 병합(되돌리기 가능), 선호·알레르기·기념일, CSV 가져오기 AI 매핑, 데이터 웨어하우스 내보내기
-</li><li>
-C 연동: Mews PMS(첫 커넥터), Oracle OPERA(OHIP), Amadeus GDS, Square POS, 예약엔진 웹훅, Booking.com·Expedia 메시지, RMS(IDeaS·Duetto·Atomize), 이벤트 플랫폼(Cvent·Delphi·Tripleseat), Rezdy 투어
-</li><li>
-D 리드 생성 에이전트: 리드 오케스트레이터, 댓글 → DM 전환, 리드폼 즉시 응답, RFP 접수, 웨딩 에이전트, 리드 점수, 기업·여행사 잠재고객 발굴(국가별 콜드메일 규칙), 크리에이터(인플루언서) 검색, 추천인 제도, AI 검색엔진 노출용 schema.org·llms.txt
-</li><li>
-E 소셜 허브: Facebook, Instagram, LinkedIn, TikTok 계정 연결, AI 콘텐츠 스튜디오, 승인 후 최적 시간 예약 게시, 댓글·DM 수신함, AI 댓글 관리, Meta 리드 광고, 소셜 리스닝, UGC 사용 권한 받기
-</li><li>
-F 대화형 예약: 예약·테이블·컨시어지·지원 에이전트, 웹챗·WhatsApp·SMS, AI 고지, 번역, Stripe 결제 링크(보증금)
-</li><li>
-G 음성: Azure Communication Services 전화 응대(AI임을 밝히고 녹음 동의 먼저), WhatsApp 음성 메모 받아쓰기, 예약 재확인 전화, 직원 음성 명령
-</li><li>
-H 협상·패키지: 요금 정책 엔진(최저가 = BAR x % 와 RMS 최저가 중 높은 쪽), 협상 에이전트(최저가는 절대 노출 안 함), 단체 견적, 패키지 마진 검사, 업셀
-</li><li>
-I 마케팅 에이전트: 이메일·SMS·WhatsApp 템플릿, AI 카피라이터, 프롬프트 한 줄로 캠페인 초안, 여정 자동화 8종, A/B 테스트, 동의·수신거부·빈도 제한(7일 3회)·야간 금지(21~09시), 최적 발송 시간, 다음 행동 추천, AI 이미지, 유료 광고 예산 이동
-</li><li>
-J 세분화·예측: 규칙·자연어 세그먼트, RFM, 재방문·노쇼·취소 확률, 할인 민감도, 기념일 감지
-</li><li>
-K 개인화·손님 경험: VIP·알레르기 도착 알림, 온라인 체크인(여권 암호화), 일정 추천, 객실 요청 → ALICE·HotSOS 등, 게스트 포털, 룸서비스 주문, 팁
-</li><li>
-L 로열티·리뷰: 포인트·등급·유료 클럽, 기프트카드(국가별 최소 유효기간), 리뷰 요청(리뷰 게이팅 없음), 리뷰 답글 에이전트, 설문 NPS, 경쟁사 평점 비교, 챌린지
-</li><li>
-M 서비스: 통합 수신함, AI 분류, SLA 큐, 직원 인계, 서비스 회복 보상, 분실물, 대화·통화 품질 점수
-</li><li>
-N 단체·기업·행사 영업: 계정·기회·파이프라인, 객실 블록, 행사장 다이어리, 제안서·계약(사람 승인 필수), 전자서명, BEO, 결제 일정·인보이스(Xero), 기업 요율, 영업 시퀀스, 플래너 포털, 딜 위험
-</li><li>
-O 매출 인텔리전스: 90일 객실 예측(점유율·ADR·RevPAR), 커버 수 예측, 이벤트 파이프라인, 페이스, 직판 vs OTA, 자연어 분석, 매일 GM 브리핑, 경쟁 세트 지표(MPI·ARI·RGI)
-</li><li>
-P 레스토랑·바: 테이블 예약, POS 연결, 노쇼 카드 홀드, 프라이빗 다이닝, 티켓 행사, 배달 플랫폼, 메뉴 엔지니어링, 바 탭(연령 확인)
-</li><li>
-Q 여행·투어: 투어 상품·출발편, 여행사·DMC 요율, 픽업·추가상품, 다일 일정, 날씨 취소
-</li><li>
-R AI 에이전트 상거래: ChatGPT 같은 AI 비서용 예약 API(<code>agentic</code> 스코프), 에이전트 간 서명된 오퍼, MCP 서버, Google 호텔 가격 피드
-</li><li>
-S 컴플라이언스: 채널·목적별 동의, 열람·삭제 요청, 카드 마스킹, 사기 탐지, SMS 발신자 등록, 국가별 주류 문구 차단
-</li><li>
-T 연동·확장: 결제, 서명 웹훅, 앱 마켓플레이스, 회계, 광고 플랫폼, Zapier·Make·n8n, Wi-Fi 포털, M365·Google Workspace
-</li><li>
-U AI 워크스페이스: 코파일럿, 에이전트 스튜디오(커스텀 에이전트, L2까지), 에이전트 템플릿, "디지털 직원", 프롬프트 단축어
-</li><li>
-README의 Phase 0~3, increment 1.1~3.2는 <strong>개발 단계</strong>이지 제품 모듈이 아님
-</li></ul>
-</div></details></div></section><section class="pg" id="2-14-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-14-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>12/08 기준 (v1.4.0):</strong> 호텔, 예약, 투숙객, 투어, 행사, 다이닝, 운영을 다루는 숙박·관광 AI-first CRM. v1.2의 "CRM 백엔드"에서 <strong>호텔 운영 화면(예약, 객실·하우스키핑, 요금·채널 가격 일치, 야간 감사, 근무표)과 투숙객 포털, 홈페이지용 예약 위젯</strong>까지 넓어짐. 기능 스위치 227개, 에이전트 자율 L0~L3과 승인 대기열, 테넌트 브랜드 키트(로고·색·도메인)</p><div class="ux-h ux-div">아래 12/05 내용은 v1.2 설명</div><p class="ux-p ux-dot"><strong>호텔·리조트·레스토랑·바·이벤트 장소·여행사용 "AI 우선, 소셜 우선" CRM의 백엔드 API.</strong> README 첫 줄 그대로 "AI-first, social-first CRM for hotels, resorts, restaurants, bars, venues, events and travel operators"</p><p class="ux-p ux-dot">한 시스템 안에 손님 프로필(CRM), 대화형 예약 AI(웹챗·WhatsApp·전화), 소셜 미디어 게시·DM 수신함, 마케팅 자동화, 단체·기업·웨딩 영업(제안서·계약·BEO), 매출 예측, 로열티·리뷰, 컴플라이언스를 다 넣음. 기능 카탈로그 212개, 21개 모듈(A~U)</p><div class="ux-row"><div class="ux-l">같은 회사의 "Pulse 제품군" 중 하나</div><div><p class="ux-p">코드가 <code>pulse-hooks/2.1</code>이라는 공통 이벤트 규격을 정의하고 retailpulse, estatepulse, edupulse, kinderpulse, carepulse, buildpulse의 기본값까지 같이 들고 있음(app/core/hookset.py).</p><p class="ux-p">README는 "RetailPulse와 같은 스택·패턴"이라고 명시</p></div></div><div class="ux-row"><div class="ux-l">이름은 확정 아님</div><div><p class="ux-p">결정 D-6 "HospitalityPulse, working name pending trademark check"</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>PMS</dt><dd>호텔 객실·예약 관리 시스템(Mews, Oracle OPERA 등). POS: 식당 계산대 시스템(Square, Toast)</dd><dt>OTA</dt><dd>Booking.com, Expedia 같은 온라인 여행사. GDS: 여행사용 예약 네트워크(Amadeus)</dd><dt>RMS</dt><dd>객실 요금 추천 시스템(IDeaS, Duetto). BEO: 행사 주문서(시간표·메뉴·인원·배치도)</dd><dt>Regional stamp</dt><dd>나라별로 따로 띄우는 서버 묶음. 여기선 us, ca, uk, au(NZ 포함), asia(싱가포르), jp 6개</dd><dt>RLS</dt><dd>PostgreSQL의 행 단위 보안. 테넌트(고객사) 데이터가 섞이지 않게 DB에서 막음</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">업종 프리셋 5개(catalogue.json presets)</div><div><div class="ux-chips"><span class="ux-c">Hotel and resort</span><span class="ux-c">Restaurant and bar group</span><span class="ux-c">Venue and events</span><span class="ux-c">Travel and tourism operator</span><span class="ux-c">Enterprise hospitality group</span></div></div></div><div class="ux-row"><div class="ux-l">대상 국가</div><div><div class="ux-chips"><span class="ux-c">미국</span><span class="ux-c">캐나다</span><span class="ux-c">영국</span><span class="ux-c">호주</span><span class="ux-c">뉴질랜드</span><span class="ux-c">말레이시아(및 동남아)</span><span class="ux-c">일본 (결정 D-4, regions.py)</span></div><p class="ux-p"><strong>호주 단독이 아니라 7개국 동시 전제</strong></p></div></div><div class="ux-row"><div class="ux-l">사용자</div><div><p class="ux-p">owner, admin, manager, staff, readonly 역할(security.py) + 손님(게스트 포털, 매직 링크) + 웨딩·행사 플래너(30일 링크 포털)</p></div></div><div class="ux-row"><div class="ux-l">파일럿</div><div><p class="ux-p"><code>app/seeds/pilot_profiles.py</code>에 <strong>실제 회사 이름</strong>으로 목표 10곳 + 백업 7곳 + 가상 1곳(예: Lettuce Entertain You, Union Square Hospitality Group, Solotel, YTL Hotels, Hoshino Resorts 등).</p><p class="ux-p">코드 주석이 "No contact has been made", "seed/demo tenant profiles and test scenarios ONLY"라고 명시.</p><p class="ux-p">데모 테넌트 이름은 "DEMO · &lt;회사명&gt;"으로 만들어짐(scripts/seed_pilots.py)</p></div></div><div class="ux-row"><div class="ux-l">외부 판매 SaaS 전제</div><div><p class="ux-p">요금제 4개(starter, growth, scale, enterprise), 고객사 프로비저닝 API, 국가별 서버</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">한 손님 기록에 모든 채널</div><div><p class="ux-p">웹챗, WhatsApp, SMS, 이메일, 전화, Facebook·Instagram DM, OTA 메시지가 하나의 수신함과 손님 프로필로</p></div></div><div class="ux-row"><div class="ux-l">AI 에이전트가 예약까지</div><div><div class="ux-chips"><span class="ux-c">객실·테이블 예약 에이전트</span><span class="ux-c">컨시어지</span><span class="ux-c">고객지원</span><span class="ux-c">단체 RFP 접수</span><span class="ux-c">웨딩 상담</span><span class="ux-c">가격 협상 에이전트</span></div><p class="ux-p">단 금액·환불·크레딧은 자율 수준(L0~L3)과 승인 대기열로 사람에게</p></div></div><div class="ux-row"><div class="ux-l">AI 안전 규칙이 코드에 있음</div><div><p class="ux-p">가격은 도구 결과에서만, 알레르기 "free" 주장은 승인된 지식에서만, 카드번호 마스킹, 프롬프트 인젝션 표시(guardrails.py)</p></div></div><div class="ux-row"><div class="ux-l">기능 하나하나 켜고 끄기</div><div><p class="ux-p">212개 기능 토글(요금제 → 프리셋 → 조직 → 브랜드·호텔 → 아울렛 순서, 의존성 검사)</p></div></div><div class="ux-row"><div class="ux-l">데이터 거주(residency) 설계</div><div><p class="ux-p">6개 지역 서버, Azure OpenAI는 지역 배포만(Global 금지), 일본 데이터는 일본 안에(APPI)</p></div></div><p class="ux-p ux-dot">AI는 Azure OpenAI 한 곳만 + 오프라인 규칙 기반 대체. 다른 AI 주소는 시작 시 거부</p></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-h">README와 catalogue.json의 21개 모듈 기준(괄호는 카탈로그 코드). 212개 전부 "delivered"로 등록됨</div><div class="ux-rows"><div class="ux-row"><div class="ux-l">A 플랫폼</div><div><div class="ux-chips"><span class="ux-c">멀티 호텔·아울렛 테넌시</span><span class="ux-c">역할</span><span class="ux-c">기능 토글</span><span class="ux-c">감사 로그</span><span class="ux-c">샌드박스(데모 조직 복제 후 운영 반영)</span><span class="ux-c">직원 모바일 백엔드(푸시)</span></div></div></div><div class="ux-row"><div class="ux-l">B 손님 데이터</div><div><div class="ux-chips"><span class="ux-c">통합 프로필 + AI 요약</span><span class="ux-c">동일인 병합(되돌리기 가능)</span><span class="ux-c">선호·알레르기·기념일</span><span class="ux-c">CSV 가져오기 AI 매핑</span><span class="ux-c">데이터 웨어하우스 내보내기</span></div></div></div><div class="ux-row"><div class="ux-l">C 연동</div><div><div class="ux-chips"><span class="ux-c">Mews PMS(첫 커넥터)</span><span class="ux-c">Oracle OPERA(OHIP)</span><span class="ux-c">Amadeus GDS</span><span class="ux-c">Square POS</span><span class="ux-c">예약엔진 웹훅</span><span class="ux-c">Booking.com·Expedia 메시지</span><span class="ux-c">RMS(IDeaS·Duetto·Atomize)</span><span class="ux-c">이벤트 플랫폼(Cvent·Delphi·Tripleseat)</span><span class="ux-c">Rezdy 투어</span></div></div></div><div class="ux-row"><div class="ux-l">D 리드 생성 에이전트</div><div><div class="ux-chips"><span class="ux-c">리드 오케스트레이터</span><span class="ux-c">댓글 → DM 전환</span><span class="ux-c">리드폼 즉시 응답</span><span class="ux-c">RFP 접수</span><span class="ux-c">웨딩 에이전트</span><span class="ux-c">리드 점수</span><span class="ux-c">기업·여행사 잠재고객 발굴(국가별 콜드메일 규칙)</span><span class="ux-c">크리에이터(인플루언서) 검색</span><span class="ux-c">추천인 제도</span><span class="ux-c">AI 검색엔진 노출용 schema.org·llms.txt</span></div></div></div><div class="ux-row"><div class="ux-l">E 소셜 허브</div><div><p class="ux-p">Facebook, Instagram, LinkedIn, TikTok 계정 연결, AI 콘텐츠 스튜디오, 승인 후 최적 시간 예약 게시, 댓글·DM 수신함, AI 댓글 관리, Meta 리드 광고, 소셜 리스닝, UGC 사용 권한 받기</p></div></div><div class="ux-row"><div class="ux-l">F 대화형 예약</div><div><div class="ux-chips"><span class="ux-c">예약·테이블·컨시어지·지원 에이전트</span><span class="ux-c">웹챗·WhatsApp·SMS</span><span class="ux-c">AI 고지</span><span class="ux-c">번역</span><span class="ux-c">Stripe 결제 링크(보증금)</span></div></div></div><div class="ux-row"><div class="ux-l">G 음성</div><div><p class="ux-p">Azure Communication Services 전화 응대(AI임을 밝히고 녹음 동의 먼저), WhatsApp 음성 메모 받아쓰기, 예약 재확인 전화, 직원 음성 명령</p></div></div><div class="ux-row"><div class="ux-l">H 협상·패키지</div><div><div class="ux-chips"><span class="ux-c">요금 정책 엔진(최저가 = BAR x % 와 RMS 최저가 중 높은 쪽)</span><span class="ux-c">협상 에이전트(최저가는 절대 노출 안 함)</span><span class="ux-c">단체 견적</span><span class="ux-c">패키지 마진 검사</span><span class="ux-c">업셀</span></div></div></div><div class="ux-row"><div class="ux-l">I 마케팅 에이전트</div><div><div class="ux-chips"><span class="ux-c">이메일·SMS·WhatsApp 템플릿</span><span class="ux-c">AI 카피라이터</span><span class="ux-c">프롬프트 한 줄로 캠페인 초안</span><span class="ux-c">여정 자동화 8종</span><span class="ux-c">A/B 테스트</span><span class="ux-c">동의·수신거부·빈도 제한(7일 3회)·야간 금지(21~09시)</span><span class="ux-c">최적 발송 시간</span><span class="ux-c">다음 행동 추천</span><span class="ux-c">AI 이미지</span><span class="ux-c">유료 광고 예산 이동</span></div></div></div><div class="ux-row"><div class="ux-l">J 세분화·예측</div><div><div class="ux-chips"><span class="ux-c">규칙·자연어 세그먼트</span><span class="ux-c">RFM</span><span class="ux-c">재방문·노쇼·취소 확률</span><span class="ux-c">할인 민감도</span><span class="ux-c">기념일 감지</span></div></div></div><div class="ux-row"><div class="ux-l">K 개인화·손님 경험</div><div><div class="ux-chips"><span class="ux-c">VIP·알레르기 도착 알림</span><span class="ux-c">온라인 체크인(여권 암호화)</span><span class="ux-c">일정 추천</span><span class="ux-c">객실 요청 → ALICE·HotSOS 등</span><span class="ux-c">게스트 포털</span><span class="ux-c">룸서비스 주문</span><span class="ux-c">팁</span></div></div></div><div class="ux-row"><div class="ux-l">L 로열티·리뷰</div><div><div class="ux-chips"><span class="ux-c">포인트·등급·유료 클럽</span><span class="ux-c">기프트카드(국가별 최소 유효기간)</span><span class="ux-c">리뷰 요청(리뷰 게이팅 없음)</span><span class="ux-c">리뷰 답글 에이전트</span><span class="ux-c">설문 NPS</span><span class="ux-c">경쟁사 평점 비교</span><span class="ux-c">챌린지</span></div></div></div><div class="ux-row"><div class="ux-l">M 서비스</div><div><p class="ux-p">통합 수신함, AI 분류, SLA 큐, 직원 인계, 서비스 회복 보상, 분실물, 대화·통화 품질 점수</p></div></div><div class="ux-row"><div class="ux-l">N 단체·기업·행사 영업</div><div><div class="ux-chips"><span class="ux-c">계정·기회·파이프라인</span><span class="ux-c">객실 블록</span><span class="ux-c">행사장 다이어리</span><span class="ux-c">제안서·계약(사람 승인 필수)</span><span class="ux-c">전자서명</span><span class="ux-c">BEO</span><span class="ux-c">결제 일정·인보이스(Xero)</span><span class="ux-c">기업 요율</span><span class="ux-c">영업 시퀀스</span><span class="ux-c">플래너 포털</span><span class="ux-c">딜 위험</span></div></div></div><div class="ux-row"><div class="ux-l">O 매출 인텔리전스</div><div><div class="ux-chips"><span class="ux-c">90일 객실 예측(점유율·ADR·RevPAR)</span><span class="ux-c">커버 수 예측</span><span class="ux-c">이벤트 파이프라인</span><span class="ux-c">페이스</span><span class="ux-c">직판 vs OTA</span><span class="ux-c">자연어 분석</span><span class="ux-c">매일 GM 브리핑</span><span class="ux-c">경쟁 세트 지표(MPI·ARI·RGI)</span></div></div></div><div class="ux-row"><div class="ux-l">P 레스토랑·바</div><div><div class="ux-chips"><span class="ux-c">테이블 예약</span><span class="ux-c">POS 연결</span><span class="ux-c">노쇼 카드 홀드</span><span class="ux-c">프라이빗 다이닝</span><span class="ux-c">티켓 행사</span><span class="ux-c">배달 플랫폼</span><span class="ux-c">메뉴 엔지니어링</span><span class="ux-c">바 탭(연령 확인)</span></div></div></div><div class="ux-row"><div class="ux-l">Q 여행·투어</div><div><div class="ux-chips"><span class="ux-c">투어 상품·출발편</span><span class="ux-c">여행사·DMC 요율</span><span class="ux-c">픽업·추가상품</span><span class="ux-c">다일 일정</span><span class="ux-c">날씨 취소</span></div></div></div><div class="ux-row"><div class="ux-l">R AI 에이전트 상거래</div><div><p class="ux-p">ChatGPT 같은 AI 비서용 예약 API(<code>agentic</code> 스코프), 에이전트 간 서명된 오퍼, MCP 서버, Google 호텔 가격 피드</p></div></div><div class="ux-row"><div class="ux-l">S 컴플라이언스</div><div><div class="ux-chips"><span class="ux-c">채널·목적별 동의</span><span class="ux-c">열람·삭제 요청</span><span class="ux-c">카드 마스킹</span><span class="ux-c">사기 탐지</span><span class="ux-c">SMS 발신자 등록</span><span class="ux-c">국가별 주류 문구 차단</span></div></div></div><div class="ux-row"><div class="ux-l">T 연동·확장</div><div><div class="ux-chips"><span class="ux-c">결제</span><span class="ux-c">서명 웹훅</span><span class="ux-c">앱 마켓플레이스</span><span class="ux-c">회계</span><span class="ux-c">광고 플랫폼</span><span class="ux-c">Zapier·Make·n8n</span><span class="ux-c">Wi-Fi 포털</span><span class="ux-c">M365·Google Workspace</span></div></div></div><div class="ux-row"><div class="ux-l">U AI 워크스페이스</div><div><div class="ux-chips"><span class="ux-c">코파일럿</span><span class="ux-c">에이전트 스튜디오(커스텀 에이전트, L2까지)</span><span class="ux-c">에이전트 템플릿</span><span class="ux-c">"디지털 직원"</span><span class="ux-c">프롬프트 단축어</span></div></div></div><p class="ux-p ux-dot">README의 Phase 0~3, increment 1.1~3.2는 <strong>개발 단계</strong>이지 제품 모듈이 아님</p></div></div></div></div></section><section class="pg" id="2-14-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (12/06 Pricing Benchmark는 틀만, 금액 전부 TBC, 단위는 숙소당 월)
 </li><li>
@@ -5200,89 +4715,7 @@ HR_Module_Concept_Document_v1.pdf (Zubair 작성, Draft v1, 2026-11-19, 텍스�
 </li><li>
 못 읽은 것: 컨셉 문서가 근거로 삼는 원본(Animesh의 API 문서 3개, staffing_db SQL 덤프 3개, 종이 휴가 신청서, KT 녹화 2026-06-16, Prajwal의 HR 문서)은 폴더에 없음. 컨셉 문서 안의 그림(프로토타입 스크린샷, 와이어프레임)은 텍스트 추출이라 캡션만 봄.
 </li></ul>
-</details></section></div><h3 id="2-16-iceman-iceman">2-16. Iceman (Iceman)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05 · 업데이트 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Security (12/08 결정, 새 산업 안 만듦. Aegis와 "work-zone safety"로 구분) · <strong>새로 추가 필요</strong> (<code>iceman</code>)</span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 관제 콘솔(console/, 10화면)">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 All plans Talk to Our Team</span></div><p class="pv-one">도로공사·건설 현장에서 신호수(STOP/SLOW), 콘 설치, 자재 운반, 결빙 제거, 현장 차량 운전 5가지 역할을 바꿔 가며 하는 휴머노이드 + 클라우드 관제 플랫폼 (스키장 정설 플러그인은 장기)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>도로·건설 공사 회사 (파일럿 후보: 말레이시아 대형 건설사 6곳, 접촉 근거 없음)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 Python 239 + 콘솔 14, 전체 개수 주장 없음. 로봇·센서·안전 펌웨어·배포 0, 전부 시뮬레이션. 풀린 폴더는 중간본, 최신은 phase-10-sim.zip)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>사람 대신 차로에 서서 STOP/SLOW를 들고 차량을 운전하는 안전 핵심 로봇인데, 실제 로봇, 안전 컨트롤러 펌웨어, 센서, 현장 영상, HIL, 독립 안전 평가가 모두 0이고 결과는 전부 시뮬레이션. 관할별 교통 통제원 자격·도로공사 규정도 OPEN. 허브가 출시된 서비스처럼 보이면 과장 광고와 생명 안전 책임 문제가 가장 크고, 이름 "Iceman"의 상표 문제와 Aegis(같은 구조의 로봇 서비스)와의 혼동이 겹침</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 19개와 docx 안에도 화면 캡처, 목업, 로고 없음). 화면은 관제 콘솔 코드(Next.js 10화면)를 실행해야 볼 수 있음</span></div></div></div><div class="pgnav"><a href="#2-16-understand">제품 이해</a><a href="#2-16-price">가격</a><a href="#2-16-facts">사실 확인</a><a href="#2-16-site">사이트 반영</a><a href="#2-16-decide">결정 필요</a><a href="#2-16-files">읽은 파일</a></div><section class="pg" id="2-16-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>도로·공사 구간 안전용 휴머노이드 로봇과 그 클라우드 운영 플랫폼.</strong> README 첫 줄 "Road and work-zone safety humanoid with a role toggle (Formee Holdings, Security/Safety domain)". 로봇 몸 하나가 역할을 바꿔 가며 5가지 일을 함
-<ul><li>
-R1 Ice clearing: 결빙 제거(긁기, 솔질, 제설제 살포, m2당 살포량 기록)
-</li><li>
-R2 STOP/SLOW signalling: 공사 구간 양끝에서 STOP/SLOW 표지판(패들)을 드는 신호수 역할. 두 로봇이 동시에 SLOW가 되지 않게 3중 인터록
-</li><li>
-R3 Traffic management: 콘(라바콘) 테이퍼 설치·회수, 작업 구역 침입 차량 감지 후 작업자 웨어러블·경적 경보
-</li><li>
-R4 Material carrying: 현장 자재 운반(지점 간, 따라오기, 반복 경로, 카트 밀기), 사람 근처 감속, 과적 거부
-</li><li>
-R5 Vehicle driving: 현장 안 차량 운전(휴머노이드가 운전석에 앉거나 by-wire 키트), 지오펜스, 독립 정지 장치. 공공 도로는 승인 기록 없으면 잠김
-</li></ul>
-</li><li>
-<strong>Snow Groomer 플러그인</strong>(대표 요청 11/25): R1의 플러그인 모듈로, 스키장 슬로프에서 휴머노이드가 제설차(스노캣)를 운전해 정설. R5 운전 기능을 사용. "여섯 번째 역할 아님". 지금은 계획 미리보기만, 시뮬레이션은 phase-10-sim에서 통과
-</li><li>
-클라우드: 역할 관리자(Role Manager)가 역할 전환 전에 11가지 게이트(부착 도구 확인, 승인, 근무표, 날씨, 라이선스, 컴퓨트 성능 등)를 검사. 원격 조종(teleop) 리스와 dead-man, 콘솔 비상 정지, 사건 보고, 증거 영상 보관, OTA 스킬팩 배포, 사용량 미터링
-</li><li>
-하드웨어는 만들지 않음. 휴머노이드 벤더 미선정(Figure, Tesla Optimus, Unitree 등 11개 후보, 데이터 없음). 지금은 전부 시뮬레이터와 mock 몸체
-</li><li>
-용어
-<ul><li>
-TGS (Traffic Guidance Scheme): 공사 구간 교통 통제 계획서. 승인 없으면 R2/R3 활성화 불가
-</li><li>
-Interlock: 양쪽 신호 로봇이 동시에 SLOW를 보이지 못하게 하는 잠금 장치(피어 하트비트 + 클라우드 중재자 토큰 + 독립 안전 컨트롤러)
-</li><li>
-Skill pack: 역할별 로봇 소프트웨어 묶음. 서명되어 lab → pilot → general 링으로 배포
-</li><li>
-HIL (Hardware-in-the-loop): 실제 하드웨어를 붙인 시험. 계획서만 있음
-</li><li>
-Cell: 국가별 Azure 배포 단위(AU, MY)
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-구매자(문서 기준): 도로·건설 공사 회사. 파일럿 파트너로 말레이시아 대형 건설사 6곳 지정(D-008: Gamuda, IJM, Sunway Construction, MRCB, WCT, UEM Group). <strong>연락·합의 근거는 없음</strong>(이름만 결정 표에 있음)
-</li><li>
-스키장(Snow Groomer): 일본, 북미, 영국, 호주 리조트 이름이 "sign-off 대상"으로만 나열(D-012)
-</li><li>
-사용자 권한(코드): admin, supervisor, planner, operator, platform_admin(Formee). 콘솔 사용자는 관제/현장 감독자
-</li><li>
-시장: 관할 지역 시드 데이터 = 호주 NSW·VIC·QLD(AS 1742.3), 말레이시아(규정 OPEN), 미국 콜로라도(MUTCD), 일본(규정 OPEN). Azure 셀은 AU와 MY만. 중국은 Alibaba Cloud 설계 노트만
-</li><li>
-외부 판매용 전제(라이선스, 요금 명세서, 테넌트). 단 실고객 0
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-한 몸, 다섯 역할: 역할 전환은 게이트를 모두 통과해야만 가능, 모든 전환은 해시 체인 감사 로그에 기록
-</li><li>
-안전 우선 설계: STOP이 기본값, 어떤 고장이든 1초 안에 STOP(시뮬레이션), 정전 시 스프링으로 STOP 복귀(요구사항), 로봇이 클라우드 판정을 믿지 않고 클라우드도 로봇 판정을 믿지 않음(콘 위치는 클라우드가 재검증)
-</li><li>
-사람이 끝까지 통제: 콘솔 비상 정지(로봇별, 전체), 원격 조종 리스, 공공 도로 운전은 기록된 승인 필요, 모듈 끄기는 감독자도 가능(켜기는 admin만)
-</li><li>
-벤더 중립: 휴머노이드는 <code>HumanoidAdapter</code> 뒤에, 컴퓨트 보드 6종 하나의 코드 경로, 탐지 모델은 Apache-2.0/MIT만(AGPL 금지)
-</li><li>
-국가별 데이터 셀: Azure AU·MY, 테넌트 격리(Postgres RLS)
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-역할 관리(Role Manager): 상태 기계(ACTIVE → SAFE_STATE → DEGRADED), 11개 게이트, 일괄 배정, 강제 안전 상태, 관할별 정책 표
-</li><li>
-R2 신호: 신호 쌍 구성, 시작·보류·확인, SLOW 토큰(중재자 서명), 대기 차량 수에 따라 녹색 시간 조정(상하한 고정), STOP 위반 차량 영상 기록
-</li><li>
-R3 교통: 작업 구역 다각형(PostGIS), 콘 계획과 설치·회수 미션(0.3 m 이내 검증), 침입 예측(3초 경로), 웨어러블·경적 경보, 허가 장비(UWB 비콘) 진입은 경보 제외
-</li><li>
-R4 운반: 작업 유형 4종, 선언 하중·측정 하중 이중 거부, 사람 3 m 안 0.3 m/s 이하·1 m 안 정지, 카트별 정격 하중
-</li><li>
-R1 결빙 제거: 다각형 커버리지 계획, 잔여 결빙 지도, m2당 살포 기록, 환경 리포트, 미끄러짐 3회/60초면 안전 정지, 호퍼 잔량과 보충 이동
-</li><li>
-R5 운전: 차량 등록, 지오펜스, 경로/원격 모드, 미끄러짐 고려 예측 정지, 독립 정지 장치(500 ms watchdog), 원격 조종은 왕복 300 ms 넘으면 차단, 공공 도로 잠금
-</li><li>
-Snow Groomer: 모듈 카탈로그와 조직·현장 단위 on/off, 슬로프 커버리지 계획(경사 한도 25도 제안), 스키 패트롤 폐쇄 확인, 사람 감지 정지(시뮬레이션)
-</li><li>
-운영: 사건 관리(S1은 규제기관 보고 규칙, 타임라인 추가만 가능), 증거 클립(SHA-256, 보관 체인, 법적 보존), OTA 링 배포와 자동 롤백, V2X 읽기 전용(NTCIP, SCATS, C-V2X 가짜 어댑터)
-</li><li>
-과금: 역할 라이선스(plan: buy, lease, raas, pilot), 6가지 가격 모델 미터링, 월간 명세서 미리보기(청구서 아님)
-</li><li>
-콘솔: Fleet, Worksites, Signal pairs, Incidents, Modules, Fleet admin, Sign in (아래 디자인 시각 자료)
-</li><li>
-Phase 0~10은 <strong>개발 단계</strong>이지 제품 모듈 아님. 사이트에는 5개 역할 + 플러그인으로 보여 줄 것
-</li></ul>
-</div></div></div></section><section class="pg" id="2-16-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-16-iceman-iceman">2-16. Iceman (Iceman)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05 · 업데이트 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Security (12/08 결정, 새 산업 안 만듦. Aegis와 "work-zone safety"로 구분) · <strong>새로 추가 필요</strong> (<code>iceman</code>)</span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 관제 콘솔(console/, 10화면)">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 All plans Talk to Our Team</span></div><p class="pv-one">도로공사·건설 현장에서 신호수(STOP/SLOW), 콘 설치, 자재 운반, 결빙 제거, 현장 차량 운전 5가지 역할을 바꿔 가며 하는 휴머노이드 + 클라우드 관제 플랫폼 (스키장 정설 플러그인은 장기)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>도로·건설 공사 회사 (파일럿 후보: 말레이시아 대형 건설사 6곳, 접촉 근거 없음)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 Python 239 + 콘솔 14, 전체 개수 주장 없음. 로봇·센서·안전 펌웨어·배포 0, 전부 시뮬레이션. 풀린 폴더는 중간본, 최신은 phase-10-sim.zip)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>사람 대신 차로에 서서 STOP/SLOW를 들고 차량을 운전하는 안전 핵심 로봇인데, 실제 로봇, 안전 컨트롤러 펌웨어, 센서, 현장 영상, HIL, 독립 안전 평가가 모두 0이고 결과는 전부 시뮬레이션. 관할별 교통 통제원 자격·도로공사 규정도 OPEN. 허브가 출시된 서비스처럼 보이면 과장 광고와 생명 안전 책임 문제가 가장 크고, 이름 "Iceman"의 상표 문제와 Aegis(같은 구조의 로봇 서비스)와의 혼동이 겹침</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 19개와 docx 안에도 화면 캡처, 목업, 로고 없음). 화면은 관제 콘솔 코드(Next.js 10화면)를 실행해야 볼 수 있음</span></div></div></div><div class="pgnav"><a href="#2-16-understand">제품 이해</a><a href="#2-16-price">가격</a><a href="#2-16-facts">사실 확인</a><a href="#2-16-site">사이트 반영</a><a href="#2-16-decide">결정 필요</a><a href="#2-16-files">읽은 파일</a></div><section class="pg" id="2-16-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><div class="ux-sub"><div class="ux-l"><strong>도로·공사 구간 안전용 휴머노이드 로봇과 그 클라우드 운영 플랫폼.</strong> README 첫 줄 "Road and work-zone safety humanoid with a role toggle (Formee Holdings, Security/Safety domain)". 로봇 몸 하나가 역할을 바꿔 가며 5가지 일을 함</div><div class="ux-tiles n3"><div class="ux-t"><b>R1 Ice clearing</b><span>결빙 제거(긁기, 솔질, 제설제 살포, m2당 살포량 기록)</span></div><div class="ux-t"><b>R2 STOP/SLOW signalling</b><span>공사 구간 양끝에서 STOP/SLOW 표지판(패들)을 드는 신호수 역할. 두 로봇이 동시에 SLOW가 되지 않게 3중 인터록</span></div><div class="ux-t"><b>R3 Traffic management</b><span>콘(라바콘) 테이퍼 설치·회수, 작업 구역 침입 차량 감지 후 작업자 웨어러블·경적 경보</span></div><div class="ux-t"><b>R4 Material carrying</b><span>현장 자재 운반(지점 간, 따라오기, 반복 경로, 카트 밀기), 사람 근처 감속, 과적 거부</span></div><div class="ux-t"><b>R5 Vehicle driving</b><span>현장 안 차량 운전(휴머노이드가 운전석에 앉거나 by-wire 키트), 지오펜스, 독립 정지 장치. 공공 도로는 승인 기록 없으면 잠김</span></div></div></div><div class="ux-row"><div class="ux-l"><strong>Snow Groomer 플러그인</strong>(대표 요청 11/25)</div><div><p class="ux-p">R1의 플러그인 모듈로, 스키장 슬로프에서 휴머노이드가 제설차(스노캣)를 운전해 정설.</p><p class="ux-p">R5 운전 기능을 사용.</p><p class="ux-p">"여섯 번째 역할 아님".</p><p class="ux-p">지금은 계획 미리보기만, 시뮬레이션은 phase-10-sim에서 통과</p></div></div><div class="ux-row"><div class="ux-l">클라우드</div><div><p class="ux-p">역할 관리자(Role Manager)가 역할 전환 전에 11가지 게이트(부착 도구 확인, 승인, 근무표, 날씨, 라이선스, 컴퓨트 성능 등)를 검사.</p><div class="ux-chips"><span class="ux-c">원격 조종(teleop) 리스와 dead-man</span><span class="ux-c">콘솔 비상 정지</span><span class="ux-c">사건 보고</span><span class="ux-c">증거 영상 보관</span><span class="ux-c">OTA 스킬팩 배포</span><span class="ux-c">사용량 미터링</span></div></div></div><p class="ux-p ux-dot">하드웨어는 만들지 않음. 휴머노이드 벤더 미선정(Figure, Tesla Optimus, Unitree 등 11개 후보, 데이터 없음). 지금은 전부 시뮬레이터와 mock 몸체</p><div class="ux-sub"><div class="ux-l">용어</div><div class="ux-tiles n3"><div class="ux-t"><b>TGS (Traffic Guidance Scheme)</b><span>공사 구간 교통 통제 계획서. 승인 없으면 R2/R3 활성화 불가</span></div><div class="ux-t"><b>Interlock</b><span>양쪽 신호 로봇이 동시에 SLOW를 보이지 못하게 하는 잠금 장치(피어 하트비트 + 클라우드 중재자 토큰 + 독립 안전 컨트롤러)</span></div><div class="ux-t"><b>Skill pack</b><span>역할별 로봇 소프트웨어 묶음. 서명되어 lab → pilot → general 링으로 배포</span></div><div class="ux-t"><b>HIL (Hardware-in-the-loop)</b><span>실제 하드웨어를 붙인 시험. 계획서만 있음</span></div><div class="ux-t"><b>Cell</b><span>국가별 Azure 배포 단위(AU, MY)</span></div></div></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">구매자(문서 기준)</div><div><p class="ux-p">도로·건설 공사 회사.</p><p class="ux-p">파일럿 파트너로 말레이시아 대형 건설사 6곳 지정(D-008: Gamuda, IJM, Sunway Construction, MRCB, WCT, UEM Group).</p><p class="ux-p"><strong>연락·합의 근거는 없음</strong>(이름만 결정 표에 있음)</p></div></div><div class="ux-row"><div class="ux-l">스키장(Snow Groomer)</div><div><p class="ux-p">일본, 북미, 영국, 호주 리조트 이름이 "sign-off 대상"으로만 나열(D-012)</p></div></div><div class="ux-row"><div class="ux-l">사용자 권한(코드)</div><div><div class="ux-chips"><span class="ux-c">admin</span><span class="ux-c">supervisor</span><span class="ux-c">planner</span><span class="ux-c">operator</span><span class="ux-c">platform_admin(Formee)</span></div><p class="ux-p">콘솔 사용자는 관제/현장 감독자</p></div></div><div class="ux-row"><div class="ux-l">시장</div><div><p class="ux-p">관할 지역 시드 데이터 = 호주 NSW·VIC·QLD(AS 1742.3), 말레이시아(규정 OPEN), 미국 콜로라도(MUTCD), 일본(규정 OPEN).</p><p class="ux-p">Azure 셀은 AU와 MY만.</p><p class="ux-p">중국은 Alibaba Cloud 설계 노트만</p></div></div><p class="ux-p ux-dot">외부 판매용 전제(라이선스, 요금 명세서, 테넌트). 단 실고객 0</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-feats"><div class="ux-f"><div class="ux-ft">한 몸, 다섯 역할</div><div class="ux-fb">역할 전환은 게이트를 모두 통과해야만 가능, 모든 전환은 해시 체인 감사 로그에 기록 </div></div><div class="ux-f"><div class="ux-ft">안전 우선 설계</div><div class="ux-fb">STOP이 기본값, 어떤 고장이든 1초 안에 STOP(시뮬레이션), 정전 시 스프링으로 STOP 복귀(요구사항), 로봇이 클라우드 판정을 믿지 않고 클라우드도 로봇 판정을 믿지 않음(콘 위치는 클라우드가 재검증) </div></div><div class="ux-f"><div class="ux-ft">사람이 끝까지 통제</div><div class="ux-fb">콘솔 비상 정지(로봇별, 전체), 원격 조종 리스, 공공 도로 운전은 기록된 승인 필요, 모듈 끄기는 감독자도 가능(켜기는 admin만) </div></div><div class="ux-f"><div class="ux-ft">벤더 중립</div><div class="ux-fb">휴머노이드는 <code>HumanoidAdapter</code> 뒤에, 컴퓨트 보드 6종 하나의 코드 경로, 탐지 모델은 Apache-2.0/MIT만(AGPL 금지) </div></div><div class="ux-f"><div class="ux-ft">국가별 데이터 셀</div><div class="ux-fb">Azure AU·MY, 테넌트 격리(Postgres RLS) </div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">역할 관리(Role Manager)</div><div><div class="ux-chips"><span class="ux-c">상태 기계(ACTIVE → SAFE_STATE → DEGRADED)</span><span class="ux-c">11개 게이트</span><span class="ux-c">일괄 배정</span><span class="ux-c">강제 안전 상태</span><span class="ux-c">관할별 정책 표</span></div></div></div><div class="ux-row"><div class="ux-l">R2 신호</div><div><div class="ux-chips"><span class="ux-c">신호 쌍 구성</span><span class="ux-c">시작·보류·확인</span><span class="ux-c">SLOW 토큰(중재자 서명)</span><span class="ux-c">대기 차량 수에 따라 녹색 시간 조정(상하한 고정)</span><span class="ux-c">STOP 위반 차량 영상 기록</span></div></div></div><div class="ux-row"><div class="ux-l">R3 교통</div><div><p class="ux-p">작업 구역 다각형(PostGIS), 콘 계획과 설치·회수 미션(0.3 m 이내 검증), 침입 예측(3초 경로), 웨어러블·경적 경보, 허가 장비(UWB 비콘) 진입은 경보 제외</p></div></div><div class="ux-row"><div class="ux-l">R4 운반</div><div><p class="ux-p">작업 유형 4종, 선언 하중·측정 하중 이중 거부, 사람 3 m 안 0.3 m/s 이하·1 m 안 정지, 카트별 정격 하중</p></div></div><div class="ux-row"><div class="ux-l">R1 결빙 제거</div><div><div class="ux-chips"><span class="ux-c">다각형 커버리지 계획</span><span class="ux-c">잔여 결빙 지도</span><span class="ux-c">m2당 살포 기록</span><span class="ux-c">환경 리포트</span><span class="ux-c">미끄러짐 3회/60초면 안전 정지</span><span class="ux-c">호퍼 잔량과 보충 이동</span></div></div></div><div class="ux-row"><div class="ux-l">R5 운전</div><div><p class="ux-p">차량 등록, 지오펜스, 경로/원격 모드, 미끄러짐 고려 예측 정지, 독립 정지 장치(500 ms watchdog), 원격 조종은 왕복 300 ms 넘으면 차단, 공공 도로 잠금</p></div></div><div class="ux-row"><div class="ux-l">Snow Groomer</div><div><p class="ux-p">모듈 카탈로그와 조직·현장 단위 on/off, 슬로프 커버리지 계획(경사 한도 25도 제안), 스키 패트롤 폐쇄 확인, 사람 감지 정지(시뮬레이션)</p></div></div><div class="ux-row"><div class="ux-l">운영</div><div><p class="ux-p">사건 관리(S1은 규제기관 보고 규칙, 타임라인 추가만 가능), 증거 클립(SHA-256, 보관 체인, 법적 보존), OTA 링 배포와 자동 롤백, V2X 읽기 전용(NTCIP, SCATS, C-V2X 가짜 어댑터)</p></div></div><div class="ux-row"><div class="ux-l">과금</div><div><p class="ux-p">역할 라이선스(plan: buy, lease, raas, pilot), 6가지 가격 모델 미터링, 월간 명세서 미리보기(청구서 아님)</p></div></div><div class="ux-row"><div class="ux-l">콘솔</div><div><div class="ux-chips"><span class="ux-c">Fleet</span><span class="ux-c">Worksites</span><span class="ux-c">Signal pairs</span><span class="ux-c">Incidents</span><span class="ux-c">Modules</span><span class="ux-c">Fleet admin</span><span class="ux-c">Sign in (아래 디자인 시각 자료)</span></div></div></div><p class="ux-p ux-dot">Phase 0~10은 <strong>개발 단계</strong>이지 제품 모듈 아님. 사이트에는 5개 역할 + 플러그인으로 보여 줄 것</p></div></div></div></div></section><section class="pg" id="2-16-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (가격 모델 6가지만, 요금표는 placeholder)
 </li><li>

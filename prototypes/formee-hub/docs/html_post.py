@@ -336,7 +336,7 @@ def _card(title, html):
 #     - unlabeled short points = 2-column checklist; "1. a 2. b 3. c" in one line = numbered chips
 #     - chips only for real lists (4+ short items, no sentences); everything else stays prose (user 12/09)
 #     Add section numbers to UND2 to roll out.
-UND2 = {'2-15'} | {'2-%d' % i for i in range(1, 9)}   # trial + batch 1 (2-1~2-8)
+UND2 = {'2-%d' % i for i in range(1, 17)}   # trial 2-15 + batch 1 (2-1~2-8) + batch 2 (2-9~2-16)
 def _tree(html):
     # top-level <li> items of one list: [(own_html, [child_html, ...])]; deeper levels stay inside the child html
     toks = re.split(r'(<ul>|</ul>|<ol>|</ol>|<li>|</li>)', html)
@@ -384,14 +384,18 @@ def _blocks(html):
     return out
 def _top(s, seps):
     # split at a separator outside () and <tags>
-    out, d, buf, i = [], 0, '', 0
+    # also never inside "quotes" (12/09: "Start from a business case. Formee handles the rest." stays one line)
+    out, d, buf, i, q = [], 0, '', 0, False
     while i < len(s):
         c = s[i]
         if c == '<':
             j = s.find('>', i); buf += s[i:j + 1]; i = j + 1; continue
         if c == '(': d += 1
         if c == ')': d = max(0, d - 1)
-        hit = next((x for x in seps if d == 0 and s.startswith(x, i)), None)
+        if c == '"': q = not q
+        if c in '“': q = True
+        if c in '”': q = False
+        hit = next((x for x in seps if d == 0 and not q and s.startswith(x, i)), None)
         if hit: out.append(buf); buf = ''; i += len(hit); continue
         buf += c; i += 1
     out.append(buf)
@@ -407,6 +411,7 @@ def _listy(x):
     seg = _top(x, [', '])
     L = [len(_txt(t)) for t in seg]
     verb = any(re.search(r'(지만|하고|하며|함|됨|된다|한다|있다|없다|이다)$', _txt(t)) for t in seg)
+    verb = verb or any(re.search(r'[가-힣](가|를|을|는|은)\s', re.sub(r'\([^)]*\)', '', _txt(t))) for t in seg)   # subject/object particles = a sentence
     return len(seg) >= 5 and max(L) <= 45 and sum(L) / len(L) <= 28 and not verb
 def _chips(s):
     return '<div class="ux-chips">%s</div>' % ''.join('<span class="ux-c">%s</span>' % x for x in _top(s, [', ']))
