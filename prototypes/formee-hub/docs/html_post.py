@@ -262,6 +262,10 @@ GALLERY = {
         ('3.jpg', '테넌트 분리 수준별 라우팅 (그림 3)'), ('4.jpg', '오프라인 동기화 (그림 4)'),
         ('logo1.jpg', '앱 아이콘 (app/web/app/icon.svg)', 'logo'),
     ]),
+    '2-18': ('Recreation (Kinetic)/Kinetic Recreation Cloud - UI Mockup Pack.pdf (목업 21화면 중 5장, 데모 테넌트 Harbour Leisure Group, 예시 데이터)', [
+        ('1.jpg', 'Staff dashboard (01)'), ('2.jpg', 'Court & facility booking (04)'), ('3.jpg', 'Trails & parks (05)'),
+        ('4.jpg', 'AI agents hub (10)'), ('5.jpg', 'Member booking flow · 앱과 WhatsApp (15)'),
+    ]),
     '2-15': ('HR_Module_Concept_Document_v1.docx 그림 (Yejin의 FME_HR-Tool HTML 프로토타입 화면, 샘플 데이터)', [
         ('1.jpg', 'Jobs Management · Overview (그림 2)'),
         ('2.jpg', '공고 지원자 목록: AI 매치, 단계, 리스크 (그림 4)'),
