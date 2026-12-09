@@ -4903,15 +4903,15 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .pf3-spon > svg { flex: none; color: var(--c2); }
 /* Ask (AI section type, Primeform): one coach question with a sourced answer, and the other AI helpers beside it */
 .ask { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--spacing-2xl); align-items: start; margin-top: var(--spacing-4xl); }
-.ask__chat { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-xl); border-radius: var(--radius-2xl); background: var(--color-neutral-0); border: var(--border-width-1) solid var(--color-neutral-200); }
+.ask__chat { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-xl); border-radius: var(--radius-2xl); background: var(--color-neutral-0); border: var(--border-width-1) solid var(--color-neutral-300); }
 .ask__head { display: flex; align-items: center; gap: var(--spacing-sm); }
 .ask__head b { display: block; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); }
 .ask__head small { display: block; font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: var(--color-neutral-500); }
 .ask__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-lg); background: var(--color-badge-purple-bg); color: var(--color-badge-purple-text); }
 .ask__q { align-self: flex-end; max-width: 80%; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xs) var(--radius-xl); background: var(--color-neutral-900); color: var(--color-neutral-0); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
-.ask__a { max-width: 90%; padding: var(--spacing-md); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-xs); background: var(--color-neutral-50); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-800); }
+.ask__a { max-width: 90%; padding: var(--spacing-md); border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-xs); background: var(--color-neutral-150); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-800); }
 .ask__src { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); }
-.ask__src span { display: inline-flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-2) var(--spacing-sm); border-radius: var(--radius-full); border: var(--border-width-1) solid var(--color-neutral-200); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: var(--color-neutral-600); }
+.ask__src span { display: inline-flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-2) var(--spacing-sm); border-radius: var(--radius-full); border: var(--border-width-1) solid var(--color-neutral-300); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: var(--color-neutral-600); }
 .ask__side { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .ask__side li { display: flex; gap: var(--spacing-md); padding: var(--spacing-lg) 0; border-top: var(--border-width-1) solid var(--color-neutral-150); }
 .ask__side li:first-child { border-top: 0; padding-top: 0; }
@@ -8160,3 +8160,19 @@ body[data-tool="marketpulse"] .stages__out b { color: var(--c2); }
 .tm__card p { margin-top: var(--spacing-xs); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
 /* 12/10: AI CRM edition cards use the plain industry tile (as the home explorer's selected row), not the gradient app icon */
 .crm-ed .app-icon { width: 48px; height: 48px; border-radius: var(--radius-lg); background: var(--ic-bg, var(--color-neutral-100)); color: var(--ic-fg, var(--color-neutral-600)); box-shadow: none; }
+
+/* 12/10: "Other AI CRM editions" head with a See all editions button to the AI CRM page */
+body[data-page="tool"] .tp-more-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-xl); }
+body[data-page="tool"] .tp-more-head .tp-title { margin: 0; }
+body[data-page="tool"] .tp-more-head .btn { flex: none; }
+
+/* 12/10: AI CRM pricing controls; foot = See all pricing like every industry */
+.ind-pr-pick { display: inline-flex; align-items: center; gap: var(--spacing-xl); margin-left: auto; }
+
+/* 12/10: AI CRM pricing, edition line above the cards (name, one line, About link) */
+.ind-pr-ed { display: flex; align-items: center; gap: var(--spacing-lg); margin-bottom: var(--spacing-xl); padding: var(--spacing-lg) var(--spacing-xl); border: var(--border-width-1) solid var(--color-neutral-200); border-radius: var(--radius-xl); background: var(--color-neutral-0); }
+.ind-pr-ed__ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-lg); background: var(--color-neutral-100); color: var(--color-neutral-700); }
+.ind-pr-ed__txt { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--spacing-md); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
+.ind-pr-ed__txt b { flex: none; font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.ind-pr-ed__txt > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ind-pr-ed__go { flex: none; }

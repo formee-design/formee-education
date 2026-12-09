@@ -38,7 +38,7 @@
   // Plan cards with Add to cart instead of Start free trial (2026-12-07, tried on BlueGen, then every shared-plan tool and bundle).
   // The card's plan goes into the cart; "$0 today, free for 14 days, then $X/month" under the price; checks: Stripe + money-back.
   // The free trial starts at checkout (Due today US$0). With BUY_ON false the cards go back to Start free trial.
-  const cartBtn = (id, name, tier, rec, period = 'month') => `<button class="btn btn--md${rec ? '' : ' btn--outline'}" type="button" data-add-cart="${id}" data-tier="${tier}" data-period="${period}" data-name="${name}">${S.I('shopping-cart', 18)}<span>Add to cart</span></button>`;
+  const cartBtn = (id, name, tier, rec, period = 'month', addon = '') => `<button class="btn btn--md${rec ? '' : ' btn--outline'}" type="button" data-add-cart="${id}" data-tier="${tier}" data-period="${period}"${addon ? ` data-addon="${addon}"` : ''} data-name="${name}">${S.I('shopping-cart', 18)}<span>Add to cart</span></button>`;
   const todayLine = (m, a) => `<p class="pr-card__today"><b>$0 today</b><span>Free for ${PRICING.trialDays} days, then $${priceSpan(m, a, '')}/month</span></p>`;
   const cartChecks = () => `<li>${S.I('check', 16)}Secure payment by Stripe</li>`; // the money-back line follows in every card
   const bundleTable = (b, focus, { bundleCard = false } = {}) => {
@@ -109,7 +109,10 @@
     // Own plans in the cart (2026-12-07): cards with a "buy" key get Add to cart with that plan (page.plans.buy, from the product's
     // documents). The trial line follows that tool's own trial (Plotara 30 days, Primeform 14, Lumina none: paid today).
     const buyOf = it => S.BUY_ON && pl.buy && it.buy ? pl.buy.items.find(x => x.key === it.buy) : null;
-    const buyLine = (it, bi) => !pl.buy.trialDays ? '' : `<p class="pr-card__today"><b>$0 today</b><span>Free for ${pl.buy.trialDays} days, then $${bi.month != null ? `${it.m != null ? priceSpan(it.m, it.a ?? it.m, '') : money(bi.month)}/month` : `${money(bi.year)}/year`}</span></p>`;
+    const cur = pl.buy && pl.buy.cur || '$', per = bi => bi.qty ? ` per ${bi.qty.one}` : '';
+    const buyLine = (it, bi) => !pl.buy.trialDays ? '' : `<p class="pr-card__today"><b>${cur}0 today</b><span>Free for ${pl.buy.trialDays} days, then ${cur}${bi.month != null ? `${it.m != null ? priceSpan(it.m, it.a ?? it.m, '') : money(bi.month)}/month` : `${money(bi.year)}/year`}${per(bi)}</span></p>`;
+    // Add-on cards (12/10: ClinicOS Practice and Growth, Logistics field users): Add to cart puts the base plan in the cart with one of the add-on, set the count there
+    const addonOf = it => S.BUY_ON && pl.buy && it.cta === 'addon' && it.addon ? pl.buy.items.find(x => (x.addons || []).some(a => a.key === it.addon)) : null;
     return `
     <section class="section ind-pricing tp-sec--band" id="pricing">
       <div class="container">
@@ -121,7 +124,7 @@
             <div class="pr-card__price">${price(it)}</div>
             ${buyOf(it) ? buyLine(it, buyOf(it)) : ''}
             ${it.note ? `<p class="pr-card__note">${it.note}</p>` : ''}
-            ${buyOf(it) ? cartBtn(p.slug, `${p.name} (${buyOf(it).name})`, it.buy, it.rec, buyOf(it).month != null ? 'month' : 'year') : cta(it)}
+            ${buyOf(it) ? cartBtn(p.slug, `${p.name} (${buyOf(it).name})`, it.buy, it.rec, buyOf(it).month != null ? 'month' : 'year') : addonOf(it) ? cartBtn(p.slug, `${p.name} (${addonOf(it).name} with ${it.name})`, addonOf(it).key, false, addonOf(it).month != null ? 'month' : 'year', it.addon) : cta(it)}
             ${it.checks && it.checks.length ? `<ul class="pr-card__checks">${it.checks.map(c => `<li>${S.I('check', 16)}${c}</li>`).join('')}</ul>` : ''}
           </article>`).join('')}
         </div>
@@ -322,7 +325,9 @@
       let foot = root.querySelector('.pr-foot');
       if (!foot) { root.insertAdjacentHTML('beforeend', '<div class="pr-foot r up"></div>'); foot = root.querySelector('.pr-foot'); }
       foot.querySelectorAll('a.btn').forEach(a => a.remove());
-      foot.insertAdjacentHTML('beforeend', `<a class="btn btn--lg btn--outline" href="${U.tool(e)}"><span>View ${e.name}</span></a>`);
+      foot.insertAdjacentHTML('beforeend', `<a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>See all pricing</span></a>`); // 12/10: same foot as every industry
+      // Edition line above the cards (12/10, user picked this over a button by the dropdown or a footnote link): names the edition and links to its page
+      root.insertAdjacentHTML('afterbegin', `<div class="ind-pr-ed r up"><span class="ind-pr-ed__ic">${S.I(e.icon, 18)}</span><span class="ind-pr-ed__txt"><b>${e.name}</b><span>${e.summary}</span></span><a class="link-arrow ind-pr-ed__go" href="${U.tool(e)}">About ${e.name} ${ARROW}</a></div>`);
       return root.innerHTML;
     };
     return `
@@ -331,7 +336,7 @@
         <div class="ind-pr-head r up"><h2 class="tp-title">${p.name} pricing</h2><p class="tp-sub">Seven editions share the launch plans from $49 a month. The others have their own plans, in their own currency and unit.</p></div>
         <div class="pricing-controls pricing-controls--split ind-pr-controls r up">
           <span class="ind-pr-bill">${S.billingToggleHTML('billingPick')}</span>
-          <label class="ind-select"><span>Edition</span><select id="indTool">${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>
+          <span class="ind-pr-pick"><label class="ind-select"><span>Edition</span><select id="indTool">${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></span>
         </div>
         ${eds.map((e, i) => `<div class="ind-pr-pane" data-tool="${e.slug}" data-save="${e.page.plans.saveLabel || ''}"${i ? ' hidden' : ''}>${pane(e)}</div>`).join('')}
       </div>
@@ -916,7 +921,7 @@
         <ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.map(e => `
           <li><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
             <span class="crm-ed__top"><span class="app-icon app-icon--sm" style="--c1:${b.c1};--c2:${b.c2}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
-            <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>${e.from ? `<span class="crm-ed__from">${e.from}</span>` : ''}
+            <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>
             <span class="crm-ed__go">${e.page ? 'View edition' : 'Request a demo'} ${ARROW}</span>
           </a></li>`).join('')}
         </ul>
@@ -963,7 +968,7 @@
     ${others.length ? `
     <section class="tp-sec tp-sec--more">
       <div class="container">
-        <h2 class="tp-title r up">${crmParent ? 'Other AI CRM editions' : `More for ${b.name}`}</h2>
+        ${crmParent ? `<div class="tp-more-head r up"><h2 class="tp-title">Other AI CRM editions</h2><a class="btn btn--md btn--outline" href="${U.tool(crmParent)}"><span>See all editions</span>${ARROW}</a></div>` : `<h2 class="tp-title r up">More for ${b.name}</h2>`}
         <ul class="tp-more r up">${others.map(o => `
           <li><a class="ind-big__tool" href="${U.tool(o)}"${o.external ? ' target="_blank" rel="noopener"' : ''}>
             <span class="ind-big__tool-text"><b>${o.name}${tag(o)}</b><small>${o.summary}</small></span>

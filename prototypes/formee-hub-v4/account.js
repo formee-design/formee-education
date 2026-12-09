@@ -71,22 +71,33 @@ window.FAccount = (() => {
     const ps = plansFor(i.id), pl = ps.find(x => x.key === i.plan) || ps[Math.min(1, ps.length - 1)];
     const period = pl[i.period] != null ? i.period : (pl.month != null ? 'month' : 'year');
     const name = it.kind === 'bundle' ? it.bd.name : it.p.name;
-    return { ...it, id: i.id, name, plan: pl.key, planName: pl.name, plans: ps, period, price: pl[period], per: period === 'year' ? '/year' : '/month',
+    // 12/10 (user: every price can be bought): per-unit plans (users, sites, locations) with a minimum, add-ons with their own
+    // count, a fixed fee per company, and the plan's currency (MarketPulse A$). Totals are kept per currency.
+    const qd = pl.qty, qty = qd ? Math.max(qd.min || 1, Math.round(+i.qty || qd.min || 1)) : 1;
+    const unitTotal = qd && qd.extraPct ? pl[period] * (1 + (qty - 1) * (1 - qd.extraPct / 100)) : pl[period] * qty;
+    const adds = (pl.addons || []).map(a => ({ ...a, n: Math.max(0, Math.round(+((i.add || {})[a.key]) || 0)) }));
+    const price = +(unitTotal + (pl.fee ? pl.fee[period] || 0 : 0) + adds.reduce((n, a) => n + (a[period] || 0) * a.n, 0)).toFixed(2);
+    const detail = [qd ? `${qty} ${qty === 1 ? qd.one : qd.many}` : '', ...adds.filter(a => a.n).map(a => `${a.n} ${a.n === 1 ? a.one : a.many}`), pl.fee ? `${pl.fee.label.toLowerCase()} included` : ''].filter(Boolean).join(', ');
+    const cur = (it.kind === 'own' && it.p.page.plans.buy.cur) || '$';
+    return { ...it, id: i.id, name, plan: pl.key, planName: pl.name + (detail ? ` · ${detail}` : ''), plans: ps, period, price, cur, qty, qd, adds, fee: pl.fee, per: period === 'year' ? '/year' : '/month',
       full: it.kind === 'bundle' ? (period === 'year' ? pl.fullYear : pl.fullMonth) : null, trial: trialOf(it), region: !NO_REGION.includes(i.id) };
   }).filter(Boolean);
   const totals = () => {
     const ls = lines();
-    const sum = f => +ls.filter(f).reduce((n, l) => n + l.price, 0).toFixed(2);
+    const sum = f => { const m = {}; ls.filter(f).forEach(l => { m[l.cur] = +((m[l.cur] || 0) + l.price).toFixed(2); }); return m; };
     const month = sum(l => l.period === 'month'), year = sum(l => l.period === 'year');
     const today = sum(l => !l.trial);
     const bundleSave = +ls.filter(l => l.kind === 'bundle').reduce((n, l) => n + (l.full - l.price), 0).toFixed(2);
     return { ls, month, year, today, bundleSave, needsRegion: REGION_ON && ls.some(l => l.region), trials: [...new Set(ls.filter(l => l.trial).map(l => l.trial))].sort((a, b) => a - b) };
   };
-  const usd = n => { n = +(+n).toFixed(2); return '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }); };
+  const usd = (n, cur = '$') => { n = +(+n).toFixed(2); return cur + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }); };
+  // Per-currency sums (12/10): { '$': 79, 'A$': 286 } reads "$79 + A$286"; an empty sum reads "$0"
+  const amt = m => typeof m === 'number' ? usd(m) : Object.keys(m).filter(c => m[c]).sort((a, b) => (a !== '$') - (b !== '$')).map(c => usd(m[c], c)).join(' + ') || usd(0);
+  const any = m => typeof m === 'number' ? m > 0 : Object.values(m).some(v => v > 0);
   // "$79/month and $129/year" for whatever periods are in the cart
-  const recurring = t => [t.month ? `${usd(t.month)}/month` : '', t.year ? `${usd(t.year)}/year` : ''].filter(Boolean).join(' and ');
+  const recurring = t => [any(t.month) ? `${amt(t.month)}/month` : '', any(t.year) ? `${amt(t.year)}/year` : ''].filter(Boolean).join(' and ');
   const trialText = l => !l.price ? 'Free plan, nothing to pay' : l.trial ? `${l.trial}-day free trial` : 'Paid today, no trial';
-  const dueLine = t => `<div class="buy-summary__total"><span>Due today</span><b>${usd(t.today)}</b></div>
+  const dueLine = t => `<div class="buy-summary__total"><span>Due today</span><b>${amt(t.today)}</b></div>
       <p class="buy-summary__then">${t.trials.length ? `Tools with a free trial are charged when it ends (${t.trials.join(' or ')} days). ` : ''}Then ${recurring(t)} in total. Prices before tax.</p>`;
   const addItem = (id, plan, period) => {
     const bu = BUNDLES.find(x => x.bd.id === id);
@@ -180,8 +191,8 @@ window.FAccount = (() => {
     const t = totals();
     if (!t.ls.length) return '';
     return `<aside class="auth__recap fade-in"><h3>Your order</h3>
-      <ul>${t.ls.map(l => `<li><span>${l.name}<small>${l.planName} · ${trialText(l)}</small></span><b>${l.price ? `${usd(l.price)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
-      <p class="auth__recap-trial">${I('check', 16)}Due today ${usd(t.today)}</p>
+      <ul>${t.ls.map(l => `<li><span>${l.name}<small>${l.planName} · ${trialText(l)}</small></span><b>${l.price ? `${usd(l.price, l.cur)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
+      <p class="auth__recap-trial">${I('check', 16)}Due today ${amt(t.today)}</p>
       <a class="auth__recap-edit" href="cart.html">Edit cart</a></aside>`;
   };
 
@@ -358,8 +369,10 @@ window.FAccount = (() => {
       const pl = l.plans.find(x => x.key === l.plan), both = pl.month != null && pl.year != null, sv = saveOf(pl, l);
       return `<span class="buy-item__opts">
               <select class="buy-item__sel" data-line="${l.id}" data-f="plan" aria-label="Plan for ${l.name}">${l.plans.map(x => `<option value="${x.key}"${x.key === l.plan ? ' selected' : ''}>${x.name}</option>`).join('')}</select>
-              ${both ? `<select class="buy-item__sel" data-line="${l.id}" data-f="period" aria-label="Billing for ${l.name}"><option value="month"${l.period === 'month' ? ' selected' : ''}>Monthly</option><option value="year"${l.period === 'year' ? ' selected' : ''}>Yearly${sv && sv.pct > 0 ? ` (save ${sv.pct}%)` : ''}</option></select>${sv && sv.pct > 0 ? (l.period === 'year' ? `<span class="buy-item__save">You save ${usd(sv.amt)} a year</span>` : `<span class="buy-item__save is-hint">Save ${sv.pct}% with yearly</span>`) : ''}` : (l.price ? `<span class="buy-item__fixed">${l.period === 'year' ? 'Billed yearly' : 'Billed monthly'}</span>` : '')}
-            </span>`;
+              ${both ? `<select class="buy-item__sel" data-line="${l.id}" data-f="period" aria-label="Billing for ${l.name}"><option value="month"${l.period === 'month' ? ' selected' : ''}>Monthly</option><option value="year"${l.period === 'year' ? ' selected' : ''}>Yearly${sv && sv.pct > 0 ? ` (save ${sv.pct}%)` : ''}</option></select>${sv && sv.pct > 0 ? (l.period === 'year' ? `<span class="buy-item__save">You save ${usd(sv.amt, l.cur)} a year</span>` : `<span class="buy-item__save is-hint">Save ${sv.pct}% with yearly</span>`) : ''}` : (l.price ? `<span class="buy-item__fixed">${l.period === 'year' ? 'Billed yearly' : 'Billed monthly'}</span>` : '')}
+            </span>${S.BUY_ON && (l.qd || l.adds.length) ? `
+            <span class="buy-item__qty">${l.qd ? `<label>${l.qd.many[0].toUpperCase() + l.qd.many.slice(1)}<input type="number" min="${l.qd.min || 1}" step="1" value="${l.qty}" data-line="${l.id}" data-f="qty"></label>` : ''}${l.adds.map(a => `<label>${a.name.toLowerCase() === a.many.toLowerCase() ? a.name : `${a.name} (${a.many})`}<input type="number" min="0" step="1" value="${a.n}" data-line="${l.id}" data-f="add:${a.key}"></label>`).join('')}</span>
+            ${l.qd && l.qd.min > 1 ? `<small class="buy-item__min">Minimum ${l.qd.min} ${l.qd.many}.</small>` : ''}${l.qd && l.qd.extraPct ? `<small class="buy-item__min">Each extra ${l.qd.one} saves ${l.qd.extraPct}%.</small>` : ''}` : ''}`;
     };
     return by.map(g => `
       <div class="buy-group"><h3>${g.b.name}</h3>${g.ls.map(l => `
@@ -369,7 +382,7 @@ window.FAccount = (() => {
             ${edit ? pick(l) : `<small>${l.planName} · ${l.period === 'year' ? 'billed yearly' : 'billed monthly'}</small>`}
             <small class="buy-item__trial${l.trial ? '' : ' is-paid'}">${trialText(l)}${l.region ? '' : ' · Data stays in your country'}</small>
             ${edit && isOwned(l, own) ? `<small class="buy-item__owned">${I('info', 14)}You already have this. Remove it here, or change its plan in <a href="${S.URL.account('subscriptions')}">Subscriptions</a>.</small>` : ''}</span>
-          <span class="buy-item__price">${l.full ? `<s>${usd(l.full)}</s>` : ''}${l.price ? `<b>${usd(l.price)}</b><small>${l.per}</small>` : '<b>Free</b>'}</span>
+          <span class="buy-item__price">${l.full ? `<s>${usd(l.full)}</s>` : ''}${l.price ? `<b>${usd(l.price, l.cur)}</b><small>${l.per}</small>` : '<b>Free</b>'}</span>
           ${edit ? `<button class="buy-item__rm" type="button" data-rm="${l.id}" aria-label="Remove ${l.name}">${I('x', 18)}</button>` : ''}
         </div>`).join('')}
       </div>`).join('');
@@ -379,7 +392,7 @@ window.FAccount = (() => {
     return `
       <h2>Order summary</h2>
       ${t.ls.length ? `
-      <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${l.price ? `${usd(l.price)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
+      <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${l.price ? `${usd(l.price, l.cur)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
       <dl class="buy-summary__rows">
         ${t.bundleSave ? `<div class="is-save"><dt>Bundle saving</dt><dd>−${usd(t.bundleSave)}</dd></div>` : ''}
         ${t.needsRegion ? `<div><dt>Data region</dt><dd>${cart.region || '<em>Not chosen yet</em>'}</dd></div>` : ''}
@@ -418,7 +431,7 @@ window.FAccount = (() => {
               <div class="buy-card__head"><h2>How payment works</h2></div>
               <ol class="buy-stripe__steps">
                 <li><b>Secure checkout on Stripe</b><span>You continue to a Stripe page to add your card. Formee never sees your full card number.</span></li>
-                <li><b>${t.today ? `${usd(t.today)} charged today` : 'Nothing charged today'}</b><span>${t.trials.length ? `Tools with a free trial are charged when their trial ends. ` : ''}${t.today ? 'Tools without a trial are charged today.' : ''}</span></li>
+                <li><b>${any(t.today) ? `${amt(t.today)} charged today` : 'Nothing charged today'}</b><span>${t.trials.length ? `Tools with a free trial are charged when their trial ends. ` : ''}${any(t.today) ? 'Tools without a trial are charged today.' : ''}</span></li>
                 <li><b>Cancel any time</b><span>Change or cancel your plan from your account. ${PRICING.moneyBackDays}-day money-back guarantee.</span></li>
               </ol>
             </section>
@@ -426,7 +439,7 @@ window.FAccount = (() => {
           <aside class="buy__side">
             <div class="buy-summary fade-in">
               <h2>Order summary</h2>
-              <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${l.price ? `${usd(l.price)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
+              <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${l.price ? `${usd(l.price, l.cur)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
               <dl class="buy-summary__rows">${t.needsRegion ? `<div><dt>Data region</dt><dd>${cart.region || '<em>Not chosen yet</em>'}</dd></div>` : ''}</dl>
               ${dueLine(t).replace('Prices before tax.', 'Tax is calculated by Stripe.')}
               <button class="btn btn--md buy-summary__cta buy-summary__cta--stripe" type="button" id="toStripe"${u ? '' : ' disabled'}><span>Check out</span>${I('lock', 16)}</button>
@@ -513,7 +526,7 @@ window.FAccount = (() => {
   const bannerHTML = d => {
     // Trial banner: the next trial to end, by tool (each tool is charged on its own date)
     if (d.st === 'trial' && d.trials.length) { const n = d.trials[0];
-      return `<div class="acct-banner acct-banner--blue">${I('calendar-clock', 20)}<span><b>Your ${n.name} free trial ends on ${fmt(n.next, true)}.</b> ${d.card ? `Your card is charged ${usd(n.price)} for ${n.name} on that day.` : 'Add a card before then to keep your tools.'}${d.trials.length > 1 ? ' Each tool is charged when its own trial ends.' : ''}</span>${d.card ? '' : '<a class="btn btn--md" href="#" data-placeholder="Add a card (Stripe)"><span>Add a card</span></a>'}</div>`; }
+      return `<div class="acct-banner acct-banner--blue">${I('calendar-clock', 20)}<span><b>Your ${n.name} free trial ends on ${fmt(n.next, true)}.</b> ${d.card ? `Your card is charged ${usd(n.price, n.cur)} for ${n.name} on that day.` : 'Add a card before then to keep your tools.'}${d.trials.length > 1 ? ' Each tool is charged when its own trial ends.' : ''}</span>${d.card ? '' : '<a class="btn btn--md" href="#" data-placeholder="Add a card (Stripe)"><span>Add a card</span></a>'}</div>`; }
     if (d.st === 'failed') return `<div class="acct-banner acct-banner--red">${I('triangle-alert', 20)}<span><b>We couldn't take your last payment.</b> Update your card by ${fmt(Date.now() + 5 * DAY, true)} to keep your tools. We'll try again in 3 days.</span><a class="btn btn--md" href="#" data-placeholder="Update card (Stripe)"><span>Update card</span></a></div>`;
     if (d.st === 'cancelled') return `<div class="acct-banner acct-banner--gray">${I('calendar', 20)}<span><b>Your subscriptions are cancelled.</b> You can keep using your tools until ${fmt(d.periodEnd, true)}. Nothing more will be charged.</span><a class="btn btn--md btn--outline" href="#" data-placeholder="Resume subscriptions (Stripe)"><span>Resume</span></a></div>`;
     return '';
@@ -533,7 +546,7 @@ window.FAccount = (() => {
       <section class="buy-card acct-plan">
         <div class="buy-card__head"><h2>${l.name}${lb}</h2>${d.st === 'cancelled' ? '' : `<a class="btn btn--md btn--outline" href="#" data-placeholder="Change ${l.name} plan (Stripe)"><span>Change plan</span></a>`}</div>
         <div class="acct-plan__box">
-          <div class="acct-plan__price"><b>${l.planName}</b><span>${l.price ? `<strong>${usd(l.price)}</strong>${l.per}` : '<strong>Free</strong>'}</span></div>
+          <div class="acct-plan__price"><b>${l.planName}</b><span>${l.price ? `<strong>${usd(l.price, l.cur)}</strong>${l.per}` : '<strong>Free</strong>'}</span></div>
           <dl class="acct-plan__rows">
             <div><dt>Billing</dt><dd>${l.period === 'year' ? 'Yearly' : 'Monthly'}</dd></div>
             <div><dt>${whenLabel}</dt><dd${d.st === 'failed' ? ' class="is-bad"' : ''}>${d.st === 'failed' ? 'Overdue' : fmt(l.next)}</dd></div>
@@ -593,7 +606,7 @@ window.FAccount = (() => {
     const now = Date.now(), rows = [];
     d.t.ls.forEach(l => {
       if (l.trial) rows.push({ t: l.started, what: `${l.name} · free trial started`, amt: 0, st: 'Trial' });
-      for (let c = l.anchor; c <= now; c += l.step) rows.push({ t: c, what: l.name, amt: l.price, st: 'Paid' });
+      for (let c = l.anchor; c <= now; c += l.step) rows.push({ t: c, what: l.name, amt: l.price, cur: l.cur, st: 'Paid' });
     });
     rows.sort((a, b) => b.t - a.t);
     if (d.st === 'failed') { const r = rows.find(x => x.amt); if (r) r.st = 'Failed'; }
@@ -628,7 +641,7 @@ window.FAccount = (() => {
         ${inv.length ? `
         <div class="acct-table" role="table" aria-label="Billing history">
           <div class="acct-table__row acct-table__row--head" role="row"><span role="columnheader">Date</span><span role="columnheader">Description</span><span role="columnheader">Amount</span><span role="columnheader">Status</span></div>
-          ${inv.map(r => `<div class="acct-table__row" role="row"><span role="cell">${fmt(r.t)}</span><span role="cell">${r.what}</span><span role="cell">${usd(r.amt)}</span><span role="cell"><span class="acct-badge acct-badge--${stClass[r.st]}">${r.st}</span></span></div>`).join('')}
+          ${inv.map(r => `<div class="acct-table__row" role="row"><span role="cell">${fmt(r.t)}</span><span role="cell">${r.what}</span><span role="cell">${usd(r.amt, r.cur)}</span><span role="cell"><span class="acct-badge acct-badge--${stClass[r.st]}">${r.st}</span></span></div>`).join('')}
         </div>` : '<p class="acct-muted">No invoices yet.</p>'}
         <p class="buy-card__foot acct-foot">${I('lock', 14)}<span>Payments and invoices are handled by Stripe. Tax is shown on each invoice.</span></p>
       </section>`;
@@ -846,7 +859,8 @@ window.FAccount = (() => {
       $('#cartList').addEventListener('change', e => {
         const s = e.target.closest('[data-line]'); if (!s) return;
         const it = cart.items.find(i => i.id === s.dataset.line); if (!it) return;
-        it[s.dataset.f] = s.value;
+        if (s.dataset.f.startsWith('add:')) { it.add = { ...(it.add || {}), [s.dataset.f.slice(4)]: Math.max(0, Math.round(+s.value) || 0) }; }
+        else it[s.dataset.f] = s.dataset.f === 'qty' ? Math.round(+s.value) || 1 : s.value;
         if (s.dataset.f === 'plan') { const pl = plansFor(it.id).find(x => x.key === s.value); if (pl && pl[it.period] == null) it.period = pl.month != null ? 'month' : 'year'; }
         save('formeeV4Cart', cart); paint();
       });

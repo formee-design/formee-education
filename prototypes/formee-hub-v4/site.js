@@ -59,13 +59,14 @@ window.FSite = (() => {
   const cartCount = () => cartLoad().items.length;
   // plan = the card's plan (basic / standard / premium, or an own-plan key such as 'family'); period = 'month' or 'year'.
   // Adding a tool that is already in the cart updates its plan.
-  const addToCart = (id, plan, period) => {
+  const addToCart = (id, plan, period, addon) => {
     const c = cartLoad(), bd = PRICING.bundles.find(x => x.id === id);
     if (bd) c.items = c.items.filter(i => !bd.tools.includes(i.id));
     else if (PRICING.bundles.some(x => c.items.some(i => i.id === x.id) && x.tools.includes(id))) return 'inBundle';
     const ex = c.items.find(i => i.id === id);
-    if (ex) { const same = ex.plan === plan; if (plan) ex.plan = plan; if (period) ex.period = period; cartSave(c); return same ? 'already' : 'changed'; }
-    c.items.push({ id, plan: plan || 'standard', period: period || 'month' }); cartSave(c); return 'added';
+    // addon (12/10): an add-on card (ClinicOS Practice) puts its base plan in with one of the add-on
+    if (ex) { const same = ex.plan === plan && !(addon && !(ex.add || {})[addon]); if (plan) ex.plan = plan; if (period) ex.period = period; if (addon) ex.add = { ...(ex.add || {}), [addon]: Math.max(1, (ex.add || {})[addon] || 0) }; cartSave(c); return same ? 'already' : 'changed'; }
+    c.items.push({ id, plan: plan || 'standard', period: period || 'month', ...(addon ? { add: { [addon]: 1 } } : {}) }); cartSave(c); return 'added';
   };
   const addCartBtn = p => buyable(p) ? `<button class="btn btn--md btn--outline" type="button" data-add-cart="${p.slug}" data-name="${p.name}">${I('shopping-cart', 18)}<span>Add to cart</span></button>` : '';
   const firstName = u => (u.name || '').trim().split(' ')[0] || 'Account';
@@ -561,7 +562,7 @@ window.FSite = (() => {
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-add-cart]'); if (!b) return;
       e.preventDefault();
-      const r = addToCart(b.dataset.addCart, b.dataset.tier, b.dataset.period), name = b.dataset.name, toast = $('#toast');
+      const r = addToCart(b.dataset.addCart, b.dataset.tier, b.dataset.period, b.dataset.addon), name = b.dataset.name, toast = $('#toast');
       badge();
       if (!toast) return;
       toast.innerHTML = r === 'inBundle' ? `${name} is already in a bundle in your cart. <a href="cart.html">View cart</a>`

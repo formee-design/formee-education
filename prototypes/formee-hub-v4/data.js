@@ -5041,9 +5041,9 @@ window.FD = (() => {
             ]
           ],
           "plans": {
-            "source": "ClinicOS folder: Concept Design ch.7 and Deck slide 14 (working hypotheses, USD): Reception US$499 per location a month with 1,500 AI minutes, about US$0.12 a minute after that; Practice +US$149 per clinician a month; Growth add-on US$199 per location a month; Network custom. No annual discount and no trial in the folder (12/09: folder prices used). Showing ClinicOS prices on the hub is still pending CEO confirmation (summary layout suggests Talk to Our Team until then).",
+            "source": "ClinicOS folder: Concept Design ch.7 and Deck slide 14 (working hypotheses, USD): Reception US$499 per location a month with 1,500 AI minutes, about US$0.12 a minute after that; Practice +US$149 per clinician a month; Growth add-on US$199 per location a month; Network custom. No annual discount and no trial in the folder (12/09: folder prices used). Showing ClinicOS prices on the hub is still pending CEO confirmation (summary layout suggests Talk to Our Team until then). 12/10: sold in the cart: Reception per location, Practice per clinician and Growth per location as add-ons on the Reception line, monthly only, no trial (none in the folder).",
             "sub": "Priced per location, with add-ons for clinicians and growth.",
-            "foot": "Prices in US dollars per month, before tax. Extra AI minutes about US$0.12 each. WhatsApp conversation fees are passed on at cost. Launch prices, reviewed after the first quarter.",
+            "foot": "Prices in US dollars per month, before tax. Extra AI minutes about $0.12 each. WhatsApp conversation fees are passed on at cost. Launch prices, reviewed after the first quarter.",
             "items": [
               {
                 "name": "Reception",
@@ -5055,14 +5055,17 @@ window.FD = (() => {
                   "1,500 AI minutes a month",
                   "Phone, WhatsApp, email and text",
                   "Bookings, reminders and waitlist"
-                ]
+                ],
+                "buy": "reception"
               },
               {
                 "name": "Practice",
+                "rec": true,
                 "lead": "Added to Reception.",
                 "price": "+$149",
                 "unit": "/month per clinician",
-                "cta": "demo",
+                "cta": "addon",
+                "addon": "practice",
                 "checks": [
                   "Priced for each clinician",
                   "Added to a Reception plan"
@@ -5073,7 +5076,8 @@ window.FD = (() => {
                 "lead": "Added to Reception.",
                 "price": "+$199",
                 "unit": "/month per location",
-                "cta": "demo",
+                "cta": "addon",
+                "addon": "growth",
                 "checks": [
                   "Priced for each location",
                   "Added to a Reception plan"
@@ -5089,7 +5093,38 @@ window.FD = (() => {
                   "Planned with the Formee team"
                 ]
               }
-            ]
+            ],
+            "buy": {
+              "trialDays": 0,
+              "items": [
+                {
+                  "key": "reception",
+                  "name": "Reception",
+                  "month": 499,
+                  "qty": {
+                    "one": "location",
+                    "many": "locations",
+                    "min": 1
+                  },
+                  "addons": [
+                    {
+                      "key": "practice",
+                      "name": "Practice",
+                      "one": "clinician",
+                      "many": "clinicians",
+                      "month": 149
+                    },
+                    {
+                      "key": "growth",
+                      "name": "Growth",
+                      "one": "location",
+                      "many": "locations",
+                      "month": 199
+                    }
+                  ]
+                }
+              ]
+            }
           }
         },
         "archived": [
@@ -6927,9 +6962,9 @@ window.FD = (() => {
           "plans": {
             "toggle": true,
             "saveLabel": "2 months free",
-            "source": "Reception 24:7 folder: Concept Design ch.9, Deck slide 14 and code shared/plans.py (US$39 / 129 / 299 a month, Enterprise custom, overage per minute 0.18 / 0.12 / 0.10). Annual = 10 x monthly, per month rounded (12/09). No free trial in the folder.",
+            "source": "Reception 24:7 folder: Concept Design ch.9, Deck slide 14 and code shared/plans.py (US$39 / 129 / 299 a month, Enterprise custom, overage per minute 0.18 / 0.12 / 0.10). Annual = 10 x monthly, per month rounded (12/09). No free trial in the folder. 12/10 (user: a price that cannot be bought makes no sense): sold in the cart at the folder prices, yearly = 10 x monthly, no trial (none in the folder), paid today.",
             "sub": "Plans grow with how many calls and messages you handle.",
-            "foot": "Prices in US dollars per month, before tax. Annual billing is two months free. Extra voice minutes are US$0.18, US$0.12 or US$0.10 by plan. Launch prices, reviewed after the first quarter.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing is two months free. Extra voice minutes are $0.18, $0.12 or $0.10 by plan. Launch prices, reviewed after the first quarter.",
             "items": [
               {
                 "name": "Starter",
@@ -6941,7 +6976,8 @@ window.FD = (() => {
                   "250 voice minutes and 500 messages a month",
                   "Missed-call text-back",
                   "1 location"
-                ]
+                ],
+                "buy": "starter"
               },
               {
                 "name": "Growth",
@@ -6954,7 +6990,8 @@ window.FD = (() => {
                   "1,000 voice minutes and 3,000 messages",
                   "Callback for new enquiries",
                   "2 campaigns and deposit links"
-                ]
+                ],
+                "buy": "growth"
               },
               {
                 "name": "Pro",
@@ -6966,7 +7003,8 @@ window.FD = (() => {
                   "3,000 voice minutes and 10,000 messages",
                   "Unlimited campaigns",
                   "API access"
-                ]
+                ],
+                "buy": "pro"
               },
               {
                 "name": "Enterprise",
@@ -6979,7 +7017,30 @@ window.FD = (() => {
                   "Single sign-on"
                 ]
               }
-            ]
+            ],
+            "buy": {
+              "trialDays": 0,
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 39,
+                  "year": 390
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 129,
+                  "year": 1290
+                },
+                {
+                  "key": "pro",
+                  "name": "Pro",
+                  "month": 299,
+                  "year": 2990
+                }
+              ]
+            }
           }
         },
         "archived": [
@@ -7469,7 +7530,7 @@ window.FD = (() => {
           ],
           "plans": {
             "toggle": true,
-            "source": "No price in the SoloPilot folder (only running-cost estimates, about US$389 / 754 / 1,669 a month). 12/07 CEO email launch price used: Starter US$97, Pro US$297 a month, annual 20% off (temporary, 12/09). Internal system or product for sale is still an open question in the Concept document.",
+            "source": "No price in the SoloPilot folder (only running-cost estimates, about US$389 / 754 / 1,669 a month). 12/07 CEO email launch price used: Starter US$97, Pro US$297 a month, annual 20% off (temporary, 12/09). Internal system or product for sale is still an open question in the Concept document. 12/10: sold in the cart at the CEO's 12/07 launch prices; 14-day trial like the other software tools (assumed, not in the email).",
             "sub": "Temporary launch prices while plans are confirmed.",
             "foot": "Prices in US dollars per month, before tax. Launch prices, reviewed after the first quarter. The 20% annual saving is provisional.",
             "items": [
@@ -7478,16 +7539,36 @@ window.FD = (() => {
                 "lead": "For a solo consultant or coach.",
                 "m": 97,
                 "a": 78,
-                "cta": "demo"
+                "cta": "demo",
+                "buy": "starter"
               },
               {
                 "name": "Pro",
+                "rec": true,
                 "lead": "For a small team of up to three.",
                 "m": 297,
                 "a": 238,
-                "cta": "demo"
+                "cta": "demo",
+                "buy": "pro"
               }
-            ]
+            ],
+            "buy": {
+              "trialDays": 14,
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 97,
+                  "year": 936
+                },
+                {
+                  "key": "pro",
+                  "name": "Pro",
+                  "month": 297,
+                  "year": 2856
+                }
+              ]
+            }
           }
         },
         "archived": [
@@ -7551,7 +7632,7 @@ window.FD = (() => {
           },
           "editions": {
             "title": "Pick your edition.",
-            "text": "Each edition has its own page with its screens and plans. The line on each card shows where its plans start."
+            "text": "Each edition has its own page with its screens and plans."
           },
           "principles": {
             "type": "rules",
@@ -7598,6 +7679,7 @@ window.FD = (() => {
           ]
         },
         "archived": [
+          {"date": "2026-12-10", "reason": "Edition cards no longer show prices (user 12/10: too busy); intro sentence about the price line dropped. Card prices stay in each edition's from field.", "from": {"page.editions.text": "Each edition has its own page with its screens and plans. The line on each card shows where its plans start."}},
           {
             "date": "2026-12-10",
             "reason": "AI CRM hub upgrade: the statement pills became a core diagram (statement.type 'core': sample editions on top, five shared modules with a small example each), and the rules section was dropped from order because the diagram now says the same thing. Restore by copying these fields back.",
@@ -8011,52 +8093,80 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-            "source": "MarketPulse pricing benchmark and Price Benchmarking Guide (docs, 6 Dec 2026; same values in src/marketpulse/catalog.py): AUD per company a month billed yearly, before GST: Starter 249 / Growth 690 / Complete 1,590, monthly billing 286 / 793 / 1,828, Enterprise from A$36,000 a year. Malaysia RM549 / 1,490 / 3,490 (Enterprise from RM78,000). 12/09: folder price used. 12/10 (user): Monthly / Annual switch, monthly = monthly-billing price, annual = billed-yearly price (about 13% less).",
-            "sub": "Priced per company, with users, contacts and an AI allowance included.",
-            "foot": "Prices in Australian dollars per company a month, before GST. Annual billing saves about 13%. Indicative prices from the product documents.",
+          "source": "MarketPulse pricing benchmark and Price Benchmarking Guide (docs, 6 Dec 2026; same values in src/marketpulse/catalog.py): AUD per company a month billed yearly, before GST: Starter 249 / Growth 690 / Complete 1,590, monthly billing 286 / 793 / 1,828, Enterprise from A$36,000 a year. Malaysia RM549 / 1,490 / 3,490 (Enterprise from RM78,000). 12/09: folder price used. 12/10 (user): Monthly / Annual switch, monthly = monthly-billing price, annual = billed-yearly price (about 13% less). 12/10: sold in the cart in Australian dollars (cart totals kept per currency), yearly = A$249 / 690 / 1,590 x 12, no trial in the documents, paid today. Enterprise stays quoted.",
+          "sub": "Priced per company, with users, contacts and an AI allowance included.",
+          "foot": "Prices in Australian dollars per company a month, before GST. Annual billing saves about 13%. Indicative prices from the product documents.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "3 users and 2,500 contacts.",
+              "unit": "/company a month",
+              "note": "AI allowance A$40 a month.",
+              "cta": "demo",
+              "m": 286,
+              "a": 249,
+              "cur": "A$",
+              "buy": "starter"
+            },
+            {
+              "name": "Growth",
+              "rec": true,
+              "lead": "10 users and 10,000 contacts.",
+              "unit": "/company a month",
+              "note": "AI allowance A$140 a month.",
+              "cta": "demo",
+              "m": 793,
+              "a": 690,
+              "cur": "A$",
+              "buy": "growth"
+            },
+            {
+              "name": "Complete",
+              "lead": "25 users and 50,000 contacts.",
+              "unit": "/company a month",
+              "note": "AI allowance A$360 a month.",
+              "cta": "demo",
+              "m": 1828,
+              "a": 1590,
+              "cur": "A$",
+              "buy": "complete"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "Dedicated database, your own keys and single sign-on.",
+              "price": "A$36,000",
+              "unit": "/year",
+              "note": "Starting price, quoted for your organisation.",
+              "cta": "contact"
+            }
+          ],
+          "toggle": true,
+          "saveLabel": "Save 13%",
+          "buy": {
+            "trialDays": 0,
+            "cur": "A$",
             "items": [
               {
+                "key": "starter",
                 "name": "Starter",
-                "lead": "3 users and 2,500 contacts.",
-                "unit": "/company a month",
-                "note": "AI allowance A$40 a month.",
-                "cta": "demo",
-                "m": 286,
-                "a": 249,
-                "cur": "A$"
+                "month": 286,
+                "year": 2988
               },
               {
+                "key": "growth",
                 "name": "Growth",
-                "lead": "10 users and 10,000 contacts.",
-                "unit": "/company a month",
-                "note": "AI allowance A$140 a month.",
-                "cta": "demo",
-                "m": 793,
-                "a": 690,
-                "cur": "A$"
+                "month": 793,
+                "year": 8280
               },
               {
+                "key": "complete",
                 "name": "Complete",
-                "lead": "25 users and 50,000 contacts.",
-                "unit": "/company a month",
-                "note": "AI allowance A$360 a month.",
-                "cta": "demo",
-                "m": 1828,
-                "a": 1590,
-                "cur": "A$"
-              },
-              {
-                "name": "Enterprise",
-                "lead": "Dedicated database, your own keys and single sign-on.",
-                "price": "A$36,000",
-                "unit": "/year",
-                "note": "Starting price, quoted for your organisation.",
-                "cta": "demo"
+                "month": 1828,
+                "year": 19080
               }
-            ],
-            "toggle": true,
-            "saveLabel": "Save 13%"
+            ]
           }
+        }
       },
       "archived": [
         {"date": "2026-12-10", "reason": "MarketPulse plan cards get a Monthly / Annual switch (user 12/10). Restore by copying back.", "page.plans": {"source": "MarketPulse pricing benchmark and Price Benchmarking Guide (docs, 6 Dec 2026; same values in src/marketpulse/catalog.py): AUD per company a month billed yearly, before GST: Starter 249 / Growth 690 / Complete 1,590, monthly billing 286 / 793 / 1,828, Enterprise from A$36,000 a year. Malaysia RM549 / 1,490 / 3,490 (Enterprise from RM78,000). 12/09: folder price used.", "sub": "Priced per company, with users, contacts and an AI allowance included.", "foot": "Prices in Australian dollars per company a month, billed yearly, before GST. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "3 users and 2,500 contacts.", "price": "A$249", "unit": "/company a month", "note": "A$286 on monthly billing. AI allowance A$40 a month.", "cta": "demo"}, {"name": "Growth", "lead": "10 users and 10,000 contacts.", "price": "A$690", "unit": "/company a month", "note": "A$793 on monthly billing. AI allowance A$140 a month.", "cta": "demo"}, {"name": "Complete", "lead": "25 users and 50,000 contacts.", "price": "A$1,590", "unit": "/company a month", "note": "A$1,828 on monthly billing. AI allowance A$360 a month.", "cta": "demo"}, {"name": "Enterprise", "lead": "Dedicated database, your own keys and single sign-on.", "price": "A$36,000", "unit": "/year", "note": "Starting price, quoted for your organisation.", "cta": "demo"}]}},
@@ -11915,7 +12025,7 @@ window.FD = (() => {
       "ind": "Logistics",
       "icon": "truck",
       "summary": "A CRM and operations system for forwarders, carriers and 3PLs.",
-      "from": "From US$95 per user a month, plus a platform fee",
+      "from": "From $95 per user a month, plus a platform fee",
       "rowScene": "lgRow",
       "scene": "loRecord",
       "desc": "Logistics CRM keeps each shipment in one record, from the first quote to the last invoice. AI reads emails and documents and prepares bookings and replies, and people approve anything that commits price, liability or customs status.",
@@ -12136,43 +12246,122 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Logistics CRM Pricing Benchmark and Price Benchmark (docs, 7 Dec 2026; same values in app/platform/catalogue.py): per office user a month billed yearly US$95 / 150 / 220 (Starter / Professional / Full), field user US$20, platform fee per company US$300 / 750 / 1,500 a month, minimum 10 users, 3-year 10% and 5-year 15% off. Malaysia RM390 / 615 / 900 not shown. 12/09: folder price used; card unit shortened to \"/user\" (per month is in the foot) (office user named in the lead).",
+          "source": "Logistics CRM Pricing Benchmark and Price Benchmark (docs, 7 Dec 2026; same values in app/platform/catalogue.py): per office user a month billed yearly US$95 / 150 / 220 (Starter / Professional / Full), field user US$20, platform fee per company US$300 / 750 / 1,500 a month, minimum 10 users, 3-year 10% and 5-year 15% off. Malaysia RM390 / 615 / 900 not shown. 12/09: folder price used; card unit shortened to \"/user\" (per month is in the foot) (office user named in the lead). 12/10: sold in the cart, billed yearly: per office user (minimum 10) plus the platform fee, field users as an add-on on the line, no trial in the documents. 3- and 5-year terms stay with the team.",
           "sub": "Priced per user, plus a platform fee per company.",
           "foot": "Prices in US dollars per month, billed yearly, before tax. Minimum 10 office users. 3-year terms save 10% and 5-year terms 15%. Indicative prices from the product documents.",
           "items": [
             {
               "name": "Starter",
               "lead": "Office users: sales, bookings, tracking and billing.",
-              "price": "US$95",
+              "price": "$95",
               "unit": "/user",
-              "note": "Plus a platform fee of US$300 a month per company.",
-              "cta": "demo"
+              "note": "Plus a platform fee of $300 a month per company.",
+              "cta": "demo",
+              "buy": "starter"
             },
             {
               "name": "Professional",
+              "rec": true,
               "lead": "Office users: adds dispatch, fleet, claims and the field app.",
-              "price": "US$150",
+              "price": "$150",
               "unit": "/user",
-              "note": "Plus a platform fee of US$750 a month per company.",
-              "cta": "demo"
+              "note": "Plus a platform fee of $750 a month per company.",
+              "cta": "demo",
+              "buy": "professional"
             },
             {
               "name": "Full",
               "lead": "Office users: adds warehouse, customs preparation and white label.",
-              "price": "US$220",
+              "price": "$220",
               "unit": "/user",
-              "note": "Plus a platform fee of US$1,500 a month per company.",
-              "cta": "demo"
+              "note": "Plus a platform fee of $1,500 a month per company.",
+              "cta": "demo",
+              "buy": "full"
             },
             {
               "name": "Field users",
               "lead": "Drivers and warehouse staff, on any plan.",
-              "price": "US$20",
+              "price": "$20",
               "unit": "/user",
               "note": "Uses the field app, even with no signal.",
-              "cta": "demo"
+              "cta": "addon",
+                "addon": "field"
             }
-          ]
+          ],
+          "buy": {
+            "trialDays": 0,
+            "items": [
+              {
+                "key": "starter",
+                "name": "Starter",
+                "year": 1140,
+                "fee": {
+                  "year": 3600,
+                  "label": "Platform fee"
+                },
+                "qty": {
+                  "one": "office user",
+                  "many": "office users",
+                  "min": 10
+                },
+                "addons": [
+                  {
+                    "key": "field",
+                    "name": "Field users",
+                    "one": "field user",
+                    "many": "field users",
+                    "year": 240
+                  }
+                ]
+              },
+              {
+                "key": "professional",
+                "name": "Professional",
+                "year": 1800,
+                "fee": {
+                  "year": 9000,
+                  "label": "Platform fee"
+                },
+                "qty": {
+                  "one": "office user",
+                  "many": "office users",
+                  "min": 10
+                },
+                "addons": [
+                  {
+                    "key": "field",
+                    "name": "Field users",
+                    "one": "field user",
+                    "many": "field users",
+                    "year": 240
+                  }
+                ]
+              },
+              {
+                "key": "full",
+                "name": "Full",
+                "year": 2640,
+                "fee": {
+                  "year": 18000,
+                  "label": "Platform fee"
+                },
+                "qty": {
+                  "one": "office user",
+                  "many": "office users",
+                  "min": 10
+                },
+                "addons": [
+                  {
+                    "key": "field",
+                    "name": "Field users",
+                    "one": "field user",
+                    "many": "field users",
+                    "year": 240
+                  }
+                ]
+              }
+            ]
+          }
         },
         "ai": {
           "type": "minis",
@@ -12385,7 +12574,7 @@ window.FD = (() => {
       "ind": "Defence",
       "icon": "shield",
       "summary": "A CRM for defence contractors, designed to support export control and need-to-know.",
-      "from": "From US$110 per user a month, billed yearly",
+      "from": "From $110 per user a month, billed yearly",
       "rowScene": "dfRow",
       "scene": "dnClear",
       "desc": "Defence CRM brings capture, tenders, contracts, export screening, offsets and sustainment into one system. It shows each person only what they are cleared to see, and keeps AI to preparing work for a named approver.",
@@ -12575,12 +12764,12 @@ window.FD = (() => {
         "plans": {
             "source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only. 12/10 (user): folder US$ prices shown on the page (tell the CEO they were put in from his document); buttons stay Talk to Our Team.",
             "sub": "Priced per full user, billed yearly, with a minimum of 10 users.",
-            "foot": "Prices in US dollars per full user a month, billed yearly, before tax. Light users US$30 a month. Dedicated deployments and set-up are quoted with the Formee team.",
+            "foot": "Prices in US dollars per full user a month, billed yearly, before tax. Light users $30 a month. Dedicated deployments and set-up are quoted with the Formee team.",
             "items": [
               {
                 "name": "Core",
                 "lead": "For capture and contracts teams.",
-                "price": "US$110",
+                "price": "$110",
                 "cta": "contact",
                 "checks": [
                   "CRM, tenders and requirements matrix",
@@ -12592,7 +12781,7 @@ window.FD = (() => {
               {
                 "name": "Professional",
                 "lead": "Adds export control and offsets.",
-                "price": "US$165",
+                "price": "$165",
                 "cta": "contact",
                 "checks": [
                   "Restricted-party screening",
@@ -12605,7 +12794,7 @@ window.FD = (() => {
               {
                 "name": "Enterprise",
                 "lead": "Adds sustainment and connections.",
-                "price": "US$225",
+                "price": "$225",
                 "cta": "contact",
                 "checks": [
                   "Asset readiness and reliability",
@@ -12792,7 +12981,7 @@ window.FD = (() => {
       "ind": "Recreation",
       "icon": "map-pin",
       "summary": "A CRM for courts, trails, parks and activity operators.",
-      "from": "From US$149 per site a month",
+      "from": "From $149 per site a month",
       "rowScene": "knRow",
       "scene": "krCourts",
       "desc": "Kinetic brings bookings, passes, waivers, payments and messages for courts, trails, parks and activities into one system. AI agents handle routine requests and ask your team before anything outside your limits.",
@@ -13076,30 +13265,33 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Kinetic 06 Price Benchmark Report (12/06) s.7 'Recommended model (proposal, to validate with pilots)': per site a month billed yearly, Starter about US$149 (v1 agents up to L3), Growth about US$349 (L4), Enterprise from about US$699; modules (Well-being & Fitness, Recreation) licensed separately; monthly AI action allowance plus metered overage; no guest booking fees. 12/09: folder price used. 12/09 refine: folder price kept (US$, per site a month billed yearly); Enterprise stays Talk to Our Team with the \"from\" price.",
+          "source": "Kinetic 06 Price Benchmark Report (12/06) s.7 'Recommended model (proposal, to validate with pilots)': per site a month billed yearly, Starter about US$149 (v1 agents up to L3), Growth about US$349 (L4), Enterprise from about US$699; modules (Well-being & Fitness, Recreation) licensed separately; monthly AI action allowance plus metered overage; no guest booking fees. 12/09: folder price used. 12/09 refine: folder price kept (US$, per site a month billed yearly); Enterprise stays Talk to Our Team with the \"from\" price. 12/10: sold in the cart, billed yearly per site (US$149 / 349 x 12), no trial in the report, paid today. Enterprise stays quoted.",
           "sub": "Priced per site, proposed for the first pilots.",
           "foot": "Prices in US dollars per site per month, billed yearly, before tax. Modules are licensed separately, with a monthly AI allowance. Proposed prices, confirmed with the first pilots.",
           "items": [
             {
               "name": "Starter",
               "lead": "For a single club or venue.",
-              "price": "US$149",
+              "price": "$149",
               "unit": "/site a month",
               "note": "Agents can draft and act after approval.",
-              "cta": "demo"
+              "cta": "demo",
+              "buy": "starter"
             },
             {
               "name": "Growth",
+              "rec": true,
               "lead": "For busy venues and several sites.",
-              "price": "US$349",
+              "price": "$349",
               "unit": "/site a month",
               "note": "Agents can also act within your limits.",
-              "cta": "demo"
+              "cta": "demo",
+              "buy": "growth"
             },
             {
               "name": "Enterprise",
               "lead": "For councils and franchise groups.",
-              "price": "From US$699",
+              "price": "From $699",
               "unit": "/site a month",
               "cta": "contact",
               "checks": [
@@ -13107,7 +13299,32 @@ window.FD = (() => {
                 "Planned with the Formee team"
               ]
             }
-          ]
+          ],
+          "buy": {
+            "trialDays": 0,
+            "items": [
+              {
+                "key": "starter",
+                "name": "Starter",
+                "year": 1788,
+                "qty": {
+                  "one": "site",
+                  "many": "sites",
+                  "min": 1
+                }
+              },
+              {
+                "key": "growth",
+                "name": "Growth",
+                "year": 4188,
+                "qty": {
+                  "one": "site",
+                  "many": "sites",
+                  "min": 1
+                }
+              }
+            ]
+          }
         },
         "ai": {
           "type": "feed",
@@ -13421,7 +13638,7 @@ window.FD = (() => {
       "ind": "Fitness",
       "icon": "heart-pulse",
       "summary": "A CRM for gyms, personal trainers and studios.",
-      "from": "From US$149 per location a month",
+      "from": "From $149 per location a month",
       "rowScene": "wfRow",
       "scene": "gyRisk",
       "desc": "Bookings, memberships, check-in, payments and member messages in one place, with AI agents that spot members at risk of leaving and draft a check-in for your team to approve.",
@@ -13675,33 +13892,37 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used. 12/09 refine: folder price kept (US$, per location a month); Enterprise stays Talk to Our Team (folder basis $700+ not shown).",
+          "source": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used. 12/09 refine: folder price kept (US$, per location a month); Enterprise stays Talk to Our Team (folder basis $700+ not shown). 12/10: sold in the cart, monthly per location, second and later locations 20% off, 30-day trial (from the report). Annual saving (10 to 20%) not offered until set.",
           "sub": "Priced per location, with a 30-day trial.",
           "foot": "Prices in US dollars per location per month, before tax. Second and later locations save 20%, and annual billing saves 10 to 20%. Indicative prices from the product documents.",
           "items": [
             {
               "name": "Essentials",
               "lead": "For personal trainers and small studios.",
-              "price": "US$149",
+              "price": "$149",
               "unit": "/location a month",
               "note": "Bookings, memberships, check-in and payments.",
-              "cta": "demo"
+              "cta": "demo",
+              "buy": "essentials"
             },
             {
               "name": "Growth",
+              "rec": true,
               "lead": "For busy gyms and studios.",
-              "price": "US$329",
+              "price": "$329",
               "unit": "/location a month",
               "note": "Includes 2,000 AI actions a month.",
-              "cta": "demo"
+              "cta": "demo",
+              "buy": "growth"
             },
             {
               "name": "Pro",
               "lead": "For multi-location gyms.",
-              "price": "US$549",
+              "price": "$549",
               "unit": "/location a month",
               "note": "Includes 6,000 AI actions a month and a branded member app.",
-              "cta": "demo"
+              "cta": "demo",
+              "buy": "pro"
             },
             {
               "name": "Enterprise",
@@ -13712,7 +13933,45 @@ window.FD = (() => {
                 "Planned with the Formee team"
               ]
             }
-          ]
+          ],
+          "buy": {
+            "trialDays": 30,
+            "items": [
+              {
+                "key": "essentials",
+                "name": "Essentials",
+                "month": 149,
+                "qty": {
+                  "one": "location",
+                  "many": "locations",
+                  "min": 1,
+                  "extraPct": 20
+                }
+              },
+              {
+                "key": "growth",
+                "name": "Growth",
+                "month": 329,
+                "qty": {
+                  "one": "location",
+                  "many": "locations",
+                  "min": 1,
+                  "extraPct": 20
+                }
+              },
+              {
+                "key": "pro",
+                "name": "Pro",
+                "month": 549,
+                "qty": {
+                  "one": "location",
+                  "many": "locations",
+                  "min": 1,
+                  "extraPct": 20
+                }
+              }
+            ]
+          }
         },
         "ai": {
           "type": "day",

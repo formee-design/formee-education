@@ -437,3 +437,9 @@ button.auth__link { padding: 0; border: 0; background: none; cursor: pointer; fo
 .buy-item__owned a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .buy-region-fixed { display: flex; align-items: center; gap: var(--spacing-sm); margin: 0; padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); background: var(--color-neutral-50); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-700); }
 .buy-region-fixed b { color: var(--color-neutral-900); font-weight: var(--font-weight-semibold); }
+
+/* 12/10 cart: counts for per-unit plans (users, sites, locations) and add-ons */
+.buy-item__qty { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin-top: var(--spacing-sm); }
+.buy-item__qty label { display: inline-flex; align-items: center; gap: var(--spacing-sm); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-600); }
+.buy-item__qty input { width: 72px; height: 36px; padding: 0 var(--spacing-sm); border: var(--border-width-1) solid var(--color-neutral-300); border-radius: var(--radius-md); font: inherit; font-size: var(--font-size-text-sm); color: var(--color-neutral-900); background: var(--color-neutral-0); }
+.buy-item__min { display: block; margin-top: var(--spacing-xs); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: var(--color-neutral-500); }
