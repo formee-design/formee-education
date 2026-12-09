@@ -330,6 +330,107 @@ def _card(title, html):
         return '<details class="%s pcd"><summary><span class="pc-t">%s</span><span class="pc-p">%s</span></summary><div class="pc-b">%s</div></details>' % (cls, title, prev, html)
     return '<div class="%s"><div class="pc-t">%s</div><div class="pc-b">%s</div></div>' % (cls, title, html)
 
+# 7b) "제품 이해" at a glance (12/09 trial: 2-15 HR Module). Same words, laid out by shape:
+#     무엇인지 = first point as a lead line, "label + sub points" as tiles, "범위: a, b, c" as chips;
+#     누구를 위한 것인지 = label / value rows (lists as chips); 핵심 특징 = tiles (bold title, text, D-refs small);
+#     주요 기능 = area rows (name + Phase tag, list as chips, other sentences as plain text). Add numbers to UND2 to roll out.
+UND2 = {'2-15'}
+def _tree(html):
+    # top-level <li> items of the first list: [(own_html, [child_html, ...])]
+    toks = re.split(r'(<ul>|</ul>|<li>|</li>)', html)
+    items, depth, cur, kids = [], 0, None, None
+    for t in toks:
+        if t == '<ul>': depth += 1; continue
+        if t == '</ul>': depth -= 1; continue
+        if t == '<li>':
+            if depth == 1: cur, kids = [''], []
+            elif depth == 2: kids.append('')
+            continue
+        if t == '</li>':
+            if depth == 1 and cur is not None: items.append((cur[0].strip(), [k.strip() for k in kids])); cur = None
+            continue
+        if cur is None: continue
+        if depth == 1: cur[0] += t
+        elif depth == 2 and kids: kids[-1] += t
+    return items
+def _top(s, seps):
+    # split at a separator outside () and <tags>
+    out, d, buf, i = [], 0, '', 0
+    while i < len(s):
+        c = s[i]
+        if c == '<':
+            j = s.find('>', i); buf += s[i:j + 1]; i = j + 1; continue
+        if c in '(': d += 1
+        if c in ')': d = max(0, d - 1)
+        hit = next((x for x in seps if d == 0 and s.startswith(x, i)), None)
+        if hit: out.append(buf); buf = ''; i += len(hit); continue
+        buf += c; i += 1
+    out.append(buf)
+    return [x.strip() for x in out if x.strip()]
+def _kv(s):
+    # "label: value" when the label is short and has no sentence end
+    parts = _top(s, [': '])
+    if len(parts) >= 2 and len(_txt(parts[0])) <= 40 and '. ' not in _txt(parts[0]):
+        return parts[0], s[s.find(parts[0]) + len(parts[0]):].lstrip()[1:].strip()
+    return None, s
+def _chips(s):
+    return '<div class="ux-chips">%s</div>' % ''.join('<span class="ux-c">%s</span>' % x for x in _top(s, [', ']))
+def _sents(s):
+    # sentences; a sentence with 3+ commas becomes chips
+    out = []
+    for x in _top(s, ['. ']):
+        x = x.rstrip('.')
+        out.append(_chips(x) if len(_top(x, [', '])) >= 4 else '<p class="ux-p">%s.</p>' % x)
+    return ''.join(out)
+def _dref(s):
+    m = re.search(r'\s*\((D-[^)]*)\)\.?\s*$', s)
+    return (s[:m.start()], '<span class="ux-ref">%s</span>' % m.group(1)) if m else (s, '')
+def _u_what(items):
+    o = []
+    for k, (own, kids) in enumerate(items):
+        if k == 0 and not kids:
+            o.append('<p class="ux-lead">%s</p>' % own); continue
+        if kids and _txt(own) == '용어 설명':
+            o.append('<details class="ux-gl"><summary>용어 설명</summary><dl>%s</dl></details>' % ''.join(
+                ('<dt>%s</dt><dd>%s</dd>' % _kv(c)) if _kv(c)[0] else '<dd class="ux-wide">%s</dd>' % c for c in kids))
+            continue
+        if kids:
+            tiles = ''.join(('<div class="ux-t"><b>%s</b><span>%s</span></div>' % _kv(c)) if _kv(c)[0] else '<div class="ux-t"><span>%s</span></div>' % c for c in kids)
+            o.append('<div class="ux-sub"><div class="ux-l">%s</div><div class="ux-tiles n%d">%s</div></div>' % (own, min(len(kids), 3), tiles)); continue
+        lab, val = _kv(own)
+        if lab and len(_top(val.split('. ')[0], [', '])) >= 4:
+            o.append('<div class="ux-row"><div class="ux-l">%s</div><div>%s</div></div>' % (lab, _sents(val))); continue
+        o.append('<p class="ux-p ux-dot">%s</p>' % own)
+    return ''.join(o)
+def _u_who(items):
+    rows = []
+    for own, kids in items:
+        lab, val = _kv(own)
+        if not lab: rows.append('<div class="ux-row"><div class="ux-l"></div><div>%s</div></div>' % own); continue
+        rows.append('<div class="ux-row"><div class="ux-l">%s</div><div>%s</div></div>' % (lab, _sents(val)))
+    return '<div class="ux-rows">%s</div>' % ''.join(rows)
+def _u_feat(items):
+    t = []
+    for own, kids in items:
+        lab, val = _kv(own)
+        val, ref = _dref(val)
+        t.append('<div class="ux-f"><div class="ux-ft">%s</div><div class="ux-fb">%s %s</div></div>' % (lab or '', val, ref))
+    return '<div class="ux-feats">%s</div>' % ''.join(t)
+def _u_func(items):
+    rows = []
+    for own, kids in items:
+        lab, val = _kv(own)
+        tag = ''
+        m = re.match(r'(.*?)\((Phase [^)]*)\)$', _txt(lab or ''))
+        if m: lab, tag = m.group(1), '<span class="ux-tag">%s</span>' % m.group(2)
+        rows.append('<div class="ux-row"><div class="ux-l">%s%s</div><div>%s</div></div>' % (lab or '', tag, _sents(val)))
+    return '<div class="ux-rows">%s</div>' % ''.join(rows)
+UFN = {'무엇인지': _u_what, '누구를 위한 것인지': _u_who, '핵심 특징': _u_feat, '주요 기능': _u_func}
+def _ucard(title, html):
+    fn = UFN.get(title)
+    if not fn: return _card(title, html)
+    return '<div class="pc ux"><div class="pc-t">%s</div><div class="pc-b">%s</div></div>' % (title, fn(_tree(html)))
+
 def _layout(m):
     h3, num, inner = m.group(1), m.group(2), m.group(3)
     if num not in LAYOUT:
@@ -397,7 +498,7 @@ def _layout(m):
         ts = [t for t in order if t in blocks and _group(t, bool(risk_full)) == gid]
         if not ts: continue
         nav.append('<a href="#%s-%s">%s</a>' % (num, gid, gname))
-        out.append('<section class="pg" id="%s-%s"><div class="pg-t">%s</div><div class="pg-grid">%s</div></section>' % (num, gid, gname, ''.join(_card(t, blocks[t]) for t in ts)))
+        out.append('<section class="pg" id="%s-%s"><div class="pg-t">%s</div><div class="pg-grid">%s</div></section>' % (num, gid, gname, ''.join((_ucard if num in UND2 and gid == 'understand' else _card)(t, blocks[t]) for t in ts)))
     navh = '<div class="pgnav">%s%s</div>' % (''.join(nav), '<a href="#%s-files">읽은 파일</a>' % num if rf else '')
     files = ('<section class="pg" id="%s-files">%s</section>' % (num, rf.group(0))) if rf else ''
     if num in ADDED:
@@ -482,7 +583,21 @@ CSS = ('h1 .upd{display:block;margin-top:6px;font-size:14px;font-weight:400;colo
        'nav .psr a{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:6px;font-size:13px;color:var(--fg);text-decoration:none}'
        'nav .psr a span{font-size:11px;color:var(--mute);white-space:nowrap}nav .psr a b{color:var(--accent)}'
        'nav .psr a.on,nav .psr a:hover{background:var(--soft)}nav .psn{padding:8px;font-size:12px;color:var(--mute)}'
-       'nav .xl{display:inline-block;margin-left:6px;font-size:10px;font-weight:600;line-height:1;padding:2px 4px;border-radius:4px;border:1px solid var(--line);color:var(--mute);vertical-align:1px}')
+       'nav .xl{display:inline-block;margin-left:6px;font-size:10px;font-weight:600;line-height:1;padding:2px 4px;border-radius:4px;border:1px solid var(--line);color:var(--mute);vertical-align:1px}'
+       '.ux .pc-b{font-size:14px}.ux-lead{font-size:16px;line-height:1.55;margin:2px 0 12px}'
+       '.ux-p{margin:6px 0}.ux-dot{padding-left:14px;position:relative}.ux-dot::before{content:"";position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--mute)}'
+       '.ux-sub{margin:12px 0}.ux-l{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}'
+       '.ux-tiles{display:grid;gap:8px}.ux-tiles.n3{grid-template-columns:repeat(3,1fr)}.ux-tiles.n2{grid-template-columns:1fr 1fr}'
+       '.ux-t{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:2px}.ux-t b{font-size:13px}'
+       '.ux-chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.ux-c{font-size:12.5px;line-height:1.35;padding:4px 9px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}'
+       '.ux-rows{display:flex;flex-direction:column}.ux-row{display:grid;grid-template-columns:160px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--line)}.ux-rows .ux-row:first-child{border-top:0;padding-top:2px}'
+       '.ux-row>.ux-l{font-size:13px;font-weight:700;color:var(--fg);margin:2px 0 0}.ux-row .ux-p{margin:4px 0}'
+       '.ux-tag{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:4px;background:#EEF2FF;color:#3730A3;vertical-align:1px}'
+       '.ux-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.ux-f{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}'
+       '.ux-ft{font-size:14px;font-weight:700;margin-bottom:4px}.ux-ft strong{font-weight:700}.ux-fb{font-size:13px;line-height:1.55;color:var(--fg)}.ux-ref{display:inline-block;font-size:11px;color:var(--mute)}'
+       '.ux-gl{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}.ux-gl summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--mute)}'
+       '.ux-gl dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:13px}.ux-gl dt{font-weight:600}.ux-gl dd{margin:0}.ux-gl .ux-wide{grid-column:1/-1}'
+       '@media (max-width:900px){.ux-tiles.n3,.ux-tiles.n2,.ux-feats{grid-template-columns:1fr}.ux-row{grid-template-columns:1fr;gap:4px}}')
 head = re.sub(r'h1 \.upd\{.*?(?=</style></head>)', '', head, flags=re.S)
 head = re.sub(r'nav \.il2\{.*?(?=</style></head>)', '', head, flags=re.S)
 head = head.replace('</style></head>', CSS + '</style></head>', 1)
