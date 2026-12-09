@@ -913,7 +913,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.editions.title}</h2>
         ${pg.editions.text ? `<p class="tp-sub r up">${pg.editions.text}</p>` : ''}
-        <ul class="crm-eds r up" style="${vars(b)}">${CRM_EDITIONS.map(e => `
+        <ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.map(e => `
           <li><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
             <span class="crm-ed__top"><span class="app-icon app-icon--sm" style="--c1:${b.c1};--c2:${b.c2}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
             <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>${e.from ? `<span class="crm-ed__from">${e.from}</span>` : ''}
