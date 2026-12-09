@@ -9734,7 +9734,6 @@ window.FD = (() => {
           "features",
           "ai",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
@@ -10007,30 +10006,9 @@ window.FD = (() => {
             ]
           ]
         },
-        "extra": {
-          "type": "roles",
-          "title": "One record, three teams.",
-          "text": "Each team sees the same student, with the parts of the work that are theirs.",
-          "items": [
-            [
-              "users",
-              "Counsellors",
-              "Their students, held replies to approve, and a summary before every call."
-            ],
-            [
-              "file-check",
-              "Admissions",
-              "Applications, document checklists and offers waiting for approval."
-            ],
-            [
-              "megaphone",
-              "Marketing",
-              "Segments from a brief, paused campaigns and ad spend sent for approval."
-            ]
-          ]
-        }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles dropped: the lanes journey and the One student record feature already show the three teams. Restore by copying back.", "extra": {"type": "roles", "title": "One record, three teams.", "text": "Each team sees the same student, with the parts of the work that are theirs.", "items": [["users", "Counsellors", "Their students, held replies to approve, and a summary before every call."], ["file-check", "Admissions", "Applications, document checklists and offers waiting for approval."], ["megaphone", "Marketing", "Segments from a brief, paused campaigns and ad spend sent for approval."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$0.75 per active student a month", "page.plans": {"source": "Education_CRM_Price_Benchmark_2026 s.8 (12/06, indicative, for planning): Core A$0.75 to 1.00 per active student a month (site minimum about A$149, unlimited staff), Growth + AI + A$0.40 to 0.60 per student (about A$1.15 to 1.60 in total), Australian regulatory pack + A$0.25 per student or A$99 per site, Agency edition A$15 to 25 per counsellor a month (RM39 to 59), Enterprise published per-student rate with volume discount, no setup fee, annual 10 to 15% off. Malaysia RM2.00 to 2.75 per student (minimum about RM399, SST extra) and Growth + AI + RM1.00 to 1.50 not shown (other market, rule 5). Code plan names Starter / Growth / Enterprise have no amounts. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Agency edition card and the regulatory pack line removed from the page (agent portal screens not built; pack named after CRICOS / PRISMS work whose layout the folder marks as placeholder), kept here.", "sub": "Priced per active student, with unlimited staff.", "foot": "Prices in Australian dollars per active student per month, before tax. No setup fee. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Core", "lead": "For one college.", "price": "A$0.75 to 1.00", "unit": "/active student a month", "note": "Site minimum about A$149. Unlimited staff.", "cta": "demo"}, {"name": "Growth + AI", "lead": "Adds the AI agents.", "price": "+A$0.40 to 0.60", "unit": "/active student a month", "note": "About A$1.15 to 1.60 per student in total.", "cta": "demo"}, {"name": "Enterprise", "lead": "For larger institutions.", "price": "Custom", "cta": "contact", "checks": ["Published per-student rate", "Volume discount"]}]}},
         {
           "date": "2026-12-09",
@@ -10257,14 +10235,32 @@ window.FD = (() => {
       ],
       "page": {
         "order": [
+          "statement",
           "journey",
           "features",
           "ai",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
+        "statement": {
+          "title": "Set up for your kind of service.",
+          "text": "Questions, rooms and fees follow the service you run.",
+          "items": [
+            [
+              "baby",
+              "Long day care"
+            ],
+            [
+              "school",
+              "Kindergarten and preschool"
+            ],
+            [
+              "calendar-check",
+              "Outside school hours care"
+            ]
+          ]
+        },
         "journey": {
           "type": "record",
           "title": "One child's record, from the first enquiry to the first day.",
@@ -10578,30 +10574,9 @@ window.FD = (() => {
               ]
             }
           },
-        "extra": {
-          "type": "roles",
-          "title": "Set up for your kind of service.",
-          "text": "Questions, rooms and fees follow the service you run.",
-          "items": [
-            [
-              "baby",
-              "Long day care",
-              "Rooms by age, ratios through the day, and fees after the subsidy."
-            ],
-            [
-              "school",
-              "Kindergarten and preschool",
-              "Terms, sessions and state kindergarten funding rules, set up with you."
-            ],
-            [
-              "calendar-check",
-              "Outside school hours care",
-              "Before and after school sessions, and holiday program bookings."
-            ]
-          ]
-        }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Set up for your kind of service.", "text": "Questions, rooms and fees follow the service you run.", "items": [["baby", "Long day care", "Rooms by age, ratios through the day, and fees after the subsidy."], ["school", "Kindergarten and preschool", "Terms, sessions and state kindergarten funding rules, set up with you."], ["calendar-check", "Outside school hours care", "Before and after school sessions, and holiday program bookings."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$2.00 per child a month", "page.plans": {"source": "Childcare_Software_Price_Benchmark_2026 s.8 (12/06, indicative): Core A$2.00 to 2.50 per child a month (centre minimum about A$79, cap about A$299), Growth + AI + A$1.00 to 1.50 per child (about A$3.00 to 4.00 in total), Group / Enterprise published per-child rate with volume discount, annual 10 to 15% off. Malaysia RM5 to 7 per child (minimum about RM199) not shown (other market, rule 5). Older 11/27 KinderPulse documents: A$149 / 299 / 499 per centre a month (illustrative), not used. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Group stays contact (quoted per group).", "sub": "Priced per child, with a minimum and a cap for each centre.", "foot": "Prices in Australian dollars per child per month, before tax. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Core", "lead": "For one centre.", "price": "A$2.00 to 2.50", "unit": "/child a month", "note": "Centre minimum about A$79, capped at about A$299.", "cta": "demo"}, {"name": "Growth + AI", "lead": "Adds the AI agents.", "price": "+A$1.00 to 1.50", "unit": "/child a month", "note": "About A$3.00 to 4.00 per child in total.", "cta": "demo"}, {"name": "Group", "lead": "For groups of centres.", "price": "Custom", "cta": "contact", "checks": ["Published per-child rate", "Volume discount"]}]}},
         {
           "date": "2026-12-09",
@@ -10885,14 +10860,32 @@ window.FD = (() => {
       ],
       "page": {
         "order": [
+          "statement",
           "journey",
           "features",
           "ai",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
+        "statement": {
+          "title": "Set up for your kind of agency.",
+          "text": "Start from a ready-made setup, then switch modules on or off for each office.",
+          "items": [
+            [
+              "house",
+              "Sales agencies"
+            ],
+            [
+              "building-2",
+              "Property managers"
+            ],
+            [
+              "briefcase",
+              "Commercial and project teams"
+            ]
+          ]
+        },
         "journey": {
           "type": "gates",
           "title": "Checked before anything goes out.",
@@ -11090,28 +11083,6 @@ window.FD = (() => {
             ]
           ]
         },
-        "extra": {
-          "type": "roles",
-          "title": "Set up for your kind of agency.",
-          "text": "Start from a ready-made setup, then switch modules on or off for each office.",
-          "items": [
-            [
-              "house",
-              "Sales agencies",
-              "Leads, listings, inspections, offers and vendor reports in one pipeline."
-            ],
-            [
-              "building-2",
-              "Property managers",
-              "Rent roll, arrears, maintenance and inspections, with settings for your state."
-            ],
-            [
-              "briefcase",
-              "Commercial and project teams",
-              "Leases and key dates, or lots, holds and buyer updates for off-the-plan projects."
-            ]
-          ]
-        },
         "faq": [
           [
             "Who is EstatePulse for?",
@@ -11245,6 +11216,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Set up for your kind of agency.", "text": "Start from a ready-made setup, then switch modules on or off for each office.", "items": [["house", "Sales agencies", "Leads, listings, inspections, offers and vendor reports in one pipeline."], ["building-2", "Property managers", "Rent roll, arrears, maintenance and inspections, with settings for your state."], ["briefcase", "Commercial and project teams", "Leases and key dates, or lots, holds and buyer updates for off-the-plan projects."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$99 per user a month", "page.plans": {"source": "EstatePulse 1.0 docs (Archive/docs: Concept Document s.12, Stakeholder Deck 'Pricing to test', illustrative): Starter A$99, Growth A$249, Pro A$399 per user a month plus usage credits; ad spend paid direct, never marked up. v2 docs have no price. 12/09: folder price used.", "sub": "Priced per user, plus usage credits.", "foot": "Prices in Australian dollars per user per month, before tax, plus usage credits. Ad spend is paid directly and never marked up. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "For a single office.", "price": "A$99", "unit": "/user a month", "cta": "demo"}, {"name": "Growth", "lead": "For growing agencies.", "price": "A$249", "unit": "/user a month", "cta": "demo"}, {"name": "Pro", "lead": "For multi-office and franchise groups.", "price": "A$399", "unit": "/user a month", "cta": "demo"}]}},
         {
           "date": "2026-12-09",
@@ -11397,14 +11369,32 @@ window.FD = (() => {
       ],
       "page": {
         "order": [
+          "statement",
           "journey",
           "features",
           "ai",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
+        "statement": {
+          "title": "Set up for the way you build.",
+          "text": "Start with the agents and modules your work needs, then switch more on as you grow.",
+          "items": [
+            [
+              "house",
+              "Residential builders"
+            ],
+            [
+              "wrench",
+              "Trades and subcontractors"
+            ],
+            [
+              "building-2",
+              "Commercial contractors"
+            ]
+          ]
+        },
         "journey": {
           "type": "phases",
           "title": "From enquiry to handover, a person at every gate.",
@@ -11561,7 +11551,7 @@ window.FD = (() => {
           ]
         },
         "principles": {
-          "type": "rules",
+          "type": "locks",
           "title": "Rules BuildPulse always keeps.",
           "items": [
             [
@@ -11579,7 +11569,52 @@ window.FD = (() => {
               "Some things never switch off.",
               "Sign-in, at least one admin and the audit log stay on, whatever else you switch off."
             ]
-          ]
+          ],
+          "text": "Agents and modules switch on one by one. These rules stay in place whatever you switch.",
+          "panel": {
+            "title": "Company settings",
+            "sub": "Riverside Homes · Residential",
+            "signLabel": "Approval",
+            "signIcon": "send",
+            "rows": [
+              [
+                "Quote follow-ups",
+                "Agent drafts, a person approves",
+                "sign",
+                1
+              ],
+              [
+                "Client SMS updates",
+                "Consent and calling hours checked first",
+                "on",
+                2
+              ],
+              [
+                "Supplier emails",
+                "Off for this company",
+                "off",
+                0
+              ],
+              [
+                "Sign-in",
+                "Locked on",
+                "lock",
+                3
+              ],
+              [
+                "At least one admin",
+                "Locked on",
+                "lock",
+                3
+              ],
+              [
+                "Audit log",
+                "Locked on",
+                "lock",
+                3
+              ]
+            ]
+          }
         },
         "faq": [
           [
@@ -11670,30 +11705,10 @@ window.FD = (() => {
               ]
             }
           },
-        "extra": {
-          "type": "roles",
-          "title": "Set up for the way you build.",
-          "text": "Start with the agents and modules your work needs, then switch more on as you grow.",
-          "items": [
-            [
-              "house",
-              "Residential builders",
-              "From first enquiry to handover, with clients kept up to date each week."
-            ],
-            [
-              "wrench",
-              "Trades and subcontractors",
-              "Answer new jobs quickly, compare supplier quotes and keep site logs."
-            ],
-            [
-              "building-2",
-              "Commercial contractors",
-              "Purchase orders, RFIs, quality and safety records across several projects."
-            ]
-          ]
-        }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10: rules shown as a company settings panel (type locks).", "principles": {"type": "rules", "title": "Rules BuildPulse always keeps.", "items": [["send", "Agents draft, people send.", "Anything that leaves the company waits in Approvals and goes out exactly as a person approved it."], ["shield-check", "Checked before it is sent.", "Consent, Do Not Call and calling hours are checked, and messages outside hours wait until they are allowed."], ["lock", "Some things never switch off.", "Sign-in, at least one admin and the audit log stay on, whatever else you switch off."]]}},
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Set up for the way you build.", "text": "Start with the agents and modules your work needs, then switch more on as you grow.", "items": [["house", "Residential builders", "From first enquiry to handover, with clients kept up to date each week."], ["wrench", "Trades and subcontractors", "Answer new jobs quickly, compare supplier quotes and keep site logs."], ["building-2", "Commercial contractors", "Purchase orders, RFIs, quality and safety records across several projects."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$299 per company a month, billed yearly", "page.plans": {"source": "BuildPulse Pricing Benchmark 12/06 (latest build/docs/buildpulse-pricing-benchmark s.6, recommended): per company, billed yearly A$299 / A$749 / A$1,690 a month (monthly +15%: A$344 / A$861 / A$1,944), 5 / 15 / 40 users included (extra A$35 / 39 / 45), AI use A$50 / 150 / 400 a month, Enterprise from A$45,000 a year. Malaysia RM690 / 1,690 / 3,890 not shown. 11/28 per-user A$79 / 149 / 249 is the older build. 12/09: folder price used.", "sub": "Priced per company, with users and AI use included.", "foot": "Prices in Australian dollars per company, before GST. Monthly billing costs about 15% more. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "For small builders and trades.", "price": "A$299", "unit": "/month, billed yearly", "note": "5 users and A$50 of AI use a month included. Extra users A$35.", "cta": "demo"}, {"name": "Builder", "lead": "For growing builders.", "price": "A$749", "unit": "/month, billed yearly", "note": "15 users and A$150 of AI use a month included. Extra users A$39.", "cta": "demo"}, {"name": "Complete", "lead": "For commercial contractors.", "price": "A$1,690", "unit": "/month, billed yearly", "note": "40 users and A$400 of AI use a month included. Extra users A$45.", "cta": "demo"}, {"name": "Enterprise", "lead": "For large groups.", "price": "A$45,000", "unit": "/year, starting price", "cta": "contact", "checks": ["Billed yearly", "Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",
@@ -11923,14 +11938,32 @@ window.FD = (() => {
       ],
       "page": {
         "order": [
+          "statement",
           "journey",
           "features",
           "ai",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
+        "statement": {
+          "title": "Built for forwarders, carriers and 3PLs.",
+          "text": "Start with the modules your work needs, then switch more on as you grow.",
+          "items": [
+            [
+              "ship",
+              "Freight forwarders"
+            ],
+            [
+              "truck",
+              "Carriers"
+            ],
+            [
+              "warehouse",
+              "3PLs"
+            ]
+          ]
+        },
         "journey": {
           "type": "zones",
           "title": "From the sales desk to the last invoice.",
@@ -12168,30 +12201,9 @@ window.FD = (() => {
             ]
           ]
         },
-        "extra": {
-          "type": "roles",
-          "title": "Built for forwarders, carriers and 3PLs.",
-          "text": "Start with the modules your work needs, then switch more on as you grow.",
-          "items": [
-            [
-              "ship",
-              "Freight forwarders",
-              "Quotes, bookings, documents and customs preparation for each shipment."
-            ],
-            [
-              "truck",
-              "Carriers",
-              "Dispatch, routes, drivers and proof of delivery, even with no signal."
-            ],
-            [
-              "warehouse",
-              "3PLs",
-              "Warehouse work and billing, with each client run as its own account."
-            ]
-          ]
-        }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Built for forwarders, carriers and 3PLs.", "text": "Start with the modules your work needs, then switch more on as you grow.", "items": [["ship", "Freight forwarders", "Quotes, bookings, documents and customs preparation for each shipment."], ["truck", "Carriers", "Dispatch, routes, drivers and proof of delivery, even with no signal."], ["warehouse", "3PLs", "Warehouse work and billing, with each client run as its own account."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {
           "date": "2026-12-09",
           "reason": "12/09 rules: zones kept (office, road and warehouse, back office fits one shipment moving between places; zones 2 = picker, logistics-crm). The 4 v1 lg- stills (top-bunched; real port names) replaced by 6 centred lo- stills with invented places, ISO 6346 container numbers and invoice lines that add up. Features 4 to 6 (reading documents, billing and claims added from the doc). AI minis added (rate sheets, plain-word questions over set reports, licence reading, account summary). Rules 4 to 3 (switches moved into feature 6; avoids an orphan card). Roles added. FAQ 4 to 6 (connections set up per company, no training on your data); 'approved gateway' dropped. Plan units shortened so Starter, Professional and Full no longer wrap under the price. 'Seal checks' dropped (not in the doc). docs/img/2-20 not used (architecture diagrams with WhatsApp, carrier, telematics, customs and tax system names, an example domain).",
@@ -12399,7 +12411,6 @@ window.FD = (() => {
           "journey",
           "features",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
@@ -12605,30 +12616,9 @@ window.FD = (() => {
               }
             ]
           },
-        "extra": {
-          "type": "roles",
-          "title": "Built for the business side of defence work.",
-          "text": "Start with capture and contracts, then switch on export control and sustainment when your teams need them.",
-          "items": [
-            [
-              "briefcase",
-              "Capture and contracts teams",
-              "Opportunities, tenders, requirements matrices, contracts and obligations in one place."
-            ],
-            [
-              "shield-check",
-              "Export control teams",
-              "Party screening, classification suggestions and licences, with every decision logged."
-            ],
-            [
-              "wrench",
-              "Sustainment and field teams",
-              "Asset readiness, maintenance history and an offline app for technicians."
-            ]
-          ]
-        }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles dropped: the capture, export screening and sustainment features already cover the three teams. Restore by copying back.", "extra": {"type": "roles", "title": "Built for the business side of defence work.", "text": "Start with capture and contracts, then switch on export control and sustainment when your teams need them.", "items": [["briefcase", "Capture and contracts teams", "Opportunities, tenders, requirements matrices, contracts and obligations in one place."], ["shield-check", "Export control teams", "Party screening, classification suggestions and licences, with every decision logged."], ["wrench", "Sustainment and field teams", "Asset readiness, maintenance history and an offline app for technicians."]]}, "order": ["journey", "features", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "Defence CRM folder prices now shown (user 12/10); was Custom on every card. Restore by copying back.", "from": "Priced with the Formee team", "page.plans": {"source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only.", "sub": "Planned with each organisation before it is set up.", "foot": "Priced per user with a minimum number of users, plus dedicated deployments by quote. Talk to the Formee team about your organisation.", "items": [{"name": "Core", "lead": "For capture and contracts teams.", "price": "Custom", "cta": "contact", "checks": ["CRM, tenders and requirements matrix", "Contracts and obligations", "Audit log"]}, {"name": "Professional", "lead": "Adds export control and offsets.", "price": "Custom", "cta": "contact", "checks": ["Restricted-party screening", "Classification suggestions", "Offsets and cyber evidence"]}, {"name": "Enterprise", "lead": "Adds sustainment and connections.", "price": "Custom", "cta": "contact", "checks": ["Asset readiness and reliability", "Offline technician app", "Dedicated deployment options"]}]}},
         {
           "date": "2026-12-09",
@@ -12829,7 +12819,6 @@ window.FD = (() => {
           "features",
           "ai",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
@@ -13162,30 +13151,9 @@ window.FD = (() => {
             ]
           ]
         },
-        "extra": {
-          "type": "roles",
-          "title": "Built for the people who run places to play.",
-          "text": "Start with one venue, or set up many sites, each with its own modules, agents and channels.",
-          "items": [
-            [
-              "calendar-check",
-              "Clubs and venues",
-              "Padel, tennis and pickleball clubs: courts, leagues, ladders and open play."
-            ],
-            [
-              "trees",
-              "Councils and parks departments",
-              "Courts, trails, campsites and camps across many sites, with permits and zone limits."
-            ],
-            [
-              "waves",
-              "Activity operators",
-              "Tours, guided sessions and rentals, with guide rosters and equipment counts."
-            ]
-          ]
-        }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles dropped: the first three features (courts and leagues, trails and parks, tours and rentals) are the same three customer types. Restore by copying back.", "extra": {"type": "roles", "title": "Built for the people who run places to play.", "text": "Start with one venue, or set up many sites, each with its own modules, agents and channels.", "items": [["calendar-check", "Clubs and venues", "Padel, tennis and pickleball clubs: courts, leagues, ladders and open play."], ["trees", "Councils and parks departments", "Courts, trails, campsites and camps across many sites, with permits and zone limits."], ["waves", "Activity operators", "Tours, guided sessions and rentals, with guide rosters and equipment counts."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {
           "date": "2026-12-09",
           "reason": "12/09 refine: day journey kept (one Saturday across courts, trails and tours fits a venue operator; day 2 = reception-24-7, kinetic). Recreation only, nothing from the Well-being & Fitness CRM (no gyms, classes or studios). WhatsApp named as a booking channel removed (highlight, feature 3, rain-out plan step) and shown as booking by message. The 4 v1 kn- stills (top-bunched, small) replaced by 6 centred kr- stills: courts calendar + open play matched by level, drawn trail map + zone capacity 92 + 53 + 37 = 182, tour places + guide qualification + school group waivers + rental fleet, safety rule (works with AI off, closure needs a person) to a rain-out plan, member booking 48 - 12 = 36 split 4 ways = 9 each + booking by message, agents per site with levels + limits + 2 approvals. Features 4 to 6. AI feed added (v1 agents: safety rules, booking, member support, onboarding, email). Rules 4 to 3 (site switches moved into feature 6; personal details masked before AI added). Roles added. FAQ 4 to 6 (connections set up per organisation, groups and camps). Folder US$149 / 349 / from 699 per site kept. docs/img/2-18 not used (fake KPIs, MYR amounts, WhatsApp screens, internal rule ID TRAIL-WX-02, fitness studio content, a company called Acme).",
@@ -13476,14 +13444,32 @@ window.FD = (() => {
       ],
       "page": {
         "order": [
+          "statement",
           "journey",
           "features",
           "ai",
           "principles",
-          "extra",
           "pricing",
           "faq"
         ],
+        "statement": {
+          "title": "Built for gyms, coaches and studios.",
+          "text": "Start with one location, or run many, each with its own switches, agents and branding.",
+          "items": [
+            [
+              "dumbbell",
+              "Personal trainers"
+            ],
+            [
+              "person-standing",
+              "Class studios"
+            ],
+            [
+              "building-2",
+              "Gyms and groups"
+            ]
+          ]
+        },
         "journey": {
           "type": "semester",
           "title": "A member's first twelve weeks, in one place.",
@@ -13873,30 +13859,9 @@ window.FD = (() => {
             ]
           ]
         },
-        "extra": {
-          "type": "roles",
-          "title": "Built for gyms, coaches and studios.",
-          "text": "Start with one location, or run many, each with its own switches, agents and branding.",
-          "items": [
-            [
-              "dumbbell",
-              "Personal trainers",
-              "Clients, sessions, intake and payments, with check-ins drafted for you."
-            ],
-            [
-              "person-standing",
-              "Class studios",
-              "Pilates, yoga, spin and boxing: class capacity, waitlists and late-cancel rules."
-            ],
-            [
-              "building-2",
-              "Gyms and groups",
-              "One or many locations, a kiosk at each door, and a member app in your brand."
-            ]
-          ]
-        }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Built for gyms, coaches and studios.", "text": "Start with one location, or run many, each with its own switches, agents and branding.", "items": [["dumbbell", "Personal trainers", "Clients, sessions, intake and payments, with check-ins drafted for you."], ["person-standing", "Class studios", "Pilates, yoga, spin and boxing: class capacity, waitlists and late-cancel rules."], ["building-2", "Gyms and groups", "One or many locations, a kiosk at each door, and a member app in your brand."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {
           "date": "2026-12-09",
           "reason": "12/09 refine: journey stages to semester (a member's first twelve weeks: inbox and leads, intake, classes and check-in all the way, memberships, class suggestions, retention; stages 2 to 1, semester 1 to 2). Gym, studio, class and well-being content only, nothing from Kinetic (no courts, trails or tours). The 4 v1 wf- stills (small, off-centre, feature 1 showed a draft 'by WhatsApp') replaced by 6 centred gy- stills: members at risk with reasons + check-in draft by email with 1 of 2 contacts this week, week of classes + full class with late cancel fee and waitlist, kiosk + check-ins + front desk sale 180.00 + 3.50 + 2.00 = 185.50, member app (home, book, brand colour darkened for readable buttons), intake with health details kept apart + who sees what + a reply held as medical advice for a coach, agents per location (Insight / Draft / Act, Voice off) + shared limits + AI budget. Features 4 to 6. AI day added (one Monday: retention, leads, classes; quiet hours). Rules 4 to 3 (works with AI off moved to the AI notes and FAQ). Roles added. FAQ 4 to 6 (no health advice, connections set up per business, Kinetic name fixed to its page). Folder US$149 / 329 / 549 per location kept, Enterprise contact. docs/img/2-34 not used (demo tenant name 'Harbour Fitness' shown as the brand, fake KPIs and revenue, WhatsApp agent, 'Configure features' with all 13 agents).",

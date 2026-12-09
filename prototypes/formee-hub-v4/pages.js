@@ -665,7 +665,7 @@
           <ol class="lk__rules">${pr.items.map(([ic, t, d], i) => `<li><span class="lk__n">${i + 1}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
           <div class="lk__panel">
             <div class="lk__head"><b>${pr.panel.title}</b><small>${pr.panel.sub}</small></div>
-            ${pr.panel.rows.map(([t, sub, st, n]) => `<div class="lk__row is-${st}">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : '<i></i>'}<span><b>${t}</b><small>${sub}</small></span><span class="lk__ctl">${st === 'lock' ? `${S.I('lock', 14)}Locked on` : st === 'sign' ? `${S.I('stethoscope', 14)}Sign-off` : ''}<span class="lk__sw"></span></span></div>`).join('')}
+            ${pr.panel.rows.map(([t, sub, st, n]) => `<div class="lk__row is-${st}">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : '<i></i>'}<span><b>${t}</b><small>${sub}</small></span><span class="lk__ctl">${st === 'lock' ? `${S.I('lock', 14)}Locked on` : st === 'sign' ? `${S.I(pr.panel.signIcon || 'stethoscope', 14)}${pr.panel.signLabel || 'Sign-off'}` : ''}<span class="lk__sw"></span></span></div>`).join('')}
           </div>
         </div>`;
     // 12/10 (CarePulse): which features each kind of service starts with. cols: [[icon, name]]; rows: [label, [0 | 1 per col]]
