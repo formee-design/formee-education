@@ -336,7 +336,7 @@ def _card(title, html):
 #     - unlabeled short points = 2-column checklist; "1. a 2. b 3. c" in one line = numbered chips
 #     - chips only for real lists (4+ short items, no sentences); everything else stays prose (user 12/09)
 #     Add section numbers to UND2 to roll out.
-UND2 = {'2-%d' % i for i in range(1, 26)}   # trial 2-15 + batches 1~3 (2-1~2-25)
+UND2 = {'2-%d' % i for i in range(1, 35)}   # all products (trial 2-15 + batches 1~4)
 def _tree(html):
     # top-level <li> items of one list: [(own_html, [child_html, ...])]; deeper levels stay inside the child html
     toks = re.split(r'(<ul>|</ul>|<ol>|</ol>|<li>|</li>)', html)

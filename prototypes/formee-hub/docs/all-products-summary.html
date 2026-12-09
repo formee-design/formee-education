@@ -7376,101 +7376,7 @@ Archive/plotara_M10.zip: unzip -l 만 (플러그인 이름 확인용)
 </li><li>
 못 읽은 것: 없음. 단 PDF 표는 추출 시 칸이 섞여서 일부 숫자는 문맥으로 재조합함
 </li></ul>
-</details></section></div><h3 id="2-26-primeform-primeform-primeform-build---phases-1-9-shared">2-26. Primeform (Primeform + Primeform Build - Phases 1-9 (Shared))<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sports · <code>primeform</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 15 웹 + Expo 모바일 앱 shell">화면: 화면 코드 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Grassroots $29 · Club $79 · Pro / Academy $199 …</span></div><p class="pv-one">유소년부터 시니어까지 선수 기록, 훈련 부하, 선발, 클럽 운영을 묶은 AI 스포츠 클럽 플랫폼</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>아카데미, 클럽, 학교, 리그</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (AI, 웨어러블, 소셜, 결제 전부 가짜)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>문서는 30종목·AI 예측·웨어러블·브랜드 파트너를 크게 약속하지만 코드의 AI/CV/LLM/웨어러블/소셜 연동은 모두 시뮬레이션이고 한 번도 배포된 적 없어, 허브 문구가 과장되기 쉽다.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 화면 캡처 없음. 디자인 PDF(Kit Shop, Social Connectors)는 글과 표뿐이고 와이어프레임도 글로 된 설명</span></div></div></div><div class="pgnav"><a href="#2-26-understand">제품 이해</a><a href="#2-26-price">가격</a><a href="#2-26-facts">사실 확인</a><a href="#2-26-site">사이트 반영</a><a href="#2-26-decide">결정 필요</a><a href="#2-26-files">읽은 파일</a></div><section class="pg" id="2-26-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc half"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-여러 종목용 AI 스포츠 클럽 플랫폼 (앱 + 웹). 태그라인 "Peak form, every sport."
-</li><li>
-한 선수의 기록을 주니어부터 시니어까지 한 곳에 모으고 (영상, 웨어러블, 컨디션, 의료 기록), 그걸로 "오늘 훈련 / 휴식 / 출전 / 선발" 판단을 설명과 함께 제안. 클럽 운영 (회원, 회비, 쇼핑몰, 스폰서) 까지 포함.
-</li><li>
-구매자: 아카데미, 클럽, 학교, 리그 (테넌트 = 요금 내는 조직 단위). 리그 밑에 여러 아카데미가 각각 독립 테넌트로 붙음.
-</li><li>
-사용자 역할: 선수(아이 포함), 부모/보호자, 코치, S&amp;C·물리치료·의사(의료), 분석가/스카우트, 클럽 관리자, 리그 관리자, 스폰서/브랜드. (덱은 7 roles, Tech Stack 과 코드는 9 roles)
-</li><li>
-용어
-<ul><li>
-Sport Pack: 종목별 설정 묶음 (포지션, 지표, 규칙, 이벤트, CV 모델). 엔진은 공통, 종목은 팩으로 추가.
-</li><li>
-LTAD: Long-Term Athlete Development, 연령/성장 단계별 육성 모델 (Sport for Life, 캐나다).
-</li><li>
-PHV: peak height velocity, 사춘기 최대 성장기. 이 시기 부하 제한.
-</li><li>
-ACWR: acute:chronic workload ratio, 최근 1주 부하 / 4주 평균. 부상 위험 지표로 흔히 씀.
-</li><li>
-RTP: return-to-play, 부상 후 복귀 단계.
-</li><li>
-RSTP: FIFA 선수 이적 규정 (미성년 이적 제한 Art. 19).
-</li></ul>
-</li></ul>
-</div></div><details class="pc pcd"><summary><span class="pc-t">핵심 특징 / 주요 기능</span><span class="pc-p">덱 기준 12 feature categories (Feature Stack 은 17 categories, 263 features, 43 ★differentiators)…</span></summary><div class="pc-b">
-<ul><li>
-덱 기준 12 feature categories (Feature Stack 은 17 categories, 263 features, 43 ★differentiators)
-<ul><li>
-Training &amp; development, Performance analytics, Endurance &amp; fitness, Skill assessment, Injury prevention &amp; recovery, Medical &amp; support, Selection &amp; match tactics, Opposition scouting, Nutrition, Mental performance, Fan &amp; club management, AI recommendations (+ Feature Stack 추가: Accounts &amp; roles, Merchandise &amp; kit shop, AI communication, Social media integration, AI assistant)
-</li></ul>
-</li><li>
-대표 기능
-<ul><li>
-Youth &amp; Junior Training Schedule: 연령/성장 단계별 계획, 성장기 부하 cap, 부모/코치 대시보드
-</li><li>
-Match-Day Squad Selection: 20명 중 선발 11 + 벤치 6~7 추천, 선수별 이유, 코치 override
-</li><li>
-Rest / Modify / Play 카드: 이유 top 3 + 신뢰도
-</li><li>
-Opposition scouting, 영상 기반 선수 ID / 트래킹 / 포즈
-</li><li>
-LLM Coach Assistant: 클럽 데이터에 근거한 답변 + 인용
-</li><li>
-Tenant Suite: 아카데미별 브랜드 사이트/포털, 회원·시즌·회비, 리그 통합 뷰
-</li><li>
-Academy Player Marketplace + 이적/임대 계약 템플릿
-</li><li>
-Commerce: 아카데미 굿즈 스토어, 50~150 브랜드 마켓플레이스, 외부 쇼핑몰 가격 비교 + 제휴 링크, 스폰서십, 기부
-</li><li>
-Social connectors: Facebook, Instagram, TikTok, Xiaohongshu (덱). Tech Stack/코드는 X, YouTube 추가
-</li><li>
-Wearables (연동 대상): Catapult, STATSports, WHOOP, Garmin, Oura, VALD, Polar, KINEXON, Apple/Google Health, Hudl/Veo 영상
-</li></ul>
-</li><li>
-Phase 정리: 전부 <strong>빌드 단계</strong> (제품 모듈 아님). 제품 모듈은 Blueprint 의 M1~M16.
-<ul><li>
-코드 BUILD_PLAN revision 2 (15 phases + 4b), 모두 "Done" 표기
-</li><li>
-1 Foundations, identity, tenancy
-</li><li>
-2 Tenant Suite A: self sign-up, 구독, Stripe 결제
-</li><li>
-3 Tenant Suite B: 브랜드 공간, 회원 관리
-</li><li>
-4 Tenant Suite C: 스폰서·기부·광고·아카데미 굿즈
-</li><li>
-4b 모바일 앱 shell (Expo)
-</li><li>
-5 Sport Packs (30개)
-</li><li>
-6 Youth &amp; Junior schedule
-</li><li>
-7 Squad selection, scouting, injury-risk v1
-</li><li>
-8 Ingestion (데이터 수집)
-</li><li>
-9 Analytics, medical, wellbeing, nutrition
-</li><li>
-10 Video &amp; CV
-</li><li>
-11 Player Marketplace + 계약 템플릿
-</li><li>
-12 Real-time &amp; engagement (메시지, 라이브, 소셜)
-</li><li>
-13 LLM Coach Assistant
-</li><li>
-14 Commerce (브랜드 마켓, 가격 비교, 제휴)
-</li><li>
-15 Monetisation BI &amp; 리전 확장, DR
-</li><li>
-문서상 로드맵은 별개: 덱 5단계 (1 MVP 5 sports, 2 Tenant &amp; pay, 3 Commerce, 4 Sponsor &amp; AI, 5 Full 30 sports), Cloud doc P0~P12 (13 build phases). 코드는 문서 순서를 바꿔 테넌트/결제를 먼저 구현.
-</li></ul>
-</li></ul>
-</div></details></div></section><section class="pg" id="2-26-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-26-primeform-primeform-primeform-build---phases-1-9-shared">2-26. Primeform (Primeform + Primeform Build - Phases 1-9 (Shared))<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sports · <code>primeform</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 15 웹 + Expo 모바일 앱 shell">화면: 화면 코드 있음</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Grassroots $29 · Club $79 · Pro / Academy $199 …</span></div><p class="pv-one">유소년부터 시니어까지 선수 기록, 훈련 부하, 선발, 클럽 운영을 묶은 AI 스포츠 클럽 플랫폼</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>아카데미, 클럽, 학교, 리그</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (AI, 웨어러블, 소셜, 결제 전부 가짜)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>문서는 30종목·AI 예측·웨어러블·브랜드 파트너를 크게 약속하지만 코드의 AI/CV/LLM/웨어러블/소셜 연동은 모두 시뮬레이션이고 한 번도 배포된 적 없어, 허브 문구가 과장되기 쉽다.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 화면 캡처 없음. 디자인 PDF(Kit Shop, Social Connectors)는 글과 표뿐이고 와이어프레임도 글로 된 설명</span></div></div></div><div class="pgnav"><a href="#2-26-understand">제품 이해</a><a href="#2-26-price">가격</a><a href="#2-26-facts">사실 확인</a><a href="#2-26-site">사이트 반영</a><a href="#2-26-decide">결정 필요</a><a href="#2-26-files">읽은 파일</a></div><section class="pg" id="2-26-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b"><p class="ux-lead">여러 종목용 AI 스포츠 클럽 플랫폼 (앱 + 웹). 태그라인 "Peak form, every sport."</p><p class="ux-p ux-dot">한 선수의 기록을 주니어부터 시니어까지 한 곳에 모으고 (영상, 웨어러블, 컨디션, 의료 기록), 그걸로 "오늘 훈련 / 휴식 / 출전 / 선발" 판단을 설명과 함께 제안. 클럽 운영 (회원, 회비, 쇼핑몰, 스폰서) 까지 포함.</p><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">아카데미, 클럽, 학교, 리그 (테넌트 = 요금 내는 조직 단위).</p><p class="ux-p">리그 밑에 여러 아카데미가 각각 독립 테넌트로 붙음.</p></div></div><div class="ux-row"><div class="ux-l">사용자 역할</div><div><div class="ux-chips"><span class="ux-c">선수(아이 포함)</span><span class="ux-c">부모/보호자</span><span class="ux-c">코치</span><span class="ux-c">S&amp;C·물리치료·의사(의료)</span><span class="ux-c">분석가/스카우트</span><span class="ux-c">클럽 관리자</span><span class="ux-c">리그 관리자</span><span class="ux-c">스폰서/브랜드</span></div><p class="ux-p">(덱은 7 roles, Tech Stack 과 코드는 9 roles)</p></div></div><div class="ux-sub"><div class="ux-l">용어</div><div class="ux-tiles n3"><div class="ux-t"><b>Sport Pack</b><span>종목별 설정 묶음 (포지션, 지표, 규칙, 이벤트, CV 모델). 엔진은 공통, 종목은 팩으로 추가.</span></div><div class="ux-t"><b>LTAD</b><span>Long-Term Athlete Development, 연령/성장 단계별 육성 모델 (Sport for Life, 캐나다).</span></div><div class="ux-t"><b>PHV</b><span>peak height velocity, 사춘기 최대 성장기. 이 시기 부하 제한.</span></div><div class="ux-t"><b>ACWR</b><span>acute:chronic workload ratio, 최근 1주 부하 / 4주 평균. 부상 위험 지표로 흔히 씀.</span></div><div class="ux-t"><b>RTP</b><span>return-to-play, 부상 후 복귀 단계.</span></div><div class="ux-t"><b>RSTP</b><span>FIFA 선수 이적 규정 (미성년 이적 제한 Art. 19).</span></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b"><div class="ux-sub"><div class="ux-l">덱 기준 12 feature categories (Feature Stack 은 17 categories, 263 features, 43 ★differentiators)</div><ul class="ux-ul"><li>Training &amp; development, Performance analytics, Endurance &amp; fitness, Skill assessment, Injury prevention &amp; recovery, Medical &amp; support, Selection &amp; match tactics, Opposition scouting, Nutrition, Mental performance, Fan &amp; club management, AI recommendations (+ Feature Stack 추가: Accounts &amp; roles, Merchandise &amp; kit shop, AI communication, Social media integration, AI assistant)</li></ul></div><div class="ux-sub"><div class="ux-l">대표 기능</div><ul class="ux-ul"><li>Youth &amp; Junior Training Schedule: 연령/성장 단계별 계획, 성장기 부하 cap, 부모/코치 대시보드</li><li>Match-Day Squad Selection: 20명 중 선발 11 + 벤치 6~7 추천, 선수별 이유, 코치 override</li><li>Rest / Modify / Play 카드: 이유 top 3 + 신뢰도</li><li>Opposition scouting, 영상 기반 선수 ID / 트래킹 / 포즈</li><li>LLM Coach Assistant: 클럽 데이터에 근거한 답변 + 인용</li><li>Tenant Suite: 아카데미별 브랜드 사이트/포털, 회원·시즌·회비, 리그 통합 뷰</li><li>Academy Player Marketplace + 이적/임대 계약 템플릿</li><li>Commerce: 아카데미 굿즈 스토어, 50~150 브랜드 마켓플레이스, 외부 쇼핑몰 가격 비교 + 제휴 링크, 스폰서십, 기부</li><li>Social connectors: Facebook, Instagram, TikTok, Xiaohongshu (덱). Tech Stack/코드는 X, YouTube 추가</li><li>Wearables (연동 대상): Catapult, STATSports, WHOOP, Garmin, Oura, VALD, Polar, KINEXON, Apple/Google Health, Hudl/Veo 영상</li></ul></div><div class="ux-sub"><div class="ux-l">Phase 정리: 전부 <strong>빌드 단계</strong> (제품 모듈 아님). 제품 모듈은 Blueprint 의 M1~M16.</div><ul class="ux-ul"><li>코드 BUILD_PLAN revision 2 (15 phases + 4b), 모두 "Done" 표기</li><li>1 Foundations, identity, tenancy</li><li>2 Tenant Suite A: self sign-up, 구독, Stripe 결제</li><li>3 Tenant Suite B: 브랜드 공간, 회원 관리</li><li>4 Tenant Suite C: 스폰서·기부·광고·아카데미 굿즈</li><li>4b 모바일 앱 shell (Expo)</li><li>5 Sport Packs (30개)</li><li>6 Youth &amp; Junior schedule</li><li>7 Squad selection, scouting, injury-risk v1</li><li>8 Ingestion (데이터 수집)</li><li>9 Analytics, medical, wellbeing, nutrition</li><li>10 Video &amp; CV</li><li>11 Player Marketplace + 계약 템플릿</li><li>12 Real-time &amp; engagement (메시지, 라이브, 소셜)</li><li>13 LLM Coach Assistant</li><li>14 Commerce (브랜드 마켓, 가격 비교, 제휴)</li><li>15 Monetisation BI &amp; 리전 확장, DR</li><li>문서상 로드맵은 별개: 덱 5단계 (1 MVP 5 sports, 2 Tenant &amp; pay, 3 Commerce, 4 Sponsor &amp; AI, 5 Full 30 sports), Cloud doc P0~P12 (13 build phases). 코드는 문서 순서를 바꿔 테넌트/결제를 먼저 구현.</li></ul></div></div></div></div></section><section class="pg" id="2-26-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (두 벌: 덱 $49~$1,999 vs 코드 $29/79/199/999. 허브·피그마는 코드값)
 </li><li>
@@ -7787,33 +7693,7 @@ Archive/: ls 만. 구버전 Cloud_Architecture, Investor_Deck, Tech_Stack (11/21
 </li></ul>
 </details></section></div><h3 id="2-27-pulse-ai-social-media">2-27. Pulse (AI Social Media)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/04</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · <code>pulse</code> (외부 링크)</span><span class="ch st st-live">실제 운영 중</span><span class="ch sc sc-live" title="실제 운영 중인 서비스 화면(ai.formeeholdings.com)">화면: 실제 서비스 화면</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Free Trial $0 once · Basic $49 · Standard $129 …</span></div><p class="pv-one">브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>브랜드, 마케팅 담당자, 여러 브랜드 운영 팀</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>실제 운영 중 (자체 사이트에서 결제·로그인)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>같은 플랜 이름(Basic / Standard / Premium)이 허브 공통 가격과 Pulse 가격에서 다른 뜻으로 쓰여 혼동될 수 있음.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: 실제 운영 중인 Pulse 화면 캡처 (Yejin 제공, 12/09, 데모 계정)</span></div><div class="gl-row"><a class="gl-i" href="img/2-27/1.jpg" target="_blank"><img src="img/2-27/1.jpg" alt="Home" loading="lazy"><span>Home</span></a><a class="gl-i" href="img/2-27/2.jpg" target="_blank"><img src="img/2-27/2.jpg" alt="New content · Brief & Style" loading="lazy"><span>New content · Brief & Style</span></a><a class="gl-i" href="img/2-27/3.jpg" target="_blank"><img src="img/2-27/3.jpg" alt="Content library" loading="lazy"><span>Content library</span></a><a class="gl-i" href="img/2-27/4.jpg" target="_blank"><img src="img/2-27/4.jpg" alt="Analytics · Meta Ads" loading="lazy"><span>Analytics · Meta Ads</span></a><a class="gl-i" href="img/2-27/5.jpg" target="_blank"><img src="img/2-27/5.jpg" alt="Characters" loading="lazy"><span>Characters</span></a></div></div></div><div class="pgnav"><a href="#2-27-understand">제품 이해</a><a href="#2-27-price">가격</a><a href="#2-27-facts">사실 확인</a><a href="#2-27-site">사이트 반영</a><a href="#2-27-decide">결정 필요</a><a href="#2-27-files">읽은 파일</a></div><div class="pc pc-upd"><div class="pc-t">머리말</div><div class="pc-b">
 <p>출처: Zubair 제품 폴더가 아니라 우리 디자인팀이 직접 만드는 제품. 실제 서비스 사이트(ai.formeeholdings.com), 이 저장소(FME_AI Social Media)의 prototypes/ai-social-media, Figma "FME_AI-Social-Media" 파일 기준으로 정리.</p>
-</div></div><section class="pg" id="2-27-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-브랜드를 한 번 등록(Brand Kit)하면 그 브랜드에 맞는 SNS용 이미지, 캐러셀, 영상을 AI로 만들고, 일정을 잡아 게시까지 하는 AI 콘텐츠 플랫폼.
-</li><li>
-Formee 제품 중 유일하게 실제로 운영 중이고, 결제와 로그인을 자체 사이트에서 따로 함.
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-매주 SNS에 올릴 콘텐츠가 필요한 브랜드, 마케팅 담당자, 여러 브랜드를 운영하는 팀(에이전시 포함).
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-Brand Kit: 로고, 색, 글꼴, 말투를 등록해 두면 모든 게시물에 적용.
-</li><li>
-크레딧 방식: 이미지 1장 1크레딧, 영상은 길이와 화질에 따라 차감. 생성 전에 비용이 보이고, 실패하면 크레딧이 자동으로 돌아옴.
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-이미지·캐러셀·영상 생성 (영상 8s부터 30s, 최대 1080p)
-</li><li>
-음악 생성, 라이브러리 음성과 커스텀 음성(보이스 클론), 영상 내 보이스오버
-</li><li>
-콘텐츠 기획·일정·게시 (Plan and publish)
-</li><li>
-트렌드, 분석(Analytics), 여러 브랜드·팀원 관리
-</li></ul>
-</div></div></div></section><section class="pg" id="2-27-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-27-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead">브랜드를 한 번 등록(Brand Kit)하면 그 브랜드에 맞는 SNS용 이미지, 캐러셀, 영상을 AI로 만들고, 일정을 잡아 게시까지 하는 AI 콘텐츠 플랫폼.</p><p class="ux-p ux-dot">Formee 제품 중 유일하게 실제로 운영 중이고, 결제와 로그인을 자체 사이트에서 따로 함.</p></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><p class="ux-p ux-dot">매주 SNS에 올릴 콘텐츠가 필요한 브랜드, 마케팅 담당자, 여러 브랜드를 운영하는 팀(에이전시 포함).</p></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-feats"><div class="ux-f"><div class="ux-ft">Brand Kit</div><div class="ux-fb">로고, 색, 글꼴, 말투를 등록해 두면 모든 게시물에 적용. </div></div><div class="ux-f"><div class="ux-ft">크레딧 방식</div><div class="ux-fb">이미지 1장 1크레딧, 영상은 길이와 화질에 따라 차감. 생성 전에 비용이 보이고, 실패하면 크레딧이 자동으로 돌아옴. </div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><ul class="ux-check"><li>이미지·캐러셀·영상 생성 (영상 8s부터 30s, 최대 1080p)</li><li>음악 생성, 라이브러리 음성과 커스텀 음성(보이스 클론), 영상 내 보이스오버</li><li>콘텐츠 기획·일정·게시 (Plan and publish)</li><li>트렌드, 분석(Analytics), 여러 브랜드·팀원 관리</li></ul></div></div></div></section><section class="pg" id="2-27-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (우리 실제 서비스, ai.formeeholdings.com/pricing, 12/04 확인)
 </li><li>
@@ -7879,75 +7759,7 @@ Formee 계정과 Pulse 계정을 나중에 합칠지 (로그인 메모의 "운�
 </li><li>
 제품 화면과 랜딩: 저장소 <code>prototypes/ai-social-media/</code> (pulse-landing 포함)
 </li></ul>
-</details></section></div><h3 id="2-28-reception-24-7-reception-24-7-문서-코드-안-이름은-project-concierge">2-28. Reception 24/7 (Reception 24:7, 문서·코드 안 이름은 Project Concierge)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05 · 업데이트 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing (12/08 결정) · Health 교차 노출 · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-both" title="바닐라 JS 웹 앱 + Concept 와이어프레임 5장">화면: 화면 코드 + 목업</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Starter $39 · Growth $129 · Pro $299 …</span></div><p class="pv-one">전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>클리닉·치과·미용실·현장 기술업·법률·교육 센터 등 사장이 직접 운영하는 서비스업 (1차 말레이시아)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>"사람 없이 AI가 모든 전화·메시지를 처리한다"는 핵심 약속이 실제로는 전화망·메신저·결제·AI 모델 모두 시뮬레이션 위에서만 검증된 상태이고, 치과·클리닉 대상에 HIPAA·SOC 2 같은 인증과 99.5%, 90% 같은 목표 숫자를 문서가 이미 쓰고 있음. 덱 스스로 Air AI(FTC 조치) 사례를 위험으로 들 만큼 과장 광고 위험이 큰 카테고리인데, 같은 사이트의 Crew OS 리셉션 에이전트와 "사람이 결정한다" 메시지와도 정면으로 충돌함. 이름(Concierge vs Reception 24/7)도 미확정</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Reception 24:7/docs/03_Concept_Design.docx 그림 3~7 (와이어프레임, 화면 안 이름은 Concierge. 코드에 웹 화면 11개가 있지만 캡처 파일은 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-28/1.jpg" target="_blank"><img src="img/2-28/1.jpg" alt="Home (그림 3)" loading="lazy"><span>Home (그림 3)</span></a><a class="gl-i" href="img/2-28/2.jpg" target="_blank"><img src="img/2-28/2.jpg" alt="Conversations, 통합 받은편지함 (그림 4)" loading="lazy"><span>Conversations, 통합 받은편지함 (그림 4)</span></a><a class="gl-i" href="img/2-28/3.jpg" target="_blank"><img src="img/2-28/3.jpg" alt="Agent Studio (그림 5)" loading="lazy"><span>Agent Studio (그림 5)</span></a><a class="gl-i" href="img/2-28/4.jpg" target="_blank"><img src="img/2-28/4.jpg" alt="Channels (그림 6)" loading="lazy"><span>Channels (그림 6)</span></a><a class="gl-i" href="img/2-28/5.jpg" target="_blank"><img src="img/2-28/5.jpg" alt="Settings · Feature visibility (그림 7)" loading="lazy"><span>Settings · Feature visibility (그림 7)</span></a></div></div></div><div class="pgnav"><a href="#2-28-understand">제품 이해</a><a href="#2-28-price">가격</a><a href="#2-28-facts">사실 확인</a><a href="#2-28-site">사이트 반영</a><a href="#2-28-decide">결정 필요</a><a href="#2-28-files">읽은 파일</a></div><section class="pg" id="2-28-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>사람 없이 AI가 24시간 받는 프런트 데스크(가상 리셉션) SaaS.</strong> 전화, SMS, WhatsApp, 웹사이트 채팅, 이메일(Outlook/Microsoft 365, Gmail), Teams, Facebook, Instagram, TikTok, X, LinkedIn 페이지 댓글을 하나의 AI가 받아서 답하고, 예약하고, 결제 링크를 보내고, 리드를 점수 매겨 후속 연락까지 함
-</li><li>
-이름 붙은 AI 에이전트 3개 + 공유 코어
-<ul><li>
-Calling AI Agent: 인바운드 전화 전체 응대, 리마인더·후속·리드 아웃바운드 전화, 선택형 Teams/전화 연결(아무도 안 받으면 AI로 돌아와 메시지·콜백 예약), 웹사이트 음성봇
-</li><li>
-Communication AI Agent: 문자, WhatsApp, 웹 채팅, 이메일, Teams, 소셜 DM·댓글
-</li><li>
-Lead Generation AI Agent: 폼·광고·부재중 전화·댓글에서 리드 수집, 0~100 점수, 60초 안 콜백, 수신거부까지 육성, CRM 동기화, 매출 귀속
-</li><li>
-공유 코어: 지식(RAG), 연락처 기억, 가드레일, 예약, CRM, 결제, 알림. 에이전트끼리 이벤트로 일을 넘기며 "사람에게는 절대 안 넘김"
-</li></ul>
-</li><li>
-플랫폼 AI 3개(고객이 직접 쓰지 않는 운영용): AI Onboarding Agent(웹사이트·구글 프로필 크롤링, 짧은 인터뷰로 에이전트 구성), AI QA Agent(모든 대화 채점), AI Support Agent(허용 목록 안의 수정만)
-</li><li>
-독특한 원칙 두 개
-<ul><li>
-"Always connected": 에이전트와 연동에는 켜고 끄는 스위치가 아예 없음
-</li><li>
-"Feature visibility": 대신 기능마다 <strong>화면 표시 토글</strong>(36개)이 있어서, 숨겨도 에이전트는 계속 일하고 데이터는 남음. 사용자 &gt; 역할 &gt; 테넌트 &gt; 기본값 순으로 적용
-</li></ul>
-</li><li>
-<strong>Concierge와 Reception 24/7의 관계</strong>: 문서 4개와 코드(패키지명 <code>concierge</code>, 프로젝트명 <code>project-concierge</code>, 화면 제목 "Concierge")는 전부 "Project Concierge". Concept Design 11장이 "'Concierge' is a placeholder", 표지가 "Working name: Project Concierge (placeholder brand)"라고 명시. 폴더 이름과 로고 9장(코드 zip보다 1~2시간 뒤인 12/01 18:49~ 제작)만 "Reception 24/7 / Reception247". 로고 D의 부제가 "Professional AI reception &amp; concierge SaaS". 즉 <strong>같은 제품이고, Reception 24/7은 나중에 붙인 브랜드 후보로 보임</strong>(문서 근거 없음, 확인 필요). 코드와 문서 어디에도 "Reception 24/7" 문자열 없음
-</li><li>
-위치: 1차 시장 말레이시아(KL·Selangor 페르소나, BM·영어·중국어·타밀어, Azure Southeast Asia 1순위) + 서구 시장 1곳. 가격은 USD 기준, MYR·SGD·AUD 가격표 자동 생성 예정
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-사장이 직접 운영하는 서비스업과 여러 지점 서비스업: 클리닉, 치과, 미용실·스파, 설비·배관 같은 현장 기술업, 부동산, 법률·전문 서비스, 교육 센터, 숙박·외식(Concept 1.1)
-</li><li>
-페르소나(전부 가상): KL 치과 원장 Dr Aisyah, Selangor 에어컨·배관 업자 Jason, 미용실 3곳 운영 리드 Mei Ling, 소형 로펌 파트너 Rahman. 그리고 전화·메시지를 거는 고객
-</li><li>
-앱 사용자 역할: owner, admin, staff (plans.py ROLES)
-</li><li>
-외부 판매 SaaS 전제(셀프 가입, 카드 등록, 영업 통화 없음). 로드맵상 2027 Q1 디자인 파트너 20~30곳, Q2 MVP 출시
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-모든 채널을 하나의 AI가: 전화·메시지·이메일·소셜이 같은 지식, 기억, 규칙을 씀 (전화한 고객이 WhatsApp으로 다시 와도 알아봄)
-</li><li>
-사람 없는 운영(Zero-human): 상담원, 설정 담당, 품질 검수, 계정 매니저를 AI와 자동화로 대체한다는 것이 제품의 중심 주장. 사장에게 연결은 선택 사항이고, 연결 안 되면 AI가 메시지·콜백으로 마무리
-</li><li>
-결정론적 안전 레일: 동의, 수신거부, 통화 가능 시간, 결제(PCI), 예약 충돌, 응급 키워드는 LLM이 아닌 코드 규칙이 결정. 날짜·시간·가격 확인 문장은 템플릿이라 모델이 틀리게 말할 수 없음(DECISIONS 16, 17)
-</li><li>
-표시 토글 36개 + 항상 연결: 화면을 정리해도 서비스는 안 멈춤
-</li><li>
-변경은 시뮬레이션 테스트 통과 후에만 게시(go-live 게이트 7개 시나리오), 한 번에 롤백
-</li><li>
-현지화: BM, 영어, 중국어, 타밀어(코드 기준 4개), 국가별 응급번호(MY 999, SG 995, AU 000, US 911)
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-전화: 1초 안 인사 + AI 고지 + 녹음 고지, 언어 감지, FAQ, 예약·변경·취소, 메시지, 긴급 분류(사장 페이징, 10분 무응답 시 아침 첫 슬롯 예약), 스팸 차단(과금 안 함), 바지인(말 끊기), 카드 번호 읽으면 녹음 일시정지, 부재중 전화 문자 회신
-</li><li>
-메시지·이메일: WhatsApp(24시간 창 밖은 승인된 템플릿 6종, 음성 메모 전사, 결제 링크), SMS, 웹 채팅 위젯(스크립트 한 줄), Outlook 리셉션 메일함(같은 스레드로 답장, 분류, 폴더 이동, Outlook 일정 예약 + Teams 링크), Teams 알림(Adaptive Card: 확인, 지금 콜백, 어시스턴트 가르치기)
-</li><li>
-소셜: Facebook·Instagram 댓글에 공개 답 + DM 전환, X DM, TikTok(지역에 따라 DM), LinkedIn은 DM API가 없어 댓글 답 + 채팅 링크
-</li><li>
-리드: 웹 폼 임베드(동의 체크박스, 허니팟), Meta·Google 리드 광고, 공개 /v1/leads API, 중복 병합, 0~100 점수, 60초 콜백 → 5분 SMS → 1시간 WhatsApp → 1일 이메일 → 2일 전화 시퀀스, 캠페인(재방문, 노쇼 회복, 리뷰 요청) + A/B 자동 승자 선택, CRM(HubSpot, Salesforce, Pipedrive, Zoho, Dynamics 365) 동기화
-</li><li>
-사장 앱 화면 11개: Home, Conversations(통합 받은편지함), Calendar, Contacts &amp; Leads, Agent Studio(페르소나, 음성, 평문 변경 + 테스트 결과, 시뮬레이터), Channels, Integrations, Campaigns, Analytics, Billing, Settings(표시 토글). 상단 명령줄 "Ask Concierge to change anything"
-</li><li>
-플랫폼: 테넌트 웹훅(Stripe식 서명), MCP 서버(Pro 이상), 감사 로그(append-only), 데이터 지역 고정(동남아, 서유럽, 미국 동부, 호주 동부)
-</li><li>
-"Phase 1~7"은 <strong>개발 단계</strong>이지 제품 모듈이 아님(Scaffolding, Core, Agents, Microsoft 365, WhatsApp, Lead gen, UI). 덱 로드맵의 Q1 2027~2028도 일정 단계
-</li></ul>
-</div></div></div></section><section class="pg" id="2-28-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-28-reception-24-7-reception-24-7-문서-코드-안-이름은-project-concierge">2-28. Reception 24/7 (Reception 24:7, 문서·코드 안 이름은 Project Concierge)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05 · 업데이트 12/08</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing (12/08 결정) · Health 교차 노출 · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-both" title="바닐라 JS 웹 앱 + Concept 와이어프레임 5장">화면: 화면 코드 + 목업</span><span class="ch">폴더 가격 있음</span><span class="ch">사이트 Starter $39 · Growth $129 · Pro $299 …</span></div><p class="pv-one">전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>클리닉·치과·미용실·현장 기술업·법률·교육 센터 등 사장이 직접 운영하는 서비스업 (1차 말레이시아)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>"사람 없이 AI가 모든 전화·메시지를 처리한다"는 핵심 약속이 실제로는 전화망·메신저·결제·AI 모델 모두 시뮬레이션 위에서만 검증된 상태이고, 치과·클리닉 대상에 HIPAA·SOC 2 같은 인증과 99.5%, 90% 같은 목표 숫자를 문서가 이미 쓰고 있음. 덱 스스로 Air AI(FTC 조치) 사례를 위험으로 들 만큼 과장 광고 위험이 큰 카테고리인데, 같은 사이트의 Crew OS 리셉션 에이전트와 "사람이 결정한다" 메시지와도 정면으로 충돌함. 이름(Concierge vs Reception 24/7)도 미확정</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Reception 24:7/docs/03_Concept_Design.docx 그림 3~7 (와이어프레임, 화면 안 이름은 Concierge. 코드에 웹 화면 11개가 있지만 캡처 파일은 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-28/1.jpg" target="_blank"><img src="img/2-28/1.jpg" alt="Home (그림 3)" loading="lazy"><span>Home (그림 3)</span></a><a class="gl-i" href="img/2-28/2.jpg" target="_blank"><img src="img/2-28/2.jpg" alt="Conversations, 통합 받은편지함 (그림 4)" loading="lazy"><span>Conversations, 통합 받은편지함 (그림 4)</span></a><a class="gl-i" href="img/2-28/3.jpg" target="_blank"><img src="img/2-28/3.jpg" alt="Agent Studio (그림 5)" loading="lazy"><span>Agent Studio (그림 5)</span></a><a class="gl-i" href="img/2-28/4.jpg" target="_blank"><img src="img/2-28/4.jpg" alt="Channels (그림 6)" loading="lazy"><span>Channels (그림 6)</span></a><a class="gl-i" href="img/2-28/5.jpg" target="_blank"><img src="img/2-28/5.jpg" alt="Settings · Feature visibility (그림 7)" loading="lazy"><span>Settings · Feature visibility (그림 7)</span></a></div></div></div><div class="pgnav"><a href="#2-28-understand">제품 이해</a><a href="#2-28-price">가격</a><a href="#2-28-facts">사실 확인</a><a href="#2-28-site">사이트 반영</a><a href="#2-28-decide">결정 필요</a><a href="#2-28-files">읽은 파일</a></div><section class="pg" id="2-28-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>사람 없이 AI가 24시간 받는 프런트 데스크(가상 리셉션) SaaS.</strong> 전화, SMS, WhatsApp, 웹사이트 채팅, 이메일(Outlook/Microsoft 365, Gmail), Teams, Facebook, Instagram, TikTok, X, LinkedIn 페이지 댓글을 하나의 AI가 받아서 답하고, 예약하고, 결제 링크를 보내고, 리드를 점수 매겨 후속 연락까지 함</p><div class="ux-rows"><div class="ux-sub"><div class="ux-l">이름 붙은 AI 에이전트 3개 + 공유 코어</div><div class="ux-tiles n3"><div class="ux-t"><b>Calling AI Agent</b><span>인바운드 전화 전체 응대, 리마인더·후속·리드 아웃바운드 전화, 선택형 Teams/전화 연결(아무도 안 받으면 AI로 돌아와 메시지·콜백 예약), 웹사이트 음성봇</span></div><div class="ux-t"><b>Communication AI Agent</b><span>문자, WhatsApp, 웹 채팅, 이메일, Teams, 소셜 DM·댓글</span></div><div class="ux-t"><b>Lead Generation AI Agent</b><span>폼·광고·부재중 전화·댓글에서 리드 수집, 0~100 점수, 60초 안 콜백, 수신거부까지 육성, CRM 동기화, 매출 귀속</span></div><div class="ux-t"><b>공유 코어</b><span>지식(RAG), 연락처 기억, 가드레일, 예약, CRM, 결제, 알림. 에이전트끼리 이벤트로 일을 넘기며 "사람에게는 절대 안 넘김"</span></div></div></div><div class="ux-row"><div class="ux-l">플랫폼 AI 3개(고객이 직접 쓰지 않는 운영용)</div><div><p class="ux-p">AI Onboarding Agent(웹사이트·구글 프로필 크롤링, 짧은 인터뷰로 에이전트 구성), AI QA Agent(모든 대화 채점), AI Support Agent(허용 목록 안의 수정만)</p></div></div><div class="ux-sub"><div class="ux-l">독특한 원칙 두 개</div><div class="ux-tiles n2"><div class="ux-t"><b>"Always connected"</b><span>에이전트와 연동에는 켜고 끄는 스위치가 아예 없음</span></div><div class="ux-t"><b>"Feature visibility"</b><span>대신 기능마다 <strong>화면 표시 토글</strong>(36개)이 있어서, 숨겨도 에이전트는 계속 일하고 데이터는 남음. 사용자 &gt; 역할 &gt; 테넌트 &gt; 기본값 순으로 적용</span></div></div></div><div class="ux-row"><div class="ux-l"><strong>Concierge와 Reception 24/7의 관계</strong></div><div><p class="ux-p">문서 4개와 코드(패키지명 <code>concierge</code>, 프로젝트명 <code>project-concierge</code>, 화면 제목 "Concierge")는 전부 "Project Concierge".</p><p class="ux-p">Concept Design 11장이 "'Concierge' is a placeholder", 표지가 "Working name: Project Concierge (placeholder brand)"라고 명시.</p><p class="ux-p">폴더 이름과 로고 9장(코드 zip보다 1~2시간 뒤인 12/01 18:49~ 제작)만 "Reception 24/7 / Reception247".</p><p class="ux-p">로고 D의 부제가 "Professional AI reception &amp; concierge SaaS".</p><p class="ux-p">즉 <strong>같은 제품이고, Reception 24/7은 나중에 붙인 브랜드 후보로 보임</strong>(문서 근거 없음, 확인 필요).</p><p class="ux-p">코드와 문서 어디에도 "Reception 24/7" 문자열 없음</p></div></div><div class="ux-row"><div class="ux-l">위치</div><div><p class="ux-p">1차 시장 말레이시아(KL·Selangor 페르소나, BM·영어·중국어·타밀어, Azure Southeast Asia 1순위) + 서구 시장 1곳.</p><p class="ux-p">가격은 USD 기준, MYR·SGD·AUD 가격표 자동 생성 예정</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">사장이 직접 운영하는 서비스업과 여러 지점 서비스업</div><div><p class="ux-p">클리닉, 치과, 미용실·스파, 설비·배관 같은 현장 기술업, 부동산, 법률·전문 서비스, 교육 센터, 숙박·외식(Concept 1.1)</p></div></div><div class="ux-row"><div class="ux-l">페르소나(전부 가상)</div><div><p class="ux-p">KL 치과 원장 Dr Aisyah, Selangor 에어컨·배관 업자 Jason, 미용실 3곳 운영 리드 Mei Ling, 소형 로펌 파트너 Rahman.</p><p class="ux-p">그리고 전화·메시지를 거는 고객</p></div></div><div class="ux-row"><div class="ux-l">앱 사용자 역할</div><div><p class="ux-p">owner, admin, staff (plans.py ROLES)</p></div></div><p class="ux-p ux-dot">외부 판매 SaaS 전제(셀프 가입, 카드 등록, 영업 통화 없음). 로드맵상 2027 Q1 디자인 파트너 20~30곳, Q2 MVP 출시</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">모든 채널을 하나의 AI가</div><div><p class="ux-p">전화·메시지·이메일·소셜이 같은 지식, 기억, 규칙을 씀 (전화한 고객이 WhatsApp으로 다시 와도 알아봄)</p></div></div><div class="ux-row"><div class="ux-l">사람 없는 운영(Zero-human)</div><div><p class="ux-p">상담원, 설정 담당, 품질 검수, 계정 매니저를 AI와 자동화로 대체한다는 것이 제품의 중심 주장.</p><p class="ux-p">사장에게 연결은 선택 사항이고, 연결 안 되면 AI가 메시지·콜백으로 마무리</p></div></div><div class="ux-row"><div class="ux-l">결정론적 안전 레일</div><div><p class="ux-p">동의, 수신거부, 통화 가능 시간, 결제(PCI), 예약 충돌, 응급 키워드는 LLM이 아닌 코드 규칙이 결정.</p><p class="ux-p">날짜·시간·가격 확인 문장은 템플릿이라 모델이 틀리게 말할 수 없음(DECISIONS 16, 17)</p></div></div><div class="ux-row"><div class="ux-l">표시 토글 36개 + 항상 연결</div><div><p class="ux-p">화면을 정리해도 서비스는 안 멈춤</p></div></div><p class="ux-p ux-dot">변경은 시뮬레이션 테스트 통과 후에만 게시(go-live 게이트 7개 시나리오), 한 번에 롤백</p><div class="ux-row"><div class="ux-l">현지화</div><div><div class="ux-chips"><span class="ux-c">BM</span><span class="ux-c">영어</span><span class="ux-c">중국어</span><span class="ux-c">타밀어(코드 기준 4개)</span><span class="ux-c">국가별 응급번호(MY 999, SG 995, AU 000, US 911)</span></div></div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">전화</div><div><div class="ux-chips"><span class="ux-c">1초 안 인사 + AI 고지 + 녹음 고지</span><span class="ux-c">언어 감지</span><span class="ux-c">FAQ</span><span class="ux-c">예약·변경·취소</span><span class="ux-c">메시지</span><span class="ux-c">긴급 분류(사장 페이징, 10분 무응답 시 아침 첫 슬롯 예약)</span><span class="ux-c">스팸 차단(과금 안 함)</span><span class="ux-c">바지인(말 끊기)</span><span class="ux-c">카드 번호 읽으면 녹음 일시정지</span><span class="ux-c">부재중 전화 문자 회신</span></div></div></div><div class="ux-row"><div class="ux-l">메시지·이메일</div><div><p class="ux-p">WhatsApp(24시간 창 밖은 승인된 템플릿 6종, 음성 메모 전사, 결제 링크), SMS, 웹 채팅 위젯(스크립트 한 줄), Outlook 리셉션 메일함(같은 스레드로 답장, 분류, 폴더 이동, Outlook 일정 예약 + Teams 링크), Teams 알림(Adaptive Card: 확인, 지금 콜백, 어시스턴트 가르치기)</p></div></div><div class="ux-row"><div class="ux-l">소셜</div><div><p class="ux-p">Facebook·Instagram 댓글에 공개 답 + DM 전환, X DM, TikTok(지역에 따라 DM), LinkedIn은 DM API가 없어 댓글 답 + 채팅 링크</p></div></div><div class="ux-row"><div class="ux-l">리드</div><div><p class="ux-p">웹 폼 임베드(동의 체크박스, 허니팟), Meta·Google 리드 광고, 공개 /v1/leads API, 중복 병합, 0~100 점수, 60초 콜백 → 5분 SMS → 1시간 WhatsApp → 1일 이메일 → 2일 전화 시퀀스, 캠페인(재방문, 노쇼 회복, 리뷰 요청) + A/B 자동 승자 선택, CRM(HubSpot, Salesforce, Pipedrive, Zoho, Dynamics 365) 동기화</p></div></div><div class="ux-row"><div class="ux-l">사장 앱 화면 11개</div><div><div class="ux-chips"><span class="ux-c">Home</span><span class="ux-c">Conversations(통합 받은편지함)</span><span class="ux-c">Calendar</span><span class="ux-c">Contacts &amp; Leads</span><span class="ux-c">Agent Studio(페르소나, 음성, 평문 변경 + 테스트 결과, 시뮬레이터)</span><span class="ux-c">Channels</span><span class="ux-c">Integrations</span><span class="ux-c">Campaigns</span><span class="ux-c">Analytics</span><span class="ux-c">Billing</span><span class="ux-c">Settings(표시 토글)</span></div><p class="ux-p">상단 명령줄 "Ask Concierge to change anything"</p></div></div><div class="ux-row"><div class="ux-l">플랫폼</div><div><p class="ux-p">테넌트 웹훅(Stripe식 서명), MCP 서버(Pro 이상), 감사 로그(append-only), 데이터 지역 고정(동남아, 서유럽, 미국 동부, 호주 동부)</p></div></div><p class="ux-p ux-dot">"Phase 1~7"은 <strong>개발 단계</strong>이지 제품 모듈이 아님(Scaffolding, Core, Agents, Microsoft 365, WhatsApp, Lead gen, UI). 덱 로드맵의 Q1 2027~2028도 일정 단계</p></div></div></div></div></section><section class="pg" id="2-28-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (제안가: Concept Design 9장, Deck 14장, 코드 shared/plans.py 세 곳 같음)
 </li><li>
@@ -8269,95 +8081,7 @@ docx·pptx 안 그림: pptx <code>ppt/media</code> 38개(큰 그림 3개 직접 
 </li><li>
 클라우드 전용 문제 없이 폴더 전체를 읽음
 </li></ul>
-</div></div><section class="pg" id="2-29-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>12/08 기준 (2.0):</strong> "계산대, 매장, 온라인 몰, 마케팅팀을 위한 하나의 리테일 CRM"(2.0 Concept). 대상은 매장 1개 이상 + 온라인 몰을 운영하며 POS, 로열티, 이메일, 헬프데스크를 따로 쓰는 소매점. 고객 360, POS·재고·주문·반품, 오프라인 계산대 동기화, 로열티·쿠폰·기프트카드, 클라이언텔링(단골 관리), 캠페인·세그먼트, 상담 티켓, 분석
-</li><li>
-기능 스위치 120개(사업장·브랜드·매장 단위), AI 에이전트 5개와 규칙 기반 대체("AI-first, automation always")
-</li><li>
-Zubair 결정(12/05)으로 <strong>브랜드별 고객 분리</strong>: 고객은 처음 관계를 맺은 브랜드에 속하고, 다른 브랜드 매장 판매는 "cross-brand"로 표시
-</li><li>
-아래 12/05 내용은 1.0 설명
-</li><li>
-<strong>"AI-first retail CRM in the Pulse family"</strong> (README 첫 줄). 리테일 브랜드(온라인 쇼핑몰, 매장, 마켓플레이스, B2B 도매)를 위한 올인원 CRM + 마케팅 + 상담 + 커머스 백엔드 API. 고객 데이터, 메시지 발송, 소셜, AI 상담·쇼핑 에이전트, 협상, 음성, 로열티, 예측, POS, 결제, 마켓플레이스, B2B까지 한 코드베이스에 모음.
-</li><li>
-기능 카탈로그 = <strong>183개 기능 토글</strong>(21개 모듈 A~U, Phase 1 90개 · Phase 2 71개 · Phase 3 22개). 기능마다 조직·브랜드·매장 단위로 켜고 끔. 모드는 AI 109 · Auto 63 · Core 11 (registry_data.py를 직접 셈).
-</li><li>
-구조: 지역별 "스탬프"(us, uk, asia, au 4개 Azure 리전)에 데이터·AI·음성을 두고, 전역 "엣지"는 라우팅과 플랫폼 웹훅 중계만(개인정보 없음). 조직은 판매 지역의 스탬프에 저장.
-</li><li>
-"Pulse family / shared Pulse core": 훅 세트 <code>pulse-hooks/2.0</code>(lead.created, message.received, deal.stage_changed, voice.intake_completed, order.placed, cart.abandoned, return.requested, review.posted)를 다른 Pulse 제품도 써야 한다고 DECISIONS D-2에 적음. 즉 업종별 "~Pulse" CRM 시리즈의 리테일판.
-</li><li>
-원칙(문서 반복): 돈이 걸린 결정(할인, 환불, 가격)은 결정론적 코드가 정하고 AI는 문장만 씀. 모든 에이전트 행동은 행동 로그 + 승인 대기열(자율 수준 L0~L3). 소비자 법적 권리(불량품 환불)는 리텐션 오퍼로 막지 않음.
-</li><li>
-용어
-<ul><li>
-스탬프(stamp): 한 지역에 통째로 배포되는 앱·DB·AI 묶음
-</li><li>
-RLS(row-level security): PostgreSQL에서 테넌트별로 행 접근을 막는 기능. 테스트를 PostgreSQL RLS로도 돌리게 CI에 적혀 있음
-</li><li>
-ACP / UCP: AI 쇼핑 에이전트(ChatGPT 등)가 가게에서 바로 결제하게 하는 프로토콜(코드에 ACP 2026-01-30, UCP 2026-04-08 버전 기록)
-</li><li>
-MCP 서버: 외부 AI 클라이언트가 RetailPulse 데이터를 읽고 "제안"만 쓰게 하는 연결점
-</li><li>
-10DLC: 미국 기업 문자 발신 번호 등록 제도
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-리테일 브랜드 5가지 프리셋: DTC(자사몰 브랜드), OMNI(온·오프라인 리테일러), SOC(소셜·마켓플레이스 셀러), B2B(도매), ENT(멀티 브랜드 그룹)
-</li><li>
-지역: 미국, 영국·유럽, 아시아(싱가포르·말레이시아), 호주·뉴질랜드. 중동은 서비스 안 함(D-3d). 통화 USD, GBP, EUR, SGD, MYR, AUD 등, 언어 영어·말레이어·중국어
-</li><li>
-파일럿(D-4, "Approved by owner"): 말레이시아 DTC 브랜드(asia), 호주 옴니채널 리테일러(au), 미국 브랜드 1곳(us, 프리셋 미정). 실명은 없음. 코드에는 organisations.pilot 플래그만 있음
-</li><li>
-사용자: 브랜드의 운영자·마케터·상담원·매장 직원·매니저(역할·스코프), 플랫폼 운영자는 Formee(config 주석 "Platform operator (Formee) provisions tenants")
-</li><li>
-외부 판매 SaaS 전제(요금제 entitlement, 테넌트 프로비저닝, 앱 마켓)
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-기능 183개를 전부 스위치로: 프리셋, 의존성, 요금제 상한, 조직·브랜드·매장 단위 덮어쓰기
-</li><li>
-지역 데이터 보관: 판매 지역 스탬프 안에 데이터·AI 호출·음성. 허용된 AI 리전 밖이면 시작 거부, 잘못 설정되면 오프라인 대체로 떨어짐
-</li><li>
-AI는 Azure OpenAI 하나(같은 지역), 장애 시 결정론적 "offline stand-in". 브랜드별 월 AI 예산
-</li><li>
-에이전트 안전장치: 자율 수준 L0~L3, 승인 대기열, append-only 행동 로그, 프롬프트 인젝션 차단·카드번호 제거, 가격·할인 하한 검증(AI가 말한 가격이 카탈로그와 다르면 차단)
-</li><li>
-동의 중심 메시징: 채널·목적별 동의 원장, 지역별 조용한 시간(보류 후 발송), 주간 발송 상한, STOP/START/HELP, 마켓플레이스 구매자는 마케팅 대상 아님(D-13)
-</li><li>
-리테일 특화: 협상 에이전트(하한가 비공개, 양보 순서), 장바구니 회수 최소 인센티브 학습, 반품 포털(법정 권리 우선), POS 3종(Shopify POS, Square, Lightspeed), 마켓플레이스 5종, AI 검색 노출(ChatGPT·Gemini 등 유입 집계), AI 에이전트 결제(ACP/UCP)
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-모듈 21개(registry_data.py): A 플랫폼·관리, B 고객 데이터·ID, C 커머스 커넥터·카탈로그, D AI 리드 생성 에이전트, E 소셜 허브(Facebook, Instagram, TikTok, LinkedIn), F 대화형 커머스·AI 쇼핑 에이전트, G 음성 접수·음성 에이전트, H 협상·오퍼·프로모션, I 마케팅 자동화·여정, J 세그먼트·예측, K 개인화·검색·추천, L 로열티·리뷰·추천인, M 고객 서비스·헬프데스크, N 영업 파이프라인·B2B, O 매출 인텔리전스·예측, P 옴니채널·POS, Q 주문·배송·구독, R 에이전틱 커머스·AI 노출, S 컴플라이언스·개인정보·신뢰, T 연동·확장, U AI 워크스페이스·코파일럿
-</li><li>
-대표 기능 (PHASE 문서 기준)
-<ul><li>
-고객: 통합 프로필 + AI 요약, ID 매칭·되돌릴 수 있는 병합, 동의 원장, 개인정보 요청(지역별 법정 기한), 가져오기 미리보기, 커스텀 필드, 데이터 품질 에이전트
-</li><li>
-메시징·마케팅: 이메일·SMS·WhatsApp 한 파이프라인, 환영·장바구니·구매 후·윈백 여정, 자연어 세그먼트, RFM, 프롬프트로 캠페인 초안(승인 필요), 개인별 발송 시각, A/B(z-test), 브랜드 보이스 검사기
-</li><li>
-소셜: 계정 연결, 플랫폼별 AI 초안, 승인·최적 시간 예약 게시, 통합 인박스, 스팸 숨김·답글 제안, 소셜 리스닝, 크리에이터 발굴·커미션, UGC 사용권
-</li><li>
-상담·커머스: AI 쇼핑 에이전트(재고 있는 것만), AI 상담 에이전트(주문 소유자에게만 주문 정보), 상담 인박스·분류·SLA, 협상(채팅·WhatsApp), 쿠폰, 채팅 결제 링크
-</li><li>
-음성: 동의 먼저 받는 AI 전화 접수(영어, 말레이어, 중국어), WhatsApp 음성 메모, 착불(COD) 확인 전화·문자(CONFIRM/DECLINE)
-</li><li>
-로열티·리뷰: 포인트, 추천인(사기 검사), 검증 리뷰, 부정 리뷰 숨기지 않는 모더레이션, VIP 티어·유료 멤버십, 콘테스트·스핀(확률 공개)
-</li><li>
-예측: CLV·이탈 기준선, 13주 매출 예측(80/95% 구간, 백테스트 MAPE), 다음 주문일, 할인 민감도, 이상 감지, 재고 소진일·재주문량
-</li><li>
-운영: POS 3종, 픽업, 구독, 결제(Stripe, Billplz, iPay88 호스팅 페이지), 회계 일지(Xero, MYOB, NetSuite, SAP B1), 택배(J&amp;T, Ninja Van, Pos Laju, DHL, Australia Post, Sendle), 마켓플레이스(Shopee, Lazada, TikTok Shop, Zalora, Amazon), 상품 피드(Google, Meta, TikTok)
-</li><li>
-B2B: 회사·신용 한도·가격표, 견적(정책 내 가격 설명), 결제 조건 협상, 영업 시퀀스(근거 기록 필수), WhatsApp 재주문
-</li><li>
-플랫폼: REST API + OpenAPI 생성 SDK(Python, TS), 서명된 웹훅, Zapier/Make, MCP 서버, 에이전트 스튜디오, 디지털 직원, 앱 마켓, 샌드박스, 모바일 웹 앱(PWA 셸)
-</li></ul>
-</li><li>
-Phase·Slice는 <strong>개발 단계</strong>이지 제품 모듈이 아님. 사이트에는 "183 features"보다 위 기능 묶음으로 보여야 함
-</li></ul>
-</div></div></div></section><section class="pg" id="2-29-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-29-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>12/08 기준 (2.0):</strong> "계산대, 매장, 온라인 몰, 마케팅팀을 위한 하나의 리테일 CRM"(2.0 Concept). 대상은 매장 1개 이상 + 온라인 몰을 운영하며 POS, 로열티, 이메일, 헬프데스크를 따로 쓰는 소매점. 고객 360, POS·재고·주문·반품, 오프라인 계산대 동기화, 로열티·쿠폰·기프트카드, 클라이언텔링(단골 관리), 캠페인·세그먼트, 상담 티켓, 분석</p><p class="ux-p ux-dot">기능 스위치 120개(사업장·브랜드·매장 단위), AI 에이전트 5개와 규칙 기반 대체("AI-first, automation always")</p><div class="ux-row"><div class="ux-l">Zubair 결정(12/05)으로 <strong>브랜드별 고객 분리</strong></div><div><p class="ux-p">고객은 처음 관계를 맺은 브랜드에 속하고, 다른 브랜드 매장 판매는 "cross-brand"로 표시</p></div></div><div class="ux-h ux-div">아래 12/05 내용은 1.0 설명</div><p class="ux-p ux-dot"><strong>"AI-first retail CRM in the Pulse family"</strong> (README 첫 줄). 리테일 브랜드(온라인 쇼핑몰, 매장, 마켓플레이스, B2B 도매)를 위한 올인원 CRM + 마케팅 + 상담 + 커머스 백엔드 API. 고객 데이터, 메시지 발송, 소셜, AI 상담·쇼핑 에이전트, 협상, 음성, 로열티, 예측, POS, 결제, 마켓플레이스, B2B까지 한 코드베이스에 모음.</p><p class="ux-p ux-dot">기능 카탈로그 = <strong>183개 기능 토글</strong>(21개 모듈 A~U, Phase 1 90개 · Phase 2 71개 · Phase 3 22개). 기능마다 조직·브랜드·매장 단위로 켜고 끔. 모드는 AI 109 · Auto 63 · Core 11 (registry_data.py를 직접 셈).</p><div class="ux-row"><div class="ux-l">구조</div><div><p class="ux-p">지역별 "스탬프"(us, uk, asia, au 4개 Azure 리전)에 데이터·AI·음성을 두고, 전역 "엣지"는 라우팅과 플랫폼 웹훅 중계만(개인정보 없음).</p><p class="ux-p">조직은 판매 지역의 스탬프에 저장.</p></div></div><div class="ux-row"><div class="ux-l">"Pulse family / shared Pulse core"</div><div><p class="ux-p">훅 세트 <code>pulse-hooks/2.0</code>(lead.created, message.received, deal.stage_changed, voice.intake_completed, order.placed, cart.abandoned, return.requested, review.posted)를 다른 Pulse 제품도 써야 한다고 DECISIONS D-2에 적음.</p><p class="ux-p">즉 업종별 "~Pulse" CRM 시리즈의 리테일판.</p></div></div><div class="ux-row"><div class="ux-l">원칙(문서 반복)</div><div><p class="ux-p">돈이 걸린 결정(할인, 환불, 가격)은 결정론적 코드가 정하고 AI는 문장만 씀.</p><p class="ux-p">모든 에이전트 행동은 행동 로그 + 승인 대기열(자율 수준 L0~L3).</p><p class="ux-p">소비자 법적 권리(불량품 환불)는 리텐션 오퍼로 막지 않음.</p></div></div><div class="ux-sub"><div class="ux-l">용어</div><div class="ux-tiles n3"><div class="ux-t"><b>스탬프(stamp)</b><span>한 지역에 통째로 배포되는 앱·DB·AI 묶음</span></div><div class="ux-t"><b>RLS(row-level security)</b><span>PostgreSQL에서 테넌트별로 행 접근을 막는 기능. 테스트를 PostgreSQL RLS로도 돌리게 CI에 적혀 있음</span></div><div class="ux-t"><b>ACP / UCP</b><span>AI 쇼핑 에이전트(ChatGPT 등)가 가게에서 바로 결제하게 하는 프로토콜(코드에 ACP 2026-01-30, UCP 2026-04-08 버전 기록)</span></div><div class="ux-t"><b>MCP 서버</b><span>외부 AI 클라이언트가 RetailPulse 데이터를 읽고 "제안"만 쓰게 하는 연결점</span></div><div class="ux-t"><b>10DLC</b><span>미국 기업 문자 발신 번호 등록 제도</span></div></div></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">리테일 브랜드 5가지 프리셋</div><div><div class="ux-chips"><span class="ux-c">DTC(자사몰 브랜드)</span><span class="ux-c">OMNI(온·오프라인 리테일러)</span><span class="ux-c">SOC(소셜·마켓플레이스 셀러)</span><span class="ux-c">B2B(도매)</span><span class="ux-c">ENT(멀티 브랜드 그룹)</span></div></div></div><div class="ux-row"><div class="ux-l">지역</div><div><p class="ux-p">미국, 영국·유럽, 아시아(싱가포르·말레이시아), 호주·뉴질랜드.</p><p class="ux-p">중동은 서비스 안 함(D-3d).</p><div class="ux-chips"><span class="ux-c">통화 USD</span><span class="ux-c">GBP</span><span class="ux-c">EUR</span><span class="ux-c">SGD</span><span class="ux-c">MYR</span><span class="ux-c">AUD 등</span><span class="ux-c">언어 영어·말레이어·중국어</span></div></div></div><div class="ux-row"><div class="ux-l">파일럿(D-4, "Approved by owner")</div><div><p class="ux-p">말레이시아 DTC 브랜드(asia), 호주 옴니채널 리테일러(au), 미국 브랜드 1곳(us, 프리셋 미정).</p><p class="ux-p">실명은 없음.</p><p class="ux-p">코드에는 organisations.pilot 플래그만 있음</p></div></div><div class="ux-row"><div class="ux-l">사용자</div><div><p class="ux-p">브랜드의 운영자·마케터·상담원·매장 직원·매니저(역할·스코프), 플랫폼 운영자는 Formee(config 주석 "Platform operator (Formee) provisions tenants")</p></div></div><p class="ux-p ux-dot">외부 판매 SaaS 전제(요금제 entitlement, 테넌트 프로비저닝, 앱 마켓)</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">기능 183개를 전부 스위치로</div><div><p class="ux-p">프리셋, 의존성, 요금제 상한, 조직·브랜드·매장 단위 덮어쓰기</p></div></div><div class="ux-row"><div class="ux-l">지역 데이터 보관</div><div><p class="ux-p">판매 지역 스탬프 안에 데이터·AI 호출·음성.</p><p class="ux-p">허용된 AI 리전 밖이면 시작 거부, 잘못 설정되면 오프라인 대체로 떨어짐</p></div></div><p class="ux-p ux-dot">AI는 Azure OpenAI 하나(같은 지역), 장애 시 결정론적 "offline stand-in". 브랜드별 월 AI 예산</p><div class="ux-row"><div class="ux-l">에이전트 안전장치</div><div><div class="ux-chips"><span class="ux-c">자율 수준 L0~L3</span><span class="ux-c">승인 대기열</span><span class="ux-c">append-only 행동 로그</span><span class="ux-c">프롬프트 인젝션 차단·카드번호 제거</span><span class="ux-c">가격·할인 하한 검증(AI가 말한 가격이 카탈로그와 다르면 차단)</span></div></div></div><div class="ux-row"><div class="ux-l">동의 중심 메시징</div><div><p class="ux-p">채널·목적별 동의 원장, 지역별 조용한 시간(보류 후 발송), 주간 발송 상한, STOP/START/HELP, 마켓플레이스 구매자는 마케팅 대상 아님(D-13)</p></div></div><div class="ux-row"><div class="ux-l">리테일 특화</div><div><div class="ux-chips"><span class="ux-c">협상 에이전트(하한가 비공개, 양보 순서)</span><span class="ux-c">장바구니 회수 최소 인센티브 학습</span><span class="ux-c">반품 포털(법정 권리 우선)</span><span class="ux-c">POS 3종(Shopify POS, Square, Lightspeed)</span><span class="ux-c">마켓플레이스 5종</span><span class="ux-c">AI 검색 노출(ChatGPT·Gemini 등 유입 집계)</span><span class="ux-c">AI 에이전트 결제(ACP/UCP)</span></div></div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-row"><div class="ux-l">모듈 21개(registry_data.py)</div><div><p class="ux-p">A 플랫폼·관리, B 고객 데이터·ID, C 커머스 커넥터·카탈로그, D AI 리드 생성 에이전트, E 소셜 허브(Facebook, Instagram, TikTok, LinkedIn), F 대화형 커머스·AI 쇼핑 에이전트, G 음성 접수·음성 에이전트, H 협상·오퍼·프로모션, I 마케팅 자동화·여정, J 세그먼트·예측, K 개인화·검색·추천, L 로열티·리뷰·추천인, M 고객 서비스·헬프데스크, N 영업 파이프라인·B2B, O 매출 인텔리전스·예측, P 옴니채널·POS, Q 주문·배송·구독, R 에이전틱 커머스·AI 노출, S 컴플라이언스·개인정보·신뢰, T 연동·확장, U AI 워크스페이스·코파일럿</p></div></div><div class="ux-sub"><div class="ux-l">대표 기능 (PHASE 문서 기준)</div><ul class="ux-ul"><li>고객: 통합 프로필 + AI 요약, ID 매칭·되돌릴 수 있는 병합, 동의 원장, 개인정보 요청(지역별 법정 기한), 가져오기 미리보기, 커스텀 필드, 데이터 품질 에이전트</li><li>메시징·마케팅: 이메일·SMS·WhatsApp 한 파이프라인, 환영·장바구니·구매 후·윈백 여정, 자연어 세그먼트, RFM, 프롬프트로 캠페인 초안(승인 필요), 개인별 발송 시각, A/B(z-test), 브랜드 보이스 검사기</li><li>소셜: 계정 연결, 플랫폼별 AI 초안, 승인·최적 시간 예약 게시, 통합 인박스, 스팸 숨김·답글 제안, 소셜 리스닝, 크리에이터 발굴·커미션, UGC 사용권</li><li>상담·커머스: AI 쇼핑 에이전트(재고 있는 것만), AI 상담 에이전트(주문 소유자에게만 주문 정보), 상담 인박스·분류·SLA, 협상(채팅·WhatsApp), 쿠폰, 채팅 결제 링크</li><li>음성: 동의 먼저 받는 AI 전화 접수(영어, 말레이어, 중국어), WhatsApp 음성 메모, 착불(COD) 확인 전화·문자(CONFIRM/DECLINE)</li><li>로열티·리뷰: 포인트, 추천인(사기 검사), 검증 리뷰, 부정 리뷰 숨기지 않는 모더레이션, VIP 티어·유료 멤버십, 콘테스트·스핀(확률 공개)</li><li>예측: CLV·이탈 기준선, 13주 매출 예측(80/95% 구간, 백테스트 MAPE), 다음 주문일, 할인 민감도, 이상 감지, 재고 소진일·재주문량</li><li>운영: POS 3종, 픽업, 구독, 결제(Stripe, Billplz, iPay88 호스팅 페이지), 회계 일지(Xero, MYOB, NetSuite, SAP B1), 택배(J&amp;T, Ninja Van, Pos Laju, DHL, Australia Post, Sendle), 마켓플레이스(Shopee, Lazada, TikTok Shop, Zalora, Amazon), 상품 피드(Google, Meta, TikTok)</li><li>B2B: 회사·신용 한도·가격표, 견적(정책 내 가격 설명), 결제 조건 협상, 영업 시퀀스(근거 기록 필수), WhatsApp 재주문</li><li>플랫폼: REST API + OpenAPI 생성 SDK(Python, TS), 서명된 웹훅, Zapier/Make, MCP 서버, 에이전트 스튜디오, 디지털 직원, 앱 마켓, 샌드박스, 모바일 웹 앱(PWA 셸)</li></ul></div><p class="ux-p ux-dot">Phase·Slice는 <strong>개발 단계</strong>이지 제품 모듈이 아님. 사이트에는 "183 features"보다 위 기능 묶음으로 보여야 함</p></div></div></div></section><section class="pg" id="2-29-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (1.0·2.0 문서 모두 금액 없음)
 </li><li>
@@ -8734,73 +8458,7 @@ P2-1 반품·스토어 크레딧(returns) · P2-2 매장·POS·픽업·구독(st
 P3-1 매장 클라이언텔링·사이즈·사진 검색(instore) · P3-2 머천다이징·재고 예측(merch) · P3-3 콘테스트·샘플·B2B 재주문(engage) · AllPhases_Complete(=P3-4) AI 에이전트 결제(ACP/UCP)·앱 마켓·디지털 직원·샌드박스(agentic). 테스트 193 → 214
 </li></ul>
 </li></ul>
-</details></section></div><h3 id="2-30-sms-sms-build">2-30. SMS (SMS Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>sms</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 포털 2개(교직원/학생), 목록·필터 위주로 얇음">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">호주 고등교육기관용 학생관리시스템 (문의, 입학, 시간표, 출석, 수납)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>기관 한 곳 (SCEI-HE)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (이메일, 정부 보고 TCSI는 stub)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>호주 고등교육 규제 보고(TCSI, CRICOS, PRISMS)를 지원하는 것처럼 보이지만 실제로는 stub 과 필드뿐이라, 허브에서 "compliance" 를 소구하면 사실과 다른 약속이 된다.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)</span></div></div></div><div class="pgnav"><a href="#2-30-understand">제품 이해</a><a href="#2-30-price">가격</a><a href="#2-30-facts">사실 확인</a><a href="#2-30-extra">추가 메모</a><a href="#2-30-site">사이트 반영</a><a href="#2-30-decide">결정 필요</a><a href="#2-30-files">읽은 파일</a></div><section class="pg" id="2-30-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc half"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-<strong>SMS = Student Management System</strong> (학생 관리 시스템). 문자 메시지(SMS) 아님. 확인 근거: 모든 README 제목 "SCEI-HE Student Management System", DB 이름 <code>student_management_db</code>.
-</li><li>
-특정 기관 1곳을 위해 만든 맞춤형 시스템: <strong>SCEI-HE</strong>. 리드 번호 <code>SCEI-2026-00001</code>, <code>INSTITUTION_NAME</code> 기본값 <code>SCEI-HE</code>, 포털 이름 "SCEI-HE Staff Portal / Student Portal".
-<ul><li>
-"HE" = Higher Education (고등교육). SCEI 의 풀네임은 파일 어디에도 없음.
-</li></ul>
-</li><li>
-대상: <strong>호주 고등교육기관 (사립 HE provider, 유학생 받는 곳)</strong>. 근거: TCSI(호주 고등교육 학생 데이터 정부 보고), EFTSL(학업 부하 단위), CRICOS 코드, CoE/VOE, OSHC(유학생 건강보험), 비자 만료, USI, TFN, BSB/BPAY, 테스트 캠퍼스 "Sydney", 과정 "Bachelor of IT". LMS README 에는 "04:00 Melbourne" 시간대.
-<ul><li>
-RTO(직업교육기관) 나 초중고(school) 대상 흔적 없음. AVETMISS 언급 0건. 대학급 고등교육 사립기관 1곳용.
-</li></ul>
-</li><li>
-구매자: 교육기관 경영진/운영팀. 사용자: 입학·마케팅 담당(admissions, BD, lead tracking), 교직원/강사(teacher), 관리자, 학생(학생 포털).
-</li><li>
-용어:
-<ul><li>
-Lead: 문의한 예비 학생. 유학원(Agent) 경유 또는 개인 문의. 출처: Agent, Meta Ads, Website, Enquiry Form, BDO Link 등.
-</li><li>
-Offer letter: 입학 제안서. 학생이 온라인으로 서명하고 수락.
-</li><li>
-CoE (Confirmation of Enrolment): 호주 유학생 비자용 입학 확인서. VOE 는 등록 확인서.
-</li><li>
-TCSI (Tertiary Collection of Student Information): 호주 정부에 고등교육 학생 데이터를 보고하는 시스템. PRODA 는 그 인증 수단.
-</li><li>
-EFTSL: 정규 1년 학업량 대비 수강 부하.
-</li><li>
-CRICOS: 유학생 대상 과정 등록 코드.
-</li><li>
-USI: 호주 학생 고유 번호. TFN: 세금 번호.
-</li><li>
-Placement: 외부 기관 현장실습.
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b">
-<ul><li>
-한 학생의 전체 생애주기를 한 기록에: 리드 → 지원 → 제안서 → 등록 → 수업·출석 → 학비 → 실습 (part6 README 첫 줄).
-</li><li>
-리드 CRM: 20개 상태, 4단계 파이프라인, 자동 배정(옵션), 일괄 처리, 대시보드(퍼널, 단계별 소요 시간, 출처 품질), 서류 요청 링크.
-</li><li>
-입학 제안서: 초안 → 발송 → 만료/연장/철회, PDF, 학생 전자서명 수락, 만료 전 리마인더.
-</li><li>
-학생 기록: 국내/유학생 구분, 필수 18개 항목 "Ready / Missing Information" 상태, 여권·비자·OSHC 만료 알림, TFN·여권번호 암호화 저장, CSV 내보내기.
-</li><li>
-학사: 과정/유닛, 캠퍼스/강의실, 학기·방학, 반 편성 시 세션 자동 생성, 강의실/강사 시간 충돌 검사, 시간표, 출석(80% 미만 경고).
-</li><li>
-학비: 학비 구조(버전 관리), 분납·할인·장학금, 청구서 일괄 발행, 납부 증빙 업로드 후 직원 승인, 연체 리마인더, 학생별 원장.
-<ul><li>
-카드 결제는 외부 URL 링크 옵션뿐, PG 연동 없음. 계좌이체/BPAY 는 안내 정보만 표시.
-</li></ul>
-</li><li>
-요청(티켓): 학생 요청 접수, 유료 요청은 청구서 자동 생성.
-</li><li>
-문서: 템플릿 버전·검토 주기, PDF 발급, 만료/폐기 워터마크, ZIP 다운로드.
-</li><li>
-실습: 실습처(host) 관리, 가능 인원 요청 링크, 학생 체크인/아웃, 실습 시간 집계. 사고 기록 10종, 심각도별 알림.
-</li><li>
-리포트 18종 내외 (리드, 제안서, 등록·EFTSL, 출석 위험, 비자 만료, 서류 만료, 청구·수납, 실습 시간, 사고, 요청, 강의 부하). CSV/XLSX, 예약 리포트, 알림 규칙.
-</li><li>
-감사 로그, 인앱 알림, 이메일 아웃박스, 스케줄러(중복 실행 방지).
-</li><li>
-교직원 포털 메뉴: Dashboard, Student leads, Offer letters, Students, Courses &amp; units, Campuses, Academic calendars, Timetable &amp; attendance, Student finance, Requests, Document library, Placements, Incidents, Reports, Audit log, Staff users.
-</li><li>
-학생 포털 메뉴: Dashboard, My details, Units &amp; classes, Timetable, Attendance, Account, Requests, Documents, Placement (+ 공개 페이지: Apply, 제안서 수락, 서류 업로드, 실습처 응답).
-</li></ul>
-</div></div></div></section><section class="pg" id="2-30-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-30-sms-sms-build">2-30. SMS (SMS Build)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Education · <code>sms</code></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="Next.js 포털 2개(교직원/학생), 목록·필터 위주로 얇음">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">호주 고등교육기관용 학생관리시스템 (문의, 입학, 시간표, 출석, 수납)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>기관 한 곳 (SCEI-HE)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (이메일, 정부 보고 TCSI는 stub)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>호주 고등교육 규제 보고(TCSI, CRICOS, PRISMS)를 지원하는 것처럼 보이지만 실제로는 stub 과 필드뿐이라, 허브에서 "compliance" 를 소구하면 사실과 다른 약속이 된다.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 없음</span><span class="gl-src">폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)</span></div></div></div><div class="pgnav"><a href="#2-30-understand">제품 이해</a><a href="#2-30-price">가격</a><a href="#2-30-facts">사실 확인</a><a href="#2-30-extra">추가 메모</a><a href="#2-30-site">사이트 반영</a><a href="#2-30-decide">결정 필요</a><a href="#2-30-files">읽은 파일</a></div><section class="pg" id="2-30-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b"><p class="ux-lead"><strong>SMS = Student Management System</strong> (학생 관리 시스템). 문자 메시지(SMS) 아님. 확인 근거: 모든 README 제목 "SCEI-HE Student Management System", DB 이름 <code>student_management_db</code>.</p><div class="ux-rows"><div class="ux-sub"><div class="ux-l">특정 기관 1곳을 위해 만든 맞춤형 시스템: <strong>SCEI-HE</strong>. 리드 번호 <code>SCEI-2026-00001</code>, <code>INSTITUTION_NAME</code> 기본값 <code>SCEI-HE</code>, 포털 이름 "SCEI-HE Staff Portal / Student Portal".</div><div class="ux-tiles n1"><div class="ux-t"><span>"HE" = Higher Education (고등교육). SCEI 의 풀네임은 파일 어디에도 없음.</span></div></div></div><div class="ux-sub"><div class="ux-l">대상: <strong>호주 고등교육기관 (사립 HE provider, 유학생 받는 곳)</strong>. 근거: TCSI(호주 고등교육 학생 데이터 정부 보고), EFTSL(학업 부하 단위), CRICOS 코드, CoE/VOE, OSHC(유학생 건강보험), 비자 만료, USI, TFN, BSB/BPAY, 테스트 캠퍼스 "Sydney", 과정 "Bachelor of IT". LMS README 에는 "04:00 Melbourne" 시간대.</div><div class="ux-tiles n1"><div class="ux-t"><span>RTO(직업교육기관) 나 초중고(school) 대상 흔적 없음. AVETMISS 언급 0건. 대학급 고등교육 사립기관 1곳용.</span></div></div></div><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">교육기관 경영진/운영팀.</p><p class="ux-p">사용자: 입학·마케팅 담당(admissions, BD, lead tracking), 교직원/강사(teacher), 관리자, 학생(학생 포털).</p></div></div><div class="ux-sub"><div class="ux-l">용어:</div><ul class="ux-ul"><li>Lead: 문의한 예비 학생. 유학원(Agent) 경유 또는 개인 문의. 출처: Agent, Meta Ads, Website, Enquiry Form, BDO Link 등.</li><li>Offer letter: 입학 제안서. 학생이 온라인으로 서명하고 수락.</li><li>CoE (Confirmation of Enrolment): 호주 유학생 비자용 입학 확인서. VOE 는 등록 확인서.</li><li>TCSI (Tertiary Collection of Student Information): 호주 정부에 고등교육 학생 데이터를 보고하는 시스템. PRODA 는 그 인증 수단.</li><li>EFTSL: 정규 1년 학업량 대비 수강 부하.</li><li>CRICOS: 유학생 대상 과정 등록 코드.</li><li>USI: 호주 학생 고유 번호. TFN: 세금 번호.</li><li>Placement: 외부 기관 현장실습.</li></ul></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">한 학생의 전체 생애주기를 한 기록에</div><div><p class="ux-p">리드 → 지원 → 제안서 → 등록 → 수업·출석 → 학비 → 실습 (part6 README 첫 줄).</p></div></div><div class="ux-row"><div class="ux-l">리드 CRM</div><div><div class="ux-chips"><span class="ux-c">20개 상태</span><span class="ux-c">4단계 파이프라인</span><span class="ux-c">자동 배정(옵션)</span><span class="ux-c">일괄 처리</span><span class="ux-c">대시보드(퍼널, 단계별 소요 시간, 출처 품질)</span><span class="ux-c">서류 요청 링크</span></div></div></div><div class="ux-row"><div class="ux-l">입학 제안서</div><div><p class="ux-p">초안 → 발송 → 만료/연장/철회, PDF, 학생 전자서명 수락, 만료 전 리마인더.</p></div></div><div class="ux-row"><div class="ux-l">학생 기록</div><div><div class="ux-chips"><span class="ux-c">국내/유학생 구분</span><span class="ux-c">필수 18개 항목 "Ready / Missing Information" 상태</span><span class="ux-c">여권·비자·OSHC 만료 알림</span><span class="ux-c">TFN·여권번호 암호화 저장</span><span class="ux-c">CSV 내보내기</span></div></div></div><div class="ux-row"><div class="ux-l">학사</div><div><div class="ux-chips"><span class="ux-c">과정/유닛</span><span class="ux-c">캠퍼스/강의실</span><span class="ux-c">학기·방학</span><span class="ux-c">반 편성 시 세션 자동 생성</span><span class="ux-c">강의실/강사 시간 충돌 검사</span><span class="ux-c">시간표</span><span class="ux-c">출석(80% 미만 경고)</span></div></div></div><div class="ux-sub"><div class="ux-l">학비: 학비 구조(버전 관리), 분납·할인·장학금, 청구서 일괄 발행, 납부 증빙 업로드 후 직원 승인, 연체 리마인더, 학생별 원장.</div><div class="ux-tiles n1"><div class="ux-t"><span>카드 결제는 외부 URL 링크 옵션뿐, PG 연동 없음. 계좌이체/BPAY 는 안내 정보만 표시.</span></div></div></div><div class="ux-row"><div class="ux-l">요청(티켓)</div><div><p class="ux-p">학생 요청 접수, 유료 요청은 청구서 자동 생성.</p></div></div><div class="ux-row"><div class="ux-l">문서</div><div><p class="ux-p">템플릿 버전·검토 주기, PDF 발급, 만료/폐기 워터마크, ZIP 다운로드.</p></div></div><div class="ux-row"><div class="ux-l">실습</div><div><p class="ux-p">실습처(host) 관리, 가능 인원 요청 링크, 학생 체크인/아웃, 실습 시간 집계.</p><p class="ux-p">사고 기록 10종, 심각도별 알림.</p></div></div><p class="ux-p ux-dot">리포트 18종 내외 (리드, 제안서, 등록·EFTSL, 출석 위험, 비자 만료, 서류 만료, 청구·수납, 실습 시간, 사고, 요청, 강의 부하). CSV/XLSX, 예약 리포트, 알림 규칙.</p><p class="ux-p ux-dot">감사 로그, 인앱 알림, 이메일 아웃박스, 스케줄러(중복 실행 방지).</p><div class="ux-row"><div class="ux-l">교직원 포털 메뉴</div><div><div class="ux-chips"><span class="ux-c">Dashboard</span><span class="ux-c">Student leads</span><span class="ux-c">Offer letters</span><span class="ux-c">Students</span><span class="ux-c">Courses &amp; units</span><span class="ux-c">Campuses</span><span class="ux-c">Academic calendars</span><span class="ux-c">Timetable &amp; attendance</span><span class="ux-c">Student finance</span><span class="ux-c">Requests</span><span class="ux-c">Document library</span><span class="ux-c">Placements</span><span class="ux-c">Incidents</span><span class="ux-c">Reports</span><span class="ux-c">Audit log</span><span class="ux-c">Staff users</span></div></div></div><div class="ux-row"><div class="ux-l">학생 포털 메뉴</div><div><p class="ux-p">Dashboard, My details, Units &amp; classes, Timetable, Attendance, Account, Requests, Documents, Placement (+ 공개 페이지: Apply, 제안서 수락, 서류 업로드, 실습처 응답).</p></div></div></div></div></div></div></section><section class="pg" id="2-30-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (학비 청구 데이터만)
 </li><li>
@@ -9079,89 +8737,7 @@ grep 으로만 확인: 나머지 모델/서비스 코드, 테스트 파일.
 </li><li>
 비교용으로 <code>Others/LMS Build/lms_part1.zip</code>, <code>lms_part6.zip</code> 은 <code>unzip -l</code> 과 part1 README 앞부분만 봤음 (overlap 확인용).
 </li></ul>
-</details></section></div><h3 id="2-31-solopilot-solopilot">2-31. SoloPilot (SoloPilot)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · <strong>새로 추가 필요</strong> (slug 제안 solopilot, 내부용이면 제외)</span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-none" title="웹 화면 없음(Slack 승인 카드, Remotion 영상 템플릿 코드)">화면: 볼 수 있는 화면 없음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Starter $97 · Pro $297</span></div><p class="pv-one">1인 서비스 사업자의 콘텐츠 준비, 리드 응답·예약, 견적·계약금, 성과 학습을 AI 에이전트 56개가 하고 오너는 Slack에서 승인만 하는 영업·마케팅 시스템</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>고가 서비스를 통화로 파는 1~3인 사업자(컨설턴트, 시공업체, 코치)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 41, 개수 정확, 13개는 Postgres 필요. 에이전트 실제 실행·외부 툴 연동·배포 0, 컨트롤 파일은 빈 템플릿)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>판매용인지 내부용인지 정해지지 않은 1인 1설치 시스템을 허브에 완성 SaaS처럼 올릴 위험. 코드 배관과 가드레일은 꼼꼼하지만 56개 에이전트와 외부 툴 연동은 한 번도 실제로 돌아간 적이 없고, 핵심 마케팅 기능은 실제 운영 중인 우리 Pulse와 겹치며, "AI 팀" 개념은 Crew OS와 겹쳐 같은 회사 안에서 제품 메시지가 서로 부딪힘.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 7장</span><span class="gl-src">출처: SoloPilot/Docs 문서 안 그림 + SoloPilot/Logo (웹 화면·캡처 없음, 로고는 시안 5안 중 확정 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-31/1.jpg" target="_blank"><img src="img/2-31/1.jpg" alt="오너가 딜마다 세 번만 손대는 흐름 (Concept Design Document)" loading="lazy"><span>오너가 딜마다 세 번만 손대는 흐름 (Concept Design Document)</span></a><a class="gl-i" href="img/2-31/2.jpg" target="_blank"><img src="img/2-31/2.jpg" alt="3루프 아키텍처 (System Architecture)" loading="lazy"><span>3루프 아키텍처 (System Architecture)</span></a><a class="gl-i logo" href="img/2-31/logo1.jpg" target="_blank"><img src="img/2-31/logo1.jpg" alt="로고 시안 1 · Wordmark Flight" loading="lazy"><span>로고 시안 1 · Wordmark Flight</span></a><a class="gl-i logo" href="img/2-31/logo2.jpg" target="_blank"><img src="img/2-31/logo2.jpg" alt="로고 시안 2 · Geometric Icon" loading="lazy"><span>로고 시안 2 · Geometric Icon</span></a><a class="gl-i logo" href="img/2-31/logo3.jpg" target="_blank"><img src="img/2-31/logo3.jpg" alt="로고 시안 3 · Bold Lockup" loading="lazy"><span>로고 시안 3 · Bold Lockup</span></a><a class="gl-i logo" href="img/2-31/logo4.jpg" target="_blank"><img src="img/2-31/logo4.jpg" alt="로고 시안 4 · Abstract Symbol" loading="lazy"><span>로고 시안 4 · Abstract Symbol</span></a><a class="gl-i logo" href="img/2-31/logo5.jpg" target="_blank"><img src="img/2-31/logo5.jpg" alt="로고 시안 5 · Light / Dark" loading="lazy"><span>로고 시안 5 · Light / Dark</span></a></div></div></div><div class="pgnav"><a href="#2-31-understand">제품 이해</a><a href="#2-31-price">가격</a><a href="#2-31-facts">사실 확인</a><a href="#2-31-site">사이트 반영</a><a href="#2-31-decide">결정 필요</a><a href="#2-31-files">읽은 파일</a></div><section class="pg" id="2-31-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>1인 사업자를 위한 AI 영업·마케팅 팀.</strong> 좁은 일을 하나씩 맡은 AI 에이전트 56개를 Claude Code가 조율하고, 오너는 주 3~5시간 Slack에서 승인만 함.
-</li><li>
-세 개의 루프
-<ul><li>
-Marketing loop(매일): 주제 조사(Google Trends, Semrush, SparkToro) → 브리프 → 글·이미지·숏폼 영상 제작(Higgsfield, Remotion) → 브랜드 톤·규정 검사 → Slack 승인 → Metricool 예약 게시 → ManyChat DM 응대
-</li><li>
-Sales loop(리드가 올 때마다): 전화·DM·폼 접수(CallRail, ManyChat) → 정보 보강·점수(HubSpot) → 예약 링크(Calendly) → SMS 확인·리마인더(Twilio) → 통화 전 브리프 → 통화 후 음성 메모로 견적 초안 → Slack 승인 → Stripe 계약금 링크
-</li><li>
-Learning loop(매주 일요일): 계약금이 어느 게시물에서 왔는지 추적 → Looker Studio 리포트 → 다음 주 주제 선정에 반영, 컨트롤 파일 수정 제안(승인 필요)
-</li></ul>
-</li><li>
-오너가 조종하는 방법: 평범한 텍스트 파일 3개(voice.md = 말투, offer.md = 상품·가격 범위·리드 점수 규칙, rules.md = 승인 대상·한도). 설정 대시보드 없음
-</li><li>
-오너가 손대는 곳은 거래당 3번: 콘텐츠 승인, 통화, 견적 승인
-</li><li>
-출발점: 문서가 "ReStructure AI 릴"(다른 회사의 인스타그램 릴 영상 "The One-Person Sales &amp; Marketing Team")의 3루프 패턴을 "안전하게 돌게" 옮겼다고 직접 밝힘
-</li><li>
-용어 설명
-<ul><li>
-Claude Code: Anthropic의 코딩·에이전트 도구. 여기선 서버에서 <code>claude -p</code>(헤드리스)로 실행해 에이전트를 돌림
-</li><li>
-MCP: AI가 외부 툴(HubSpot, Stripe 등)을 쓰게 하는 연결 규격
-</li><li>
-SDR: 리드에 먼저 연락해 미팅을 잡는 영업 담당
-</li><li>
-Speed to lead: 리드가 들어온 뒤 첫 응답까지 걸린 시간
-</li><li>
-A2P 10DLC: 미국에서 기업이 SMS를 보내려면 해야 하는 번호 등록
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-1차: 고가 서비스를 통화로 파는 오너 운영 사업자(1~3명), 거래 단가 약 US$1,000~20,000
-</li><li>
-페르소나: Maya(1인 B2B 컨설턴트, US$5,000~20,000), Dan(3인 리모델링 업체, US$3,000~40,000), Aisha(1~2인 온라인 코칭, US$1,000~5,000)
-</li><li>
-v1 대상 아님: 대량 이커머스, 영업 부서가 있는 팀, 모든 메시지를 사전 승인받아야 하는 규제 업종
-</li><li>
-시장: 미국 먼저 또는 말레이시아·싱가포르 포함(미정). offer.md 예시는 US, MY, SG, GB, AU, CA 외 국가에 감점
-</li><li>
-<strong>내부용인지 판매용인지 미정</strong>: Concept 문서 Open questions에 "Is SoloPilot an internal system first, or a product sold to other solo operators?"가 그대로 남아 있음. 다음 단계도 "첫 번째 사업의 컨트롤 파일 채우기"라서 한 사업자(아마 내부 또는 Zubair 본인 사업)용 시스템으로 읽힘
-</li><li>
-코드도 1인 1설치 구조(Slack 오너 1명, 컨트롤 파일 1벌). 여러 고객을 받는 멀티테넌트 SaaS 구조 아님(문서도 멀티 오퍼레이터는 v2라고 함)
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-에이전트 56개, 하나에 일 하나: Control 6, Marketing Research 6, Create 10, Distribute 8, Sales 16, Learning 10
-</li><li>
-사람 승인 게이트: 콘텐츠 묶음, 모든 견적·할인, 템플릿 밖 DM·SMS, 컨트롤 파일 수정은 Slack 승인. 환불·취소·계약 변경, 불만 응대는 자동화 안 함
-</li><li>
-5분 안 리드 응답(목표), 24시간
-</li><li>
-돈에서 배우기: 좋아요가 아니라 계약금 기준으로 주제 순위
-</li><li>
-비용 상한: 마케팅·러닝 작업은 하루 모델 비용 상한(기본 US$10)에서 멈추고 영업 응답은 계속
-</li><li>
-전체 정지: Slack <code>/solopilot pause</code>
-</li><li>
-모든 결과물이 실행 기록, 에이전트, 컨트롤 파일 버전(Git)으로 추적됨
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-Slack 승인 카드 5종: 콘텐츠 묶음(매일 08:00, 게시물 최대 6개 + 짧은 영상 1개, Approve all/Edit/Reject), 견적(통화 후 30분 안, Send/Edit/Hold), 핫 리드(점수 85 이상, Call now/Let agent book), 컨트롤 파일 수정 제안(월요일, diff + 근거, Accept/Reject), 일일 요약(18:00, Pause all/Open log). 미응답 시 2시간·6시간 후 재알림
-</li><li>
-리드 점수와 라우팅: offer.md 규칙으로 0~100점, 85 이상 핫 리드 알림, 60 이상 예약 링크, 30~59 육성, 30 미만 기록만
-</li><li>
-견적 가드: 견적 가격이 offer.md 범위 밖이거나 최대 할인율 초과면 거부, 계약금은 코드가 퍼센트로 계산(모델이 정하지 않음)
-</li><li>
-SMS 가드: 동의 필수, STOP 수신거부, 받는 사람 시간대 기준 조용한 시간(21:00~08:00), 하루 상한
-</li><li>
-클릭 추적과 첫 접점 귀속(v2): 게시물마다 짧은 링크, 클릭 → 폼·예약·통화 → 계약금까지 연결
-</li><li>
-통화 메모(v2): 통화 전 브리프 스레드에 오너가 음성 메모를 남기면 전사해서 HubSpot 딜에 저장
-</li><li>
-숏폼 영상 렌더(Remotion): 장면 JSON → 1080x1920 MP4
-</li><li>
-런칭 릴 계획: 75초, "Comment PILOT" CTA를 SoloPilot 자신이 DM으로 처리
-</li><li>
-롤아웃 Phase 1~4(8주: 기반 → 영업 → 마케팅 → 러닝)는 <strong>일정 단계</strong>이지 제품 모듈 아님
-</li></ul>
-</div></div></div></section><section class="pg" id="2-31-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-31-solopilot-solopilot">2-31. SoloPilot (SoloPilot)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 12/05</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sales and Marketing · <strong>새로 추가 필요</strong> (slug 제안 solopilot, 내부용이면 제외)</span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-none" title="웹 화면 없음(Slack 승인 카드, Remotion 영상 템플릿 코드)">화면: 볼 수 있는 화면 없음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Starter $97 · Pro $297</span></div><p class="pv-one">1인 서비스 사업자의 콘텐츠 준비, 리드 응답·예약, 견적·계약금, 성과 학습을 AI 에이전트 56개가 하고 오너는 Slack에서 승인만 하는 영업·마케팅 시스템</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>고가 서비스를 통화로 파는 1~3인 사업자(컨설턴트, 시공업체, 코치)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 41, 개수 정확, 13개는 Postgres 필요. 에이전트 실제 실행·외부 툴 연동·배포 0, 컨트롤 파일은 빈 템플릿)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>판매용인지 내부용인지 정해지지 않은 1인 1설치 시스템을 허브에 완성 SaaS처럼 올릴 위험. 코드 배관과 가드레일은 꼼꼼하지만 56개 에이전트와 외부 툴 연동은 한 번도 실제로 돌아간 적이 없고, 핵심 마케팅 기능은 실제 운영 중인 우리 Pulse와 겹치며, "AI 팀" 개념은 Crew OS와 겹쳐 같은 회사 안에서 제품 메시지가 서로 부딪힘.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 7장</span><span class="gl-src">출처: SoloPilot/Docs 문서 안 그림 + SoloPilot/Logo (웹 화면·캡처 없음, 로고는 시안 5안 중 확정 없음)</span></div><div class="gl-row"><a class="gl-i" href="img/2-31/1.jpg" target="_blank"><img src="img/2-31/1.jpg" alt="오너가 딜마다 세 번만 손대는 흐름 (Concept Design Document)" loading="lazy"><span>오너가 딜마다 세 번만 손대는 흐름 (Concept Design Document)</span></a><a class="gl-i" href="img/2-31/2.jpg" target="_blank"><img src="img/2-31/2.jpg" alt="3루프 아키텍처 (System Architecture)" loading="lazy"><span>3루프 아키텍처 (System Architecture)</span></a><a class="gl-i logo" href="img/2-31/logo1.jpg" target="_blank"><img src="img/2-31/logo1.jpg" alt="로고 시안 1 · Wordmark Flight" loading="lazy"><span>로고 시안 1 · Wordmark Flight</span></a><a class="gl-i logo" href="img/2-31/logo2.jpg" target="_blank"><img src="img/2-31/logo2.jpg" alt="로고 시안 2 · Geometric Icon" loading="lazy"><span>로고 시안 2 · Geometric Icon</span></a><a class="gl-i logo" href="img/2-31/logo3.jpg" target="_blank"><img src="img/2-31/logo3.jpg" alt="로고 시안 3 · Bold Lockup" loading="lazy"><span>로고 시안 3 · Bold Lockup</span></a><a class="gl-i logo" href="img/2-31/logo4.jpg" target="_blank"><img src="img/2-31/logo4.jpg" alt="로고 시안 4 · Abstract Symbol" loading="lazy"><span>로고 시안 4 · Abstract Symbol</span></a><a class="gl-i logo" href="img/2-31/logo5.jpg" target="_blank"><img src="img/2-31/logo5.jpg" alt="로고 시안 5 · Light / Dark" loading="lazy"><span>로고 시안 5 · Light / Dark</span></a></div></div></div><div class="pgnav"><a href="#2-31-understand">제품 이해</a><a href="#2-31-price">가격</a><a href="#2-31-facts">사실 확인</a><a href="#2-31-site">사이트 반영</a><a href="#2-31-decide">결정 필요</a><a href="#2-31-files">읽은 파일</a></div><section class="pg" id="2-31-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>1인 사업자를 위한 AI 영업·마케팅 팀.</strong> 좁은 일을 하나씩 맡은 AI 에이전트 56개를 Claude Code가 조율하고, 오너는 주 3~5시간 Slack에서 승인만 함.</p><div class="ux-rows"><div class="ux-sub"><div class="ux-l">세 개의 루프</div><div class="ux-tiles n3"><div class="ux-t"><b>Marketing loop(매일)</b><span>주제 조사(Google Trends, Semrush, SparkToro) → 브리프 → 글·이미지·숏폼 영상 제작(Higgsfield, Remotion) → 브랜드 톤·규정 검사 → Slack 승인 → Metricool 예약 게시 → ManyChat DM 응대</span></div><div class="ux-t"><b>Sales loop(리드가 올 때마다)</b><span>전화·DM·폼 접수(CallRail, ManyChat) → 정보 보강·점수(HubSpot) → 예약 링크(Calendly) → SMS 확인·리마인더(Twilio) → 통화 전 브리프 → 통화 후 음성 메모로 견적 초안 → Slack 승인 → Stripe 계약금 링크</span></div><div class="ux-t"><b>Learning loop(매주 일요일)</b><span>계약금이 어느 게시물에서 왔는지 추적 → Looker Studio 리포트 → 다음 주 주제 선정에 반영, 컨트롤 파일 수정 제안(승인 필요)</span></div></div></div><div class="ux-row"><div class="ux-l">오너가 조종하는 방법</div><div><p class="ux-p">평범한 텍스트 파일 3개(voice.md = 말투, offer.md = 상품·가격 범위·리드 점수 규칙, rules.md = 승인 대상·한도).</p><p class="ux-p">설정 대시보드 없음</p></div></div><div class="ux-row"><div class="ux-l">오너가 손대는 곳은 거래당 3번</div><div><p class="ux-p">콘텐츠 승인, 통화, 견적 승인</p></div></div><div class="ux-row"><div class="ux-l">출발점</div><div><p class="ux-p">문서가 "ReStructure AI 릴"(다른 회사의 인스타그램 릴 영상 "The One-Person Sales &amp; Marketing Team")의 3루프 패턴을 "안전하게 돌게" 옮겼다고 직접 밝힘</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>Claude Code</dt><dd>Anthropic의 코딩·에이전트 도구. 여기선 서버에서 <code>claude -p</code>(헤드리스)로 실행해 에이전트를 돌림</dd><dt>MCP</dt><dd>AI가 외부 툴(HubSpot, Stripe 등)을 쓰게 하는 연결 규격</dd><dt>SDR</dt><dd>리드에 먼저 연락해 미팅을 잡는 영업 담당</dd><dt>Speed to lead</dt><dd>리드가 들어온 뒤 첫 응답까지 걸린 시간</dd><dt>A2P 10DLC</dt><dd>미국에서 기업이 SMS를 보내려면 해야 하는 번호 등록</dd></dl></details></div></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">1차</div><div><p class="ux-p">고가 서비스를 통화로 파는 오너 운영 사업자(1~3명), 거래 단가 약 US$1,000~20,000</p></div></div><div class="ux-row"><div class="ux-l">페르소나</div><div><p class="ux-p">Maya(1인 B2B 컨설턴트, US$5,000~20,000), Dan(3인 리모델링 업체, US$3,000~40,000), Aisha(1~2인 온라인 코칭, US$1,000~5,000)</p></div></div><div class="ux-row"><div class="ux-l">v1 대상 아님</div><div><p class="ux-p">대량 이커머스, 영업 부서가 있는 팀, 모든 메시지를 사전 승인받아야 하는 규제 업종</p></div></div><div class="ux-row"><div class="ux-l">시장</div><div><p class="ux-p">미국 먼저 또는 말레이시아·싱가포르 포함(미정).</p><p class="ux-p">offer.md 예시는 US, MY, SG, GB, AU, CA 외 국가에 감점</p></div></div><div class="ux-row"><div class="ux-l"><strong>내부용인지 판매용인지 미정</strong></div><div><p class="ux-p">Concept 문서 Open questions에 "Is SoloPilot an internal system first, or a product sold to other solo operators?"가 그대로 남아 있음.</p><p class="ux-p">다음 단계도 "첫 번째 사업의 컨트롤 파일 채우기"라서 한 사업자(아마 내부 또는 Zubair 본인 사업)용 시스템으로 읽힘</p></div></div><p class="ux-p ux-dot">코드도 1인 1설치 구조(Slack 오너 1명, 컨트롤 파일 1벌). 여러 고객을 받는 멀티테넌트 SaaS 구조 아님(문서도 멀티 오퍼레이터는 v2라고 함)</p></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">에이전트 56개, 하나에 일 하나</div><div><div class="ux-chips"><span class="ux-c">Control 6</span><span class="ux-c">Marketing Research 6</span><span class="ux-c">Create 10</span><span class="ux-c">Distribute 8</span><span class="ux-c">Sales 16</span><span class="ux-c">Learning 10</span></div></div></div><div class="ux-row"><div class="ux-l">사람 승인 게이트</div><div><p class="ux-p">콘텐츠 묶음, 모든 견적·할인, 템플릿 밖 DM·SMS, 컨트롤 파일 수정은 Slack 승인.</p><p class="ux-p">환불·취소·계약 변경, 불만 응대는 자동화 안 함</p></div></div><p class="ux-p ux-dot">5분 안 리드 응답(목표), 24시간</p><div class="ux-row"><div class="ux-l">돈에서 배우기</div><div><p class="ux-p">좋아요가 아니라 계약금 기준으로 주제 순위</p></div></div><div class="ux-row"><div class="ux-l">비용 상한</div><div><p class="ux-p">마케팅·러닝 작업은 하루 모델 비용 상한(기본 US$10)에서 멈추고 영업 응답은 계속</p></div></div><div class="ux-row"><div class="ux-l">전체 정지</div><div><p class="ux-p">Slack <code>/solopilot pause</code></p></div></div><p class="ux-p ux-dot">모든 결과물이 실행 기록, 에이전트, 컨트롤 파일 버전(Git)으로 추적됨</p></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">Slack 승인 카드 5종</div><div><p class="ux-p">콘텐츠 묶음(매일 08:00, 게시물 최대 6개 + 짧은 영상 1개, Approve all/Edit/Reject), 견적(통화 후 30분 안, Send/Edit/Hold), 핫 리드(점수 85 이상, Call now/Let agent book), 컨트롤 파일 수정 제안(월요일, diff + 근거, Accept/Reject), 일일 요약(18:00, Pause all/Open log).</p><p class="ux-p">미응답 시 2시간·6시간 후 재알림</p></div></div><div class="ux-row"><div class="ux-l">리드 점수와 라우팅</div><div><div class="ux-chips"><span class="ux-c">offer.md 규칙으로 0~100점</span><span class="ux-c">85 이상 핫 리드 알림</span><span class="ux-c">60 이상 예약 링크</span><span class="ux-c">30~59 육성</span><span class="ux-c">30 미만 기록만</span></div></div></div><div class="ux-row"><div class="ux-l">견적 가드</div><div><p class="ux-p">견적 가격이 offer.md 범위 밖이거나 최대 할인율 초과면 거부, 계약금은 코드가 퍼센트로 계산(모델이 정하지 않음)</p></div></div><div class="ux-row"><div class="ux-l">SMS 가드</div><div><p class="ux-p">동의 필수, STOP 수신거부, 받는 사람 시간대 기준 조용한 시간(21:00~08:00), 하루 상한</p></div></div><div class="ux-row"><div class="ux-l">클릭 추적과 첫 접점 귀속(v2)</div><div><p class="ux-p">게시물마다 짧은 링크, 클릭 → 폼·예약·통화 → 계약금까지 연결</p></div></div><div class="ux-row"><div class="ux-l">통화 메모(v2)</div><div><p class="ux-p">통화 전 브리프 스레드에 오너가 음성 메모를 남기면 전사해서 HubSpot 딜에 저장</p></div></div><div class="ux-row"><div class="ux-l">숏폼 영상 렌더(Remotion)</div><div><p class="ux-p">장면 JSON → 1080x1920 MP4</p></div></div><div class="ux-row"><div class="ux-l">런칭 릴 계획</div><div><p class="ux-p">75초, "Comment PILOT" CTA를 SoloPilot 자신이 DM으로 처리</p></div></div><p class="ux-p ux-dot">롤아웃 Phase 1~4(8주: 기반 → 영업 → 마케팅 → 러닝)는 <strong>일정 단계</strong>이지 제품 모듈 아님</p></div></div></div></div></section><section class="pg" id="2-31-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (운영비 추정만: 월 약 US$389 / 754 / 1,669)
 </li><li>
@@ -9451,68 +9027,7 @@ v2에는 Git 저장소 포함. 커밋 1개 "SoloPilot 0.2.0: hosting, call notes
 </li><li>
 가격 검색: 문서 4개 + 코드 전체를 <code>price|pricing|$숫자|AUD|USD|US$|A$|per month|subscription|plan|tier|billing|stripe|seat|licen|fee|cost</code> 로 검색, 결과 하나씩 확인
 </li></ul>
-</details></section></div><h3 id="2-32-sportsman-sportsman">2-32. Sportsman (Sportsman)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sports · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-unk" title="README에 개발용 대시보드('Run simulated session') 언급만. 화면 코드 확인 안 됨">화면: 화면 확인 안 됨</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 All plans Talk to Our Team</span></div><p class="pv-one">지역 경기장에 설치하는 운영 시스템 (카메라, 필드 스테이션 6개, 사이드라인 휴머노이드, 의료 호출, 비디오 판정 자료)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>구장 운영자, 클럽, 리그, 주니어 아카데미</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (합성 데이터만, 로봇 연결부는 비어 있음)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>아이들 근처에서 움직이는 로봇 + 건강·판정 기능을 내세우지만 실제 로봇·구장·영상·배포는 0이고 벤더 답신도 없어, 사이트 카피가 과장되면 안전·의료·판정 신뢰 문제가 바로 생김.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Sportsman/Docs 문서 안 그림 (화면 캡처·목업 없음, 로고와 컨셉 도식만)</span></div><div class="gl-row"><a class="gl-i logo" href="img/2-32/logo.jpg" target="_blank"><img src="img/2-32/logo.jpg" alt="Stakeholder Deck에 쓰인 로고 (Logos 폴더 16안 중 확정 표시 없음)" loading="lazy"><span>Stakeholder Deck에 쓰인 로고 (Logos 폴더 16안 중 확정 표시 없음)</span></a><a class="gl-i" href="img/2-32/2.jpg" target="_blank"><img src="img/2-32/2.jpg" alt="Six-zone field map (Concept Document)" loading="lazy"><span>Six-zone field map (Concept Document)</span></a><a class="gl-i" href="img/2-32/3.jpg" target="_blank"><img src="img/2-32/3.jpg" alt="30 skill modules (Concept Document)" loading="lazy"><span>30 skill modules (Concept Document)</span></a><a class="gl-i" href="img/2-32/4.jpg" target="_blank"><img src="img/2-32/4.jpg" alt="Medical escalation workflow (Stakeholder Deck)" loading="lazy"><span>Medical escalation workflow (Stakeholder Deck)</span></a><a class="gl-i" href="img/2-32/5.jpg" target="_blank"><img src="img/2-32/5.jpg" alt="Sportsman system architecture (Concept Document)" loading="lazy"><span>Sportsman system architecture (Concept Document)</span></a></div></div></div><div class="pgnav"><a href="#2-32-understand">제품 이해</a><a href="#2-32-price">가격</a><a href="#2-32-facts">사실 확인</a><a href="#2-32-extra">추가 메모</a><a href="#2-32-site">사이트 반영</a><a href="#2-32-decide">결정 필요</a><a href="#2-32-files">읽은 파일</a></div><section class="pg" id="2-32-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc half"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-한 줄: 지역 스포츠 경기장(커뮤니티 구장)의 "필드 운영"을 돕는 시스템. 카메라·센서 스테이션·웨어러블·AI 소프트웨어 + 사이드라인 휴머노이드 로봇.
-</li><li>
-질문에 대한 답: "로봇이 직접 운동 경기를 뛰는 것"이 아님. "트레이닝 필드(장소) 자체"도 아님.
-<ul><li>
-정확히는: 구장에 설치하는 운영 플랫폼. 선수 기술 코칭 신호, 피로 감지, 의료진 호출, 교체 권고, 스코어보드 연동, 3심(비디오 판정) 증거 자료 제공.
-</li><li>
-로봇 역할은 문서마다 다름. 컨셉 문서는 "휴머노이드 팀이 필드 전체를 운영"이라고 크게 말하지만, 아키텍처·벤더 문의서는 "경기 중엔 로봇이 스테이션/사이드라인에만 있고 실제 감시는 카메라가 함", "라이브 플레이에는 절대 들어가지 않음"이라고 함. 로봇 = 사이드라인 보조(기술 시연, 음성 큐, 장비·제세동기 운반, 의료진 안내).
-</li><li>
-실질은 "센서 + 소프트웨어 플랫폼"이고 로봇은 그 위의 눈에 띄는 얼굴. 아키텍처 로드맵 Phase 1도 "로봇 없이 센싱 파일럿"부터 시작.
-</li></ul>
-</li><li>
-기원: CEO(Zubair)가 2026-11-26 음성통화로 낸 아이디어. "Sportsman이라는 휴머노이드가 필드 전체 운영, 코치 역할, 간호사 호출, 지친 선수 감지, 스코어보드·3심 연결". 노트 원문 의도: 어떤 스포츠든 그 기술을 휴머노이드 안에 넣는다.
-</li><li>
-6구역 필드 스케치: 축구장(럭비·풋볼 겸용)을 6구역 P1-P6로 나눔 (왼쪽 아래→위 P1, P2, P3 / 오른쪽 위→아래 P4, P5, P6), 양옆에 원 3개씩. 문서들은 이 원을 "스테이션 S1-S6"로 해석했지만 CEO 확인 안 됨.
-</li><li>
-구매자(buyer): 구장 운영자/소유자(아카데미, 민간 멀티스포츠 센터, 지자체 시설팀), 클럽, 리그, 학교·주니어 아카데미. 지자체·스폰서·보험사는 자금/조력자.
-</li><li>
-사용자(user): 코치, 의료진(간호사·트레이너·응급처치요원), 심판·3심, 부모, 선수, 구장 관리자. 앱 5종: coach, medical, referee/third-umpire, parent, admin.
-</li><li>
-첫 타깃 장소: 호주 멜버른 Tarneit의 Ironbark Fields (Wyndham City Council 소유, Australian Academy of Sports의 "Home Ground" 지역사회 계획과 연결). 파일럿 후보일 뿐 합의 없음.
-</li><li>
-용어
-<ul><li>
-third umpire (3심): 리플레이 영상으로 판정하는 비디오 심판 (크리켓 등).
-</li><li>
-triage L0-L4: 의료 경보 5단계 (정상 → 응급).
-</li><li>
-rPPG: 카메라로 얼굴 색 변화를 보고 맥박 추정. mmWave radar: 가슴 미세 움직임으로 호흡·심박 추정.
-</li><li>
-WWCC: Working with Children Check, 호주 아동 관련 업무 신원 조회.
-</li><li>
-edge: 구장 현장 서버. 시간이 중요한 처리는 인터넷 없이 현장에서.
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b">
-<ul><li>
-6가지 기능 (컨셉 문서 2장, 덱 5장)
-<ol><li>
-기술 관찰 + 코칭: 카메라 포즈 분석, 한 번에 한 가지 긍정 큐, 저속 시연, 선수별 진도 카드
-</li><li>
-주니어 코칭 + 아동 보호: WWCC 코치가 항상 책임자, 1:1 대화 금지, 동의 없으면 영상 얼굴 블러, 부모 앱
-</li><li>
-피로 감지: 움직임·작업량·바이탈 결합 피로 점수. 경기 중엔 가슴 스트랩(선택), 정지 시 레이더·열화상·rPPG
-</li><li>
-의료진 호출: L0-L4, 스테이션 비콘 색 변경, 제세동기 위치 안내
-</li><li>
-교체 권고: 로봇이 직접 빼지 않음. 의료진 승인 → 심판 허용 → 코치 교체
-</li><li>
-스코어보드 + 3심: 다중 센서 합의, 신뢰도 임계값, 사람이 최종 판정, 위변조 방지 감사 로그
-</li></ol>
-</li><li>
-30개 종목 "스킬 모듈" 토글: 축구, 럭비 유니온/리그, AFL, 크리켓, 넷볼, 테니스, 피클볼, 카바디, 워킹 풋볼, 휠체어 농구 등. "제안 목록"이라 명시.
-</li><li>
-6구역 = 한 필드에서 6개 훈련 그룹 동시 운영.
-</li><li>
-아키텍처 4계층: Field(로봇·스테이션·카메라·웨어러블) / Venue edge(GPU 서버) / Azure cloud(Python FastAPI, PostgreSQL, Event Hubs, IoT Hub) / Apps.
-</li><li>
-단계 구분 (두 가지가 섞여 있음, 모두 "빌드 단계"이지 제품 모듈 아님)
-<ul><li>
-아키텍처 문서 로드맵 (Phase 0-4)
+</details></section></div><h3 id="2-32-sportsman-sportsman">2-32. Sportsman (Sportsman)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Sports · <strong>새로 추가 필요</strong></span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-unk" title="README에 개발용 대시보드('Run simulated session') 언급만. 화면 코드 확인 안 됨">화면: 화면 확인 안 됨</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 All plans Talk to Our Team</span></div><p class="pv-one">지역 경기장에 설치하는 운영 시스템 (카메라, 필드 스테이션 6개, 사이드라인 휴머노이드, 의료 호출, 비디오 판정 자료)</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>구장 운영자, 클럽, 리그, 주니어 아카데미</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (합성 데이터만, 로봇 연결부는 비어 있음)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>아이들 근처에서 움직이는 로봇 + 건강·판정 기능을 내세우지만 실제 로봇·구장·영상·배포는 0이고 벤더 답신도 없어, 사이트 카피가 과장되면 안전·의료·판정 신뢰 문제가 바로 생김.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 5장</span><span class="gl-src">출처: Sportsman/Docs 문서 안 그림 (화면 캡처·목업 없음, 로고와 컨셉 도식만)</span></div><div class="gl-row"><a class="gl-i logo" href="img/2-32/logo.jpg" target="_blank"><img src="img/2-32/logo.jpg" alt="Stakeholder Deck에 쓰인 로고 (Logos 폴더 16안 중 확정 표시 없음)" loading="lazy"><span>Stakeholder Deck에 쓰인 로고 (Logos 폴더 16안 중 확정 표시 없음)</span></a><a class="gl-i" href="img/2-32/2.jpg" target="_blank"><img src="img/2-32/2.jpg" alt="Six-zone field map (Concept Document)" loading="lazy"><span>Six-zone field map (Concept Document)</span></a><a class="gl-i" href="img/2-32/3.jpg" target="_blank"><img src="img/2-32/3.jpg" alt="30 skill modules (Concept Document)" loading="lazy"><span>30 skill modules (Concept Document)</span></a><a class="gl-i" href="img/2-32/4.jpg" target="_blank"><img src="img/2-32/4.jpg" alt="Medical escalation workflow (Stakeholder Deck)" loading="lazy"><span>Medical escalation workflow (Stakeholder Deck)</span></a><a class="gl-i" href="img/2-32/5.jpg" target="_blank"><img src="img/2-32/5.jpg" alt="Sportsman system architecture (Concept Document)" loading="lazy"><span>Sportsman system architecture (Concept Document)</span></a></div></div></div><div class="pgnav"><a href="#2-32-understand">제품 이해</a><a href="#2-32-price">가격</a><a href="#2-32-facts">사실 확인</a><a href="#2-32-extra">추가 메모</a><a href="#2-32-site">사이트 반영</a><a href="#2-32-decide">결정 필요</a><a href="#2-32-files">읽은 파일</a></div><section class="pg" id="2-32-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">한 줄</div><div><p class="ux-p">지역 스포츠 경기장(커뮤니티 구장)의 "필드 운영"을 돕는 시스템.</p><p class="ux-p">카메라·센서 스테이션·웨어러블·AI 소프트웨어 + 사이드라인 휴머노이드 로봇.</p></div></div><div class="ux-sub"><div class="ux-l">질문에 대한 답: "로봇이 직접 운동 경기를 뛰는 것"이 아님. "트레이닝 필드(장소) 자체"도 아님.</div><div class="ux-tiles n3"><div class="ux-t"><b>정확히는</b><span>구장에 설치하는 운영 플랫폼. 선수 기술 코칭 신호, 피로 감지, 의료진 호출, 교체 권고, 스코어보드 연동, 3심(비디오 판정) 증거 자료 제공.</span></div><div class="ux-t"><span>로봇 역할은 문서마다 다름. 컨셉 문서는 "휴머노이드 팀이 필드 전체를 운영"이라고 크게 말하지만, 아키텍처·벤더 문의서는 "경기 중엔 로봇이 스테이션/사이드라인에만 있고 실제 감시는 카메라가 함", "라이브 플레이에는 절대 들어가지 않음"이라고 함. 로봇 = 사이드라인 보조(기술 시연, 음성 큐, 장비·제세동기 운반, 의료진 안내).</span></div><div class="ux-t"><span>실질은 "센서 + 소프트웨어 플랫폼"이고 로봇은 그 위의 눈에 띄는 얼굴. 아키텍처 로드맵 Phase 1도 "로봇 없이 센싱 파일럿"부터 시작.</span></div></div></div><div class="ux-row"><div class="ux-l">기원</div><div><p class="ux-p">CEO(Zubair)가 2026-11-26 음성통화로 낸 아이디어.</p><p class="ux-p">"Sportsman이라는 휴머노이드가 필드 전체 운영, 코치 역할, 간호사 호출, 지친 선수 감지, 스코어보드·3심 연결".</p><p class="ux-p">노트 원문 의도: 어떤 스포츠든 그 기술을 휴머노이드 안에 넣는다.</p></div></div><div class="ux-row"><div class="ux-l">6구역 필드 스케치</div><div><p class="ux-p">축구장(럭비·풋볼 겸용)을 6구역 P1-P6로 나눔 (왼쪽 아래→위 P1, P2, P3 / 오른쪽 위→아래 P4, P5, P6), 양옆에 원 3개씩.</p><p class="ux-p">문서들은 이 원을 "스테이션 S1-S6"로 해석했지만 CEO 확인 안 됨.</p></div></div><div class="ux-row"><div class="ux-l">구매자(buyer)</div><div><p class="ux-p">구장 운영자/소유자(아카데미, 민간 멀티스포츠 센터, 지자체 시설팀), 클럽, 리그, 학교·주니어 아카데미.</p><p class="ux-p">지자체·스폰서·보험사는 자금/조력자.</p></div></div><div class="ux-row"><div class="ux-l">사용자(user)</div><div><div class="ux-chips"><span class="ux-c">코치</span><span class="ux-c">의료진(간호사·트레이너·응급처치요원)</span><span class="ux-c">심판·3심</span><span class="ux-c">부모</span><span class="ux-c">선수</span><span class="ux-c">구장 관리자</span></div><div class="ux-chips"><span class="ux-c">앱 5종: coach</span><span class="ux-c">medical</span><span class="ux-c">referee/third-umpire</span><span class="ux-c">parent</span><span class="ux-c">admin</span></div></div></div><div class="ux-row"><div class="ux-l">첫 타깃 장소</div><div><p class="ux-p">호주 멜버른 Tarneit의 Ironbark Fields (Wyndham City Council 소유, Australian Academy of Sports의 "Home Ground" 지역사회 계획과 연결).</p><p class="ux-p">파일럿 후보일 뿐 합의 없음.</p></div></div><div class="ux-sub"><div class="ux-l">용어</div><div class="ux-tiles n3"><div class="ux-t"><b>third umpire (3심)</b><span>리플레이 영상으로 판정하는 비디오 심판 (크리켓 등).</span></div><div class="ux-t"><b>triage L0-L4</b><span>의료 경보 5단계 (정상 → 응급).</span></div><div class="ux-t"><b>rPPG</b><span>카메라로 얼굴 색 변화를 보고 맥박 추정. mmWave radar: 가슴 미세 움직임으로 호흡·심박 추정.</span></div><div class="ux-t"><b>WWCC</b><span>Working with Children Check, 호주 아동 관련 업무 신원 조회.</span></div><div class="ux-t"><b>edge</b><span>구장 현장 서버. 시간이 중요한 처리는 인터넷 없이 현장에서.</span></div></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b"><div class="ux-sub"><div class="ux-l">6가지 기능 (컨셉 문서 2장, 덱 5장)</div><div class="ux-tiles n3"><div class="ux-t"><b>기술 관찰 + 코칭</b><span>카메라 포즈 분석, 한 번에 한 가지 긍정 큐, 저속 시연, 선수별 진도 카드</span></div><div class="ux-t"><b>주니어 코칭 + 아동 보호</b><span>WWCC 코치가 항상 책임자, 1:1 대화 금지, 동의 없으면 영상 얼굴 블러, 부모 앱</span></div><div class="ux-t"><b>피로 감지</b><span>움직임·작업량·바이탈 결합 피로 점수. 경기 중엔 가슴 스트랩(선택), 정지 시 레이더·열화상·rPPG</span></div><div class="ux-t"><b>의료진 호출</b><span>L0-L4, 스테이션 비콘 색 변경, 제세동기 위치 안내</span></div><div class="ux-t"><b>교체 권고</b><span>로봇이 직접 빼지 않음. 의료진 승인 → 심판 허용 → 코치 교체</span></div><div class="ux-t"><b>스코어보드 + 3심</b><span>다중 센서 합의, 신뢰도 임계값, 사람이 최종 판정, 위변조 방지 감사 로그</span></div></div></div><div class="ux-row"><div class="ux-l">30개 종목 "스킬 모듈" 토글</div><div><div class="ux-chips"><span class="ux-c">축구</span><span class="ux-c">럭비 유니온/리그</span><span class="ux-c">AFL</span><span class="ux-c">크리켓</span><span class="ux-c">넷볼</span><span class="ux-c">테니스</span><span class="ux-c">피클볼</span><span class="ux-c">카바디</span><span class="ux-c">워킹 풋볼</span><span class="ux-c">휠체어 농구 등</span></div><p class="ux-p">"제안 목록"이라 명시.</p></div></div><p class="ux-p ux-dot">6구역 = 한 필드에서 6개 훈련 그룹 동시 운영.</p><div class="ux-row"><div class="ux-l">아키텍처 4계층</div><div><p class="ux-p">Field(로봇·스테이션·카메라·웨어러블) / Venue edge(GPU 서버) / Azure cloud(Python FastAPI, PostgreSQL, Event Hubs, IoT Hub) / Apps.</p></div></div><div class="ux-sub"><div class="ux-l">단계 구분 (두 가지가 섞여 있음, 모두 "빌드 단계"이지 제품 모듈 아님)</div><ul class="ux-ul"><li>아키텍처 문서 로드맵 (Phase 0-4)
 <ul><li>
 0 설계·파트너 확정
 </li><li>
@@ -9523,9 +9038,7 @@ edge: 구장 현장 서버. 시간이 중요한 처리는 인터넷 없이 현�
 3 판정·스코어보드
 </li><li>
 4 확장: 30종목, 멀티 구장, 리그 대시보드
-</li></ul>
-</li><li>
-코드 zip (모두 2026-11-25~26 이틀 사이 생성)
+</li></ul></li><li>코드 zip (모두 2026-11-25~26 이틀 사이 생성)
 <ul><li>
 phase-1: 플랫폼 코어 + 센싱 파일럿 (shadow 모드 트리아지)
 </li><li>
@@ -9552,10 +9065,7 @@ phase-5 (= 릴리스 2.0): 실제 인식(perception) 코드, 아키텍처에 없
 2.1: 휴머노이드 어댑터 (Unitree, Booster, Digit 백엔드)
 </li><li>
 2.2: 로봇 브리지 별도 프로세스 + 커미셔닝(정지거리 측정 기록)
-</li></ul>
-</li></ul>
-</li></ul>
-</div></div></div></section><section class="pg" id="2-32-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</li></ul></li></ul></div></div></div></div></section><section class="pg" id="2-32-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음 (지불 방식 아이디어만)
 </li><li>
@@ -9890,65 +9400,7 @@ Logos/ (목록만, 16개): Logo-1-Shield, 2-Runner, 3-Badge, 4-Monogram, 5-Coach
 </li><li>
 컨셉 노트가 언급한 "Home Ground (AAS) / Ironbark Fields" 원본 PDF와 17장 클럽 플랜은 이 폴더에 없음 (노트는 "같은 폴더에 있다"고 적었지만 없음)
 </li></ul>
-</details></section></div><h3 id="2-33-watchdog-watchdog">2-33. Watchdog (watchdog)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Security · <code>security-watchdog</code> (산업, 문구 둘 다 틀림)</span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="바닐라 JS 대시보드(frontend/index.html)">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">회사 안 AI 에이전트의 위험한 행동을 멈추고 사람이 승인·정지하게 하는 감독 플랫폼</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>IT·보안 책임자, 재무·HR 책임자, IT 관리 업체(MSP)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 개수 문서와 정확히 일치, 가장 정직한 폴더)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브가 "카메라형 보안 감시"로 소개하고 있어 제품 정체(AI 에이전트 감독)와 정반대로 읽히며, 실제 연동·배포는 아직 한 번도 검증되지 않음.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 1장</span><span class="gl-src">출처: watchdog/frontend/logo.svg (화면 캡처 없음, 로고만)</span></div><div class="gl-row"><a class="gl-i logo" href="img/2-33/logo.svg" target="_blank"><img src="img/2-33/logo.svg" alt="Watchdog 로고" loading="lazy"><span>Watchdog 로고</span></a></div></div></div><div class="pgnav"><a href="#2-33-understand">제품 이해</a><a href="#2-33-price">가격</a><a href="#2-33-facts">사실 확인</a><a href="#2-33-site">사이트 반영</a><a href="#2-33-decide">결정 필요</a><a href="#2-33-files">읽은 파일</a></div><section class="pg" id="2-33-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc half"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-카메라 보안 제품 아님. <strong>AI 에이전트 감시·통제(oversight) 플랫폼</strong>이 맞음. README 제목: "Watchdog: AI Agent Oversight Platform".
-</li><li>
-회사 안에서 돌아가는 AI 에이전트(인보이스 봇, HR 어시스턴트 등)가 위험한 행동(공급업체 계좌 변경, 급여 수정, 대량 내보내기, 개인정보 외부 전송)을 하면 멈추고(pause), 사람에게 알리고(SMS, 푸시, 이메일, Teams/Slack, 전화), 사람이 승인/재개/종료(kill)를 결정하게 함. 매일 07:00 시드니 시간 일일 리포트.
-</li><li>
-구조: <strong>Super Watchdog</strong>(중앙 허브) 1개 + <strong>mini Watchdog</strong> 여러 개(소프트웨어/기기마다 하나).
-</li><li>
-용어 설명
-<ul><li>
-MCP(Model Context Protocol): AI 에이전트가 외부 도구(Xero 등)를 호출하는 표준. 여기서는 MCP 프록시가 도구 호출을 중간에서 허용/보류/차단.
-</li><li>
-AI gateway(LiteLLM): 모든 모델 호출이 지나가는 관문. 에이전트별 키를 막으면 즉시 정지.
-</li><li>
-Shadow mode: 차단 없이 기록만 하며 "정상" 기준선을 학습. Enforce mode: 실제로 막음.
-</li><li>
-Kill switch: 에이전트 권한 전부 회수, 재개 불가.
-</li><li>
-Fail-safe: mini가 300초 이상 조용하면 고위험 에이전트 자동 정지. 허브 장애 시 fail closed(막는 쪽).
-</li></ul>
-</li><li>
-첫 고객/파일럿: README "for SCEI / SCEI-HE and Formee Holdings". judge 프롬프트에 "an Australian education and finance group". 즉 우선 사내/관계사 파일럿(재무 Xero + HR).
-</li><li>
-구매자: IT 매니저, CISO, 재무·HR 책임자, MSP(IT 관리 업체). 사용자: 승인자(Approver), 관리자(Admin), 조회자(Viewer).
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b">
-<ul><li>
-에이전트 등록 + 체크리스트(allowed / needs_approval / never / limits): config/checklists 재무·HR 초안 2개
-</li><li>
-탐지 파이프라인: 정책 규칙(OPA Rego + 동일한 Python 엔진), 개인정보/시크릿/프롬프트 인젝션 정규식, 기준선(baseline), 선택형 AI judge(Llama Guard 등, P3 보류만 추가 가능)
-</li><li>
-심각도 P1~P4 + 에스컬레이션(P1 10분 후 다음 사람, 이후 Director 등)
-</li><li>
-Pause 레버: LiteLLM 키 차단, MCP 보류, Entra 서비스 주체 비활성화, Xero 연결 해제(되돌릴 수 없음, P1/Kill 전용), HR 벤더 API, Wazuh 엔드포인트(SIGSTOP/격리)
-</li><li>
-알림 채널: Twilio SMS/음성, Firebase 푸시, Graph 메일, Teams Workflows, Slack, PagerDuty (미설정 시 콘솔 outbox)
-</li><li>
-감사 로그: 해시 체인, <code>/audit/verify</code>, Postgres 트리거로 UPDATE/DELETE 차단, CSV 내보내기
-</li><li>
-개인정보 마스킹: 호주형 패턴(TFN, Medicare, ABN, BSB, 전화) + 선택적 Presidio
-</li><li>
-대시보드 메뉴(frontend/index.html): Control, Approvals, Agents, Watchdogs, Set up, Alert people, Severity rules, Daily reports, Audit log, 상단 "Pause all agents"
-</li><li>
-설정 마법사: 업종 템플릿 선택 → 쓰는 소프트웨어/기기 체크 → mini 생성 → 알림 받을 사람 → 스타터 규칙(모두 Shadow로 시작)
-</li><li>
-Phase 0~4는 <strong>빌드/도입 단계</strong>(제품 모듈 아님). docs/roadmap.md
-<ul><li>
-Phase 0 기술 계획(주 0-2, 2026-11-29까지): 결정 문서, 위협 모델, 체크리스트 초안
-</li><li>
-Phase 1 코어 빌드(주 3-6): 허브, 게이트웨이 가드, 감사 로그, 대시보드 MVP, 알림, 리포트. 종료 조건: 가짜 rogue agent를 60초 안에 정지+알림
-</li><li>
-Phase 2 파일럿 재무+HR(주 7-10): Xero/HR mini, shadow 2주, 훈련 2회
-</li><li>
-Phase 3 확장(주 11-16): M365 발견, Entra 레버, CRM/Slack/Teams 전용 커넥터(미구현)
-</li><li>
-Phase 4 기기와 확장(17주~): Wazuh/osquery/Falco, 네이티브 앱(미구현), 레드팀
-</li></ul>
-</li></ul>
-</div></div></div></section><section class="pg" id="2-33-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</details></section></div><h3 id="2-33-watchdog-watchdog">2-33. Watchdog (watchdog)<span class="h3d" title="추가: 이 문서에 처음 넣은 날. 업데이트: 본문에 날짜를 적어 고친 내용 중 가장 최근(12/09 가격표 추가는 전 제품 공통이라 제외)">추가 11/28</span></h3><div class="psec"><div class="pv"><div class="pv-chips"><span class="ch">Security · <code>security-watchdog</code> (산업, 문구 둘 다 틀림)</span><span class="ch st st-part">코드 일부 동작</span><span class="ch sc sc-code" title="바닐라 JS 대시보드(frontend/index.html)">화면: 화면 코드 있음</span><span class="ch">폴더 가격 없음</span><span class="ch">사이트 Basic $29 · Standard $79 · Premium $199</span></div><p class="pv-one">회사 안 AI 에이전트의 위험한 행동을 멈추고 사람이 승인·정지하게 하는 감독 플랫폼</p><div class="pv-grid"><div class="kf"><div class="kf-l">대상</div><div>IT·보안 책임자, 재무·HR 책임자, IT 관리 업체(MSP)</div></div><div class="kf"><div class="kf-l">실제 상태</div><div>코드 일부 동작 (테스트 개수 문서와 정확히 일치, 가장 정직한 폴더)</div></div><div class="kf kf-risk"><div class="kf-l">가장 큰 리스크</div><div>허브가 "카메라형 보안 감시"로 소개하고 있어 제품 정체(AI 에이전트 감독)와 정반대로 읽히며, 실제 연동·배포는 아직 한 번도 검증되지 않음.</div></div></div><div class="gl"><div class="gl-h"><span class="kf-l">화면 자료 1장</span><span class="gl-src">출처: watchdog/frontend/logo.svg (화면 캡처 없음, 로고만)</span></div><div class="gl-row"><a class="gl-i logo" href="img/2-33/logo.svg" target="_blank"><img src="img/2-33/logo.svg" alt="Watchdog 로고" loading="lazy"><span>Watchdog 로고</span></a></div></div></div><div class="pgnav"><a href="#2-33-understand">제품 이해</a><a href="#2-33-price">가격</a><a href="#2-33-facts">사실 확인</a><a href="#2-33-site">사이트 반영</a><a href="#2-33-decide">결정 필요</a><a href="#2-33-files">읽은 파일</a></div><section class="pg" id="2-33-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지 / 누구를 위한 것인지</div><div class="pc-b"><p class="ux-lead">카메라 보안 제품 아님. <strong>AI 에이전트 감시·통제(oversight) 플랫폼</strong>이 맞음. README 제목: "Watchdog: AI Agent Oversight Platform".</p><div class="ux-rows"><p class="ux-p ux-dot">회사 안에서 돌아가는 AI 에이전트(인보이스 봇, HR 어시스턴트 등)가 위험한 행동(공급업체 계좌 변경, 급여 수정, 대량 내보내기, 개인정보 외부 전송)을 하면 멈추고(pause), 사람에게 알리고(SMS, 푸시, 이메일, Teams/Slack, 전화), 사람이 승인/재개/종료(kill)를 결정하게 함. 매일 07:00 시드니 시간 일일 리포트.</p><div class="ux-row"><div class="ux-l">구조</div><div><p class="ux-p"><strong>Super Watchdog</strong>(중앙 허브) 1개 + <strong>mini Watchdog</strong> 여러 개(소프트웨어/기기마다 하나).</p></div></div><details class="ux-gl"><summary>용어 설명</summary><dl><dt>MCP(Model Context Protocol)</dt><dd>AI 에이전트가 외부 도구(Xero 등)를 호출하는 표준. 여기서는 MCP 프록시가 도구 호출을 중간에서 허용/보류/차단.</dd><dt>AI gateway(LiteLLM)</dt><dd>모든 모델 호출이 지나가는 관문. 에이전트별 키를 막으면 즉시 정지.</dd><dt>Shadow mode</dt><dd>차단 없이 기록만 하며 "정상" 기준선을 학습. Enforce mode: 실제로 막음.</dd><dt>Kill switch</dt><dd>에이전트 권한 전부 회수, 재개 불가.</dd><dt>Fail-safe</dt><dd>mini가 300초 이상 조용하면 고위험 에이전트 자동 정지. 허브 장애 시 fail closed(막는 쪽).</dd></dl></details><div class="ux-row"><div class="ux-l">첫 고객/파일럿</div><div><p class="ux-p">README "for SCEI / SCEI-HE and Formee Holdings".</p><p class="ux-p">judge 프롬프트에 "an Australian education and finance group".</p><p class="ux-p">즉 우선 사내/관계사 파일럿(재무 Xero + HR).</p></div></div><div class="ux-row"><div class="ux-l">구매자</div><div><p class="ux-p">IT 매니저, CISO, 재무·HR 책임자, MSP(IT 관리 업체).</p><p class="ux-p">사용자: 승인자(Approver), 관리자(Admin), 조회자(Viewer).</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">핵심 특징 / 주요 기능</div><div class="pc-b"><div class="ux-rows"><p class="ux-p ux-dot">에이전트 등록 + 체크리스트(allowed / needs_approval / never / limits): config/checklists 재무·HR 초안 2개</p><div class="ux-row"><div class="ux-l">탐지 파이프라인</div><div><p class="ux-p">정책 규칙(OPA Rego + 동일한 Python 엔진), 개인정보/시크릿/프롬프트 인젝션 정규식, 기준선(baseline), 선택형 AI judge(Llama Guard 등, P3 보류만 추가 가능)</p></div></div><p class="ux-p ux-dot">심각도 P1~P4 + 에스컬레이션(P1 10분 후 다음 사람, 이후 Director 등)</p><div class="ux-row"><div class="ux-l">Pause 레버</div><div><div class="ux-chips"><span class="ux-c">LiteLLM 키 차단</span><span class="ux-c">MCP 보류</span><span class="ux-c">Entra 서비스 주체 비활성화</span><span class="ux-c">Xero 연결 해제(되돌릴 수 없음, P1/Kill 전용)</span><span class="ux-c">HR 벤더 API</span><span class="ux-c">Wazuh 엔드포인트(SIGSTOP/격리)</span></div></div></div><div class="ux-row"><div class="ux-l">알림 채널</div><div><div class="ux-chips"><span class="ux-c">Twilio SMS/음성</span><span class="ux-c">Firebase 푸시</span><span class="ux-c">Graph 메일</span><span class="ux-c">Teams Workflows</span><span class="ux-c">Slack</span><span class="ux-c">PagerDuty (미설정 시 콘솔 outbox)</span></div></div></div><div class="ux-row"><div class="ux-l">감사 로그</div><div><p class="ux-p">해시 체인, <code>/audit/verify</code>, Postgres 트리거로 UPDATE/DELETE 차단, CSV 내보내기</p></div></div><div class="ux-row"><div class="ux-l">개인정보 마스킹</div><div><p class="ux-p">호주형 패턴(TFN, Medicare, ABN, BSB, 전화) + 선택적 Presidio</p></div></div><div class="ux-row"><div class="ux-l">대시보드 메뉴(frontend/index.html)</div><div><div class="ux-chips"><span class="ux-c">Control</span><span class="ux-c">Approvals</span><span class="ux-c">Agents</span><span class="ux-c">Watchdogs</span><span class="ux-c">Set up</span><span class="ux-c">Alert people</span><span class="ux-c">Severity rules</span><span class="ux-c">Daily reports</span><span class="ux-c">Audit log</span><span class="ux-c">상단 "Pause all agents"</span></div></div></div><div class="ux-row"><div class="ux-l">설정 마법사</div><div><p class="ux-p">업종 템플릿 선택 → 쓰는 소프트웨어/기기 체크 → mini 생성 → 알림 받을 사람 → 스타터 규칙(모두 Shadow로 시작)</p></div></div><div class="ux-sub"><div class="ux-l">Phase 0~4는 <strong>빌드/도입 단계</strong>(제품 모듈 아님). docs/roadmap.md</div><div class="ux-tiles n3"><div class="ux-t"><b>Phase 0 기술 계획(주 0-2, 2026-11-29까지)</b><span>결정 문서, 위협 모델, 체크리스트 초안</span></div><div class="ux-t"><b>Phase 1 코어 빌드(주 3-6)</b><span>허브, 게이트웨이 가드, 감사 로그, 대시보드 MVP, 알림, 리포트. 종료 조건: 가짜 rogue agent를 60초 안에 정지+알림</span></div><div class="ux-t"><b>Phase 2 파일럿 재무+HR(주 7-10)</b><span>Xero/HR mini, shadow 2주, 훈련 2회</span></div><div class="ux-t"><b>Phase 3 확장(주 11-16)</b><span>M365 발견, Entra 레버, CRM/Slack/Teams 전용 커넥터(미구현)</span></div><div class="ux-t"><b>Phase 4 기기와 확장(17주~)</b><span>Wazuh/osquery/Falco, 네이티브 앱(미구현), 레드팀</span></div></div></div></div></div></div></div></section><section class="pg" id="2-33-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 없음
 </li><li>
@@ -10166,60 +9618,7 @@ Docker/Azure 배포 및 실 Twilio/Graph 연동 테스트 진행 여부.
 </li><li>
 헬스장·PT·스튜디오·웰니스는 이 에디션이 맡고, Kinetic은 레크리에이션 중심으로 소개
 </li></ul>
-</div></div><section class="pg" id="2-34-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc"><div class="pc-t">무엇인지</div><div class="pc-b">
-<ul><li>
-<strong>헬스장, 퍼스널 트레이너, 그룹 수업 스튜디오, 웰니스 사업자용 AI-first 멀티테넌트 CRM.</strong> Concept v2 한 줄: "An AI-first, multi-tenant CRM for gyms, personal trainers, class studios and wellness businesses, where every feature and every one of 13 AI agents is a switch the business controls"
-</li><li>
-README 제목은 <strong>"Recreational CRM · Well-being &amp; Fitness module"</strong>, Concept 표지는 "Part of Unified, multi-tenant Recreational CRM". 즉 2-18 Kinetic과 같은 "레크리에이션 CRM" 묶음의 <strong>웰빙·피트니스 모듈을 별도 코드로 만든 것</strong>
-</li><li>
-<strong>"Harbour Fitness"는 제품 이름이 아니라 가상의 데모 고객 이름</strong>(Concept v2: "a fictional tenant, 'Harbour Fitness'", <code>python -m app.demo</code>가 회원 84명짜리 "Harbour Fitness"를 만듦). 제품 자체 이름은 없음(문서·코드 모두 "Well-being &amp; Fitness module", 데모 주소 <code>harbour.ourcrm.app</code>)
-</li><li>
-기능 74개 스위치(일반 기능 56개 + AI 기능 18개)와 AI 에이전트 13개를 고객사·지점 단위로 켜고 끔
-</li><li>
-용어 설명
-<ul><li>
-테넌트: 이 시스템을 쓰는 사업자 하나. 지점(location)을 여러 개 둘 수 있음
-</li><li>
-자율 수준 L0~L3: L4는 "평가 근거가 생길 때까지 거부"(ASSUMPTIONS)
-</li><li>
-키오스크: 회원이 직접 체크인하는 매장 화면. 회원 앱은 설치형 웹 앱(PWA)
-</li></ul>
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b">
-<ul><li>
-1인 PT, 소형 스튜디오, 단일 헬스장, 다지점 헬스장, 프랜차이즈 본사(요금제 대상 구분)
-</li><li>
-사용자: 대표, 매니저, 코치, 프런트, 회원(회원 앱, 키오스크), 플랫폼 관리자
-</li><li>
-시장: <strong>호주·뉴질랜드와 말레이시아·동남아 출시</strong>, EU·UK 고객도 지원(Concept v2). 리전 Australia East(주), Southeast Asia(싱가포르). 데모 지점 "Harbour Fitness Barangaroo"(시드니)
-</li><li>
-실제 고객 없음
-</li></ul>
-</div></div><div class="pc half"><div class="pc-t">핵심 특징</div><div class="pc-b">
-<ul><li>
-처음부터 멀티테넌트: ORM 필터 + PostgreSQL 강제 RLS(소유자 아닌 역할로 테스트), 고객사별 사용자·역할·브랜딩(로고, 색 토큰, 고객 도메인, 앱 아이콘)·설정
-</li><li>
-브랜드 색은 흰 버튼 글자가 WCAG AA(4.5:1)를 만족할 때까지 자동으로 어둡게
-</li><li>
-AI 안전장치: 채널·목적별 동의, 모든 에이전트 합산 주간 연락 상한, 조용한 시간(그 밖에는 승인 대기열), 금지 표현 목록, <strong>의료 조언 감지</strong>, 건강 메모는 권한자만 보고 에이전트에는 "표시(flag)"만 전달
-</li><li>
-승인은 저장된 행동을 그대로 실행(모델을 다시 부르지 않음), 문구만 수정 가능
-</li><li>
-AI 없이도 동작: Azure OpenAI가 없거나 월 AI 예산을 다 쓰면 결정론적 오프라인 대체
-</li></ul>
-</div></div><div class="pc"><div class="pc-t">주요 기능</div><div class="pc-b">
-<ul><li>
-운영: 회원, 멤버십·체험, 수업 일정·예약(정원, 대기, 지각 취소 수수료), 체크인(키오스크), 결제·정기 청구(Stripe), 판매 시점(POS), 코칭, 리드, 받은편지함, 캠페인, 보고서
-</li><li>
-에이전트 13개: 표준 5개(Lead Generation, Email, WhatsApp, Negotiation, Voice) + Churn Prediction, Member Retention, Class Recommendation, Automated Marketing, Intake 등(README 목록)
-</li><li>
-작업: 야간 작업, 리드 후속, 주간 일정, 주간 마케팅, 주간 계획, 일일 브리핑, 개인정보 삭제
-</li><li>
-화면: 직원 웹 앱, 회원 PWA(<code>/m</code>), 키오스크(<code>/kiosk</code>), 플랫폼 콘솔(<code>/platform</code>)
-</li><li>
-v5.1: 고객사별 연동 설정(자기 키 사용 또는 관리형 발송)
-</li></ul>
-</div></div></div></section><section class="pg" id="2-34-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
+</div></div><section class="pg" id="2-34-understand"><div class="pg-t">제품 이해</div><div class="pg-grid"><div class="pc ux"><div class="pc-t">무엇인지</div><div class="pc-b"><p class="ux-lead"><strong>헬스장, 퍼스널 트레이너, 그룹 수업 스튜디오, 웰니스 사업자용 AI-first 멀티테넌트 CRM.</strong> Concept v2 한 줄: "An AI-first, multi-tenant CRM for gyms, personal trainers, class studios and wellness businesses, where every feature and every one of 13 AI agents is a switch the business controls"</p><p class="ux-p ux-dot">README 제목은 <strong>"Recreational CRM · Well-being &amp; Fitness module"</strong>, Concept 표지는 "Part of Unified, multi-tenant Recreational CRM". 즉 2-18 Kinetic과 같은 "레크리에이션 CRM" 묶음의 <strong>웰빙·피트니스 모듈을 별도 코드로 만든 것</strong></p><p class="ux-p ux-dot"><strong>"Harbour Fitness"는 제품 이름이 아니라 가상의 데모 고객 이름</strong>(Concept v2: "a fictional tenant, 'Harbour Fitness'", <code>python -m app.demo</code>가 회원 84명짜리 "Harbour Fitness"를 만듦). 제품 자체 이름은 없음(문서·코드 모두 "Well-being &amp; Fitness module", 데모 주소 <code>harbour.ourcrm.app</code>)</p><p class="ux-p ux-dot">기능 74개 스위치(일반 기능 56개 + AI 기능 18개)와 AI 에이전트 13개를 고객사·지점 단위로 켜고 끔</p><details class="ux-gl"><summary>용어 설명</summary><dl><dt>테넌트</dt><dd>이 시스템을 쓰는 사업자 하나. 지점(location)을 여러 개 둘 수 있음</dd><dt>자율 수준 L0~L3</dt><dd>L4는 "평가 근거가 생길 때까지 거부"(ASSUMPTIONS)</dd><dt>키오스크</dt><dd>회원이 직접 체크인하는 매장 화면. 회원 앱은 설치형 웹 앱(PWA)</dd></dl></details></div></div><div class="pc ux"><div class="pc-t">누구를 위한 것인지</div><div class="pc-b"><p class="ux-p ux-dot">1인 PT, 소형 스튜디오, 단일 헬스장, 다지점 헬스장, 프랜차이즈 본사(요금제 대상 구분)</p><div class="ux-row"><div class="ux-l">사용자</div><div><div class="ux-chips"><span class="ux-c">대표</span><span class="ux-c">매니저</span><span class="ux-c">코치</span><span class="ux-c">프런트</span><span class="ux-c">회원(회원 앱, 키오스크)</span><span class="ux-c">플랫폼 관리자</span></div></div></div><div class="ux-row"><div class="ux-l">시장</div><div><p class="ux-p"><strong>호주·뉴질랜드와 말레이시아·동남아 출시</strong>, EU·UK 고객도 지원(Concept v2).</p><p class="ux-p">리전 Australia East(주), Southeast Asia(싱가포르).</p><p class="ux-p">데모 지점 "Harbour Fitness Barangaroo"(시드니)</p></div></div><p class="ux-p ux-dot">실제 고객 없음</p></div></div><div class="pc ux"><div class="pc-t">핵심 특징</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">처음부터 멀티테넌트</div><div><p class="ux-p">ORM 필터 + PostgreSQL 강제 RLS(소유자 아닌 역할로 테스트), 고객사별 사용자·역할·브랜딩(로고, 색 토큰, 고객 도메인, 앱 아이콘)·설정</p></div></div><p class="ux-p ux-dot">브랜드 색은 흰 버튼 글자가 WCAG AA(4.5:1)를 만족할 때까지 자동으로 어둡게</p><div class="ux-row"><div class="ux-l">AI 안전장치</div><div><p class="ux-p">채널·목적별 동의, 모든 에이전트 합산 주간 연락 상한, 조용한 시간(그 밖에는 승인 대기열), 금지 표현 목록, <strong>의료 조언 감지</strong>, 건강 메모는 권한자만 보고 에이전트에는 "표시(flag)"만 전달</p></div></div><p class="ux-p ux-dot">승인은 저장된 행동을 그대로 실행(모델을 다시 부르지 않음), 문구만 수정 가능</p><div class="ux-row"><div class="ux-l">AI 없이도 동작</div><div><p class="ux-p">Azure OpenAI가 없거나 월 AI 예산을 다 쓰면 결정론적 오프라인 대체</p></div></div></div></div></div><div class="pc ux"><div class="pc-t">주요 기능</div><div class="pc-b"><div class="ux-rows"><div class="ux-row"><div class="ux-l">운영</div><div><p class="ux-p">회원, 멤버십·체험, 수업 일정·예약(정원, 대기, 지각 취소 수수료), 체크인(키오스크), 결제·정기 청구(Stripe), 판매 시점(POS), 코칭, 리드, 받은편지함, 캠페인, 보고서</p></div></div><div class="ux-row"><div class="ux-l">에이전트 13개</div><div><p class="ux-p">표준 5개(Lead Generation, Email, WhatsApp, Negotiation, Voice) + Churn Prediction, Member Retention, Class Recommendation, Automated Marketing, Intake 등(README 목록)</p></div></div><div class="ux-row"><div class="ux-l">작업</div><div><div class="ux-chips"><span class="ux-c">야간 작업</span><span class="ux-c">리드 후속</span><span class="ux-c">주간 일정</span><span class="ux-c">주간 마케팅</span><span class="ux-c">주간 계획</span><span class="ux-c">일일 브리핑</span><span class="ux-c">개인정보 삭제</span></div></div></div><div class="ux-row"><div class="ux-l">화면</div><div><p class="ux-p">직원 웹 앱, 회원 PWA(<code>/m</code>), 키오스크(<code>/kiosk</code>), 플랫폼 콘솔(<code>/platform</code>)</p></div></div><div class="ux-row"><div class="ux-l">v5.1</div><div><p class="ux-p">고객사별 연동 설정(자기 키 사용 또는 관리형 발송)</p></div></div></div></div></div></div></section><section class="pg" id="2-34-price"><div class="pg-t">가격</div><div class="pg-grid"><div class="pc"><div class="pc-t">가격 한눈에 보기</div><div class="pc-b">
 <ul><li>
 <strong>폴더 안 가격:</strong> 있음 (두 벌: 코드 지점당 $79 / 199 / 399(placeholder), 보고서 $149 / 329 / 549. 보고서 사용)
 </li><li>
