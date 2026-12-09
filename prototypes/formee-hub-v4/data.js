@@ -6385,7 +6385,7 @@ window.FD = (() => {
     "name": "Sales and Marketing",
     "headline": "AI tools for Sales and Marketing.",
     "tagline": "Lead data and on-brand social content.",
-    "desc": "Lead data checking and approved outreach with BlueGen, on-brand social content with Pulse, an AI front desk with Reception 24/7, one-cart shopping with Picker, a sales and marketing team for one-person businesses with SoloPilot, and AI CRM editions for each industry.",
+    "desc": "BlueGen for lead data and outreach, Pulse for social content, Reception 24/7 for calls and messages, Picker for one-cart shopping and SoloPilot for one-person businesses.",
     "comingSoon": false,
     "products": [
       {
@@ -7700,6 +7700,7 @@ window.FD = (() => {
     "c1": "var(--color-scale-cyan-300)",
     "c2": "var(--color-scale-blue-400)",
     "archived": [
+    { "date": "2026-12-10", "reason": "Shortened to 3 lines for the home explorer panel; AI CRM moved to its own row there (user).", "desc": "Lead data checking and approved outreach with BlueGen, on-brand social content with Pulse, an AI front desk with Reception 24/7, one-cart shopping with Picker, a sales and marketing team for one-person businesses with SoloPilot, and AI CRM editions for each industry." },
       {
         "date": "2026-11-28",
         "reason": "Replaced with copy based on the CEO product documents (docs/all-products-summary.md); restore by copying these fields back.",
@@ -7918,8 +7919,8 @@ window.FD = (() => {
   // per-tool trials (Plotara 30 days, Lumina paid now), one subscription per tool, Stripe only, no PDF download.
   const PRICING_FAQ_LAUNCH = [
     ['Can I buy a tool online?', 'Yes. Add tools or an industry bundle to your cart and check out securely with Stripe.'],
-    ['Is there a free trial?', 'Most tools start with a 14-day free trial, and Plotara with 30 days. You add a card when the trial starts and it is charged only when the trial ends. Lumina for Kids is paid when you buy it.'],
-    ['How does billing work?', 'Each tool is its own subscription, monthly or yearly (about 20% less), and is billed on its own date. Industry bundles cost 25% less than the same tools bought separately.'],
+    ['Is there a free trial?', 'Most tools start with a free trial: 14 days on most, 30 days on Plotara and Well-being & Fitness CRM. You add a card when the trial starts and it is charged only when the trial ends. Some tools are paid when you buy them, such as Lumina for Kids, Reception 24/7 and ClinicOS. Each tool\'s pricing shows which.'],
+    ['How does billing work?', 'Each tool is its own subscription, billed on its own date. Most tools can be paid monthly or yearly (up to 20% less), and a few are sold yearly only. Industry bundles cost 25% less than the same tools bought separately.'],
     ['Can I change or cancel a plan?', 'Yes, from Subscriptions in your account. If you cancel, you keep access until the end of the period you have paid for.'],
     ['Can I get a refund?', 'Yes, within 30 days of your first payment. Contact us and we will refund the card you paid with.'],
     ['Where are my invoices?', 'They are listed in Billing in your account and emailed to you.'],
@@ -7928,7 +7929,7 @@ window.FD = (() => {
     ['Which payment methods can I use?', 'Cards, Apple Pay and Google Pay through Stripe. Formee never stores card details.'],
     ['How are robot and on-site services priced?', 'With the Formee team, for your site.']
   ];
-  const TOOLS = BUSINESSES.reduce((n, b) => n + b.products.length, 0);
+  let TOOLS = BUSINESSES.reduce((n, b) => n + b.products.length, 0); // recounted below once CRM_EDITIONS exists (12/10)
   // AI CRM editions (v4, 12/09, user): one "AI CRM" tool in Sales and Marketing; each edition has its own page (tool.html?id=<slug>)
   // but is not listed in menus, industry lists, pricing or the cart. Editions without a page yet link to a demo request.
   // MarketPulse added 12/09 (user: every CEO product goes on the hub); its FAQ says how it differs from Pulse.
@@ -13892,14 +13893,16 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used. 12/09 refine: folder price kept (US$, per location a month); Enterprise stays Talk to Our Team (folder basis $700+ not shown). 12/10: sold in the cart, monthly per location, second and later locations 20% off, 30-day trial (from the report). Annual saving (10 to 20%) not offered until set.",
+          "source": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used. 12/09 refine: folder price kept (US$, per location a month); Enterprise stays Talk to Our Team (folder basis $700+ not shown). 12/10: sold in the cart, monthly per location, second and later locations 20% off, 30-day trial (from the report). Annual saving (10 to 20%) not offered until set. 12/10 (user): annual set to 20% for now (provisional), monthly-equivalent rounded: 119 / 263 / 439, billed 1,428 / 3,156 / 5,268 a year per location.",
+          "toggle": true,
           "sub": "Priced per location, with a 30-day trial.",
-          "foot": "Prices in US dollars per location per month, before tax. Second and later locations save 20%, and annual billing saves 10 to 20%. Indicative prices from the product documents.",
+          "foot": "Prices in US dollars per location per month, before tax. Second and later locations save 20%. The 20% annual saving is provisional. Indicative prices from the product documents.",
           "items": [
             {
               "name": "Essentials",
               "lead": "For personal trainers and small studios.",
-              "price": "$149",
+              "m": 149,
+              "a": 119,
               "unit": "/location a month",
               "note": "Bookings, memberships, check-in and payments.",
               "cta": "demo",
@@ -13909,7 +13912,8 @@ window.FD = (() => {
               "name": "Growth",
               "rec": true,
               "lead": "For busy gyms and studios.",
-              "price": "$329",
+              "m": 329,
+              "a": 263,
               "unit": "/location a month",
               "note": "Includes 2,000 AI actions a month.",
               "cta": "demo",
@@ -13918,7 +13922,8 @@ window.FD = (() => {
             {
               "name": "Pro",
               "lead": "For multi-location gyms.",
-              "price": "$549",
+              "m": 549,
+              "a": 439,
               "unit": "/location a month",
               "note": "Includes 6,000 AI actions a month and a branded member app.",
               "cta": "demo",
@@ -13941,6 +13946,7 @@ window.FD = (() => {
                 "key": "essentials",
                 "name": "Essentials",
                 "month": 149,
+                "year": 1428,
                 "qty": {
                   "one": "location",
                   "many": "locations",
@@ -13952,6 +13958,7 @@ window.FD = (() => {
                 "key": "growth",
                 "name": "Growth",
                 "month": 329,
+                "year": 3156,
                 "qty": {
                   "one": "location",
                   "many": "locations",
@@ -13963,6 +13970,7 @@ window.FD = (() => {
                 "key": "pro",
                 "name": "Pro",
                 "month": 549,
+                "year": 5268,
                 "qty": {
                   "one": "location",
                   "many": "locations",
@@ -14120,6 +14128,7 @@ window.FD = (() => {
         },
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "Annual billing added at 20% for now (user 12/10; the report says 10 to 20%, rate not set). Restore by copying back.", "from": {"page.plans.foot": "Prices in US dollars per location per month, before tax. Second and later locations save 20%, and annual billing saves 10 to 20%. Indicative prices from the product documents.", "page.plans.items prices": "$149 / $329 / $549 (price strings, no toggle)", "page.plans.buy": "monthly only"}},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Built for gyms, coaches and studios.", "text": "Start with one location, or run many, each with its own switches, agents and branding.", "items": [["dumbbell", "Personal trainers", "Clients, sessions, intake and payments, with check-ins drafted for you."], ["person-standing", "Class studios", "Pilates, yoga, spin and boxing: class capacity, waitlists and late-cancel rules."], ["building-2", "Gyms and groups", "One or many locations, a kiosk at each door, and a member app in your brand."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {
           "date": "2026-12-09",
@@ -14267,5 +14276,8 @@ window.FD = (() => {
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; }
     const ed = CRM_EDITIONS.find(x => x.slug === slug); if (ed) return [BUSINESSES.find(b => b.id === 'sales-marketing'), ed];
     return []; };
+  // 12/10 (user): every AI CRM edition with a page counts as its own tool, the AI CRM card itself does not (home explorer and
+  // Products page list the editions, not one AI CRM card). Was 23 (AI CRM as one), now 22 + 12 = 34.
+  { const eds = CRM_EDITIONS.filter(e => e.page).length; if (eds && BUSINESSES.some(b => b.products.some(p => p.slug === 'ai-crm'))) TOOLS += eds - 1; }
   return { PULSE_URL, BUSINESSES, PRICING, FAQ, PRICING_FAQ, PRICING_FAQ_LAUNCH, TOOLS, findTool, CRM_EDITIONS };
 })();

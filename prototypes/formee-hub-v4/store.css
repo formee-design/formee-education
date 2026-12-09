@@ -1550,7 +1550,7 @@ body:not([data-hero]) .hero:not(.page-hero) .hero__glow--violet {
 .tool-explore__panel { flex: 1; min-height: 0; }
 /* Option 2, scroll-driven (2026-11-26): the block pins in the middle of the screen and each industry gets about half a screen of scroll */
 .tools-sec--explore { padding: 0; }
-.tool-explore-scroll { --pinned: 1; position: relative; height: calc(calc(100vh / var(--zv, 1)) + 8 * calc(50vh / var(--zv, 1))); }
+.tool-explore-scroll { --pinned: 1; position: relative; height: calc(calc(100vh / var(--zv, 1)) + var(--steps, 8) * calc(50vh / var(--zv, 1))); }
 .tool-explore-pin {
   position: sticky; top: 0; height: calc(100vh / var(--zv, 1));
   display: flex; align-items: center;
@@ -8176,3 +8176,14 @@ body[data-page="tool"] .tp-more-head .btn { flex: none; }
 .ind-pr-ed__txt b { flex: none; font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
 .ind-pr-ed__txt > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ind-pr-ed__go { flex: none; }
+
+/* 12/10: AI CRM row in the home / Products explorer: set apart from the eight industries by a line, editions in 3 compact columns */
+.tool-explore__ind--crm { margin-top: var(--spacing-md); overflow: visible; }
+.tool-explore__ind--crm::before { content: ''; position: absolute; left: var(--spacing-lg); right: var(--spacing-lg); top: calc(-1 * var(--spacing-md) / 2 - var(--spacing-xs) / 2); border-top: var(--border-width-1) solid var(--color-neutral-200); }
+.tool-explore__panel--crm .tool-explore__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-sm); margin-top: var(--spacing-2xl); }
+.tool-explore__panel--crm .tool-explore__tool { padding: var(--spacing-md) var(--spacing-lg); gap: var(--spacing-md); align-items: center; }
+.tool-explore__panel--crm .tool-explore__tool-text b { font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); }
+.tool-explore__panel--crm .tool-explore__tool-text small { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); }
+.tool-explore__more { display: inline-flex; margin-top: var(--spacing-xl); }
+.tool-explore__panel--crm .tool-explore__head { max-width: 720px; }
+.tool-explore__panel--crm .tool-explore__tool { height: 104px; } /* 12/10: same 104 height as the other explorer cards (user) */

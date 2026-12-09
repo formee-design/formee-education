@@ -176,7 +176,7 @@
   // plans list those plans, contact tools say they are priced with the Formee team, and each industry bundle gets its own row.
   // Price list rows, shared by "All industries" and one chosen industry (pricing page, 2026-12-03)
   const apCell = (m, a) => `<td class="ap-price"><b>${priceSpan(m, a, '$')}</b><small>/mo</small></td>`;
-  const apPlanList = pl => pl.items.map(it => `<span class="ap-plan"><b>${it.name}</b> ${it.m != null ? `${priceSpan(it.m, it.a ?? it.m, '$')}${it.unit || '/mo'}` : `${it.price}${it.unit || ''}`}</span>`).join('');
+  const apPlanList = pl => pl.items.map(it => `<span class="ap-plan"><b>${it.name}</b> ${it.m != null ? `${priceSpan(it.m, it.a ?? it.m, '$')}${it.unit || '/mo'}` : `${it.price}${it.unit ? (it.unit[0] === '/' ? '' : ' ') + it.unit : ''}`}</span>`).join(''); // 12/10: space before word units (Picker "6% of the order")
   // act: add a last column with each tool's own button (one industry chosen), so a single tool can be bought on its own
   const apRow = (b, p, { act = false, plans = true } = {}) => {
     if (p.status) return '';
@@ -186,7 +186,7 @@
     const btn = html => act ? `<td class="ap-act">${html}</td>` : '';
     if (p.external) return `<tr>${name}${wide(`<span class="ap-note">Own plans on the ${p.name} site</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`)}</tr>`;
     // AI CRM (12/10): the launch plans seven editions share, then a link to every edition's plans on the AI CRM page
-    if (p.slug === 'ai-crm') { const lp = (CRM_EDITIONS.find(e => e.page && e.page.plans && e.page.plans.buy) || {}).page;
+    if (p.slug === 'ai-crm') { const lp = (CRM_EDITIONS.find(e => e.page && e.page.plans && e.page.plans.items.some(it => it.name === 'Scale')) || {}).page; // one of the seven on the shared launch plans (12/10: MarketPulse got its own A$ cart plans, so not "the first with buy")
       if (lp) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList({ items: lp.plans.items.filter(it => it.m != null) })}</span><span class="ap-note">Seven editions on the launch plans. Other editions have their own plans.</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`)}</tr>`; }
     if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">Priced with the Formee team for your site</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
     if (p.page && p.page.plans) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList(p.page.plans)}</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`)}</tr>`;
@@ -493,7 +493,15 @@
   /* ---------- Products ---------- */
   // Products page (2026-11-30 v2): a plain list. Industry chips filter the list; each industry is a row with its name on the left and its tools as cards.
   R.products = () => {
-    const list = S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !S.IND_ORDER.includes(b.id)));
+    // 12/10 (user): like the home explorer, AI CRM leaves the Sales and Marketing group and gets its own group with its 12 editions
+    const crmTool = BUSINESSES.flatMap(b => b.products).find(p => p.slug === 'ai-crm');
+    const eds = (CRM_EDITIONS || []).filter(e => e.page);
+    const crmOn = !!(crmTool && eds.length);
+    const sm = BUSINESSES.find(b => b.id === 'sales-marketing');
+    const list = S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !S.IND_ORDER.includes(b.id)))
+      .map(b => crmOn ? Object.assign({}, b, { products: b.products.filter(p => p.slug !== 'ai-crm') }) : b);
+    if (crmOn) list.push(Object.assign({}, sm, { id: 'ai-crm', crm: true, icon: S.TOOL_ICON['ai-crm'], name: 'AI CRM', comingSoon: false,
+      tagline: 'One AI-first CRM core, with an edition for each industry.', products: eds, href: U.tool(crmTool), more: 'About AI CRM' }));
     const attrs = p => `href="${U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}`;
     return `
     ${S.pageHero({ title: 'Every tool, by industry.', sub: `${TOOLS} AI tools, grouped by the industry they are built for. Pick your industry, or open any tool to see how it works.` })}
@@ -506,17 +514,17 @@
         <div class="pl-groups">${list.map(b => `
           <article class="pl-group r up" data-ind="${b.id}">
             <div class="pl-group__head">
-              <span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 20)}</span>
-              <h2 class="pl-group__name"><a href="${U.industry(b.id)}">${b.name}</a></h2>
-              <p class="pl-group__desc">${b.products.length} ${b.products.length > 1 ? 'tools' : 'tool'}. ${b.tagline}</p>
-              <a class="pl-group__more" href="${U.industry(b.id)}"><span>${b.name} overview</span>${ARROW}</a>
+              <span class="ind-big__icon" data-ind="${b.crm ? 'sales-marketing' : b.id}">${S.I(b.icon, 20)}</span>
+              <h2 class="pl-group__name"><a href="${b.href || U.industry(b.id)}">${b.name}</a></h2>
+              <p class="pl-group__desc">${b.products.length} ${b.crm ? 'editions' : b.products.length > 1 ? 'tools' : 'tool'}. ${b.tagline}</p>
+              <a class="pl-group__more" href="${b.href || U.industry(b.id)}"><span>${b.more || b.name + ' overview'}</span>${ARROW}</a>
             </div>
             <div class="pl-group__tools">${b.products.map(p => `
               <a class="tool-card" ${attrs(p)} data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}">
-                <span class="tool-card__top">${S.appIcon(p, b)}</span>
+                <span class="tool-card__top">${S.appIcon(p, b)}${b.crm ? `<span class="tool-card__ind">${p.ind}</span>` : ''}</span>
                 <b class="tool-card__name">${p.name}${tag(p)}</b>
                 <span class="tool-card__desc">${p.summary}</span>
-                <span class="tool-card__go">${p.external ? 'Visit site' : 'View tool'} ${p.external ? EXT : ARROW}</span>
+                <span class="tool-card__go">${p.external ? 'Visit site' : b.crm ? 'View edition' : 'View tool'} ${p.external ? EXT : ARROW}</span>
               </a>`).join('')}${b.comingSoon ? `
               <a class="tool-card pl-soon" href="${U.contact(b.id)}">
                 <span class="tool-card__top"><span class="pl-soon__icon">${S.I('plus', 22)}</span></span>
@@ -1008,7 +1016,7 @@
         </div>`;
     const cell = v => v === true ? `<span class="cmp-yes" aria-label="Included">${S.I('check', 18)}</span>` : v === false ? '<span class="cmp-no">-</span>' : v;
     return `
-    ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Software tools start with a ${PRICING.trialDays}-day free trial, and robot and on-site services are planned with the Formee team. Save ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
+    ${S.pageHero({ title: 'Simple pricing, per tool.', sub: `Most software tools start with a free trial, and robot and on-site services are planned with the Formee team. Save up to ${PRICING.annualDiscount}% with annual billing, and ${PRICING.bundleDiscount}% with an industry bundle.` })}
     <section class="section">
       <div class="container">
         <div class="pricing-controls pricing-controls--split r up">
@@ -1020,7 +1028,7 @@
         <div class="plan-foot r up">
           <div class="plan-foot__inc">
             <h3>Every plan includes</h3>
-            <ul>${[`${PRICING.trialDays}-day free trial on most tools`, `${PRICING.moneyBackDays}-day money-back guarantee`, `Save ${PRICING.annualDiscount}% with annual billing`, 'One account for every tool', 'Hosted on Microsoft Azure'].map(t => `<li>${S.I('check', 16)}${t}</li>`).join('')}</ul>
+            <ul>${['Free trial on most tools', `${PRICING.moneyBackDays}-day money-back guarantee`, `Save up to ${PRICING.annualDiscount}% with annual billing`, 'One account for every tool', 'Hosted on Microsoft Azure'].map(t => `<li>${S.I('check', 16)}${t}</li>`).join('')}</ul>
           </div>
           <div class="plan-foot__ent">
             <div><h3>Enterprise</h3><p>Custom terms, billing and onboarding for larger organisations.</p></div>
@@ -1192,7 +1200,7 @@
           </ul>`],
       ['trial', 'Free trial', `
           <ul>
-          <li>Software tools start with a free trial, once per tool per account: 14 days on most tools, 30 days on Plotara. A few tools, such as Lumina for Kids, start on a paid plan straight away. The pricing page shows the trial for each tool. Robot and on-site services are planned and priced with the Formee team.</li>
+          <li>Software tools start with a free trial, once per tool per account: 14 days on most tools, 30 days on Plotara and Well-being & Fitness CRM. Some tools, such as Lumina for Kids, start on a paid plan straight away. The pricing page shows the trial for each tool. Robot and on-site services are planned and priced with the Formee team.</li>
           <li>Every trial starts with a card on file. Each tool is charged when its own trial ends, unless you cancel that subscription before then.</li>
           <li>If you cancel during the free trial, you are not charged.</li>
           </ul>`],

@@ -604,33 +604,44 @@ window.FSite = (() => {
   // Home 'Every tool, by industry' explorer, also the Products page (moved here from store.js on 2026-11-30)
   function initToolExplore() {
     if (!$('#toolExplore')) return;
-    const tilesInOrder = IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !IND_ORDER.includes(b.id)));
+    // 12/10 (user): AI CRM gets its own row under the eight industries, with all 12 editions in a 3-column grid;
+    // its card leaves the Sales and Marketing panel. Entries: { b (colours), id, name, icon, art, headline, desc, tools, crm }.
+    const sm = BUSINESSES.find(b => b.id === 'sales-marketing') || BUSINESSES[0];
+    const crmTool = BUSINESSES.flatMap(b => b.products).find(p => p.slug === 'ai-crm');
+    const eds = (window.FD.CRM_EDITIONS || []).filter(e => e.page);
+    const crmOn = !!(crmTool && eds.length);
+    const entries = byOrder().map(b => ({ b, id: b.id, name: b.name, icon: b.icon, art: b.artIcon || b.icon, headline: b.headline, desc: b.desc,
+      tools: crmOn ? b.products.filter(p => p.slug !== 'ai-crm') : b.products }));
+    if (crmOn) entries.push({ b: sm, id: 'ai-crm', crm: true, name: 'AI CRM', icon: TOOL_ICON['ai-crm'], art: TOOL_ICON['ai-crm'],
+      headline: 'AI CRM, an edition for each industry.', desc: 'One AI-first CRM core, with an edition built for the way each industry sells and serves.', tools: eds });
     const toolAttrs = p => `href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}`;
     $('#toolExplore').innerHTML = `
-      <div class="tool-explore__nav" role="tablist" aria-label="Industries">${tilesInOrder.map((b, i) => `
-        <button class="tool-explore__ind${i ? '' : ' is-on'}" type="button" role="tab" aria-selected="${!i}" data-i="${i}" data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}">
-          <span class="tool-explore__ind-icon">${I(b.icon, 18)}</span>
-          <span class="tool-explore__ind-name">${b.name}</span>
-          <span class="tool-explore__ind-count">${b.products.length}</span>
+      <div class="tool-explore__nav" role="tablist" aria-label="Industries">${entries.map((e, i) => `
+        <button class="tool-explore__ind${i ? '' : ' is-on'}${e.crm ? ' tool-explore__ind--crm' : ''}" type="button" role="tab" aria-selected="${!i}" data-i="${i}" data-ind="${e.id}" style="--c1:${e.b.c1};--c2:${e.b.c2}">
+          <span class="tool-explore__ind-icon">${I(e.icon, 18)}</span>
+          <span class="tool-explore__ind-name">${e.name}</span>
+          <span class="tool-explore__ind-count">${e.tools.length}</span>
           <span class="tool-explore__bar"><i></i></span>
         </button>`).join('')}
       </div>
-      <div class="tool-explore__stage">${tilesInOrder.map((b, i) => `
-        <div class="tool-explore__panel${i ? '' : ' is-on'}" role="tabpanel" data-ind="${b.id}" style="--c1:${b.c1};--c2:${b.c2}"${i ? ' hidden' : ''}>
-          <span class="tool-explore__art" aria-hidden="true">${I(b.artIcon || b.icon, 220)}</span>
+      <div class="tool-explore__stage">${entries.map((e, i) => `
+        <div class="tool-explore__panel${i ? '' : ' is-on'}${e.crm ? ' tool-explore__panel--crm' : ''}" role="tabpanel" data-ind="${e.id}" style="--c1:${e.b.c1};--c2:${e.b.c2}"${i ? ' hidden' : ''}>
+          <span class="tool-explore__art" aria-hidden="true">${I(e.art, 220)}</span>
           <div class="tool-explore__head">
-            <h3>${b.headline}</h3>
-            <p>${b.desc}</p>
+            <h3>${e.headline}</h3>
+            <p>${e.desc}</p>
           </div>
-          <div class="tool-explore__list${b.products.length > 2 ? ' tool-explore__list--many' : ''}">${b.products.map((p, k) => `
+          <div class="tool-explore__list${e.tools.length > 2 ? ' tool-explore__list--many' : ''}">${e.tools.map((p, k) => `
             <a class="tool-explore__tool" ${toolAttrs(p)} style="--k:${k}">
-              ${appIcon(p, b, 22)}
-              <span class="tool-explore__tool-text"><b>${p.name}${tag(p)}</b><small>${p.summary}</small></span>
+              ${appIcon(p, e.b, e.crm ? 18 : 22)}
+              <span class="tool-explore__tool-text"><b>${e.crm ? p.short || p.name : p.name}${e.crm ? '' : tag(p)}</b><small>${e.crm ? p.ind : p.summary}</small></span>
               <span class="tool-explore__go">${p.external ? EXT : ARROW}</span>
             </a>`).join('')}
           </div>
+          ${e.crm ? `<a class="link-arrow tool-explore__more" href="${URL_.tool(crmTool)}">About AI CRM ${ARROW}</a>` : ''}
         </div>`).join('')}
       </div>`;
+    if ($('#toolExploreScroll')) $('#toolExploreScroll').style.setProperty('--steps', entries.length);
     const inds = $$('#toolExplore .tool-explore__ind'), panels = $$('#toolExplore .tool-explore__panel');
     let cur = 0;
     const show = i => {
