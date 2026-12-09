@@ -7535,7 +7535,7 @@ window.FD = (() => {
             "pricing",
             "faq"
           ],
-          "salesNote": "Each edition shows where its plans start on its card and its full plans on its page, in its own currency and unit. HospitalityPulse and RetailPulse use the shared AI CRM launch prices: US$49, US$99 and US$199 a month, 20% off with annual billing, and Enterprise with the Formee team.",
+          "salesNote": "Seven editions share the AI CRM launch plans ($49, $99 and $199 a month, 20% off with annual billing). The others have their own plans, in their own currency and unit.",
           "statement": {
             "type": "core",
             "title": "One core, an edition for each industry.",
@@ -7589,11 +7589,11 @@ window.FD = (() => {
             ],
             [
               "How is AI CRM priced?",
-              "Each edition has its own plans, shown on its page: per company, site, user, active student, child or location. HospitalityPulse and RetailPulse use the shared launch prices from US$49 a month. Defence CRM is planned with each organisation."
+              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM and Defence CRM have their own plans, shown on their pages."
             ],
             [
               "How can I try an edition?",
-              "Request a demo and the Formee team will walk you through the edition for your industry."
+              "Editions on the launch plans start with a 14-day free trial when you add them to your cart. For the others, request a demo and the Formee team will walk you through the edition for your industry."
             ]
           ]
         },
@@ -8011,46 +8011,55 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "MarketPulse pricing benchmark and Price Benchmarking Guide (docs, 6 Dec 2026; same values in src/marketpulse/catalog.py): AUD per company a month billed yearly, before GST: Starter 249 / Growth 690 / Complete 1,590, monthly billing 286 / 793 / 1,828, Enterprise from A$36,000 a year. Malaysia RM549 / 1,490 / 3,490 (Enterprise from RM78,000). 12/09: folder price used.",
-          "sub": "Priced per company, with users, contacts and an AI allowance included.",
-          "foot": "Prices in Australian dollars per company a month, billed yearly, before GST. Indicative prices from the product documents.",
-          "items": [
-            {
-              "name": "Starter",
-              "lead": "3 users and 2,500 contacts.",
-              "price": "A$249",
-              "unit": "/company a month",
-              "note": "A$286 on monthly billing. AI allowance A$40 a month.",
-              "cta": "demo"
-            },
-            {
-              "name": "Growth",
-              "lead": "10 users and 10,000 contacts.",
-              "price": "A$690",
-              "unit": "/company a month",
-              "note": "A$793 on monthly billing. AI allowance A$140 a month.",
-              "cta": "demo"
-            },
-            {
-              "name": "Complete",
-              "lead": "25 users and 50,000 contacts.",
-              "price": "A$1,590",
-              "unit": "/company a month",
-              "note": "A$1,828 on monthly billing. AI allowance A$360 a month.",
-              "cta": "demo"
-            },
-            {
-              "name": "Enterprise",
-              "lead": "Dedicated database, your own keys and single sign-on.",
-              "price": "A$36,000",
-              "unit": "/year",
-              "note": "Starting price, quoted for your organisation.",
-              "cta": "demo"
-            }
-          ]
-        }
+            "source": "MarketPulse pricing benchmark and Price Benchmarking Guide (docs, 6 Dec 2026; same values in src/marketpulse/catalog.py): AUD per company a month billed yearly, before GST: Starter 249 / Growth 690 / Complete 1,590, monthly billing 286 / 793 / 1,828, Enterprise from A$36,000 a year. Malaysia RM549 / 1,490 / 3,490 (Enterprise from RM78,000). 12/09: folder price used. 12/10 (user): Monthly / Annual switch, monthly = monthly-billing price, annual = billed-yearly price (about 13% less).",
+            "sub": "Priced per company, with users, contacts and an AI allowance included.",
+            "foot": "Prices in Australian dollars per company a month, before GST. Annual billing saves about 13%. Indicative prices from the product documents.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "3 users and 2,500 contacts.",
+                "unit": "/company a month",
+                "note": "AI allowance A$40 a month.",
+                "cta": "demo",
+                "m": 286,
+                "a": 249,
+                "cur": "A$"
+              },
+              {
+                "name": "Growth",
+                "lead": "10 users and 10,000 contacts.",
+                "unit": "/company a month",
+                "note": "AI allowance A$140 a month.",
+                "cta": "demo",
+                "m": 793,
+                "a": 690,
+                "cur": "A$"
+              },
+              {
+                "name": "Complete",
+                "lead": "25 users and 50,000 contacts.",
+                "unit": "/company a month",
+                "note": "AI allowance A$360 a month.",
+                "cta": "demo",
+                "m": 1828,
+                "a": 1590,
+                "cur": "A$"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "Dedicated database, your own keys and single sign-on.",
+                "price": "A$36,000",
+                "unit": "/year",
+                "note": "Starting price, quoted for your organisation.",
+                "cta": "demo"
+              }
+            ],
+            "toggle": true,
+            "saveLabel": "Save 13%"
+          }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "MarketPulse plan cards get a Monthly / Annual switch (user 12/10). Restore by copying back.", "page.plans": {"source": "MarketPulse pricing benchmark and Price Benchmarking Guide (docs, 6 Dec 2026; same values in src/marketpulse/catalog.py): AUD per company a month billed yearly, before GST: Starter 249 / Growth 690 / Complete 1,590, monthly billing 286 / 793 / 1,828, Enterprise from A$36,000 a year. Malaysia RM549 / 1,490 / 3,490 (Enterprise from RM78,000). 12/09: folder price used.", "sub": "Priced per company, with users, contacts and an AI allowance included.", "foot": "Prices in Australian dollars per company a month, billed yearly, before GST. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "3 users and 2,500 contacts.", "price": "A$249", "unit": "/company a month", "note": "A$286 on monthly billing. AI allowance A$40 a month.", "cta": "demo"}, {"name": "Growth", "lead": "10 users and 10,000 contacts.", "price": "A$690", "unit": "/company a month", "note": "A$793 on monthly billing. AI allowance A$140 a month.", "cta": "demo"}, {"name": "Complete", "lead": "25 users and 50,000 contacts.", "price": "A$1,590", "unit": "/company a month", "note": "A$1,828 on monthly billing. AI allowance A$360 a month.", "cta": "demo"}, {"name": "Enterprise", "lead": "Dedicated database, your own keys and single sign-on.", "price": "A$36,000", "unit": "/year", "note": "Starting price, quoted for your organisation.", "cta": "demo"}]}},
         {
           "date": "2026-12-09",
           "reason": "AI CRM hub refine: card price line added from this page's plans; highlight named a messaging app as a channel (12/09 rule: no integration names as connected)",
@@ -8065,7 +8074,7 @@ window.FD = (() => {
       "rowScene": "hpRow",
       "scene": "hpRow",
       "summary": "A CRM for hotels, restaurants, venues and tour operators, from guest messages to rooms.",
-      "from": "From US$49 a month",
+      "from": "From $49 a month",
       "desc": "HospitalityPulse brings guest messages, bookings, rooms, dining and group sales into one place. AI agents answer guests and take bookings within your rules, and anything involving money or exceptions goes to your team.",
       "highlights": [
         [
@@ -8348,45 +8357,71 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "toggle": true,
-          "source": "No folder price: the 12/06 Pricing and Subscription Benchmark is a template with every amount \"[TBC - proposed for approval]\" and no competitor research; it sets the unit as per property per month. v1.2 code has plan names only (starter / growth / scale / enterprise). Sample room rates in MYR (demo data) are not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).",
-          "sub": "Temporary launch prices while plans are confirmed.",
-          "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
-          "items": [
-            {
-              "name": "Starter",
-              "lead": "To get started.",
-              "m": 49,
-              "a": 39,
-              "cta": "demo"
-            },
-            {
-              "name": "Growth",
-              "lead": "For growing teams.",
-              "m": 99,
-              "a": 79,
-              "cta": "demo"
-            },
-            {
-              "name": "Scale",
-              "lead": "For larger operations.",
-              "m": 199,
-              "a": 159,
-              "cta": "demo"
-            },
-            {
-              "name": "Enterprise",
-              "lead": "For hospitality groups.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Planned with the Formee team"
+            "toggle": true,
+            "source": "12/10 (user decision): 12/07 CEO email CRM launch prices for the seven CRM editions it names (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month), 14-day trial like the other software tools. Folder prices are in archived.",
+            "sub": "Launch prices, the same for every edition on these plans.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To get started.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing teams.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For hospitality groups.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices; yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
+                }
               ]
             }
-          ]
-        }
+          }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From $49 a month", "page.plans": {"toggle": true, "source": "No folder price: the 12/06 Pricing and Subscription Benchmark is a template with every amount \"[TBC - proposed for approval]\" and no competitor research; it sets the unit as per property per month. v1.2 code has plan names only (starter / growth / scale / enterprise). Sample room rates in MYR (demo data) are not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).", "sub": "Temporary launch prices while plans are confirmed.", "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.", "items": [{"name": "Starter", "lead": "To get started.", "m": 49, "a": 39, "cta": "demo"}, {"name": "Growth", "lead": "For growing teams.", "m": 99, "a": 79, "cta": "demo"}, {"name": "Scale", "lead": "For larger operations.", "m": 199, "a": 159, "cta": "demo"}, {"name": "Enterprise", "lead": "For hospitality groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",
           "reason": "AI CRM hub refine: card price line added (12/07 CEO email CRM price, as on this page); card summary named a booking widget the refined page does not show, now matches the page (hotels, restaurants, venues and tour operators); highlight named a messaging app",
@@ -8552,7 +8587,7 @@ window.FD = (() => {
       "ind": "Retail",
       "icon": "store",
       "summary": "A CRM for retailers with stores and an online shop, from the till to the inbox.",
-      "from": "From US$49 a month",
+      "from": "From $49 a month",
       "rowScene": "rtRow",
       "scene": "rpTill",
       "desc": "RetailPulse brings the till, the shop floor, the online shop and the marketing team into one retail CRM. Five AI agents prepare the work within your rules, a rule-based fallback takes over when AI is off, and your team approves what matters.",
@@ -8787,45 +8822,71 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "toggle": true,
-          "source": "No folder price: 1.0 and 2.0 documents name Starter / Growth / Scale / Enterprise with no amounts, the 2.0 Deck asks per location, per seat or both, and RM amounts in the pilot data are demo data, not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).",
-          "sub": "Temporary launch prices while plans are confirmed.",
-          "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
-          "items": [
-            {
-              "name": "Starter",
-              "lead": "To get started.",
-              "m": 49,
-              "a": 39,
-              "cta": "demo"
-            },
-            {
-              "name": "Growth",
-              "lead": "For growing retailers.",
-              "m": 99,
-              "a": 79,
-              "cta": "demo"
-            },
-            {
-              "name": "Scale",
-              "lead": "For larger retailers.",
-              "m": 199,
-              "a": 159,
-              "cta": "demo"
-            },
-            {
-              "name": "Enterprise",
-              "lead": "For retail groups.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Planned with the Formee team"
+            "toggle": true,
+            "source": "12/10 (user decision): 12/07 CEO email CRM launch prices for the seven CRM editions it names (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month), 14-day trial like the other software tools. Folder prices are in archived.",
+            "sub": "Launch prices, the same for every edition on these plans.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To get started.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing teams.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For retail groups.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices; yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
+                }
               ]
             }
-          ]
-        }
+          }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From $49 a month", "page.plans": {"toggle": true, "source": "No folder price: 1.0 and 2.0 documents name Starter / Growth / Scale / Enterprise with no amounts, the 2.0 Deck asks per location, per seat or both, and RM amounts in the pilot data are demo data, not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).", "sub": "Temporary launch prices while plans are confirmed.", "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.", "items": [{"name": "Starter", "lead": "To get started.", "m": 49, "a": 39, "cta": "demo"}, {"name": "Growth", "lead": "For growing retailers.", "m": 99, "a": 79, "cta": "demo"}, {"name": "Scale", "lead": "For larger retailers.", "m": 199, "a": 159, "cta": "demo"}, {"name": "Enterprise", "lead": "For retail groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",
           "reason": "12/09 rules: record journey kept (one shopper record fits the product; ledger record 1). v1 rt- stills sat at the top of the stage and followed the folder mockups closely: replaced by four drawn stills centred in the stage (rp-f; till with offline tag, approval queue with audit trail and undo, AI on and off side by side, business / brand / store switch levels). AI feed to minis (Ask RetailPulse, what changed, clients to contact, stock to watch; drawn, not the mockup PNGs which carry 'Sample data', RM amounts and internal feature IDs). Rules 4 to 3 (AI-off rule is feature 3). Plan leads made neutral (no store-count scoping in the folder). Pulse FAQ says it is a different product; brand FAQ and demo FAQ added. Scene rtTill to rpTill.",
@@ -8979,7 +9040,7 @@ window.FD = (() => {
       "ind": "Health",
       "icon": "stethoscope",
       "summary": "A CRM for hospitals, GP clinics, dental and allied health, from first enquiry to follow-up.",
-      "from": "From A$299 per site a month",
+      "from": "From $49 a month",
       "rowScene": "cpSwitches",
       "scene": "hcSchedule",
       "desc": "CarePulse brings enquiries, bookings, intake, patient records and follow-up into one system for hospitals, GP clinics, dental and allied health. AI agents prepare the work, a rule-based twin takes over when AI is off, and anything clinical stays with your team.",
@@ -9180,35 +9241,68 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "CarePulse folder 11/28 Concept Document s.11 and Customer Deck slide 15 (illustrative, per site): Essentials A$299, Growth A$699 a month, Enterprise contact. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma); 12/07 CEO email CRM $49 / $99 / $199 not used because the folder has a price. Enterprise stays contact (hospitals and groups, quoted in the folder).",
-          "sub": "Priced per site.",
-          "foot": "Prices in Australian dollars per site per month, before tax. Indicative launch prices from the product documents, reviewed after the first quarter.",
-          "items": [
-            {
-              "name": "Essentials",
-              "lead": "For a single practice.",
-              "price": "A$299",
-              "unit": "/month per site",
-              "cta": "demo"
-            },
-            {
-              "name": "Growth",
-              "lead": "For busy and growing sites.",
-              "price": "A$699",
-              "unit": "/month per site",
-              "cta": "demo"
-            },
-            {
-              "name": "Enterprise",
-              "lead": "For hospitals and groups.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Planned with the Formee team"
+            "toggle": true,
+            "source": "12/10 (user decision): 12/07 CEO email CRM launch prices for the seven CRM editions it names (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month), 14-day trial like the other software tools. Folder prices are in archived.",
+            "sub": "Launch prices, the same for every edition on these plans.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To get started.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing teams.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For hospitals and groups.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices; yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
+                }
               ]
             }
-          ]
-        },
+          },
         "ai": {
           "type": "feed",
           "title": "A morning with the five agents.",
@@ -9253,6 +9347,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$299 per site a month", "page.plans": {"source": "CarePulse folder 11/28 Concept Document s.11 and Customer Deck slide 15 (illustrative, per site): Essentials A$299, Growth A$699 a month, Enterprise contact. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma); 12/07 CEO email CRM $49 / $99 / $199 not used because the folder has a price. Enterprise stays contact (hospitals and groups, quoted in the folder).", "sub": "Priced per site.", "foot": "Prices in Australian dollars per site per month, before tax. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Essentials", "lead": "For a single practice.", "price": "A$299", "unit": "/month per site", "cta": "demo"}, {"name": "Growth", "lead": "For busy and growing sites.", "price": "A$699", "unit": "/month per site", "cta": "demo"}, {"name": "Enterprise", "lead": "For hospitals and groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",
           "reason": "12/09 rules: journey flow to modes (front desk with agents, then a switch where clinical work goes to people; frees a flow slot so CarePulse and ClinicOS no longer share a journey type). 3 shot: features (folder app captures: Compliance menu, demo data, amounts without currency, internal agent IDs on the agents screen) and the v1 cp- stills replaced by 5 drawn stills centred in the stage (hc- prefix, hc-f flex). Agent name \"Insights and compliance\" shown as \"Insights\" (banned word). AI feed added (five agents, twin taking over). Rules 4 to 3 (works-without-AI rule is feature 4 and an FAQ; 4 left an orphan in the 3-column grid). Extra photos to roles (dental tooth chart, hospital beds and admissions from the 12/08 packs). FAQ: Pulse answer says different product, AI off and data location added. Scene cpSwitches to hcSchedule (rowScene cpSwitches kept for the card).",
@@ -9427,7 +9522,7 @@ window.FD = (() => {
       "ind": "Education",
       "icon": "graduation-cap",
       "summary": "A student recruitment CRM with an AI team you supervise.",
-      "from": "From A$0.75 per active student a month",
+      "from": "From $49 a month",
       "rowScene": "epPipeline",
       "scene": "euRecord",
       "desc": "A student recruitment CRM for colleges. Every enquiry from lead forms, web forms and messages lands in one student record, AI agents reply and follow up within the limits you set, and fees, visas, offers and bulk sends wait for your team.",
@@ -9623,38 +9718,68 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Education_CRM_Price_Benchmark_2026 s.8 (12/06, indicative, for planning): Core A$0.75 to 1.00 per active student a month (site minimum about A$149, unlimited staff), Growth + AI + A$0.40 to 0.60 per student (about A$1.15 to 1.60 in total), Australian regulatory pack + A$0.25 per student or A$99 per site, Agency edition A$15 to 25 per counsellor a month (RM39 to 59), Enterprise published per-student rate with volume discount, no setup fee, annual 10 to 15% off. Malaysia RM2.00 to 2.75 per student (minimum about RM399, SST extra) and Growth + AI + RM1.00 to 1.50 not shown (other market, rule 5). Code plan names Starter / Growth / Enterprise have no amounts. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Agency edition card and the regulatory pack line removed from the page (agent portal screens not built; pack named after CRICOS / PRISMS work whose layout the folder marks as placeholder), kept here.",
-          "sub": "Priced per active student, with unlimited staff.",
-          "foot": "Prices in Australian dollars per active student per month, before tax. No setup fee. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.",
-          "items": [
-            {
-              "name": "Core",
-              "lead": "For one college.",
-              "price": "A$0.75 to 1.00",
-              "unit": "/active student a month",
-              "note": "Site minimum about A$149. Unlimited staff.",
-              "cta": "demo"
-            },
-            {
-              "name": "Growth + AI",
-              "lead": "Adds the AI agents.",
-              "price": "+A$0.40 to 0.60",
-              "unit": "/active student a month",
-              "note": "About A$1.15 to 1.60 per student in total.",
-              "cta": "demo"
-            },
-            {
-              "name": "Enterprise",
-              "lead": "For larger institutions.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Published per-student rate",
-                "Volume discount"
+            "toggle": true,
+            "source": "12/10 (user decision): 12/07 CEO email CRM launch prices for the seven CRM editions it names (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month), 14-day trial like the other software tools. Folder prices are in archived.",
+            "sub": "Launch prices, the same for every edition on these plans.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To get started.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing teams.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For larger institutions.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices; yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
+                }
               ]
             }
-          ]
-        },
+          },
         "ai": {
           "type": "feed",
           "title": "A morning in admissions.",
@@ -9721,6 +9846,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$0.75 per active student a month", "page.plans": {"source": "Education_CRM_Price_Benchmark_2026 s.8 (12/06, indicative, for planning): Core A$0.75 to 1.00 per active student a month (site minimum about A$149, unlimited staff), Growth + AI + A$0.40 to 0.60 per student (about A$1.15 to 1.60 in total), Australian regulatory pack + A$0.25 per student or A$99 per site, Agency edition A$15 to 25 per counsellor a month (RM39 to 59), Enterprise published per-student rate with volume discount, no setup fee, annual 10 to 15% off. Malaysia RM2.00 to 2.75 per student (minimum about RM399, SST extra) and Growth + AI + RM1.00 to 1.50 not shown (other market, rule 5). Code plan names Starter / Growth / Enterprise have no amounts. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Agency edition card and the regulatory pack line removed from the page (agent portal screens not built; pack named after CRICOS / PRISMS work whose layout the folder marks as placeholder), kept here.", "sub": "Priced per active student, with unlimited staff.", "foot": "Prices in Australian dollars per active student per month, before tax. No setup fee. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Core", "lead": "For one college.", "price": "A$0.75 to 1.00", "unit": "/active student a month", "note": "Site minimum about A$149. Unlimited staff.", "cta": "demo"}, {"name": "Growth + AI", "lead": "Adds the AI agents.", "price": "+A$0.40 to 0.60", "unit": "/active student a month", "note": "About A$1.15 to 1.60 per student in total.", "cta": "demo"}, {"name": "Enterprise", "lead": "For larger institutions.", "price": "Custom", "cta": "contact", "checks": ["Published per-student rate", "Volume discount"]}]}},
         {
           "date": "2026-12-09",
           "reason": "AI CRM hub refine: card price line added from this page's plans; highlight named a messaging app",
@@ -9923,7 +10049,7 @@ window.FD = (() => {
       "ind": "Childcare",
       "icon": "baby",
       "summary": "Enquiries, enrolments, billing and safety for childcare centres in one place.",
-      "from": "From A$2.00 per child a month",
+      "from": "From $49 a month",
       "rowScene": "kpRow",
       "scene": "kdEnquiry",
       "desc": "An operations platform for Australian childcare centres, from the first enquiry to enrolment, attendance, subsidy billing and family updates. Every feature has its own switch, and anything sent to families waits for a person to approve it.",
@@ -10205,38 +10331,68 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Childcare_Software_Price_Benchmark_2026 s.8 (12/06, indicative): Core A$2.00 to 2.50 per child a month (centre minimum about A$79, cap about A$299), Growth + AI + A$1.00 to 1.50 per child (about A$3.00 to 4.00 in total), Group / Enterprise published per-child rate with volume discount, annual 10 to 15% off. Malaysia RM5 to 7 per child (minimum about RM199) not shown (other market, rule 5). Older 11/27 KinderPulse documents: A$149 / 299 / 499 per centre a month (illustrative), not used. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Group stays contact (quoted per group).",
-          "sub": "Priced per child, with a minimum and a cap for each centre.",
-          "foot": "Prices in Australian dollars per child per month, before tax. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.",
-          "items": [
-            {
-              "name": "Core",
-              "lead": "For one centre.",
-              "price": "A$2.00 to 2.50",
-              "unit": "/child a month",
-              "note": "Centre minimum about A$79, capped at about A$299.",
-              "cta": "demo"
-            },
-            {
-              "name": "Growth + AI",
-              "lead": "Adds the AI agents.",
-              "price": "+A$1.00 to 1.50",
-              "unit": "/child a month",
-              "note": "About A$3.00 to 4.00 per child in total.",
-              "cta": "demo"
-            },
-            {
-              "name": "Group",
-              "lead": "For groups of centres.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Published per-child rate",
-                "Volume discount"
+            "toggle": true,
+            "source": "12/10 (user decision): 12/07 CEO email CRM launch prices for the seven CRM editions it names (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month), 14-day trial like the other software tools. Folder prices are in archived.",
+            "sub": "Launch prices, the same for every edition on these plans.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To get started.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing teams.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For groups of centres.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices; yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
+                }
               ]
             }
-          ]
-        },
+          },
         "extra": {
           "type": "roles",
           "title": "Set up for your kind of service.",
@@ -10261,6 +10417,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$2.00 per child a month", "page.plans": {"source": "Childcare_Software_Price_Benchmark_2026 s.8 (12/06, indicative): Core A$2.00 to 2.50 per child a month (centre minimum about A$79, cap about A$299), Growth + AI + A$1.00 to 1.50 per child (about A$3.00 to 4.00 in total), Group / Enterprise published per-child rate with volume discount, annual 10 to 15% off. Malaysia RM5 to 7 per child (minimum about RM199) not shown (other market, rule 5). Older 11/27 KinderPulse documents: A$149 / 299 / 499 per centre a month (illustrative), not used. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Group stays contact (quoted per group).", "sub": "Priced per child, with a minimum and a cap for each centre.", "foot": "Prices in Australian dollars per child per month, before tax. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Core", "lead": "For one centre.", "price": "A$2.00 to 2.50", "unit": "/child a month", "note": "Centre minimum about A$79, capped at about A$299.", "cta": "demo"}, {"name": "Growth + AI", "lead": "Adds the AI agents.", "price": "+A$1.00 to 1.50", "unit": "/child a month", "note": "About A$3.00 to 4.00 per child in total.", "cta": "demo"}, {"name": "Group", "lead": "For groups of centres.", "price": "Custom", "cta": "contact", "checks": ["Published per-child rate", "Volume discount"]}]}},
         {
           "date": "2026-12-09",
           "reason": "AI CRM hub refine: card price line added from this page's plans; highlight said live room ratios, the refined page shows rooms against your ratio settings",
@@ -10520,7 +10677,7 @@ window.FD = (() => {
       "ind": "Real estate",
       "icon": "house",
       "summary": "A CRM for Australian real estate agencies, with checks on every message.",
-      "from": "From A$99 per user a month",
+      "from": "From $49 a month",
       "rowScene": "esRow",
       "scene": "etEnquiry",
       "desc": "EstatePulse brings an agency's daily work into one place: enquiries, listings, inspections, offers, rentals and trust accounts. Five AI agents draft and book within the limits you set, switch to rule-based automation when they should, and every message is checked before it goes out.",
@@ -10797,33 +10954,68 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "EstatePulse 1.0 docs (Archive/docs: Concept Document s.12, Stakeholder Deck 'Pricing to test', illustrative): Starter A$99, Growth A$249, Pro A$399 per user a month plus usage credits; ad spend paid direct, never marked up. v2 docs have no price. 12/09: folder price used.",
-          "sub": "Priced per user, plus usage credits.",
-          "foot": "Prices in Australian dollars per user per month, before tax, plus usage credits. Ad spend is paid directly and never marked up. Indicative prices from the product documents.",
-          "items": [
-            {
-              "name": "Starter",
-              "lead": "For a single office.",
-              "price": "A$99",
-              "unit": "/user a month",
-              "cta": "demo"
-            },
-            {
-              "name": "Growth",
-              "lead": "For growing agencies.",
-              "price": "A$249",
-              "unit": "/user a month",
-              "cta": "demo"
-            },
-            {
-              "name": "Pro",
-              "lead": "For multi-office and franchise groups.",
-              "price": "A$399",
-              "unit": "/user a month",
-              "cta": "demo"
+            "toggle": true,
+            "source": "12/10 (user decision): 12/07 CEO email CRM launch prices for the seven CRM editions it names (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month), 14-day trial like the other software tools. Folder prices are in archived.",
+            "sub": "Launch prices, the same for every edition on these plans.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To get started.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing teams.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For multi-office and franchise groups.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices; yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
+                }
+              ]
             }
-          ]
-        },
+          },
         "ai": {
           "type": "feed",
           "title": "Overnight at the agency.",
@@ -10868,6 +11060,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$99 per user a month", "page.plans": {"source": "EstatePulse 1.0 docs (Archive/docs: Concept Document s.12, Stakeholder Deck 'Pricing to test', illustrative): Starter A$99, Growth A$249, Pro A$399 per user a month plus usage credits; ad spend paid direct, never marked up. v2 docs have no price. 12/09: folder price used.", "sub": "Priced per user, plus usage credits.", "foot": "Prices in Australian dollars per user per month, before tax, plus usage credits. Ad spend is paid directly and never marked up. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "For a single office.", "price": "A$99", "unit": "/user a month", "cta": "demo"}, {"name": "Growth", "lead": "For growing agencies.", "price": "A$249", "unit": "/user a month", "cta": "demo"}, {"name": "Pro", "lead": "For multi-office and franchise groups.", "price": "A$399", "unit": "/user a month", "cta": "demo"}]}},
         {
           "date": "2026-12-09",
           "reason": "12/09 rules: gates kept (the send checks are the product core; gates 2 = iceman, estatepulse). Journey addresses changed to invented ones (27 Auburn Grove came from the folder mockup). The 4 v1 es- stills (top-bunched, one card clipped low) replaced by 6 drawn stills centred in the stage (et- prefix, et-f flex): enquiry thread with price question handed on + consent panel, lead routing timeline with a 10-minute hand-on + routing rules, five agents on AI or automation with fallback reason + AI budget + always-a-person list, offers ranked + contract waiting for buyer checks + cooling-off from state settings, offline phone inspection + arrears ladder to a notice for a person, trust ledger 226,330 + 126,500 + 5,000 - 450 = 357,380 + balanced reconciliation. Features 4 to 6 (lead routing and offers added, inspections merged into rentals). 'WhatsApp' agent shown as 'Messaging' (no app names as integrations). AI feed added (overnight; no response-time figures, no voice-call claims). Rules 4 to 3 (orphan in the 3-col grid; trust sign-off is feature 6; AML reporting rule added from the documents). FAQ 4 to 6 (state rules and trust accounting 'designed to support'; Pulse answer says different product). Folder price A$99 / 249 / 399 per user kept. docs/img/2-13 not used (fake KPIs and percentages, response-time claims, internal IDs E17 / S17, portal and messaging app source labels, live voice call screen). Extra roles: property managers line 'by each state\'s rules' softened to 'with settings for your state'.",
@@ -10996,7 +11189,7 @@ window.FD = (() => {
       "ind": "Construction",
       "icon": "construction",
       "summary": "A CRM for builders and trades, from the first enquiry to handover.",
-      "from": "From A$299 per company a month, billed yearly",
+      "from": "From $49 a month",
       "rowScene": "bpRow",
       "scene": "bdEnquiry",
       "desc": "BuildPulse answers new enquiries, books site visits, compares supplier quotes and keeps projects, purchase orders, site logs and handover lists in one place. AI agents draft the work, and anything that leaves the company waits for a person to approve it.",
@@ -11230,47 +11423,68 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "BuildPulse Pricing Benchmark 12/06 (latest build/docs/buildpulse-pricing-benchmark s.6, recommended): per company, billed yearly A$299 / A$749 / A$1,690 a month (monthly +15%: A$344 / A$861 / A$1,944), 5 / 15 / 40 users included (extra A$35 / 39 / 45), AI use A$50 / 150 / 400 a month, Enterprise from A$45,000 a year. Malaysia RM690 / 1,690 / 3,890 not shown. 11/28 per-user A$79 / 149 / 249 is the older build. 12/09: folder price used.",
-          "sub": "Priced per company, with users and AI use included.",
-          "foot": "Prices in Australian dollars per company, before GST. Monthly billing costs about 15% more. Indicative prices from the product documents.",
-          "items": [
-            {
-              "name": "Starter",
-              "lead": "For small builders and trades.",
-              "price": "A$299",
-              "unit": "/month, billed yearly",
-              "note": "5 users and A$50 of AI use a month included. Extra users A$35.",
-              "cta": "demo"
-            },
-            {
-              "name": "Builder",
-              "lead": "For growing builders.",
-              "price": "A$749",
-              "unit": "/month, billed yearly",
-              "note": "15 users and A$150 of AI use a month included. Extra users A$39.",
-              "cta": "demo"
-            },
-            {
-              "name": "Complete",
-              "lead": "For commercial contractors.",
-              "price": "A$1,690",
-              "unit": "/month, billed yearly",
-              "note": "40 users and A$400 of AI use a month included. Extra users A$45.",
-              "cta": "demo"
-            },
-            {
-              "name": "Enterprise",
-              "lead": "For large groups.",
-              "price": "A$45,000",
-              "unit": "/year, starting price",
-              "cta": "contact",
-              "checks": [
-                "Billed yearly",
-                "Planned with the Formee team"
+            "toggle": true,
+            "source": "12/10 (user decision): 12/07 CEO email CRM launch prices for the seven CRM editions it names (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse, KinderPulse CRM): Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month), 14-day trial like the other software tools. Folder prices are in archived.",
+            "sub": "Launch prices, the same for every edition on these plans.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To get started.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing teams.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For large building groups.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices; yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
+                }
               ]
             }
-          ]
-        },
+          },
         "extra": {
           "type": "roles",
           "title": "Set up for the way you build.",
@@ -11295,6 +11509,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$299 per company a month, billed yearly", "page.plans": {"source": "BuildPulse Pricing Benchmark 12/06 (latest build/docs/buildpulse-pricing-benchmark s.6, recommended): per company, billed yearly A$299 / A$749 / A$1,690 a month (monthly +15%: A$344 / A$861 / A$1,944), 5 / 15 / 40 users included (extra A$35 / 39 / 45), AI use A$50 / 150 / 400 a month, Enterprise from A$45,000 a year. Malaysia RM690 / 1,690 / 3,890 not shown. 11/28 per-user A$79 / 149 / 249 is the older build. 12/09: folder price used.", "sub": "Priced per company, with users and AI use included.", "foot": "Prices in Australian dollars per company, before GST. Monthly billing costs about 15% more. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "For small builders and trades.", "price": "A$299", "unit": "/month, billed yearly", "note": "5 users and A$50 of AI use a month included. Extra users A$35.", "cta": "demo"}, {"name": "Builder", "lead": "For growing builders.", "price": "A$749", "unit": "/month, billed yearly", "note": "15 users and A$150 of AI use a month included. Extra users A$39.", "cta": "demo"}, {"name": "Complete", "lead": "For commercial contractors.", "price": "A$1,690", "unit": "/month, billed yearly", "note": "40 users and A$400 of AI use a month included. Extra users A$45.", "cta": "demo"}, {"name": "Enterprise", "lead": "For large groups.", "price": "A$45,000", "unit": "/year, starting price", "cta": "contact", "checks": ["Billed yearly", "Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",
           "reason": "AI CRM hub refine: card price line added from this page's plans; card summary said engineering firms, the refined page is for residential builders, trades and commercial contractors",
@@ -11973,7 +12188,7 @@ window.FD = (() => {
       "ind": "Defence",
       "icon": "shield",
       "summary": "A CRM for defence contractors, designed to support export control and need-to-know.",
-      "from": "Priced with the Formee team",
+      "from": "From US$110 per user a month, billed yearly",
       "rowScene": "dfRow",
       "scene": "dnClear",
       "desc": "Defence CRM brings capture, tenders, contracts, export screening, offsets and sustainment into one system. It shows each person only what they are cleared to see, and keeps AI to preparing work for a named approver.",
@@ -12162,45 +12377,49 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only.",
-          "sub": "Planned with each organisation before it is set up.",
-          "foot": "Priced per user with a minimum number of users, plus dedicated deployments by quote. Talk to the Formee team about your organisation.",
-          "items": [
-            {
-              "name": "Core",
-              "lead": "For capture and contracts teams.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "CRM, tenders and requirements matrix",
-                "Contracts and obligations",
-                "Audit log"
-              ]
-            },
-            {
-              "name": "Professional",
-              "lead": "Adds export control and offsets.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Restricted-party screening",
-                "Classification suggestions",
-                "Offsets and cyber evidence"
-              ]
-            },
-            {
-              "name": "Enterprise",
-              "lead": "Adds sustainment and connections.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Asset readiness and reliability",
-                "Offline technician app",
-                "Dedicated deployment options"
-              ]
-            }
-          ]
-        },
+            "source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only. 12/10 (user): folder US$ prices shown on the page (tell the CEO they were put in from his document); buttons stay Talk to Our Team.",
+            "sub": "Priced per full user, billed yearly, with a minimum of 10 users.",
+            "foot": "Prices in US dollars per full user a month, billed yearly, before tax. Light users US$30 a month. Dedicated deployments and set-up are quoted with the Formee team.",
+            "items": [
+              {
+                "name": "Core",
+                "lead": "For capture and contracts teams.",
+                "price": "US$110",
+                "cta": "contact",
+                "checks": [
+                  "CRM, tenders and requirements matrix",
+                  "Contracts and obligations",
+                  "Audit log"
+                ],
+                "unit": "/user a month"
+              },
+              {
+                "name": "Professional",
+                "lead": "Adds export control and offsets.",
+                "price": "US$165",
+                "cta": "contact",
+                "checks": [
+                  "Restricted-party screening",
+                  "Classification suggestions",
+                  "Offsets and cyber evidence"
+                ],
+                "unit": "/user a month",
+                "rec": true
+              },
+              {
+                "name": "Enterprise",
+                "lead": "Adds sustainment and connections.",
+                "price": "US$225",
+                "cta": "contact",
+                "checks": [
+                  "Asset readiness and reliability",
+                  "Offline technician app",
+                  "Dedicated deployment options"
+                ],
+                "unit": "/user a month"
+              }
+            ]
+          },
         "extra": {
           "type": "roles",
           "title": "Built for the business side of defence work.",
@@ -12225,6 +12444,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "Defence CRM folder prices now shown (user 12/10); was Custom on every card. Restore by copying back.", "from": "Priced with the Formee team", "page.plans": {"source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only.", "sub": "Planned with each organisation before it is set up.", "foot": "Priced per user with a minimum number of users, plus dedicated deployments by quote. Talk to the Formee team about your organisation.", "items": [{"name": "Core", "lead": "For capture and contracts teams.", "price": "Custom", "cta": "contact", "checks": ["CRM, tenders and requirements matrix", "Contracts and obligations", "Audit log"]}, {"name": "Professional", "lead": "Adds export control and offsets.", "price": "Custom", "cta": "contact", "checks": ["Restricted-party screening", "Classification suggestions", "Offsets and cyber evidence"]}, {"name": "Enterprise", "lead": "Adds sustainment and connections.", "price": "Custom", "cta": "contact", "checks": ["Asset readiness and reliability", "Offline technician app", "Dedicated deployment options"]}]}},
         {
           "date": "2026-12-09",
           "reason": "12/09 rules: 'accredited' FAQ and every 'compliance' word removed (compliance matrix is now requirements matrix, export compliance officer is now export control officer). signoff kept (AI prepares, a named person signs off is the product core; only signoff page of the 18). The 4 v1 df- stills (top-bunched) replaced by 6 centred dn- stills with invented programmes, buyers, parties and assets (capture with explained win likelihood, solicitation to requirements matrix, contract clauses + offset 1.2 + 0.6 = 1.8 of 3.0, party screening + classification suggestions + licence, readiness 2 + 1 + 1 = 4 + offline job, the same list for two people). Features 4 to 6. Rules 4 to 3 (data location moved to the FAQ; avoids an orphan card). Roles added. FAQ 4 to 6. No AI section (default AI provider in the code is an echo stub; 17 agents not claimed). docs/img/2-11 not used (real armed forces and ministry names, internal agent IDs, a real aircraft name, mil email addresses, ammunition screens, WhatsApp).",

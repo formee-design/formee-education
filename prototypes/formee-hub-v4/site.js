@@ -70,7 +70,8 @@ window.FSite = (() => {
   const addCartBtn = p => buyable(p) ? `<button class="btn btn--md btn--outline" type="button" data-add-cart="${p.slug}" data-name="${p.name}">${I('shopping-cart', 18)}<span>Add to cart</span></button>` : '';
   const firstName = u => (u.name || '').trim().split(' ')[0] || 'Account';
   const tag = p => p.status ? `<span class="tag tag--soon">${p.status}</span>` : '';
-  const money = n => Number.isInteger(n) ? String(n) : n.toFixed(2);
+  // Thousands separator (12/10: MarketPulse A$1,590 showed as A$1590)
+  const money = n => Number(n).toLocaleString('en-US', Number.isInteger(n) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   // Page addresses (all pages sit in this folder)
   const URL_ = {
@@ -399,7 +400,7 @@ window.FSite = (() => {
       move();
       const key = t.dataset.period === 'annual' ? 'a' : 'm';
       $$('[data-m]').forEach(n => {
-        const from = parseFloat(n.textContent), to = parseFloat(n.dataset[key]);
+        const from = parseFloat(n.textContent.replace(/,/g, '')), to = parseFloat(n.dataset[key]);
         if (reduce) { n.textContent = money(to); return; }
         // Each count-up gets a token; a newer change (another period click or a plan switch) cancels the old one
         const run = n._countRun = (n._countRun || 0) + 1;
@@ -594,7 +595,7 @@ window.FSite = (() => {
     plotara: 'building-2', primeform: 'activity',
     bluegen: 'list-checks', pulse: 'megaphone', 'reception-24-7': 'headset', picker: 'shopping-cart', solopilot: 'send', clinicos: 'stethoscope', iceman: 'traffic-cone', 'ai-crm': 'layers'
   };
-  const appIcon = (p, b, size = 24, cls = '') => `<span class="app-icon${cls ? ' ' + cls : ''}" style="--c1:${b.c1};--c2:${b.c2}">${I(TOOL_ICON[p.slug] || b.icon, size)}</span>`;
+  const appIcon = (p, b, size = 24, cls = '') => `<span class="app-icon${cls ? ' ' + cls : ''}" style="--c1:${b.c1};--c2:${b.c2}">${I(TOOL_ICON[p.slug] || (p.parent && p.icon) || b.icon, size)}</span>`;
   const IND_ORDER = ['hr', 'sales-marketing', 'security', 'education', 'health', 'childcare', 'real-estate', 'sports'];
   // Industries in the site order (2026-11-30): mega menus and footer follow the same order as the home explorer and the Industries page.
   function byOrder() { return IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).concat(BUSINESSES.filter(b => !IND_ORDER.includes(b.id))); }

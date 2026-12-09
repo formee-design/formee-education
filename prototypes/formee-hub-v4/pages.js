@@ -105,7 +105,7 @@
       : it.cta === 'demo' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>`
       : it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
       : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
-    const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
+    const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
     // Own plans in the cart (2026-12-07): cards with a "buy" key get Add to cart with that plan (page.plans.buy, from the product's
     // documents). The trial line follows that tool's own trial (Plotara 30 days, Primeform 14, Lumina none: paid today).
     const buyOf = it => S.BUY_ON && pl.buy && it.buy ? pl.buy.items.find(x => x.key === it.buy) : null;
@@ -182,6 +182,9 @@
     const name = `<th scope="row"><a class="ap-tool" href="${p.external ? p.href : U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}</a></th>`;
     const btn = html => act ? `<td class="ap-act">${html}</td>` : '';
     if (p.external) return `<tr>${name}${wide(`<span class="ap-note">Own plans on the ${p.name} site</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`)}</tr>`;
+    // AI CRM (12/10): the launch plans seven editions share, then a link to every edition's plans on the AI CRM page
+    if (p.slug === 'ai-crm') { const lp = (CRM_EDITIONS.find(e => e.page && e.page.plans && e.page.plans.buy) || {}).page;
+      if (lp) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList({ items: lp.plans.items.filter(it => it.m != null) })}</span><span class="ap-note">Seven editions on the launch plans. Other editions have their own plans.</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`)}</tr>`; }
     if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">Priced with the Formee team for your site</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
     if (p.page && p.page.plans) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList(p.page.plans)}</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`)}</tr>`;
     return `<tr>${name}${paid.map(t => apCell(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}${btn(S.BUY_ON ? cartBtn(p.slug, `${p.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`)}</tr>`;
@@ -305,6 +308,32 @@
         <div class="ind-pr-head r up"><h2 class="tp-title">${b.name} pricing</h2><p class="tp-sub">${bd ? `Buy any tool on its own, or every ${b.name} tool in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : tools.length > 1 ? 'Choose a tool to see its plans.' : isContact(tools[0]) ? 'Set up for your site and priced with the Formee team.' : `Plans for ${tools[0].name}.`}</p></div>
         ${controls}
         ${opts.map((p, i) => `<div class="ind-pr-pane" data-tool="${p.slug}" data-save="${(!p.bundle && p.page && p.page.plans && p.page.plans.saveLabel) || ''}"${i ? ' hidden' : ''}>${seeAllFoot(p.bundle ? blockInner(bundleTable(b)) : pane(p), b)}</div>`).join('')}
+      </div>
+    </section>`;
+  };
+
+  // AI CRM pricing (12/10, user: like the industry pages): an Edition dropdown, each edition's own plan cards (page.plans, same as
+  // its page), the Monthly / Annual switch only where the edition has monthly prices, and a link to that edition's page below.
+  const crmPriceList = (p, b) => {
+    const eds = CRM_EDITIONS.filter(e => e.page && e.page.plans);
+    const pane = e => {
+      const tp = document.createElement('template'); tp.innerHTML = `<div>${blockInner(planTable(e, b))}</div>`;
+      const root = tp.content.firstElementChild;
+      let foot = root.querySelector('.pr-foot');
+      if (!foot) { root.insertAdjacentHTML('beforeend', '<div class="pr-foot r up"></div>'); foot = root.querySelector('.pr-foot'); }
+      foot.querySelectorAll('a.btn').forEach(a => a.remove());
+      foot.insertAdjacentHTML('beforeend', `<a class="btn btn--lg btn--outline" href="${U.tool(e)}"><span>View ${e.name}</span></a>`);
+      return root.innerHTML;
+    };
+    return `
+    <section class="section ind-pricing ind-pricing--pick tp-sec--band" id="pricing">
+      <div class="container">
+        <div class="ind-pr-head r up"><h2 class="tp-title">${p.name} pricing</h2><p class="tp-sub">Seven editions share the launch plans from $49 a month. The others have their own plans, in their own currency and unit.</p></div>
+        <div class="pricing-controls pricing-controls--split ind-pr-controls r up">
+          <span class="ind-pr-bill">${S.billingToggleHTML('billingPick')}</span>
+          <label class="ind-select"><span>Edition</span><select id="indTool">${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>
+        </div>
+        ${eds.map((e, i) => `<div class="ind-pr-pane" data-tool="${e.slug}" data-save="${e.page.plans.saveLabel || ''}"${i ? ' hidden' : ''}>${pane(e)}</div>`).join('')}
       </div>
     </section>`;
   };
@@ -734,17 +763,16 @@
     };
     const coreSec = (st, b) => {
       const eds = (st.editions || []).map(sl => CRM_EDITIONS.find(e => e.slug === sl)).filter(Boolean);
-      const more = CRM_EDITIONS.length - eds.length;
-      return `
+            return `
   <section class="tp-sec tp-statement tp-statement--core" style="${vars(b)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
       <div class="cx r up">
         <div class="cx__tier">
-          <span class="cx__label">Editions</span>
-          <ul class="cx-eds">${eds.map(e => `<li><span class="app-icon app-icon--xs" style="--c1:${b.c1};--c2:${b.c2}">${S.I(e.icon, 14)}</span>${e.name}</li>`).join('')}${more > 0 ? `<li class="cx-eds__more">+${more} more</li>` : ''}</ul>
+          <a class="cx-hub" href="#editions"><span><b>${CRM_EDITIONS.length} AI CRM editions</b><small>One for each industry</small></span></a>
         </div>
+        <div class="cx__stem" aria-hidden="true"></div>
         <div class="cx__wire" aria-hidden="true">${st.items.map(() => '<i></i>').join('')}</div>
         <div class="cx__core">
           <span class="cx__label">Shared core</span>
@@ -837,7 +865,7 @@
         </div>`}
       </div>
     </section>` : '',
-      pricing: p.external || p.status ? '' : isContact(p) ? contactPricing(p, b) : pg.plans ? planTable(p, b) : bundleTable(b, p),
+      pricing: p.external || p.status ? '' : p.slug === 'ai-crm' ? crmPriceList(p, b) : isContact(p) ? contactPricing(p, b) : pg.plans ? planTable(p, b) : bundleTable(b, p),
       faq: pg.faq ? `
     <section class="faq">
       <div class="container faq__grid">
@@ -848,7 +876,7 @@
       // Optional sections (2026-11-28): a one-line promise with pills, and plain principle cards.
       // AI CRM editions directory (v4, 12/09): one card per edition; editions with a page link to it, the rest to a demo request; e.from = where that edition's own plans start (same as its page)
       editions: pg.editions ? `
-    <section class="tp-sec">
+    <section class="tp-sec" id="editions">
       <div class="container">
         <h2 class="tp-title r up">${pg.editions.title}</h2>
         ${pg.editions.text ? `<p class="tp-sub r up">${pg.editions.text}</p>` : ''}

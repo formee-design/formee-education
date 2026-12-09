@@ -4,7 +4,7 @@
    Kept in its own file (with account.css) so it merges cleanly with other formee-hub work. pages.js calls FAccount[page]. */
 window.FAccount = (() => {
   'use strict';
-  const { BUSINESSES, PRICING } = window.FD;
+  const { BUSINESSES, PRICING, CRM_EDITIONS = [] } = window.FD;
   const S = window.FSite;
   const { $, $$, I, money, appIcon } = S;
   const q = new URLSearchParams(location.search);
@@ -26,7 +26,9 @@ window.FAccount = (() => {
      - Tools with their own plans (Lumina, Primeform, Plotara): plans, prices and trial from page.plans.buy in data.js,
        taken from each product's own documents (Lumina: no trial, paid today; Primeform 14 days; Plotara 30 days).
      - Team-priced tools and external products (Pulse) are not sold here. */
-  const ALL = BUSINESSES.flatMap(b => b.products.map(p => ({ p, b })));
+  // AI CRM editions (12/10): the seven on the CEO's 12/07 launch prices have page.plans.buy, so they are sold here like Lumina or Plotara
+  const CRM_B = BUSINESSES.find(b => b.products.some(p => p.slug === 'ai-crm'));
+  const ALL = BUSINESSES.flatMap(b => b.products.map(p => ({ p, b }))).concat(CRM_B ? CRM_EDITIONS.map(p => ({ p, b: CRM_B })) : []);
   const shared = p => !p.external && !p.status && p.pricing !== 'contact' && !(p.page && (p.page.pricing === 'contact' || p.page.plans));
   const ownBuy = p => !p.external && !p.status && p.page && p.page.plans && p.page.plans.buy;
   const TOOLS = ALL.filter(x => shared(x.p));
@@ -281,8 +283,8 @@ window.FAccount = (() => {
   const pickName = x => x.kind === 'bundle' ? `${x.bd.name} (save ${PRICING.bundleDiscount}%): ${x.tools.map(t => t.p.short || t.p.name).join(', ')}` : x.p.name;
   const pickGroups = () => S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).map(b => ({ b, items: [
     ...BUNDLES.filter(x => x.b === b).map(x => ({ kind: 'bundle', id: x.bd.id, ...x })),
-    ...b.products.filter(p => !p.status).map(p => ({ kind: 'tool', id: p.slug, p,
-      off: p.external ? `On the ${p.name} site` : TOOLS.concat(OWN).some(x => x.p === p) ? '' : 'Talk to Our Team' }))
+    ...b.products.filter(p => !p.status).flatMap(p => p.slug === 'ai-crm' ? CRM_EDITIONS : [p]).map(p => ({ kind: 'tool', id: p.slug, p,
+      off: p.external ? `On the ${p.name} site` : TOOLS.concat(OWN).some(x => x.p === p) ? '' : p.parent === 'ai-crm' ? 'Request a demo' : 'Talk to Our Team' }))
   ] })).filter(g => g.items.length);
   const pickMenuHTML = picked => { const own = ownedIds(); return pickGroups().map(g => `
     <div class="buy-pick__group" role="presentation">${g.b.name}</div>
