@@ -253,6 +253,15 @@ GALLERY = {
         ('logo4.jpg', '로고 시안 4 · Abstract Symbol', 'logo'),
         ('logo5.jpg', '로고 시안 5 · Light / Dark', 'logo'),
     ]),
+    '2-22': ('Sales & Marketing (MarketPulse)/docs/MarketPulse_Client_Mockups.zip (클라이언트용 목업 10장 중 5장, 데모 데이터)', [
+        ('1.jpg', 'Home dashboard (01)'), ('2.jpg', 'Unified inbox (02)'), ('3.jpg', 'Pipeline (03)'),
+        ('4.jpg', 'Approvals · 협상 (04)'), ('5.jpg', 'Campaign · 소셜 캘린더 (09)'),
+    ]),
+    '2-20': ('logistics/docs/Logistics CRM - System Architecture.docx 그림 1~4 + code/phase12.zip 앱 아이콘 (화면 캡처·목업 없음, logos 폴더 비어 있음)', [
+        ('1.jpg', '논리 아키텍처 (그림 1)'), ('2.jpg', '에이전트 실행 흐름 · 정책 확인, 승인, 감사 (그림 2)'),
+        ('3.jpg', '테넌트 분리 수준별 라우팅 (그림 3)'), ('4.jpg', '오프라인 동기화 (그림 4)'),
+        ('logo1.jpg', '앱 아이콘 (app/web/app/icon.svg)', 'logo'),
+    ]),
     '2-15': ('HR_Module_Concept_Document_v1.docx 그림 (Yejin의 FME_HR-Tool HTML 프로토타입 화면, 샘플 데이터)', [
         ('1.jpg', 'Jobs Management · Overview (그림 2)'),
         ('2.jpg', '공고 지원자 목록: AI 매치, 단계, 리스크 (그림 4)'),
