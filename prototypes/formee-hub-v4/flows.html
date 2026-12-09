@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Screens by case · Formee</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+    body { margin: 0; background: var(--color-neutral-50); color: var(--color-neutral-900); font-family: 'DM Sans', system-ui, sans-serif; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: var(--spacing-4xl) var(--spacing-xl) var(--spacing-6xl); }
+    h1 { margin: 0 0 var(--spacing-xs); font-size: var(--font-size-display-md); line-height: var(--line-height-display-md); font-weight: var(--font-weight-semibold); }
+    .lead { margin: 0 0 var(--spacing-2xl); font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); color: var(--color-neutral-600); }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-3xl); }
+    .bar small { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+    .grp { margin-bottom: var(--spacing-2xl); padding: var(--spacing-xl) var(--spacing-2xl); border-radius: var(--radius-2xl); background: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+    .grp h2 { margin: 0 0 var(--spacing-sm); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-semibold); }
+    .row { display: grid; grid-template-columns: var(--spacing-4xl) minmax(0, 1fr) auto; gap: var(--spacing-lg); align-items: center; padding: var(--spacing-md) 0; border-top: var(--border-width-1) solid var(--color-neutral-150); }
+    .row:first-of-type { border-top: 0; }
+    .n { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); font-variant-numeric: tabular-nums; }
+    .row b { display: block; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); }
+    .row span { display: block; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-600); }
+    .row code { font-size: var(--font-size-text-xs); color: var(--color-neutral-500); }
+    button { height: var(--spacing-4xl); padding: 0 var(--spacing-lg); border: var(--border-width-1) solid var(--color-neutral-300); border-radius: var(--radius-lg); background: var(--color-neutral-0); color: var(--color-neutral-900); font: inherit; font-size: var(--font-size-text-md); font-weight: var(--font-weight-medium); cursor: pointer; white-space: nowrap; }
+    button:hover { border-color: var(--color-neutral-500); }
+    .grp .note { margin: var(--spacing-sm) 0 0; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+  </style>
+</head>
+<!-- Handoff index (12/07): every screen and case of the Formee hub prototype. Each Open button sets the prototype data in this browser
+     (log-in, cart, order, account state in localStorage) and opens the page. Not linked from the site (noindex). -->
+<body>
+  <div class="wrap">
+    <h1>Screens by case</h1>
+    <p class="lead">Every screen and state in the Formee hub prototype. Open sets up the data for that case in this browser, then opens the page.</p>
+    <div class="bar"><button type="button" id="reset">Reset prototype data</button><small>Clears log-in, cart, orders and the account state chip in this browser.</small></div>
+    <div id="list"></div>
+  </div>
+  <script>
+  (() => {
+    const D = 864e5, now = Date.now();
+    const USER = { name: 'Sam Lee', email: 'sam@company.com', company: 'Northside College' };
+    const REGION = 'Australia East (Sydney)';
+    const MIXED = { items: [{ id: 'bluegen', plan: 'standard', period: 'month' }, { id: 'education-bundle', plan: 'standard', period: 'year' }, { id: 'plotara', plan: 'owners', period: 'month' }], region: REGION };
+    const LUMINA = { items: [{ id: 'lumina-for-kids', plan: 'family', period: 'year' }], region: '' };
+    const ORDER = { items: [{ id: 'hr-module', plan: 'standard', period: 'month', started: now - 40 * D }, { id: 'education-bundle', plan: 'standard', period: 'month', started: now - 3 * D }], region: REGION, started: now - 40 * D };
+    // set: undefined = leave as is, null = remove
+    const G = [
+      ['Discover', [
+        ['Home', 'Hero, industries, Get started steps, pricing teaser, FAQ', 'v4.html'],
+        ['Industries', 'All 8 industries', 'industries.html'],
+        ['Industry with a bundle', 'Education: tool cards, bundle card, pricing with Add to cart', 'industry.html?id=education'],
+        ['Industry without a bundle', 'Sales and Marketing: BlueGen + Pulse (Visit Pulse)', 'industry.html?id=sales-marketing'],
+        ['Industry priced with the team', 'Childcare: Talk to Our Team only, no cart', 'industry.html?id=childcare'],
+        ['Tool on the shared plans', 'BlueGen: Basic / Standard / Premium, 14-day trial, Add to cart', 'tool.html?id=bluegen'],
+        ['Tool with its own plans and a 30-day trial', 'Plotara', 'tool.html?id=plotara'],
+        ['Tool paid when bought (no trial)', 'Lumina for Kids', 'tool.html?id=lumina-for-kids'],
+        ['Tool priced with the team', 'BigBrother: Talk to Our Team', 'tool.html?id=bigbrother'],
+        ['Pricing', 'All tools by industry, industry filter adds Add to cart buttons, FAQ', 'pricing.html']
+      ], 'Add to cart on any card shows a toast with View cart and updates the header badge.'],
+      ['Contact and demo', [
+        ['Contact us', 'Question form', 'contact.html'],
+        ['Request a demo', 'Same form on the demo topic', 'contact.html?topic=demo'],
+        ['Demo request sent', 'Done state', 'contact.html?topic=demo&sent=1']
+      ]],
+      ['Cart and checkout', [
+        ['Empty cart', '', 'cart.html', { cart: { items: [], region: '' } }],
+        ['Cart, logged out', 'Tool, bundle and own-plan tool; per-line plan and Monthly / Yearly with savings', 'cart.html', { user: null, cart: MIXED, order: null }],
+        ['Cart, region picked for you', 'First purchase: the data region is picked from the location and can be changed', 'cart.html', { user: null, cart: { ...MIXED, region: '' }, order: null }],
+        ['Cart with Lumina only', 'Paid today, no region card', 'cart.html', { user: null, cart: LUMINA, order: null }],
+        ['Log in modal', 'Continue to checkout when logged out', 'cart.html?auth=login', { user: null, cart: MIXED, order: null }],
+        ['Create account modal', '"Create an account" in the modal', 'cart.html?auth=signup', { user: null, cart: MIXED, order: null }],
+        ['Email code modal', '6-digit code after creating an account', 'cart.html?auth=code', { user: null, cart: MIXED, order: null }],
+        ['Payment, logged out', 'Log in / Create account buttons open the modal', 'cart.html?step=payment', { user: null, cart: MIXED, order: null }],
+        ['Payment, logged in', 'Account, order and Check out (goes to Stripe Checkout in production)', 'cart.html?step=payment', { user: USER, cart: MIXED, order: null }],
+        ['Confirmation, free trials', 'Per-tool trial end dates', 'cart.html?step=done', { user: USER, cart: MIXED }],
+        ['Confirmation, paid today', 'Lumina for Kids', 'cart.html?step=done', { user: USER, cart: LUMINA }],
+        ['Second purchase: a tool you already have', 'Warning on the line, checkout off; the account region is used, so no region card', 'cart.html', { user: USER, order: ORDER, state: null, cart: { items: [{ id: 'hr-module', plan: 'standard', period: 'month' }, { id: 'bluegen', plan: 'standard', period: 'month' }], region: '' } }]
+      ], 'Stripe Checkout itself (card, Apple Pay, tax) is Stripe\'s hosted page and is not drawn here.'],
+      ['Log in and sign up', [
+        ['Log in', '', 'login.html', { user: null }],
+        ['Create account', '', 'signup.html', { user: null }],
+        ['Email code', '6-digit code, Back, Resend in 30s', 'signup.html?step=code', { user: null }],
+        ['Forgot password', '', 'login.html?step=reset', { user: null }],
+        ['Reset link sent', '', 'login.html?step=reset&sent=1', { user: null }]
+      ], 'Empty or wrong fields show the inline error on submit.'],
+      ['Account', [
+        ['Logged out', 'Log in prompt', 'account.html', { user: null }],
+        ['No tools yet', 'Explore tools, empty Subscriptions and Billing', 'account.html#subscriptions', { user: USER, order: null, state: 'none' }],
+        ['Tools tab', 'Your tools on top (Open), More tools with industry chips', 'account.html?sample#tools', { user: USER, state: 'trial' }],
+        ['Subscriptions: trial and active mixed', 'One card per tool, own dates; trial banner names the next tool', 'account.html?sample#subscriptions', { user: USER, state: 'trial' }],
+        ['Subscriptions: all active', '', 'account.html?sample#subscriptions', { user: USER, state: 'active' }],
+        ['Subscriptions: payment failed', 'Red banner, Update card', 'account.html?sample#subscriptions', { user: USER, state: 'failed' }],
+        ['Subscriptions: cancelled', 'Access until, Resume', 'account.html?sample#subscriptions', { user: USER, state: 'cancelled' }],
+        ['Billing', 'Card, billing email, data region, history per tool', 'account.html?sample#billing', { user: USER, state: 'active' }],
+        ['Profile', 'Profile, password, log out', 'account.html#profile', { user: USER }]
+      ], 'Change plan, Cancel, Update card and Manage in Stripe open the Stripe customer portal in production (a toast here).']
+    ];
+    const KEYS = { user: 'formeeV4User', cart: 'formeeV4Cart', order: 'formeeV4Order', state: 'formeeV4AcctState' };
+    const apply = set => Object.entries(set || {}).forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(KEYS[k]); else localStorage.setItem(KEYS[k], typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) { /* storage unavailable */ } });
+    let n = 0;
+    document.getElementById('list').innerHTML = G.map(([name, rows, note]) => `
+      <section class="grp"><h2>${name}</h2>${rows.map(([t, d, url], i) => `
+        <div class="row"><span class="n">${++n}</span><div><b>${t}</b>${d ? `<span>${d}</span>` : ''}<code>${url}</code></div><button type="button" data-g="${G.findIndex(g => g[0] === name)}" data-i="${i}">Open</button></div>`).join('')}
+        ${note ? `<p class="note">${note}</p>` : ''}</section>`).join('');
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-g]');
+      if (b) { const r = G[b.dataset.g][1][b.dataset.i]; apply(r[3]); location.href = r[2]; return; }
+      if (e.target.id === 'reset') { Object.values(KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (x) { /* storage unavailable */ } }); e.target.textContent = 'Cleared'; }
+    });
+  })();
+  </script>
+</body>
+</html>
