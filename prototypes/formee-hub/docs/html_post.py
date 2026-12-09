@@ -221,6 +221,13 @@ GALLERY = {
         ('4.jpg', 'Analytics · Meta Ads'),
         ('5.jpg', 'Characters'),
     ]),
+    '2-11': ('Defence/docs/Defence CRM v2 Interface Mockups.zip › English (실제 UI 캡처 영어 37장 중 5장, 데모 데이터)', [
+        ('1.jpg', 'Dashboard (en-01)'),
+        ('2.jpg', 'Tenders (en-03a)'),
+        ('3.jpg', 'Compliance · 제한 당사자 심사 (en-04a)'),
+        ('4.jpg', 'Ammunition lots (en-06a)'),
+        ('5.jpg', 'Approval queue (en-07b)'),
+    ]),
     '2-28': ('Reception 24:7/docs/03_Concept_Design.docx 그림 3~7 (와이어프레임, 화면 안 이름은 Concierge. 코드에 웹 화면 11개가 있지만 캡처 파일은 없음)', [
         ('1.jpg', 'Home (그림 3)'),
         ('2.jpg', 'Conversations, 통합 받은편지함 (그림 4)'),
