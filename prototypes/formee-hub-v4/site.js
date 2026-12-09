@@ -104,6 +104,15 @@ window.FSite = (() => {
   const LOGO = '<img class="hub-logo__img hub-logo__img--dark" src="assets/logo-formee.png" alt="Formee" width="110" height="28"><img class="hub-logo__img hub-logo__img--light" src="assets/logo-formee-white.png" alt="" aria-hidden="true" width="110" height="28">';
   const LOGO_FOOT = '<img class="hub-logo__img" src="assets/logo-formee.png" alt="Formee" width="110" height="28">';
 
+  // Products for every industry (2026-12-09): kept out of the eight industry blocks, shown as one "Across industries" row in both mega menus
+  const ACROSS = ['ai-crm', 'reception-24-7'];
+  const acrossTools = () => ACROSS.map(s => BUSINESSES.flatMap(b => b.products).find(p => p.slug === s)).filter(Boolean);
+  const acrossHTML = () => `
+          <div class="mega-across mega-col" style="--i:8">
+            <span class="mega-across__label">Across industries</span>
+            <ul class="mega-across__list">${acrossTools().map(p => `<li><a href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}${p.editions ? `<small class="mega-sub">${p.editions} editions</small>` : ''}</a></li>`).join('')}</ul>
+          </div>`;
+
   function headerHTML(active) {
     const on = k => active === k ? ' is-current' : '';
     return `
@@ -142,7 +151,7 @@ window.FSite = (() => {
               <span class="mega-row__icon">${I(b.icon, 22)}</span>
               <span class="mega-row__text"><b>${b.name}</b><small>${b.tagline}</small></span>
             </a>`).join('')}
-          </div>
+          </div>${acrossHTML()}
           <div class="mega-menu__foot">
             <a class="link-arrow mega-foot__all" href="${URL_.industries}">All eight industries ${ARROW}</a>
             <span>Not sure where to start? <a class="mega-foot__link" href="${URL_.contact()}">Contact us</a></span>
@@ -155,9 +164,9 @@ window.FSite = (() => {
           <div class="mega-menu__grid">${byOrder().map((b, i) => `
             <div class="mega-col" style="--i:${i}">
               <span class="mega-cat mega-cat--label">${b.name}</span>
-              <ul class="mega-list">${b.products.map(p => `<li><a href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}${tag(p)}${p.editions ? `<small class="mega-sub">${p.editions} editions</small>` : ''}</a></li>`).join('')}</ul>
+              <ul class="mega-list">${b.products.filter(p => !ACROSS.includes(p.slug)).map(p => `<li><a href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}${tag(p)}${p.editions ? `<small class="mega-sub">${p.editions} editions</small>` : ''}</a></li>`).join('')}</ul>
             </div>`).join('')}
-          </div>
+          </div>${acrossHTML()}
           <div class="mega-menu__foot">
             <a class="link-arrow mega-foot__all" href="${URL_.products}">All ${TOOLS} tools ${ARROW}</a>
           </div>

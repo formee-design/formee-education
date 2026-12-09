@@ -3500,7 +3500,7 @@ window.FD = (() => {
           ],
           [
             "STOP by default",
-            "Any fault turns the sign to STOP, and two robots never show SLOW together.",
+            "Designed to turn the sign to STOP on any fault, and never to show SLOW at both ends.",
             "octagon-x"
           ],
           [
@@ -3549,13 +3549,13 @@ window.FD = (() => {
           "features": [
             {
               "title": "STOP/SLOW signalling",
-              "text": "Two robots run each end of a lane closure, with layered checks so both never show SLOW.",
+              "text": "Two robots run each end of a lane closure, with layered checks designed so both ends never show SLOW.",
               "points": [
                 "Signed handover between the two ends",
                 "Turns to STOP if the link drops",
                 "Green time follows the queue, within set limits"
               ],
-              "visual": "scene:icPaddles",
+              "visual": "scene:icSignal",
               "still": true
             },
             {
@@ -3566,7 +3566,7 @@ window.FD = (() => {
                 "Alerts to workers' wearables and a horn",
                 "Approved site plant does not raise alarms"
               ],
-              "visual": "scene:icCones",
+              "visual": "scene:icZone",
               "still": true
             },
             {
@@ -3577,7 +3577,7 @@ window.FD = (() => {
                 "Refuses loads above the cart rating",
                 "Spreading logged for every square metre"
               ],
-              "visual": "scene:icCarry",
+              "visual": "scene:icWork",
               "still": true
             },
             {
@@ -3588,7 +3588,7 @@ window.FD = (() => {
                 "Independent stop if the robot freezes",
                 "Public roads locked without an approval"
               ],
-              "visual": "scene:icVehicle",
+              "visual": "scene:icDrive",
               "still": true
             }
           ],
@@ -3616,10 +3616,201 @@ window.FD = (() => {
               ],
               [
                 "id-card",
-                "Licence"
+                "Role licence"
               ]
             ],
             "cases": [
+              {
+                "ask": "Switch to STOP/SLOW",
+                "sub": "Lane 2, end A",
+                "checks": [
+                  [
+                    "ok",
+                    "Paddle fitted"
+                  ],
+                  [
+                    "ok",
+                    "Traffic plan approved"
+                  ],
+                  [
+                    "ok",
+                    "Supervisor on shift"
+                  ],
+                  [
+                    "ok",
+                    "Within limits"
+                  ],
+                  [
+                    "ok",
+                    "Role licensed"
+                  ]
+                ],
+                "out": [
+                  "ok",
+                  "Role starts",
+                  "Supervisor can stop it at any time"
+                ]
+              },
+              {
+                "ask": "Switch to carrying",
+                "sub": "Store to Bay 3",
+                "checks": [
+                  [
+                    "no",
+                    "Cart not attached"
+                  ],
+                  [
+                    "ok",
+                    "Site plan approved"
+                  ],
+                  [
+                    "ok",
+                    "Supervisor on shift"
+                  ],
+                  [
+                    "ok",
+                    "Within limits"
+                  ],
+                  [
+                    "ok",
+                    "Role licensed"
+                  ]
+                ],
+                "out": [
+                  "no",
+                  "Stays as it is",
+                  "The site team is told which check failed"
+                ]
+              },
+              {
+                "ask": "Switch to ice clearing",
+                "sub": "Ramp A, before the shift",
+                "checks": [
+                  [
+                    "ok",
+                    "Spreader fitted"
+                  ],
+                  [
+                    "ok",
+                    "Site plan approved"
+                  ],
+                  [
+                    "ok",
+                    "Supervisor on shift"
+                  ],
+                  [
+                    "ok",
+                    "Within limits"
+                  ],
+                  [
+                    "ok",
+                    "Role licensed"
+                  ]
+                ],
+                "out": [
+                  "ok",
+                  "Role starts",
+                  "Spreading logged per square metre"
+                ]
+              }
+            ],
+            "foot": "Every check and role switch is written to the site log."
+          },
+          "principles": {
+            "type": "rules",
+            "title": "How Iceman behaves on site.",
+            "items": [
+              [
+                "octagon-x",
+                "STOP by default.",
+                "Designed to turn the sign to STOP and stop safely on any fault."
+              ],
+              [
+                "power",
+                "A person can stop it.",
+                "Supervisors can stop one robot or the whole fleet from the console."
+              ],
+              [
+                "lock",
+                "No public roads without approval.",
+                "Driving on public roads stays locked until an approval for that site is recorded."
+              ]
+            ]
+          },
+          "extra": {
+            "type": "roles",
+            "title": "Built for work zones.",
+            "text": "Where crews work next to traffic, materials and weather.",
+            "items": [
+              [
+                "construction",
+                "Road-works contractors",
+                "Fewer people standing next to live traffic."
+              ],
+              [
+                "building-2",
+                "Construction sites",
+                "Materials moved and paths cleared around the crew."
+              ],
+              [
+                "snowflake",
+                "Winter sites",
+                "Ice cleared from ramps and walkways before work starts."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does Iceman work on public roads?",
+              "Not without approval. Driving on public roads stays locked until an approval for that site is recorded, and rules differ by country."
+            ],
+            [
+              "What happens if something goes wrong?",
+              "The robot is designed to turn its sign to STOP and stop safely on any fault, and supervisors can stop one robot or the whole fleet from the console."
+            ],
+            [
+              "Which robot does it use?",
+              "Iceman is built to work with humanoid robots from several makers. The robot is confirmed with each project."
+            ],
+            [
+              "Where is data kept?",
+              "Iceman is designed to run in-country, starting with Australia and Malaysia."
+            ],
+            [
+              "How can I try Iceman?",
+              "Contact the Formee team to talk about a pilot on your site."
+            ]
+          ]
+        },
+        "archived": [
+          {
+            "date": "2026-12-09",
+            "reason": "Page refine 12/09: absolute \"never\" softened to \"designed to\" (all results so far are from simulation).",
+            "highlights.1": [
+              "STOP by default",
+              "Any fault turns the sign to STOP, and two robots never show SLOW together.",
+              "octagon-x"
+            ]
+          },
+          {
+            "date": "2026-12-09",
+            "reason": "Page refine 12/09: feature stills redrawn centred in the stage (ic-f flex: icSignal, icZone, icWork, icDrive); v1 scenes kept in scenes.js. Feature 1 text softened to \"designed so\".",
+            "page.features.visuals": [
+              "scene:icPaddles",
+              "scene:icCones",
+              "scene:icCarry",
+              "scene:icVehicle"
+            ],
+            "page.features.0.text": "Two robots run each end of a lane closure, with layered checks so both never show SLOW."
+          },
+          {
+            "date": "2026-12-09",
+            "reason": "Page refine 12/09: gates kept (role switch checks are the product core); Licence column read as a driving licence, now the role licence; a third case (carrying, tool not attached) added.",
+            "page.journey.cols.4": [
+              "id-card",
+              "Licence"
+            ],
+            "page.journey.cases": [
               {
                 "ask": "Switch to STOP/SLOW",
                 "sub": "Lane 2, end A",
@@ -3682,79 +3873,52 @@ window.FD = (() => {
                   "The site team is told why"
                 ]
               }
-            ],
-            "foot": "Every check and role switch is written to the site log."
+            ]
           },
-          "principles": {
-            "type": "rules",
-            "title": "How Iceman behaves on site.",
-            "items": [
-              [
-                "octagon-x",
-                "STOP by default.",
-                "Any fault turns the sign to STOP and the robot stops safely."
-              ],
-              [
-                "shield-check",
-                "Never SLOW at both ends.",
-                "Layered checks keep two robots from showing SLOW together."
-              ],
-              [
-                "power",
-                "A person can stop it.",
-                "Supervisors can stop one robot or the whole fleet from the console."
-              ],
-              [
-                "lock",
-                "No public roads without approval.",
-                "Driving on public roads stays locked until an approval for that site is recorded."
+          {
+            "date": "2026-12-09",
+            "reason": "Page refine 12/09: rules 4 to 3 (no orphan in the 3-column grid); \"Never SLOW at both ends\" is feature 1 and a highlight.",
+            "page.principles.items.1": [
+              "shield-check",
+              "Never SLOW at both ends.",
+              "Layered checks keep two robots from showing SLOW together."
+            ]
+          },
+          {
+            "date": "2026-12-09",
+            "reason": "Page refine 12/09: extra photo cards to roles (no photos chosen; no robot photos).",
+            "page.extra": {
+              "title": "Built for work zones.",
+              "text": "Where crews work next to traffic, materials and weather.",
+              "items": [
+                [
+                  "construction",
+                  "Road-works contractors",
+                  "Fewer people standing next to live traffic.",
+                  "Photo: road-works lane closure"
+                ],
+                [
+                  "building-2",
+                  "Construction sites",
+                  "Materials moved and paths cleared around the crew.",
+                  "Photo: construction site walkway"
+                ],
+                [
+                  "snowflake",
+                  "Winter sites",
+                  "Ice cleared from ramps and walkways before work starts.",
+                  "Photo: icy ramp at a site"
+                ]
               ]
-            ]
+            }
           },
-          "extra": {
-            "title": "Built for work zones.",
-            "text": "Where crews work next to traffic, materials and weather.",
-            "items": [
-              [
-                "construction",
-                "Road-works contractors",
-                "Fewer people standing next to live traffic.",
-                "Photo: road-works lane closure"
-              ],
-              [
-                "building-2",
-                "Construction sites",
-                "Materials moved and paths cleared around the crew.",
-                "Photo: construction site walkway"
-              ],
-              [
-                "snowflake",
-                "Winter sites",
-                "Ice cleared from ramps and walkways before work starts.",
-                "Photo: icy ramp at a site"
-              ]
-            ]
-          },
-          "faq": [
-            [
-              "Does Iceman work on public roads?",
-              "Not without approval. Driving on public roads stays locked until an approval for that site is recorded, and rules differ by country."
-            ],
-            [
-              "What happens if something goes wrong?",
-              "The robot is designed to turn its sign to STOP and stop safely on any fault, and supervisors can stop one robot or the whole fleet from the console."
-            ],
-            [
-              "Which robot does it use?",
-              "Iceman is built to work with humanoid robots from several makers. The robot is confirmed with each project."
-            ],
-            [
-              "How can I try Iceman?",
-              "Contact the Formee team to talk about a pilot on your site."
-            ]
-          ]
-        },
-        "archived": []
+          {
+            "date": "2026-12-09",
+            "reason": "Page refine 12/09: rule text softened to \"designed to\" (simulation only so far).",
+            "page.principles.items.0.2": "Any fault turns the sign to STOP and the robot stops safely."
+          }
+        ],
+        "pricingSource": "No price in the Iceman folder: only six pricing models (D-009: per tonne, per incident, monthly subscription, robot-hour per role, per lane closure or shift, annual lease with uptime), rate tables marked placeholder (\"not for invoicing\", ADR 0027, migrations 0014). MYR test values and scenario file are not prices. Hardware and site service, so consult-type (Talk to Our Team), 12/09."
       }
     ],
     "c1": "var(--color-scale-red-300)",
@@ -4747,18 +4911,18 @@ window.FD = (() => {
                 "A waitlist with an alert when a slot opens",
                 "Your clinic's fees, never an invented discount"
               ],
-              "visual": "scene:ciLadder",
+              "visual": "scene:ciTimes",
               "still": true
             },
             {
               "title": "A calendar you can trust",
-              "text": "Every booking goes through one schedule, so the same slot is never booked twice.",
+              "text": "Every booking goes through one schedule, designed so the same slot is never booked twice.",
               "points": [
                 "Times held during the conversation",
                 "Cancelled slots offered to the waitlist",
                 "Doctors' own calendar time respected"
               ],
-              "visual": "scene:ciWeek",
+              "visual": "scene:ciSchedule",
               "still": true
             },
             {
@@ -4769,7 +4933,7 @@ window.FD = (() => {
                 "Freed slots offered to the waitlist",
                 "After-hours mode with your own message"
               ],
-              "visual": "scene:ciReminder",
+              "visual": "scene:ciRemind",
               "still": true
             },
             {
@@ -4780,7 +4944,7 @@ window.FD = (() => {
                 "Clinical questions sent to the doctor as a task",
                 "Urgent symptoms get emergency instructions"
               ],
-              "visual": "scene:ciConsole",
+              "visual": "scene:ciDesk",
               "still": true
             }
           ],
@@ -4811,7 +4975,7 @@ window.FD = (() => {
               [
                 "circle-alert",
                 "Flags urgent cases",
-                "Spots urgent symptoms and hands over to staff."
+                "Flags urgent symptoms and hands over to staff."
               ]
             ]
           },
@@ -4830,43 +4994,31 @@ window.FD = (() => {
                 "Emergency instructions are given and your team is alerted."
               ],
               [
-                "id-card",
-                "Identity first.",
-                "Name and date of birth are checked before any booking details are shared."
-              ],
-              [
                 "headset",
                 "A person whenever asked.",
                 "It says it is an AI assistant and passes the patient to your team on request, with a summary."
-              ],
-              [
-                "receipt",
-                "Your fees, your rules.",
-                "What to offer comes from your clinic's rules, and fees from your own price list."
               ]
             ]
           },
           "extra": {
+            "type": "roles",
             "title": "Built for busy clinics.",
             "text": "From a single GP practice to a group of sites.",
             "items": [
               [
                 "stethoscope",
                 "GP and family clinics",
-                "Fewer missed calls and a fuller, better-matched day.",
-                "Photo: small GP clinic front desk"
+                "Fewer missed calls and a fuller, better-matched day."
               ],
               [
                 "trending-up",
                 "Practice managers",
-                "Clear numbers on calls answered, bookings made and gaps filled.",
-                "Photo: practice owner checking the week"
+                "Clear numbers on calls answered, bookings made and gaps filled."
               ],
               [
                 "users",
                 "Reception teams",
-                "Time back for the patients standing at the desk.",
-                "Photo: receptionist with a patient"
+                "Time back for the patients standing at the desk."
               ]
             ]
           },
@@ -4889,7 +5041,7 @@ window.FD = (() => {
             ]
           ],
           "plans": {
-            "source": "ClinicOS folder: Concept Design ch.7 and Deck slide 14 (working hypotheses, USD): Reception US$499 per location a month with 1,500 AI minutes, about US$0.12 a minute after that; Practice +US$149 per clinician a month; Growth add-on US$199 per location a month; Network custom. No annual discount and no trial in the folder (12/09: folder prices used).",
+            "source": "ClinicOS folder: Concept Design ch.7 and Deck slide 14 (working hypotheses, USD): Reception US$499 per location a month with 1,500 AI minutes, about US$0.12 a minute after that; Practice +US$149 per clinician a month; Growth add-on US$199 per location a month; Network custom. No annual discount and no trial in the folder (12/09: folder prices used). Showing ClinicOS prices on the hub is still pending CEO confirmation (summary layout suggests Talk to Our Team until then).",
             "sub": "Priced per location, with add-ons for clinicians and growth.",
             "foot": "Prices in US dollars per month, before tax. Extra AI minutes about US$0.12 each. WhatsApp conversation fees are passed on at cost. Launch prices, reviewed after the first quarter.",
             "items": [
@@ -4940,7 +5092,18 @@ window.FD = (() => {
             ]
           }
         },
-        "archived": []
+        "archived": [
+          {
+            "date": "2026-12-09",
+            "reason": "12/09 rules: feature stills redrawn centred in the stage (ci-f flex; v1 scenes kept in scenes.js), max 3 to 4 rules with no orphan row (identity check is journey step 2, fees are in feature 1), photo placeholders replaced by roles, absolute 'never booked twice' softened, 'Spots' to 'Flags' for urgent symptoms",
+            "features[].visual": ["scene:ciLadder", "scene:ciWeek", "scene:ciReminder", "scene:ciConsole"],
+            "features[1].text": "Every booking goes through one schedule, so the same slot is never booked twice.",
+            "ai.side[2][2]": "Spots urgent symptoms and hands over to staff.",
+            "principles.items[2]": ["id-card", "Identity first.", "Name and date of birth are checked before any booking details are shared."],
+            "principles.items[4]": ["receipt", "Your fees, your rules.", "What to offer comes from your clinic's rules, and fees from your own price list."],
+            "extra": {"type": "photo", "items": [["stethoscope", "GP and family clinics", "Fewer missed calls and a fuller, better-matched day.", "Photo: small GP clinic front desk"], ["trending-up", "Practice managers", "Clear numbers on calls answered, bookings made and gaps filled.", "Photo: practice owner checking the week"], ["users", "Reception teams", "Time back for the patients standing at the desk.", "Photo: receptionist with a patient"]]}
+          }
+        ]
       }
     ],
     "c1": "var(--color-scale-teal-300)",
@@ -6607,7 +6770,7 @@ window.FD = (() => {
           "features": [
             {
               "title": "One assistant on every channel",
-              "text": "Phone, text, WhatsApp, website chat, email, Teams and social comments share one knowledge base, one contact memory and one set of rules.",
+              "text": "Phone, text, WhatsApp, website chat, email and social comments share one knowledge base, one contact memory and one set of rules.",
               "points": [
                 "Recognises returning customers across channels",
                 "Moves public comments to private messages",
@@ -6679,16 +6842,6 @@ window.FD = (() => {
                 "clock",
                 "Consent and calling hours are checked in code.",
                 "Follow-ups go only to people who agreed, at allowed times, and stop on an opt-out."
-              ],
-              [
-                "receipt",
-                "Only your prices.",
-                "Amounts that are not on your price list are blocked before they are said."
-              ],
-              [
-                "bell-ring",
-                "Emergencies go to people.",
-                "Emergency words page the owner and give the local emergency number."
               ]
             ]
           },
@@ -6705,18 +6858,18 @@ window.FD = (() => {
                 "phone"
               ],
               [
+                "9:35 pm",
+                "Urgent call",
+                "The caller was in pain. The owner was paged, and the first morning slot was held.",
+                "Paged you",
+                "bell-ring"
+              ],
+              [
                 "10:40 pm",
                 "Booking by WhatsApp",
                 "A cleaning booked for Thursday 9:30 am, with a confirmation and a reminder.",
                 "Booked",
                 "calendar-check"
-              ],
-              [
-                "11:05 pm",
-                "Urgent call",
-                "The caller was in pain. The owner was paged, and the first morning slot was held.",
-                "Paged you",
-                "bell-ring"
               ],
               [
                 "6:30 am",
@@ -6728,26 +6881,24 @@ window.FD = (() => {
             ]
           },
           "extra": {
+            "type": "roles",
             "title": "Built for businesses that cannot miss a call.",
             "text": "Owner-run and multi-site service businesses.",
             "items": [
               [
                 "stethoscope",
                 "Clinics and dental practices",
-                "Bookings and reminders handled while you are with patients.",
-                "Photo: clinic front desk"
+                "Bookings and reminders handled while you are with patients."
               ],
               [
                 "wrench",
                 "Trades and field services",
-                "Jobs captured and booked while you are on site.",
-                "Photo: tradesperson on a call"
+                "Jobs captured and booked while you are on site."
               ],
               [
                 "scissors",
                 "Salons and professional services",
-                "Enquiries from every channel answered in one place.",
-                "Photo: salon reception"
+                "Enquiries from every channel answered in one place."
               ]
             ]
           },
@@ -6766,7 +6917,7 @@ window.FD = (() => {
             ],
             [
               "Which channels does it answer?",
-              "Phone, text, WhatsApp, website chat, email, Teams and comments on Facebook, Instagram, TikTok, X and LinkedIn. Some platforms only allow replies to public comments."
+              "Phone, text, WhatsApp, website chat, email and comments on your social pages. Some platforms only allow replies to public comments."
             ],
             [
               "How can I try Reception 24/7?",
@@ -6831,7 +6982,19 @@ window.FD = (() => {
             ]
           }
         },
-        "archived": []
+        "archived": [
+          {
+            "date": "2026-12-09",
+            "reason": "12/09 rules: no integration names shown as connected (Teams, named social platforms), max 3 to 4 rules with no orphan row, photo placeholders replaced by roles, feed urgent call moved inside the evening shown in the day journey",
+            "features[0].text": "Phone, text, WhatsApp, website chat, email, Teams and social comments share one knowledge base, one contact memory and one set of rules.",
+            "principles.items[3]": ["receipt", "Only your prices.", "Amounts that are not on your price list are blocked before they are said."],
+            "principles.items[4]": ["bell-ring", "Emergencies go to people.", "Emergency words page the owner and give the local emergency number."],
+            "ai.items (urgent call)": ["11:05 pm", "Urgent call", "The caller was in pain. The owner was paged, and the first morning slot was held.", "Paged you", "bell-ring"],
+            "extra": {"type": "photo", "items": [["stethoscope", "Clinics and dental practices", "Bookings and reminders handled while you are with patients.", "Photo: clinic front desk"], ["wrench", "Trades and field services", "Jobs captured and booked while you are on site.", "Photo: tradesperson on a call"], ["scissors", "Salons and professional services", "Enquiries from every channel answered in one place.", "Photo: salon reception"]]},
+            "faq (Which channels does it answer?)": "Phone, text, WhatsApp, website chat, email, Teams and comments on Facebook, Instagram, TikTok, X and LinkedIn. Some platforms only allow replies to public comments.",
+            "scenes.rcBooking greeting": "Hi, you have reached Harbour Dental. I am the practice's AI assistant, and this call may be recorded."
+          }
+        ]
       },
       {
         "slug": "picker",
@@ -6890,39 +7053,41 @@ window.FD = (() => {
             ]
           },
           "journey": {
-            "type": "stages",
+            "type": "zones",
             "title": "From a list to your door.",
-            "text": "Write your shopping list the way you already do. Nothing is ordered until you confirm.",
-            "steps": [
+            "text": "Write your shopping list the way you already do. Picker checks it and splits it, and each supplier delivers its own part.",
+            "links": [
+              "One payment",
+              "One order per supplier"
+            ],
+            "zones": [
               {
-                "t": "Ask",
-                "d": "Type it, snap it, write it or say it.",
-                "out": "“2 milk, bread, eggs”",
-                "outSub": "In your words"
+                "t": "At home",
+                "sub": "Shoppers and parents",
+                "icon": "house",
+                "steps": [
+                  ["Ask", "Type it, snap it, write it or say it."],
+                  ["Check", "Picker drafts your list. Lines it is unsure about wait for you."],
+                  ["Approve", "Under 18? A parent approves the payment first."]
+                ]
               },
               {
-                "t": "Check",
-                "d": "Picker drafts your list. Lines it is unsure about wait for you.",
-                "out": "4 lines",
-                "outSub": "1 to check"
+                "t": "Picker",
+                "sub": "Catalogue rules and checkout",
+                "icon": "shield-check",
+                "steps": [
+                  ["Screen", "Every listing, search and checkout is checked against the categories never sold."],
+                  ["Split", "One payment becomes one order for each supplier."]
+                ]
               },
               {
-                "t": "Approve",
-                "d": "Under 18? A parent approves the payment first.",
-                "out": "Parent approval",
-                "outSub": "Single-use link"
-              },
-              {
-                "t": "Pay once",
-                "d": "One payment, split into one order per supplier. You are charged when it ships.",
-                "out": "3 suppliers",
-                "outSub": "1 payment"
-              },
-              {
-                "t": "Track",
-                "d": "Delivery windows, tracking links and proof of delivery in one place.",
-                "out": "Delivered",
-                "outSub": "With proof"
+                "t": "Suppliers",
+                "sub": "Packing and delivery",
+                "icon": "store",
+                "steps": [
+                  ["Ship", "Each supplier sends its own order. You are charged when it ships."],
+                  ["Track", "Delivery windows, tracking links and proof of delivery in one place."]
+                ]
               }
             ]
           },
@@ -6990,11 +7155,6 @@ window.FD = (() => {
                 "ban",
                 "Some things are never sold.",
                 "Alcohol, pork and pork products, weapons, vapes, gambling and adult content."
-              ],
-              [
-                "camera-off",
-                "Photos and voice are not kept.",
-                "They are deleted after 30 days, and location data is removed from photos."
               ]
             ]
           },
@@ -7036,12 +7196,16 @@ window.FD = (() => {
               "Your card is checked at checkout and charged when your order ships. Some local payment methods charge at checkout instead."
             ],
             [
-              "Are my photos and voice notes kept?",
-              "No. They are deleted after 30 days, and location data is removed from photos."
+              "How long are my photos and voice notes kept?",
+              "They are deleted after 30 days, and location data is removed from photos before anything is stored."
+            ],
+            [
+              "Where will Picker be available?",
+              "Picker is planned for Australia, Malaysia, the UK, the US, Canada, New Zealand, Japan, India and Korea. Contact the Formee team for launch updates."
             ]
           ],
           "plans": {
-            "source": "Picker folder config/business.yaml (all TODO-CONFIRM): customer service fee 6% of the order, minimum 3.00 in local currency; wholesaler fee 0 to 40% per contract; no subscription, no Picker delivery fee.",
+            "source": "Picker folder config/business.yaml and docs/INSTALLER_CONFIGURATION_GUIDE.md Part C (all TODO-CONFIRM, illustrative values from the Concept Plan): customer service fee 6% of the order items, minimum 3.00 in the local currency unit (the guide itself says 3 yen, 3 won and 3 rupees are wrong), or the processing floor if higher; wholesaler fee 0 to 40% per signed contract (40% is the hard cap, 0% before signing, no default); no subscription; no Picker delivery fee; no retailer margin. Summary 2-24 and 3-4-0 (12/09): shown as folder values. Commission model, so cards stay consult-type (cta contact).",
             "sub": "No subscription. Shoppers pay a service fee on each order, and suppliers pay a fee agreed in their contract.",
             "foot": "Fees in local currency, shown before you pay. Launch fees, reviewed after the first quarter.",
             "items": [
@@ -7061,9 +7225,9 @@ window.FD = (() => {
               {
                 "name": "Suppliers",
                 "lead": "A fee set in each supplier contract.",
-                "price": "Up to 40%",
-                "unit": "per sale",
-                "note": "Agreed per supplier.",
+                "price": "0 to 40%",
+                "unit": "of each sale",
+                "note": "Agreed in each signed supplier contract.",
                 "cta": "contact",
                 "checks": [
                   "Catalogue upload by spreadsheet",
@@ -7074,7 +7238,57 @@ window.FD = (() => {
             ]
           }
         },
-        "archived": []
+        "archived": [
+{
+  "date": "2026-12-09",
+  "reason": "12/09 rules refine: journey moved off the over-used stages type to zones (home, Picker, suppliers); 4 rules left an orphan in the 3-column grid, the photos rule moved to the FAQ (its title 'not kept' also contradicted the 30-day deletion); FAQ answer 'No' contradicted the 30-day deletion; supplier price 'Up to 40%' hid the 0% default; feature stills redrawn centred (pk-f)",
+  "journey": {
+            "type": "stages",
+            "title": "From a list to your door.",
+            "text": "Write your shopping list the way you already do. Nothing is ordered until you confirm.",
+            "steps": [
+              {
+                "t": "Ask",
+                "d": "Type it, snap it, write it or say it.",
+                "out": "“2 milk, bread, eggs”",
+                "outSub": "In your words"
+              },
+              {
+                "t": "Check",
+                "d": "Picker drafts your list. Lines it is unsure about wait for you.",
+                "out": "4 lines",
+                "outSub": "1 to check"
+              },
+              {
+                "t": "Approve",
+                "d": "Under 18? A parent approves the payment first.",
+                "out": "Parent approval",
+                "outSub": "Single-use link"
+              },
+              {
+                "t": "Pay once",
+                "d": "One payment, split into one order per supplier. You are charged when it ships.",
+                "out": "3 suppliers",
+                "outSub": "1 payment"
+              },
+              {
+                "t": "Track",
+                "d": "Delivery windows, tracking links and proof of delivery in one place.",
+                "out": "Delivered",
+                "outSub": "With proof"
+              }
+            ]
+          },
+  "principles.items[3]": [
+                "camera-off",
+                "Photos and voice are not kept.",
+                "They are deleted after 30 days, and location data is removed from photos."
+              ],
+  "faq (Are my photos and voice notes kept?)": "No. They are deleted after 30 days, and location data is removed from photos.",
+  "plans.items[1]": {"price": "Up to 40%", "unit": "per sale", "note": "Agreed per supplier."},
+  "scenes": "pkList v1 had a tilted photo card and the note pinned to the top; pkSplit, pkParent, pkRules were absolutely placed near the top of the stage"
+}
+]
       },
       {
         "slug": "solopilot",
@@ -7083,7 +7297,7 @@ window.FD = (() => {
         "rowScene": "soRow",
         "scene": "soBatch",
         "summary": "A sales and marketing team for one-person businesses.",
-        "desc": "SoloPilot prepares your posts, replies to new leads within minutes, books calls and drafts quotes. You approve every post, quote and price in Slack before anything goes out.",
+        "desc": "SoloPilot prepares your posts, replies to new leads within minutes, books calls and drafts quotes. You approve every post, quote and price before anything goes out.",
         "highlights": [
           [
             "Replies while you work",
@@ -7092,7 +7306,7 @@ window.FD = (() => {
           ],
           [
             "You approve what goes out",
-            "Posts, quotes and discounts wait for one tap from you in Slack.",
+            "Posts, quotes and discounts wait for one tap from you.",
             "shield-check"
           ],
           [
@@ -7224,26 +7438,21 @@ window.FD = (() => {
                 "Content batches, quotes, discounts and messages outside your templates wait for you."
               ],
               [
-                "tag",
-                "Prices stay in your range.",
-                "Quotes outside your price range or above your discount cap are refused."
-              ],
-              [
                 "users",
                 "Refunds stay with you.",
                 "Refunds, cancellations, contract changes and complaints are never automated."
               ],
               [
-                "pause",
-                "One command to pause.",
-                "A single Slack command stops all marketing and outbound work at once."
+                "gauge",
+                "Spending stops at your cap.",
+                "At the daily cost cap you set, marketing and learning work stop. Replies to leads keep going."
               ]
             ]
           },
           "faq": [
             [
               "Does SoloPilot post or send anything on its own?",
-              "Only the message templates you approve in advance. Every content batch, quote and discount waits for your approval in Slack."
+              "Only the message templates you approve in advance. Every content batch, quote and discount waits for your approval."
             ],
             [
               "How do I tell it how to work?",
@@ -7255,14 +7464,14 @@ window.FD = (() => {
             ],
             [
               "Can I stop it?",
-              "Yes. One Slack command pauses all marketing and outbound work at once."
+              "Yes. One command pauses all marketing and outbound work at once."
             ]
           ],
           "plans": {
             "toggle": true,
             "source": "No price in the SoloPilot folder (only running-cost estimates, about US$389 / 754 / 1,669 a month). 12/07 CEO email launch price used: Starter US$97, Pro US$297 a month, annual 20% off (temporary, 12/09). Internal system or product for sale is still an open question in the Concept document.",
             "sub": "Temporary launch prices while plans are confirmed.",
-            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "foot": "Prices in US dollars per month, before tax. Launch prices, reviewed after the first quarter. The 20% annual saving is provisional.",
             "items": [
               {
                 "name": "Starter",
@@ -7281,7 +7490,16 @@ window.FD = (() => {
             ]
           }
         },
-        "archived": []
+        "archived": [
+          {
+            "date": "2026-12-09",
+            "reason": "12/09 rules: graphics bunched at the top of the stage and showed named social platforms (replaced by centred stills; old scenes kept as soBatchV1, soLeadV1, soQuoteV1, soLearnV1 in scenes.js), 4 rules left an orphan card in the 3-column grid (price and pause rules are covered by the FAQ), annual saving now marked provisional",
+            "features[].visual (before)": ["scene:soBatchV1", "scene:soLeadV1", "scene:soQuoteV1", "scene:soLearnV1"],
+            "principles.items[1]": ["tag", "Prices stay in your range.", "Quotes outside your price range or above your discount cap are refused."],
+            "principles.items[3]": ["pause", "One command to pause.", "A single Slack command stops all marketing and outbound work at once."],
+            "plans.foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter."
+          }
+        ]
       },
       {
         "slug": "ai-crm",
@@ -7290,7 +7508,7 @@ window.FD = (() => {
         "rowScene": "crmRow",
         "scene": "crmRow",
         "pricing": "contact",
-        "editions": 11,
+        "editions": 12,
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
         "highlights": [
@@ -7318,7 +7536,7 @@ window.FD = (() => {
           "pricing",
             "faq"
           ],
-          "salesNote": "Each AI CRM edition has its own plans. Open an edition to see its prices, or talk to the Formee team.",
+          "salesNote": "Each edition shows where its plans start on its card and its full plans on its page, in its own currency and unit. HospitalityPulse and RetailPulse use the shared AI CRM launch prices: US$49, US$99 and US$199 a month, 20% off with annual billing, and Enterprise with the Formee team.",
           "statement": {
             "title": "One core, an edition for each industry.",
             "text": "Every edition shares the same core, so the rules work the same wherever you use it.",
@@ -7347,7 +7565,7 @@ window.FD = (() => {
           },
           "editions": {
             "title": "Pick your edition.",
-            "text": "Each edition has its own page, with its screens, plans and prices."
+            "text": "Each edition has its own page with its screens and plans. The line on each card shows where its plans start."
           },
           "principles": {
             "type": "rules",
@@ -7359,24 +7577,14 @@ window.FD = (() => {
                 "You set how much agents may do. Money, contracts and campaigns wait in an approval queue."
               ],
               [
-                "coins",
-                "A cap on AI spending.",
-                "AI use stays within a monthly budget you set for your company."
+                "toggle-right",
+                "Within limits you set.",
+                "Switch features on or off for the company, a location, a role or one person, and keep AI use within a monthly budget."
               ],
               [
                 "list-checks",
-                "Works without AI.",
-                "Rule-based fallbacks keep core tasks running when AI is off."
-              ],
-              [
-                "toggle-right",
-                "Switch features on or off.",
-                "For the whole company, a location, a role or one person."
-              ],
-              [
-                "file-check",
-                "Every action recorded.",
-                "An audit log of what agents and people did, with each company's data kept separate."
+                "Works without AI, and on the record.",
+                "Rule-based fallbacks keep core tasks running when AI is off, and an audit log records what agents and people did."
               ]
             ]
           },
@@ -7386,12 +7594,16 @@ window.FD = (() => {
               "The one built for your industry. If none fits, talk to the Formee team about the closest edition."
             ],
             [
-              "Is AI CRM the same as Pulse?",
-              "No. AI CRM editions manage customers, bookings and sales. Pulse is Formee's separate tool for social media content."
+              "Are the Pulse editions part of Pulse?",
+              "No. MarketPulse, HospitalityPulse, RetailPulse, CarePulse, EduPulse CRM, KinderPulse CRM, EstatePulse and BuildPulse are AI CRM editions. They are different products from Pulse, Formee's social content tool."
+            ],
+            [
+              "Kinetic or Well-being & Fitness CRM?",
+              "Kinetic Recreation Cloud is for courts, trails, parks and activity operators. Well-being & Fitness CRM is for gyms, personal trainers and studios. They are separate editions."
             ],
             [
               "How is AI CRM priced?",
-              "Each edition has its own plans, shown on its page. Some are priced per user, per location or per customer record."
+              "Each edition has its own plans, shown on its page: per company, site, user, active student, child or location. HospitalityPulse and RetailPulse use the shared launch prices from US$49 a month. Defence CRM is planned with each organisation."
             ],
             [
               "How can I try an edition?",
@@ -7399,7 +7611,16 @@ window.FD = (() => {
             ]
           ]
         },
-        "archived": []
+        "archived": [
+          {
+            "date": "2026-12-09",
+            "reason": "AI CRM hub refine (12/09 rules): rules 5 to 3 (orphan in the 3-col grid; switches + AI cap merged, works without AI + audit log merged), sales note and editions text now point to the price line on each card and the shared 12/07 CEO email CRM prices (HospitalityPulse, RetailPulse) instead of 'priced per customer record' (no edition is), Pulse FAQ now names every Pulse edition as a different product, Kinetic vs Fitness FAQ added (12/09 decision), crmRow '+3 more' to '+4 more' (12 editions)",
+            "page.salesNote": "Each AI CRM edition has its own plans. Open an edition to see its prices, or talk to the Formee team.",
+            "page.editions.text": "Each edition has its own page, with its screens, plans and prices.",
+            "page.principles (before)": {"type":"rules","title":"The same rules in every edition.","items":[["users","Agents draft, people decide.","You set how much agents may do. Money, contracts and campaigns wait in an approval queue."],["coins","A cap on AI spending.","AI use stays within a monthly budget you set for your company."],["list-checks","Works without AI.","Rule-based fallbacks keep core tasks running when AI is off."],["toggle-right","Switch features on or off.","For the whole company, a location, a role or one person."],["file-check","Every action recorded.","An audit log of what agents and people did, with each company's data kept separate."]]},
+            "page.faq (before)": [["Which edition should I pick?","The one built for your industry. If none fits, talk to the Formee team about the closest edition."],["Is AI CRM the same as Pulse?","No. AI CRM editions manage customers, bookings and sales. Pulse is Formee's separate tool for social media content."],["How is AI CRM priced?","Each edition has its own plans, shown on its page. Some are priced per user, per location or per customer record."],["How can I try an edition?","Request a demo and the Formee team will walk you through the edition for your industry."]]
+          }
+        ]
       }
     ],
     "c1": "var(--color-scale-cyan-300)",
@@ -7636,20 +7857,228 @@ window.FD = (() => {
   const TOOLS = BUSINESSES.reduce((n, b) => n + b.products.length, 0);
   // AI CRM editions (v4, 12/09, user): one "AI CRM" tool in Sales and Marketing; each edition has its own page (tool.html?id=<slug>)
   // but is not listed in menus, industry lists, pricing or the cart. Editions without a page yet link to a demo request.
-  // MarketPulse is held back (overlaps our Pulse).
+  // MarketPulse added 12/09 (user: every CEO product goes on the hub); its FAQ says how it differs from Pulse.
   const CRM_EDITIONS = [
+    {
+      "slug": "marketpulse",
+      "name": "MarketPulse",
+      "short": "MarketPulse",
+      "parent": "ai-crm",
+      "ind": "Marketing and sales",
+      "icon": "megaphone",
+      "summary": "A marketing and sales CRM with AI agents for small teams.",
+      "from": "From A$249 per company a month",
+      "rowScene": "mpRow",
+      "scene": "mpInbox",
+      "desc": "MarketPulse brings leads, conversations, deals and campaigns into one workspace for teams in Australia and Malaysia. AI agents capture and score leads, draft replies and quotes, and wait for approval before anything sensitive goes out.",
+      "highlights": [
+        [
+          "One inbox",
+          "Email, messaging apps, text and social messages in one place.",
+          "inbox"
+        ],
+        [
+          "Leads that move",
+          "Leads are captured, scored and routed to the right person.",
+          "target"
+        ],
+        [
+          "Approval first",
+          "Negotiation and publishing always wait for a person.",
+          "shield-check"
+        ]
+      ],
+      "page": {
+        "order": [
+          "journey",
+          "features",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "journey": {
+          "type": "stages",
+          "title": "From the first message to a closed deal.",
+          "text": "Small teams lose leads between social messages, email and spreadsheets. MarketPulse keeps every lead, conversation and deal in one workspace.",
+          "steps": [
+            {
+              "t": "Capture",
+              "d": "Leads arrive from forms, ads and messages and become one record.",
+              "out": "One record",
+              "outSub": "for every lead, from any channel"
+            },
+            {
+              "t": "Score and route",
+              "d": "Each lead is scored and sent to the right person.",
+              "out": "An owner",
+              "outSub": "by score, region and language"
+            },
+            {
+              "t": "Follow up",
+              "d": "Replies and sequences are drafted for your team to send.",
+              "out": "A draft",
+              "outSub": "approved before it goes out"
+            },
+            {
+              "t": "Quote",
+              "d": "Quotes are prepared from your price book, with tax added.",
+              "out": "A quote",
+              "outSub": "with GST or SST"
+            },
+            {
+              "t": "Close",
+              "d": "Won deals update the pipeline and the forecast.",
+              "out": "A forecast",
+              "outSub": "for the quarter"
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "Every message in one inbox",
+            "text": "Email, WhatsApp, SMS and social messages arrive in one place, linked to the lead they came from.",
+            "points": [
+              "Email, WhatsApp, SMS, Facebook and Instagram",
+              "Replies drafted in the customer's language",
+              "WhatsApp templates outside the 24-hour window"
+            ],
+            "visual": "scene:mpInbox",
+            "still": true
+          },
+          {
+            "title": "Pipeline and forecast",
+            "text": "Deals, sequences and a revenue forecast for the quarter, in one view for the whole team.",
+            "points": [
+              "Stages you set",
+              "Sequences that pause when a lead replies",
+              "Forecast by stage and owner"
+            ],
+            "visual": "scene:mpPipeline",
+            "still": true
+          },
+          {
+            "title": "Agents you control",
+            "text": "Each agent has a limit you set. Some actions, like negotiation, always wait for a person.",
+            "points": [
+              "Draft only, approval queue or act within limits",
+              "Negotiation always needs approval",
+              "AI budget alerts at 80% and a stop at 100%"
+            ],
+            "visual": "scene:mpAgents",
+            "still": true
+          },
+          {
+            "title": "Built for Australia and Malaysia",
+            "text": "Quotes with GST or SST from your price book, and replies in English, Malay and Chinese.",
+            "points": [
+              "GST and SST on quotes",
+              "English, Malay and Chinese",
+              "Hosted on Microsoft Azure"
+            ],
+            "visual": "scene:mpQuote",
+            "still": true
+          }
+        ],
+        "principles": {
+          "type": "rules",
+          "title": "Agents draft. People approve.",
+          "items": [
+            [
+              "shield-check",
+              "Negotiation waits for a person.",
+              "Discounts and counter-offers are prepared, never sent on their own."
+            ],
+            [
+              "ban",
+              "Opt-outs always apply.",
+              "A contact who opts out is never messaged again, whatever an agent is allowed to do."
+            ],
+            [
+              "gauge",
+              "AI spend has a ceiling.",
+              "You get an alert at 80% of the monthly AI allowance, and AI stops at 100%."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does it post to social media on its own?",
+            "No. Drafts wait for approval before they are scheduled."
+          ],
+          [
+            "Which countries is it for?",
+            "Australia and Malaysia, with GST and SST support."
+          ],
+          [
+            "How is it different from Pulse?",
+            "Pulse creates social content. MarketPulse is a CRM for leads, conversations and deals."
+          ],
+          [
+            "How can I try MarketPulse?",
+            "Request a demo and the Formee team will walk you through it."
+          ]
+        ],
+        "plans": {
+          "source": "MarketPulse pricing benchmark and Price Benchmarking Guide (docs, 6 Dec 2026; same values in src/marketpulse/catalog.py): AUD per company a month billed yearly, before GST: Starter 249 / Growth 690 / Complete 1,590, monthly billing 286 / 793 / 1,828, Enterprise from A$36,000 a year. Malaysia RM549 / 1,490 / 3,490 (Enterprise from RM78,000). 12/09: folder price used.",
+          "sub": "Priced per company, with users, contacts and an AI allowance included.",
+          "foot": "Prices in Australian dollars per company a month, billed yearly, before GST. Indicative prices from the product documents.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "3 users and 2,500 contacts.",
+              "price": "A$249",
+              "unit": "/company a month",
+              "note": "A$286 on monthly billing. AI allowance A$40 a month.",
+              "cta": "demo"
+            },
+            {
+              "name": "Growth",
+              "lead": "10 users and 10,000 contacts.",
+              "price": "A$690",
+              "unit": "/company a month",
+              "note": "A$793 on monthly billing. AI allowance A$140 a month.",
+              "cta": "demo"
+            },
+            {
+              "name": "Complete",
+              "lead": "25 users and 50,000 contacts.",
+              "price": "A$1,590",
+              "unit": "/company a month",
+              "note": "A$1,828 on monthly billing. AI allowance A$360 a month.",
+              "cta": "demo"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "Dedicated database, your own keys and single sign-on.",
+              "price": "A$36,000",
+              "unit": "/year",
+              "note": "Starting price, quoted for your organisation.",
+              "cta": "demo"
+            }
+          ]
+        }
+      },
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "AI CRM hub refine: card price line added from this page's plans; highlight named a messaging app as a channel (12/09 rule: no integration names as connected)",
+          "highlights[0][1] (card)": "Email, WhatsApp, SMS and social messages in one place."
+        }
+      ]
+    },
     {
       "slug": "hospitalitypulse",
       "name": "HospitalityPulse",
       "short": "HospitalityPulse",
       "rowScene": "hpRow",
       "scene": "hpRow",
-      "summary": "Bookings, guests, rooms and tours in one system, with a guest portal and booking widget.",
+      "summary": "A CRM for hotels, restaurants, venues and tour operators, from guest messages to rooms.",
+      "from": "From US$49 a month",
       "desc": "HospitalityPulse brings guest messages, bookings, rooms, dining and group sales into one place. AI agents answer guests and take bookings within your rules, and anything involving money or exceptions goes to your team.",
       "highlights": [
         [
           "One inbox for every channel",
-          "Web chat, WhatsApp, text, email, calls and social messages arrive in one place, linked to the guest.",
+          "Web chat, messaging apps, text, email, calls and social messages arrive in one place, linked to the guest.",
           "inbox"
         ],
         [
@@ -7678,11 +8107,11 @@ window.FD = (() => {
           "text": "Start from a ready-made setup, then switch features on or off.",
           "items": [
             [
-              "building-2",
+              "hotel",
               "Hotels and resorts"
             ],
             [
-              "receipt",
+              "utensils",
               "Restaurants and bars"
             ],
             [
@@ -7700,39 +8129,96 @@ window.FD = (() => {
           ]
         },
         "journey": {
-          "type": "stages",
-          "title": "From the first message to the next stay.",
-          "text": "Every conversation, booking and preference lands in one guest record.",
+          "type": "semester",
+          "title": "One stay, from the first message to the next visit.",
+          "text": "Each part of HospitalityPulse has its moment in a guest's stay, and the guest inbox runs the whole way through.",
+          "cols": [
+            "Enquiry",
+            "Booked",
+            "Before arrival",
+            "Arrival",
+            "In house",
+            "Check-out",
+            "After the stay"
+          ],
           "steps": [
             {
-              "t": "Guests message",
-              "d": "Web chat, WhatsApp, email, calls and social messages arrive in one inbox.",
-              "out": "One inbox",
-              "outSub": "Linked to the guest"
+              "t": "Guest inbox and AI agents",
+              "d": "Web chat, WhatsApp, text, email, calls and social messages land in one guest record.",
+              "who": "AI agents and front office",
+              "live": true,
+              "bars": [
+                [
+                  0,
+                  6,
+                  "Every channel, one guest record"
+                ]
+              ]
             },
             {
-              "t": "AI answers",
-              "d": "Agents answer from your approved knowledge and quote your live rates.",
-              "out": "Your rates only",
-              "outSub": "Says it is AI"
+              "t": "Booking and deposit",
+              "d": "Rooms, tables and tours are held from your live rates, with a payment link for the deposit.",
+              "who": "Reservations",
+              "bars": [
+                [
+                  0,
+                  1,
+                  "Hold and deposit link"
+                ]
+              ]
             },
             {
-              "t": "Book",
-              "d": "Rooms, tables and tours are held, with a payment link for the deposit.",
-              "out": "Held",
-              "outSub": "Deposit link sent"
+              "t": "Guest portal",
+              "d": "Guests check in online, ask for what they need and order to the room.",
+              "who": "Guests",
+              "bars": [
+                [
+                  2,
+                  4,
+                  "Online check-in and requests"
+                ]
+              ]
             },
             {
-              "t": "Team approves",
-              "d": "Refunds, contracts, rate changes and campaigns wait for a person.",
-              "out": "Approvals",
-              "outSub": "People decide"
+              "t": "Rooms and housekeeping",
+              "d": "Arrivals are matched to rooms as each one is ready.",
+              "who": "Housekeeping",
+              "bars": [
+                [
+                  3,
+                  5,
+                  "Room-ready plan"
+                ]
+              ]
+            },
+            {
+              "t": "Approvals",
+              "d": "Rates outside your policy, refunds and credits wait for a manager.",
+              "who": "Managers",
+              "bars": [
+                [
+                  0,
+                  1,
+                  "Rates outside policy"
+                ],
+                [
+                  4,
+                  5,
+                  "Refunds and credits"
+                ]
+              ]
             },
             {
               "t": "After the stay",
-              "d": "Reviews, offers and loyalty follow, with consent checked on every send.",
-              "out": "Next stay",
-              "outSub": "Consent checked"
+              "d": "Review requests, offers and loyalty, sent only to guests who agreed.",
+              "who": "Marketing",
+              "bars": [
+                [
+                  5,
+                  6,
+                  "Reviews and offers"
+                ]
+              ]
             }
           ]
         },
@@ -7745,8 +8231,8 @@ window.FD = (() => {
               "Bookings on the books for the next two weeks",
               "Housekeeping and tour departures at a glance"
             ],
-            "visual": "shot:assets/shots/hospitalitypulse-home.jpg",
-            "alt": "HospitalityPulse home brief"
+            "visual": "scene:hyBrief",
+            "still": true
           },
           {
             "title": "AI guest agents",
@@ -7756,19 +8242,19 @@ window.FD = (() => {
               "Prices only from your live rates",
               "Hands over to staff at any time"
             ],
-            "visual": "scene:hpChat",
+            "visual": "scene:hyAgent",
             "still": true
           },
           {
             "title": "Reservations across properties",
-            "text": "Every stay in one list: confirm, check in, check out and take payments.",
+            "text": "Every stay across your properties in one list: confirm, check in, check out and send payment links.",
             "points": [
               "Upcoming, arriving today and in-house views",
               "Channel and room for every booking",
               "Search by guest, email or booking reference"
             ],
-            "visual": "shot:assets/shots/hospitalitypulse-reservations.jpg",
-            "alt": "HospitalityPulse reservations"
+            "visual": "scene:hyStays",
+            "still": true
           },
           {
             "title": "Rooms and housekeeping",
@@ -7778,8 +8264,8 @@ window.FD = (() => {
               "Out-of-order rooms marked",
               "A room-ready plan you can run"
             ],
-            "visual": "shot:assets/shots/hospitalitypulse-rooms.jpg",
-            "alt": "HospitalityPulse rooms and housekeeping"
+            "visual": "scene:hyRooms",
+            "still": true
           },
           {
             "title": "Dining floor and allergens",
@@ -7789,18 +8275,18 @@ window.FD = (() => {
               "Waitlist in the same view",
               "Allergy claims only from approved menu details"
             ],
-            "visual": "shot:assets/shots/hospitalitypulse-dining.jpg",
-            "alt": "HospitalityPulse dining floor"
+            "visual": "scene:hyFloor",
+            "still": true
           },
           {
-            "title": "Your team approves what matters",
+            "title": "People approve what matters",
             "text": "Agents draft. People decide. Money, signatures, rate changes and campaigns always wait for a person.",
             "points": [
               "Approve, edit or reject each draft",
               "Who drafted it and why, on every item",
               "Nothing outside your policy goes out on its own"
             ],
-            "visual": "scene:hpApprovals",
+            "visual": "scene:hyQueue",
             "still": true
           }
         ],
@@ -7814,43 +8300,36 @@ window.FD = (() => {
               "Agents quote your live rates and policy, and never reveal your floor price."
             ],
             [
-              "shield-check",
-              "Allergy answers from approved details.",
-              "An item is called allergy free only when your approved menu details say so."
+              "mail",
+              "Consent on every send.",
+              "Marketing goes only to guests who agreed, with quiet hours at night and a cap on how often."
             ],
             [
               "credit-card",
               "Card numbers are masked.",
               "Deposits go through a payment link, and card details are never shown to the AI."
-            ],
-            [
-              "users",
-              "Money waits for a person.",
-              "Refunds, credits, contracts and rate changes go to your team before they happen."
             ]
           ]
         },
         "extra": {
+          "type": "roles",
           "title": "Built for every part of hospitality.",
           "text": "From the front office to the events team.",
           "items": [
             [
               "building-2",
               "General managers and owners",
-              "One view of guests, bookings and revenue across properties.",
-              "Photo: manager in a hotel lobby"
+              "One view of guests, bookings and revenue across properties."
             ],
             [
               "headset",
               "Front office and reservations",
-              "Fewer repeat questions, with AI handling routine requests.",
-              "Photo: hotel front desk"
+              "Fewer repeat questions, with AI handling routine requests."
             ],
             [
               "calendar",
               "Sales and events teams",
-              "Enquiries, proposals and event orders in one pipeline.",
-              "Photo: event venue set up for dinner"
+              "Enquiries, proposals and event orders in one pipeline."
             ]
           ]
         },
@@ -7861,11 +8340,15 @@ window.FD = (() => {
           ],
           [
             "Which systems does it work with?",
-            "It is designed to connect to property management, point of sale, booking engine and messaging systems. Connections depend on each partner's approval. Ask the Formee team about your setup."
+            "It is designed to connect to property management, point of sale, booking engine and messaging systems. Each connection depends on that partner's approval, so ask the Formee team about your setup."
           ],
           [
-            "Is HospitalityPulse related to Pulse?",
-            "HospitalityPulse is an AI CRM for hospitality teams. Pulse is Formee's separate tool for social media content."
+            "Where is guest data stored?",
+            "On Microsoft Azure, in a region chosen for your country. Ask the Formee team which regions are available."
+          ],
+          [
+            "Is HospitalityPulse the same as Pulse?",
+            "No. HospitalityPulse is a different product from Pulse, our social content tool. HospitalityPulse is an AI CRM for hotels, restaurants, venues and tour operators."
           ],
           [
             "How can I try HospitalityPulse?",
@@ -7874,7 +8357,7 @@ window.FD = (() => {
         ],
         "plans": {
           "toggle": true,
-          "source": "No folder price (the 12/06 pricing benchmark is a template with every value TBC). 12/07 CEO email CRM launch price used as a temporary value: Starter US$49, Growth US$99, Scale US$199, Enterprise contact, annual 20% off (12/09).",
+          "source": "No folder price: the 12/06 Pricing and Subscription Benchmark is a template with every amount \"[TBC - proposed for approval]\" and no competitor research; it sets the unit as per property per month. v1.2 code has plan names only (starter / growth / scale / enterprise). Sample room rates in MYR (demo data) are not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).",
           "sub": "Temporary launch prices while plans are confirmed.",
           "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
           "items": [
@@ -7911,7 +8394,160 @@ window.FD = (() => {
           ]
         }
       },
-      "archived": [],
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "AI CRM hub refine: card price line added (12/07 CEO email CRM price, as on this page); card summary named a booking widget the refined page does not show, now matches the page (hotels, restaurants, venues and tour operators); highlight named a messaging app",
+          "summary (card)": "Bookings, guests, rooms and tours in one system, with a guest portal and booking widget.",
+          "highlights[0][1] (card)": "Web chat, WhatsApp, text, email, calls and social messages arrive in one place, linked to the guest."
+        },
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: journey stages (over-used) to semester (one stay, parts of the system by moment), four app screenshots (internal feature IDs, MYR, OTA names in the folder captures) and the v1 stills replaced by drawn stills centred in the stage (hy-f), rules 4 to 3 ('money waits' is feature 6, allergy rule is feature 5; consent rule added from the folder's send rules), photo placeholders to roles, Pulse FAQ says it is a different product, data location FAQ added, statement icons hotel and utensils",
+          "statement.items": [
+            [
+              "building-2",
+              "Hotels and resorts"
+            ],
+            [
+              "receipt",
+              "Restaurants and bars"
+            ],
+            [
+              "calendar",
+              "Venues and events"
+            ],
+            [
+              "map-pin",
+              "Tours and travel"
+            ],
+            [
+              "layers",
+              "Hospitality groups"
+            ]
+          ],
+          "journey": {
+            "type": "stages",
+            "title": "From the first message to the next stay.",
+            "text": "Every conversation, booking and preference lands in one guest record.",
+            "steps": [
+              {
+                "t": "Guests message",
+                "d": "Web chat, WhatsApp, email, calls and social messages arrive in one inbox.",
+                "out": "One inbox",
+                "outSub": "Linked to the guest"
+              },
+              {
+                "t": "AI answers",
+                "d": "Agents answer from your approved knowledge and quote your live rates.",
+                "out": "Your rates only",
+                "outSub": "Says it is AI"
+              },
+              {
+                "t": "Book",
+                "d": "Rooms, tables and tours are held, with a payment link for the deposit.",
+                "out": "Held",
+                "outSub": "Deposit link sent"
+              },
+              {
+                "t": "Team approves",
+                "d": "Refunds, contracts, rate changes and campaigns wait for a person.",
+                "out": "Approvals",
+                "outSub": "People decide"
+              },
+              {
+                "t": "After the stay",
+                "d": "Reviews, offers and loyalty follow, with consent checked on every send.",
+                "out": "Next stay",
+                "outSub": "Consent checked"
+              }
+            ]
+          },
+          "features[].visual": [
+            "shot:assets/shots/hospitalitypulse-home.jpg",
+            "scene:hpChat",
+            "shot:assets/shots/hospitalitypulse-reservations.jpg",
+            "shot:assets/shots/hospitalitypulse-rooms.jpg",
+            "shot:assets/shots/hospitalitypulse-dining.jpg",
+            "scene:hpApprovals"
+          ],
+          "features[].alt": [
+            "HospitalityPulse home brief",
+            null,
+            "HospitalityPulse reservations",
+            "HospitalityPulse rooms and housekeeping",
+            "HospitalityPulse dining floor",
+            null
+          ],
+          "features[2].text": "Every stay in one list: confirm, check in, check out and take payments.",
+          "features[5].title": "Your team approves what matters",
+          "principles.items": [
+            [
+              "receipt",
+              "Prices only from your rates.",
+              "Agents quote your live rates and policy, and never reveal your floor price."
+            ],
+            [
+              "shield-check",
+              "Allergy answers from approved details.",
+              "An item is called allergy free only when your approved menu details say so."
+            ],
+            [
+              "credit-card",
+              "Card numbers are masked.",
+              "Deposits go through a payment link, and card details are never shown to the AI."
+            ],
+            [
+              "users",
+              "Money waits for a person.",
+              "Refunds, credits, contracts and rate changes go to your team before they happen."
+            ]
+          ],
+          "extra": {
+            "title": "Built for every part of hospitality.",
+            "text": "From the front office to the events team.",
+            "items": [
+              [
+                "building-2",
+                "General managers and owners",
+                "One view of guests, bookings and revenue across properties.",
+                "Photo: manager in a hotel lobby"
+              ],
+              [
+                "headset",
+                "Front office and reservations",
+                "Fewer repeat questions, with AI handling routine requests.",
+                "Photo: hotel front desk"
+              ],
+              [
+                "calendar",
+                "Sales and events teams",
+                "Enquiries, proposals and event orders in one pipeline.",
+                "Photo: event venue set up for dinner"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Can the AI give away discounts?",
+              "No. It only quotes rates from your own policy, never reveals your floor, and sends anything outside the policy to a manager."
+            ],
+            [
+              "Which systems does it work with?",
+              "It is designed to connect to property management, point of sale, booking engine and messaging systems. Connections depend on each partner's approval. Ask the Formee team about your setup."
+            ],
+            [
+              "Is HospitalityPulse related to Pulse?",
+              "HospitalityPulse is an AI CRM for hospitality teams. Pulse is Formee's separate tool for social media content."
+            ],
+            [
+              "How can I try HospitalityPulse?",
+              "Request a demo and the Formee team will walk you through it."
+            ]
+          ],
+          "plans.source": "No folder price (the 12/06 pricing benchmark is a template with every value TBC). 12/07 CEO email CRM launch price used as a temporary value: Starter US$49, Growth US$99, Scale US$199, Enterprise contact, annual 20% off (12/09)."
+        }
+      ],
       "parent": "ai-crm",
       "ind": "Hospitality",
       "icon": "building-2"
@@ -7924,8 +8560,9 @@ window.FD = (() => {
       "ind": "Retail",
       "icon": "store",
       "summary": "A CRM for retailers with stores and an online shop, from the till to the inbox.",
+      "from": "From US$49 a month",
       "rowScene": "rtRow",
-      "scene": "rtTill",
+      "scene": "rpTill",
       "desc": "RetailPulse brings the till, the shop floor, the online shop and the marketing team into one retail CRM. Five AI agents prepare the work within your rules, a rule-based fallback takes over when AI is off, and your team approves what matters.",
       "highlights": [
         [
@@ -8040,13 +8677,13 @@ window.FD = (() => {
         "features": [
           {
             "title": "Clienteling at the till",
-            "text": "Associates see who is at the counter, what they like and what is in stock, before they take payment.",
+            "text": "Associates see who is at the counter, what they like and what to suggest, before they take payment.",
             "points": [
               "Find a shopper by phone, email or loyalty ID",
-              "Rewards and missing details suggested at checkout",
+              "Rewards to redeem and missing details suggested at checkout",
               "Keeps selling offline and syncs when back online"
             ],
-            "visual": "scene:rtTill",
+            "visual": "scene:rpTill",
             "still": true
           },
           {
@@ -8054,10 +8691,10 @@ window.FD = (() => {
             "text": "Sales, Support, Marketing, Analytics and Operations agents prepare the work. Your team approves, edits or rejects it.",
             "points": [
               "Each proposal shows the data it used",
-              "Agent actions can be undone",
+              "Agent actions are logged and can be undone",
               "AI switched off by business, brand or store"
             ],
-            "visual": "scene:rtQueue",
+            "visual": "scene:rpQueue",
             "still": true
           },
           {
@@ -8068,7 +8705,7 @@ window.FD = (() => {
               "Exact-match duplicate checks",
               "Consent shown in both modes"
             ],
-            "visual": "scene:rtTwin",
+            "visual": "scene:rpTwin",
             "still": true
           },
           {
@@ -8079,49 +8716,34 @@ window.FD = (() => {
               "Some switches locked at business level",
               "Every change written to the audit log"
             ],
-            "visual": "scene:rtSwitches",
+            "visual": "scene:rpSwitch",
             "still": true
           }
         ],
         "ai": {
-          "type": "feed",
-          "title": "A day with the five agents.",
+          "type": "minis",
+          "title": "What the five agents prepare.",
           "text": "Each agent works in its own area. Anything involving stock, money or a message to many shoppers waits for a person.",
           "items": [
             [
-              "8:05 am",
-              "Analytics agent",
-              "Flagged that returns of one shirt are up and explained the most common reason.",
-              "Explained",
-              "trending-up"
+              "Ask RetailPulse",
+              "Ask a question in plain words and get a list you can act on.",
+              "rpMiniAsk"
             ],
             [
-              "9:30 am",
-              "Operations",
-              "AI was switched off at one store, so its reorder rules kept running on their own.",
-              "Rule-based",
-              "toggle-right"
+              "What changed today",
+              "The Analytics agent explains a change, shows the data it used and can be undone.",
+              "rpMiniChange"
             ],
             [
-              "10:15 am",
-              "Operations agent",
-              "Suggested moving 18 pairs of jeans from another store. A manager approved it.",
-              "Approved",
-              "truck"
+              "Clients to contact",
+              "The Sales agent ranks who to contact today and drafts the message for an associate.",
+              "rpMiniClients"
             ],
             [
-              "10:42 am",
-              "Support agent",
-              "Offered an exchange on a return, with the refund shown alongside.",
-              "Approved",
-              "undo-2"
-            ],
-            [
-              "11:20 am",
-              "Marketing agent",
-              "Drafted a win-back email for lapsed buyers. It is waiting for approval.",
-              "Waiting",
-              "megaphone"
+              "Stock to watch",
+              "The Operations agent flags low stock and suggests a transfer for a manager to approve.",
+              "rpMiniStock"
             ]
           ]
         },
@@ -8133,11 +8755,6 @@ window.FD = (() => {
               "tag",
               "Money follows your rules.",
               "Discounts, refunds and store credit follow the rules you set, and anything outside them waits for a person."
-            ],
-            [
-              "toggle-right",
-              "AI off still works.",
-              "Every AI feature has a rule-based fallback, so the till and the back office keep running."
             ],
             [
               "users",
@@ -8165,19 +8782,27 @@ window.FD = (() => {
             "Every AI feature has a rule-based fallback, so screens and daily work carry on without AI. You can switch AI off for the whole business, one brand or one store."
           ],
           [
-            "Is RetailPulse related to Pulse?",
-            "RetailPulse is an AI CRM edition for retailers. Pulse is Formee's separate tool for social media content."
+            "Are shoppers shared across our brands?",
+            "No. A shopper belongs to the brand they first bought from. A sale at another brand's store is still recorded, marked cross-brand."
+          ],
+          [
+            "Is RetailPulse the same as Pulse?",
+            "No. RetailPulse is a different product from Pulse, our social content tool. RetailPulse is an AI CRM for retailers with stores and an online shop."
+          ],
+          [
+            "How can I try RetailPulse?",
+            "Request a demo and the Formee team will walk you through it."
           ]
         ],
         "plans": {
           "toggle": true,
-          "source": "No folder price (1.0 and 2.0 documents name Starter / Growth / Scale / Enterprise with no amounts; 2.0 Deck asks per location, per seat or both). 12/07 CEO email CRM launch price used as a temporary value: Starter US$49, Growth US$99, Scale US$199, Enterprise contact, annual 20% off (12/09).",
+          "source": "No folder price: 1.0 and 2.0 documents name Starter / Growth / Scale / Enterprise with no amounts, the 2.0 Deck asks per location, per seat or both, and RM amounts in the pilot data are demo data, not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).",
           "sub": "Temporary launch prices while plans are confirmed.",
           "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
           "items": [
             {
               "name": "Starter",
-              "lead": "For a single store.",
+              "lead": "To get started.",
               "m": 49,
               "a": 39,
               "cta": "demo"
@@ -8191,7 +8816,7 @@ window.FD = (() => {
             },
             {
               "name": "Scale",
-              "lead": "For several stores and brands.",
+              "lead": "For larger retailers.",
               "m": 199,
               "a": 159,
               "cta": "demo"
@@ -8208,7 +8833,151 @@ window.FD = (() => {
           ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: record journey kept (one shopper record fits the product; ledger record 1). v1 rt- stills sat at the top of the stage and followed the folder mockups closely: replaced by four drawn stills centred in the stage (rp-f; till with offline tag, approval queue with audit trail and undo, AI on and off side by side, business / brand / store switch levels). AI feed to minis (Ask RetailPulse, what changed, clients to contact, stock to watch; drawn, not the mockup PNGs which carry 'Sample data', RM amounts and internal feature IDs). Rules 4 to 3 (AI-off rule is feature 3). Plan leads made neutral (no store-count scoping in the folder). Pulse FAQ says it is a different product; brand FAQ and demo FAQ added. Scene rtTill to rpTill.",
+          "features": [
+            {
+              "title": "Clienteling at the till",
+              "text": "Associates see who is at the counter, what they like and what is in stock, before they take payment.",
+              "points": [
+                "Find a shopper by phone, email or loyalty ID",
+                "Rewards and missing details suggested at checkout",
+                "Keeps selling offline and syncs when back online"
+              ],
+              "visual": "scene:rtTill",
+              "still": true
+            },
+            {
+              "title": "Five agents, one approval queue",
+              "text": "Sales, Support, Marketing, Analytics and Operations agents prepare the work. Your team approves, edits or rejects it.",
+              "points": [
+                "Each proposal shows the data it used",
+                "Agent actions can be undone",
+                "AI switched off by business, brand or store"
+              ],
+              "visual": "scene:rtQueue",
+              "still": true
+            },
+            {
+              "title": "The same screen with AI on or off",
+              "text": "When AI is off, a rule-based twin fills the same screen, so nobody learns two ways of working.",
+              "points": [
+                "Rule-based summaries and timelines",
+                "Exact-match duplicate checks",
+                "Consent shown in both modes"
+              ],
+              "visual": "scene:rtTwin",
+              "still": true
+            },
+            {
+              "title": "Switch on what each store needs",
+              "text": "Every feature has its own switch at business, brand or store level, and the most specific setting wins.",
+              "points": [
+                "Store, then brand, then business",
+                "Some switches locked at business level",
+                "Every change written to the audit log"
+              ],
+              "visual": "scene:rtSwitches",
+              "still": true
+            }
+          ],
+          "ai": {
+            "type": "feed",
+            "title": "A day with the five agents.",
+            "text": "Each agent works in its own area. Anything involving stock, money or a message to many shoppers waits for a person.",
+            "items": [
+              [
+                "8:05 am",
+                "Analytics agent",
+                "Flagged that returns of one shirt are up and explained the most common reason.",
+                "Explained",
+                "trending-up"
+              ],
+              [
+                "9:30 am",
+                "Operations",
+                "AI was switched off at one store, so its reorder rules kept running on their own.",
+                "Rule-based",
+                "toggle-right"
+              ],
+              [
+                "10:15 am",
+                "Operations agent",
+                "Suggested moving 18 pairs of jeans from another store. A manager approved it.",
+                "Approved",
+                "truck"
+              ],
+              [
+                "10:42 am",
+                "Support agent",
+                "Offered an exchange on a return, with the refund shown alongside.",
+                "Approved",
+                "undo-2"
+              ],
+              [
+                "11:20 am",
+                "Marketing agent",
+                "Drafted a win-back email for lapsed buyers. It is waiting for approval.",
+                "Waiting",
+                "megaphone"
+              ]
+            ]
+          },
+          "principles": {
+            "type": "rules",
+            "title": "Rules RetailPulse always keeps.",
+            "items": [
+              [
+                "tag",
+                "Money follows your rules.",
+                "Discounts, refunds and store credit follow the rules you set, and anything outside them waits for a person."
+              ],
+              [
+                "toggle-right",
+                "AI off still works.",
+                "Every AI feature has a rule-based fallback, so the till and the back office keep running."
+              ],
+              [
+                "users",
+                "Shoppers stay with their brand.",
+                "A shopper belongs to the brand they first bought from, and sales at another brand's store are marked cross-brand."
+              ],
+              [
+                "mail",
+                "Consent before every message.",
+                "Email, SMS and WhatsApp go only to shoppers who agreed, on that channel."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does RetailPulse include checkout at the till?",
+              "Yes. RetailPulse covers checkout, stock, orders and returns for your stores and online shop, and is designed to keep selling offline and sync later. Talk to the Formee team about your current setup."
+            ],
+            [
+              "Can the AI give away discounts on its own?",
+              "No. Discounts, refunds and store credit follow the rules you set, and anything outside them waits for a person to approve."
+            ],
+            [
+              "What happens when AI is switched off?",
+              "Every AI feature has a rule-based fallback, so screens and daily work carry on without AI. You can switch AI off for the whole business, one brand or one store."
+            ],
+            [
+              "Is RetailPulse related to Pulse?",
+              "RetailPulse is an AI CRM edition for retailers. Pulse is Formee's separate tool for social media content."
+            ]
+          ],
+          "plans.items.leads": [
+            "For a single store.",
+            "For growing retailers.",
+            "For several stores and brands.",
+            "For retail groups."
+          ],
+          "scene": "rtTill"
+        }
+      ]
     },
     {
       "slug": "carepulse",
@@ -8218,8 +8987,9 @@ window.FD = (() => {
       "ind": "Health",
       "icon": "stethoscope",
       "summary": "A CRM for hospitals, GP clinics, dental and allied health, from first enquiry to follow-up.",
+      "from": "From A$299 per site a month",
       "rowScene": "cpSwitches",
-      "scene": "cpSwitches",
+      "scene": "hcSchedule",
       "desc": "CarePulse brings enquiries, bookings, intake, patient records and follow-up into one system for hospitals, GP clinics, dental and allied health. AI agents prepare the work, a rule-based twin takes over when AI is off, and anything clinical stays with your team.",
       "highlights": [
         [
@@ -8242,35 +9012,53 @@ window.FD = (() => {
         "order": [
           "journey",
           "features",
+          "ai",
           "principles",
           "extra",
           "pricing",
           "faq"
         ],
         "journey": {
-          "type": "flow",
+          "type": "modes",
           "title": "From first enquiry to follow-up.",
-          "steps": [
-            [
-              "Enquiry",
-              "A new patient asks by phone, text or web form."
-            ],
-            [
-              "Book",
-              "Open times across providers, or a place on the waitlist."
-            ],
-            [
-              "Prepare",
-              "Reminders and intake forms before the visit."
-            ],
-            [
-              "Care",
-              "One record for the visit, the care plan and the invoice."
-            ],
-            [
-              "Follow up",
-              "Recalls and check-ins after the visit."
-            ]
+          "text": "Agents and the front desk handle the work before the visit. From the visit on, clinical work stays with your team: AI drafts wait for a clinician to check.",
+          "switchAt": 1,
+          "switchLabel": "Clinical work goes to people",
+          "segments": [
+            {
+              "t": "Front desk",
+              "sub": "Agents prepare, staff check",
+              "tone": "base",
+              "steps": [
+                [
+                  "Enquiry",
+                  "A new patient asks by phone, text or web form and gets open times."
+                ],
+                [
+                  "Book",
+                  "Booked with a provider, or a place on the waitlist."
+                ],
+                [
+                  "Prepare",
+                  "Reminders, intake forms and an eligibility check before the visit."
+                ]
+              ]
+            },
+            {
+              "t": "Clinical team",
+              "sub": "People decide",
+              "tone": "live",
+              "steps": [
+                [
+                  "Visit",
+                  "A drafted note for the clinician to check and sign off."
+                ],
+                [
+                  "Follow up",
+                  "Recalls and care plan reviews flagged for your team."
+                ]
+              ]
+            }
           ]
         },
         "features": [
@@ -8279,43 +9067,43 @@ window.FD = (() => {
             "text": "GP, telehealth, allied health and dental appointments on one day view, with a waitlist beside it.",
             "points": [
               "Every provider on one screen",
-              "A waitlist for open gaps",
+              "Open gaps offered to the waitlist",
               "Colours for each kind of visit"
             ],
-            "visual": "shot:assets/shots/carepulse-schedule.jpg",
-            "alt": "CarePulse schedule"
+            "visual": "scene:hcSchedule",
+            "still": true
           },
           {
             "title": "Intake before the visit",
             "text": "Patients fill in their forms before they arrive, and the front desk sees what is still missing.",
             "points": [
               "Pre-visit forms, step by step",
-              "Card details read from a photo",
+              "Card details read from a photo, checked by staff",
               "Eligibility checks before the visit"
             ],
-            "visual": "shot:assets/shots/carepulse-intake.jpg",
-            "alt": "CarePulse intake"
+            "visual": "scene:hcIntake",
+            "still": true
           },
           {
             "title": "One record for each patient",
-            "text": "Allergies, care plans, recent results and activity in one view, for the people who need it.",
+            "text": "Allergies, care plans and activity in one view, with a summary drafted before the visit for the clinician to check.",
             "points": [
               "Allergies shown up front",
-              "Care plans and recent results",
+              "Care plan reviews that are due",
               "Visits, messages and invoices in one timeline"
             ],
-            "visual": "shot:assets/shots/carepulse-patient.jpg",
-            "alt": "CarePulse patient record"
+            "visual": "scene:hcRecord",
+            "still": true
           },
           {
             "title": "Five agents, each with a rule-based twin",
-            "text": "Agents prepare bookings, forms, notes and recalls. When AI is off or fails, a rule-based twin keeps the work going.",
+            "text": "Agents prepare bookings, forms, notes, recalls and reports. When AI is off or fails, a rule-based twin finishes the task.",
             "points": [
               "Switch AI on or off for each agent",
               "Drafts for clinicians to check",
-              "Nothing stops when AI is off"
+              "Work carries on when AI is off"
             ],
-            "visual": "scene:cpAgents",
+            "visual": "scene:hcAgents",
             "still": true
           },
           {
@@ -8324,9 +9112,9 @@ window.FD = (() => {
             "points": [
               "Presets for GP, dental, allied health and hospitals",
               "Consent and audit locked on",
-              "Changes recorded"
+              "Every change recorded"
             ],
-            "visual": "scene:cpSwitches",
+            "visual": "scene:hcSites",
             "still": true
           }
         ],
@@ -8342,41 +9130,34 @@ window.FD = (() => {
             [
               "circle-alert",
               "Urgent messages go to people.",
-              "Urgent words raise an alert for your team."
+              "Urgent words raise an alert for your team, and CarePulse does not give clinical advice."
             ],
             [
               "lock",
               "Consent and audit are always on.",
               "These switches cannot be turned off for any site."
-            ],
-            [
-              "list-checks",
-              "Works without AI.",
-              "A rule-based twin takes over when AI is off or fails."
             ]
           ]
         },
         "extra": {
+          "type": "roles",
           "title": "Built for health services.",
           "text": "One system, set up for each kind of service.",
           "items": [
             [
               "stethoscope",
               "GP and allied health",
-              "Online booking, intake forms and recalls.",
-              "Photo: GP clinic waiting room"
+              "Online booking, intake forms, telehealth links and recalls."
             ],
             [
-              "heart-pulse",
+              "clipboard-list",
               "Dental",
-              "Treatment plan follow-up, recalls and reminders.",
-              "Photo: dental front desk"
+              "A tooth chart, treatment plans, recalls and reminders."
             ],
             [
               "building-2",
               "Hospitals",
-              "Admissions, care coordination and follow-up.",
-              "Photo: hospital reception"
+              "Beds, admissions and care pathways, with follow-up after discharge."
             ]
           ]
         },
@@ -8390,8 +9171,16 @@ window.FD = (() => {
             "Hospitals, GP clinics, dental and allied health. Each site switches on only the features it needs."
           ],
           [
-            "Is CarePulse related to Pulse?",
-            "CarePulse is an AI CRM edition for health services. Pulse is Formee's separate tool for social media content."
+            "What happens when AI is switched off?",
+            "Each agent has a rule-based twin, so bookings, forms and reminders carry on. You can switch AI on or off for each agent."
+          ],
+          [
+            "Where is patient data kept?",
+            "CarePulse is designed to keep each organisation's data in the region it is set up for. Talk to the Formee team about your setup."
+          ],
+          [
+            "Is CarePulse the same as Pulse?",
+            "No. CarePulse is a different product from Pulse, our social content tool. CarePulse is an AI CRM edition for health services."
           ],
           [
             "How can I try CarePulse?",
@@ -8399,7 +9188,7 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "CarePulse folder 11/28 Concept Document s.11 and Customer Deck slide 15 (illustrative, per site): Essentials A$299, Growth A$699 a month, Enterprise contact. 12/09: folder price used.",
+          "source": "CarePulse folder 11/28 Concept Document s.11 and Customer Deck slide 15 (illustrative, per site): Essentials A$299, Growth A$699 a month, Enterprise contact. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma); 12/07 CEO email CRM $49 / $99 / $199 not used because the folder has a price. Enterprise stays contact (hospitals and groups, quoted in the folder).",
           "sub": "Priced per site.",
           "foot": "Prices in Australian dollars per site per month, before tax. Indicative launch prices from the product documents, reviewed after the first quarter.",
           "items": [
@@ -8427,9 +9216,216 @@ window.FD = (() => {
               ]
             }
           ]
+        },
+        "ai": {
+          "type": "feed",
+          "title": "A morning with the five agents.",
+          "text": "Agents prepare the work and people decide. Anything clinical waits for a clinician.",
+          "items": [
+            [
+              "7:40 am",
+              "Access agent",
+              "Replied to an overnight web enquiry with three open times. The patient chose 10:00 am.",
+              "Booked",
+              "calendar-check"
+            ],
+            [
+              "8:15 am",
+              "Intake and revenue agent",
+              "Read the details from a card photo into an intake form, for the front desk to check.",
+              "Checked",
+              "id-card"
+            ],
+            [
+              "9:12 am",
+              "Care coordination",
+              "The agent timed out, so the rule-based twin sent the recall reminders due today.",
+              "Rule-based",
+              "toggle-right"
+            ],
+            [
+              "9:50 am",
+              "Clinical documentation agent",
+              "Drafted a visit note. It waits for the clinician to check and sign off.",
+              "Waiting",
+              "file-pen-line"
+            ],
+            [
+              "11:30 am",
+              "Insights",
+              "AI is switched off for reports at this practice, so the rule-based twin built the bookings report.",
+              "Rule-based",
+              "trending-up"
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: journey flow to modes (front desk with agents, then a switch where clinical work goes to people; frees a flow slot so CarePulse and ClinicOS no longer share a journey type). 3 shot: features (folder app captures: Compliance menu, demo data, amounts without currency, internal agent IDs on the agents screen) and the v1 cp- stills replaced by 5 drawn stills centred in the stage (hc- prefix, hc-f flex). Agent name \"Insights and compliance\" shown as \"Insights\" (banned word). AI feed added (five agents, twin taking over). Rules 4 to 3 (works-without-AI rule is feature 4 and an FAQ; 4 left an orphan in the 3-column grid). Extra photos to roles (dental tooth chart, hospital beds and admissions from the 12/08 packs). FAQ: Pulse answer says different product, AI off and data location added. Scene cpSwitches to hcSchedule (rowScene cpSwitches kept for the card).",
+          "scene": "cpSwitches",
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "flow",
+            "title": "From first enquiry to follow-up.",
+            "steps": [
+              [
+                "Enquiry",
+                "A new patient asks by phone, text or web form."
+              ],
+              [
+                "Book",
+                "Open times across providers, or a place on the waitlist."
+              ],
+              [
+                "Prepare",
+                "Reminders and intake forms before the visit."
+              ],
+              [
+                "Care",
+                "One record for the visit, the care plan and the invoice."
+              ],
+              [
+                "Follow up",
+                "Recalls and check-ins after the visit."
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "One schedule for every provider",
+              "text": "GP, telehealth, allied health and dental appointments on one day view, with a waitlist beside it.",
+              "points": [
+                "Every provider on one screen",
+                "A waitlist for open gaps",
+                "Colours for each kind of visit"
+              ],
+              "visual": "shot:assets/shots/carepulse-schedule.jpg",
+              "alt": "CarePulse schedule"
+            },
+            {
+              "title": "Intake before the visit",
+              "text": "Patients fill in their forms before they arrive, and the front desk sees what is still missing.",
+              "points": [
+                "Pre-visit forms, step by step",
+                "Card details read from a photo",
+                "Eligibility checks before the visit"
+              ],
+              "visual": "shot:assets/shots/carepulse-intake.jpg",
+              "alt": "CarePulse intake"
+            },
+            {
+              "title": "One record for each patient",
+              "text": "Allergies, care plans, recent results and activity in one view, for the people who need it.",
+              "points": [
+                "Allergies shown up front",
+                "Care plans and recent results",
+                "Visits, messages and invoices in one timeline"
+              ],
+              "visual": "shot:assets/shots/carepulse-patient.jpg",
+              "alt": "CarePulse patient record"
+            },
+            {
+              "title": "Five agents, each with a rule-based twin",
+              "text": "Agents prepare bookings, forms, notes and recalls. When AI is off or fails, a rule-based twin keeps the work going.",
+              "points": [
+                "Switch AI on or off for each agent",
+                "Drafts for clinicians to check",
+                "Nothing stops when AI is off"
+              ],
+              "visual": "scene:cpAgents",
+              "still": true
+            },
+            {
+              "title": "Switched on for each site",
+              "text": "Start from a preset for your kind of service, then switch features on or off for each site.",
+              "points": [
+                "Presets for GP, dental, allied health and hospitals",
+                "Consent and audit locked on",
+                "Changes recorded"
+              ],
+              "visual": "scene:cpSwitches",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Rules CarePulse always keeps.",
+            "items": [
+              [
+                "stethoscope",
+                "Clinical decisions stay with clinicians.",
+                "AI prepares drafts. Clinicians check and sign off."
+              ],
+              [
+                "circle-alert",
+                "Urgent messages go to people.",
+                "Urgent words raise an alert for your team."
+              ],
+              [
+                "lock",
+                "Consent and audit are always on.",
+                "These switches cannot be turned off for any site."
+              ],
+              [
+                "list-checks",
+                "Works without AI.",
+                "A rule-based twin takes over when AI is off or fails."
+              ]
+            ]
+          },
+          "extra": {
+            "title": "Built for health services.",
+            "text": "One system, set up for each kind of service.",
+            "items": [
+              [
+                "stethoscope",
+                "GP and allied health",
+                "Online booking, intake forms and recalls.",
+                "Photo: GP clinic waiting room"
+              ],
+              [
+                "heart-pulse",
+                "Dental",
+                "Treatment plan follow-up, recalls and reminders.",
+                "Photo: dental front desk"
+              ],
+              [
+                "building-2",
+                "Hospitals",
+                "Admissions, care coordination and follow-up.",
+                "Photo: hospital reception"
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does CarePulse give medical advice?",
+              "No. CarePulse handles enquiries, bookings and follow-up. Clinical questions and urgent messages go to your team."
+            ],
+            [
+              "Which services is it for?",
+              "Hospitals, GP clinics, dental and allied health. Each site switches on only the features it needs."
+            ],
+            [
+              "Is CarePulse related to Pulse?",
+              "CarePulse is an AI CRM edition for health services. Pulse is Formee's separate tool for social media content."
+            ],
+            [
+              "How can I try CarePulse?",
+              "Request a demo and the Formee team will walk you through it for your service."
+            ]
+          ]
+        }
+      ]
     },
     {
       "slug": "edupulse",
@@ -8439,13 +9435,14 @@ window.FD = (() => {
       "ind": "Education",
       "icon": "graduation-cap",
       "summary": "A student recruitment CRM with an AI team you supervise.",
+      "from": "From A$0.75 per active student a month",
       "rowScene": "epPipeline",
-      "scene": "epPipeline",
-      "desc": "EduPulse brings every enquiry from social ads, WhatsApp, email and web forms into one student record, lets AI agents reply and follow up, and keeps fees, offers and bulk sends for your team to approve.",
+      "scene": "euRecord",
+      "desc": "A student recruitment CRM for colleges. Every enquiry from lead forms, web forms and messages lands in one student record, AI agents reply and follow up within the limits you set, and fees, visas, offers and bulk sends wait for your team.",
       "highlights": [
         [
           "Every channel, one thread",
-          "Lead forms, WhatsApp, email and text in one thread per student.",
+          "Lead forms, messaging apps, email and text in one thread per student.",
           "inbox"
         ],
         [
@@ -8463,50 +9460,57 @@ window.FD = (() => {
         "order": [
           "journey",
           "features",
+          "ai",
           "principles",
+          "extra",
           "pricing",
           "faq"
         ],
         "journey": {
           "type": "lanes",
           "title": "Who does what, from enquiry to offer.",
-          "text": "AI agents prepare the work. Counsellors make the calls that matter.",
+          "text": "AI agents reply and follow up. Counsellors take fees, applications and offers.",
           "lanes": [
             [
               "AI agents",
-              "Prepare and follow up",
+              "Reply, follow up and prepare",
               "sparkles"
             ],
             [
               "Your counsellors",
-              "Approve and decide",
+              "Check, approve and decide",
               "users"
             ]
           ],
           "steps": [
             {
               "t": "Enquiry captured",
-              "d": "From lead forms, web forms and messages.",
+              "d": "From a lead form, web form or message, into one record.",
               "lane": 0
             },
             {
               "t": "First reply",
-              "d": "Asks about course, timing and eligibility.",
+              "d": "Asks about course, intake and eligibility, and scores the lead.",
               "lane": 0
             },
             {
-              "t": "Handed over",
-              "d": "A counsellor takes the conversation.",
+              "t": "Fee question held",
+              "d": "The draft reply waits for a counsellor to edit and approve.",
               "lane": 1
             },
             {
-              "t": "Application",
-              "d": "Documents checked against a checklist.",
+              "t": "Follow-up",
+              "d": "Reminders and a counselling call booked.",
               "lane": 0
             },
             {
+              "t": "Application checked",
+              "d": "Documents reviewed against a checklist.",
+              "lane": 1
+            },
+            {
               "t": "Offer approved",
-              "d": "Issued only after approval.",
+              "d": "Issued only after approval, then the deposit.",
               "lane": 1
             }
           ]
@@ -8514,46 +9518,68 @@ window.FD = (() => {
         "features": [
           {
             "title": "One student record",
-            "text": "From the first enquiry to enrolment, everything about a student sits in one place.",
+            "text": "From the first enquiry to the offer, everything about a student sits in one record your whole team can see.",
             "points": [
-              "Pipeline from New to Handed off",
+              "Stages from New to Handed off",
               "Consent recorded for each channel",
-              "Notes, tasks and timeline"
+              "Notes, tasks and a full timeline"
             ],
-            "visual": "scene:epPipeline",
+            "visual": "scene:euRecord",
             "still": true
           },
           {
-            "title": "A unified inbox",
-            "text": "WhatsApp, email, text, Messenger, Instagram and web chat in one thread per student.",
+            "title": "One inbox, every channel",
+            "text": "WhatsApp, email, text and web chat in one thread per student, with AI drafts your counsellors can edit.",
             "points": [
-              "AI drafts shown in the thread",
-              "Sensitive topics held for a person",
+              "Replies about fees and visas held for a person",
+              "Copilot drafts and student summaries",
               "WhatsApp window shown before you send"
             ],
-            "visual": "scene:epHeld",
+            "visual": "scene:euInbox",
+            "still": true
+          },
+          {
+            "title": "A send queue that checks first",
+            "text": "Every message is checked before it goes, whether a person or an agent wrote it.",
+            "points": [
+              "Consent checked on each channel",
+              "Quiet hours respected",
+              "Unsubscribe link on every bulk send"
+            ],
+            "visual": "scene:euQueue",
             "still": true
           },
           {
             "title": "Audience studio",
-            "text": "Describe the students you want, and EduPulse builds the segment from consented data.",
+            "text": "Describe the students you want in plain English, and EduPulse builds the segment from consented data.",
             "points": [
               "Under-18s and opted-out contacts left out",
               "Campaigns created paused",
-              "Ad spend always approved"
+              "Ad spend always approved by a person"
             ],
-            "visual": "scene:epAudience",
+            "visual": "scene:euAudience",
             "still": true
           },
           {
             "title": "An AI team you supervise",
-            "text": "Agents that qualify, follow up and draft replies, each switched on by you.",
+            "text": "Agents that qualify, follow up and draft replies, each one switched on by you and set to its own mode.",
             "points": [
               "Off, Approval-only or Automatic",
               "Approval-only when first switched on",
-              "Every action logged"
+              "Every agent action logged"
             ],
-            "visual": "scene:epAgents",
+            "visual": "scene:euAgents",
+            "still": true
+          },
+          {
+            "title": "Applications to offers",
+            "text": "Applications, documents and offers in the same record, with the education agent who referred the student.",
+            "points": [
+              "A document checklist for each application",
+              "Offers issued only after approval",
+              "Agent commissions tracked"
+            ],
+            "visual": "scene:euOffer",
             "still": true
           }
         ],
@@ -8563,48 +9589,51 @@ window.FD = (() => {
           "items": [
             [
               "shield-check",
-              "Fees, visas and offers wait for a person.",
-              "Replies on sensitive topics are held for a counsellor."
+              "Fees, visas and offers go to a person.",
+              "Replies on these topics are held for a counsellor, whatever mode an agent is in."
             ],
             [
               "users",
-              "Under-18s are left out.",
-              "Segments and campaigns never include under-18s."
+              "Under-18s are never targeted.",
+              "Segments and campaigns leave out under-18s and anyone who opted out."
             ],
             [
-              "file-check",
-              "Offers only after approval.",
-              "An offer cannot be issued until it is approved."
-            ],
-            [
-              "mail",
-              "Consent first.",
-              "Messages go only to students who agreed, on each channel."
+              "ban",
+              "No scraping.",
+              "Leads come from your own forms, ads and messages, never from collected profiles."
             ]
           ]
         },
         "faq": [
           [
             "Does the AI talk to students on its own?",
-            "Only as far as you allow. Each agent starts by preparing work for a person to approve, and fees, visas, offers and bulk sends always come to your team."
+            "Only as far as you allow. Each agent starts in Approval-only mode, and replies about fees, visas and offers, bulk sends and ad spend always come to your team."
           ],
           [
             "Which channels does EduPulse cover?",
-            "Lead forms from social and search ads, plus conversations on WhatsApp, email, text, Messenger, Instagram and web chat."
+            "Lead forms from social and search ads, your web forms and event QR codes, plus conversations on WhatsApp, email, text and web chat."
           ],
           [
             "Does it replace our student management system?",
-            "No. EduPulse handles recruitment up to enrolment and is designed to connect to your student management system."
+            "No. EduPulse covers recruitment, from the first enquiry to an approved offer and deposit. Enrolment, timetables, attendance and fees stay in your student management system."
           ],
           [
-            "Is EduPulse related to Pulse?",
-            "EduPulse is an AI CRM edition for student recruitment. Pulse is Formee's separate tool for social media content."
+            "Is it set up for international students in Australia?",
+            "It is designed to support Australian providers recruiting international students, with consent records, quiet hours and offers that need approval. Offer wording, deposits and reporting are set up with you, checked by your team before go-live, and stay your responsibility."
+          ],
+          [
+            "Can we work with education agents?",
+            "Yes. Students referred by an agent are linked to that agent, and commissions are tracked from referral to payment."
+          ],
+          [
+            "Is EduPulse the same as Pulse?",
+            "No. EduPulse is a different product from Pulse, our social content tool. EduPulse is an AI CRM edition for student recruitment."
           ]
         ],
         "plans": {
-          "source": "Education_CRM_Price_Benchmark_2026 s.8 (indicative): Core A$0.75 to 1.00 per active student a month (site minimum about A$149, unlimited staff), Growth + AI + A$0.40 to 0.60, Australian compliance pack + A$0.25 per student or A$99 per site, Agency edition A$15 to 25 per counsellor, Enterprise published per-student rate, annual 10 to 15% off. 12/09: folder price used.",
+          "source": "Education_CRM_Price_Benchmark_2026 s.8 (12/06, indicative, for planning): Core A$0.75 to 1.00 per active student a month (site minimum about A$149, unlimited staff), Growth + AI + A$0.40 to 0.60 per student (about A$1.15 to 1.60 in total), Australian regulatory pack + A$0.25 per student or A$99 per site, Agency edition A$15 to 25 per counsellor a month (RM39 to 59), Enterprise published per-student rate with volume discount, no setup fee, annual 10 to 15% off. Malaysia RM2.00 to 2.75 per student (minimum about RM399, SST extra) and Growth + AI + RM1.00 to 1.50 not shown (other market, rule 5). Code plan names Starter / Growth / Enterprise have no amounts. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Agency edition card and the regulatory pack line removed from the page (agent portal screens not built; pack named after CRICOS / PRISMS work whose layout the folder marks as placeholder), kept here.",
           "sub": "Priced per active student, with unlimited staff.",
-          "foot": "Prices in Australian dollars per month, before tax. Australian compliance pack: +A$0.25 per student or A$99 per site. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.",
+          "foot": "Prices in Australian dollars per active student per month, before tax. No setup fee. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.",
           "items": [
             {
               "name": "Core",
@@ -8623,13 +9652,6 @@ window.FD = (() => {
               "cta": "demo"
             },
             {
-              "name": "Agency edition",
-              "lead": "For education agents.",
-              "price": "A$15 to 25",
-              "unit": "/counsellor a month",
-              "cta": "demo"
-            },
-            {
               "name": "Enterprise",
               "lead": "For larger institutions.",
               "price": "Custom",
@@ -8640,9 +9662,266 @@ window.FD = (() => {
               ]
             }
           ]
+        },
+        "ai": {
+          "type": "feed",
+          "title": "A morning in admissions.",
+          "text": "What the AI team did before 11 am, and what it left for people.",
+          "items": [
+            [
+              "8:02 am",
+              "Six new enquiries answered",
+              "The Qualifier asked about course, intake and English test, and scored each lead.",
+              "Sent within your rules",
+              "message-circle"
+            ],
+            [
+              "8:15 am",
+              "A question about fees held",
+              "Copilot drafted a reply for Priya to edit. Nothing went to the student.",
+              "Waiting for a counsellor",
+              "shield-alert"
+            ],
+            [
+              "9:30 am",
+              "Two counselling calls booked",
+              "Nurture followed up with students who had agreed to hear from you.",
+              "Approved by Priya",
+              "calendar-check"
+            ],
+            [
+              "10:05 am",
+              "A segment from a brief",
+              "Lead finder read a plain-English brief and saved a paused campaign.",
+              "Paused",
+              "search"
+            ],
+            [
+              "10:40 am",
+              "A student summary",
+              "What we know, what is still missing and a suggested next step, ready before the call.",
+              "For the counsellor",
+              "sparkles"
+            ]
+          ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "One record, three teams.",
+          "text": "Each team sees the same student, with the parts of the work that are theirs.",
+          "items": [
+            [
+              "users",
+              "Counsellors",
+              "Their students, held replies to approve, and a summary before every call."
+            ],
+            [
+              "file-check",
+              "Admissions",
+              "Applications, document checklists and offers waiting for approval."
+            ],
+            [
+              "megaphone",
+              "Marketing",
+              "Segments from a brief, paused campaigns and ad spend sent for approval."
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "AI CRM hub refine: card price line added from this page's plans; highlight named a messaging app",
+          "highlights[0][1] (card)": "Lead forms, WhatsApp, email and text in one thread per student."
+        },
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: lanes kept (AI agents vs counsellors is the product core; lanes 2 = solopilot, edupulse) with 6 steps (fee question held, follow-up and application check added). The 4 v1 ep- stills (top-bunched) replaced by 6 drawn stills centred in the stage (eu- prefix, eu-f flex): student record with stage track + consent by channel + timeline, inbox list + thread with fee reply held for a counsellor, send queue (consent, quiet hours, WhatsApp window, refused text) + per-student checks, audience brief + how it was read + 214 - 9 - 17 = 188 + paused campaign with ad spend approval, agent board with Off / Approval-only / Automatic + always-a-person list, application checklist + conditional offer for approval + education agent commission. Features 4 to 6 (send queue and applications added; Messenger / Instagram names removed). AI feed added (Qualifier, Copilot, Nurture, Lead finder; new agents not shown). Rules 4 to 3 (offers rule is feature 6, consent rule is feature 3; no-scraping rule added from the documents). Extra roles added. FAQ 4 to 6 (Australia 'designed to support', education agents; Pulse answer says different product). Plans: Agency edition card removed (4 cards wrapped the price; agent portal screens not built) and 'Australian compliance pack' line removed (banned word; CRICOS / PRISMS layout placeholder), both kept in plans.source. docs/img/2-12 not used (SCEI demo tenant name, fake KPIs 'Under 1 s' and 'AI override rate 100%', 'Not built yet' labels, internal field IDs, WhatsApp and Meta source names). Scene epPipeline to euRecord (rowScene epPipeline kept for the card).",
+          "scene": "epPipeline",
+          "desc": "EduPulse brings every enquiry from social ads, WhatsApp, email and web forms into one student record, lets AI agents reply and follow up, and keeps fees, offers and bulk sends for your team to approve.",
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "lanes",
+            "title": "Who does what, from enquiry to offer.",
+            "text": "AI agents prepare the work. Counsellors make the calls that matter.",
+            "lanes": [
+              [
+                "AI agents",
+                "Prepare and follow up",
+                "sparkles"
+              ],
+              [
+                "Your counsellors",
+                "Approve and decide",
+                "users"
+              ]
+            ],
+            "steps": [
+              {
+                "t": "Enquiry captured",
+                "d": "From lead forms, web forms and messages.",
+                "lane": 0
+              },
+              {
+                "t": "First reply",
+                "d": "Asks about course, timing and eligibility.",
+                "lane": 0
+              },
+              {
+                "t": "Handed over",
+                "d": "A counsellor takes the conversation.",
+                "lane": 1
+              },
+              {
+                "t": "Application",
+                "d": "Documents checked against a checklist.",
+                "lane": 0
+              },
+              {
+                "t": "Offer approved",
+                "d": "Issued only after approval.",
+                "lane": 1
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "One student record",
+              "text": "From the first enquiry to enrolment, everything about a student sits in one place.",
+              "points": [
+                "Pipeline from New to Handed off",
+                "Consent recorded for each channel",
+                "Notes, tasks and timeline"
+              ],
+              "visual": "scene:epPipeline",
+              "still": true
+            },
+            {
+              "title": "A unified inbox",
+              "text": "WhatsApp, email, text, Messenger, Instagram and web chat in one thread per student.",
+              "points": [
+                "AI drafts shown in the thread",
+                "Sensitive topics held for a person",
+                "WhatsApp window shown before you send"
+              ],
+              "visual": "scene:epHeld",
+              "still": true
+            },
+            {
+              "title": "Audience studio",
+              "text": "Describe the students you want, and EduPulse builds the segment from consented data.",
+              "points": [
+                "Under-18s and opted-out contacts left out",
+                "Campaigns created paused",
+                "Ad spend always approved"
+              ],
+              "visual": "scene:epAudience",
+              "still": true
+            },
+            {
+              "title": "An AI team you supervise",
+              "text": "Agents that qualify, follow up and draft replies, each switched on by you.",
+              "points": [
+                "Off, Approval-only or Automatic",
+                "Approval-only when first switched on",
+                "Every action logged"
+              ],
+              "visual": "scene:epAgents",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Rules EduPulse always keeps.",
+            "items": [
+              [
+                "shield-check",
+                "Fees, visas and offers wait for a person.",
+                "Replies on sensitive topics are held for a counsellor."
+              ],
+              [
+                "users",
+                "Under-18s are left out.",
+                "Segments and campaigns never include under-18s."
+              ],
+              [
+                "file-check",
+                "Offers only after approval.",
+                "An offer cannot be issued until it is approved."
+              ],
+              [
+                "mail",
+                "Consent first.",
+                "Messages go only to students who agreed, on each channel."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does the AI talk to students on its own?",
+              "Only as far as you allow. Each agent starts by preparing work for a person to approve, and fees, visas, offers and bulk sends always come to your team."
+            ],
+            [
+              "Which channels does EduPulse cover?",
+              "Lead forms from social and search ads, plus conversations on WhatsApp, email, text, Messenger, Instagram and web chat."
+            ],
+            [
+              "Does it replace our student management system?",
+              "No. EduPulse handles recruitment up to enrolment and is designed to connect to your student management system."
+            ],
+            [
+              "Is EduPulse related to Pulse?",
+              "EduPulse is an AI CRM edition for student recruitment. Pulse is Formee's separate tool for social media content."
+            ]
+          ],
+          "plans": {
+            "source": "Education_CRM_Price_Benchmark_2026 s.8 (indicative): Core A$0.75 to 1.00 per active student a month (site minimum about A$149, unlimited staff), Growth + AI + A$0.40 to 0.60, Australian compliance pack + A$0.25 per student or A$99 per site, Agency edition A$15 to 25 per counsellor, Enterprise published per-student rate, annual 10 to 15% off. 12/09: folder price used.",
+            "sub": "Priced per active student, with unlimited staff.",
+            "foot": "Prices in Australian dollars per month, before tax. Australian compliance pack: +A$0.25 per student or A$99 per site. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Core",
+                "lead": "For one college.",
+                "price": "A$0.75 to 1.00",
+                "unit": "/active student a month",
+                "note": "Site minimum about A$149. Unlimited staff.",
+                "cta": "demo"
+              },
+              {
+                "name": "Growth + AI",
+                "lead": "Adds the AI agents.",
+                "price": "+A$0.40 to 0.60",
+                "unit": "/active student a month",
+                "note": "About A$1.15 to 1.60 per student in total.",
+                "cta": "demo"
+              },
+              {
+                "name": "Agency edition",
+                "lead": "For education agents.",
+                "price": "A$15 to 25",
+                "unit": "/counsellor a month",
+                "cta": "demo"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For larger institutions.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Published per-student rate",
+                  "Volume discount"
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "slug": "kinderpulse",
@@ -8652,8 +9931,9 @@ window.FD = (() => {
       "ind": "Childcare",
       "icon": "baby",
       "summary": "Enquiries, enrolments, billing and safety for childcare centres in one place.",
+      "from": "From A$2.00 per child a month",
       "rowScene": "kpRow",
-      "scene": "kpRow",
+      "scene": "kdEnquiry",
       "desc": "An operations platform for Australian childcare centres, from the first enquiry to enrolment, attendance, subsidy billing and family updates. Every feature has its own switch, and anything sent to families waits for a person to approve it.",
       "highlights": [
         [
@@ -8663,7 +9943,7 @@ window.FD = (() => {
         ],
         [
           "Ratios and safety",
-          "Sign-out checks against the authorised list, live room ratios and sleep checks.",
+          "Sign-out checks against the authorised list, rooms against your ratio settings and sleep checks.",
           "shield-check"
         ],
         [
@@ -8678,78 +9958,157 @@ window.FD = (() => {
           "features",
           "ai",
           "principles",
+          "extra",
           "pricing",
           "faq"
         ],
         "journey": {
-          "type": "stages",
-          "title": "From the first enquiry to the first day.",
-          "text": "Every family, child and fee in one place, built first for Australian services.",
+          "type": "record",
+          "title": "One child's record, from the first enquiry to the first day.",
+          "text": "Each step adds to the same record, so nobody asks a family the same question twice.",
+          "base": "Ava · Toddler room",
+          "sub": "Example record",
           "steps": [
             {
               "t": "Enquiry",
-              "d": "Families ask on your website and messaging channels.",
-              "out": "Reply",
-              "outSub": "Says it is an AI"
+              "who": "AI assistant",
+              "d": "A parent asks on the website. The assistant says it is an AI and starts the record.",
+              "fields": [
+                [
+                  "Child",
+                  "Ava, 2 years"
+                ],
+                [
+                  "Days",
+                  "Mon, Wed, Thu"
+                ],
+                [
+                  "Fee estimate",
+                  "Sent"
+                ]
+              ]
             },
             {
               "t": "Tour",
-              "d": "Families book a tour that suits them.",
-              "out": "Booked",
-              "outSub": "Self-booked"
+              "who": "Family and director",
+              "d": "The family picks a tour time. The director's voice note is tidied into the record.",
+              "fields": [
+                [
+                  "Tour",
+                  "Tue 10:00"
+                ],
+                [
+                  "Notes",
+                  "From a voice note"
+                ],
+                [
+                  "Summary",
+                  "Sent after the tour"
+                ]
+              ]
             },
             {
               "t": "Waitlist",
-              "d": "Your own priority rules order the waitlist.",
-              "out": "Ranked",
-              "outSub": "With reasons"
+              "who": "Director",
+              "d": "Your priority rules place Ava, with the reason shown. The director approves the offer.",
+              "fields": [
+                [
+                  "Position",
+                  "1 of 6"
+                ],
+                [
+                  "Reason",
+                  "Sibling enrolled"
+                ],
+                [
+                  "Likely start",
+                  "March"
+                ]
+              ]
             },
             {
-              "t": "Offer and enrol",
-              "d": "A place is offered after the director approves.",
-              "out": "Approved",
-              "outSub": "By the director"
+              "t": "Enrolment",
+              "who": "Family and office",
+              "d": "Forms arrive filled in from the enquiry. Missing and expiring documents are flagged.",
+              "fields": [
+                [
+                  "Forms",
+                  "Pre-filled"
+                ],
+                [
+                  "Immunisation",
+                  "Uploaded"
+                ],
+                [
+                  "Photos",
+                  "Family sharing only"
+                ]
+              ]
             },
             {
-              "t": "Attend and bill",
-              "d": "Sign-in, ratios and subsidy billing from day one.",
-              "out": "Statement",
-              "outSub": "In plain English"
+              "t": "First day",
+              "who": "Educators",
+              "d": "Sign-in, authorised collectors and allergies are ready in the room before Ava arrives.",
+              "fields": [
+                [
+                  "Room",
+                  "Toddlers"
+                ],
+                [
+                  "Collectors",
+                  "2 authorised"
+                ],
+                [
+                  "Allergies",
+                  "None recorded"
+                ]
+              ]
             }
           ]
         },
         "features": [
           {
-            "title": "A waitlist you can explain",
-            "text": "Order the waitlist with your own priority rules, with a reason for every position.",
+            "title": "Enquiries and tours",
+            "text": "One assistant answers enquiries on your website, says it is an AI, and hands families to your team when they ask.",
             "points": [
-              "Priority rules you set",
-              "Offers only after director approval",
-              "Missing documents flagged"
+              "Gap fee estimate after the subsidy",
+              "Tours booked by the family",
+              "A follow-up list for the director"
             ],
-            "visual": "scene:kpWaitlist",
+            "visual": "scene:kdEnquiry",
             "still": true
           },
           {
-            "title": "Ratios, room by room",
-            "text": "Ratios update as children and educators arrive, with an early warning before a breach.",
+            "title": "A waitlist you can explain",
+            "text": "Order the waitlist with your own priority rules, with a reason and a likely start date for every child.",
+            "points": [
+              "Priority rules you set",
+              "Offers only after the director approves",
+              "Missing documents flagged"
+            ],
+            "visual": "scene:kdWaitlist",
+            "still": true
+          },
+          {
+            "title": "Ratios and sleep checks",
+            "text": "Room numbers update as children and educators sign in, with an early warning before a room goes over your ratio settings.",
             "points": [
               "Live headcount for each room",
-              "Early warning before a ratio breach",
+              "Early warning ahead of time",
               "Sleep-check reminders"
             ],
-            "visual": "scene:kpRatios",
+            "visual": "scene:kdRooms",
             "still": true
           },
           {
             "title": "Safe sign-out",
-            "text": "Every collector is checked against the authorised list. Anyone else is refused, and the director is alerted.",
+            "text": "Every collector is checked against the child's authorised list. Anyone else is refused, and the director is alerted.",
             "points": [
-              "Authorised collector list for each child",
+              "Authorised collectors for each child",
               "Director alerted on a refusal",
               "Medication needs a second witness"
             ],
-            "visual": "scene:kpSignin",
+            "visual": "scene:kdSignout",
             "still": true
           },
           {
@@ -8757,107 +10116,52 @@ window.FD = (() => {
             "text": "Statements explain each family's gap fee in plain English, and session reports are checked before lodging.",
             "points": [
               "Gap fee after the subsidy",
-              "Absence days tracked",
+              "Absence days counted",
               "Payment plans for families who need them"
             ],
-            "visual": "scene:kpStatement",
+            "visual": "scene:kdStatement",
+            "still": true
+          },
+          {
+            "title": "Updates and photo consent",
+            "text": "Daily updates are drafted from what educators recorded, and photos are checked against each child's consent before they are shared.",
+            "points": [
+              "Updates wait for staff approval",
+              "Educators tag every child in a photo",
+              "Faces blurred when consent is missing"
+            ],
+            "visual": "scene:kdFamily",
             "still": true
           }
         ],
         "ai": {
-          "type": "day",
-          "title": "A day in the centre.",
-          "text": "Who does what, from the first drop-off to the last pick-up.",
-          "start": 7,
-          "end": 18,
-          "tracks": [
-            {
-              "name": "Families",
-              "sub": "Drop-off and pick-up",
-              "icon": "users",
-              "items": [
-                [
-                  7,
-                  9,
-                  "Drop-off",
-                  "Sign-in checked",
-                  "kids"
-                ],
-                [
-                  15,
-                  18,
-                  "Pick-up",
-                  "Collectors checked",
-                  "kids"
-                ]
-              ]
-            },
-            {
-              "name": "Rooms",
-              "sub": "Ratios and sleep checks",
-              "icon": "shield-check",
-              "items": [
-                [
-                  9,
-                  12,
-                  "Ratios live",
-                  "",
-                  "bot"
-                ],
-                [
-                  12,
-                  14.5,
-                  "Sleep checks",
-                  "Reminders",
-                  "bot"
-                ],
-                [15.2, 16.8, "Ratio warning",
-                  "",
-                  "report"
-                ]
-              ]
-            },
-            {
-              "name": "Office",
-              "sub": "Enquiries and billing",
-              "icon": "mail",
-              "items": [
-                [
-                  9.5,
-                  11,
-                  "Tour booked",
-                  "",
-                  "bot"
-                ],
-                [12.6, 14.6, "Offer approved",
-                  "",
-                  "report"
-                ],
-                [
-                  16.5,
-                  17.8,
-                  "Statements",
-                  "",
-                  "bot"
-                ]
-              ]
-            }
+          "type": "ask",
+          "title": "Ask KinderPulse.",
+          "text": "The director's assistant reads and drafts. It does not send, offer or change anything on its own.",
+          "label": "Ask KinderPulse",
+          "who": "Director · reads and drafts only",
+          "q": "Which rooms have space on Fridays from March?",
+          "a": "Toddlers has 2 places on Fridays from March, and Kindy has 1. Three families on the waitlist asked for Fridays. I can draft offers for you to approve.",
+          "sources": [
+            "Occupancy forecast",
+            "Toddler room waitlist",
+            "Kindy waitlist"
           ],
-          "notes": [
+          "side": [
             [
-              "users",
-              "Families first",
-              "Anything for families waits for staff approval."
+              "mic",
+              "Learning records from a voice note",
+              "Educators speak, KinderPulse drafts the observation, and the educator approves it."
             ],
             [
-              "shield-check",
-              "Safety rules",
-              "Collectors, ratios and sleep checks run all day."
+              "calendar-clock",
+              "Roster suggestions",
+              "Built from expected attendance, ratio settings and qualifications, for the director to approve."
             ],
             [
               "toggle-right",
-              "Your switches",
-              "Every feature can be switched on or off for each centre."
+              "Works with AI off",
+              "Each AI feature has a rule-based fallback, so the centre keeps running when AI is switched off."
             ]
           ]
         },
@@ -8866,9 +10170,9 @@ window.FD = (() => {
           "title": "Rules KinderPulse always keeps.",
           "items": [
             [
-              "id-card",
-              "Only authorised collectors.",
-              "Anyone not on the list is refused, and the director is alerted."
+              "shield-alert",
+              "Child safety goes to a person first.",
+              "Messages that raise a safety concern reach a person before any AI reply."
             ],
             [
               "users",
@@ -8876,21 +10180,20 @@ window.FD = (() => {
               "Messages, offers and records for families wait for staff approval."
             ],
             [
-              "shield-check",
-              "Sleep checks only get stricter.",
-              "AI can shorten sleep-check intervals, never lengthen them."
-            ],
-            [
-              "heart-pulse",
-              "Medication is double-checked.",
-              "Dose and timing are matched, and a second person witnesses it."
+              "camera-off",
+              "AI never identifies children.",
+              "Photos are only checked for where faces are, so they can be blurred."
             ]
           ]
         },
         "faq": [
           [
+            "Does KinderPulse recognise children's faces?",
+            "No. It only finds where faces are in a photo so it can blur them when a tagged child does not have consent. Educators tag every child in the photo."
+          ],
+          [
             "Does anything go to families without a person checking?",
-            "No. Messages, offers and records for families wait in an approval queue for your staff."
+            "Messages, offers, updates and records for families wait in an approval queue for your staff."
           ],
           [
             "Can we switch features off?",
@@ -8898,15 +10201,19 @@ window.FD = (() => {
           ],
           [
             "Which services is it for?",
-            "Long day care, kindergartens and preschools, built first for Australian services."
+            "Long day care, kindergarten and preschool, outside school hours care and family day care, built first for Australian services."
           ],
           [
-            "Is KinderPulse related to Pulse?",
-            "KinderPulse is an AI CRM edition for childcare. Pulse is Formee's separate tool for social media content."
+            "Are ratio and subsidy settings ready for our state?",
+            "They are designed to support Australian services and are set up with you for your state. Your team checks them before go-live and stays responsible for them."
+          ],
+          [
+            "Is KinderPulse the same as Pulse?",
+            "No. KinderPulse is a different product from Pulse, our social content tool. KinderPulse is an AI CRM edition for childcare centres."
           ]
         ],
         "plans": {
-          "source": "Childcare_Software_Price_Benchmark_2026 s.8 (12/06, indicative): Core A$2.00 to 2.50 per child a month (centre minimum about A$79, cap about A$299), Growth + AI + A$1.00 to 1.50 per child, Group published per-child rate, annual 10 to 15% off. 12/09: folder price used.",
+          "source": "Childcare_Software_Price_Benchmark_2026 s.8 (12/06, indicative): Core A$2.00 to 2.50 per child a month (centre minimum about A$79, cap about A$299), Growth + AI + A$1.00 to 1.50 per child (about A$3.00 to 4.00 in total), Group / Enterprise published per-child rate with volume discount, annual 10 to 15% off. Malaysia RM5 to 7 per child (minimum about RM199) not shown (other market, rule 5). Older 11/27 KinderPulse documents: A$149 / 299 / 499 per centre a month (illustrative), not used. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Group stays contact (quoted per group).",
           "sub": "Priced per child, with a minimum and a cap for each centre.",
           "foot": "Prices in Australian dollars per child per month, before tax. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.",
           "items": [
@@ -8937,9 +10244,281 @@ window.FD = (() => {
               ]
             }
           ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "Set up for your kind of service.",
+          "text": "Questions, rooms and fees follow the service you run.",
+          "items": [
+            [
+              "baby",
+              "Long day care",
+              "Rooms by age, ratios through the day, and fees after the subsidy."
+            ],
+            [
+              "school",
+              "Kindergarten and preschool",
+              "Terms, sessions and state kindergarten funding rules, set up with you."
+            ],
+            [
+              "calendar-check",
+              "Outside school hours care",
+              "Before and after school sessions, and holiday program bookings."
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "AI CRM hub refine: card price line added from this page's plans; highlight said live room ratios, the refined page shows rooms against your ratio settings",
+          "highlights[1][1] (card)": "Sign-out checks against the authorised list, live room ratios and sleep checks."
+        },
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: journey stages to record (one child's record filled from enquiry to first day; stages was over-used, record now 2: retailpulse, kinderpulse). The 4 v1 kp- stills (top-bunched) replaced by 6 drawn stills centred in the stage (kd- prefix, kd-f flex): enquiry chat with AI label + fee estimate + tour times, priority rules + waitlist + offer for approval, rooms against ratio settings + sleep checks, sign-out refusal + director alert + medication witness, plain-English statement + pre-lodging checks, daily update draft + photo consent check. Ratio numbers (1:4, 1:11) removed from graphics (state values unverified; shown as 'your ratio settings'). AI day timeline (mostly non-AI items) to ask (director assistant, reads and drafts only). Rules 4 to 3 (orphan in 3-column grid; collector and medication rules are feature 4, sleep-check rule is feature 3); child-safety-first and no-identification rules added. Extra roles added (service types). FAQ 4 to 6 (faces, state settings; Pulse answer says different product). docs/img/2-17 not used (CarePulse name, fake KPIs, children's faces, Compliance menu, WhatsApp icon, AI reply adding a collector). Scene kpRow to kdEnquiry (rowScene kpRow kept for the card).",
+          "scene": "kpRow",
+          "order": [
+            "journey",
+            "features",
+            "ai",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "stages",
+            "title": "From the first enquiry to the first day.",
+            "text": "Every family, child and fee in one place, built first for Australian services.",
+            "steps": [
+              {
+                "t": "Enquiry",
+                "d": "Families ask on your website and messaging channels.",
+                "out": "Reply",
+                "outSub": "Says it is an AI"
+              },
+              {
+                "t": "Tour",
+                "d": "Families book a tour that suits them.",
+                "out": "Booked",
+                "outSub": "Self-booked"
+              },
+              {
+                "t": "Waitlist",
+                "d": "Your own priority rules order the waitlist.",
+                "out": "Ranked",
+                "outSub": "With reasons"
+              },
+              {
+                "t": "Offer and enrol",
+                "d": "A place is offered after the director approves.",
+                "out": "Approved",
+                "outSub": "By the director"
+              },
+              {
+                "t": "Attend and bill",
+                "d": "Sign-in, ratios and subsidy billing from day one.",
+                "out": "Statement",
+                "outSub": "In plain English"
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "A waitlist you can explain",
+              "text": "Order the waitlist with your own priority rules, with a reason for every position.",
+              "points": [
+                "Priority rules you set",
+                "Offers only after director approval",
+                "Missing documents flagged"
+              ],
+              "visual": "scene:kpWaitlist",
+              "still": true
+            },
+            {
+              "title": "Ratios, room by room",
+              "text": "Ratios update as children and educators arrive, with an early warning before a breach.",
+              "points": [
+                "Live headcount for each room",
+                "Early warning before a ratio breach",
+                "Sleep-check reminders"
+              ],
+              "visual": "scene:kpRatios",
+              "still": true
+            },
+            {
+              "title": "Safe sign-out",
+              "text": "Every collector is checked against the authorised list. Anyone else is refused, and the director is alerted.",
+              "points": [
+                "Authorised collector list for each child",
+                "Director alerted on a refusal",
+                "Medication needs a second witness"
+              ],
+              "visual": "scene:kpSignin",
+              "still": true
+            },
+            {
+              "title": "Statements families understand",
+              "text": "Statements explain each family's gap fee in plain English, and session reports are checked before lodging.",
+              "points": [
+                "Gap fee after the subsidy",
+                "Absence days tracked",
+                "Payment plans for families who need them"
+              ],
+              "visual": "scene:kpStatement",
+              "still": true
+            }
+          ],
+          "ai": {
+            "type": "day",
+            "title": "A day in the centre.",
+            "text": "Who does what, from the first drop-off to the last pick-up.",
+            "start": 7,
+            "end": 18,
+            "tracks": [
+              {
+                "name": "Families",
+                "sub": "Drop-off and pick-up",
+                "icon": "users",
+                "items": [
+                  [
+                    7,
+                    9,
+                    "Drop-off",
+                    "Sign-in checked",
+                    "kids"
+                  ],
+                  [
+                    15,
+                    18,
+                    "Pick-up",
+                    "Collectors checked",
+                    "kids"
+                  ]
+                ]
+              },
+              {
+                "name": "Rooms",
+                "sub": "Ratios and sleep checks",
+                "icon": "shield-check",
+                "items": [
+                  [
+                    9,
+                    12,
+                    "Ratios live",
+                    "",
+                    "bot"
+                  ],
+                  [
+                    12,
+                    14.5,
+                    "Sleep checks",
+                    "Reminders",
+                    "bot"
+                  ],
+                  [
+                    15.2,
+                    16.8,
+                    "Ratio warning",
+                    "",
+                    "report"
+                  ]
+                ]
+              },
+              {
+                "name": "Office",
+                "sub": "Enquiries and billing",
+                "icon": "mail",
+                "items": [
+                  [
+                    9.5,
+                    11,
+                    "Tour booked",
+                    "",
+                    "bot"
+                  ],
+                  [
+                    12.6,
+                    14.6,
+                    "Offer approved",
+                    "",
+                    "report"
+                  ],
+                  [
+                    16.5,
+                    17.8,
+                    "Statements",
+                    "",
+                    "bot"
+                  ]
+                ]
+              }
+            ],
+            "notes": [
+              [
+                "users",
+                "Families first",
+                "Anything for families waits for staff approval."
+              ],
+              [
+                "shield-check",
+                "Safety rules",
+                "Collectors, ratios and sleep checks run all day."
+              ],
+              [
+                "toggle-right",
+                "Your switches",
+                "Every feature can be switched on or off for each centre."
+              ]
+            ]
+          },
+          "principles": {
+            "type": "rules",
+            "title": "Rules KinderPulse always keeps.",
+            "items": [
+              [
+                "id-card",
+                "Only authorised collectors.",
+                "Anyone not on the list is refused, and the director is alerted."
+              ],
+              [
+                "users",
+                "Families hear from people.",
+                "Messages, offers and records for families wait for staff approval."
+              ],
+              [
+                "shield-check",
+                "Sleep checks only get stricter.",
+                "AI can shorten sleep-check intervals, never lengthen them."
+              ],
+              [
+                "heart-pulse",
+                "Medication is double-checked.",
+                "Dose and timing are matched, and a second person witnesses it."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does anything go to families without a person checking?",
+              "No. Messages, offers and records for families wait in an approval queue for your staff."
+            ],
+            [
+              "Can we switch features off?",
+              "Yes. Every feature has its own switch, for the whole organisation or one centre."
+            ],
+            [
+              "Which services is it for?",
+              "Long day care, kindergartens and preschools, built first for Australian services."
+            ],
+            [
+              "Is KinderPulse related to Pulse?",
+              "KinderPulse is an AI CRM edition for childcare. Pulse is Formee's separate tool for social media content."
+            ]
+          ],
+          "plansSource": "Childcare_Software_Price_Benchmark_2026 s.8 (12/06, indicative): Core A$2.00 to 2.50 per child a month (centre minimum about A$79, cap about A$299), Growth + AI + A$1.00 to 1.50 per child, Group published per-child rate, annual 10 to 15% off. 12/09: folder price used."
+        }
+      ]
     },
     {
       "slug": "estatepulse",
@@ -8949,9 +10528,10 @@ window.FD = (() => {
       "ind": "Real estate",
       "icon": "house",
       "summary": "A CRM for Australian real estate agencies, with checks on every message.",
+      "from": "From A$99 per user a month",
       "rowScene": "esRow",
-      "scene": "esInbox",
-      "desc": "EstatePulse brings an agency's daily work into one place: enquiries, listings, inspections, offers, rentals and trust accounts. Five AI agents draft and book within your limits, switch to rule-based automation when they should, and every message is checked before it goes out.",
+      "scene": "etEnquiry",
+      "desc": "EstatePulse brings an agency's daily work into one place: enquiries, listings, inspections, offers, rentals and trust accounts. Five AI agents draft and book within the limits you set, switch to rule-based automation when they should, and every message is checked before it goes out.",
       "highlights": [
         [
           "Answer enquiries fast",
@@ -8973,6 +10553,7 @@ window.FD = (() => {
         "order": [
           "journey",
           "features",
+          "ai",
           "principles",
           "extra",
           "pricing",
@@ -9004,7 +10585,7 @@ window.FD = (() => {
           "cases": [
             {
               "ask": "New listing email",
-              "sub": "Buyers matched to 15 Elm Road",
+              "sub": "Buyers matched to 14 Wren Street",
               "checks": [
                 [
                   "ok",
@@ -9031,7 +10612,7 @@ window.FD = (() => {
             },
             {
               "ask": "Social ad for an open home",
-              "sub": "27 Auburn Grove",
+              "sub": "Open home at 9 Myrtle Lane",
               "checks": [
                 [
                   "ok",
@@ -9089,46 +10670,68 @@ window.FD = (() => {
         "features": [
           {
             "title": "Enquiries answered, agents in charge",
-            "text": "AI drafts the factual reply and offers inspection times. Questions about price, negotiation or legal matters go to the agent.",
+            "text": "The email agent drafts the factual reply and offers inspection times. Questions about price, negotiation or legal matters go to the agent.",
             "points": [
               "Replies drafted from the listing details",
               "Price and legal questions handed to a person",
-              "Consent and contact preferences shown beside the thread"
+              "Consent for each channel shown beside the thread"
             ],
-            "visual": "scene:esInbox",
+            "visual": "scene:etEnquiry",
+            "still": true
+          },
+          {
+            "title": "Leads routed to the right agent",
+            "text": "Enquiries are assigned by your rules and move on if no one responds in time, with the source kept on the lead.",
+            "points": [
+              "Listing agent, round robin or a shared pool",
+              "Time limits that hand the lead on",
+              "Every step logged on the lead"
+            ],
+            "visual": "scene:etRouting",
             "still": true
           },
           {
             "title": "Five agents, on AI or automation",
-            "text": "Lead generation, email, WhatsApp, negotiation and calling agents each run on AI or on rule-based automation, with the autonomy you choose.",
+            "text": "Lead generation, email, messaging, negotiation and calling agents each run on AI or on rule-based automation, with the autonomy you choose.",
             "points": [
               "From suggest only to act and report",
-              "Falls back to automation when AI fails or runs out of budget",
+              "Falls back to automation when AI fails or the budget runs out",
               "The reason is shown when it falls back"
             ],
-            "visual": "scene:esAgents",
+            "visual": "scene:etAgents",
             "still": true
           },
           {
-            "title": "Inspections from the mobile app",
-            "text": "Property managers run entry, routine and exit inspections on a phone, even without signal.",
+            "title": "Offers and contracts",
+            "text": "Offers are ranked for the vendor to decide, and a contract cannot be sent until the buyer's checks are complete.",
             "points": [
-              "Checklists by inspection type",
-              "Photos and notes on each item",
-              "Syncs when back online"
+              "Offers side by side with their conditions",
+              "Identity checks before any contract goes out",
+              "Cooling-off dates from your state settings"
             ],
-            "visual": "scene:esInspect",
+            "visual": "scene:etOffers",
+            "still": true
+          },
+          {
+            "title": "Rentals and inspections",
+            "text": "Property managers run inspections on a phone, even without signal, and arrears follow the steps you set up to a notice a person issues.",
+            "points": [
+              "Entry, routine and exit checklists with photos",
+              "Arrears reminders on the days you choose",
+              "Notices drafted, then issued only by your team"
+            ],
+            "visual": "scene:etRentals",
             "still": true
           },
           {
             "title": "Trust accounts that balance",
-            "text": "Ledgers for sales and rentals that cannot go below zero, with a reconciliation that must balance before the licensee signs off.",
+            "text": "Ledgers for sales and rentals that cannot go below zero, designed to support your trust accounting with a reconciliation that must balance before sign-off.",
             "points": [
               "Receipts numbered in order",
               "Reversals instead of edits",
               "Sign-off by the licensee"
             ],
-            "visual": "scene:esTrust",
+            "visual": "scene:etTrust",
             "still": true
           }
         ],
@@ -9138,23 +10741,18 @@ window.FD = (() => {
           "items": [
             [
               "file-check",
-              "Contracts and offers stay with people.",
+              "Contracts, offers and tenants stay with people.",
               "Agents cannot send a contract, accept an offer or select a tenant."
             ],
             [
-              "receipt",
-              "Trust money needs the licensee.",
-              "Withdrawals and reconciliations are signed off by a person."
-            ],
-            [
-              "mail",
-              "Notices come from a person.",
-              "State notices to tenants and landlords are issued only by your team."
-            ],
-            [
               "tag",
-              "Advertised prices are set by people.",
-              "An agent cannot change an advertised price or price guide."
+              "Notices and advertised prices come from people.",
+              "State notices are issued by your team, and an agent cannot change an advertised price or price guide."
+            ],
+            [
+              "shield-check",
+              "Suspicious matters go to a person.",
+              "Extra identity checks and any report about a suspicious transaction are handled by your team."
             ]
           ]
         },
@@ -9171,7 +10769,7 @@ window.FD = (() => {
             [
               "building-2",
               "Property managers",
-              "Rent roll, arrears, maintenance and inspections by each state's rules."
+              "Rent roll, arrears, maintenance and inspections, with settings for your state."
             ],
             [
               "briefcase",
@@ -9194,8 +10792,16 @@ window.FD = (() => {
             "Yes. Each office can switch modules on or off. A small set of features, such as consent records and the audit log, always stays on."
           ],
           [
+            "Does it follow each state's rules?",
+            "It is designed to support state differences such as cooling-off periods, notice periods and price guide wording. Check the settings with your own adviser before you rely on them."
+          ],
+          [
+            "Does it replace our trust accounting system?",
+            "Not on its own. The trust ledgers are designed to support your process, and your trust auditor should review them before you rely on them."
+          ],
+          [
             "Is EstatePulse related to Pulse?",
-            "EstatePulse is an AI CRM edition for real estate agencies. Pulse is Formee's separate tool for social media content."
+            "No, it is a different product. EstatePulse is an AI CRM edition for real estate agencies. Pulse is Formee's tool for social media content."
           ]
         ],
         "plans": {
@@ -9225,9 +10831,170 @@ window.FD = (() => {
               "cta": "demo"
             }
           ]
+        },
+        "ai": {
+          "type": "feed",
+          "title": "Overnight at the agency.",
+          "text": "What the agents did after hours, and what they left for people in the morning.",
+          "items": [
+            [
+              "7:10 pm",
+              "Four enquiries answered",
+              "The email agent replied with listing facts and offered inspection times.",
+              "Within your limits",
+              "message-circle"
+            ],
+            [
+              "8:45 pm",
+              "A price question handed to James",
+              "The buyer asked what the vendor would accept. The reply answered the facts only.",
+              "Waiting for James",
+              "users"
+            ],
+            [
+              "11:20 pm",
+              "Two queued messages stopped",
+              "A buyer withdrew consent for SMS, so messages already in the queue were not sent.",
+              "Stopped by the checks",
+              "ban"
+            ],
+            [
+              "5:30 am",
+              "Vendor reports drafted",
+              "Weekly reports for six listings, ready for the listing agents to check before they go.",
+              "For review",
+              "file-text"
+            ],
+            [
+              "6:30 am",
+              "Morning briefing ready",
+              "Offers in, inspections today and listings that need attention, for each agent.",
+              "For the team",
+              "sparkles"
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: gates kept (the send checks are the product core; gates 2 = iceman, estatepulse). Journey addresses changed to invented ones (27 Auburn Grove came from the folder mockup). The 4 v1 es- stills (top-bunched, one card clipped low) replaced by 6 drawn stills centred in the stage (et- prefix, et-f flex): enquiry thread with price question handed on + consent panel, lead routing timeline with a 10-minute hand-on + routing rules, five agents on AI or automation with fallback reason + AI budget + always-a-person list, offers ranked + contract waiting for buyer checks + cooling-off from state settings, offline phone inspection + arrears ladder to a notice for a person, trust ledger 226,330 + 126,500 + 5,000 - 450 = 357,380 + balanced reconciliation. Features 4 to 6 (lead routing and offers added, inspections merged into rentals). 'WhatsApp' agent shown as 'Messaging' (no app names as integrations). AI feed added (overnight; no response-time figures, no voice-call claims). Rules 4 to 3 (orphan in the 3-col grid; trust sign-off is feature 6; AML reporting rule added from the documents). FAQ 4 to 6 (state rules and trust accounting 'designed to support'; Pulse answer says different product). Folder price A$99 / 249 / 399 per user kept. docs/img/2-13 not used (fake KPIs and percentages, response-time claims, internal IDs E17 / S17, portal and messaging app source labels, live voice call screen). Extra roles: property managers line 'by each state\'s rules' softened to 'with settings for your state'.",
+          "scene": "esInbox",
+          "desc": "EstatePulse brings an agency's daily work into one place: enquiries, listings, inspections, offers, rentals and trust accounts. Five AI agents draft and book within your limits, switch to rule-based automation when they should, and every message is checked before it goes out.",
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "journeyCases": [
+            [
+              "New listing email",
+              "Buyers matched to 15 Elm Road"
+            ],
+            [
+              "Social ad for an open home",
+              "27 Auburn Grove"
+            ],
+            [
+              "Follow-up call list",
+              "Last month's open home visitors"
+            ]
+          ],
+          "features": [
+            {
+              "title": "Enquiries answered, agents in charge",
+              "text": "AI drafts the factual reply and offers inspection times. Questions about price, negotiation or legal matters go to the agent.",
+              "points": [
+                "Replies drafted from the listing details",
+                "Price and legal questions handed to a person",
+                "Consent and contact preferences shown beside the thread"
+              ],
+              "visual": "scene:esInbox",
+              "still": true
+            },
+            {
+              "title": "Five agents, on AI or automation",
+              "text": "Lead generation, email, WhatsApp, negotiation and calling agents each run on AI or on rule-based automation, with the autonomy you choose.",
+              "points": [
+                "From suggest only to act and report",
+                "Falls back to automation when AI fails or runs out of budget",
+                "The reason is shown when it falls back"
+              ],
+              "visual": "scene:esAgents",
+              "still": true
+            },
+            {
+              "title": "Inspections from the mobile app",
+              "text": "Property managers run entry, routine and exit inspections on a phone, even without signal.",
+              "points": [
+                "Checklists by inspection type",
+                "Photos and notes on each item",
+                "Syncs when back online"
+              ],
+              "visual": "scene:esInspect",
+              "still": true
+            },
+            {
+              "title": "Trust accounts that balance",
+              "text": "Ledgers for sales and rentals that cannot go below zero, with a reconciliation that must balance before the licensee signs off.",
+              "points": [
+                "Receipts numbered in order",
+                "Reversals instead of edits",
+                "Sign-off by the licensee"
+              ],
+              "visual": "scene:esTrust",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Things the agents never do.",
+            "items": [
+              [
+                "file-check",
+                "Contracts and offers stay with people.",
+                "Agents cannot send a contract, accept an offer or select a tenant."
+              ],
+              [
+                "receipt",
+                "Trust money needs the licensee.",
+                "Withdrawals and reconciliations are signed off by a person."
+              ],
+              [
+                "mail",
+                "Notices come from a person.",
+                "State notices to tenants and landlords are issued only by your team."
+              ],
+              [
+                "tag",
+                "Advertised prices are set by people.",
+                "An agent cannot change an advertised price or price guide."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Who is EstatePulse for?",
+              "Real estate agencies in Australia, from single offices to franchise groups, including property management, commercial and project sales teams."
+            ],
+            [
+              "Does the AI send messages on its own?",
+              "Only within the limits you set. Replies and posts go through the same checks, and risky actions wait for a person to approve."
+            ],
+            [
+              "Can we turn off features we do not use?",
+              "Yes. Each office can switch modules on or off. A small set of features, such as consent records and the audit log, always stays on."
+            ],
+            [
+              "Is EstatePulse related to Pulse?",
+              "EstatePulse is an AI CRM edition for real estate agencies. Pulse is Formee's separate tool for social media content."
+            ]
+          ]
+        }
+      ]
     },
     {
       "slug": "buildpulse",
@@ -9236,10 +11003,11 @@ window.FD = (() => {
       "parent": "ai-crm",
       "ind": "Construction",
       "icon": "construction",
-      "summary": "An AI-first CRM for builders, trades and engineering firms.",
+      "summary": "A CRM for builders and trades, from the first enquiry to handover.",
+      "from": "From A$299 per company a month, billed yearly",
       "rowScene": "bpRow",
-      "scene": "bpEnquiry",
-      "desc": "BuildPulse answers new enquiries, books site visits, helps with quotes and estimates, and keeps projects, site logs and purchasing in one place. AI agents draft the work, and anything that leaves the company waits for a person to approve it.",
+      "scene": "bdEnquiry",
+      "desc": "BuildPulse answers new enquiries, books site visits, compares supplier quotes and keeps projects, purchase orders, site logs and handover lists in one place. AI agents draft the work, and anything that leaves the company waits for a person to approve it.",
       "highlights": [
         [
           "Every enquiry answered",
@@ -9263,103 +11031,127 @@ window.FD = (() => {
           "features",
           "ai",
           "principles",
+          "extra",
           "pricing",
           "faq"
         ],
         "journey": {
           "type": "phases",
-          "title": "From enquiry to payment, a person at every gate.",
-          "text": "Agents draft the work at each stage. Your team approves before anything moves on or leaves the company.",
+          "title": "From enquiry to handover, a person at every gate.",
+          "text": "Agents draft the work in each phase. Your team approves before the job moves on or anything leaves the company.",
           "steps": [
             {
               "t": "Enquiry",
               "icon": "message-square",
-              "d": "A reply and site-visit times.",
+              "d": "A reply with site-visit times, then a follow-up.",
               "items": [
-                "Reply",
-                "Site-visit times"
+                "Reply with visit times",
+                "Follow-up"
               ],
-              "gate": "Booked"
+              "gate": "Visit booked"
             },
             {
               "t": "Estimate",
               "icon": "calculator",
-              "d": "Quantities, line items and quotes.",
+              "d": "Takeoff from the plans, line items and supplier quotes.",
               "items": [
                 "Takeoff from the plans",
                 "Line items",
-                "Quote comparison",
-                "Missing-item check"
+                "Missing-item check",
+                "Quote request"
               ],
-              "gate": "Approved"
+              "gate": "Quote approved"
             },
             {
-              "t": "On site",
-              "icon": "clipboard-check",
-              "d": "Daily logs, questions and safety.",
+              "t": "Build",
+              "icon": "hard-hat",
+              "d": "Daily logs, questions, orders and toolbox talks.",
               "items": [
                 "Daily log",
                 "RFI",
-                "Safety documents"
+                "Purchase order",
+                "Toolbox talk"
               ],
               "gate": "Signed off"
             },
             {
-              "t": "Paid",
-              "icon": "receipt",
-              "d": "Claims, variations and follow-ups.",
+              "t": "Handover",
+              "icon": "house",
+              "d": "Client updates, variations and the punch list.",
               "items": [
-                "Payment claim",
-                "Variation",
-                "Invoice reminder"
+                "Weekly client update",
+                "Variation explanation",
+                "Punch list"
               ],
-              "gate": "Sent"
+              "gate": "Handed over"
             }
           ]
         },
         "features": [
           {
             "title": "A front door for every enquiry",
-            "text": "Forms, texts, emails and calls land in one inbox, and new enquiries get a reply with times to visit.",
+            "text": "Forms, texts, emails and missed calls land in one inbox. New enquiries get a reply with times to visit, sent within your permitted hours.",
             "points": [
               "Site-visit times that allow for travel",
-              "Replies held until permitted hours",
+              "Late messages held until permitted hours",
               "A person can take over at any time"
             ],
-            "visual": "scene:bpEnquiry",
+            "visual": "scene:bdEnquiry",
             "still": true
           },
           {
             "title": "Quotes compared like for like",
-            "text": "Subcontractor and supplier quotes are lined up item by item, so gaps show before you choose.",
+            "text": "Supplier and subcontractor quotes for a package are lined up item by item, so gaps show before you choose.",
             "points": [
               "Items left unpriced flagged",
               "Lowest complete quote marked",
-              "Counter-offers drafted for approval"
+              "Requests to suppliers drafted for approval"
             ],
-            "visual": "scene:bpLevel",
+            "visual": "scene:bdQuotes",
+            "still": true
+          },
+          {
+            "title": "Purchase orders with limits",
+            "text": "Orders are raised against the project, and anything above a person's limit goes to a manager before it is sent.",
+            "points": [
+              "Approval limits for each person",
+              "Deliveries checked against the programme",
+              "Every approval logged on the order"
+            ],
+            "visual": "scene:bdOrders",
             "still": true
           },
           {
             "title": "Site logs from a voice note",
-            "text": "Supervisors talk through the day, and BuildPulse drafts the daily log with weather, labour, work done and issues.",
+            "text": "Supervisors talk through the day, and BuildPulse drafts the daily log with weather, labour by company, work done and issues.",
             "points": [
               "Issues turned into tasks",
               "Photos and notes on the log",
               "Signed off and locked by the supervisor"
             ],
-            "visual": "scene:bpDiary",
+            "visual": "scene:bdDiary",
+            "still": true
+          },
+          {
+            "title": "Quality and safety on site",
+            "text": "Punch lists by trade with photos, toolbox talk drafts and induction checks, designed to support your own quality and safety process.",
+            "points": [
+              "Punch list items closed with a photo",
+              "Toolbox talks drafted for the supervisor",
+              "Missing inductions shown before work starts"
+            ],
+            "visual": "scene:bdSite",
             "still": true
           },
           {
             "title": "Agents you switch on one by one",
-            "text": "Each agent and each of its abilities has its own switch for the company, a project or a person.",
+            "text": "Sixteen agents start switched off. Each agent and each of its abilities has its own switch for the company, a project or a person.",
             "points": [
-              "Every agent starts off",
-              "Works inside or sends outside after approval",
-              "A monthly AI spending cap"
+              "Works inside, or sends outside after approval",
+              "A monthly AI spending cap",
+              "Sign-in, admin and audit log always on"
             ],
-            "visual": "scene:bpAgents",
+            "visual": "scene:bdAgents",
             "still": true
           }
         ],
@@ -9368,18 +11160,18 @@ window.FD = (() => {
           "title": "Answers from your own project documents.",
           "text": "Every answer cites its source. When the documents do not say, BuildPulse says it does not know.",
           "label": "Ask BuildPulse",
-          "who": "Site supervisor · Townhouses, units 5 to 8",
-          "q": "What concrete strength is specified for the slab on units 5 to 8?",
+          "who": "Site supervisor · Kestrel Rise, lot 4",
+          "q": "What concrete strength is specified for the slab on lot 4?",
           "a": "32 MPa, from the structural drawings. The specification also asks for test cylinders at 7 and 28 days.",
           "sources": [
-            "Structural drawings S-201",
-            "Concrete specification 4.2"
+            "Structural drawings S-102",
+            "Concrete specification 3.4"
           ],
           "side": [
             [
               "mic",
-              "Site diary",
-              "Turns a voice note into a daily log with weather, labour and deliveries."
+              "Field reporting",
+              "Turns a voice note into a daily log with weather, labour and issues."
             ],
             [
               "file-text",
@@ -9388,13 +11180,13 @@ window.FD = (() => {
             ],
             [
               "calculator",
-              "Estimates",
-              "Builds a first estimate from the room schedule on the plans."
+              "Estimating",
+              "Drafts a takeoff and line items from the plans, and checks for missing items."
             ],
             [
               "send",
-              "Follow-ups",
-              "Drafts reminders for quotes and overdue invoices for you to approve."
+              "Client updates",
+              "Drafts weekly updates and variation explanations for you to approve."
             ]
           ]
         },
@@ -9408,19 +11200,14 @@ window.FD = (() => {
               "Anything that leaves the company waits in Approvals and goes out exactly as a person approved it."
             ],
             [
-              "toggle-right",
-              "Every agent starts off.",
-              "Each agent and ability has its own switch for the company, a project and a person."
-            ],
-            [
-              "calculator",
-              "Margins and spend need a manager.",
-              "Estimates below your margin floor and large purchase orders go to a manager first."
-            ],
-            [
               "shield-check",
               "Checked before it is sent.",
               "Consent, Do Not Call and calling hours are checked, and messages outside hours wait until they are allowed."
+            ],
+            [
+              "lock",
+              "Some things never switch off.",
+              "Sign-in, at least one admin and the audit log stay on, whatever else you switch off."
             ]
           ]
         },
@@ -9431,15 +11218,23 @@ window.FD = (() => {
           ],
           [
             "Is it built for Australia?",
-            "Yes. It uses ABNs, GST and state rules for payment claims and calling hours."
+            "It is designed around ABNs, GST, state settings and Australian calling hours. Check the settings with your own adviser before you rely on them."
+          ],
+          [
+            "Does it look after site safety for us?",
+            "No. It is designed to support your safety process with toolbox talk drafts, induction checks and records. Your team stays responsible for safety on site."
           ],
           [
             "Does it replace legal or tax advice?",
             "No. Deadlines and reports are worked out for you, but your lawyer or accountant should confirm them."
           ],
           [
+            "Can we turn off what we do not use?",
+            "Yes. Agents, modules and abilities can be switched on or off for the company, a project or a person. Sign-in, admin access and the audit log always stay on."
+          ],
+          [
             "Is BuildPulse related to Pulse?",
-            "BuildPulse is an AI CRM edition for builders and trades. Pulse is Formee's separate tool for social media content."
+            "No, it is a different product. BuildPulse is an AI CRM edition for builders and trades. Pulse is Formee's tool for social media content."
           ]
         ],
         "plans": {
@@ -9474,8 +11269,8 @@ window.FD = (() => {
             {
               "name": "Enterprise",
               "lead": "For large groups.",
-              "price": "From A$45,000",
-              "unit": "/year",
+              "price": "A$45,000",
+              "unit": "/year, starting price",
               "cta": "contact",
               "checks": [
                 "Billed yearly",
@@ -9483,9 +11278,227 @@ window.FD = (() => {
               ]
             }
           ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "Set up for the way you build.",
+          "text": "Start with the agents and modules your work needs, then switch more on as you grow.",
+          "items": [
+            [
+              "house",
+              "Residential builders",
+              "From first enquiry to handover, with clients kept up to date each week."
+            ],
+            [
+              "wrench",
+              "Trades and subcontractors",
+              "Answer new jobs quickly, compare supplier quotes and keep site logs."
+            ],
+            [
+              "building-2",
+              "Commercial contractors",
+              "Purchase orders, RFIs, quality and safety records across several projects."
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "AI CRM hub refine: card price line added from this page's plans; card summary said engineering firms, the refined page is for residential builders, trades and commercial contractors",
+          "summary (card)": "An AI-first CRM for builders, trades and engineering firms."
+        },
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: phases kept (enquiry to handover with an approval lock between phases fits the 'agents draft, people approve' core; phases 1). Phases reworked to Enquiry / Estimate / Build / Handover with the drafts each phase makes (12/08 build: procurement, quality, safety, client communication agents). The 4 v1 bp- stills (top-bunched, project name 'units 5 to 8' close to the folder mockup) replaced by 6 centred bd- stills. Rule 'Margins and spend need a manager' moved into feature 3 (purchase order limits); rules 4 to 3 with the locked safeguards. Enterprise 'From A$45,000' wrapped onto two lines in its card. docs/img/2-5 not used (fake KPIs, real suburb addresses, a real supplier name, internal agent IDs, WhatsApp agent).",
+          "scene": "bpEnquiry",
+          "desc": "BuildPulse answers new enquiries, books site visits, helps with quotes and estimates, and keeps projects, site logs and purchasing in one place. AI agents draft the work, and anything that leaves the company waits for a person to approve it.",
+          "order": [
+            "journey",
+            "features",
+            "ai",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "phases",
+            "title": "From enquiry to payment, a person at every gate.",
+            "text": "Agents draft the work at each stage. Your team approves before anything moves on or leaves the company.",
+            "steps": [
+              {
+                "t": "Enquiry",
+                "icon": "message-square",
+                "d": "A reply and site-visit times.",
+                "items": [
+                  "Reply",
+                  "Site-visit times"
+                ],
+                "gate": "Booked"
+              },
+              {
+                "t": "Estimate",
+                "icon": "calculator",
+                "d": "Quantities, line items and quotes.",
+                "items": [
+                  "Takeoff from the plans",
+                  "Line items",
+                  "Quote comparison",
+                  "Missing-item check"
+                ],
+                "gate": "Approved"
+              },
+              {
+                "t": "On site",
+                "icon": "clipboard-check",
+                "d": "Daily logs, questions and safety.",
+                "items": [
+                  "Daily log",
+                  "RFI",
+                  "Safety documents"
+                ],
+                "gate": "Signed off"
+              },
+              {
+                "t": "Paid",
+                "icon": "receipt",
+                "d": "Claims, variations and follow-ups.",
+                "items": [
+                  "Payment claim",
+                  "Variation",
+                  "Invoice reminder"
+                ],
+                "gate": "Sent"
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "A front door for every enquiry",
+              "text": "Forms, texts, emails and calls land in one inbox, and new enquiries get a reply with times to visit.",
+              "points": [
+                "Site-visit times that allow for travel",
+                "Replies held until permitted hours",
+                "A person can take over at any time"
+              ],
+              "visual": "scene:bpEnquiry",
+              "still": true
+            },
+            {
+              "title": "Quotes compared like for like",
+              "text": "Subcontractor and supplier quotes are lined up item by item, so gaps show before you choose.",
+              "points": [
+                "Items left unpriced flagged",
+                "Lowest complete quote marked",
+                "Counter-offers drafted for approval"
+              ],
+              "visual": "scene:bpLevel",
+              "still": true
+            },
+            {
+              "title": "Site logs from a voice note",
+              "text": "Supervisors talk through the day, and BuildPulse drafts the daily log with weather, labour, work done and issues.",
+              "points": [
+                "Issues turned into tasks",
+                "Photos and notes on the log",
+                "Signed off and locked by the supervisor"
+              ],
+              "visual": "scene:bpDiary",
+              "still": true
+            },
+            {
+              "title": "Agents you switch on one by one",
+              "text": "Each agent and each of its abilities has its own switch for the company, a project or a person.",
+              "points": [
+                "Every agent starts off",
+                "Works inside or sends outside after approval",
+                "A monthly AI spending cap"
+              ],
+              "visual": "scene:bpAgents",
+              "still": true
+            }
+          ],
+          "ai": {
+            "who": "Site supervisor · Townhouses, units 5 to 8",
+            "q": "What concrete strength is specified for the slab on units 5 to 8?",
+            "a": "32 MPa, from the structural drawings. The specification also asks for test cylinders at 7 and 28 days.",
+            "sources": [
+              "Structural drawings S-201",
+              "Concrete specification 4.2"
+            ],
+            "side": [
+              [
+                "mic",
+                "Site diary",
+                "Turns a voice note into a daily log with weather, labour and deliveries."
+              ],
+              [
+                "file-text",
+                "RFIs",
+                "Drafts a question to the designer, citing the project's own documents."
+              ],
+              [
+                "calculator",
+                "Estimates",
+                "Builds a first estimate from the room schedule on the plans."
+              ],
+              [
+                "send",
+                "Follow-ups",
+                "Drafts reminders for quotes and overdue invoices for you to approve."
+              ]
+            ]
+          },
+          "principles": {
+            "type": "rules",
+            "title": "Rules BuildPulse always keeps.",
+            "items": [
+              [
+                "send",
+                "Agents draft, people send.",
+                "Anything that leaves the company waits in Approvals and goes out exactly as a person approved it."
+              ],
+              [
+                "toggle-right",
+                "Every agent starts off.",
+                "Each agent and ability has its own switch for the company, a project and a person."
+              ],
+              [
+                "calculator",
+                "Margins and spend need a manager.",
+                "Estimates below your margin floor and large purchase orders go to a manager first."
+              ],
+              [
+                "shield-check",
+                "Checked before it is sent.",
+                "Consent, Do Not Call and calling hours are checked, and messages outside hours wait until they are allowed."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does BuildPulse send messages on its own?",
+              "Only within the limits you set. Agents can suggest, draft for approval or act, and every message is checked for consent and permitted hours first."
+            ],
+            [
+              "Is it built for Australia?",
+              "Yes. It uses ABNs, GST and state rules for payment claims and calling hours."
+            ],
+            [
+              "Does it replace legal or tax advice?",
+              "No. Deadlines and reports are worked out for you, but your lawyer or accountant should confirm them."
+            ],
+            [
+              "Is BuildPulse related to Pulse?",
+              "BuildPulse is an AI CRM edition for builders and trades. Pulse is Formee's separate tool for social media content."
+            ]
+          ],
+          "enterprisePrice": [
+            "From A$45,000",
+            "/year"
+          ]
+        }
+      ]
     },
     {
       "slug": "logistics-crm",
@@ -9495,8 +11508,9 @@ window.FD = (() => {
       "ind": "Logistics",
       "icon": "truck",
       "summary": "A CRM and operations system for forwarders, carriers and 3PLs.",
+      "from": "From US$95 per user a month, plus a platform fee",
       "rowScene": "lgRow",
-      "scene": "lgShipment",
+      "scene": "loRecord",
       "desc": "Logistics CRM keeps each shipment in one record, from the first quote to the last invoice. AI reads emails and documents and prepares bookings and replies, and people approve anything that commits price, liability or customs status.",
       "highlights": [
         [
@@ -9519,7 +11533,9 @@ window.FD = (() => {
         "order": [
           "journey",
           "features",
+          "ai",
           "principles",
+          "extra",
           "pricing",
           "faq"
         ],
@@ -9539,7 +11555,7 @@ window.FD = (() => {
               "steps": [
                 [
                   "Quote",
-                  "Rates drafted from your rate sheets, with your margin rules."
+                  "Rates from your rate sheets, with discounts checked against your limits."
                 ],
                 [
                   "Book",
@@ -9558,18 +11574,18 @@ window.FD = (() => {
                 ],
                 [
                   "Deliver",
-                  "Photos, seal checks and signatures captured, even offline."
+                  "Photos, counts and signatures captured, even with no signal."
                 ]
               ]
             },
             {
               "t": "Back office",
-              "sub": "Documents, billing and claims",
+              "sub": "Documents, customs preparation, billing and claims",
               "icon": "receipt",
               "steps": [
                 [
                   "Bill",
-                  "Proof of delivery turns into an invoice the same day."
+                  "Proof of delivery reaches billing as soon as the app syncs."
                 ],
                 [
                   "Follow up",
@@ -9581,53 +11597,75 @@ window.FD = (() => {
         },
         "features": [
           {
-            "title": "One record per shipment",
-            "text": "Quotes, bookings, tracking, documents and billing stay together, so anyone can answer where a shipment is.",
+            "title": "One record for every shipment",
+            "text": "Quote, booking, tracking, documents and billing stay on one record, so anyone can answer where a shipment is and what is still open.",
             "points": [
               "Status from quote to invoice",
-              "Documents read and checked",
-              "Container numbers validated"
+              "Documents attached and checked",
+              "Container numbers checked as they are entered"
             ],
-            "visual": "scene:lgShipment",
+            "visual": "scene:loRecord",
+            "still": true
+          },
+          {
+            "title": "Reads what arrives",
+            "text": "Emails and documents such as bills of lading become draft bookings, with each field linked to the line it came from. Your team checks before anything is saved.",
+            "points": [
+              "Fields linked to their source",
+              "Scans it cannot read go to a person",
+              "Container numbers that fail the check flagged"
+            ],
+            "visual": "scene:loIntake",
             "still": true
           },
           {
             "title": "AI prepares, people commit",
-            "text": "Draft bookings and replies are prepared from what arrives. Anything outside the limits you set waits for the right approver.",
+            "text": "For each task, choose whether AI drafts for a person, sends to an approval queue or acts within your limits. Price, liability and customs status outside those limits go to a named approver.",
             "points": [
-              "Draft, approval queue or act within limits",
+              "Draft, approve or act within limits",
               "Discounts and liability checked against limits",
-              "Customs declarations prepared for a licensed agent"
+              "Every decision kept in the audit log"
             ],
-            "visual": "scene:lgApproval",
+            "visual": "scene:loLimits",
             "still": true
           },
           {
-            "title": "A field app that works offline",
-            "text": "Drivers and warehouse staff keep working with no signal, and proof of delivery reaches billing when they reconnect.",
+            "title": "Dispatch and a field app that works offline",
+            "text": "Jobs are planned into routes and sent to the driver app. Drivers and warehouse staff keep working with no signal, and proof of delivery reaches billing when they reconnect.",
             "points": [
-              "Photos, seal checks and signatures",
+              "Photos, counts and signatures, even offline",
               "Installs from the browser",
-              "Syncs when back online"
+              "Proof of delivery sent to billing on sync"
             ],
-            "visual": "scene:lgField",
+            "visual": "scene:loField",
+            "still": true
+          },
+          {
+            "title": "Billing and claims to the end",
+            "text": "Invoices are drafted from what was delivered, payment reminders follow your schedule, and claims keep their photos and notes until a person closes them.",
+            "points": [
+              "Invoices from proof of delivery",
+              "Payment reminders on your schedule",
+              "Damage photos checked and kept on the claim"
+            ],
+            "visual": "scene:loBilling",
             "still": true
           },
           {
             "title": "Each company kept separate",
-            "text": "Data, settings, AI budgets and audit records are separate for every company, and a 3PL can run its own clients underneath.",
+            "text": "Data, settings, AI budgets and audit records are separate for every company. A 3PL can run each client as its own account, and modules, features and agents switch on by company, client, role or person.",
             "points": [
-              "3PL clients as their own accounts",
+              "3PL clients with their own portal",
               "AI budget alerts at 80% and 100%",
               "Your data never trains shared models"
             ],
-            "visual": "scene:lgTenants",
+            "visual": "scene:loCompanies",
             "still": true
           }
         ],
         "principles": {
           "type": "rules",
-          "title": "People commit, AI prepares.",
+          "title": "Rules that stay in place.",
           "items": [
             [
               "tag",
@@ -9636,25 +11674,20 @@ window.FD = (() => {
             ],
             [
               "file-check",
-              "Customs filed by a licensed agent.",
-              "Logistics CRM prepares the declaration. A licensed customs agent submits it."
+              "A licensed agent submits customs.",
+              "Logistics CRM prepares the declaration. A licensed customs agent checks and submits it."
             ],
             [
               "shield-check",
-              "What arrives is never trusted blindly.",
-              "Emails and documents are read as content only, and agents can use only the tools you allow."
-            ],
-            [
-              "toggle-right",
-              "Switch on what each team needs.",
-              "Modules, features and agents switch on by company, client, role or person."
+              "What arrives is read, never obeyed.",
+              "Emails, documents and messages are treated as content only, and agents can use only the tools you allow."
             ]
           ]
         },
         "faq": [
           [
             "Does it file customs declarations?",
-            "It prepares declarations for a licensed agent to submit through an approved gateway."
+            "No. It prepares declarations for a licensed customs agent, who checks and submits them."
           ],
           [
             "Which markets is it for?",
@@ -9665,51 +11698,280 @@ window.FD = (() => {
             "Yes. A 3PL can run each client as its own account, with a free portal for the client's team."
           ],
           [
+            "Does it connect to our carriers and other systems?",
+            "Connections to carriers, tracking devices and other systems are set up for each company with its own accounts. The Formee team plans them with you."
+          ],
+          [
+            "Is our data used to train AI models?",
+            "No. Each company's data, settings and AI budget are kept separate, and your data is not used to train shared models."
+          ],
+          [
             "How can I try Logistics CRM?",
             "Request a demo and the Formee team will walk you through it."
           ]
         ],
         "plans": {
-          "source": "Logistics CRM Pricing Benchmark and Price Benchmark (docs, 7 Dec 2026; same values in app/platform/catalogue.py): per office user a month billed yearly US$95 / 150 / 220 (Starter / Professional / Full), field user US$20, platform fee per company US$300 / 750 / 1,500 a month, minimum 10 users, 3-year 10% and 5-year 15% off. Malaysia RM390 / 615 / 900 not shown. 12/09: folder price used.",
+          "source": "Logistics CRM Pricing Benchmark and Price Benchmark (docs, 7 Dec 2026; same values in app/platform/catalogue.py): per office user a month billed yearly US$95 / 150 / 220 (Starter / Professional / Full), field user US$20, platform fee per company US$300 / 750 / 1,500 a month, minimum 10 users, 3-year 10% and 5-year 15% off. Malaysia RM390 / 615 / 900 not shown. 12/09: folder price used; card unit shortened to \"/user\" (per month is in the foot) (office user named in the lead).",
           "sub": "Priced per user, plus a platform fee per company.",
           "foot": "Prices in US dollars per month, billed yearly, before tax. Minimum 10 office users. 3-year terms save 10% and 5-year terms 15%. Indicative prices from the product documents.",
           "items": [
             {
               "name": "Starter",
-              "lead": "Sales, bookings, tracking and billing.",
+              "lead": "Office users: sales, bookings, tracking and billing.",
               "price": "US$95",
-              "unit": "/office user a month",
+              "unit": "/user",
               "note": "Plus a platform fee of US$300 a month per company.",
               "cta": "demo"
             },
             {
               "name": "Professional",
-              "lead": "Adds dispatch, fleet, claims and the field app.",
+              "lead": "Office users: adds dispatch, fleet, claims and the field app.",
               "price": "US$150",
-              "unit": "/office user a month",
+              "unit": "/user",
               "note": "Plus a platform fee of US$750 a month per company.",
               "cta": "demo"
             },
             {
               "name": "Full",
-              "lead": "Adds warehouse, customs and white label.",
+              "lead": "Office users: adds warehouse, customs preparation and white label.",
               "price": "US$220",
-              "unit": "/office user a month",
+              "unit": "/user",
               "note": "Plus a platform fee of US$1,500 a month per company.",
               "cta": "demo"
             },
             {
               "name": "Field users",
-              "lead": "Drivers and warehouse staff.",
+              "lead": "Drivers and warehouse staff, on any plan.",
               "price": "US$20",
-              "unit": "/user a month",
-              "note": "On any plan.",
+              "unit": "/user",
+              "note": "Uses the field app, even with no signal.",
               "cta": "demo"
             }
           ]
+        },
+        "ai": {
+          "type": "minis",
+          "title": "Small jobs AI takes off the desk.",
+          "text": "Built-in AI reads, drafts and summarises. Your team checks the result before it counts.",
+          "items": [
+            [
+              "Rate sheets read",
+              "A rate sheet becomes rates you can quote from, after a person checks them.",
+              "loMiniRates"
+            ],
+            [
+              "Ask in plain words",
+              "Questions are answered from a set list of reports, never with free access to your database.",
+              "loMiniAsk"
+            ],
+            [
+              "Licences read",
+              "A photo of a driver's licence fills in the record, and the expiry date gets a reminder.",
+              "loMiniLicence"
+            ],
+            [
+              "Ready for the call",
+              "A short summary of an account before you call: open shipments, unpaid invoices and recent emails.",
+              "loMiniSummary"
+            ]
+          ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "Built for forwarders, carriers and 3PLs.",
+          "text": "Start with the modules your work needs, then switch more on as you grow.",
+          "items": [
+            [
+              "ship",
+              "Freight forwarders",
+              "Quotes, bookings, documents and customs preparation for each shipment."
+            ],
+            [
+              "truck",
+              "Carriers",
+              "Dispatch, routes, drivers and proof of delivery, even with no signal."
+            ],
+            [
+              "warehouse",
+              "3PLs",
+              "Warehouse work and billing, with each client run as its own account."
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: zones kept (office, road and warehouse, back office fits one shipment moving between places; zones 2 = picker, logistics-crm). The 4 v1 lg- stills (top-bunched; real port names) replaced by 6 centred lo- stills with invented places, ISO 6346 container numbers and invoice lines that add up. Features 4 to 6 (reading documents, billing and claims added from the doc). AI minis added (rate sheets, plain-word questions over set reports, licence reading, account summary). Rules 4 to 3 (switches moved into feature 6; avoids an orphan card). Roles added. FAQ 4 to 6 (connections set up per company, no training on your data); 'approved gateway' dropped. Plan units shortened so Starter, Professional and Full no longer wrap under the price. 'Seal checks' dropped (not in the doc). docs/img/2-20 not used (architecture diagrams with WhatsApp, carrier, telematics, customs and tax system names, an example domain).",
+          "scene": "lgShipment",
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "zones",
+            "title": "From the sales desk to the last invoice.",
+            "text": "One shipment record moves between the office, the road and the back office, so nobody keys the same details twice.",
+            "links": [
+              "Booking confirmed",
+              "Proof of delivery"
+            ],
+            "zones": [
+              {
+                "t": "Sales and customer desk",
+                "sub": "Quotes, bookings and replies",
+                "icon": "mail",
+                "steps": [
+                  [
+                    "Quote",
+                    "Rates drafted from your rate sheets, with your margin rules."
+                  ],
+                  [
+                    "Book",
+                    "Emails and documents become a draft booking to check."
+                  ]
+                ]
+              },
+              {
+                "t": "On the road and in the warehouse",
+                "sub": "Drivers, dispatch and warehouse staff",
+                "icon": "truck",
+                "steps": [
+                  [
+                    "Dispatch",
+                    "Jobs planned into routes and sent to the driver app."
+                  ],
+                  [
+                    "Deliver",
+                    "Photos, seal checks and signatures captured, even offline."
+                  ]
+                ]
+              },
+              {
+                "t": "Back office",
+                "sub": "Documents, billing and claims",
+                "icon": "receipt",
+                "steps": [
+                  [
+                    "Bill",
+                    "Proof of delivery turns into an invoice the same day."
+                  ],
+                  [
+                    "Follow up",
+                    "Payment reminders and claims tracked to the end."
+                  ]
+                ]
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "One record per shipment",
+              "text": "Quotes, bookings, tracking, documents and billing stay together, so anyone can answer where a shipment is.",
+              "points": [
+                "Status from quote to invoice",
+                "Documents read and checked",
+                "Container numbers validated"
+              ],
+              "visual": "scene:lgShipment",
+              "still": true
+            },
+            {
+              "title": "AI prepares, people commit",
+              "text": "Draft bookings and replies are prepared from what arrives. Anything outside the limits you set waits for the right approver.",
+              "points": [
+                "Draft, approval queue or act within limits",
+                "Discounts and liability checked against limits",
+                "Customs declarations prepared for a licensed agent"
+              ],
+              "visual": "scene:lgApproval",
+              "still": true
+            },
+            {
+              "title": "A field app that works offline",
+              "text": "Drivers and warehouse staff keep working with no signal, and proof of delivery reaches billing when they reconnect.",
+              "points": [
+                "Photos, seal checks and signatures",
+                "Installs from the browser",
+                "Syncs when back online"
+              ],
+              "visual": "scene:lgField",
+              "still": true
+            },
+            {
+              "title": "Each company kept separate",
+              "text": "Data, settings, AI budgets and audit records are separate for every company, and a 3PL can run its own clients underneath.",
+              "points": [
+                "3PL clients as their own accounts",
+                "AI budget alerts at 80% and 100%",
+                "Your data never trains shared models"
+              ],
+              "visual": "scene:lgTenants",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "People commit, AI prepares.",
+            "items": [
+              [
+                "tag",
+                "Price stays with people.",
+                "Quotes and discounts outside your limits go to a named approver."
+              ],
+              [
+                "file-check",
+                "Customs filed by a licensed agent.",
+                "Logistics CRM prepares the declaration. A licensed customs agent submits it."
+              ],
+              [
+                "shield-check",
+                "What arrives is never trusted blindly.",
+                "Emails and documents are read as content only, and agents can use only the tools you allow."
+              ],
+              [
+                "toggle-right",
+                "Switch on what each team needs.",
+                "Modules, features and agents switch on by company, client, role or person."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does it file customs declarations?",
+              "It prepares declarations for a licensed agent to submit through an approved gateway."
+            ],
+            [
+              "Which markets is it for?",
+              "It is designed for Malaysia first, with other Southeast Asian markets planned."
+            ],
+            [
+              "Can a 3PL give its own clients access?",
+              "Yes. A 3PL can run each client as its own account, with a free portal for the client's team."
+            ],
+            [
+              "How can I try Logistics CRM?",
+              "Request a demo and the Formee team will walk you through it."
+            ]
+          ],
+          "planUnits": [
+            "/office user a month",
+            "/office user a month",
+            "/office user a month",
+            "/user a month"
+          ],
+          "planLeads": [
+            "Sales, bookings, tracking and billing.",
+            "Adds dispatch, fleet, claims and the field app.",
+            "Adds warehouse, customs and white label.",
+            "Drivers and warehouse staff."
+          ],
+          "fieldNote": "On any plan."
+        }
+      ]
     },
     {
       "slug": "defence-crm",
@@ -9719,8 +11981,9 @@ window.FD = (() => {
       "ind": "Defence",
       "icon": "shield",
       "summary": "A CRM for defence contractors, designed to support export control and need-to-know.",
+      "from": "Priced with the Formee team",
       "rowScene": "dfRow",
-      "scene": "dfClear",
+      "scene": "dnClear",
       "desc": "Defence CRM brings capture, tenders, contracts, export screening, offsets and sustainment into one system. It shows each person only what they are cleared to see, and keeps AI to preparing work for a named approver.",
       "highlights": [
         [
@@ -9736,7 +11999,7 @@ window.FD = (() => {
         [
           "People decide",
           "AI drafts and prepares, and a named approver commits.",
-          "users"
+          "user-check"
         ]
       ],
       "page": {
@@ -9744,6 +12007,7 @@ window.FD = (() => {
           "journey",
           "features",
           "principles",
+          "extra",
           "pricing",
           "faq"
         ],
@@ -9763,9 +12027,9 @@ window.FD = (() => {
             },
             {
               "t": "Tender",
-              "d": "A compliance matrix drafted from the solicitation.",
+              "d": "A requirements matrix drafted from the solicitation.",
               "checks": [
-                "Every clause mapped",
+                "Every requirement mapped",
                 "Owners assigned"
               ],
               "who": "Bid manager"
@@ -9781,58 +12045,80 @@ window.FD = (() => {
             },
             {
               "t": "Export",
-              "d": "Classification suggested and licences tracked.",
+              "d": "Parties screened, classification suggested and licences tracked.",
               "checks": [
-                "Suggestion confirmed",
+                "Suggestion confirmed by a person",
                 "Licence checked"
               ],
-              "who": "Export compliance officer"
+              "who": "Export control officer"
             }
           ]
         },
         "features": [
           {
-            "title": "Tenders and contracts",
-            "text": "A compliance matrix drafted from the solicitation, and contract obligations tracked to their due dates.",
+            "title": "Capture with the reasons shown",
+            "text": "Opportunities, accounts, contacts and leads in one place. Win likelihood comes with the reasons behind it, and the bid decision is prepared for the capture manager.",
             "points": [
-              "Each requirement linked to its clause",
-              "Gaps marked for the capture team",
-              "Obligation reminders before they fall due"
+              "Win likelihood explained, not just scored",
+              "Every party screened when it is saved",
+              "Bid or no bid stays with a person"
             ],
-            "visual": "scene:dfMatrix",
+            "visual": "scene:dnCapture",
+            "still": true
+          },
+          {
+            "title": "From solicitation to requirements matrix",
+            "text": "The solicitation is read into a draft requirements matrix, with each requirement linked to its section. The bid manager checks it and assigns owners.",
+            "points": [
+              "Each requirement linked to its section",
+              "Gaps marked for the bid team",
+              "Owners assigned before it is saved"
+            ],
+            "visual": "scene:dnTender",
+            "still": true
+          },
+          {
+            "title": "Contracts, obligations and offsets",
+            "text": "Clauses are read from the contract, risky terms are flagged and obligations get their due dates. Offset obligations are tracked against what has been credited.",
+            "points": [
+              "Contract terms kept encrypted",
+              "Risky clauses flagged for the contracts officer",
+              "Reminders before obligations fall due"
+            ],
+            "visual": "scene:dnContract",
             "still": true
           },
           {
             "title": "Export screening when a party is saved",
-            "text": "Accounts and contacts are checked against restricted-party lists, and possible matches are held for review.",
+            "text": "Accounts and contacts are checked against your restricted-party lists. Possible matches are held for review, classification suggestions wait for a person and licences are tracked to expiry.",
             "points": [
               "Quotes and shipments held on a possible match",
               "Classification suggestions for a person to confirm",
               "Licences tracked to expiry"
             ],
-            "visual": "scene:dfScreen",
+            "visual": "scene:dnExport",
             "still": true
           },
           {
             "title": "Sustainment and field work",
-            "text": "Asset readiness from maintenance records, and an offline app for technicians on site.",
+            "text": "Asset readiness from maintenance records, reliability forecasts from maintenance history, and an offline app for technicians on site.",
             "points": [
               "Readiness shown for each asset",
               "Reliability forecasts from maintenance history",
               "Technician records sync when back online"
             ],
-            "visual": "scene:dfSustain",
+            "visual": "scene:dnField",
             "still": true
           },
           {
-            "title": "Clearance-aware by design",
-            "text": "The server filters every request by clearance, nationality and programme before anything reaches the screen or the AI.",
+            "title": "Need-to-know before anything is shown",
+            "text": "The server filters every request by clearance, nationality and programme before anything reaches the screen or the AI. Two people can open the same list and see different records.",
             "points": [
-              "Records above a user's clearance are never shown",
+              "Records outside a person's clearance or programmes are never shown",
               "Filtered before AI searches",
               "Every prompt, source and approval logged"
             ],
-            "visual": "scene:dfClear",
+            "visual": "scene:dnClear",
             "still": true
           }
         ],
@@ -9841,7 +12127,7 @@ window.FD = (() => {
           "title": "Humans decide, AI prepares.",
           "items": [
             [
-              "users",
+              "user-check",
               "A named approver commits.",
               "Anything that binds the company, releases controlled information or affects safety needs an approver."
             ],
@@ -9854,26 +12140,29 @@ window.FD = (() => {
               "lock",
               "Safety and legal features stay on.",
               "Party screening and the audit log cannot be switched off. External channels are opt-in."
-            ],
-            [
-              "globe",
-              "You choose where data lives.",
-              "Data and AI processing stay in the location your organisation chooses."
             ]
           ]
         },
         "faq": [
           [
-            "Is Defence CRM accredited?",
-            "Not yet. Accreditation depends on each market and customer, and is planned with the Formee team."
-          ],
-          [
-            "Can it run in our own environment?",
-            "Dedicated and customer-operated deployments are available by quote."
+            "Does Defence CRM make export decisions?",
+            "No. It is designed to support your export control team: it screens parties and suggests classifications, and your team decides. National rules and the licensing authority always come first."
           ],
           [
             "Does the AI make decisions?",
             "No. AI prepares drafts and suggestions, and a named person approves anything that commits the company or releases controlled information."
+          ],
+          [
+            "Which restricted-party lists does it check?",
+            "The lists are set up for each organisation, using the lists and licences that organisation holds. The Formee team plans this with you."
+          ],
+          [
+            "Can it run in our own environment?",
+            "Dedicated and customer-operated deployments are available by quote, and you choose where data and AI processing stay."
+          ],
+          [
+            "Can technicians work without a connection?",
+            "Yes. The technician app works offline with a PIN, and maintenance records sync when the device is back online."
           ],
           [
             "How can I find out more?",
@@ -9881,7 +12170,7 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page.",
+          "source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only.",
           "sub": "Planned with each organisation before it is set up.",
           "foot": "Priced per user with a minimum number of users, plus dedicated deployments by quote. Talk to the Formee team about your organisation.",
           "items": [
@@ -9891,7 +12180,7 @@ window.FD = (() => {
               "price": "Custom",
               "cta": "contact",
               "checks": [
-                "CRM, tenders and compliance matrix",
+                "CRM, tenders and requirements matrix",
                 "Contracts and obligations",
                 "Audit log"
               ]
@@ -9919,9 +12208,194 @@ window.FD = (() => {
               ]
             }
           ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "Built for the business side of defence work.",
+          "text": "Start with capture and contracts, then switch on export control and sustainment when your teams need them.",
+          "items": [
+            [
+              "briefcase",
+              "Capture and contracts teams",
+              "Opportunities, tenders, requirements matrices, contracts and obligations in one place."
+            ],
+            [
+              "shield-check",
+              "Export control teams",
+              "Party screening, classification suggestions and licences, with every decision logged."
+            ],
+            [
+              "wrench",
+              "Sustainment and field teams",
+              "Asset readiness, maintenance history and an offline app for technicians."
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 rules: 'accredited' FAQ and every 'compliance' word removed (compliance matrix is now requirements matrix, export compliance officer is now export control officer). signoff kept (AI prepares, a named person signs off is the product core; only signoff page of the 18). The 4 v1 df- stills (top-bunched) replaced by 6 centred dn- stills with invented programmes, buyers, parties and assets (capture with explained win likelihood, solicitation to requirements matrix, contract clauses + offset 1.2 + 0.6 = 1.8 of 3.0, party screening + classification suggestions + licence, readiness 2 + 1 + 1 = 4 + offline job, the same list for two people). Features 4 to 6. Rules 4 to 3 (data location moved to the FAQ; avoids an orphan card). Roles added. FAQ 4 to 6. No AI section (default AI provider in the code is an echo stub; 17 agents not claimed). docs/img/2-11 not used (real armed forces and ministry names, internal agent IDs, a real aircraft name, mil email addresses, ammunition screens, WhatsApp).",
+          "scene": "dfClear",
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "signoff",
+            "title": "AI prepares each step. A named person signs it off.",
+            "text": "Anything that commits the company or releases controlled information waits for the right approver.",
+            "steps": [
+              {
+                "t": "Capture",
+                "d": "Opportunities qualified and the bid decision prepared.",
+                "checks": [
+                  "Win likelihood explained",
+                  "Parties screened"
+                ],
+                "who": "Capture manager"
+              },
+              {
+                "t": "Tender",
+                "d": "A compliance matrix drafted from the solicitation.",
+                "checks": [
+                  "Every clause mapped",
+                  "Owners assigned"
+                ],
+                "who": "Bid manager"
+              },
+              {
+                "t": "Contract",
+                "d": "Clauses extracted and obligations dated.",
+                "checks": [
+                  "Risky clauses flagged",
+                  "Due dates tracked"
+                ],
+                "who": "Contracts officer"
+              },
+              {
+                "t": "Export",
+                "d": "Classification suggested and licences tracked.",
+                "checks": [
+                  "Suggestion confirmed",
+                  "Licence checked"
+                ],
+                "who": "Export compliance officer"
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "Tenders and contracts",
+              "text": "A compliance matrix drafted from the solicitation, and contract obligations tracked to their due dates.",
+              "points": [
+                "Each requirement linked to its clause",
+                "Gaps marked for the capture team",
+                "Obligation reminders before they fall due"
+              ],
+              "visual": "scene:dfMatrix",
+              "still": true
+            },
+            {
+              "title": "Export screening when a party is saved",
+              "text": "Accounts and contacts are checked against restricted-party lists, and possible matches are held for review.",
+              "points": [
+                "Quotes and shipments held on a possible match",
+                "Classification suggestions for a person to confirm",
+                "Licences tracked to expiry"
+              ],
+              "visual": "scene:dfScreen",
+              "still": true
+            },
+            {
+              "title": "Sustainment and field work",
+              "text": "Asset readiness from maintenance records, and an offline app for technicians on site.",
+              "points": [
+                "Readiness shown for each asset",
+                "Reliability forecasts from maintenance history",
+                "Technician records sync when back online"
+              ],
+              "visual": "scene:dfSustain",
+              "still": true
+            },
+            {
+              "title": "Clearance-aware by design",
+              "text": "The server filters every request by clearance, nationality and programme before anything reaches the screen or the AI.",
+              "points": [
+                "Records above a user's clearance are never shown",
+                "Filtered before AI searches",
+                "Every prompt, source and approval logged"
+              ],
+              "visual": "scene:dfClear",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Humans decide, AI prepares.",
+            "items": [
+              [
+                "users",
+                "A named approver commits.",
+                "Anything that binds the company, releases controlled information or affects safety needs an approver."
+              ],
+              [
+                "shield",
+                "Need-to-know before AI.",
+                "Clearance, nationality and programme are checked before the AI searches any record."
+              ],
+              [
+                "lock",
+                "Safety and legal features stay on.",
+                "Party screening and the audit log cannot be switched off. External channels are opt-in."
+              ],
+              [
+                "globe",
+                "You choose where data lives.",
+                "Data and AI processing stay in the location your organisation chooses."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Is Defence CRM accredited?",
+              "Not yet. Accreditation depends on each market and customer, and is planned with the Formee team."
+            ],
+            [
+              "Can it run in our own environment?",
+              "Dedicated and customer-operated deployments are available by quote."
+            ],
+            [
+              "Does the AI make decisions?",
+              "No. AI prepares drafts and suggestions, and a named person approves anything that commits the company or releases controlled information."
+            ],
+            [
+              "How can I find out more?",
+              "Talk to the Formee team. Defence CRM is planned with each organisation before it is set up."
+            ]
+          ],
+          "planChecks": [
+            [
+              "CRM, tenders and requirements matrix",
+              "Contracts and obligations",
+              "Audit log"
+            ],
+            [
+              "Restricted-party screening",
+              "Classification suggestions",
+              "Offsets and cyber evidence"
+            ],
+            [
+              "Asset readiness and reliability",
+              "Offline technician app",
+              "Dedicated deployment options"
+            ]
+          ]
+        }
+      ]
     },
     {
       "slug": "kinetic",
@@ -9931,8 +12405,9 @@ window.FD = (() => {
       "ind": "Recreation",
       "icon": "map-pin",
       "summary": "A CRM for courts, trails, parks and activity operators.",
+      "from": "From US$149 per site a month",
       "rowScene": "knRow",
-      "scene": "knCourts",
+      "scene": "krCourts",
       "desc": "Kinetic brings bookings, passes, waivers, payments and messages for courts, trails, parks and activities into one system. AI agents handle routine requests and ask your team before anything outside your limits.",
       "highlights": [
         [
@@ -9947,7 +12422,7 @@ window.FD = (() => {
         ],
         [
           "Members book themselves",
-          "A mobile booking flow, and booking by WhatsApp.",
+          "A mobile booking flow, and booking by message.",
           "smartphone"
         ]
       ],
@@ -9955,7 +12430,9 @@ window.FD = (() => {
         "order": [
           "journey",
           "features",
+          "ai",
           "principles",
+          "extra",
           "pricing",
           "faq"
         ],
@@ -10023,8 +12500,8 @@ window.FD = (() => {
                 [
                   12,
                   15,
-                  "Upper trail closed",
-                  "Weather",
+                  "Falls loop closed",
+                  "Safety rule",
                   "park"
                 ],
                 [
@@ -10083,63 +12560,85 @@ window.FD = (() => {
             [
               "cloud-rain",
               "Weather changes the plan",
-              "The operations agent proposes moves, and staff approve them in one click."
+              "Safety rules close a trail first, then the operations agent proposes moves for staff to approve."
             ],
             [
               "file-check",
               "Waivers before arrival",
-              "Expired waivers are flagged before guests check in."
+              "Waivers that have expired are flagged before guests check in."
             ],
             [
               "toggle-right",
               "Rules when AI is off",
-              "Every agent has a rule-based fallback."
+              "Every agent has a rule-based fallback, so bookings keep working."
             ]
           ]
         },
         "features": [
           {
-            "title": "One calendar for every space",
-            "text": "Courts, campsites, trails, tours and rentals in one place, with today's arrivals beside them.",
+            "title": "Courts, leagues and open play",
+            "text": "Every court on one calendar, with leagues, ladders, coaching and member bookings. Open play games fill with players at the same level.",
             "points": [
-              "Courts, campsites, tours and rentals",
-              "Leagues, ladders and open play",
-              "Zone limits for trails and parks"
+              "Padel, tennis, pickleball and more",
+              "Leagues, ladders and tournaments",
+              "Open play matched by level"
             ],
-            "visual": "scene:knCourts",
+            "visual": "scene:krCourts",
             "still": true
           },
           {
-            "title": "Agents that propose, staff who approve",
-            "text": "A rain-out plan or a refund is prepared for you, and waits for one click.",
+            "title": "Trails, parks and campsites",
+            "text": "Day permits, campsite and picnic bookings, with a capacity limit for each zone of the park.",
             "points": [
-              "Moves, pauses and messages in one plan",
-              "Refunds offered within your rules",
-              "Messages only on channels members agreed to"
+              "Day permits and passes",
+              "Campsite and picnic bookings",
+              "Capacity limits by zone"
             ],
-            "visual": "scene:knRain",
+            "visual": "scene:krTrails",
+            "still": true
+          },
+          {
+            "title": "Tours, guides and rentals",
+            "text": "Tours and guided sessions, kayak, bike and boat hire with equipment counts, and guide rosters with qualifications. Camps, school and group bookings sit in the same calendar.",
+            "points": [
+              "Equipment counted as it goes out",
+              "Guide rosters with qualifications",
+              "Camps, school and group bookings"
+            ],
+            "visual": "scene:krTours",
+            "still": true
+          },
+          {
+            "title": "Weather and closures, rules first",
+            "text": "Safety rules run first, even with AI switched off. The operations agent then proposes moves, offers and messages, and staff approve the plan.",
+            "points": [
+              "Safety rules work with AI off",
+              "Closing a trail needs a person",
+              "Messages only on channels people chose"
+            ],
+            "visual": "scene:krWeather",
             "still": true
           },
           {
             "title": "Members book on their phone",
-            "text": "Find an activity, pick a time and pay, or book through WhatsApp.",
+            "text": "Members pick a time, pay and sign their waiver on their phone, or change a booking by message.",
             "points": [
               "Waivers signed before the visit",
               "Passes, credits and gift cards",
-              "Bookings shown in My bookings"
+              "Member rates and split payments"
             ],
-            "visual": "scene:knBook",
+            "visual": "scene:krBook",
             "still": true
           },
           {
-            "title": "Limits you set for every agent",
-            "text": "Choose how far each agent may go, from observing only to acting within your limits.",
+            "title": "Agents with limits, site by site",
+            "text": "Each agent is switched on or off for each site, with a level from observing only to acting within your limits. Anything above a limit waits in Approvals.",
             "points": [
-              "Refund caps and discount bands",
-              "Price floors and ceilings",
-              "Everything else goes to Approvals"
+              "Levels from off to within limits",
+              "Refund caps, discount bands and price floors",
+              "Settings for each site"
             ],
-            "visual": "scene:knLimits",
+            "visual": "scene:krAgents",
             "still": true
           }
         ],
@@ -10154,18 +12653,13 @@ window.FD = (() => {
             ],
             [
               "toggle-right",
-              "Bookings work with AI off.",
-              "Every agent has a rule-based fallback, so bookings and messages keep working."
+              "Safety rules first, AI or not.",
+              "Waiver checks and closures run as rules, and bookings keep working with AI switched off."
             ],
             [
-              "file-check",
-              "Safety rules come first.",
-              "Waiver checks and closures follow your rules before any AI suggestion."
-            ],
-            [
-              "layers",
-              "Each site set up its own way.",
-              "Modules, agents and channels switch on or off for each site."
+              "eye-off",
+              "Personal details hidden from AI.",
+              "Names and contact details are masked before any AI call."
             ]
           ]
         },
@@ -10180,7 +12674,15 @@ window.FD = (() => {
           ],
           [
             "Is this for gyms too?",
-            "For gyms and studios, see Well-being & Fitness CRM."
+            "Kinetic is set up for courts, trails, parks and activities. For gyms, personal trainers and studios, see Well-being & Fitness CRM."
+          ],
+          [
+            "Can it handle camps and school groups?",
+            "Yes. Camps, holiday programmes, school and corporate group bookings sit in the same calendar, with a waiver for each person."
+          ],
+          [
+            "Does it connect to our payment and messaging tools?",
+            "Connections are set up for each organisation with the Formee team. It is designed so card details stay with the payment provider you choose."
           ],
           [
             "How can I try Kinetic?",
@@ -10188,7 +12690,7 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Kinetic 06 Price Benchmark Report (12/06) s.7 'Recommended model (proposal, to validate with pilots)': per site a month billed yearly, Starter about US$149 (v1 agents up to L3), Growth about US$349 (L4), Enterprise from about US$699; modules (Well-being & Fitness, Recreation) licensed separately; monthly AI action allowance plus metered overage; no guest booking fees. 12/09: folder price used.",
+          "source": "Kinetic 06 Price Benchmark Report (12/06) s.7 'Recommended model (proposal, to validate with pilots)': per site a month billed yearly, Starter about US$149 (v1 agents up to L3), Growth about US$349 (L4), Enterprise from about US$699; modules (Well-being & Fitness, Recreation) licensed separately; monthly AI action allowance plus metered overage; no guest booking fees. 12/09: folder price used. 12/09 refine: folder price kept (US$, per site a month billed yearly); Enterprise stays Talk to Our Team with the \"from\" price.",
           "sub": "Priced per site, proposed for the first pilots.",
           "foot": "Prices in US dollars per site per month, billed yearly, before tax. Modules are licensed separately, with a monthly AI allowance. Proposed prices, confirmed with the first pilots.",
           "items": [
@@ -10220,9 +12722,331 @@ window.FD = (() => {
               ]
             }
           ]
+        },
+        "ai": {
+          "type": "feed",
+          "title": "A Saturday with the agents.",
+          "text": "Agents handle routine requests within your limits. Anything else waits for a person, and rules take over when AI is off.",
+          "items": [
+            [
+              "6:40 am",
+              "Two waivers about to expire",
+              "The safety rules found two waivers that expire before today's bookings, and sent renewal links.",
+              "Rule-based",
+              "file-check"
+            ],
+            [
+              "7:15 am",
+              "A cancelled padel slot filled",
+              "The booking agent offered the 9:00 am slot to the open play queue at the listed rate.",
+              "Within your limits",
+              "calendar-check"
+            ],
+            [
+              "9:30 am",
+              "An $85 refund request",
+              "Above your $50 refund cap, so the member support agent drafted a reply and left it for a person.",
+              "Waiting for you",
+              "inbox"
+            ],
+            [
+              "11:00 am",
+              "Six new pass holders welcomed",
+              "The onboarding agent sent a welcome and asked each person to sign their waiver before the first visit.",
+              "Done",
+              "user-plus"
+            ],
+            [
+              "1:10 pm",
+              "Rain notices sent",
+              "After staff approved the rain-out plan, people with moved bookings were told on the channels they chose.",
+              "Approved",
+              "cloud-rain"
+            ]
+          ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "Built for the people who run places to play.",
+          "text": "Start with one venue, or set up many sites, each with its own modules, agents and channels.",
+          "items": [
+            [
+              "calendar-check",
+              "Clubs and venues",
+              "Padel, tennis and pickleball clubs: courts, leagues, ladders and open play."
+            ],
+            [
+              "trees",
+              "Councils and parks departments",
+              "Courts, trails, campsites and camps across many sites, with permits and zone limits."
+            ],
+            [
+              "waves",
+              "Activity operators",
+              "Tours, guided sessions and rentals, with guide rosters and equipment counts."
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 refine: day journey kept (one Saturday across courts, trails and tours fits a venue operator; day 2 = reception-24-7, kinetic). Recreation only, nothing from the Well-being & Fitness CRM (no gyms, classes or studios). WhatsApp named as a booking channel removed (highlight, feature 3, rain-out plan step) and shown as booking by message. The 4 v1 kn- stills (top-bunched, small) replaced by 6 centred kr- stills: courts calendar + open play matched by level, drawn trail map + zone capacity 92 + 53 + 37 = 182, tour places + guide qualification + school group waivers + rental fleet, safety rule (works with AI off, closure needs a person) to a rain-out plan, member booking 48 - 12 = 36 split 4 ways = 9 each + booking by message, agents per site with levels + limits + 2 approvals. Features 4 to 6. AI feed added (v1 agents: safety rules, booking, member support, onboarding, email). Rules 4 to 3 (site switches moved into feature 6; personal details masked before AI added). Roles added. FAQ 4 to 6 (connections set up per organisation, groups and camps). Folder US$149 / 349 / from 699 per site kept. docs/img/2-18 not used (fake KPIs, MYR amounts, WhatsApp screens, internal rule ID TRAIL-WX-02, fitness studio content, a company called Acme).",
+          "highlights": [
+            [
+              "Courts, trails and activities",
+              "Courts, campsites, tours and rentals from one calendar.",
+              "calendar-check"
+            ],
+            [
+              "Agents with limits",
+              "Refund caps, discount bands and price floors are set by you.",
+              "shield-check"
+            ],
+            [
+              "Members book themselves",
+              "A mobile booking flow, and booking by WhatsApp.",
+              "smartphone"
+            ]
+          ],
+          "scene": "knCourts",
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "day",
+            "title": "One Saturday across every space.",
+            "text": "Courts, trails and tours run on one calendar, so a change in one place reaches everyone it affects.",
+            "start": 7,
+            "end": 19,
+            "tracks": [
+              {
+                "name": "Courts",
+                "sub": "Padel, tennis and pickleball",
+                "icon": "calendar-check",
+                "items": [
+                  [
+                    7,
+                    10,
+                    "Open play",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    10,
+                    12,
+                    "Junior league",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    12,
+                    14,
+                    "Rain-out plan",
+                    "Approved",
+                    "bot"
+                  ],
+                  [
+                    14,
+                    17,
+                    "Indoor courts",
+                    "3 bookings moved",
+                    "kids"
+                  ],
+                  [
+                    17,
+                    19,
+                    "Ladder night",
+                    "",
+                    "kids"
+                  ]
+                ]
+              },
+              {
+                "name": "Trails and campsites",
+                "sub": "Day passes and zone limits",
+                "icon": "trees",
+                "items": [
+                  [
+                    7,
+                    12,
+                    "Day passes",
+                    "Within zone limits",
+                    "kids"
+                  ],
+                  [
+                    12,
+                    15,
+                    "Falls loop closed",
+                    "Safety rule",
+                    "park"
+                  ],
+                  [
+                    15,
+                    19,
+                    "Campsite arrivals",
+                    "Waivers checked",
+                    "kids"
+                  ]
+                ]
+              },
+              {
+                "name": "Tours and rentals",
+                "sub": "Guides, kayaks and bikes",
+                "icon": "bike",
+                "items": [
+                  [
+                    8,
+                    11,
+                    "Kayak tour",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    11,
+                    13,
+                    "Bike hire",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    13,
+                    15,
+                    "Tour paused",
+                    "Wind",
+                    "park"
+                  ],
+                  [
+                    15,
+                    17.5,
+                    "Sunset tour",
+                    "",
+                    "kids"
+                  ],
+                  [
+                    17.5,
+                    19,
+                    "Day summary",
+                    "",
+                    "report"
+                  ]
+                ]
+              }
+            ],
+            "notes": [
+              [
+                "cloud-rain",
+                "Weather changes the plan",
+                "Safety rules close a trail first, then the operations agent proposes moves for staff to approve."
+              ],
+              [
+                "file-check",
+                "Waivers before arrival",
+                "Waivers that have expired are flagged before guests check in."
+              ],
+              [
+                "toggle-right",
+                "Rules when AI is off",
+                "Every agent has a rule-based fallback, so bookings keep working."
+              ]
+            ]
+          },
+          "features": [
+            {
+              "title": "One calendar for every space",
+              "text": "Courts, campsites, trails, tours and rentals in one place, with today's arrivals beside them.",
+              "points": [
+                "Courts, campsites, tours and rentals",
+                "Leagues, ladders and open play",
+                "Zone limits for trails and parks"
+              ],
+              "visual": "scene:knCourts",
+              "still": true
+            },
+            {
+              "title": "Agents that propose, staff who approve",
+              "text": "A rain-out plan or a refund is prepared for you, and waits for one click.",
+              "points": [
+                "Moves, pauses and messages in one plan",
+                "Refunds offered within your rules",
+                "Messages only on channels members agreed to"
+              ],
+              "visual": "scene:knRain",
+              "still": true
+            },
+            {
+              "title": "Members book on their phone",
+              "text": "Find an activity, pick a time and pay, or book through WhatsApp.",
+              "points": [
+                "Waivers signed before the visit",
+                "Passes, credits and gift cards",
+                "Bookings shown in My bookings"
+              ],
+              "visual": "scene:knBook",
+              "still": true
+            },
+            {
+              "title": "Limits you set for every agent",
+              "text": "Choose how far each agent may go, from observing only to acting within your limits.",
+              "points": [
+                "Refund caps and discount bands",
+                "Price floors and ceilings",
+                "Everything else goes to Approvals"
+              ],
+              "visual": "scene:knLimits",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Rules Kinetic always keeps.",
+            "items": [
+              [
+                "shield-check",
+                "Agents stay within your limits.",
+                "Refunds, discounts and prices outside the numbers you set wait for a person."
+              ],
+              [
+                "toggle-right",
+                "Bookings work with AI off.",
+                "Every agent has a rule-based fallback, so bookings and messages keep working."
+              ],
+              [
+                "file-check",
+                "Safety rules come first.",
+                "Waiver checks and closures follow your rules before any AI suggestion."
+              ],
+              [
+                "layers",
+                "Each site set up its own way.",
+                "Modules, agents and channels switch on or off for each site."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does it work without AI switched on?",
+              "Yes. Every agent has a rule-based fallback, so bookings and messages keep working."
+            ],
+            [
+              "Is it for one club or many sites?",
+              "Both. One account can manage many sites, each with its own settings."
+            ],
+            [
+              "Is this for gyms too?",
+              "For gyms and studios, see Well-being & Fitness CRM."
+            ],
+            [
+              "How can I try Kinetic?",
+              "Request a demo and the Formee team will walk you through it."
+            ]
+          ]
+        }
+      ]
     },
     {
       "slug": "fitness-crm",
@@ -10232,8 +13056,9 @@ window.FD = (() => {
       "ind": "Fitness",
       "icon": "heart-pulse",
       "summary": "A CRM for gyms, personal trainers and studios.",
+      "from": "From US$149 per location a month",
       "rowScene": "wfRow",
-      "scene": "wfApprove",
+      "scene": "gyRisk",
       "desc": "Bookings, memberships, check-in, payments and member messages in one place, with AI agents that spot members at risk of leaving and draft a check-in for your team to approve.",
       "highlights": [
         [
@@ -10256,90 +13081,166 @@ window.FD = (() => {
         "order": [
           "journey",
           "features",
+          "ai",
           "principles",
+          "extra",
           "pricing",
           "faq"
         ],
         "journey": {
-          "type": "stages",
-          "title": "From the first enquiry to members who stay.",
-          "text": "Every step of a member's time with you sits in one record, so nobody falls through the gaps.",
+          "type": "semester",
+          "title": "A member's first twelve weeks, in one place.",
+          "text": "Each part of the CRM has its moment, from the first message to the weeks when a member could quietly drift away.",
+          "cols": [
+            "Enquiry",
+            "Trial",
+            "Joins",
+            "Weeks 2 to 4",
+            "Weeks 5 to 8",
+            "Weeks 9 to 12",
+            "From week 13"
+          ],
           "steps": [
             {
-              "t": "Enquiry",
-              "d": "Leads from your website and messages get a reply and a trial offer.",
-              "out": "Trial booked",
-              "outSub": "Drafted for approval"
+              "t": "Inbox and leads",
+              "d": "Website and message enquiries get a reply and a trial offer.",
+              "who": "AI agents and front desk",
+              "bars": [
+                [
+                  0,
+                  1,
+                  "Reply and trial offer"
+                ]
+              ]
             },
             {
-              "t": "Trial",
-              "d": "Intake answers and goals are saved, and health notes kept private.",
-              "out": "Member",
-              "outSub": "Membership started"
+              "t": "Intake",
+              "d": "Goals are saved, and health details kept apart for coaches with permission.",
+              "who": "Coaches",
+              "bars": [
+                [
+                  1,
+                  2,
+                  "Goals and health details"
+                ]
+              ]
             },
             {
-              "t": "Classes",
+              "t": "Classes and check-in",
               "d": "Members book, join waitlists and check in at the kiosk.",
-              "out": "Check-in",
-              "outSub": "Visits counted"
+              "who": "Members",
+              "live": true,
+              "bars": [
+                [
+                  1,
+                  6,
+                  "Bookings, waitlists and kiosk check-in"
+                ]
+              ]
             },
             {
-              "t": "Payments",
+              "t": "Memberships and payments",
               "d": "Memberships billed on schedule, with sales at the front desk.",
-              "out": "Paid",
-              "outSub": "Receipts sent"
+              "who": "Front desk",
+              "bars": [
+                [
+                  2,
+                  6,
+                  "Billed on schedule"
+                ]
+              ]
+            },
+            {
+              "t": "Class suggestions",
+              "d": "Classes suggested from goals and habits, to members who agreed.",
+              "who": "AI agents",
+              "bars": [
+                [
+                  2,
+                  3,
+                  "Classes picked for them"
+                ]
+              ]
             },
             {
               "t": "Retention",
               "d": "Members who are fading are flagged, and a check-in is drafted.",
-              "out": "Back in class",
-              "outSub": "You approve"
+              "who": "AI agents, staff approve",
+              "bars": [
+                [
+                  4,
+                  6,
+                  "At-risk flags and check-ins"
+                ]
+              ]
             }
           ]
         },
         "features": [
           {
-            "title": "Approvals you can edit",
-            "text": "Every AI draft can be edited, and your edit is checked again before it goes out.",
+            "title": "Members at risk, a check-in you approve",
+            "text": "Every night each member gets a risk score with the reason. The retention agent drafts a check-in, and your team edits, approves or dismisses it.",
             "points": [
-              "Members at risk flagged with the reason",
-              "Approve, edit or dismiss",
-              "Quiet hours and weekly contact limits"
+              "The reason shown for every flag",
+              "Edit, approve or dismiss",
+              "Your edit is checked again before it goes"
             ],
-            "visual": "scene:wfApprove",
+            "visual": "scene:gyRisk",
             "still": true
           },
           {
-            "title": "Class schedule and kiosk",
-            "text": "Capacity, waitlists and late-cancel rules for each class, with a self check-in kiosk at the door.",
+            "title": "Classes, waitlists and late cancels",
+            "text": "Capacity for each class, waitlists that offer a freed place in order, and late-cancel fees set by your rules.",
             "points": [
-              "Waitlists fill spots automatically",
-              "Late-cancel fees by your rules",
-              "Check in with a member code"
+              "Capacity and waitlist for each class",
+              "Freed places offered in order",
+              "Late-cancel fees by your rules"
             ],
-            "visual": "scene:wfClasses",
+            "visual": "scene:gySched",
+            "still": true
+          },
+          {
+            "title": "Kiosk check-in and the front desk",
+            "text": "Members check in at a kiosk by the door with their member code. Passes, drinks and hire items are sold at the front desk.",
+            "points": [
+              "Self check-in with a member code",
+              "Visits counted for every member",
+              "Point of sale at the desk"
+            ],
+            "visual": "scene:gyDesk",
             "still": true
           },
           {
             "title": "A member app in your brand",
-            "text": "Members book, pay and update their details on their phone, under your logo and colours.",
+            "text": "Members book, join waitlists and pay on their phone, under your logo and colours. Button colours are darkened until white text reads clearly.",
             "points": [
               "Installs from the browser",
               "Your own web address",
-              "Bookings and membership in one place"
+              "Readable buttons in your colour"
             ],
-            "visual": "scene:wfApp",
+            "visual": "scene:gyApp",
             "still": true
           },
           {
-            "title": "Health notes kept private",
-            "text": "Only coaches with permission see health notes. Agents see a flag, never the notes themselves.",
+            "title": "Health details kept private",
+            "text": "Intake health details are stored apart from the member record. Only coaches with permission see them, and agents see a flag, never the notes.",
             "points": [
-              "Intake answers stored separately",
-              "Medical advice caught before sending",
-              "Privacy requests handled on schedule"
+              "Coaches with permission only",
+              "Agents see a flag, not the notes",
+              "Replies that read as medical advice go to a coach"
             ],
-            "visual": "scene:wfHealth",
+            "visual": "scene:gyHealth",
+            "still": true
+          },
+          {
+            "title": "Every agent is a switch",
+            "text": "Each agent and feature is switched on or off for each location, with how far it may go: insight only, draft for approval, or act. All agents share one set of contact limits.",
+            "points": [
+              "Insight, draft or act for each agent",
+              "Quiet hours and one weekly contact limit",
+              "A monthly AI budget, with rules after it"
+            ],
+            "visual": "scene:gyAgents",
             "still": true
           }
         ],
@@ -10350,37 +13251,40 @@ window.FD = (() => {
             [
               "heart-pulse",
               "No medical advice.",
-              "Replies that read as medical advice are held for a coach."
+              "Replies that read as medical advice are held for a coach, and agents never see health notes."
             ],
             [
               "mail",
-              "Consent and contact limits.",
-              "Messages go only on channels members agreed to, within a weekly limit across every agent."
+              "Consent and one contact limit.",
+              "Messages go only on channels members agreed to, within one weekly limit across every agent."
             ],
             [
               "shield-check",
               "Approval runs what you saw.",
-              "An approved action runs exactly as shown, and edits are checked again."
-            ],
-            [
-              "toggle-right",
-              "Works with AI off.",
-              "If AI is off or the monthly budget is used up, rule-based fallbacks keep things running."
+              "An approved action runs exactly as shown, and any edit is checked again first."
             ]
           ]
         },
         "faq": [
           [
             "Does the AI message members on its own?",
-            "Only within the limits you set. Drafts wait for approval outside quiet hours and contact limits."
+            "Only within the limits you set: channels each member agreed to, one weekly contact limit and quiet hours. Anything outside them waits for approval."
+          ],
+          [
+            "Does the AI give health or exercise advice?",
+            "No. Replies that read as medical advice are held for a coach to answer, and agents see a flag, never a member's health notes."
           ],
           [
             "Can I run more than one location?",
-            "Yes. Each location has its own settings, and later locations are priced lower."
+            "Yes. Each location has its own settings and switches, and second and later locations are priced lower."
+          ],
+          [
+            "Does it connect to our payment and messaging tools?",
+            "Connections are set up for each business with the Formee team, using your own accounts or managed sending. It is designed so card details stay with the payment provider you choose."
           ],
           [
             "Does it handle courts, trails or tours?",
-            "For courts, parks and activities, see Kinetic Recreation Cloud."
+            "This edition is for gyms, personal trainers and studios. For courts, parks and activities, see Kinetic Recreation Cloud."
           ],
           [
             "How can I try it?",
@@ -10388,7 +13292,7 @@ window.FD = (() => {
           ]
         ],
         "plans": {
-          "source": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used.",
+          "source": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used. 12/09 refine: folder price kept (US$, per location a month); Enterprise stays Talk to Our Team (folder basis $700+ not shown).",
           "sub": "Priced per location, with a 30-day trial.",
           "foot": "Prices in US dollars per location per month, before tax. Second and later locations save 20%, and annual billing saves 10 to 20%. Indicative prices from the product documents.",
           "items": [
@@ -10426,9 +13330,317 @@ window.FD = (() => {
               ]
             }
           ]
+        },
+        "ai": {
+          "type": "day",
+          "title": "A Monday with the agents.",
+          "text": "Agents work within your switches and limits. Messages wait outside quiet hours, and rules keep things running when AI is off.",
+          "start": 6,
+          "end": 22,
+          "tracks": [
+            {
+              "name": "Retention",
+              "sub": "Churn prediction and member retention",
+              "icon": "heart-pulse",
+              "items": [
+                [
+                  6,
+                  8,
+                  "Risk scores",
+                  "Updated overnight",
+                  "report"
+                ],
+                [
+                  8,
+                  12,
+                  "6 check-ins drafted",
+                  "Waiting for you",
+                  "bot"
+                ],
+                [
+                  12,
+                  20,
+                  "Approved check-ins sent",
+                  "Within contact limits",
+                  "kids"
+                ],
+                [
+                  20,
+                  22,
+                  "Quiet hours",
+                  "Held until 7 am",
+                  "park"
+                ]
+              ]
+            },
+            {
+              "name": "Leads",
+              "sub": "Lead generation and email",
+              "icon": "user-plus",
+              "items": [
+                [
+                  7,
+                  10,
+                  "3 enquiries answered",
+                  "Trial offered",
+                  "kids"
+                ],
+                [
+                  10,
+                  14,
+                  "Trial follow-ups",
+                  "Up to 3 a lead",
+                  "kids"
+                ],
+                [
+                  14,
+                  17,
+                  "A freeze request",
+                  "Waiting for you",
+                  "bot"
+                ],
+                [
+                  17,
+                  20,
+                  "2 trials booked",
+                  "",
+                  "kids"
+                ],
+                [
+                  20,
+                  22,
+                  "Quiet hours",
+                  "",
+                  "park"
+                ]
+              ]
+            },
+            {
+              "name": "Classes",
+              "sub": "Class suggestions and briefings",
+              "icon": "dumbbell",
+              "items": [
+                [
+                  6,
+                  8,
+                  "Coach briefings",
+                  "New faces, staff flags",
+                  "report"
+                ],
+                [
+                  8,
+                  15,
+                  "Classes suggested",
+                  "To members who agreed",
+                  "kids"
+                ],
+                [
+                  15,
+                  18,
+                  "6 pm Reformer full",
+                  "Waitlist place offered",
+                  "kids"
+                ],
+                [
+                  18,
+                  20,
+                  "Week plan",
+                  "Ready for review",
+                  "bot"
+                ],
+                [
+                  20,
+                  22,
+                  "Quiet hours",
+                  "",
+                  "park"
+                ]
+              ]
+            }
+          ],
+          "notes": [
+            [
+              "moon",
+              "Quiet hours",
+              "Messages drafted outside the hours you set wait in Approvals."
+            ],
+            [
+              "users",
+              "One contact limit",
+              "A weekly limit per member counts every agent together."
+            ],
+            [
+              "toggle-right",
+              "Rules when AI is off",
+              "If AI is off or the monthly budget is used up, rule-based fallbacks keep things running."
+            ]
+          ]
+        },
+        "extra": {
+          "type": "roles",
+          "title": "Built for gyms, coaches and studios.",
+          "text": "Start with one location, or run many, each with its own switches, agents and branding.",
+          "items": [
+            [
+              "dumbbell",
+              "Personal trainers",
+              "Clients, sessions, intake and payments, with check-ins drafted for you."
+            ],
+            [
+              "person-standing",
+              "Class studios",
+              "Pilates, yoga, spin and boxing: class capacity, waitlists and late-cancel rules."
+            ],
+            [
+              "building-2",
+              "Gyms and groups",
+              "One or many locations, a kiosk at each door, and a member app in your brand."
+            ]
+          ]
         }
       },
-      "archived": []
+      "archived": [
+        {
+          "date": "2026-12-09",
+          "reason": "12/09 refine: journey stages to semester (a member's first twelve weeks: inbox and leads, intake, classes and check-in all the way, memberships, class suggestions, retention; stages 2 to 1, semester 1 to 2). Gym, studio, class and well-being content only, nothing from Kinetic (no courts, trails or tours). The 4 v1 wf- stills (small, off-centre, feature 1 showed a draft 'by WhatsApp') replaced by 6 centred gy- stills: members at risk with reasons + check-in draft by email with 1 of 2 contacts this week, week of classes + full class with late cancel fee and waitlist, kiosk + check-ins + front desk sale 180.00 + 3.50 + 2.00 = 185.50, member app (home, book, brand colour darkened for readable buttons), intake with health details kept apart + who sees what + a reply held as medical advice for a coach, agents per location (Insight / Draft / Act, Voice off) + shared limits + AI budget. Features 4 to 6. AI day added (one Monday: retention, leads, classes; quiet hours). Rules 4 to 3 (works with AI off moved to the AI notes and FAQ). Roles added. FAQ 4 to 6 (no health advice, connections set up per business, Kinetic name fixed to its page). Folder US$149 / 329 / 549 per location kept, Enterprise contact. docs/img/2-34 not used (demo tenant name 'Harbour Fitness' shown as the brand, fake KPIs and revenue, WhatsApp agent, 'Configure features' with all 13 agents).",
+          "scene": "wfApprove",
+          "order": [
+            "journey",
+            "features",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "journey": {
+            "type": "stages",
+            "title": "From the first enquiry to members who stay.",
+            "text": "Every step of a member's time with you sits in one record, so nobody falls through the gaps.",
+            "steps": [
+              {
+                "t": "Enquiry",
+                "d": "Leads from your website and messages get a reply and a trial offer.",
+                "out": "Trial booked",
+                "outSub": "Drafted for approval"
+              },
+              {
+                "t": "Trial",
+                "d": "Intake answers and goals are saved, and health notes kept private.",
+                "out": "Member",
+                "outSub": "Membership started"
+              },
+              {
+                "t": "Classes",
+                "d": "Members book, join waitlists and check in at the kiosk.",
+                "out": "Check-in",
+                "outSub": "Visits counted"
+              },
+              {
+                "t": "Payments",
+                "d": "Memberships billed on schedule, with sales at the front desk.",
+                "out": "Paid",
+                "outSub": "Receipts sent"
+              },
+              {
+                "t": "Retention",
+                "d": "Members who are fading are flagged, and a check-in is drafted.",
+                "out": "Back in class",
+                "outSub": "You approve"
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "Approvals you can edit",
+              "text": "Every AI draft can be edited, and your edit is checked again before it goes out.",
+              "points": [
+                "Members at risk flagged with the reason",
+                "Approve, edit or dismiss",
+                "Quiet hours and weekly contact limits"
+              ],
+              "visual": "scene:wfApprove",
+              "still": true
+            },
+            {
+              "title": "Class schedule and kiosk",
+              "text": "Capacity, waitlists and late-cancel rules for each class, with a self check-in kiosk at the door.",
+              "points": [
+                "Waitlists fill spots automatically",
+                "Late-cancel fees by your rules",
+                "Check in with a member code"
+              ],
+              "visual": "scene:wfClasses",
+              "still": true
+            },
+            {
+              "title": "A member app in your brand",
+              "text": "Members book, pay and update their details on their phone, under your logo and colours.",
+              "points": [
+                "Installs from the browser",
+                "Your own web address",
+                "Bookings and membership in one place"
+              ],
+              "visual": "scene:wfApp",
+              "still": true
+            },
+            {
+              "title": "Health notes kept private",
+              "text": "Only coaches with permission see health notes. Agents see a flag, never the notes themselves.",
+              "points": [
+                "Intake answers stored separately",
+                "Medical advice caught before sending",
+                "Privacy requests handled on schedule"
+              ],
+              "visual": "scene:wfHealth",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Rules this CRM always keeps.",
+            "items": [
+              [
+                "heart-pulse",
+                "No medical advice.",
+                "Replies that read as medical advice are held for a coach."
+              ],
+              [
+                "mail",
+                "Consent and contact limits.",
+                "Messages go only on channels members agreed to, within a weekly limit across every agent."
+              ],
+              [
+                "shield-check",
+                "Approval runs what you saw.",
+                "An approved action runs exactly as shown, and edits are checked again."
+              ],
+              [
+                "toggle-right",
+                "Works with AI off.",
+                "If AI is off or the monthly budget is used up, rule-based fallbacks keep things running."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does the AI message members on its own?",
+              "Only within the limits you set. Drafts wait for approval outside quiet hours and contact limits."
+            ],
+            [
+              "Can I run more than one location?",
+              "Yes. Each location has its own settings, and later locations are priced lower."
+            ],
+            [
+              "Does it handle courts, trails or tours?",
+              "For courts, parks and activities, see Kinetic Recreation Cloud."
+            ],
+            [
+              "How can I try it?",
+              "Request a demo and the Formee team will walk you through it."
+            ]
+          ],
+          "plansSource": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used."
+        }
+      ]
     }
   ];
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; }

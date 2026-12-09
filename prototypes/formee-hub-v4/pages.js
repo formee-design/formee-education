@@ -813,7 +813,7 @@
       </div>
     </section>` : '',
       // Optional sections (2026-11-28): a one-line promise with pills, and plain principle cards.
-      // AI CRM editions directory (v4, 12/09): one card per edition; editions with a page link to it, the rest to a demo request
+      // AI CRM editions directory (v4, 12/09): one card per edition; editions with a page link to it, the rest to a demo request; e.from = where that edition's own plans start (same as its page)
       editions: pg.editions ? `
     <section class="tp-sec">
       <div class="container">
@@ -822,7 +822,7 @@
         <ul class="crm-eds r up" style="${vars(b)}">${CRM_EDITIONS.map(e => `
           <li><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
             <span class="crm-ed__top"><span class="app-icon app-icon--sm" style="--c1:${b.c1};--c2:${b.c2}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
-            <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>
+            <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>${e.from ? `<span class="crm-ed__from">${e.from}</span>` : ''}
             <span class="crm-ed__go">${e.page ? 'View edition' : 'Request a demo'} ${ARROW}</span>
           </a></li>`).join('')}
         </ul>

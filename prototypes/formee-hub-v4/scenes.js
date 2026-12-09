@@ -210,6 +210,488 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    /* ---------- RetailPulse v2 (12/09 refine): still feature graphics and AI minis, rp- prefix, each centred in the stage (rp-f flex).
+       Replaces the v1 rt- stills above (kept for rollback; rtRow stays for the card). Shopper, stores and amounts are examples. ---------- */
+    // Clienteling at the till: find the shopper, her summary with the data it used, a reward and a missing detail, then the basket
+    rpTill: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx rp rp-f">
+        <div class="ed-card rp-till">
+          <div class="rp-find">${I('search', 12)}<span>Phone, email or loyalty ID</span><b>0400 555 019</b></div>
+          <div class="ed-h"><span class="ui-avatar ui-avatar--blue">NA</span><span><b>Nadia A.</b><small>Gold member · home store Central</small></span><span class="rp-pts"><small>Points</small><b>3,480</b></span></div>
+          <div class="rp-sum"><small>${I('sparkles', 12)}Sales agent summary</small><p>Wears size M tops. Visits about every five weeks. Looked at wide-leg trousers online this week.</p><small class="rp-used">Data used: purchases, browsing</small></div>
+          <div class="rp-tips">
+            <span class="rp-tip"><small>Suggest redeeming</small><b>$30 off for 3,000 points</b><i class="rp-btn">Apply reward</i></span>
+            <span class="rp-tip"><small>Complete her profile</small><b>Birthday is missing</b><i class="rp-btn rp-btn--ghost">Add birthday</i></span>
+          </div>
+        </div>
+        <div class="rp-col">
+          <div class="ed-card rp-basket">
+            <div class="ed-h">${I('shopping-bag', 16)}<span><b>Basket</b><small>Central · Till 2</small></span></div>
+            <div class="rp-lines"><span>Linen shirt, M</span><b>$129</b><span>Slim jeans, 28</span><b>$179</b><span class="rp-save">Gold reward</span><b class="rp-save">−$30</b></div>
+            <div class="rp-total"><span>Total</span><b>$278</b></div>
+            <i class="rp-btn rp-btn--wide">Take payment</i>
+          </div>
+          <div class="ed-card rp-tag">${I('wifi-off', 14)}<span><b>Connection lost</b><small>Sales keep going and sync when back online</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Five agents, one approval queue: agent states, proposals with the data they used, and the audit trail with undo
+    rpQueue: () => {
+      const I = window.FI.icon;
+      const ag = [['Sales', 1], ['Support', 1], ['Marketing', 1], ['Analytics', 1], ['Operations', 0]];
+      const rows = [['Marketing', 'violet', 'Win-back email to 1,240 lapsed buyers', 'Segment, consent, margin rules'], ['Operations', 'blue', 'Order 60 slim jeans across 3 sizes', 'Sales forecast, lead time'], ['Support', 'green', 'Public reply to a 2-star review', 'Review, order, policy']];
+      const log = [['Support agent', 'Offered an exchange on a return', '10:42', 1], ['Store manager', 'Approved a transfer of 18 jeans', '10:15', 0], ['Admin', 'Switched Operations AI off at Store 3', '9:30', 0]];
+      return `
+      <div class="lx rp rp-f">
+        <div class="ed-card rp-queue">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Approval queue</b><small>Each proposal shows the data it used</small></span><span class="ui-chip ui-chip--orange">3 waiting</span></div>
+          <div class="rp-agents">${ag.map(([t, on]) => `<span class="${on ? 'is-on' : ''}"><i></i>${t}<small>${on ? 'AI on' : 'Rules only'}</small></span>`).join('')}</div>
+          ${rows.map(([who, tone, t, data], i) => `<div class="rp-row"><span class="ui-chip ui-chip--${tone}">${who}</span><span class="rp-row__t"><b>${t}</b><small>Data used: ${data}</small></span>${i === 0 ? '<span class="rp-acts"><i class="rp-btn">Approve</i><i class="rp-btn rp-btn--ghost">Edit</i><i class="rp-btn rp-btn--ghost">Reject</i></span>' : ''}</div>`).join('')}
+        </div>
+        <div class="ed-card rp-log">
+          <div class="ed-h">${I('history', 16)}<span><b>Audit trail</b><small>Today</small></span></div>
+          ${log.map(([who, t, when, undo]) => `<div class="rp-log__i"><b>${who}</b><small>${t} · ${when}</small>${undo ? '<span class="rp-undo">Undo</span>' : ''}</div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // The same screen with AI on or off: two copies of one shopper panel, filled by the agent or by the rule-based twin
+    rpTwin: () => {
+      const I = window.FI.icon;
+      const card = (off) => `
+        <div class="ed-card rp-mode${off ? ' is-off' : ''}">
+          <div class="rp-mode__h"><span class="rp-switch${off ? '' : ' is-on'}"><i></i></span><b>${off ? 'AI off' : 'AI on'}</b><span class="ui-chip ui-chip--${off ? 'blue' : 'green'}">${off ? 'Rule-based twin' : 'Sales agent'}</span></div>
+          <div class="ed-h"><span class="ui-avatar ui-avatar--blue">NA</span><span><b>Nadia A.</b><small>Gold · home store Central</small></span></div>
+          ${off
+            ? `<div class="rp-block"><small>Timeline</small><span>2 Dec · web visit · wide-leg trousers</span><span>28 Oct · purchase · knit top, M</span><span>23 Sep · return · runs small</span></div>`
+            : `<div class="rp-block rp-block--ai"><small>${I('sparkles', 12)}AI summary</small><span>Loyal tops buyer, size M. Visits about every five weeks and is a week late. Offer size L in the linen shirt.</span></div>`}
+          <div class="rp-dup">${off ? `${I('copy', 12)}Exact-match duplicates: none` : `${I('copy', 12)}1 likely duplicate · Review merge`}</div>
+          <div class="rp-consent"><span class="ui-chip ui-chip--green">Email: yes</span><span class="ui-chip ui-chip--green">WhatsApp: yes</span><span class="ui-chip">SMS: no</span></div>
+        </div>`;
+      return `
+      <div class="lx rp rp-f">${card(0)}${card(1)}</div>`;
+    },
+    // Switch on what each store needs: business, brand and store levels, the store's switches with where each value comes from
+    rpSwitch: () => {
+      const I = window.FI.icon;
+      const lv = [['building-2', 'Business', 'Harbour Retail Group'], ['tag', 'Brand', 'Main line'], ['store', 'Store', 'Central']];
+      const rows = [['AI shopper summary at the till', 'From brand', 1], ['Client book for associates', 'Set here', 1], ['Referral programme', 'From business', 0], ['Approval before AI actions', 'Business only', 'L']];
+      return `
+      <div class="lx rp rp-f">
+        <div class="rp-levels">${lv.map(([ic, t, n], i) => `<div class="ed-card rp-lv${i === 2 ? ' is-on' : ''}">${I(ic, 14)}<span><small>${t}</small><b>${n}</b></span></div>${i < 2 ? `<span class="rp-down">${I('arrow-down', 12)}</span>` : ''}`).join('')}<small class="rp-wins">The most specific setting wins</small></div>
+        <div class="ed-card rp-sw">
+          <div class="ed-h">${I('toggle-right', 16)}<span><b>Central · switches</b><small>Store level</small></span></div>
+          ${rows.map(([t, from, v]) => `<div class="rp-row"><span class="rp-row__t"><b>${t}</b></span><span class="rp-from${from === 'Set here' ? ' is-here' : ''}">${from}</span>${v === 'L' ? `<i class="rp-lock">${I('lock', 12)}</i>` : `<i class="rp-tgl${v ? ' is-on' : ''}"><i></i></i>`}</div>`).join('')}
+          <div class="rp-audit">${I('history', 12)}Every change is written to the audit log</div>
+        </div>
+      </div>`;
+    },
+    // AI minis: what each agent prepares
+    rpMiniAsk: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx rp rp-m">
+        <span class="rp-ask">${I('sparkles', 12)}Which Gold clients have not visited in 60 days?</span>
+        <span class="rp-ans"><b>14 clients</b><small>Gold · no visit since 10 Oct</small><i>Open list</i></span>
+      </div>`;
+    },
+    rpMiniChange: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx rp rp-m">
+        <span class="rp-note"><small>${I('trending-up', 12)}Analytics agent · what changed</small><b>Denim is up since Thursday's win-back email. Size 30 runs out by Monday.</b><small>Data used: sales, campaign sends</small><span class="rp-links"><i>Show working</i><i>Undo</i></span></span>
+      </div>`;
+    },
+    rpMiniClients: () => {
+      const rows = [['NA', 'blue', 'Nadia A.', 'New arrivals in her size'], ['JL', 'mint', 'Jason L.', 'Birthday on Tuesday']];
+      return `
+      <div class="lx rp rp-m">
+        <span class="rp-cl">${rows.map(([ini, av, n, why]) => `<span class="rp-cl__r"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="rp-row__t"><b>${n}</b><small>${why}</small></span><i>Draft message</i></span>`).join('')}</span>
+      </div>`;
+    },
+    rpMiniStock: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx rp rp-m">
+        <span class="rp-st"><span class="rp-st__r"><span class="rp-row__t"><b>Slim jeans, indigo, 30</b><small>4 on hand at Central</small></span><span class="ui-chip ui-chip--orange">2 days left</span></span>
+        <span class="rp-st__s">${I('truck', 12)}Move 6 from Store 2<span class="ui-chip">Waiting for approval</span></span></span>
+      </div>`;
+    },
+    /* ---------- CarePulse v2 (12/09 refine): still feature graphics, hc- prefix, each centred in the stage (hc-f flex).
+       Replaces the folder screenshots and the v1 cp- stills (cp- kept for rollback; cpSwitches stays for the card). Names, times and amounts are examples. ---------- */
+    // One schedule for every provider: a morning across four providers, visit types by colour, an open gap offered to the waitlist
+    hcSchedule: () => {
+      const I = window.FI.icon;
+      const pr = [['LO', 'blue', 'Dr Ortiz', 'GP'], ['SO', 'mint', 'Dr Okafor', 'GP'], ['PS', 'amber', 'P. Shah', 'Physio'], ['BW', 'rose', 'Dr Walsh', 'Dental']];
+      const times = ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30'];
+      // [column, first row, rows, name, type, kind]
+      const ap = [[1, 1, 1, 'Ava T.', 'Health check', 'gp'], [1, 3, 1, 'Noah W.', 'Telehealth', 'tele'], [1, 5, 2, 'Mia R.', 'Consult', 'gp'], [2, 1, 2, 'Liam B.', 'Consult', 'gp'], [2, 6, 1, 'Zoe K.', 'Telehealth', 'tele'], [3, 2, 2, 'Omar H.', 'Session', 'allied'], [3, 5, 1, 'Ruby C.', 'Review', 'allied'], [4, 1, 2, 'Jack T.', 'Check-up', 'dental'], [4, 4, 2, 'Ella M.', 'Filling', 'dental']];
+      const wl = [['TH', 'blue', 'Tom H.', 'GP · any time', 1], ['ES', 'mint', 'Emma S.', 'GP · mornings', 0], ['LA', 'amber', 'Leo A.', 'Physio · late', 0]];
+      return `
+      <div class="lx hc hc-f">
+        <div class="ed-card hc-day">
+          <div class="ed-h">${I('calendar', 16)}<span><b>Tuesday 15 December</b><small>Northside Health · 4 providers</small></span><span class="ui-chip ui-chip--green">1 open</span></div>
+          <div class="hc-grid">
+            <span></span>${pr.map(([ini, av, n, r]) => `<span class="hc-pr"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span><b>${n}</b><small>${r}</small></span></span>`).join('')}
+            ${times.map((t, i) => `<small class="hc-t" style="grid-row:${i + 2}">${t}</small>`).join('')}
+            ${times.map((t, i) => [1, 2, 3, 4].map(c => `<i class="hc-cell" style="grid-row:${i + 2};grid-column:${c + 1}"></i>`).join('')).join('')}
+            ${ap.map(([c, r, n, who, what, k]) => `<span class="hc-ap hc-ap--${k}" style="grid-column:${c + 1};grid-row:${r + 1} / span ${n}"><b>${who}</b>${n > 1 ? `<small>${what}</small>` : ''}</span>`).join('')}
+            <span class="hc-ap hc-ap--open" style="grid-column:3;grid-row:4 / span 2">${I('plus', 12)}<b>Open</b><small>10:00 to 11:00</small></span>
+          </div>
+          <div class="hc-key">${[['gp', 'GP'], ['tele', 'Telehealth'], ['allied', 'Allied health'], ['dental', 'Dental']].map(([k, t]) => `<span><i class="hc-dot hc-dot--${k}"></i>${t}</span>`).join('')}</div>
+        </div>
+        <div class="hc-col">
+          <div class="ed-card hc-wl">
+            <div class="ed-h">${I('hourglass', 16)}<span><b>Waitlist</b><small>3 waiting</small></span></div>
+            ${wl.map(([ini, av, n, d, on]) => `<div class="hc-row${on ? ' is-on' : ''}"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="hc-row__t"><b>${n}</b><small>${d}</small></span>${on ? '<i class="hc-btn hc-btn--wide">Offer 10:00 with Dr Okafor</i>' : ''}</div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
+    // Intake before the visit: the patient's form steps, details read from a card photo for a person to check, and the front desk's list
+    hcIntake: () => {
+      const I = window.FI.icon;
+      const steps = [['Details', 'done'], ['History', 'done'], ['Card', 'now'], ['Consent', '']];
+      const q = [['Ava T.', '9:00 · Dr Ortiz', 'green', 'Complete'], ['Liam B.', '9:00 · Dr Okafor', 'orange', '2 items missing'], ['Omar H.', '9:30 · Priya Shah', 'blue', 'In progress'], ['Jack T.', '9:00 · Dr Walsh', '', 'Not started']];
+      return `
+      <div class="lx hc hc-f">
+        <div class="ed-card hc-form">
+          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Pre-visit form · Liam B.</b><small>Sent 2 days before the visit</small></span></div>
+          <ol class="hc-steps">${steps.map(([t, s], i) => `<li class="${s ? 'is-' + s : ''}"><i>${s === 'done' ? I('check', 12) : i + 1}</i>${t}</li>`).join('')}</ol>
+          <div class="hc-scan">
+            <span class="hc-card">${I('id-card', 28)}<small>Card photo</small></span>
+            <span class="hc-arrow">${I('arrow-right', 14)}</span>
+            <span class="hc-fields"><small>${I('scan-line', 12)}Read from the photo</small><span>Name</span><b>Liam Brooks</b><span>Member no.</span><b>•••• 4821</b><span>Expires</span><b>08 / 2028</b></span>
+          </div>
+          <div class="hc-check">${I('user', 14)}<span>Front desk checks the details before they are saved</span></div>
+        </div>
+        <div class="ed-card hc-queue">
+          <div class="ed-h">${I('inbox', 16)}<span><b>Today's intake</b><small>Before the first visit</small></span></div>
+          ${q.map(([n, d, tone, s]) => `<div class="hc-row"><span class="hc-row__t"><b>${n}</b><small>${d}</small></span><span class="ui-chip${tone ? ' ui-chip--' + tone : ''}">${s}</span></div>`).join('')}
+          <div class="hc-elig">${I('shield-check', 14)}<span><b>Eligibility check</b><small>Run before the visit</small></span></div>
+        </div>
+      </div>`;
+    },
+    // One record for each patient: allergy up front, a summary drafted before the visit, care plan items and one timeline
+    hcRecord: () => {
+      const I = window.FI.icon;
+      const plan = [['Blood pressure check', 'Due 18 Dec', 'orange'], ['Foot check', 'Not recorded', 'red'], ['Eye check', 'Done 2 Nov', 'green']];
+      const tl = [['calendar-check', 'Appointment booked', 'Tue 15 Dec · 9:00 · Dr Okafor'], ['message-square', 'Reminder sent', 'Yesterday · text'], ['file-text', 'Intake form', '2 items missing'], ['receipt', 'Invoice paid', '2 Nov · last visit']];
+      return `
+      <div class="lx hc hc-f">
+        <div class="ed-card hc-pt">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--mint">LB</span><span><b>Liam Brooks</b><small>54 · prefers text</small></span><span class="ui-chip ui-chip--red">${I('triangle-alert', 12)}Allergy: penicillin</span></div>
+          <div class="hc-sum"><small>${I('sparkles', 12)}Summary before the visit · draft</small><p>Booked for a consult. Foot check not recorded this year. Intake form has 2 items missing.</p><small class="hc-used">For the clinician to read and check</small></div>
+          <div class="hc-plan"><small>Care plan · reviews</small>${plan.map(([t, s, tone]) => `<div class="hc-row"><span class="hc-row__t"><b>${t}</b></span><span class="ui-chip ui-chip--${tone}">${s}</span></div>`).join('')}</div>
+        </div>
+        <div class="ed-card hc-tl">
+          <div class="ed-h">${I('history', 16)}<span><b>Activity</b><small>Visits, messages and invoices</small></span></div>
+          ${tl.map(([ic, t, d]) => `<div class="hc-tl__i"><span class="hc-ico">${I(ic, 14)}</span><span class="hc-row__t"><b>${t}</b><small>${d}</small></span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Five agents, each with a rule-based twin: who is running now and why, and what the twin does for one enquiry
+    hcAgents: () => {
+      const I = window.FI.icon;
+      const ag = [['calendar-check', 'Access', 'Enquiries and bookings', 1, 'AI'], ['file-text', 'Intake and revenue', 'Forms and invoices', 1, 'AI'], ['file-pen-line', 'Clinical documentation', 'Drafts for clinicians', 1, 'AI'], ['heart-pulse', 'Care coordination', 'Timed out at 9:12', 1, 'Twin'], ['trending-up', 'Insights', 'Switched off by the practice', 0, 'Twin']];
+      return `
+      <div class="lx hc hc-f">
+        <div class="ed-card hc-ag">
+          <div class="ed-h">${I('bot', 16)}<span><b>Agents</b><small>Northside Health · today</small></span></div>
+          ${ag.map(([ic, t, d, on, by]) => `<div class="hc-row"><span class="hc-ico">${I(ic, 14)}</span><span class="hc-row__t"><b>${t}</b><small>${d}</small></span><span class="ui-chip ui-chip--${by === 'AI' ? 'green' : 'blue'}">${by === 'AI' ? 'AI running' : 'Rule twin running'}</span><i class="hc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
+        </div>
+        <div class="ed-card hc-pair">
+          <div class="ed-h">${I('inbox', 16)}<span><b>One enquiry, two ways</b><small>Access agent</small></span></div>
+          <p class="hc-q">"Can I see a GP tomorrow morning?"</p>
+          <div class="hc-way hc-way--ai"><small>${I('sparkles', 12)}AI on</small><span>Writes a reply with three open times that suit the morning.</span></div>
+          <div class="hc-way"><small>${I('list-checks', 12)}AI off or failing</small><span>Sends the approved template with the next three open times.</span></div>
+          <div class="hc-check">${I('check', 14)}<span>Same result: three times offered</span></div>
+        </div>
+      </div>`;
+    },
+    // Switched on for each site: three sites, each from a preset, the features each one uses, locked rows and the change log
+    hcSites: () => {
+      const I = window.FI.icon;
+      const st = [['GP clinic', 'GP preset'], ['Dental', 'Dental preset'], ['Physio', 'Allied health preset']];
+      const rows = [['Online booking', [1, 1, 1]], ['Recalls', [1, 1, 1]], ['Telehealth links', [1, 0, 1]], ['Tooth chart', [0, 1, 0]], ['Consent records', ['L', 'L', 'L']], ['Audit log', ['L', 'L', 'L']]];
+      const log = [['Telehealth links on', 'Physio · Admin · 9:40'], ['Recalls on', 'Physio · Admin · 9:38'], ['Site added', 'Physio · from preset · 9:30']];
+      return `
+      <div class="lx hc hc-f">
+        <div class="ed-card hc-sw">
+          <div class="ed-h">${I('layers', 16)}<span><b>Features by site</b><small>Start from a preset, then switch</small></span></div>
+          <div class="hc-sw__grid"><span></span>${st.map(([n, p]) => `<span class="hc-site"><b>${n}</b><small>${p}</small></span>`).join('')}
+            ${rows.map(([t, v]) => `<span class="hc-sw__f${v[0] === 'L' ? ' is-lock' : ''}">${t}</span>${v.map(x => x === 'L' ? `<i class="hc-lock">${I('lock', 12)}</i>` : `<i class="hc-cellt"><i class="hc-tgl${x ? ' is-on' : ''}"><i></i></i></i>`).join('')}`).join('')}
+          </div>
+          <div class="hc-check">${I('lock', 14)}<span>Consent and audit stay on at every site</span></div>
+        </div>
+        <div class="ed-card hc-log">
+          <div class="ed-h">${I('history', 16)}<span><b>Changes</b><small>Recorded with who and when</small></span></div>
+          ${log.map(([t, d]) => `<div class="hc-log__i"><b>${t}</b><small>${d}</small></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    /* ---------- KinderPulse v2 (12/09 refine): still feature graphics, kd- prefix, each centred in the stage (kd-f flex).
+       Replaces the v1 kp- stills (kept above for rollback; kpRow stays for the card). Children are invented first names only, no photos of children.
+       Times, amounts and rooms are examples; ratio and sleep-check values come from the centre's own settings. ---------- */
+    // Enquiries and tours: a website chat answered by the assistant that says it is an AI, a gap fee estimate and three tour times
+    kdEnquiry: () => {
+      const I = window.FI.icon;
+      const fee = [['Daily fee', '$140.00'], ['Subsidy estimate', '-$91.00']];
+      const tours = [['Tue 10:00', 1], ['Wed 9:30', 0], ['Thu 2:00', 0]];
+      return `
+      <div class="lx kd kd-f">
+        <div class="ed-card kd-chat">
+          <div class="ed-h">${I('message-circle', 16)}<span><b>Website chat</b><small>New enquiry · 7:42 pm</small></span></div>
+          <p class="kd-say kd-say--in">Hi, do you have a place for my 2 year old on Mon, Wed and Thu?</p>
+          <div class="kd-say kd-say--ai"><small>${I('sparkles', 12)}AI assistant</small><p>Hi, I'm the centre's AI assistant. The Toddler room has a waitlist for those days. Here is a fee estimate and three tour times.</p></div>
+          <span class="rc-btn">${I('users', 14)}Talk to a person</span>
+        </div>
+        <div class="kd-col">
+          <div class="ed-card kd-fee">
+            <div class="ed-h">${I('calculator', 16)}<span><b>Fee estimate</b><small>After the subsidy</small></span></div>
+            ${fee.map(([t, v]) => `<div class="kd-kv"><span>${t}</span><b>${v}</b></div>`).join('')}
+            <div class="kd-kv kd-kv--sum"><span>Gap fee</span><b>$49.00 a day</b></div>
+            <small class="kd-fine">Estimate only, confirmed at enrolment</small>
+          </div>
+          <div class="ed-card kd-tour">
+            <div class="ed-h">${I('calendar-check', 16)}<span><b>Book a tour</b><small>Chosen by the family</small></span></div>
+            <div class="kd-slots">${tours.map(([t, on]) => `<span class="kd-slot${on ? ' is-on' : ''}">${on ? I('check', 12) : ''}${t}${on ? ' · Booked' : ''}</span>`).join('')}</div>
+          </div>
+        </div>
+      </div>`;
+    },
+    // Waitlist: the director's priority rules beside the ordered list, each place with its reason, and an offer that waits for approval
+    kdWaitlist: () => {
+      const I = window.FI.icon;
+      const rules = ['Sibling already enrolled', 'Days match a place', 'Date of enquiry'];
+      const wl = [['Ava', 'Sibling enrolled', 'Likely March', 1], ['Noah', 'Days match', 'Likely April', 0], ['Ella', 'Enquired 14 Aug', 'Likely May', 0]];
+      return `
+      <div class="lx kd kd-f">
+        <div class="ed-card kd-rules">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Priority rules</b><small>Set by the director</small></span></div>
+          <ol class="kd-rl">${rules.map((r, i) => `<li><i>${i + 1}</i>${r}</li>`).join('')}</ol>
+        </div>
+        <div class="kd-col kd-col--wide">
+          <div class="ed-card kd-wl">
+            <div class="ed-h">${I('hourglass', 16)}<span><b>Toddler room waitlist</b><small>Mon, Wed, Thu from March</small></span></div>
+            ${wl.map(([n, why, when, top], i) => `<div class="kd-row${top ? ' is-top' : ''}"><i class="kd-n">${i + 1}</i><span class="kd-row__t"><b>${n}</b><small>${when}</small></span><span class="ui-chip ui-chip--${top ? 'green' : 'blue'}">${why}</span></div>`).join('')}
+          </div>
+          <div class="ed-card kd-offer">${I('mail', 16)}<span class="kd-row__t"><b>Offer a place to Ava's family</b><small>Waiting for the director</small></span><span class="rc-btn rc-btn--dark">Approve</span></div>
+        </div>
+      </div>`;
+    },
+    // Ratios and sleep checks: each room against the centre's ratio settings, an early warning for 3:30 pm, and the sleep-check list
+    kdRooms: () => {
+      const I = window.FI.icon;
+      const rooms = [['Babies', '8 children', '2 educators', 'ok', 'Within settings'], ['Toddlers', '14 children', '3 educators', 'ok', 'Within settings'], ['Kindy', '18 children', '2 educators', 'warn', 'Check 3:30 pm']];
+      const sleep = [['Ruby', '3:00 pm'], ['Kai', '3:00 pm'], ['Zara', '3:00 pm']];
+      return `
+      <div class="lx kd kd-f">
+        <div class="ed-card kd-rooms">
+          <div class="ed-h">${I('users', 16)}<span><b>Rooms now</b><small>Updated as people sign in · 3:05 pm</small></span></div>
+          ${rooms.map(([r, c, e, st, chip]) => `<div class="kd-room${st === 'warn' ? ' is-warn' : ''}"><span class="kd-row__t"><b>${r}</b><small>${c} · ${e}</small></span><span class="ui-chip ui-chip--${st === 'warn' ? 'orange' : 'green'}">${chip}</span></div>`).join('')}
+          <div class="kd-warn">${I('triangle-alert', 16)}<span><b>Kindy: 3 more children arrive at 3:30 pm</b><small>One more educator needed by your ratio settings</small></span></div>
+        </div>
+        <div class="ed-card kd-sleep">
+          <div class="ed-h">${I('moon', 16)}<span><b>Sleep checks</b><small>Babies room</small></span></div>
+          ${sleep.map(([n, t]) => `<div class="kd-row"><span class="kd-row__t"><b>${n}</b><small>Checked ${t}</small></span>${I('circle-check', 16)}</div>`).join('')}
+          <div class="kd-due">${I('bell-ring', 14)}<span>Next check due 3:10 pm</span></div>
+        </div>
+      </div>`;
+    },
+    // Safe sign-out: a collector who is not on the list is refused and the director alerted; medication waits for a second witness
+    kdSignout: () => {
+      const I = window.FI.icon;
+      const med = [['Dose matches the plan', 1], ['Time since last dose', 1], ['Second witness', 0]];
+      return `
+      <div class="lx kd kd-f">
+        <div class="ed-card kd-out">
+          <div class="ed-h">${I('id-card', 16)}<span><b>Sign out · Leo</b><small>Checked against the authorised list</small></span></div>
+          <div class="kd-who">${I('user-x', 18)}<span class="kd-row__t"><b>Jordan</b><small>Not on Leo's authorised list</small></span><span class="ui-chip ui-chip--red">Refused</span></div>
+          <small class="kd-cap">Authorised collectors</small>
+          ${['Sam · parent', 'Ana · parent'].map(t => `<div class="kd-ok">${I('user-check', 14)}<span>${t}</span></div>`).join('')}
+        </div>
+        <div class="kd-col">
+          <div class="ed-card kd-alert">${I('bell-ring', 16)}<span class="kd-row__t"><b>Director alerted</b><small>4:42 pm · Leo stays with his educator</small></span></div>
+          <div class="ed-card kd-med">
+            <div class="ed-h">${I('pill', 16)}<span><b>Medication · Ava</b><small>12:30 pm</small></span></div>
+            ${med.map(([t, ok]) => `<div class="kd-chk${ok ? '' : ' is-wait'}">${ok ? I('circle-check', 14) : I('clock', 14)}<span>${t}</span>${ok ? '' : '<span class="ui-chip ui-chip--orange">Waiting</span>'}</div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
+    // Statements: the fortnight in plain English with the gap fee after the subsidy, and the checks run before the session report is lodged
+    kdStatement: () => {
+      const I = window.FI.icon;
+      const pre = [['Sign-in times match attendance', 'ok'], ['Absence days counted', 'ok'], ['1 session missing a sign-out time', 'fix']];
+      return `
+      <div class="lx kd kd-f">
+        <div class="ed-card kd-st">
+          <div class="ed-h">${I('receipt', 16)}<span><b>Fortnight statement</b><small>Ava's family · 1 to 14 March</small></span></div>
+          <div class="kd-kv"><span>6 sessions at $140</span><b>$840.00</b></div>
+          <div class="kd-kv"><span>Child Care Subsidy</span><b>-$546.00</b></div>
+          <div class="kd-kv kd-kv--sum"><span>Your gap fee</span><b>$294.00</b></div>
+          <p class="kd-plain">${I('message-square', 14)}<span>The subsidy paid 65% of your session fees. Ava was away on 2 days, and these count as absence days.</span></p>
+        </div>
+        <div class="ed-card kd-pre">
+          <div class="ed-h">${I('clipboard-check', 16)}<span><b>Before lodging</b><small>Session report check</small></span></div>
+          ${pre.map(([t, s]) => `<div class="kd-chk${s === 'fix' ? ' is-fix' : ''}">${s === 'ok' ? I('circle-check', 14) : I('triangle-alert', 14)}<span>${t}</span></div>`).join('')}
+          <span class="rc-btn">${I('pencil', 14)}Fix and recheck</span>
+        </div>
+      </div>`;
+    },
+    // Families and photos: a daily update drafted from what educators recorded, and a photo checked against each tagged child's consent
+    kdFamily: () => {
+      const I = window.FI.icon;
+      const day = [['utensils', 'Lunch', 'Ate most of it'], ['moon', 'Sleep', '12:40 to 2:05 pm'], ['palette', 'Play', 'Painting at the easel']];
+      const tags = [['Ava', 'Family sharing', 'ok'], ['Leo', 'Family sharing', 'ok'], ['Mia', 'No consent', 'no']];
+      return `
+      <div class="lx kd kd-f">
+        <div class="ed-card kd-upd">
+          <div class="ed-h">${I('file-pen-line', 16)}<span><b>Daily update · Ava</b><small>Draft from educator records</small></span></div>
+          ${day.map(([ic, t, d]) => `<div class="kd-row"><span class="kd-ico">${I(ic, 14)}</span><span class="kd-row__t"><b>${t}</b><small>${d}</small></span></div>`).join('')}
+          <div class="kd-appr"><small>Waiting for staff approval</small><span class="rc-btn rc-btn--dark">Approve</span></div>
+        </div>
+        <div class="ed-card kd-photo">
+          <div class="ed-h">${I('camera', 16)}<span><b>Photo check</b><small>Before it is shared</small></span></div>
+          <div class="kd-pic" aria-hidden="true"><i class="kd-pic__easel"></i><i class="kd-pic__blk"></i><i class="kd-pic__blk kd-pic__blk--2"></i><i class="kd-blur"></i></div>
+          ${tags.map(([n, c, s]) => `<div class="kd-tag${s === 'no' ? ' is-no' : ''}">${s === 'ok' ? I('circle-check', 14) : I('camera-off', 14)}<b>${n}</b><small>${c}</small></div>`).join('')}
+          <div class="kd-res">${I('eye-off', 14)}<span>Mia blurred · all 3 tagged</span></div>
+        </div>
+      </div>`;
+    },
+    /* ---------- EduPulse v2 (12/09 refine): still feature graphics, eu- prefix, each centred in the stage (eu-f flex).
+       Replaces the v1 ep- stills (kept above for rollback; epPipeline stays for the card). Students, agencies and dates are examples.
+       No integration, SIS, LMS, payment or agent-portal names; WhatsApp appears only as a channel with its 24-hour window. ---------- */
+    // One student record: stage track, score, consent per channel and the activity timeline
+    euRecord: () => {
+      const I = window.FI.icon;
+      const stages = ['New', 'Contacted', 'Engaged', 'Qualified', 'Handed off'];
+      const now = 3;
+      const consent = [['mail', 'Email', 'Agreed', 'ok'], ['message-circle', 'WhatsApp', 'Agreed', 'ok'], ['smartphone', 'Text', 'Not asked', 'no']];
+      const tl = [['Lead form', 'Nursing open day · 4 Mar'], ['AI reply', 'Course, intake and English test'], ['Call booked', 'With Priya · 6 Mar'], ['Note', 'English test booked for April']];
+      return `
+      <div class="lx eu eu-f">
+        <div class="ed-card eu-rec">
+          <div class="ed-h">${I('graduation-cap', 16)}<span><b>Mei Chen</b><small>Bachelor of Nursing · July intake</small></span><span class="ui-chip ui-chip--orange">Warm · 58</span></div>
+          <ol class="eu-stg">${stages.map((s, i) => `<li class="${i < now ? 'is-done' : i === now ? 'is-now' : ''}"><i></i><span>${s}</span></li>`).join('')}</ol>
+          <small class="eu-cap">Consent by channel</small>
+          ${consent.map(([ic, c, st, k]) => `<div class="eu-row"><span class="eu-ico">${I(ic, 14)}</span><span class="eu-row__t"><b>${c}</b></span><span class="ui-chip ui-chip--${k === 'ok' ? 'green' : 'blue'}">${st}</span></div>`).join('')}
+        </div>
+        <div class="ed-card eu-tl">
+          <div class="ed-h">${I('history', 16)}<span><b>Timeline</b><small>Newest last</small></span></div>
+          <ol class="eu-tl__list">${tl.map(([t, d]) => `<li><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // Unified inbox: one thread per student across channels; a reply about fees is held for a counsellor
+    euInbox: () => {
+      const I = window.FI.icon;
+      const list = [['Mei Chen', 'WhatsApp', 1, 1], ['Omar Haddad', 'Email', 0, 0], ['Lina Park', 'Web chat', 0, 0], ['Ravi Kumar', 'Text', 0, 0]];
+      return `
+      <div class="lx eu eu-f">
+        <div class="ed-card eu-list">
+          <div class="ed-h">${I('inbox', 16)}<span><b>Inbox</b><small>One thread per student</small></span></div>
+          ${list.map(([n, ch, on, held]) => `<div class="eu-conv${on ? ' is-on' : ''}"><span class="eu-row__t"><b>${n}</b><small>${ch}</small></span>${held ? '<span class="ui-chip ui-chip--orange">Held</span>' : ''}</div>`).join('')}
+        </div>
+        <div class="ed-card eu-thread">
+          <div class="ed-h">${I('message-circle', 16)}<span><b>Mei Chen</b><small>WhatsApp · window open, 21 h left</small></span></div>
+          <p class="eu-say">What are the fees for Nursing, and is there a scholarship?</p>
+          <div class="eu-held">
+            <small>${I('shield-alert', 12)}Sensitive topic: fees · held for a counsellor</small>
+            <p>Hi Mei, thanks for asking. Priya will confirm the exact fees and the scholarships you can apply for today.</p>
+            <span class="eu-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span><span class="rc-btn">${I('pencil', 12)}Edit</span></span>
+          </div>
+          <small class="eu-by">${I('sparkles', 12)}Drafted by Copilot for Priya</small>
+        </div>
+      </div>`;
+    },
+    // Send queue: every message is checked for consent, quiet hours and the WhatsApp window before it goes
+    euQueue: () => {
+      const I = window.FI.icon;
+      const q = [['Open day reminder', '148 students · email', 'green', 'Sending'], ['Follow-up to Omar', 'Text · 10:40 pm', 'orange', 'Held to 8:00 am'], ['Message to Lina', 'WhatsApp · last reply 2 days ago', 'orange', 'Template only'], ['Reminder to Ravi', 'Text · no consent for text', 'red', 'Refused']];
+      const why = [['Consent for email', 'ok'], ['Outside quiet hours', 'ok'], ['Unsubscribe link added', 'ok']];
+      return `
+      <div class="lx eu eu-f">
+        <div class="ed-card eu-q">
+          <div class="ed-h">${I('send', 16)}<span><b>Send queue</b><small>Checked before anything goes</small></span></div>
+          ${q.map(([t, d, k, st]) => `<div class="eu-row"><span class="eu-row__t"><b>${t}</b><small>${d}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+        </div>
+        <div class="ed-card eu-why">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Open day reminder</b><small>Checks for each student</small></span></div>
+          ${why.map(([t]) => `<div class="eu-chk">${I('circle-check', 14)}<span>${t}</span></div>`).join('')}
+          <div class="eu-chk is-out">${I('ban', 14)}<span>6 opted out, not sent</span></div>
+        </div>
+      </div>`;
+    },
+    // Audience studio: a plain-English brief, how it was read, who was left out, and a paused campaign with ad spend waiting
+    euAudience: () => {
+      const I = window.FI.icon;
+      const chips = ['Course: Nursing', 'Country: Malaysia', 'Enquired: 2026', 'Not applied yet'];
+      const n = [['Found', '214'], ['Under 18, left out', '-9'], ['Opted out, left out', '-17']];
+      return `
+      <div class="lx eu eu-f">
+        <div class="eu-col eu-col--wide">
+          <div class="ed-card eu-brief">${I('search', 16)}<span><small>Describe the students you want</small><b>Nursing enquiries from Malaysia this year who have not applied</b></span></div>
+          <div class="ed-card eu-read">
+            <div class="ed-h">${I('sparkles', 16)}<span><b>How it was read</b><small>Lead finder · from consented data only</small></span></div>
+            <div class="eu-chips">${chips.map(t => `<span class="ui-chip ui-chip--violet">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="eu-col">
+          <div class="ed-card eu-count">
+            ${n.map(([t, v]) => `<div class="eu-kv"><span>${t}</span><b>${v}</b></div>`).join('')}
+            <div class="eu-kv eu-kv--sum"><span>In the segment</span><b>188</b></div>
+          </div>
+          <div class="ed-card eu-camp">
+            <div class="ed-h">${I('megaphone', 16)}<span><b>Nursing July intake</b><small>Campaign · created paused</small></span></div>
+            <div class="eu-appr"><small>Ad spend needs approval</small><span class="rc-btn rc-btn--dark">Approve</span></div>
+          </div>
+        </div>
+      </div>`;
+    },
+    // AI team: each agent set to Off, Approval-only or Automatic; some topics always go to a person
+    euAgents: () => {
+      const I = window.FI.icon;
+      const modes = ['Off', 'Approval-only', 'Automatic'];
+      const ag = [['message-circle', 'Qualifier', 'Replies to new enquiries', 2], ['calendar-check', 'Nurture', 'Follow-ups and call bookings', 1], ['search', 'Lead finder', 'Segments from a brief', 1], ['sparkles', 'Copilot', 'Summaries and draft replies', 1]];
+      const always = ['Fees', 'Visas', 'Offers', 'Bulk sends', 'Ad spend'];
+      return `
+      <div class="lx eu eu-f">
+        <div class="ed-card eu-ag">
+          <div class="ed-h">${I('bot', 16)}<span><b>Admissions team</b><small>Approval-only when first switched on</small></span></div>
+          ${ag.map(([ic, t, d, m]) => `<div class="eu-row"><span class="eu-ico">${I(ic, 14)}</span><span class="eu-row__t"><b>${t}</b><small>${d}</small></span><span class="eu-seg">${modes.map((x, i) => `<i class="${i === m ? 'is-on is-' + i : ''}">${x}</i>`).join('')}</span></div>`).join('')}
+        </div>
+        <div class="ed-card eu-always">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Always a person</b><small>Whatever the mode</small></span></div>
+          ${always.map(t => `<div class="eu-chk">${I('users', 14)}<span>${t}</span></div>`).join('')}
+          <small class="eu-by">${I('history', 12)}Every action logged</small>
+        </div>
+      </div>`;
+    },
+    // Applications to offers: a document checklist, an offer that waits for approval, and the education agent behind the student
+    euOffer: () => {
+      const I = window.FI.icon;
+      const docs = [['Application form', 'Version 2', 'ok'], ['Passport', 'Checked by Priya', 'ok'], ['Academic transcript', 'Checked by Priya', 'ok'], ['English test result', 'Expected in April', 'wait']];
+      return `
+      <div class="lx eu eu-f">
+        <div class="ed-card eu-app">
+          <div class="ed-h">${I('file-check', 16)}<span><b>Application · Mei Chen</b><small>Bachelor of Nursing · July intake</small></span></div>
+          ${docs.map(([t, d, s]) => `<div class="eu-row">${s === 'ok' ? I('circle-check', 16) : `<span class="eu-wait">${I('clock', 16)}</span>`}<span class="eu-row__t"><b>${t}</b><small>${d}</small></span></div>`).join('')}
+        </div>
+        <div class="eu-col">
+          <div class="ed-card eu-offer">
+            <div class="ed-h">${I('file-text', 16)}<span><b>Conditional offer</b><small>On the English test result</small></span></div>
+            <div class="eu-appr"><small>Waits for the manager</small><span class="rc-btn rc-btn--dark">Approve</span></div>
+          </div>
+          <div class="ed-card eu-agent">
+            <div class="ed-h">${I('briefcase', 16)}<span><b>Harbour Study Group</b><small>Education agent · referred Mei</small></span></div>
+            <div class="eu-kv"><span>Commission</span><b>After enrolment</b></div>
+          </div>
+        </div>
+      </div>`;
+    },
     // EstatePulse (v4, 12/09, es-): CRM for Australian real estate agencies. Names, addresses and amounts are examples.
     // EstatePulse: a buyer enquiry; the AI drafts the factual answer and hands the price question to the agent
     esInbox: () => {
@@ -275,6 +757,135 @@ window.FS = (() => {
         <div class="ed-card es-thread es-thread--row">
           <div class="ed-h">${I('mail', 16)}<span><b>Enquiry · 15 Elm Road</b><small>Reply drafted, price question handed to James</small></span></div>
           <div class="hp-guest__chips">${['Consent checked', 'Not on DNCR', 'Price wording checked'].map(t => `<span class="ui-chip ui-chip--green">${I('check', 11)}${t}</span>`).join('')}</div>
+        </div>
+      </div>`;
+    },
+    /* ---------- EstatePulse v2 (12/09 refine): still feature graphics, et- prefix, each centred in the stage (et-f flex).
+       Replaces the v1 es- stills (kept above for rollback; esRow stays for the card). Agency, people, addresses and amounts are invented examples.
+       No portal, signing, payment, accounting or messaging app names; channels are email, SMS and calls. ---------- */
+    // A buyer enquiry: the email agent answers the facts, the price question goes to the listing agent, consent sits beside the thread
+    etEnquiry: () => {
+      const I = window.FI.icon;
+      const consent = [['mail', 'Email', 'Agreed', 'green'], ['smartphone', 'SMS', 'Agreed', 'green'], ['phone', 'Calls', 'Not on the register', 'green']];
+      return `
+      <div class="lx et et-f">
+        <div class="ed-card et-thread">
+          <div class="ed-h">${I('mail', 16)}<span><b>Aisha Rahim</b><small>Buyer enquiry · 14 Wren Street</small></span></div>
+          <p class="et-say">Are both car spaces on title, and would the vendor take $1.2M?</p>
+          <div class="et-hand">${I('users', 14)}<span><b>Price question handed to James</b><small>The reply answers the facts only</small></span></div>
+          <div class="et-draft">
+            <small>${I('sparkles', 12)}Email agent draft · approve first</small>
+            <p>Hi Aisha, yes, both car spaces are on title and the plan is attached. James will call you today about price.</p>
+            <span class="et-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span><span class="rc-btn">${I('pencil', 12)}Edit</span></span>
+          </div>
+        </div>
+        <div class="ed-card et-side">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Consent</b><small>From the consent record</small></span></div>
+          ${consent.map(([ic, t, st, k]) => `<div class="et-row"><span class="et-ico">${I(ic, 14)}</span><span class="et-row__t"><b>${t}</b><small>${st}</small></span>${I('circle-check', 14)}</div>`).join('')}
+          <div class="et-next"><small>Next step</small><b>James calls about price · 3:00 pm</b></div>
+        </div>
+      </div>`;
+    },
+    // Lead routing: the listing agent gets it first, then the pool; a time limit moves it on and every step is logged with the source
+    etRouting: () => {
+      const I = window.FI.icon;
+      const steps = [['9:02 am', 'Assigned to Olivia', 'Listing agent for 22 Banksia Court', 'done'], ['9:12 am', 'No response in 10 minutes', 'Moved on to the sales pool', 'warn'], ['9:12 am', 'Assigned to Tom', 'Next in the round robin', 'done'], ['9:14 am', 'Tom accepted', 'Inspection offered for Saturday', 'now']];
+      const rules = [['house', 'Listing agent first'], ['refresh-cw', 'Round robin in the pool'], ['clock', '10-minute time limit'], ['target', 'Lead source kept']];
+      return `
+      <div class="lx et et-f">
+        <div class="ed-card et-route">
+          <div class="ed-h">${I('inbox', 16)}<span><b>New enquiry · Leo Park</b><small>Website form · 22 Banksia Court</small></span><span class="ui-chip ui-chip--green">Accepted</span></div>
+          <ol class="et-tl">${steps.map(([t, h, d, k]) => `<li class="is-${k}"><span class="et-tl__t">${t}</span><span><b>${h}</b><small>${d}</small></span></li>`).join('')}</ol>
+        </div>
+        <div class="ed-card et-rules">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Routing rules</b><small>Sales team · Main office</small></span></div>
+          ${rules.map(([ic, t]) => `<div class="et-chk">${I(ic, 14)}<span>${t}</span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Five agents, each on AI or automation, with autonomy; one fell back to automation and shows why; an AI budget and what always stays with people
+    etAgents: () => {
+      const I = window.FI.icon;
+      const ag = [['target', 'Lead generation', 'Act with limits', 'ai'], ['mail', 'Email', 'Approve first', 'ai'], ['message-circle', 'Messaging', 'Act with limits', 'ai'], ['scale', 'Negotiation', 'Approve first', 'ai'], ['phone', 'Calling', 'Provider timed out', 'auto']];
+      const always = ['Contracts', 'Accepting offers', 'Choosing tenants', 'Advertised prices'];
+      return `
+      <div class="lx et et-f">
+        <div class="ed-card et-ag">
+          <div class="ed-h">${I('bot', 16)}<span><b>Agents</b><small>Each runs on AI or on automation</small></span></div>
+          ${ag.map(([ic, t, d, m]) => `<div class="et-row"><span class="et-ico">${I(ic, 14)}</span><span class="et-row__t"><b>${t}</b><small${m === 'auto' ? ' class="is-why"' : ''}>${d}</small></span><span class="et-seg"><i class="${m === 'ai' ? 'is-on' : ''}">AI</i><i class="${m === 'auto' ? 'is-on is-auto' : ''}">Automation</i></span></div>`).join('')}
+        </div>
+        <div class="et-col">
+          <div class="ed-card et-budget">
+            <small>AI budget · December</small>
+            <b>$412 <span>of $650</span></b>
+            <span class="et-bar"><i></i></span>
+            <small>When it runs out, agents switch to automation</small>
+          </div>
+          <div class="ed-card et-always">
+            <div class="ed-h">${I('users', 16)}<span><b>Always a person</b></span></div>
+            ${always.map(t => `<div class="et-chk">${I('lock', 14)}<span>${t}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
+    // Offers ranked for the vendor; the contract waits until the buyer's identity check is complete; cooling-off date from state settings
+    etOffers: () => {
+      const I = window.FI.icon;
+      const offers = [['1', 'Ana Silva', '$1,265,000', 'Finance approved', 'green'], ['2', 'Ben Cho', '$1,250,000', 'Subject to finance', 'orange'], ['3', 'Mia Lowe', '$1,240,000', 'Subject to sale', 'orange']];
+      const id = [['Identity checked', 'ok'], ['Watch lists checked', 'ok'], ['Source of funds', 'wait']];
+      return `
+      <div class="lx et et-f">
+        <div class="ed-card et-offers">
+          <div class="ed-h">${I('gavel', 16)}<span><b>Offers · 9 Myrtle Lane</b><small>Ranked for the vendor to decide</small></span></div>
+          ${offers.map(([n, who, amt, c, k]) => `<div class="et-row"><span class="et-rank${n === '1' ? ' is-top' : ''}">${n}</span><span class="et-row__t"><b>${amt}</b><small>${who}</small></span><span class="ui-chip ui-chip--${k}">${c}</span></div>`).join('')}
+        </div>
+        <div class="et-col">
+          <div class="ed-card et-contract">
+            <div class="ed-h">${I('file-check', 16)}<span><b>Contract · Ana Silva</b><small>Buyer checks before sending</small></span></div>
+            ${id.map(([t, s]) => `<div class="et-chk${s === 'wait' ? ' is-wait' : ''}">${I(s === 'ok' ? 'circle-check' : 'clock', 14)}<span>${t}</span></div>`).join('')}
+            <div class="et-block">${I('lock', 12)}Waits for all checks</div>
+          </div>
+          <div class="ed-card et-cool">${I('calendar-check', 16)}<span><b>Cooling-off ends 16 Dec</b><small>Worked out from your state settings</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Rentals: a routine inspection on the phone without signal, and an arrears ladder that stops at a notice draft for a person
+    etRentals: () => {
+      const I = window.FI.icon;
+      const items = [['Smoke alarms tested', 1], ['Kitchen and laundry', 1], ['Bathroom: grout to repair', 'n'], ['Garden and outside', 0]];
+      const ladder = [['Day 1', 'Reminder by SMS', 'Sent', 'ok'], ['Day 3', 'Second reminder', 'Sent', 'ok'], ['Day 7', 'Call task for Priya', 'Today', 'now']];
+      return `
+      <div class="lx et et-f">
+        <div class="et-phone">
+          <div class="et-phone__bar"><b>Routine inspection</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
+          <small class="et-phone__sub">Unit 3, 8 Kauri Way</small>
+          ${items.map(([t, s]) => `<div class="et-item${s === 'n' ? ' is-note' : ''}">${s === 1 ? I('circle-check', 14) : s === 'n' ? I('triangle-alert', 14) : '<i></i>'}<span>${t}</span></div>`).join('')}
+          <div class="et-photo">${I('camera', 12)}3 photos · syncs later</div>
+        </div>
+        <div class="ed-card et-arrears">
+          <div class="ed-h">${I('key-round', 16)}<span><b>Arrears · Unit 3</b><small>Rent $620 a week</small></span><span class="ui-chip ui-chip--orange">$1,240 due</span></div>
+          ${ladder.map(([d, t, s, k]) => `<div class="et-row"><span class="et-day">${d}</span><span class="et-row__t"><b>${t}</b></span><span class="ui-chip ui-chip--${k === 'ok' ? 'green' : 'blue'}">${s}</span></div>`).join('')}
+          <div class="et-notice"><span><b>Notice draft ready</b><small>Issued only by a person</small></span><span class="rc-btn rc-btn--dark">Review</span></div>
+        </div>
+      </div>`;
+    },
+    // Trust account: opening balance, receipts in order, a reversal instead of an edit, and a reconciliation that must balance before sign-off
+    etTrust: () => {
+      const I = window.FI.icon;
+      const rows = [['', 'Opening balance', '$226,330.00'], ['R-2087', 'Deposit · 9 Myrtle Lane', '+$126,500.00'], ['R-2088', 'Holding deposit · 22 Banksia Court', '+$5,000.00'], ['R-2089', 'Reversal of R-2086', '-$450.00']];
+      const rec = ['Bank', 'Cash book', 'Ledgers'];
+      return `
+      <div class="lx et et-f">
+        <div class="ed-card et-ledger">
+          <div class="ed-h">${I('landmark', 16)}<span><b>Sales trust account</b><small>Receipts in order · cannot go below zero</small></span></div>
+          ${rows.map(([n, t, a]) => `<div class="et-led">${n ? `<span class="et-led__n">${n}</span>` : '<span class="et-led__n is-empty"></span>'}<span class="et-led__t">${t}</span><b>${a}</b></div>`).join('')}
+          <div class="et-led et-led--sum"><span class="et-led__n is-empty"></span><span class="et-led__t">Closing balance</span><b>$357,380.00</b></div>
+        </div>
+        <div class="ed-card et-rec">
+          <div class="ed-h">${I('scale', 16)}<span><b>Reconciliation</b><small>December</small></span></div>
+          ${rec.map(t => `<div class="et-kv"><span>${t}</span><b>$357,380.00</b></div>`).join('')}
+          <div class="et-rec__foot"><span class="ui-chip ui-chip--green">${I('check', 11)}Balanced</span><span class="rc-btn rc-btn--dark">Sign off</span></div>
+          <small class="et-by">${I('id-card', 12)}Only the licensee can sign off</small>
         </div>
       </div>`;
     },
@@ -347,6 +958,155 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    /* ---------- BuildPulse v2 (12/09 refine): still feature graphics, bd- prefix, each centred in the stage (bd-f flex).
+       Replaces the v1 bp- stills (kept above for rollback; bpRow stays for the card). Project, companies, people and amounts are invented examples.
+       No accounting, estimating, drawing, payment or messaging app names. ---------- */
+    // One inbox for forms, texts, calls and emails: replies with site-visit times, a late email held until permitted hours, a missed call handed to a person
+    bdEnquiry: () => {
+      const I = window.FI.icon;
+      const inbox = [['file-text', 'Nina Okafor', 'Granny flat, 60 m²', 'Replied', 'green'], ['message-square', 'Sam Turner', 'Deck and pergola', 'Visit booked', 'green'], ['phone-missed', 'Ruth Kaye', 'Bathroom renovation', 'Call back: Dana', 'blue'], ['mail', 'Lee Wong', 'Sent 8:40 pm', 'Held until 9:00 am', 'orange']];
+      const slots = [['1', 'Tue', '8:30 am'], ['2', 'Wed', '1:00 pm'], ['3', 'Thu', '4:00 pm']];
+      return `
+      <div class="lx bd bd-f">
+        <div class="ed-card bd-inbox">
+          <div class="ed-h">${I('inbox', 16)}<span><b>New enquiries</b><small>Forms, texts, calls and emails</small></span></div>
+          ${inbox.map(([ic, who, t, st, k]) => `<div class="bd-row"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${who}</b><small>${t}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+        </div>
+        <div class="ed-card bd-thread">
+          <div class="ed-h">${I('message-square', 16)}<span><b>Sam Turner</b><small>Text message</small></span></div>
+          <p class="bd-say">Hi, after a quote for a deck and a pergola out the back.</p>
+          <div class="bd-draft">
+            <small>${I('sparkles', 12)}Reply with visit times</small>
+            <p>Thanks Sam. We can measure up at one of these times. Reply 1, 2 or 3.</p>
+            <div class="bd-slots">${slots.map(([n, d, t]) => `<span class="bd-slot${n === '2' ? ' is-on' : ''}"><b>${n}</b><span>${d} ${t}</span></span>`).join('')}</div>
+          </div>
+          <p class="bd-say bd-say--me">2 please</p>
+          <div class="bd-by">${I('calendar-check', 12)}Wed 1:00 pm booked · travel time allowed</div>
+        </div>
+      </div>`;
+    },
+    // Supplier quotes for one package lined up item by item: an unpriced item flagged, lowest complete quote marked, a request drafted for approval
+    bdQuotes: () => {
+      const I = window.FI.icon;
+      const sup = ['Ironbark', 'Saltbush', 'Granite'];
+      const rows = [['Studs, 1,800 m', ['$5,760', '$5,490', '$5,940']], ['LVL beams, 24', ['$3,408', 'gap', '$3,240']], ['Nail plates, 400', ['$440', '$380', '$480']]];
+      const tot = [['$9,608', '', 'green'], ['$5,870', 'Incomplete', 'orange'], ['$9,660', '', '']];
+      return `
+      <div class="lx bd bd-f">
+        <div class="ed-card bd-lev">
+          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Framing package · Lot 4</b><small>Kestrel Rise · lined up item by item</small></span></div>
+          <div class="bd-lev__grid"><span></span>${sup.map(s => `<b>${s}</b>`).join('')}
+            ${rows.map(([t, v]) => `<span>${t}</span>${v.map(x => x === 'gap' ? '<i class="bd-gap">Not priced</i>' : `<i>${x}</i>`).join('')}`).join('')}
+            <span class="bd-lev__tot">Total</span>${tot.map(([a, c, k]) => `<i class="bd-lev__tot${k === 'green' ? ' is-best' : ''}"><b>${a}</b>${c ? `<small class="ui-chip ui-chip--${k}">${c}</small>` : ''}</i>`).join('')}
+          </div>
+          <div class="bd-best">${I('circle-check', 14)}<span>Lowest complete quote: <b>Ironbark, $9,608</b></span></div>
+        </div>
+        <div class="bd-col">
+          <div class="ed-card bd-flag">${I('triangle-alert', 16)}<span><b>1 item not priced</b><small>Saltbush left out the LVL beams</small></span></div>
+          <div class="ed-card bd-req">
+            <small>${I('sparkles', 12)}Drafted · approve first</small>
+            <p>Hi Saltbush team, could you add a price for the 24 LVL beams so we can compare like for like?</p>
+            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span><span class="rc-btn">${I('pencil', 12)}Edit</span></span>
+          </div>
+        </div>
+      </div>`;
+    },
+    // Purchase orders for one project: an order above the buyer's limit waits for the construction manager, deliveries checked against the programme
+    bdOrders: () => {
+      const I = window.FI.icon;
+      const po = [['PO-0218', 'Ironbark Timber', 'Framing package', '$9,608', 'Sent', 'green'], ['PO-0219', 'Ashgrove Windows', 'Windows, 14', '$18,450', 'Received', 'green'], ['PO-0220', 'Corella Roofing', 'Roof sheets', '$27,900', 'Needs approval', 'orange'], ['PO-0221', 'Tallow Concrete', 'Driveway, 18 m³', '$6,240', 'Draft', 'blue']];
+      return `
+      <div class="lx bd bd-f">
+        <div class="ed-card bd-po">
+          <div class="ed-h">${I('package', 16)}<span><b>Purchase orders</b><small>Kestrel Rise · Lot 4</small></span></div>
+          ${po.map(([n, s, d, a, st, k]) => `<div class="bd-row"><span class="bd-num">${n}</span><span class="bd-row__t"><b>${s}</b><small>${d} · ${a}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+        </div>
+        <div class="bd-col">
+          <div class="ed-card bd-appr">
+            <div class="ed-h">${I('user-check', 16)}<span><b>PO-0220 · $27,900</b><small>Above the $25,000 limit for Jo</small></span></div>
+            <div class="bd-to"><span class="ui-avatar ui-avatar--blue">DM</span><span><b>Dana Moss</b><small>Construction manager</small></span></div>
+            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span><span class="rc-btn">Send back</span></span>
+          </div>
+          <div class="ed-card bd-late">${I('truck', 16)}<span><b>Roof sheets due 18 Dec</b><small>2 days after roofing starts on the programme</small></span></div>
+        </div>
+      </div>`;
+    },
+    // A supervisor's voice note on the phone becomes the daily log: weather, labour by company, work done and an issue turned into a task
+    bdDiary: () => {
+      const I = window.FI.icon;
+      const bars = [3, 6, 9, 5, 8, 12, 7, 10, 4, 9, 6, 11, 5, 8, 3, 7, 10, 6, 4, 8];
+      const crew = [['Our crew', 3], ['Bluegum Framing', 6], ['Ashgrove Plumbing', 2], ['Spark & Co Electrical', 2]];
+      return `
+      <div class="lx bd bd-f">
+        <div class="bd-phone">
+          <div class="bd-phone__bar"><b>Voice note</b><small>0:42</small></div>
+          <div class="bd-wave">${bars.map(h => `<i style="--h:${h}"></i>`).join('')}</div>
+          <p class="bd-quote">"Frames up on lot 4, rain held the roof sheeting for two hours, plumber back Thursday."</p>
+          <span class="bd-rec">${I('mic', 14)}</span>
+        </div>
+        <div class="ed-card bd-log">
+          <div class="ed-h">${I('clipboard-check', 16)}<span><b>Daily log · Tue 10 Dec</b><small>Kestrel Rise · Lot 4</small></span><span class="ui-chip ui-chip--orange">Draft</span></div>
+          <div class="bd-kv"><span>${I('cloud-rain', 14)}Weather</span><b>19°C, showers</b></div>
+          ${crew.map(([c, n]) => `<div class="bd-kv"><span>${c}</span><b>${n}</b></div>`).join('')}
+          <div class="bd-kv bd-kv--sum"><span>On site</span><b>13 workers</b></div>
+          <div class="bd-issue"><span class="ui-chip ui-chip--orange">Delay</span><span>Roof sheeting held 2 hours by rain</span><small>Task for Dana</small></div>
+          <div class="bd-foot"><span class="rc-btn">${I('pencil', 12)}Edit</span><span class="rc-btn rc-btn--dark">${I('lock', 12)}Sign off and lock</span></div>
+        </div>
+      </div>`;
+    },
+    // Quality and safety on site: a handover punch list by trade with photos, and a toolbox talk draft with induction checks for the supervisor
+    bdSite: () => {
+      const I = window.FI.icon;
+      const punch = [['Paint touch-up, hallway', 'Painter', 1], ['Door stop, bedroom 2', 'Carpenter', 0], ['Grout crack, ensuite', 'Tiler', 0], ['Downpipe sealant', 'Plumber', 1]];
+      const ind = [['12 workers inducted', 'ok'], ['Roof work permit signed', 'ok'], ['1 induction not on file', 'wait']];
+      return `
+      <div class="lx bd bd-f">
+        <div class="ed-card bd-punch">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Punch list · Lot 3 handover</b><small>2 of 4 closed</small></span></div>
+          <span class="bd-bar"><i></i></span>
+          ${punch.map(([t, w, ok]) => `<div class="bd-row"><span class="bd-tick${ok ? ' is-ok' : ''}">${ok ? I('check', 12) : ''}</span><span class="bd-row__t"><b>${t}</b><small>${w}</small></span>${ok ? `<span class="bd-photo">${I('camera', 12)}Photo</span>` : '<span class="ui-chip ui-chip--blue">Open</span>'}</div>`).join('')}
+        </div>
+        <div class="bd-col">
+          <div class="ed-card bd-talk">
+            <div class="ed-h">${I('hard-hat', 16)}<span><b>Toolbox talk · Monday</b><small>Draft for the supervisor</small></span></div>
+            <p>Working at heights on the lot 4 roof: edge protection, harness checks and rain stops.</p>
+          </div>
+          <div class="ed-card bd-ind">
+            ${ind.map(([t, s]) => `<div class="bd-chk${s === 'wait' ? ' is-wait' : ''}">${I(s === 'ok' ? 'circle-check' : 'circle-alert', 14)}<span>${t}</span></div>`).join('')}
+            <small class="bd-note">Supervisor told before work starts</small>
+          </div>
+        </div>
+      </div>`;
+    },
+    // One agent switched on at three levels with its abilities, the monthly AI spending cap, and the safeguards that never switch off
+    bdAgents: () => {
+      const I = window.FI.icon;
+      const lv = [['building-2', 'Company', 'Sandhill Builders', 1], ['house', 'Project', 'Kestrel Rise', 1], ['user', 'Person', 'Mia, site supervisor', 0]];
+      const ab = [['Weekly client updates', 1], ['Answers to client questions', 1], ['Variation explanations', 0]];
+      const always = ['Sign-in', 'At least one admin', 'Audit log'];
+      return `
+      <div class="lx bd bd-f">
+        <div class="ed-card bd-agent">
+          <div class="ed-h">${I('bot', 16)}<span><b>Client communication agent</b><small>Sends outside only after approval</small></span></div>
+          <small class="bd-lbl">Switched on for</small>
+          ${lv.map(([ic, t, d, on]) => `<div class="bd-row"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${t}</b><small>${d}</small></span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
+          <small class="bd-lbl">Abilities</small>
+          ${ab.map(([t, on]) => `<div class="bd-row bd-row--ab"><span class="bd-row__t"><b>${t}</b></span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
+        </div>
+        <div class="bd-col">
+          <div class="ed-card bd-spend">
+            <small>AI spend · December</small>
+            <b>$212 <span>of $400 cap</span></b>
+            <span class="bd-bar bd-bar--spend"><i></i></span>
+            <small>Agents pause at the cap</small>
+          </div>
+          <div class="ed-card bd-always">
+            <div class="ed-h">${I('lock', 16)}<span><b>Always on</b><small>Cannot be switched off</small></span></div>
+            ${always.map(t => `<div class="bd-chk">${I('circle-check', 14)}<span>${t}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
     // Logistics CRM (v4, 12/09, lg-): CRM and operations for forwarders, carriers and 3PLs. Companies, shipments and numbers are invented examples.
     // Logistics CRM: one shipment record from quote to invoice, with its status timeline and documents
     lgShipment: () => {
@@ -413,6 +1173,242 @@ window.FS = (() => {
         <div class="ed-card lg-ship lg-ship--row">
           <div class="ed-h">${I('container', 16)}<span><b>SHP-24817 · Port Klang to Penang</b><small>2 × 40 ft</small></span><span class="ui-chip ui-chip--blue">At port</span></div>
           <ol class="lg-line">${[['Quoted', 1], ['Booked', 1], ['Picked up', 1], ['At port', 2], ['Delivered', 0]].map(([t, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i></i><b>${t}</b></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    /* ---------- Logistics CRM v2 (12/09 refine): still feature graphics, lo- prefix, each centred in the stage (lo-f flex).
+       Replaces the v1 lg- stills (kept above for rollback; lgRow stays for the card). Companies, places, people, numbers and amounts are invented examples.
+       Container numbers use real ISO 6346 check digits (HBLU 304718 2, HBLU 304719 8). No carrier, tracking, customs, tax, payment or messaging system names. ---------- */
+    // One shipment record: status down the left, containers with their check digit, documents and the one open item
+    loRecord: () => {
+      const I = window.FI.icon;
+      const steps = [['Quoted', 'Mon 2 Dec', 1], ['Booked', 'Mon 2 Dec', 1], ['Picked up', 'Tue 3 Dec', 1], ['At the terminal', 'Wed 4 Dec', 2], ['Delivered', 'Due Fri 6 Dec', 0], ['Invoiced', '', 0]];
+      const docs = [['Quote Q-1184', 'Accepted', 'green'], ['Bill of lading', 'Checked', 'green'], ['Packing list', 'Checked', 'green'], ['Customer invoice', 'After delivery', 'blue']];
+      return `
+      <div class="lx lo lo-f">
+        <div class="ed-card lo-rec">
+          <div class="ed-h">${I('container', 16)}<span><b>SHP-30418 · Lantern Home Goods</b><small>North Port terminal to Kestrel Park warehouse</small></span><span class="ui-chip ui-chip--blue">At the terminal</span></div>
+          <div class="lo-rec__body">
+            <ol class="lo-steps">${steps.map(([t, d, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i>${st === 1 ? I('check', 10) : ''}</i><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span></li>`).join('')}</ol>
+            <div class="lo-rec__side">
+              <small class="lo-lbl">Containers · 2 × 40 ft</small>
+              ${['HBLU 304718 2', 'HBLU 304719 8'].map(c => `<div class="lo-box"><span class="lo-num">${c}</span><span class="lo-ok">${I('circle-check', 12)}Check digit</span></div>`).join('')}
+              <small class="lo-lbl">Documents</small>
+              ${docs.map(([t, s, k]) => `<div class="lo-doc">${I('file-text', 12)}<span>${t}</span><span class="ui-chip ui-chip--${k}">${s}</span></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    },
+    // A bill of lading read into a draft booking: each field numbered back to its line, one container number fails its check digit
+    loIntake: () => {
+      const I = window.FI.icon;
+      const lines = [['1', 'Shipper', 'Lantern Home Goods'], ['2', 'Port of loading', 'North Port'], ['3', 'Containers', 'HBLU 304718 2 · HBLU 304719 3'], ['4', 'Goods', '86 cartons, furniture']];
+      const fields = [['1', 'Customer', 'Lantern Home Goods', 0], ['2', 'From', 'North Port terminal', 0], ['3', 'Container 1', 'HBLU 304718 2', 0], ['3', 'Container 2', 'HBLU 304719 3', 1], ['4', 'Cargo', '86 cartons · 14,200 kg', 0]];
+      return `
+      <div class="lx lo lo-f">
+        <div class="lo-paper">
+          <div class="lo-paper__h"><b>Bill of lading</b><small>BL 88-20417 · from an email</small></div>
+          ${lines.map(([n, l, v]) => `<div class="lo-paper__l"><span class="lo-pin">${n}</span><span><small>${l}</small><b>${v}</b></span></div>`).join('')}
+          <span class="lo-paper__rule"></span><span class="lo-paper__rule lo-paper__rule--s"></span>
+        </div>
+        <span class="lo-arrow">${I('sparkles', 14)}</span>
+        <div class="ed-card lo-draft">
+          <div class="ed-h">${I('file-check', 16)}<span><b>Draft booking</b><small>Read from the bill of lading · check before saving</small></span></div>
+          ${fields.map(([n, l, v, bad]) => `<div class="lo-fld${bad ? ' is-bad' : ''}"><span class="lo-pin">${n}</span><small>${l}</small><b>${v}</b>${bad ? I('triangle-alert', 14) : ''}</div>`).join('')}
+          <div class="lo-warn">${I('circle-alert', 14)}<span><b>Container 2 fails its check digit</b><small>A digit of 8 is expected. Ask the shipper before saving.</small></span></div>
+          <span class="lo-btns"><span class="rc-btn rc-btn--dark">${I('pencil', 12)}Fix and save</span><span class="rc-btn">Ask the shipper</span></span>
+        </div>
+      </div>`;
+    },
+    // How far AI goes for each task (draft, approval queue, act within limits) and the approval queue for what is outside the limits
+    loLimits: () => {
+      const I = window.FI.icon;
+      const tasks = [['Replies to customers', 1], ['Bookings from email', 2], ['Payment reminders', 3]];
+      const lv = ['Draft', 'Approve', 'Act'];
+      const q = [['tag', '8% discount on Q-1184', 'Sales desk limit: 5%', 'AR', 'blue', 'Aisha R.'], ['shield', 'Liability cover US$60,000', 'Desk limit: US$25,000', 'DT', 'mint', 'Daniel T.'], ['file-check', 'Customs: ready to lodge', 'Always a licensed agent', 'MS', 'amber', 'Mei S.']];
+      return `
+      <div class="lx lo lo-f">
+        <div class="ed-card lo-lv">
+          <div class="ed-h">${I('sliders-horizontal', 16)}<span><b>How far AI goes</b><small>Set for each task</small></span></div>
+          ${tasks.map(([t, n]) => `<div class="lo-lv__r"><span>${t}</span><span class="lo-seg">${lv.map((x, k) => `<i class="${k + 1 === n ? 'is-on' : ''}">${x}</i>`).join('')}</span></div>`).join('')}
+          <small class="lo-lv__foot">Act stays inside your limits</small>
+        </div>
+        <div class="ed-card lo-q">
+          <div class="ed-h">${I('user-check', 16)}<span><b>Waiting for a person</b><small>Outside the limits · 3 items</small></span></div>
+          ${q.map(([ic, t, d, ini, av, who]) => `<div class="lo-q__r"><span class="lo-ico">${I(ic, 14)}</span><span class="lo-t"><b>${t}</b><small>${d}</small></span><span class="lo-who"><span class="ui-avatar ui-avatar--${av}">${ini}</span><small>${who}</small></span></div>`).join('')}
+          <div class="lo-audit">${I('history', 12)}Each decision is kept in the audit log</div>
+        </div>
+      </div>`;
+    },
+    // Dispatch and the driver app: today's route, a stop completed with no signal, and the sync that sends proof of delivery to billing
+    loField: () => {
+      const I = window.FI.icon;
+      const stops = [['Kestrel Park warehouse', 'Delivered 9:20 am', 1], ['Palmgrove Foods', 'Delivered 10:45 am', 1], ['Ridgeway Parts', 'Delivered 12:10 pm', 1], ['Lantern Home Goods', 'Now · no signal', 2], ['Osprey Hardware', '2:30 pm', 0]];
+      return `
+      <div class="lx lo lo-f">
+        <div class="ed-card lo-route">
+          <div class="ed-h">${I('route', 16)}<span><b>Truck 12 · Ravi K.</b><small>Today · 5 stops</small></span></div>
+          <ol class="lo-stops">${stops.map(([t, d, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i></i><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
+        </div>
+        <div class="lo-phone">
+          <div class="lo-phone__bar"><b>Stop 4 of 5</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
+          <small class="lo-phone__sub">${I('map-pin', 12)}Dock 2</small>
+          <div class="lo-pod">${['Photo of the goods', '86 cartons counted', 'Receiver signed'].map(t => `<span>${I('circle-check', 14)}${t}</span>`).join('')}</div>
+          <span class="lo-phone__btn">Complete delivery</span>
+        </div>
+        <div class="lo-col lo-col--3">
+          <div class="ed-card lo-sync">${I('refresh-cw', 14)}<span><b>Synced 1:42 pm</b><small>Signal is back</small></span></div>
+          <div class="ed-card lo-sync lo-sync--bill">${I('receipt', 14)}<span><b>Sent to billing</b><small>INV-2291 drafted</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Billing and claims: the invoice drafted from the delivery (lines add up), reminders on schedule, and a damage claim with photos checked
+    loBilling: () => {
+      const I = window.FI.icon;
+      const lines = [['Sea freight, 2 × 40 ft', '2 × 1,450', '2,900'], ['Terminal handling', '2 × 180', '360'], ['Delivery to Kestrel Park', '1', '420'], ['Documents', '1', '65']];
+      return `
+      <div class="lx lo lo-f">
+        <div class="ed-card lo-inv">
+          <div class="ed-h">${I('receipt', 16)}<span><b>Invoice INV-2291</b><small>Lantern Home Goods</small></span><span class="ui-chip ui-chip--blue">Due 5 Jan</span></div>
+          <div class="lo-inv__grid">${lines.map(([t, q, a]) => `<span>${t}</span><small>${q}</small><b>${a}</b>`).join('')}
+            <span class="lo-inv__tot">Total, US$</span><small class="lo-inv__tot"></small><b class="lo-inv__tot">3,745</b>
+          </div>
+          <div class="lo-rem">${[['Reminder 1', '7 days after due', 1], ['Reminder 2', '14 days after due', 0]].map(([t, d, on]) => `<span class="${on ? 'is-on' : ''}">${I('bell-ring', 12)}<b>${t}</b><small>${d}</small></span>`).join('')}</div>
+        </div>
+        <div class="lo-col lo-col--claim">
+          <div class="ed-card lo-claim">
+            <div class="ed-h">${I('package', 16)}<span><b>CLM-0087</b><small>Palmgrove Foods · open</small></span></div>
+            <div class="lo-shots">${[1, 1, 0].map(d => `<span class="${d ? 'is-dmg' : ''}">${I('image', 16)}</span>`).join('')}</div>
+            <p class="lo-ai">${I('sparkles', 12)}Damage visible in 2 of 3 photos</p>
+            <div class="lo-to"><span class="ui-avatar ui-avatar--mint">DT</span><span><b>Daniel T.</b><small>Decides on the claim</small></span></div>
+          </div>
+        </div>
+      </div>`;
+    },
+    // Each company kept separate: a forwarder with two 3PL clients, each with its own switches and AI budget
+    loCompanies: () => {
+      const I = window.FI.icon;
+      const co = [['building-2', 'Harbourline Freight', 'Your company', 62, ''], ['warehouse', 'Palmgrove Foods', '3PL client · own portal', 38, 'is-sub'], ['warehouse', 'Ridgeway Parts', '3PL client · own portal', 84, 'is-sub is-warn']];
+      const sw = [['Warehouse', 1], ['Client portal', 1], ['Customs preparation', 0], ['Booking agent', 1]];
+      return `
+      <div class="lx lo lo-f">
+        <div class="ed-card lo-co">
+          <div class="ed-h">${I('layers', 16)}<span><b>Companies</b><small>Data, settings and AI budget kept separate</small></span></div>
+          ${co.map(([ic, t, d, pct, cls]) => `<div class="lo-co__r ${cls}"><span class="lo-ico">${I(ic, 14)}</span><span class="lo-t"><b>${t}</b><small>${d}</small></span><span class="lo-co__bar"><small>AI budget ${pct}%</small><span class="ui-bar"><i style="--w:${pct}%"></i></span></span></div>`).join('')}
+          <div class="lo-alert">${I('bell-ring', 12)}Ridgeway Parts passed 80% of its AI budget</div>
+        </div>
+        <div class="lo-col">
+          <div class="ed-card lo-sw">
+            <div class="ed-h">${I('toggle-right', 16)}<span><b>Ridgeway Parts</b><small>Switched on for this client</small></span></div>
+            ${sw.map(([t, on]) => `<div class="lo-sw__r"><span>${t}</span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
+          </div>
+          <div class="ed-card lo-note">${I('lock', 14)}<span>Your data never trains shared models</span></div>
+        </div>
+      </div>`;
+    },
+    // AI minis: small jobs the built-in AI takes off the desk
+    loMiniRates: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lo lo-m">
+        <span class="lo-m__card"><small>${I('file-text', 12)}Rate sheet · read</small>${[['North Port to Kestrel Park', '420'], ['North Port to Osprey Bay', '510']].map(([t, v]) => `<span class="lo-m__r"><span>${t}</span><b>US$${v}</b></span>`).join('')}<i>Check and add to rates</i></span>
+      </div>`;
+    },
+    loMiniAsk: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lo lo-m">
+        <span class="lo-m__ask">${I('sparkles', 12)}Which shipments are late this week?</span>
+        <span class="lo-m__card"><b>3 shipments</b><small>From the late deliveries report</small><i>Open the list</i></span>
+      </div>`;
+    },
+    loMiniLicence: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lo lo-m">
+        <span class="lo-m__card lo-m__id"><span class="lo-m__face">${I('id-card', 20)}</span><span><b>Ravi K.</b><small>Licence: heavy vehicle</small><small>Expires 14 Mar</small></span></span>
+        <span class="lo-m__ask lo-m__ask--warn">${I('bell-ring', 12)}Reminder set for 14 Feb</span>
+      </div>`;
+    },
+    loMiniSummary: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lo lo-m">
+        <span class="lo-m__card"><small>${I('sparkles', 12)}Before the call · Lantern Home Goods</small>${[['Open shipments', '2'], ['Unpaid invoices', 'US$3,745'], ['Last email', 'Asked about January rates']].map(([t, v]) => `<span class="lo-m__r"><span>${t}</span><b>${v}</b></span>`).join('')}</span>
+      </div>`;
+    },
+    // MarketPulse (v4, 12/09, mp-): marketing and sales CRM for small teams in Australia and Malaysia. Names, prices and messages are invented examples.
+    // MarketPulse: one inbox for every channel; a reply drafted in the customer's language waits for approval
+    mpInbox: () => {
+      const I = window.FI.icon;
+      const ch = [['inbox', 'All messages', 12, 1], ['mail', 'Email', 4], ['message-circle', 'WhatsApp', 5], ['message-square', 'SMS', 1], ['instagram', 'Instagram', 2]];
+      return `
+      <div class="lx mp">
+        <div class="ed-card mp-ch">${ch.map(([ic, t, n, on]) => `<span class="${on ? 'is-on' : ''}">${I(ic, 14)}<b>${t}</b><small>${n}</small></span>`).join('')}</div>
+        <div class="ed-card mp-conv">
+          <div class="ed-h">${I('message-circle', 16)}<span><b>Nur Aisyah · Harbour Interiors</b><small>WhatsApp · Lead score 82</small></span><span class="ui-chip ui-chip--blue">Hot</span></div>
+          <p class="mp-msg">Boleh saya dapatkan sebut harga untuk 20 kerusi pejabat?</p>
+          <div class="mp-draft"><small>${I('sparkles', 12)}Draft reply in Malay<span class="ui-chip ui-chip--orange">Waiting for approval</span></small><p>Terima kasih, Aisyah. Kami akan hantar sebut harga untuk 20 kerusi hari ini.</p>
+            <span class="mp-acts"><span class="rc-btn rc-btn--dark">Approve and send</span><span class="rc-btn">Edit</span></span></div>
+        </div>
+      </div>`;
+    },
+    // MarketPulse: pipeline columns with deals, and the quarter's forecast under them
+    mpPipeline: () => {
+      const I = window.FI.icon;
+      const cols = [['New', [['Harbour Interiors', 'A$12.4k'], ['Coastline Dental', 'A$4.8k']]], ['Qualified', [['Kedai Rimba', 'RM18k']]], ['Proposal', [['Bayview Gym', 'A$9.2k'], ['Lotus Florist', 'RM6k']]], ['Won', [['Northshore Cafe', 'A$3.6k']]]];
+      return `
+      <div class="lx mp">
+        <div class="ed-card mp-pipe">
+          <div class="ed-h">${I('layers', 16)}<span><b>Sales pipeline</b><small>This quarter</small></span></div>
+          <div class="mp-cols">${cols.map(([t, ds], i) => `<div class="mp-col${i === 3 ? ' is-won' : ''}"><small>${t} · ${ds.length}</small>${ds.map(([n, v]) => `<span><b>${n}</b><small>${v}</small></span>`).join('')}</div>`).join('')}</div>
+        </div>
+        <div class="ed-card mp-fc">
+          <div class="mp-fc__h">${I('trending-up', 14)}<b>Forecast for the quarter</b></div>
+          <div class="mp-fc__bar"><i style="--w:38%"></i><i style="--w:27%"></i></div>
+          <div class="mp-fc__key"><span><i></i>Won</span><span><i></i>Likely</span><span><i></i>Gap to target</span></div>
+        </div>
+      </div>`;
+    },
+    // MarketPulse: each agent has its own limit; negotiation is locked to approval; the AI allowance has alerts
+    mpAgents: () => {
+      const I = window.FI.icon;
+      const rows = [['target', 'Lead scoring and routing', 'Acts within limits', 3, 0], ['mail', 'Email replies', 'Approval queue', 2, 0], ['calendar', 'Meeting scheduler', 'Acts, then tells you', 3, 0], ['tag', 'Negotiation', 'Always needs approval', 1, 1]];
+      return `
+      <div class="lx mp">
+        <div class="ed-card mp-ag">
+          <div class="ed-h">${I('bot', 16)}<span><b>Agents</b><small>Set how far each one can go</small></span></div>
+          ${rows.map(([ic, t, d, lv, lock]) => `<div class="mp-ag__row${lock ? ' is-lock' : ''}"><span class="mp-ag__ico">${I(ic, 14)}</span><span class="mp-ag__txt"><b>${t}</b><small>${d}</small></span><span class="mp-lv">${[1, 2, 3].map(k => `<i class="${k <= lv ? 'on' : ''}"></i>`).join('')}</span>${lock ? I('lock', 14) : ''}</div>`).join('')}
+        </div>
+        <div class="ed-card mp-budget"><span><b>AI allowance</b><small>A$67 of A$140 this month</small></span><span class="ui-bar"><i style="--w:48%"></i></span><small class="mp-budget__n">${I('bell-ring', 12)}Alert at 80%, stops at 100%</small></div>
+      </div>`;
+    },
+    // MarketPulse: a quote from the price book with GST added, and the same reply in English, Malay or Chinese
+    mpQuote: () => {
+      const I = window.FI.icon;
+      const lines = [['Office chair, mesh', '20 × A$289', 'A$5,780'], ['Delivery and assembly', '1', 'A$420']];
+      return `
+      <div class="lx mp">
+        <div class="ed-card mp-q">
+          <div class="ed-h">${I('receipt', 16)}<span><b>Quote Q-1042 · Harbour Interiors</b><small>Prepared from your price book</small></span><span class="ui-chip ui-chip--blue">Draft</span></div>
+          <div class="mp-q__lines">${lines.map(([t, q, v]) => `<span><b>${t}</b><small>${q}</small><em>${v}</em></span>`).join('')}</div>
+          <div class="mp-q__tot"><span><small>Subtotal</small><em>A$6,200</em></span><span><small>GST 10%</small><em>A$620</em></span><span class="is-total"><b>Total</b><em>A$6,820</em></span></div>
+        </div>
+        <div class="ed-card mp-lang">
+          <div class="mp-lang__tabs"><span class="is-on">English</span><span>Malay</span><span>中文</span></div>
+          <p>Thanks Aisyah, your quote for 20 chairs is attached.</p>
+        </div>
+      </div>`;
+    },
+    // MarketPulse industry card: a lead from any channel, scored and routed to a person
+    mpRow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx mp">
+        <div class="ed-card mp-lead">
+          <div class="ed-h">${I('target', 16)}<span><b>New lead · Harbour Interiors</b><small>From an Instagram message</small></span><span class="ui-chip ui-chip--blue">Score 82</span></div>
+          <div class="mp-route">${[['message-circle', 'Captured'], ['target', 'Scored'], ['user', 'Routed to Daniel']].map(([ic, t], i) => `<span class="${i === 2 ? 'is-now' : ''}">${I(ic, 14)}${t}</span>`).join('')}</div>
         </div>
       </div>`;
     },
@@ -486,6 +1482,129 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    /* ---------- Defence CRM v2 (12/09 refine): still feature graphics, dn- prefix, each centred in the stage (dn-f flex).
+       Replaces the v1 df- stills (kept above for rollback; dfRow stays for the card). Companies, programmes, people, items and amounts are invented examples.
+       Business side only (opportunities, tenders, contracts, parties, assets, people): no real agencies, primes, bases or weapons, no list or system names shown as connected. ---------- */
+    // Capture: one opportunity with the win likelihood explained and the bid decision prepared for the capture manager
+    dnCapture: () => {
+      const I = window.FI.icon;
+      const why = [['up', 'You hold the spares contract on this fleet'], ['up', 'Local partner named in the plan'], ['down', 'Delivery date is 4 months tighter than usual']];
+      const parties = [['Meridian Office', 'Buyer'], ['Halden Composites', 'Partner'], ['Tarn Electronics', 'Supplier']];
+      return `
+      <div class="lx dn dn-f">
+        <div class="ed-card dn-opp">
+          <div class="ed-h">${I('target', 16)}<span><b>Simulator support</b><small>Programme Larkspur · Meridian Procurement Office</small></span><span class="ui-chip ui-chip--blue">Qualify</span></div>
+          <div class="dn-win"><span class="dn-win__n"><b>64%</b><small>Win likelihood</small></span><span class="dn-win__bar"><span class="ui-bar"><i style="--w:64%"></i></span><small>From your history with this buyer</small></span></div>
+          ${why.map(([d, t]) => `<div class="dn-why is-${d}"><i>${I(d === 'up' ? 'trending-up' : 'triangle-alert', 12)}</i><span>${t}</span></div>`).join('')}
+          <div class="dn-dec"><span class="ui-avatar ui-avatar--blue">AR</span><span class="dn-t"><b>Bid decision prepared</b><small>For Aisha R., capture manager</small></span><span class="rc-btn rc-btn--dark">Bid</span><span class="rc-btn">No bid</span></div>
+        </div>
+        <div class="ed-card dn-pty">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Parties</b><small>Screened when saved</small></span></div>
+          ${parties.map(([t, r]) => `<div class="dn-row"><span class="dn-t"><b>${t}</b><small>${r}</small></span><span class="dn-ok">${I('circle-check', 12)}Clear</span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Tender: the solicitation's requirements read into a draft matrix, each line numbered back to its section, with owners and one gap
+    dnTender: () => {
+      const I = window.FI.icon;
+      const lines = [['1', 'L.2', 'shall provide a spares support plan for 10 years'], ['2', 'L.4', 'shall name a local industry partner'], ['3', 'M.1', 'shall hold prices firm for 180 days'], ['4', 'C.3', 'shall describe how controlled data is protected']];
+      const rows = [['1', 'Spares support plan', 'LW', 'mint', 'Lim W.'], ['2', 'Local industry partner', 'AR', 'blue', 'Aisha R.'], ['3', 'Prices firm 180 days', 'DT', 'amber', 'Daniel T.'], ['4', 'Controlled data plan', '', '', '']];
+      return `
+      <div class="lx dn dn-f">
+        <div class="dn-paper">
+          <div class="dn-paper__h"><b>Solicitation</b><small>Programme Larkspur · 46 pages</small></div>
+          ${lines.map(([n, s, t]) => `<div class="dn-paper__l"><span class="dn-pin">${n}</span><span><small>Section ${s}</small>The contractor ${t}.</span></div>`).join('')}
+          <span class="dn-paper__rule"></span><span class="dn-paper__rule dn-paper__rule--s"></span>
+        </div>
+        <span class="dn-arrow">${I('sparkles', 14)}</span>
+        <div class="ed-card dn-mx">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Requirements matrix</b><small>Draft · the bid manager checks before it is saved</small></span></div>
+          ${rows.map(([n, t, ini, av, who]) => `<div class="dn-mx__r${ini ? '' : ' is-gap'}"><span class="dn-pin">${n}</span><span class="dn-t"><b>${t}</b></span>${ini ? `<span class="dn-who"><span class="ui-avatar ui-avatar--${av}">${ini}</span><small>${who}</small></span>` : `<span class="ui-chip ui-chip--orange">Needs an owner</span>`}</div>`).join('')}
+          <div class="dn-foot">${I('circle-check', 12)}4 of 4 requirements mapped · 3 owners</div>
+        </div>
+      </div>`;
+    },
+    // Contracts: clauses extracted with risk flags and due dates, terms kept encrypted, and an offset obligation that adds up
+    dnContract: () => {
+      const I = window.FI.icon;
+      const cl = [['8.1', 'Payment within 30 days of invoice', 'Standard', 'green', ''], ['12.3', 'Liquidated damages with no cap', 'Risk', 'red', 'For the contracts officer'], ['14.2', 'Quarterly progress report', 'Due 31 Jan', 'blue', 'Reminder 14 days before'], ['15.1', 'Offset obligation of US$3.0M', 'Obligation', 'orange', 'Tracked below']];
+      const off = [['Local supplier orders', '1.2'], ['Technician training', '0.6']];
+      return `
+      <div class="lx dn dn-f">
+        <div class="ed-card dn-con">
+          <div class="ed-h">${I('scroll-text', 16)}<span><b>Contract C-4471</b><small>Spares framework · read from the signed copy</small></span><span class="ui-chip">${I('file-lock', 11)}Terms encrypted</span></div>
+          ${cl.map(([n, t, s, k, d]) => `<div class="dn-cl"><span class="dn-ref">${n}</span><span class="dn-t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><span class="ui-chip ui-chip--${k}">${s}</span></div>`).join('')}
+        </div>
+        <div class="ed-card dn-off">
+          <div class="ed-h">${I('handshake', 16)}<span><b>Offset obligation</b><small>Clause 15.1 · US$ millions</small></span></div>
+          ${off.map(([t, v]) => `<div class="dn-off__r"><span>${t}</span><b>${v}</b></div>`).join('')}
+          <div class="dn-off__r is-sum"><span>Credited so far</span><b>1.8</b></div>
+          <div class="dn-off__r is-left"><span>Still to deliver</span><b>1.2</b></div>
+          <span class="ui-bar"><i style="--w:60%"></i></span>
+          <small class="dn-off__n">1.8 of 3.0 credited · due 30 Jun</small>
+        </div>
+      </div>`;
+    },
+    // Export control: a possible match held on save, ranked classification suggestions for a person to confirm, and a licence due for renewal
+    dnExport: () => {
+      const I = window.FI.icon;
+      const sug = [['1', 'Dual-use · navigation', '71%', 1], ['2', 'Not listed · commercial', '22%', 0], ['3', 'Controlled · electronics', '7%', 0]];
+      return `
+      <div class="lx dn dn-f">
+        <div class="ed-card dn-scr">
+          <div class="ed-h">${I('search', 16)}<span><b>New account saved</b><small>Screened against your restricted-party lists</small></span><span class="ui-chip ui-chip--orange">Possible match</span></div>
+          <div class="dn-hit"><span><small>Saved as</small><b>Orion Marine Systems Ltd</b></span><span><small>Close to a list entry</small><b>Orion Maritime Systems</b></span></div>
+          <div class="dn-hold">${I('lock', 14)}<span class="dn-t"><b>Quotes and shipments held</b><small>Until a person reviews it</small></span><span class="rc-btn rc-btn--dark">Review</span></div>
+          <div class="dn-lic">${I('file-check', 14)}<span class="dn-t"><b>Licence EL-2231</b><small>Expires in 58 days</small></span><span class="ui-chip ui-chip--blue">Tracked</span></div>
+        </div>
+        <div class="ed-card dn-cls">
+          <div class="ed-h">${I('sparkles', 16)}<span><b>Ruggedised display unit</b><small>Classification suggestions</small></span></div>
+          ${sug.map(([n, t, p, on]) => `<div class="dn-sug${on ? ' is-top' : ''}"><span class="dn-pin">${n}</span><span class="dn-t">${t}</span><b>${p}</b></div>`).join('')}
+          <div class="dn-to"><span class="ui-avatar ui-avatar--mint">MS</span><span class="dn-t"><b>Mei S. confirms</b><small>Never applied on its own</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Sustainment: readiness across four assets (2 + 1 + 1 = 4), a reliability forecast, and a job closed in the offline technician app
+    dnField: () => {
+      const I = window.FI.icon;
+      const assets = [['Utility truck V-14', 'Ready', 'green'], ['Workshop crane C-1', 'Ready', 'green'], ['Radar unit R-14', 'Partly ready', 'orange'], ['Generator set G-2', 'Not ready', 'red']];
+      return `
+      <div class="lx dn dn-f">
+        <div class="ed-card dn-ready">
+          <div class="ed-h">${I('gauge', 16)}<span><b>Asset readiness</b><small>Depot North · from maintenance records</small></span></div>
+          <div class="dn-ready__sum"><span class="is-g"><b>2</b><small>Ready</small></span><span class="is-o"><b>1</b><small>Partly</small></span><span class="is-r"><b>1</b><small>Not ready</small></span></div>
+          ${assets.map(([t, s, k]) => `<div class="dn-row"><span class="dn-t"><b>${t}</b></span><span class="ui-chip ui-chip--${k}">${s}</span></div>`).join('')}
+          <div class="dn-fc">${I('activity', 12)}<span>Forecast: R-14 likely to need work within 120 running hours</span></div>
+        </div>
+        <div class="dn-phone">
+          <div class="dn-phone__bar"><b>Job 3 of 5</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
+          <small class="dn-phone__sub">Generator set G-2 · replace fuel filter</small>
+          <div class="dn-steps">${['Isolate and tag', 'Filter replaced', 'Test run 20 min'].map(t => `<span>${I('circle-check', 14)}${t}</span>`).join('')}</div>
+          <span class="dn-phone__btn">Sign and close job</span>
+          <small class="dn-phone__sync">${I('refresh-cw', 11)}Syncs when back online</small>
+        </div>
+      </div>`;
+    },
+    // Need-to-know: the same opportunity list for two people, filtered by clearance and programme before it reaches the screen or the AI
+    dnClear: () => {
+      const I = window.FI.icon;
+      const all = [['Simulator support', 'Larkspur', 1], ['Spares framework', 'Larkspur', 1], ['Training centre fit-out', 'Corrib', 0], ['Workshop tooling', 'Corrib', 0]];
+      const view = (ini, av, who, sub, rows, hidden) => `
+        <div class="ed-card dn-view">
+          <div class="dn-band">${I('shield', 11)}Commercial in confidence</div>
+          <div class="dn-user"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="dn-t"><b>${who}</b><small>${sub}</small></span></div>
+          ${rows.map(([t, p]) => `<div class="dn-row"><span class="dn-t"><b>${t}</b><small>Programme ${p}</small></span><span class="ui-chip">Open</span></div>`).join('')}
+          ${hidden ? `<div class="dn-hid">${I('eye-off', 12)}${hidden} records not shown</div>` : ''}
+        </div>`;
+      return `
+      <div class="lx dn dn-f dn-f--clear">
+        <div class="dn-pair">
+          ${view('AR', 'blue', 'Aisha R.', 'Larkspur and Corrib', all, 0)}
+          ${view('DT', 'amber', 'Daniel T.', 'Corrib only', all.filter(r => !r[2]), 2)}
+        </div>
+        <div class="dn-log">${I('history', 12)}Filtered before any search · every prompt, source and approval logged</div>
+      </div>`;
+    },
     // Kinetic Recreation Cloud (v4, 12/09, kn-): CRM for courts, trails, parks and activity operators. Venues, names and numbers are invented examples.
     // Kinetic: courts at a glance, with the next arrivals and a waiver that needs renewing before check-in
     knCourts: () => {
@@ -548,6 +1667,160 @@ window.FS = (() => {
       <div class="lx kn">
         <div class="ed-card kn-courts kn-courts--row">
           <div class="kn-grid kn-grid--row">${courts.map(([c, st]) => `<span class="kn-court is-${st}"><b>${c}</b><i>${st === 'busy' ? 'In play' : st === 'free' ? 'Free' : 'Held'}</i></span>`).join('')}</div>
+        </div>
+      </div>`;
+    },
+    /* ---------- Kinetic v2 (12/09 refine): still feature graphics, kr- prefix, each centred in the stage (kr-f flex).
+       Replaces the v1 kn- stills (kept above for rollback; knRow stays for the card). Recreation only: courts, trails, parks, tours and rentals.
+       Venues, people and amounts are invented examples. No booking, payment or messaging platform shown as connected. ---------- */
+    // Courts: an evening on five courts (leagues, ladders, coaching, open play), and an open play game filled by level
+    krCourts: () => {
+      const I = window.FI.icon;
+      // [court, [[startHalfHour 0 = 4 pm, length in half hours, label, kind]]]
+      const rows = [
+        ['Padel 1', [[0, 3, 'Open play', 'g'], [4, 4, 'League', 'b']]],
+        ['Padel 2', [[1, 3, 'Coaching', 'a'], [5, 3, 'Ladder', 'b']]],
+        ['Tennis 1', [[0, 2, 'Member', 'n'], [3, 4, 'Junior league', 'b']]],
+        ['Tennis 2', [[1, 2, 'Member', 'n'], [5, 3, 'Member', 'n']]],
+        ['Pickleball', [[0, 2, 'Drop-in', 'g'], [4, 4, 'Open play', 'g']]]
+      ];
+      const hrs = ['4 pm', '5 pm', '6 pm', '7 pm'];
+      const players = [['ML', 'blue', 'Mei L.', '3.2'], ['RR', 'amber', 'Ravi R.', '3.4'], ['TH', 'mint', 'Tom H.', '3.0']];
+      return `
+      <div class="lx kr kr-f">
+        <div class="ed-card kr-cal">
+          <div class="ed-h">${I('calendar-check', 16)}<span><b>Courts</b><small>Riverside Park · Saturday</small></span><span class="ui-chip">5 courts</span></div>
+          <div class="kr-cal__g">
+            <span class="kr-cal__hd"></span>${hrs.map((h, i) => `<span class="kr-cal__hr" style="grid-column:${i * 2 + 2} / span 2">${h}</span>`).join('')}
+            ${rows.map(([c, its], r) => `<span class="kr-cal__c" style="grid-row:${r + 2}">${c}</span>${its.map(([s, l, t, k]) => `<span class="kr-cal__b is-${k}" style="grid-row:${r + 2};grid-column:${s + 2} / span ${l}">${t}</span>`).join('')}`).join('')}
+          </div>
+        </div>
+        <div class="ed-card kr-open">
+          <div class="ed-h">${I('users', 16)}<span><b>Open play · Pickleball</b><small>6 pm · level 3.0 to 3.5</small></span></div>
+          ${players.map(([ini, av, n, lv]) => `<div class="kr-row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="kr-t"><b>${n}</b></span><span class="kr-lv">${lv}</span></div>`).join('')}
+          <div class="kr-row kr-row--gap"><span class="kr-slot">${I('user-plus', 12)}</span><span class="kr-t"><b>1 place left</b><small>4 invites sent</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Trails and parks: a drawn trail map with zone pins, and zone capacity for today (92 + 53 + 37 = 182 on the trails)
+    krTrails: () => {
+      const I = window.FI.icon;
+      const zones = [['Zone A · Lakeside', 'Easy · 3 km', 92, 200, ''], ['Zone B · Ridge', 'Moderate · 7 km', 53, 60, 'near'], ['Zone C · Summit', 'Hard · 12 km', 37, 60, '']];
+      return `
+      <div class="lx kr kr-f">
+        <div class="ed-card kr-map">
+          <div class="ed-h">${I('trees', 16)}<span><b>Alder Ridge Trails</b><small>Sunrise 6:52 am · sunset 7:14 pm</small></span></div>
+          <div class="kr-map__a">
+            <svg viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+              <path class="kr-map__land" d="M8 30 C 70 6, 150 24, 210 10 S 300 18, 312 40 L 312 120 C 250 104, 190 128, 120 114 S 30 122, 8 132 Z" />
+              <path class="kr-map__lake" d="M0 150 C 60 128, 120 146, 180 136 S 280 128, 320 142 L 320 170 L 0 170 Z" />
+              <path class="kr-map__trail" d="M40 104 C 80 60, 120 52, 160 74 S 230 96, 272 48" />
+              <path class="kr-map__spur" d="M180 82 C 190 96, 200 106, 214 112" />
+            </svg>
+            <span class="kr-pin kr-pin--v" style="left:17%;top:74%">${I('map-pin', 12)}Visitor centre</span>
+            <span class="kr-pin" style="left:37%;top:35%"><i>A</i></span>
+            <span class="kr-pin" style="left:56%;top:48%"><i>B</i></span>
+            <span class="kr-pin" style="left:85%;top:28%"><i>C</i></span>
+            <span class="kr-pin kr-pin--camp" style="left:70%;top:68%">${I('tent', 12)}Campsite · 18 of 24</span>
+          </div>
+        </div>
+        <div class="ed-card kr-zones">
+          <div class="ed-h">${I('signpost', 16)}<span><b>Zones today</b><small>182 on the trails now</small></span></div>
+          ${zones.map(([t, s, n, cap, st]) => `<div class="kr-zone${st ? ' is-' + st : ''}"><span class="kr-zone__t"><b>${t}</b><small>${s}</small></span><span class="kr-zone__n">${n} / ${cap}</span><span class="ui-bar"><i style="--w:${Math.round(n / cap * 100)}%"></i></span></div>`).join('')}
+          <div class="kr-note">${I('ticket', 12)}<span>Day permits stop at each zone's limit</span></div>
+        </div>
+      </div>`;
+    },
+    // Tours and rentals: a guided tour with its guide's qualification and a school group, and the rental fleet at the jetty
+    krTours: () => {
+      const I = window.FI.icon;
+      const fleet = [['Single kayaks', 9, 12], ['Double kayaks', 4, 6], ['Paddleboards', 6, 10], ['Bikes', 11, 14]];
+      return `
+      <div class="lx kr kr-f">
+        <div class="ed-card kr-tour">
+          <div class="ed-h">${I('waves', 16)}<span><b>Sunset kayak tour</b><small>Saturday 5:30 pm · 2 hours</small></span><span class="ui-chip ui-chip--blue">8 of 10 places</span></div>
+          <div class="kr-places">${Array.from({ length: 10 }, (_, i) => `<i class="${i < 8 ? 'is-on' : ''}"></i>`).join('')}</div>
+          <div class="kr-row"><span class="ui-avatar ui-avatar--mint">NK</span><span class="kr-t"><b>Nora K. · guide</b><small>Paddle guide qualification valid to March</small></span><span class="kr-ok">${I('badge-check', 12)}Valid</span></div>
+          <div class="kr-row"><span class="kr-ico">${I('school', 14)}</span><span class="kr-t"><b>Year 6 group · Thursday</b><small>24 students · 18 of 24 waivers signed</small></span><span class="ui-chip ui-chip--orange">6 to go</span></div>
+        </div>
+        <div class="ed-card kr-fleet">
+          <div class="ed-h">${I('bike', 16)}<span><b>Rentals out</b><small>Bay jetty · now</small></span></div>
+          ${fleet.map(([t, n, all]) => `<div class="kr-fl"><span class="kr-fl__t"><b>${t}</b><small>${n} of ${all} out</small></span><span class="kr-fl__d">${Array.from({ length: all }, (_, i) => `<i class="${i < n ? 'is-on' : ''}"></i>`).join('')}</span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Weather and closures: a safety rule fires first (it runs with AI off), then the operations agent proposes moves for staff to approve
+    krWeather: () => {
+      const I = window.FI.icon;
+      const plan = [['Move 3 tennis bookings indoors', 'Indoor courts 7 to 9 are free'], ['Offer the 3 guided hikes in Zone A instead', 'Same time, or a full refund'], ['Tell everyone affected', 'On the channels each person chose']];
+      return `
+      <div class="lx kr kr-f">
+        <div class="ed-card kr-rule">
+          <div class="ed-h">${I('cloud-lightning', 16)}<span><b>Storm risk 72%</b><small>From 1:30 pm · your setting is 60%</small></span></div>
+          <div class="kr-rule__b"><span class="ui-chip">${I('toggle-right', 11)}Safety rule · runs with AI off</span><b>Close the Falls loop from 1:30 pm</b><small>46 permit holders booked on it</small></div>
+          <div class="kr-acts"><span class="rc-btn rc-btn--dark">Approve closure</span><span class="rc-btn">Change time</span></div>
+          <small class="kr-foot">${I('user-check', 12)}Closing a trail always needs a person</small>
+        </div>
+        <span class="kr-arrow">${I('arrow-right', 14)}</span>
+        <div class="ed-card kr-plan">
+          <div class="ed-h">${I('sparkles', 16)}<span><b>Rain-out plan</b><small>Operations agent · proposal</small></span><span class="ui-chip ui-chip--orange">Waiting for you</span></div>
+          ${plan.map(([t, d], i) => `<div class="kr-step"><span class="kr-n">${i + 1}</span><span class="kr-t"><b>${t}</b><small>${d}</small></span></div>`).join('')}
+          <div class="kr-acts"><span class="rc-btn rc-btn--dark">Approve plan</span><span class="rc-btn">Edit</span></div>
+        </div>
+      </div>`;
+    },
+    // Members: pick a time, check out with a member rate split four ways (48 - 12 = 36, 36 / 4 = 9), and move a booking by message
+    krBook: () => {
+      const I = window.FI.icon;
+      const times = [['5:00', ''], ['6:00', 'on'], ['7:00', ''], ['8:00', 'off']];
+      return `
+      <div class="lx kr kr-f">
+        <div class="kr-ph">
+          <small class="kr-ph__s">1 · Pick a time</small>
+          <b>Padel court · 60 min</b><small>Riverside Park · Sunday</small>
+          <div class="kr-times">${times.map(([t, k]) => `<span class="${k ? 'is-' + k : ''}">${t} pm</span>`).join('')}</div>
+          <span class="kr-pass">${I('ticket', 12)}<span class="kr-t"><b>Or use a court pass</b><small>4 of 10 credits left</small></span></span>
+          <span class="kr-ph__btn">Continue</span>
+        </div>
+        <div class="kr-ph">
+          <small class="kr-ph__s">2 · Check out</small>
+          <b>Padel 3 · Sunday 6:00 pm</b>
+          <span class="kr-ln"><span>Court hire, 60 min</span><b>$48.00</b></span>
+          <span class="kr-ln"><span>Member rate</span><b>- $12.00</b></span>
+          <span class="kr-ln is-sum"><span>Total</span><b>$36.00</b></span>
+          <span class="kr-ln"><span>Split 4 ways</span><b>$9.00 each</b></span>
+          <span class="kr-ln"><span>Your waiver</span><b class="kr-ok">${I('check', 11)}Signed</b></span>
+          <span class="kr-ph__btn">Pay $9.00</span>
+        </div>
+        <div class="kr-ph kr-ph--chat">
+          <small class="kr-ph__s">3 · Or by message</small>
+          <span class="kr-msg is-in">Can I move Sunday's padel to 7 pm? Same four of us.</span>
+          <span class="kr-msg is-out">Done: Padel 1 at 7:00 pm, same price. Your guest still needs to sign the waiver, link sent.</span>
+          <span class="kr-msg is-in">Thanks!</span>
+          <small class="kr-ph__tag">${I('sparkles', 11)}Booking agent</small>
+        </div>
+      </div>`;
+    },
+    // Agents and limits: each agent's level for one site, the limits it works within, and two requests above them waiting for a person
+    krAgents: () => {
+      const I = window.FI.icon;
+      const ag = [['Booking', 'Within limits', 'green', 1], ['Member support', 'Approve first', 'blue', 1], ['Onboarding', 'Draft', 'blue', 1], ['Safety', 'Rules first', '', 1], ['Email', 'Off', '', 0]];
+      const ap = [['Refund $85', 'Above the $50 refund cap'], ['Camp quote, 14% off', 'Above the 10% discount band']];
+      return `
+      <div class="lx kr kr-f">
+        <div class="ed-card kr-ag">
+          <div class="ed-h">${I('bot', 16)}<span><b>Agents</b><small>Riverside Park · this site only</small></span></div>
+          ${ag.map(([n, l, k, on]) => `<div class="kr-row"><span class="kr-t"><b>${n}</b></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${l}</span><span class="kr-sw${on ? ' is-on' : ''}"><i></i></span></div>`).join('')}
+        </div>
+        <div class="kr-side">
+          <div class="ed-card kr-lim">
+            <div class="ed-h">${I('shield-check', 16)}<span><b>Limits you set</b></span></div>
+            <div class="kr-lim__g">${[['Refund cap', '$50'], ['Discount', 'Up to 10%'], ['Price floor', '$32 / hour']].map(([l, v]) => `<span><small>${l}</small><b>${v}</b></span>`).join('')}</div>
+          </div>
+          <div class="ed-card kr-ap">
+            <div class="ed-h">${I('inbox', 16)}<span><b>Approvals</b></span><span class="ui-chip ui-chip--orange">2 waiting</span></div>
+            ${ap.map(([t, d]) => `<div class="kr-row"><span class="kr-t"><b>${t}</b><small>${d}</small></span><span class="rc-btn">Review</span></div>`).join('')}
+          </div>
         </div>
       </div>`;
     },
@@ -614,9 +1887,222 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    /* ---------- Well-being & Fitness CRM v2 (12/09 refine): still feature graphics, gy- prefix, each centred in the stage (gy-f flex).
+       Replaces the v1 wf- stills (kept above for rollback; wfRow stays for the card). Gyms, personal trainers, class studios and wellness only:
+       no courts, trails or tours (that is Kinetic). Studio, members, coaches and amounts are invented examples. No payment, messaging,
+       booking or wearable platform shown as connected. No health outcomes or medical claims. ---------- */
+    // Members at risk: the nightly risk list with its reasons, and one check-in draft a person can edit, approve or dismiss
+    gyRisk: () => {
+      const I = window.FI.icon;
+      const ms = [['LW', 'mint', 'Lena W.', 'No visit in 19 days, usually every 4', 'High', 'orange'], ['BO', 'blue', 'Ben O.', 'No visit in 16 days, usually every 5', 'High', 'orange'], ['AP', 'amber', 'Ana P.', 'Visits down from 3 to 1 a week', 'Medium', '']];
+      return `
+      <div class="lx gy gy-f">
+        <div class="ed-card gy-list">
+          <div class="ed-h">${I('trending-down', 16)}<span><b>Members to check in with</b><small>Updated overnight</small></span></div>
+          ${ms.map(([ini, av, n, d, r, k]) => `<div class="gy-row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="gy-t"><b>${n}</b><small>${d}</small></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${r}</span></div>`).join('')}
+        </div>
+        <div class="ed-card gy-appr">
+          <div class="ed-h">${I('sparkles', 16)}<span><b>Check-in for Lena W.</b><small>Member retention agent · draft</small></span></div>
+          <p class="gy-draft">Hi Lena, we have missed you at Tuesday Spin. There is a spot this Thursday at 6:00 pm. Want us to save it for you?</p>
+          <div class="gy-meta"><span>${I('mail', 12)}By email, as she chose</span><span>${I('shield-check', 12)}1 of 2 contacts this week</span></div>
+          <div class="gy-acts"><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Edit</span><span class="rc-btn">Dismiss</span></div>
+          <small class="gy-foot">${I('refresh-cw', 12)}Your edit is checked again before it goes</small>
+        </div>
+      </div>`;
+    },
+    // Classes: one week of classes with how full each is, and a full class where a late cancel frees a place for the waitlist
+    gySched: () => {
+      const I = window.FI.icon;
+      // [day, [[time, class, booked, capacity]]]
+      const wk = [
+        ['Mon', [['6:00', 'HIIT', 18, 20], ['9:30', 'Reformer', 10, 12], ['6:00', 'Strength', 14, 16]]],
+        ['Tue', [['6:00', 'Spin', 11, 22], ['12:15', 'Mobility', 6, 16], ['6:00', 'Reformer', 12, 12]]],
+        ['Wed', [['6:00', 'HIIT', 20, 20], ['9:30', 'Yoga', 7, 18], ['7:00', 'Boxing', 9, 16]]],
+        ['Thu', [['6:00', 'Spin', 15, 22], ['12:15', 'Mobility', 8, 16], ['6:00', 'Reformer', 12, 12]]]
+      ];
+      const wl = [['1', 'Mia T.', 'Place offered at 2:31 pm', 'green', 'Offered'], ['2', 'Joel F.', 'Next if Mia says no', '', 'Waiting'], ['3', 'Ana P.', '', '', 'Waiting']];
+      return `
+      <div class="lx gy gy-f">
+        <div class="ed-card gy-week">
+          <div class="ed-h">${I('calendar-check', 16)}<span><b>This week</b><small>Cobalt Reed Studio</small></span></div>
+          <div class="gy-week__g">${wk.map(([d, cs]) => `<div class="gy-day"><small class="gy-day__d">${d}</small>${cs.map(([t, n, b, c]) => `<span class="gy-cls${b >= c ? ' is-full' : ''}"><small>${t}</small><b>${n}</b><span class="ui-bar"><i style="--w:${Math.round(b / c * 100)}%"></i></span><small>${b} / ${c}</small></span>`).join('')}</div>`).join('')}</div>
+        </div>
+        <div class="ed-card gy-full">
+          <div class="ed-h">${I('list-ordered', 16)}<span><b>Reformer · Thu 6:00 pm</b><small>12 of 12 · 3 on the waitlist</small></span></div>
+          <div class="gy-late">${I('timer', 14)}<span class="gy-t"><b>Kai R. cancelled at 2:30 pm</b><small>Under 4 hours: $10 fee</small></span></div>
+          ${wl.map(([n, nm, d, k, st]) => `<div class="gy-row"><span class="gy-n${k ? ' is-on' : ''}">${n}</span><span class="gy-t"><b>${nm}</b>${d ? `<small>${d}</small>` : ''}</span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${st}</span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Front desk: the self check-in kiosk at the door, and a front desk sale (180.00 + 3.50 + 2.00 = 185.50)
+    gyDesk: () => {
+      const I = window.FI.icon;
+      const ins = [['6:02 am', 'Lena W.', 'HIIT'], ['6:01 am', 'Tom H.', 'HIIT'], ['5:58 am', 'Priya D.', 'Open gym']];
+      const sale = [['10-class pass', '$180.00'], ['Water', '$3.50'], ['Towel hire', '$2.00']];
+      return `
+      <div class="lx gy gy-f">
+        <div class="gy-kiosk">
+          <span class="gy-logo">C</span>
+          <b>Welcome to Cobalt Reed</b>
+          <small>Enter your member code</small>
+          <div class="gy-code">${['C', 'R', '4', '8', '', ''].map(c => `<span class="${c ? 'is-on' : ''}">${c}</span>`).join('')}</div>
+          <div class="gy-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(k => `<span>${k}</span>`).join('')}</div>
+        </div>
+        <div class="gy-side">
+          <div class="ed-card">
+            <div class="ed-h">${I('qr-code', 16)}<span><b>Checked in</b><small>Front door kiosk</small></span></div>
+            ${ins.map(([t, n, c]) => `<div class="gy-row"><span class="gy-time">${t}</span><span class="gy-t"><b>${n}</b></span><span class="gy-tag">${c}</span></div>`).join('')}
+          </div>
+          <div class="ed-card">
+            <div class="ed-h">${I('receipt', 16)}<span><b>Front desk sale</b><small>Tom H.</small></span></div>
+            ${sale.map(([t, v]) => `<span class="gy-ln"><span>${t}</span><b>${v}</b></span>`).join('')}
+            <span class="gy-ln is-sum"><span>Total</span><b>$185.50</b></span>
+          </div>
+        </div>
+      </div>`;
+    },
+    // Member app: home with the next class and check-in code, booking with places left and a waitlist, in the studio's own colours
+    gyApp: () => {
+      const I = window.FI.icon;
+      const cls = [['6:00', 'HIIT', '6 places', 'Book'], ['9:30', 'Reformer', '2 places', 'Book'], ['6:00', 'Strength', 'Full', 'Waitlist']];
+      return `
+      <div class="lx gy gy-f">
+        <div class="gy-ph">
+          <span class="gy-ph__brand"><span class="gy-logo">C</span><b>Cobalt Reed</b></span>
+          <b>Hi Priya</b>
+          <div class="gy-next"><small>Next up</small><b>Yoga · Wed 9:30 am</b><small>with Maya C.</small></div>
+          <small class="gy-ph__s">Picked for you</small>
+          ${[['9:30', 'Reformer', 'Thursday'], ['8:00', 'Spin', 'Saturday']].map(([t, n, s]) => `<div class="gy-slot"><span class="gy-time">${t}</span><span class="gy-t"><b>${n}</b><small>${s}</small></span><span class="gy-btn">Book</span></div>`).join('')}
+          <div class="gy-ph__code"><small>Your check-in code</small><b>CR48 K2</b></div>
+        </div>
+        <div class="gy-ph">
+          <span class="gy-ph__brand"><span class="gy-logo">C</span><b>Book a class</b></span>
+          <small class="gy-ph__s">Monday</small>
+          ${cls.map(([t, n, s, a]) => `<div class="gy-slot"><span class="gy-time">${t}</span><span class="gy-t"><b>${n}</b><small>${s}</small></span><span class="gy-btn${a === 'Waitlist' ? ' is-ghost' : ''}">${a}</span></div>`).join('')}
+          <small class="gy-ph__s">Tuesday</small>
+          <div class="gy-slot"><span class="gy-time">6:00</span><span class="gy-t"><b>Spin</b><small>9 places</small></span><span class="gy-btn">Book</span></div>
+          <span class="gy-ph__nav">${I('house', 14)}${I('calendar-check', 14)}${I('credit-card', 14)}${I('circle-user-round', 14)}</span>
+        </div>
+        <div class="ed-card gy-brand">
+          <div class="ed-h">${I('palette', 16)}<span><b>Your brand</b></span></div>
+          <div class="gy-sw"><i class="is-pick"></i><span class="gy-t"><b>Your colour</b><small>As picked</small></span></div>
+          <div class="gy-sw"><i class="is-use"></i><span class="gy-t"><b>Buttons</b><small>Darkened so white text reads clearly</small></span></div>
+          <small class="gy-foot">${I('globe', 12)}On your own web address</small>
+        </div>
+      </div>`;
+    },
+    // Health notes: intake answers with health details kept apart, who can see them, and a reply that reads as medical advice held for a coach
+    gyHealth: () => {
+      const I = window.FI.icon;
+      const who = [['Coaches with permission', 'Full note', 'green'], ['Front desk', 'Hidden', ''], ['AI agents', 'A flag only', 'blue']];
+      return `
+      <div class="lx gy gy-f">
+        <div class="ed-card gy-intake">
+          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Intake · Priya D.</b><small>Answered before her trial</small></span></div>
+          <div class="gy-qa"><small>Goal</small><b>Get stronger, two classes a week</b></div>
+          <div class="gy-qa"><small>Health details</small><b class="gy-lock">${I('lock', 12)}Kept apart from the record</b></div>
+          ${who.map(([t, v, k]) => `<div class="gy-row"><span class="gy-t"><b>${t}</b></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${v}</span></div>`).join('')}
+        </div>
+        <div class="ed-card gy-held">
+          <div class="ed-h">${I('message-circle', 16)}<span><b>Member message</b><small>Ben O. · 7:40 pm</small></span></div>
+          <p class="gy-msg">My knee hurts after running. Should I still come to Thursday HIIT?</p>
+          <div class="gy-hold">${I('shield-alert', 14)}<span class="gy-t"><b>Draft reply held</b><small>Reads as medical advice</small></span></div>
+          <div class="gy-row"><span class="ui-avatar ui-avatar--blue">TR</span><span class="gy-t"><b>Sent to Coach Tom R.</b><small>A person replies</small></span><span class="rc-btn">Open</span></div>
+        </div>
+      </div>`;
+    },
+    // Agents and switches: each agent on or off for one location with how far it may go, and the limits every agent shares
+    gyAgents: () => {
+      const I = window.FI.icon;
+      const ag = [['Lead generation', 2, 1], ['Email', 1, 1], ['Churn prediction', 0, 1], ['Member retention', 1, 1], ['Class recommendation', 2, 1], ['Voice', -1, 0]];
+      const lv = ['Insight', 'Draft', 'Act'];
+      return `
+      <div class="lx gy gy-f">
+        <div class="ed-card gy-ag">
+          <div class="ed-h">${I('bot', 16)}<span><b>AI agents</b><small>Cobalt Reed · Docklands</small></span></div>
+          ${ag.map(([n, l, on]) => `<div class="gy-row"><span class="gy-t"><b>${n}</b></span><span class="gy-seg${on ? '' : ' is-off'}">${lv.map((x, i) => `<i class="${i === l ? 'is-on' : ''}">${x}</i>`).join('')}</span><span class="gy-tog${on ? ' is-on' : ''}"><i></i></span></div>`).join('')}
+        </div>
+        <div class="gy-side">
+          <div class="ed-card gy-lim">
+            <div class="ed-h">${I('shield-check', 16)}<span><b>Every agent, one set of limits</b></span></div>
+            <div class="gy-lim__g">${[['moon', 'Quiet hours', '8 pm to 7 am'], ['users', 'Contact limit', '2 a week a member'], ['mail', 'Channels', 'As each member chose']].map(([ic, l, v]) => `<span>${I(ic, 12)}<small>${l}</small><b>${v}</b></span>`).join('')}</div>
+          </div>
+          <div class="ed-card gy-bud">
+            <div class="ed-h">${I('gauge', 16)}<span><b>AI budget this month</b><small>$118 of $150</small></span></div>
+            <span class="ui-bar"><i style="--w:79%"></i></span>
+            <small class="gy-foot">${I('toggle-right', 12)}Rules take over when it runs out</small>
+          </div>
+        </div>
+      </div>`;
+    },
     // SoloPilot (v4, 12/09, so-): a sales and marketing team for one-person businesses. Business, leads and amounts are invented examples.
-    // SoloPilot: the morning content batch arrives as one approval card
+    // SoloPilot v2 (12/09 refine): each feature its own composition, centred in the stage (so-f flex). No platform or tool names.
+    // SoloPilot: the 8:00 am batch, three previews in a row, checked against the owner's voice and rules files
     soBatch: () => {
+      const I = window.FI.icon;
+      const tiles = [['pen-line', 'Post', 'Three signs a quote is missing something'], ['image', 'Post', 'Before and after: a kitchen in five days'], ['video', 'Short video', '30 seconds on choosing a benchtop']];
+      return `
+      <div class="lx so so-f">
+        <div class="ed-card so-batch">
+          <div class="so-card__h"><span class="so-app">${I('sparkles', 12)}</span><span><b>Today's batch · 8:00 am</b><small>2 posts and 1 short video, in your voice</small></span><span class="ui-chip ui-chip--orange">Waiting for you</span></div>
+          <div class="so-tiles">${tiles.map(([ic, k, t], i) => `<span class="so-tile"><span class="so-tile__img so-tile__img--${i + 1}">${I(ic === 'video' ? 'play' : ic, i === 2 ? 16 : 18)}</span><small>${k}</small><b>${t}</b></span>`).join('')}</div>
+          <div class="so-ok"><span>${I('check', 12)}Matches your voice file</span><span>${I('check', 12)}Passes your rules file</span></div>
+          <div class="so-acts"><span class="rc-btn rc-btn--dark">Approve all</span><span class="rc-btn">Edit</span><span class="rc-btn">Reject</span><small class="so-acts__note">${I('clock', 12)}Reminder at 10:00 am if not answered</small></div>
+        </div>
+      </div>`;
+    },
+    // SoloPilot: a new lead scored 0 to 100 against the offer file; the score decides the route (log, nurture, booking link, ping the owner)
+    soLead: () => {
+      const I = window.FI.icon;
+      const bands = [['Log only', 30], ['Nurture', 30], ['Booking link', 25, 1], ['Ping you', 15]];
+      const steps = [['message-square', 'Text reply sent', 'Booking link · 2:16 pm'], ['calendar-check', 'Call booked', 'Thu 10:00 am'], ['bell-ring', 'Reminder by text', 'Wed 6:00 pm']];
+      return `
+      <div class="lx so so-f so-f--col">
+        <div class="ed-card so-score">
+          <div class="so-card__h"><span class="so-ring" style="--v:82"><b>82</b></span><span><b>Chris W. · kitchen renovation</b><small>Missed call at 2:14 pm, scored against your offer file</small></span></div>
+          <div class="so-bands">${bands.map(([t, w, on]) => `<span class="so-band${on ? ' is-on' : ''}" style="--w:${w}"><i></i><small>${t}</small></span>`).join('')}<span class="so-pin" style="--x:82"></span></div>
+          <div class="so-scale"><small>0</small><small>30</small><small>60</small><small>85</small><small>100</small></div>
+        </div>
+        <div class="so-steps">${steps.map(([ic, t, d], i) => `${i ? `<span class="so-steps__arr">${I('arrow-right', 14)}</span>` : ''}<span class="ed-card so-step"><span class="rc-ico">${I(ic, 13)}</span><span><b>${t}</b><small>${d}</small></span></span>`).join('')}</div>
+      </div>`;
+    },
+    // SoloPilot: a quote drafted from the voice note; guard cards show it sits inside the price range and under the discount cap
+    // 12,400 less 5% (620) = 11,780; deposit 30% = 3,534. Range 3,000 to 15,000: 11,780 sits at 73%.
+    soQuote: () => {
+      const I = window.FI.icon;
+      const wave = [4, 9, 6, 12, 8, 14, 7, 10, 5, 11, 6, 9, 4, 7];
+      return `
+      <div class="lx so so-f">
+        <div class="ed-card so-q">
+          <div class="so-card__h"><span class="so-app">${I('file-text', 12)}</span><span><b>Quote · Chris W. kitchen</b><small>Drafted after the call</small></span></div>
+          <div class="so-note">${I('mic', 13)}<span class="so-wave">${wave.map(h => `<i style="--h:${h}"></i>`).join('')}</span><small>Your voice note · 0:42</small></div>
+          <div class="so-sum"><span>Kitchen renovation</span><b>$12,400</b><span>Discount 5%</span><b>-$620</b><span class="is-tot">Quote total</span><b class="is-tot">$11,780</b><span>Deposit 30%</span><b>$3,534</b></div>
+          <div class="so-acts"><span class="rc-btn rc-btn--dark">Send</span><span class="rc-btn">Edit</span><span class="rc-btn">Hold</span></div>
+        </div>
+        <div class="so-guards">
+          <div class="ed-card so-guard"><span class="so-guard__h"><b>Your price range</b><span class="ui-chip ui-chip--green">${I('check', 11)}Inside</span></span>
+            <span class="so-rule"><i style="--x:73"></i></span><span class="so-rule__k"><small>$3,000</small><small>$11,780</small><small>$15,000</small></span></div>
+          <div class="ed-card so-guard"><span class="so-guard__h"><b>Discount cap</b><span class="ui-chip ui-chip--green">${I('check', 11)}Under</span></span>
+            <span class="so-meter"><i style="--w:50%"></i></span><small>5% of your 10% maximum</small></div>
+        </div>
+      </div>`;
+    },
+    // SoloPilot: the weekly report traces paid deposits to topics (6 + 4 + 2 + 1 = 13), and Monday's suggested change waits for the owner
+    soLearn: () => {
+      const I = window.FI.icon;
+      const topics = [['Before and after', 6], ['Quote tips', 4], ['Material guides', 2], ['Team photos', 1]];
+      return `
+      <div class="lx so so-f so-f--col">
+        <div class="ed-card so-rep">
+          <div class="ed-h">${I('trending-up', 16)}<span><b>Paid deposits by topic · last 4 weeks</b><small>13 deposits, each traced back to the post that started it</small></span></div>
+          ${topics.map(([t, n]) => `<div class="so-bar"><span>${t}</span><span class="ui-bar"><i style="--w:${Math.round(n / 6 * 100)}%"></i></span><b>${n}</b></div>`).join('')}
+        </div>
+        <div class="ed-card so-diff"><small>Suggested change · Monday</small><span class="so-diff__del">- Material guides, twice a week</span><span class="so-diff__add">+ Before and after, twice a week</span><small>Why: 6 of 13 deposits started from before and after posts</small><span class="so-acts"><span class="rc-btn rc-btn--dark">Accept</span><span class="rc-btn">Reject</span></span></div>
+      </div>`;
+    },
+    // SoloPilot v1 graphics (12/09 first build), kept for reverting; replaced 12/09 refine (bunched at top, platform names)
+    // SoloPilot: the morning content batch arrives as one approval card
+    soBatchV1: () => {
       const I = window.FI.icon;
       const posts = [['LinkedIn', 'Three signs your fit-out quote is missing something'], ['Instagram', 'Before and after: a kitchen in five days'], ['Short video', '30 seconds on choosing a benchtop']];
       return `
@@ -629,7 +2115,7 @@ window.FS = (() => {
       </div>`;
     },
     // SoloPilot: a new lead is answered, scored and booked, with a text confirmation inside allowed hours
-    soLead: () => {
+    soLeadV1: () => {
       const I = window.FI.icon;
       const steps = [['phone', 'Missed call · Chris W.', '2:14 pm'], ['message-square', 'Text reply with a booking link', '2:16 pm'], ['target', 'Scored 82 · kitchen renovation', 'Matches your offer'], ['calendar-check', 'Call booked · Thu 10:00 am', '2:31 pm'], ['bell-ring', 'Reminder by text', 'Wed 6:00 pm, inside allowed hours']];
       return `
@@ -641,7 +2127,7 @@ window.FS = (() => {
       </div>`;
     },
     // SoloPilot: a quote drafted from the owner's voice note, checked against the price range, waiting for Send
-    soQuote: () => {
+    soQuoteV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx so">
@@ -654,7 +2140,7 @@ window.FS = (() => {
       </div>`;
     },
     // SoloPilot: the weekly report traces paid deposits back to topics, and suggests a change to the owner's rules
-    soLearn: () => {
+    soLearnV1: () => {
       const I = window.FI.icon;
       const topics = [['Before and after posts', 82], ['Quote tips', 54], ['Material guides', 26], ['Team photos', 8]];
       return `
@@ -684,7 +2170,7 @@ window.FS = (() => {
       return `
       <div class="lx crm">
         <div class="ed-card crm-core">${I('layers', 16)}<span><b>AI CRM core</b><small>Approvals · feature switches · AI cap · audit</small></span></div>
-        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+3 more</span></div>
+        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+4 more</span></div>
       </div>`;
     },
     /* ---------- HospitalityPulse (v4, 12/09): AI CRM edition template, hp- prefix. Guests and rates are examples. ---------- */
@@ -727,7 +2213,115 @@ window.FS = (() => {
         <div class="ed-card hp-guest">
           <div class="ed-h"><span class="ui-avatar ui-avatar--rose">AT</span><span><b>Ava Tanaka</b><small>Returning guest · 3 stays</small></span><span class="ui-chip ui-chip--green">Returning</span></div>
           <div class="hp-guest__chips"><span class="ui-chip ui-chip--red">Peanut allergy</span><span class="ui-chip ui-chip--violet">Anniversary in May</span></div>
-          <div class="hp-guest__ch">${['message-circle', 'mail', 'phone', 'instagram'].map(ic => `<span class="rc-ico">${I(ic, 12)}</span>`).join('')}<small>Every channel linked to one record</small></div>
+          <div class="hp-guest__ch">${['message-circle', 'mail', 'phone', 'message-square'].map(ic => `<span class="rc-ico">${I(ic, 12)}</span>`).join('')}<small>Every channel linked to one record</small></div>
+        </div>
+      </div>`;
+    },
+    /* ---------- HospitalityPulse v2 (12/09 refine): still feature graphics, hy- prefix, each centred in the stage (hy-f flex).
+       Replaces the four app screenshots (internal feature IDs, MYR, OTA names in the folder captures) and the v1 hp- stills above (kept for rollback).
+       Hotel, guests and rooms are examples. ---------- */
+    // A brief for every morning: three numbers, today's arrivals, and what the agents did overnight
+    hyBrief: () => {
+      const I = window.FI.icon;
+      const stats = [['72%', 'Occupancy tonight'], ['9', 'Arrivals today'], ['4', 'Waiting for you']];
+      const arr = [['NP', 'rose', 'Noah P.', 'Premier · 3 nights', 'VIP', 'violet', '2:00 pm'], ['LC', 'blue', 'Lars C.', 'Deluxe · 5 nights', 'Returning', 'green', '3:30 pm'], ['MR', 'mint', 'Mia R.', 'Deluxe · 1 night', '', '', '6:00 pm']];
+      return `
+      <div class="lx hy hy-f">
+        <div class="ed-card hy-brief">
+          <div class="ed-h">${I('sun', 16)}<span><b>Good morning, Olivia</b><small>Harbour Hotel · Tuesday</small></span></div>
+          <div class="hy-stats">${stats.map(([n, l]) => `<span><b>${n}</b><small>${l}</small></span>`).join('')}</div>
+          <div class="hy-list">${arr.map(([ini, av, n, d, chip, tone, t]) => `<div class="hy-row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="hy-row__t"><b>${n}</b><small>${d}</small></span>${chip ? `<span class="ui-chip ui-chip--${tone}">${chip}</span>` : ''}<span class="hy-time">${t}</span></div>`).join('')}<small class="hy-more">+6 more arrivals</small></div>
+        </div>
+        <div class="hy-col">
+          <div class="ed-card hy-tag">${I('bot', 14)}<span><b>Overnight</b><small>3 rooms held, 1 guest handed to staff</small></span></div>
+          <div class="ed-card hy-tag">${I('spray-can', 14)}<span><b>Housekeeping</b><small>8 rooms to turn before 2:00 pm</small></span></div>
+          <div class="ed-card hy-tag">${I('map-pin', 14)}<span><b>Tours today</b><small>2 departures, both confirmed</small></span></div>
+        </div>
+      </div>`;
+    },
+    // AI guest agents: a web chat that says it is AI and quotes the live rate, then the hold with a deposit link
+    hyAgent: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx hy hy-f">
+        <div class="ed-card hy-chat">
+          <div class="ed-h">${I('message-circle', 16)}<span><b>Ava T.</b><small>Web chat · 10:42 pm</small></span><span class="ui-chip ui-chip--violet">AI assistant</span></div>
+          <p class="hy-say">Do you have a sea-view room for Friday and Saturday?</p>
+          <p class="hy-say hy-say--ai">Hi Ava, I am the hotel's AI assistant. A Premier sea-view room is free both nights at your live rate. Shall I hold it?</p>
+          <p class="hy-say">Yes please</p>
+        </div>
+        <span class="hy-arrow">${I('arrow-right', 16)}</span>
+        <div class="hy-col">
+          <div class="ed-card hy-hold">
+            <div class="ed-h">${I('calendar-check', 16)}<span><b>Premier sea view</b><small>Fri to Sun · 2 nights</small></span></div>
+            <div class="hy-hold__row"><span>Held for</span><b>15 minutes</b></div>
+            <span class="hy-btn">Pay deposit</span>
+          </div>
+          <div class="ed-card hy-tag">${I('receipt', 14)}<span><b>Your live rate</b><small>Never below your floor</small></span></div>
+          <div class="ed-card hy-tag">${I('headset', 14)}<span><b>Staff can take over</b><small>At any point in the chat</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Reservations across properties: arriving today, with room, channel and status for each stay
+    hyStays: () => {
+      const I = window.FI.icon;
+      const rows = [['NP', 'rose', 'Noah P.', 'Tue to Fri · 3 nights', 'Premier 204', 'Harbour Hotel', 'Web chat', 'green', 'Confirmed'], ['EH', 'amber', 'Elena H.', 'Tue to Thu · 2 nights', 'Lodge 3', 'Hillside Lodge', 'Direct', 'blue', 'Checked in'], ['LC', 'blue', 'Lars C.', 'Tue to Sun · 5 nights', 'Deluxe 110', 'Harbour Hotel', 'Phone', 'green', 'Confirmed'], ['MR', 'mint', 'Mia R.', 'Tue to Wed · 1 night', 'Deluxe 108', 'Harbour Hotel', 'Email', 'orange', 'Deposit due']];
+      return `
+      <div class="lx hy hy-f">
+        <div class="ed-card hy-stays">
+          <div class="ed-h">${I('bed', 16)}<span><b>Reservations</b><small>All properties</small></span><span class="hy-search">${I('search', 12)}Guest, email or booking ref</span></div>
+          <div class="hy-tabs"><span>Upcoming</span><span class="is-on">Arriving today</span><span>In house</span></div>
+          ${rows.map(([ini, av, n, d, room, prop, ch, tone, st]) => `<div class="hy-row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="hy-row__t"><b>${n}</b><small>${d}</small></span><span class="hy-row__r"><b>${room}</b><small>${prop}</small></span><span class="hy-ch">${ch}</span><span class="ui-chip ui-chip--${tone}">${st}</span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Rooms and housekeeping: twelve rooms by status, and the room-ready plan matching arrivals to rooms
+    hyRooms: () => {
+      const I = window.FI.icon;
+      const st = { o: 'Occupied', d: 'Dirty', c: 'Cleaning', k: 'Clean', i: 'Inspected', x: 'Out of order' };
+      const rooms = [['101', 'o'], ['102', 'o'], ['103', 'o'], ['104', 'o'], ['105', 'o'], ['106', 'd'], ['107', 'd'], ['108', 'c'], ['109', 'k'], ['110', 'i'], ['111', 'i'], ['112', 'x']];
+      const plan = [['Lars C.', '3:30 pm', '110', 'Ready now', 'green'], ['Adam B.', '4:00 pm', '106', 'Ready 3:30 pm', 'orange'], ['Mia R.', '6:00 pm', '108', 'Ready 2:30 pm', 'orange']];
+      return `
+      <div class="lx hy hy-f">
+        <div class="ed-card hy-rooms">
+          <div class="ed-h">${I('spray-can', 16)}<span><b>Deluxe · floor 1</b><small>Live room status</small></span></div>
+          <div class="hy-grid">${rooms.map(([n, s]) => `<span class="hy-room is-${s}" title="${st[s]}">${n}</span>`).join('')}</div>
+          <ul class="hy-key">${Object.keys(st).map(k => `<li class="is-${k}"><i></i>${st[k]} ${rooms.filter(r => r[1] === k).length}</li>`).join('')}</ul>
+        </div>
+        <div class="ed-card hy-plan">
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Room-ready plan</b><small>Today's arrivals, matched to rooms</small></span></div>
+          ${plan.map(([n, t, r, when, tone]) => `<div class="hy-row"><span class="hy-row__t"><b>${n}</b><small>Arrives ${t}</small></span><span class="hy-to">${I('arrow-right', 12)}${r}</span><span class="ui-chip ui-chip--${tone}">${when}</span></div>`).join('')}
+          <span class="hy-btn">Run the plan</span>
+        </div>
+      </div>`;
+    },
+    // Dining floor and allergens: tables with covers and course, the waitlist, and an allergy check from approved menu details
+    hyFloor: () => {
+      const I = window.FI.icon;
+      const tables = [['T1', '2 of 2', 'Mains'], ['T2', '4 seats', ''], ['T3', '3 of 4', 'Dessert'], ['T4', '4 of 4', 'Starters'], ['T5', '2 seats', ''], ['T6', '2 of 2', 'Bill'], ['T7', '6 seats', ''], ['T8', '4 seats', '']];
+      const chk = [['circle-check', 'green', 'Mushroom risotto', 'No peanut, from approved details'], ['circle-x', 'red', 'Satay skewers', 'Contains peanut'], ['circle-alert', 'orange', 'Chocolate tart', 'Not confirmed: ask the kitchen']];
+      return `
+      <div class="lx hy hy-f">
+        <div class="ed-card hy-floor">
+          <div class="ed-h">${I('utensils', 16)}<span><b>Harbour Brasserie</b><small>11 covers seated · 4 tables free</small></span></div>
+          <div class="hy-tables">${tables.map(([t, c, course]) => `<span class="hy-table${course ? ' is-on' : ''}"><b>${t}</b><small>${c}${course ? ` · ${course}` : ''}</small></span>`).join('')}</div>
+          <div class="hy-wait">${I('users', 12)}<span>Waitlist: Kim, 2 · 15 min</span></div>
+        </div>
+        <div class="ed-card hy-allergy">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Allergy check · T3</b><small>Peanut allergy</small></span></div>
+          ${chk.map(([ic, tone, t, d]) => `<div class="hy-row"><span class="hy-ico hy-ico--${tone}">${I(ic, 14)}</span><span class="hy-row__t"><b>${t}</b><small>${d}</small></span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Your team approves what matters: drafts that wait for a person, with who drafted them
+    hyQueue: () => {
+      const I = window.FI.icon;
+      const rows = [['receipt', 'Refund for room 214', 'Guest support agent', 'Money', 'orange'], ['file-check', 'Wedding contract, 120 guests', 'Events agent', 'Signature', 'violet'], ['trending-up', 'Weekend rate below policy', 'Booking agent', 'Rates', 'blue'], ['megaphone', 'Spring offer email', 'Marketing agent', 'Campaign', 'green']];
+      return `
+      <div class="lx hy hy-f">
+        <div class="ed-card hy-queue">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Approvals</b><small>Agents draft. People decide.</small></span><span class="ui-chip ui-chip--orange">4 waiting</span></div>
+          ${rows.map(([ic, t, by, tag, tone], i) => `<div class="hy-row"><span class="hy-ico hy-ico--${tone}">${I(ic, 14)}</span><span class="hy-row__t"><b>${t}</b><small>Drafted by the ${by.toLowerCase()}</small></span><span class="ui-chip ui-chip--${tone}">${tag}</span>${i === 0 ? '<span class="hy-btn">Approve</span><span class="hy-btn hy-btn--ghost">Edit</span>' : ''}</div>`).join('')}
         </div>
       </div>`;
     },
@@ -784,6 +2378,79 @@ window.FS = (() => {
           <p class="rc-say rc-say--ai">No problem. Thursday 9:15 am or Friday 3:00 pm?</p>
         </div>
         <div class="ed-card ci-freed">${I('repeat', 14)}<span><b>Wednesday 2:00 pm freed</b><small>Offered to 3 patients on the waitlist</small></span></div>
+      </div>`;
+    },
+    // ClinicOS v2 (12/09 refine): each composition centred in the stage (ci-f flex), nothing pinned to the top. v1 scenes above are kept for rollback.
+    // Finds a time: the patient's message, then the options the clinic's rules allow, in order, down to a person
+    ciTimes: () => {
+      const I = window.FI.icon;
+      const steps = [['user', 'Dr Lim, Tuesday 9:00 am', 'Requested', 'no'], ['clock', 'Nearby times', '9:30 · 10:00 · 11:00', 'ok'], ['users', 'Another doctor, same day', 'Dr Patel 10:30', ''], ['video', 'Telehealth', 'Tuesday 4:30 pm', ''], ['list-checks', 'Waitlist', 'Alert when a slot opens', ''], ['headset', 'Your team', 'With a summary', '']];
+      return `
+      <div class="lx ci ci-f">
+        <div class="ci-col ci-col--msg">
+          <div class="ed-card">
+            <div class="ed-h">${I('message-circle', 16)}<span><b>Mei C.</b><small>WhatsApp · 9:48 pm</small></span></div>
+            <p class="ci-say">Can I see Dr Lim on Tuesday morning?</p>
+          </div>
+          <div class="ed-card ci-tag">${I('list-checks', 14)}<span><b>Your clinic's rules</b><small>Decide what is offered</small></span></div>
+        </div>
+        <span class="ci-arrow">${I('arrow-right', 16)}</span>
+        <div class="ed-card ci-opts">
+          <div class="ed-h"><span><b>Options, in order</b><small>Next one only if the last does not suit</small></span></div>
+          <ol>${steps.map(([ic, t, d, st], i) => `<li class="${st ? `is-${st}` : ''}"><span class="ci-n">${i + 1}</span>${I(ic, 14)}<span class="ci-opts__t"><b>${t}</b><small>${d}</small></span>${st === 'ok' ? '<span class="ui-chip ui-chip--green">Offered</span>' : st === 'no' ? '<span class="ci-taken">Taken</span>' : ''}</li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // A calendar you can trust: Tuesday by doctor, Mei's time held, a cancelled 10:00 going to the waitlist, a doctor's own time blocked
+    ciSchedule: () => {
+      const I = window.FI.icon;
+      const docs = ['Dr Lim', 'Dr Patel', 'Dr Nguyen'];
+      const cells = { '0-0': ['b', 'Booked'], '0-1': ['h', 'Held'], '0-3': ['b', 'Booked'], '1-0': ['b', 'Booked'], '1-2': ['c', 'Cancelled'], '1-4': ['b', 'Booked'], '2-1': ['b', 'Booked'], '2-3': ['own', 'Own time'], '2-4': ['own', 'Own time'] };
+      const times = ['9:00', '9:30', '10:00', '10:30', '11:00'];
+      return `
+      <div class="lx ci ci-f">
+        <div class="ed-card ci-grid">
+          <div class="ed-h">${I('calendar-clock', 16)}<span><b>Tuesday</b><small>One schedule for every booking</small></span></div>
+          <div class="ci-grid__cells"><span></span>${docs.map(d => `<b>${d}</b>`).join('')}
+            ${times.map((t, r) => `<small>${t}</small>${docs.map((_, c) => { const x = cells[`${c}-${r}`]; return `<i class="${x ? `is-${x[0]}` : ''}">${x ? x[1] : ''}</i>`; }).join('')}`).join('')}
+          </div>
+        </div>
+        <div class="ci-col">
+          <div class="ed-card ci-tag">${I('clock', 14)}<span><b>9:30 held for Mei C.</b><small>While she decides</small></span></div>
+          <div class="ed-card ci-tag">${I('bell', 14)}<span><b>10:00 offered to the waitlist</b><small>Dr Patel · first reply gets it</small></span></div>
+          <div class="ed-card ci-tag">${I('lock', 14)}<span><b>Dr Nguyen's own time</b><small>Never offered to patients</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Reminders that fill the gaps: a reminder, the "can't make it" reply, a new time, and the freed slot offered on
+    ciRemind: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ci ci-f">
+        <div class="ed-card ci-thread2">
+          <div class="ed-h">${I('message-square', 16)}<span><b>Tom R.</b><small>Text · reminder for tomorrow</small></span></div>
+          <p class="ci-say ci-say--out">Reminder: Dr Patel, Wednesday 2:00 pm. Reply C to confirm or R to reschedule.</p>
+          <p class="ci-say">R, I can't make it</p>
+          <p class="ci-say ci-say--out">No problem. Thursday 9:15 am or Friday 3:00 pm?</p>
+          <p class="ci-say">Thursday please</p>
+        </div>
+        <span class="ci-arrow">${I('arrow-right', 16)}</span>
+        <div class="ci-col">
+          <div class="ed-card ci-tag">${I('calendar-check', 14)}<span><b>Thursday 9:15 am</b><small>Booked for Tom R.</small></span></div>
+          <div class="ed-card ci-tag">${I('repeat', 14)}<span><b>Wednesday 2:00 pm freed</b><small>Offered to 3 patients on the waitlist</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Your team stays in control: flagged conversations, what happened to each, and Take over
+    ciDesk: () => {
+      const I = window.FI.icon;
+      const rows = [['circle-alert', 'Chest pain mentioned', 'Emergency instructions given · staff alerted', 'red', 'Urgent'], ['user', 'Asked for a person', 'Handed to reception with a summary', 'violet', 'Person'], ['stethoscope', 'Question about results', 'Sent to Dr Lim as a task', 'orange', 'Clinical'], ['calendar-check', 'Routine check-up', 'Booked for Thursday 10:30 am', 'green', 'Booked']];
+      return `
+      <div class="lx ci ci-f">
+        <div class="ed-card ci-desk">
+          <div class="ed-h">${I('headset', 16)}<span><b>Reception console</b><small>Anything flagged comes to your team</small></span></div>
+          ${rows.map(([ic, t, d, tone, tag], i) => `<div class="ci-desk__row"><span class="ci-ico ci-ico--${tone}">${I(ic, 14)}</span><span class="ci-desk__txt"><b>${t}</b><small>${d}</small></span><span class="ui-chip ui-chip--${tone}">${tag}</span>${i === 1 ? '<span class="ci-btn">Take over</span>' : ''}</div>`).join('')}
+        </div>
       </div>`;
     },
     ciRow: () => {
@@ -855,14 +2522,90 @@ window.FS = (() => {
         <div class="ic-end ic-end--a"><span class="ic-paddle ic-paddle--stop">STOP</span></div>
         <div class="ic-end ic-end--b"><span class="ic-paddle ic-paddle--slow">SLOW</span></div>
       </div>`,
+    // Iceman v2 (12/09 refine): each composition centred in the stage (ic-f flex), nothing pinned to the top. v1 scenes above are kept for rollback.
+    // STOP/SLOW: a lane closure with a paddle at each end, the signed handover and STOP when the link drops
+    icSignal: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ic ic-f">
+        <div class="ed-card ic-lane">
+          <div class="ed-h">${I('construction', 16)}<span><b>Lane 2 closure</b><small>One robot at each end</small></span></div>
+          <div class="ic-lane__road">
+            <span class="ic-lane__end"><span class="ic-pad ic-pad--stop">STOP</span><small>End A</small></span>
+            <span class="ic-lane__strip"><i class="ic-lane__line"></i><i class="ic-lane__work">Work zone</i></span>
+            <span class="ic-lane__end"><span class="ic-pad ic-pad--slow">SLOW</span><small>End B</small></span>
+          </div>
+          <div class="ic-lane__q">${I('car', 14)}<span>6 vehicles waiting at End A</span><span class="ui-chip ui-chip--green">Green time within limits</span></div>
+        </div>
+        <div class="ic-col">
+          <div class="ed-card ic-tag">${I('arrow-left-right', 14)}<span><b>Signed handover</b><small>SLOW moves from one end to the other, never both</small></span></div>
+          <div class="ed-card ic-tag ic-tag--stop">${I('link-2-off', 14)}<span><b>Link drops: STOP</b><small>Both ends turn to STOP</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Cones and zone guard: a cone taper from the traffic plan, an alert for a vehicle coming in, approved plant left alone
+    icZone: () => {
+      const I = window.FI.icon;
+      const cones = [[10, 78], [19, 68], [28, 58], [37, 48], [48, 48], [59, 48], [70, 48], [81, 48]];
+      return `
+      <div class="lx ic ic-f">
+        <div class="ed-card ic-map">
+          <div class="ed-h">${I('traffic-cone', 16)}<span><b>Lane 2 closure</b><small>Cone taper from the traffic plan</small></span><span class="ui-chip ui-chip--green">8 of 8 checked</span></div>
+          <div class="ic-map__area"><i class="ic-map__lane"></i><i class="ic-map__zone"></i>${cones.map(([x, y]) => `<span class="ic-map__cone" style="left:${x}%;top:${y}%">${I('traffic-cone', 12)}</span>`).join('')}<i class="ic-map__path"></i><span class="ic-map__car">${I('car', 14)}</span><span class="ic-map__plant">${I('forklift', 14)}</span></div>
+        </div>
+        <div class="ic-col">
+          <div class="ed-card ic-tag ic-tag--stop">${I('triangle-alert', 14)}<span><b>Vehicle entering the zone</b><small>Workers' wearables and the horn alerted</small></span></div>
+          <div class="ed-card ic-tag">${I('forklift', 14)}<span><b>Site forklift</b><small>Approved plant, no alarm</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Carrying and ice clearing: a carry run that slows and stops near people, and Ramp A with spreading logged per square metre
+    // Ramp A: 24 cells of 2 m2 = 48 m2: 16 treated (32 m2), 4 ice left (8 m2), 4 no ice (8 m2)
+    icWork: () => {
+      const I = window.FI.icon;
+      const ramp = 'ttttnn tttttn ttttii ntttii'.replace(/ /g, '').split('');
+      const run = [['check', 'Load 38 kg', 'Cart rating 60 kg', 'ok'], ['users', 'Person nearby', 'Slowed down', 'warn'], ['hand', 'Person close', 'Stopped until clear', 'stop'], ['check', 'Delivered to Bay 3', 'Trip 2 of 2', 'ok']];
+      return `
+      <div class="lx ic ic-f">
+        <div class="ed-card ic-run">
+          <div class="ed-h">${I('package', 16)}<span><b>Carry run</b><small>Store to Bay 3</small></span></div>
+          <ol class="ic-run__list">${run.map(([ic, t, d, st]) => `<li class="is-${st}">${I(ic, 14)}<span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
+        </div>
+        <div class="ed-card ic-ramp">
+          <div class="ed-h">${I('snowflake', 16)}<span><b>Ramp A · ice</b><small>Spreading logged per square metre</small></span></div>
+          <div class="ic-ramp__grid">${ramp.map(v => `<i class="is-${v}"></i>`).join('')}</div>
+          <ul class="ic-ramp__key"><li class="is-t">Treated 32 m²</li><li class="is-i">Ice left 8 m²</li><li class="is-n">No ice 8 m²</li></ul>
+        </div>
+      </div>`;
+    },
+    // Site vehicles: a geofence around the north yard, a controlled stop before the line, the separate stop unit and the locked road
+    icDrive: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ic ic-f">
+        <div class="ed-card ic-yard">
+          <div class="ed-h">${I('map-pin', 16)}<span><b>North yard</b><small>Driving stays inside the geofence</small></span></div>
+          <div class="ic-yard__map">
+            <i class="ic-yard__fence"></i><i class="ic-yard__path"></i>
+            <span class="ic-yard__veh">${I('truck', 14)}</span><span class="ic-yard__stop">${I('octagon-x', 12)}Stops here</span>
+            <span class="ic-yard__road"><b>Public road</b><span class="ic-yard__lock">${I('lock', 12)}Locked</span></span>
+          </div>
+        </div>
+        <div class="ic-col">
+          <div class="ed-card ic-tag">${I('octagon-x', 14)}<span><b>Controlled stop at the fence</b><small>Before the line, not on it</small></span></div>
+          <div class="ed-card ic-tag">${I('power', 14)}<span><b>Separate stop unit</b><small>Stops the vehicle if the robot freezes</small></span></div>
+          <div class="ed-card ic-tag ic-tag--stop">${I('lock', 14)}<span><b>Public roads locked</b><small>Until an approval is recorded</small></span></div>
+        </div>
+      </div>`;
+    },
     /* ---------- Reception 24/7 (v4, 12/09): still feature graphics, rc- prefix. Copy from the product folder; names and numbers are examples. ---------- */
     // One assistant on every channel: channel list on the left, one shared conversation list on the right
     rcChannels: () => {
       const I = window.FI.icon;
-      const ch = [['phone', 'Phone'], ['message-square', 'Text'], ['message-circle', 'WhatsApp'], ['globe', 'Website chat'], ['mail', 'Email'], ['instagram', 'Social comments']];
-      const rows = [['phone', 'New caller', 'Asked about prices · answered from your list', 'Phone', ''], ['message-circle', 'Priya S.', 'Can I move my booking to Friday?', 'WhatsApp', 'Called yesterday'], ['mail', 'Tom R.', 'Invoice question · reply in the same thread', 'Email', ''], ['instagram', 'luna.studio', 'Do you have space this weekend?', 'Comment to DM', '']];
+      const ch = [['phone', 'Phone'], ['message-square', 'Text'], ['message-circle', 'WhatsApp'], ['globe', 'Website chat'], ['mail', 'Email'], ['megaphone', 'Social comments']];
+      const rows = [['phone', 'New caller', 'Asked about prices · answered from your list', 'Phone', ''], ['message-circle', 'Priya S.', 'Can I move my booking to Friday?', 'WhatsApp', 'Called yesterday'], ['mail', 'Tom R.', 'Invoice question · reply in the same thread', 'Email', ''], ['megaphone', 'luna.studio', 'Do you have space this weekend?', 'Comment to DM', '']];
       return `
-      <div class="lx rc">
+      <div class="lx rc rc-f">
         <div class="ed-card rc-ch">
           <div class="ed-h"><span><b>Channels</b><small>One assistant on all of them</small></span></div>
           <ul class="rc-ch__list">${ch.map(([ic, t]) => `<li>${I(ic, 14)}<span>${t}</span></li>`).join('')}</ul>
@@ -878,10 +2621,10 @@ window.FS = (() => {
     rcBooking: () => {
       const I = window.FI.icon;
       return `
-      <div class="lx rc">
+      <div class="lx rc rc-f">
         <div class="ed-card rc-call">
           <div class="ed-h">${I('phone-call', 16)}<span><b>Incoming call · 7:42 pm</b><small>After hours</small></span><span class="ui-chip ui-chip--violet">AI assistant</span></div>
-          <p class="rc-say rc-say--ai">Hi, you have reached Harbour Dental. I am the practice's AI assistant, and this call may be recorded.</p>
+          <p class="rc-say rc-say--ai">Harbour Dental, this is the practice's AI assistant. This call may be recorded.</p>
           <p class="rc-say">Can I book a cleaning this week?</p>
           <p class="rc-say rc-say--ai">Thursday at 9:30 am is free. Shall I hold it for you?</p>
         </div>
@@ -897,7 +2640,7 @@ window.FS = (() => {
       const I = window.FI.icon;
       const seq = [['phone', 'Call back', 'First'], ['message-square', 'Text', '5 min'], ['message-circle', 'WhatsApp', '1 hour'], ['mail', 'Email', '1 day'], ['phone', 'Call', '2 days']];
       return `
-      <div class="lx rc">
+      <div class="lx rc rc-f">
         <div class="ed-card rc-lead">
           <div class="ed-h"><span><b>Daniel K.</b><small>New enquiry · Website form</small></span><span class="rc-score"><b>82</b><small>/ 100</small></span></div>
           <p class="rc-lead__q">Needs an air-con service for 3 units.</p>
@@ -915,7 +2658,7 @@ window.FS = (() => {
       const I = window.FI.icon;
       const rows = [['inbox', 'Conversations', 1], ['calendar', 'Calendar', 1], ['megaphone', 'Campaigns', 0], ['trending-up', 'Analytics', 1], ['credit-card', 'Billing', 0]];
       return `
-      <div class="lx rc">
+      <div class="lx rc rc-f rc-f--col">
         <div class="ed-card rc-vis">
           <div class="ed-h"><span><b>Your screens</b><small>Show what you use, hide the rest</small></span></div>
           <div class="rc-seg"><span class="is-on">Just me</span><span>Staff role</span><span>Everyone</span></div>
@@ -929,7 +2672,7 @@ window.FS = (() => {
       const I = window.FI.icon;
       const tests = ['Greeting says it is an AI', 'Friday bookings stop at 3 pm', 'Urgent call reaches the owner', 'Price list unchanged', 'Opt-outs respected'];
       return `
-      <div class="lx rc">
+      <div class="lx rc rc-f rc-f--col">
         <div class="ed-card rc-cmd">${I('sparkles', 16)}<span><small>Ask to change anything</small><b>“Close early on Fridays at 3 pm”</b></span></div>
         <div class="ed-card rc-test">
           <div class="ed-h"><span><b>Practice calls before it goes live</b><small>Checked against your rules</small></span><span class="ui-chip ui-chip--green">All passed</span></div>
@@ -953,40 +2696,43 @@ window.FS = (() => {
       </div>`;
     },
     /* ---------- Picker (v4, 12/09): still feature graphics, pk- prefix. Suppliers, names and amounts are examples. ---------- */
-    // Four ways to order: the draft list as a lined notebook page, unsure lines underlined, plus the photo it came from
+    // Picker v2 (12/09 refine): each composition centred in the stage (pk-f flex), nothing pinned to the top.
+    // Four ways to order: the four ways in (handwritten picked), turned into the draft list as a lined notebook page; the unsure line waits
     pkList: () => {
       const I = window.FI.icon;
+      const ways = [['message-square', 'Type it'], ['camera', 'Snap a product'], ['pen-line', 'Handwritten list', 1], ['mic', 'Say it']];
       const lines = [['Milk, 2 L', '×2', 0], ['Wholemeal bread', '×1', 0], ['Eggs, 12', '×1', 0], ['Bananas or plantains?', '×1', 1]];
       return `
-      <div class="lx pk">
-        <div class="ed-card pk-photo">${I('camera', 14)}<b>Photo of your list</b><span class="pk-photo__img"><i></i><i></i><i></i><i></i></span></div>
+      <div class="lx pk pk-f">
+        <ul class="pk-ways">${ways.map(([ic, t, on]) => `<li class="ed-card${on ? ' is-on' : ''}"><span class="pk-ico">${I(ic, 14)}</span><b>${t}</b></li>`).join('')}</ul>
+        <span class="pk-arrow">${I('arrow-right', 16)}</span>
         <div class="ed-card pk-note">
-          <div class="ed-h"><span><b>Your list</b><small>Drafted from your photo</small></span></div>
+          <div class="ed-h">${I('pen-line', 16)}<span><b>Your list</b><small>Drafted from your handwritten list</small></span></div>
           <ul class="pk-note__lines">${lines.map(([t, q, unsure]) => `<li class="${unsure ? 'is-unsure' : ''}"><span>${t}</span><small>${unsure ? 'Check this' : q}</small></li>`).join('')}</ul>
           <div class="pk-note__foot"><small>Nothing is ordered until you confirm</small><span class="pk-btn">Confirm list</span></div>
         </div>
       </div>`;
     },
-    // One cart, many suppliers: one payment on the left, split into one order per supplier on the right
+    // One cart, many suppliers: one checkout on the left, split into one order per supplier on the right. 58.40 + 3.50 (6%) = 61.90
     pkSplit: () => {
       const I = window.FI.icon;
       const orders = [['store', 'Green Valley Grocers', '3 items', ''], ['store', 'Corner Bakery', '1 item', ''], ['truck', 'Home Goods Co', '1 item', 'Two-person delivery']];
       return `
-      <div class="lx pk">
+      <div class="lx pk pk-f">
         <div class="ed-card pk-cart">
           <div class="ed-h">${I('shopping-cart', 16)}<span><b>One checkout</b><small>5 items · 3 suppliers</small></span></div>
           <div class="pk-cart__sum"><span>Items</span><b>$58.40</b><span>Service fee</span><b>$3.50</b><span>Total</span><b>$61.90</b></div>
           <span class="pk-cart__note">${I('credit-card', 12)}Charged when your order ships</span>
         </div>
-        <span class="pk-split__arrow">${I('arrow-right', 16)}</span>
-        <div class="pk-orders">${orders.map(([ic, n, c, tag], i) => `<div class="ed-card pk-order"><span class="pk-ico">${I(ic, 14)}</span><span><b>${n}</b><small>Order ${i + 1} · ${c}</small>${tag ? `<span class="ui-chip ui-chip--orange">${tag}</span>` : ''}</span></div>`).join('')}</div>
+        <span class="pk-arrow">${I('arrow-right', 16)}</span>
+        <div class="pk-stack">${orders.map(([ic, n, c, tag], i) => `<div class="ed-card pk-order"><span class="pk-ico">${I(ic, 14)}</span><span><b>${n}</b><small>Order ${i + 1} · ${c}</small>${tag ? `<span class="ui-chip ui-chip--orange">${tag}</span>` : ''}</span></div>`).join('')}</div>
       </div>`;
     },
-    // Parents approve: the approval request on the parent's phone, with pay-later options hidden
+    // Parents approve: the approval request on the parent's phone, and the checks that run first. 6.80 + 4.50 + 8.00 = 19.30, fee at the 3.00 minimum, 22.30
     pkParent: () => {
       const I = window.FI.icon;
       return `
-      <div class="lx pk">
+      <div class="lx pk pk-f">
         <div class="pk-phone">
           <div class="pk-phone__top"><span class="ui-avatar ui-avatar--blue">MJ</span><span><b>Mia wants to pay</b><small>Approval needed</small></span></div>
           <ul class="pk-phone__lines">${[['Milk, 2 L ×2', '$6.80'], ['Wholemeal bread', '$4.50'], ['Pencil case', '$8.00'], ['Service fee', '$3.00']].map(([t, v]) => `<li><span>${t}</span><b>${v}</b></li>`).join('')}</ul>
@@ -994,7 +2740,10 @@ window.FS = (() => {
           <div class="pk-phone__btns"><span class="pk-btn">Approve</span><span class="pk-btn pk-btn--ghost">Reject</span></div>
           <small class="pk-phone__note">${I('lock', 12)}Single-use link that expires</small>
         </div>
-        <ul class="ed-card pk-rules">${['Every payment by someone under 18', 'Pay later options are hidden', 'Spending limits checked first'].map(x => `<li>${I('shield-check', 14)}${x}</li>`).join('')}</ul>
+        <div class="ed-card pk-rules">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Before Mia can pay</b><small>For anyone under 18</small></span></div>
+          <ul>${[['users', 'A parent approves each payment'], ['ban', 'Pay later options are hidden'], ['gauge', 'Spending limits are checked first']].map(([ic, x]) => `<li>${I(ic, 14)}${x}</li>`).join('')}</ul>
+        </div>
       </div>`;
     },
     // A values-based catalogue: the six categories never sold, and the badges restricted items carry
@@ -1003,12 +2752,12 @@ window.FS = (() => {
       const never = ['Alcohol', 'Pork and pork products', 'Weapons', 'Vapes', 'Gambling', 'Adult content'];
       const badges = [['badge-check', 'Toy building blocks', 'Safety mark checked', 'green'], ['id-card', 'Adults-only item', 'Age check needed', 'orange'], ['truck', 'Fridge', 'Two-person delivery', 'violet']];
       return `
-      <div class="lx pk">
+      <div class="lx pk pk-f">
         <div class="ed-card pk-never">
           <div class="ed-h">${I('ban', 16)}<span><b>Never sold on Picker</b><small>Checked at listing, search and checkout</small></span></div>
           <ul class="pk-never__grid">${never.map(t => `<li>${I('ban', 12)}${t}</li>`).join('')}</ul>
         </div>
-        <div class="pk-badges">${badges.map(([ic, t, b, tone]) => `<div class="ed-card pk-badge"><span class="pk-ico">${I(ic, 14)}</span><span><b>${t}</b><span class="ui-chip ui-chip--${tone}">${b}</span></span></div>`).join('')}</div>
+        <div class="pk-stack">${badges.map(([ic, t, b, tone]) => `<div class="ed-card pk-badge"><span class="pk-ico">${I(ic, 14)}</span><span><b>${t}</b><span class="ui-chip ui-chip--${tone}">${b}</span></span></div>`).join('')}</div>
       </div>`;
     },
     // Industry card: the notebook list, small
