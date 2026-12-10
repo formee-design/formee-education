@@ -224,14 +224,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero h1 { font: 700 60px/72px var(--font-heading); max-width: 640px; }
 .hero .lede { font: 400 24px/36px var(--font-body); color: var(--text); max-width: 600px; }
 
-/* Course search (Figma: Course search) */
+/* Course search (Figma: Course search). 700 wide by default; it grows when a long study area or level is picked, so nothing is cut off. */
 .course-search {
-  display: flex; align-items: center; width: 700px; max-width: 100%; padding: 8px;
+  display: flex; align-items: center; width: max-content; min-width: min(700px, 100%); max-width: 100%; padding: 8px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow-search);
 }
 .cs-keyword { flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 16px; color: var(--text-soft); }
-.cs-keyword input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 400 16px/24px var(--font-body); color: var(--text); }
+.cs-keyword input { flex: 1; min-width: 250px; border: 0; outline: 0; background: none; font: 400 16px/24px var(--font-body); color: var(--text); }
 /* Smaller, heavier glass, as in Figma 28:325 */
 .cs-keyword > .icon { transform: scale(.8); stroke-width: 2.2; }
 .cs-keyword input::placeholder { color: var(--text-soft); opacity: 1; }
@@ -240,7 +240,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 16px;
   border-left: 1px solid var(--border); font: 400 16px/24px var(--font-body); color: var(--text); white-space: nowrap;
 }
-.cs-select > button .icon { color: var(--text); }
+.cs-select > button .icon { flex: none; color: var(--text); }
 .cs-select[data-open] > button .icon { transform: rotate(180deg); }
 /* Open field: 2px teal ring (Figma: Dropdown / Study area) */
 .cs-select[data-open] > button { border-left-color: transparent; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 2px var(--scei-teal-dark); }
@@ -254,6 +254,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cs-options button:first-child { color: var(--text-soft); }
 .cs-options button:hover, .cs-options button:focus-visible { background: var(--bg-tint); }
 .cs-options button[aria-selected="true"] { color: var(--primary); font-weight: 600; }
+
+/* Desktop: the card may grow past the text column (over the photo) so long picked values fit */
+@media (min-width: 1024px) { .hero .course-search { max-width: none; } }
+/* Tablet: keyword on its own row inside the card, filters and Search below */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .course-search { flex-wrap: wrap; row-gap: 8px; width: 100%; }
+  .cs-keyword { flex: 1 0 100%; }
+  .course-search .cs-select:first-of-type > button { border-left: 0; }
+  .course-search .cs-submit { margin-left: auto; }
+}
 /* "All …" stays a regular grey row even when it is the current choice */
 .cs-options button[data-value=""][aria-selected="true"] { color: var(--text-soft); font-weight: 400; }
 .cs-submit { margin-left: 8px; height: 48px; }
@@ -375,6 +385,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .footer-grid { grid-template-columns: 240px repeat(5, 1fr); gap: 24px; }
 }
 
+/* Tablet (768-1023): footer logo on its own row with five equal link columns; values row in three equal columns. Fixed widths overflowed below about 830px. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .footer-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 40px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .values .container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .value { padding: 0 24px; }
+  .value:first-child { padding-left: 0; }
+}
+
 /* The full desktop nav needs about 1140px, so below 1200 the header uses the menu button. */
 @media (max-width: 1199px) {
   .main-nav, .header-actions { display: none; }
@@ -403,7 +422,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .course-search { flex-direction: column; align-items: stretch; gap: 8px; padding: 4px 0 0; border: 0; box-shadow: none; background: none; border-radius: 0; flex-wrap: wrap; }
   .course-search { display: grid; grid-template-columns: 1fr 1fr; }
   .cs-keyword { grid-column: 1 / -1; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 0 16px; }
-  .cs-select > button { width: 100%; justify-content: space-between; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+  .cs-select > button { width: 100%; justify-content: space-between; height: auto; min-height: 48px; padding-top: 11px; padding-bottom: 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); white-space: normal; text-align: left; }
   .cs-options { top: calc(100% + 4px); width: calc(200% + 8px); }
   .cs-select:last-of-type .cs-options { left: auto; right: 0; }
   .cs-submit { grid-column: 1 / -1; margin: 0; width: 100%; }
@@ -2165,4 +2184,17 @@ html[data-audience-current="international"] .course-card-finder .course-card-fac
   .cp-rich .data-table td:first-child { font-weight: 600; }
   .cp-rich .data-table td:last-child { padding-bottom: 14px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
   .cp-rich .data-table tr:last-child td:last-child { border-bottom: 0; }
+}
+
+/* Mobile: search fields take the full width and the Search button goes below, so the placeholder is not cut off */
+@media (max-width: 767px) {
+  .finder-search, .agents-search, .nf-search { flex-wrap: wrap; row-gap: 8px; }
+  .finder-search > .finder-search-box, .agents-search > .agents-field { flex: 1 0 100%; }
+  .nf-search > .nf-field { flex: 1 1 0; }
+  .finder-search > .btn, .agents-search > .btn, .nf-search > .btn { flex: 1 0 100%; margin-left: 0; }
+}
+/* Mobile home search: once a study area is picked, the two fields stack so long names stay on one or two lines */
+@media (max-width: 767px) {
+  .course-search:has(.cs-select:first-of-type.has-value) { grid-template-columns: 1fr; }
+  .course-search:has(.cs-select:first-of-type.has-value) .cs-options { width: 100%; }
 }
