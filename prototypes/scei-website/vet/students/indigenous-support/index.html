@@ -17,7 +17,13 @@
     <div class="container">
       <div class="links">
         <a href="https://my.scei.edu.au">My SCEI</a>
-        <a href="https://scei.edu.net.au">Staff logins</a>
+        <div class="staff-menu" data-staff-menu>
+          <button type="button" class="staff-menu-btn" aria-expanded="false" aria-controls="staff-menu-panel" data-staff-menu-btn>Staff logins <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></button>
+          <ul class="staff-menu-panel" id="staff-menu-panel" hidden>
+            <li><a href="https://crm.scei.edu.au/" target="_blank" rel="noopener">Client Relationship Management Portal</a></li>
+            <li><a href="https://scei.edu.net.au/php/index.php" target="_blank" rel="noopener">Education Management Portal</a></li>
+          </ul>
+        </div>
         <a href="/formee-education/prototypes/scei-website/vet/international/agents">International Agents</a>
       </div>
       <div class="contact">
@@ -203,7 +209,11 @@
         <a class="drawer-row" href="/formee-education/prototypes/scei-website/vet/contact">Contact</a>
         <div class="drawer-utility">
           <a href="https://my.scei.edu.au">My SCEI</a>
-          <a href="https://scei.edu.net.au">Staff logins</a>
+          <div class="drawer-utility-group" role="group" aria-labelledby="drawer-staff-label">
+            <span class="drawer-utility-label" id="drawer-staff-label">Staff logins</span>
+            <a href="https://crm.scei.edu.au/" target="_blank" rel="noopener">Client Relationship Management Portal</a>
+            <a href="https://scei.edu.net.au/php/index.php" target="_blank" rel="noopener">Education Management Portal</a>
+          </div>
           <a href="/formee-education/prototypes/scei-website/vet/international/agents">International Agents</a>
           <a href="tel:+61396024110">(03) 9602 4110</a>
         </div>
@@ -257,9 +267,14 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img class="logo" src="/formee-education/prototypes/scei-website/vet/static/img/logo-scei-white.svg" alt="Southern Cross Education Institute">
+          <ul class="footer-social">
+            <li><a href="https://www.linkedin.com/company/southern-cross-education-institute/" target="_blank" rel="noopener" aria-label="SCEI on LinkedIn"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="3"/><path d="M6.75 9v4.5M6.75 6.5v.01M9.75 13.5V9M9.75 11.25c0-1.3.9-2.25 2-2.25s2 .95 2 2.25v2.25"/></svg></a></li>
+            <li><a href="https://www.instagram.com/scei_australia/" target="_blank" rel="noopener" aria-label="SCEI on Instagram"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="2.75" width="14.5" height="14.5" rx="4.25"/><circle cx="10" cy="10" r="3.25"/><path d="M14.25 5.75v.01"/></svg></a></li>
+            <li><a href="https://www.facebook.com/SCEIAU/" target="_blank" rel="noopener" aria-label="SCEI on Facebook"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.25 2.75h-2.25a3.25 3.25 0 0 0-3.25 3.25v2.5h-2.25v3h2.25v5.75h3v-5.75h2.25l.75-3h-3V6.5a.75.75 0 0 1 .75-.75h1.75z"/></svg></a></li>
+          </ul>
           <div class="footer-partner">
             <p class="footer-h">Our partner</p>
-            <img src="/formee-education/prototypes/scei-website/vet/static/img/logo-scei-he-white.svg" alt="SCEI Higher Education">
+            <a class="footer-partner-link" href="https://scei-he.edu.au/" target="_blank" rel="noopener" aria-label="SCEI Higher Education website"><img src="/formee-education/prototypes/scei-website/vet/static/img/logo-scei-he-white.svg" alt=""></a>
           </div>
         </div>
         <details class="footer-col" data-footer-col>
@@ -310,7 +325,7 @@
       </div>
       <div class="footer-partner footer-partner-mobile">
         <p class="footer-h">Our partner</p>
-        <img src="/formee-education/prototypes/scei-website/vet/static/img/logo-scei-he-white.svg" alt="SCEI Higher Education">
+        <a class="footer-partner-link" href="https://scei-he.edu.au/" target="_blank" rel="noopener" aria-label="SCEI Higher Education website"><img src="/formee-education/prototypes/scei-website/vet/static/img/logo-scei-he-white.svg" alt=""></a>
       </div>
       <div class="footer-bottom">
         <div class="footer-legal">

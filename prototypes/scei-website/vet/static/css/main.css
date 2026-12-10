@@ -126,6 +126,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .utility-bar .links, .utility-bar .contact { display: flex; gap: 20px; align-items: center; }
 .utility-bar .links a { color: #fff; font: 700 15px/20px var(--font-body); }
 .utility-bar .contact a, .utility-bar .contact span { color: #fff; font: 400 14px/20px var(--font-body); }
+/* Staff logins: small dropdown with the two staff portals (live site has both) */
+.utility-bar { position: relative; z-index: 45; }
+.staff-menu { position: relative; }
+.staff-menu-btn { display: inline-flex; align-items: center; gap: 4px; color: #fff; font: 700 15px/20px var(--font-body); }
+.staff-menu-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.staff-menu-btn .icon { width: 16px; height: 16px; transition: transform .15s; }
+.staff-menu-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.staff-menu-panel {
+  position: absolute; top: calc(100% + 8px); left: -16px; z-index: 60; min-width: 280px; margin: 0; padding: 8px 0; list-style: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-search);
+}
+.staff-menu-panel[hidden] { display: none; }
+.utility-bar .staff-menu-panel a { display: block; padding: 10px 16px; color: var(--text); font: 400 16px/24px var(--font-body); white-space: nowrap; }
+.utility-bar .staff-menu-panel a:hover, .utility-bar .staff-menu-panel a:focus-visible { background: var(--bg-tint); color: var(--link); text-decoration: none; }
+.utility-bar .staff-menu-panel a:focus-visible { outline-offset: -3px; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -194,6 +209,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .drawer-links a.overview { color: var(--link); font: 700 15px/20px var(--font-body); }
 .drawer-utility { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; }
 .drawer-utility a { color: var(--text-soft); font: 400 14px/20px var(--font-body); }
+.drawer-utility-group { display: flex; flex-direction: column; gap: 8px; }
+.drawer-utility-label { color: var(--text); font: 600 14px/20px var(--font-body); }
+.drawer-utility-group a { padding-left: 12px; border-left: 2px solid var(--border); }
 .drawer-actions { display: flex; gap: 12px; padding: 16px 20px; background: var(--surface); box-shadow: 0 -4px 16px rgba(27, 20, 100, .08); flex: none; }
 .drawer-actions .btn { flex: 1; }
 
@@ -331,6 +349,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .footer-partner { display: flex; flex-direction: column; gap: 20px; }
 .footer-partner .footer-h, .footer-legal span:last-child { color: rgba(255,255,255,.72); }
 .footer-partner img { width: 125px; height: 40px; }
+.footer-partner-link { display: inline-flex; align-self: flex-start; }
+.footer-partner-link:hover { opacity: .85; }
+/* Social links: 20px line icons, 72% white, full white on hover */
+.footer-social { display: flex; gap: 0; margin: 0 0 0 -8px; padding: 0; list-style: none; }
+.site-footer .footer-social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-sm); color: rgba(255,255,255,.72); transition: color .15s; }
+.site-footer .footer-social a:hover { color: #fff; text-decoration: none; }
 .footer-h { font: 700 14px/20px var(--font-body); letter-spacing: 0.107em; text-transform: uppercase; margin: 0; color: #fff; }
 .footer-col summary { list-style: none; pointer-events: none; }
 .footer-col summary::-webkit-details-marker { display: none; }
@@ -688,6 +712,9 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 
   .chip-row { overflow-x: auto; margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
   .chip-row::-webkit-scrollbar { display: none; }
+  /* Intakes chips are cut at the 20px page margin, not at the screen edge (same as Intake Dates) */
+  /* Course page: chips wrap inside the margin, as in Figma */
+  .panel-intakes .chip-row { margin-right: 0; padding-right: 0; flex-wrap: wrap; row-gap: 8px; overflow: visible; }
 
   /* Test table becomes cards; intake rows stack label above date */
   .test-table, .test-table tbody, .test-table tr, .test-table th, .test-table td { display: block; width: auto !important; }
@@ -732,8 +759,8 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 .intake-panel { display: none; }
 .intake-panel.is-active { display: block; }
 .video-card video { width: 100%; height: 100%; display: block; background: #000; }
-/* Entry Requirements URL reads as plain text in Figma and wraps after the slashes */
-.panel-entry-requirements .block-list a { color: inherit; text-decoration: none; overflow-wrap: break-word; }
+/* Entry Requirements URL is a real link (as on the live site) and wraps after the slashes */
+.panel-entry-requirements .block-list a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: break-word; }
 .list-note { display: block; margin-top: 8px; font: 400 14px/20px var(--font-body); color: var(--text-soft); }
 .panel-overview-copy { display: flex; flex-direction: column; gap: 20px; }
 
@@ -1904,7 +1931,8 @@ html[data-audience-current="international"] .course-card-finder .course-card-fac
     display: block; position: sticky; top: 64px; z-index: 30;
     background: var(--surface); border-bottom: 1px solid var(--border);
   }
-  .finder-toolbar .container { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  /* Equal columns: Filters and Sort are two equal halves (flex basis would add the button padding to one side) */
+  .finder-toolbar .container { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
   .finder-filters-btn { flex: 1; min-width: 0; height: 45px; gap: 8px; }
   .finder-filters-btn svg { width: 18px; height: 18px; fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-linecap: round; }
   .finder-toolbar .finder-sort { flex: 1; min-width: 0; }

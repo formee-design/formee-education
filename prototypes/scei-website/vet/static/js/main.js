@@ -1009,3 +1009,35 @@
     render();
   }
 })();
+
+(function () {
+  "use strict";
+  // Staff logins: small dropdown in the utility bar with the two staff portals.
+  // Click toggles, Esc and outside click close, arrow keys move between the links.
+  var menu = document.querySelector("[data-staff-menu]");
+  if (!menu) return;
+  var btn = menu.querySelector("[data-staff-menu-btn]");
+  var panel = menu.querySelector(".staff-menu-panel");
+  var links = Array.prototype.slice.call(panel.querySelectorAll("a"));
+
+  function setOpen(open, focusFirst) {
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+    if (open && focusFirst && links[0]) links[0].focus();
+  }
+  btn.addEventListener("click", function () { setOpen(btn.getAttribute("aria-expanded") !== "true", false); });
+  btn.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true, true); }
+  });
+  panel.addEventListener("keydown", function (e) {
+    var i = links.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+  });
+  menu.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { e.stopPropagation(); setOpen(false); btn.focus(); }
+  });
+  // Capture phase, so it still runs when the mega menu stops the click from bubbling.
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target)) setOpen(false); }, true);
+  menu.addEventListener("focusout", function (e) { if (e.relatedTarget && !menu.contains(e.relatedTarget)) setOpen(false); });
+})();
