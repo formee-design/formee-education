@@ -5614,6 +5614,72 @@ window.FS = (() => {
       const I = window.FI.icon;
       return `<div class="lx ac ac-m"><div class="ed-card"><small class="ac-kick">${I('clipboard-check', 12)}Before harvest · Block 7</small><div class="ac-warn">${I('triangle-alert', 12)}<span class="ac-t"><b>Harvest withholding</b><small>7 days after the last spray</small></span></div><small class="ac-kick">${I('sparkles', 12)}Flag for the manager</small></div></div>`;
     },
+    /* AgriCore v2 (12/10, user: top sections not convincing, every graphic was a stack of cards with too much text).
+       One object per feature, each a different shape: a phone, a date strip, a ring, a load bar. acx- prefix. Examples are invented. */
+    acxField: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx acx acx-c">
+        <div class="acx-ph">
+          <span class="acx-ph__bar">${I('wifi-off', 12)}No signal</span>
+          <span class="acx-ph__say">${I('mic', 14)}"Sprayed Block 7, 1.5 litres a hectare."</span>
+          <span class="acx-ph__draft"><small>${I('sparkles', 12)}Draft record</small><b>Block 7 · Glyphosate</b><b>1.5 L/ha · 24 ha</b></span>
+          <span class="acx-ph__save">Save</span>
+        </div>
+        <span class="acx-tag acx-tag--sync">${I('refresh-cw', 12)}Syncs when back in range</span>
+      </div>`;
+    },
+    acxWithhold: () => {
+      const I = window.FI.icon;
+      const days = ['2 Dec', '9', '16', '23', '30', '6 Jan', '13'];
+      return `
+      <div class="lx acx acx-c">
+        <div class="acx-wh">
+          <span class="acx-wh__mob">${I('beef', 14)}<b>Mob 4</b><small>Drenched 2 Dec</small></span>
+          <div class="acx-wh__strip">
+            <i class="acx-wh__band" style="--s:0;--e:4"><em>Withholding · 28 days</em></i>
+            <i class="acx-wh__band is-esi" style="--s:0;--e:6"><em>Export interval · 42 days</em></i>
+            <span class="acx-wh__pin" style="--at:2.6">${I('truck', 12)}Sale 20 Dec</span>
+          </div>
+          <div class="acx-wh__days">${days.map(d => `<small>${d}</small>`).join('')}</div>
+        </div>
+        <span class="acx-tag acx-tag--warn">${I('triangle-alert', 12)}Sale held: inside the withholding period</span>
+      </div>`;
+    },
+    acxAudit: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx acx acx-c">
+        <div class="acx-au">
+          <span class="acx-au__ring" style="--p:${11 / 12 * 100}"><b>11</b><small>of 12</small></span>
+          <ul>
+            <li>${I('check', 14)}Spray records</li>
+            <li>${I('check', 14)}Chemical store list</li>
+            <li>${I('check', 14)}Staff training</li>
+            <li class="is-gap">${I('circle-alert', 14)}Water test</li>
+          </ul>
+        </div>
+        <span class="acx-tag">${I('clipboard-check', 12)}Filled from the records you keep</span>
+      </div>`;
+    },
+    acxTrade: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx acx acx-c">
+        <div class="acx-tr">
+          <span class="acx-tr__h"><b>Wheat contract</b><small>79.60 of 120 t</small></span>
+          <div class="acx-tr__bar"><i style="--w:32">${I('truck', 12)}38.40 t</i><i style="--w:34.3">${I('truck', 12)}41.20 t</i><s></s></div>
+          <small class="acx-tr__k">Weighbridge tickets</small>
+        </div>
+        <span class="acx-tr__arrow">${I('arrow-down', 16)}</span>
+        <span class="acx-tag acx-tag--dark">${I('receipt', 12)}Invoice drafted · A$28,019.20 · Approve</span>
+      </div>`;
+    },
+    // AI minis v2: a chip or two per agent, no cards (like Watchdog)
+    acxMiniAdvice: () => `<div class="lx bs-mini"><span class="bs-mini__chip">${window.FI.icon('sprout', 14)}Leaf spots · Block 12</span><span class="acx-down">${window.FI.icon('arrow-down', 14)}</span><span class="bs-mini__chip acx-chip--ai">${window.FI.icon('sparkles', 14)}Note for your agronomist</span></div>`,
+    acxMiniMarket: () => `<div class="lx bs-mini"><svg class="acx-spark" viewBox="0 0 200 60" preserveAspectRatio="none"><polyline points="0,46 30,40 60,44 90,30 120,34 150,18 200,22"/></svg><span class="bs-mini__chip acx-chip--ai">${window.FI.icon('sparkles', 14)}Wheat · Friday summary</span></div>`,
+    acxMiniDocs: () => `<div class="lx bs-mini"><span class="acx-doc">${window.FI.icon('file-text', 22)}</span><span class="bs-mini__chip">${window.FI.icon('check', 14)}Matched to order PO-218</span></div>`,
+    acxMiniCheck: () => `<div class="lx bs-mini"><span class="bs-mini__chip acx-chip--warn">${window.FI.icon('triangle-alert', 14)}Harvest withholding · 7 days</span><span class="bs-mini__chip">${window.FI.icon('user-check', 14)}Flagged for the manager</span></div>`,
     /* ---------- AutoPulse (v4, 12/10): AI CRM edition, vh- prefix. One picture per feature, few words (user 12/10: graphics were too
        busy and too many looked like 2 or 3 cards). Customers, cars and amounts are invented examples. No bank, JPJ, Puspakom, MyInvois,
        listing site or messaging app shown as connected. ---------- */
@@ -5764,6 +5830,106 @@ window.FS = (() => {
         <small class="tx-sw__key">${I('eye-off', 14)}Hidden, not deleted</small>
       </div>`;
     },
+    /* ---------- Tessera v2 (12/10): denser feature pictures (user: v1 looked empty). Real screens of the product, cut down.
+       Clients, people, times and amounts are invented examples. No accounting, RMM or messaging service shown as connected. ---------- */
+    // Lead to invoice: the won deal on the left, the client record it filled on the right
+    tx2Won: () => {
+      const I = window.FI.icon;
+      const rows = [['file-pen-line', 'Agreement', 'Gold · 4h response'], ['ticket', 'Onboarding tickets', '3 opened'], ['monitor', 'Assets', '42 laptops · 2 servers'], ['repeat', 'Monthly bill', '$4,200 from 1 Jan']];
+      return `
+      <div class="lx tx2 tx2-won">
+        <div class="tx2-card tx2-won__deal">
+          <span class="tx2-eyebrow">Pipeline · Won</span>
+          <b>Harbour Dental</b>
+          <small>Managed IT, 42 seats</small>
+          <span class="tx2-won__amt">$4,200<small>/month</small></span>
+          <span class="tx2-chip tx2-chip--green">${I('handshake', 12)}Quote Q-1042 accepted</span>
+        </div>
+        <span class="tx2-won__arrow">${I('arrow-right', 18)}</span>
+        <div class="tx2-card tx2-won__rec">
+          <div class="tx2-head"><span class="tx2-logo">HD</span><div><b>Harbour Dental</b><small>One client record</small></div></div>
+          <ul class="tx2-list">${rows.map(([ic, t, v]) => `<li><span class="tx2-ic">${I(ic, 14)}</span><span>${t}</span><b>${v}</b></li>`).join('')}</ul>
+          <small class="tx2-foot">${I('check', 12)}Filled from the deal, nothing typed twice</small>
+        </div>
+      </div>`;
+    },
+    // Service desk: the queue sorted by time left, the near-breach ticket on top with a drafted reply
+    tx2Sla: () => {
+      const I = window.FI.icon;
+      const rows = [['T-2318', 'Harbour Dental', 'Server not responding', 'P1', 8, '12m', 'late', true], ['T-2311', 'Lim & Co', 'Email bouncing', 'P2', 30, '45m', 'warn'], ['T-2305', 'Bayside School', 'Wi-Fi slow in Block C', 'P3', 62, '2h 10m', 'ok'], ['T-2302', 'Harbour Dental', 'New starter laptop', 'P4', 84, '1d 4h', 'ok']];
+      return `
+      <div class="lx tx2 tx2-sla">
+        <div class="tx2-card tx2-sla__q">
+          <div class="tx2-bar"><b>Service desk</b><span class="tx2-chip">${I('timer', 12)}Sorted by time left</span></div>
+          <ul>${rows.map(([id, c, s, p, w, t, tone, ai]) => `<li class="is-${tone}"><span class="tx2-pri tx2-pri--${p}">${p}</span><div class="tx2-sla__t"><b>${s}</b><small>${id} · ${c}</small></div><span class="tx2-sla__meter"><i style="--w:${w}%"></i></span><b class="tx2-sla__left">${t}</b>${ai ? `<span class="tx2-chip tx2-chip--ai">${I('sparkles', 12)}Reply drafted</span>` : ''}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+    },
+    // Dispatch: three technicians' days, a new ticket suggested into a free slot
+    tx2Disp: () => {
+      const I = window.FI.icon;
+      const techs = [['Jai T.', 'JT', 'blue', [[0, 28, 'Patch servers'], [34, 30, 'Harbour Dental · on site'], [72, 28, 'Backups']]], ['Rina M.', 'RM', 'mint', [[0, 22, 'Lim & Co'], [70, 30, 'Firewall']]], ['Sam K.', 'SK', 'rose', [[6, 40, 'Bayside School · Wi-Fi'], [52, 44, 'Laptop rollout']]]];
+      return `
+      <div class="lx tx2 tx2-disp">
+        <div class="tx2-card tx2-disp__board">
+          <div class="tx2-bar"><b>Dispatch · Tuesday</b><span class="tx2-chip">${I('calendar-clock', 12)}3 technicians</span></div>
+          <div class="tx2-disp__hrs"><small>9 am</small><small>12</small><small>3 pm</small><small>6</small></div>
+          ${techs.map(([n, ini, av, jobs], r) => `<div class="tx2-disp__row"><span class="tx2-disp__who"><span class="ui-avatar ui-avatar--${av}">${ini}</span>${n}</span><span class="tx2-disp__lane">${jobs.map(([x, w, t]) => `<i style="--x:${x}%;--w:${w}%"><span>${t}</span></i>`).join('')}${r === 1 ? '<em class="tx2-disp__gap" style="--x:24%;--w:44%"><span>1 to 3 pm free</span></em>' : ''}</span></div>`).join('')}
+        </div>
+        <div class="tx2-card tx2-disp__new">
+          <span class="tx2-pri tx2-pri--P3">P3</span>
+          <div><b>T-2320 · Printer offline</b><small>Lim & Co · on site</small></div>
+          <span class="tx2-chip tx2-chip--ai">${I('sparkles', 12)}Suggested: Rina, 1 pm</span>
+        </div>
+      </div>`;
+    },
+    // Recurring billing: this month's invoice drafted from the agreement, extra time added, waiting for a person
+    tx2Bill: () => {
+      const I = window.FI.icon;
+      const mo = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      return `
+      <div class="lx tx2 tx2-bill">
+        <ol class="tx2-bill__months">${mo.map((m, i) => `<li class="${i < 5 ? 'is-sent' : 'is-now'}">${i < 5 ? I('check', 12) : I('receipt', 12)}${m}</li>`).join('')}</ol>
+        <div class="tx2-card tx2-bill__inv">
+          <div class="tx2-bar"><b>Invoice · December</b><span class="tx2-chip tx2-chip--orange">Waiting for finance</span></div>
+          <small>Harbour Dental · from agreement Gold</small>
+          <ul class="tx2-bill__lines">
+            <li><span>Managed IT, 42 seats</span><b>$4,200.00</b></li>
+            <li class="is-new"><span>${I('clock', 12)}Extra time, 6.5 h at $120<em>From time logged</em></span><b>$780.00</b></li>
+            <li class="is-total"><span>Total</span><b>$4,980.00</b></li>
+          </ul>
+          <div class="tx2-btns"><span class="tx2-btn tx2-btn--dark">${I('check', 14)}Approve and send</span><span class="tx2-btn">Edit</span></div>
+        </div>
+      </div>`;
+    },
+    // Approval inbox: drafts from every agent in one list, the rule locked on, calls and documents marked for a person
+    tx2Appr: () => {
+      const I = window.FI.icon;
+      const rows = [['mail', 'Email agent', 'Follow-up on quote Q-1051', '', true], ['message-circle', 'Messaging agent', 'Visit time for Lim & Co', ''], ['phone', 'Voice agent', 'Call list, 8 renewals', 'Always a person'], ['file-pen-line', 'Documents agent', 'Service agreement, Bayside', 'Always a person']];
+      return `
+      <div class="lx tx2 tx2-appr">
+        <div class="tx2-card tx2-appr__box">
+          <div class="tx2-bar"><b>${I('inbox', 16)}Approval inbox</b><span class="tx2-chip">4 waiting</span></div>
+          <div class="tx2-appr__rule"><span class="tx-tog is-on"></span><span>Approval required</span><small>${I('lock', 12)}Locked on</small></div>
+          <ul>${rows.map(([ic, a, t, tag, sel]) => `<li class="${sel ? 'is-sel' : ''}"><span class="tx2-ic">${I(ic, 14)}</span><div><b>${t}</b><small>${a}</small></div>${tag ? `<span class="tx2-chip tx2-chip--gray">${I('user-check', 12)}${tag}</span>` : sel ? `<span class="tx2-btns"><span class="tx2-btn tx2-btn--dark">Approve</span><span class="tx2-btn">Edit</span></span>` : ''}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+    },
+    // Feature switches: modules per client company, one switched off with its reason in the log
+    tx2Sw: () => {
+      const I = window.FI.icon;
+      const mods = [['ticket', 'Service desk'], ['receipt', 'Billing'], ['megaphone', 'Marketing'], ['bot', 'AI agents']];
+      const rows = [['Harbour Dental', 'HD', [1, 1, 1, 1]], ['Lim & Co', 'LC', [1, 1, 0, 1]], ['Bayside School', 'BS', [1, 1, 1, 0]]];
+      return `
+      <div class="lx tx2 tx2-sw">
+        <div class="tx2-card tx2-sw__box">
+          <div class="tx2-bar"><b>Features by client</b><span class="tx2-chip">${I('eye-off', 12)}Off = hidden, not deleted</span></div>
+          <table class="tx2-sw__t"><thead><tr><th></th>${mods.map(([ic, t]) => `<th>${I(ic, 14)}<small>${t}</small></th>`).join('')}</tr></thead>
+          <tbody>${rows.map(([n, ini, on]) => `<tr><th><span class="tx2-logo">${ini}</span>${n}</th>${on.map(v => `<td><span class="tx-tog${v ? ' is-on' : ''}"></span></td>`).join('')}</tr>`).join('')}</tbody></table>
+        </div>
+        <div class="tx2-card tx2-sw__log">${I('history', 14)}<div><b>Marketing off for Lim & Co</b><small>Reason: not in their contract · Maya, 9 Dec</small></div></div>
+      </div>`;
+    },
     /* ---------- LegalCRM (v4, 12/10): AI CRM edition, lw- prefix. One picture per feature, few words (user 12/10).
        Names, dates and RM amounts are invented examples. No court, bank, messaging or e-filing service shown as connected. ---------- */
     // Intake and conflict check: the same person written in a different order is matched and flagged for a person
@@ -5853,10 +6019,10 @@ window.FS = (() => {
     // Built around the vessel: one boat with its size, its owner, and the berth, service and invoice linked to it
     mrVessel: () => {
       const I = window.FI.icon;
-      const links = [['anchor', 'Berth B7'], ['wrench', 'Service'], ['receipt', 'Invoice']];
+      const links = [['anchor', 'Berth B7', 'Mar to Aug'], ['wrench', 'Service', 'WO-214 · Antifoul'], ['receipt', 'Invoice', '$1,240 · paid']];
       return `
       <div class="lx mr mr-ves">
-        <span class="mr-own"><span class="ui-avatar ui-avatar--amber">MK</span><b>Mia Kerr</b><small>Owner</small></span>
+        <span class="mr-own"><span class="ui-avatar ui-avatar--amber">MK</span><b>Mia Kerr</b><small>Owner</small><span class="mr-own__spec">Beam 4.1 m · Twin diesel · 2019</span></span>
         <div class="mr-ves__boat">
           <span class="mr-dim mr-dim--loa"><i></i><b>12.4 m</b><i></i></span>
           <div class="mr-ves__pic"><svg class="mr-side" viewBox="0 0 400 150" aria-hidden="true">
@@ -5866,10 +6032,16 @@ window.FS = (() => {
             <path class="mr-side__cabin" d="M118 70 L138 34 L262 34 L300 70 Z" stroke-width="2.5" stroke-linejoin="round" />
             <path class="mr-side__glass" d="M150 44 H206 V60 H143 Z M216 44 H258 L274 60 H216 Z" />
             <path class="mr-side__rail" d="M300 66 L376 60" stroke-width="2" stroke-linecap="round" />
+            <path class="mr-side__rail" d="M310 66 V58 M330 64 V56 M350 63 V55 M370 61 V54 M310 58 L370 54" stroke-width="1.5" stroke-linecap="round" />
+            <path class="mr-side__arch" d="M150 34 L162 14 H222 L232 34" stroke-width="2.5" stroke-linejoin="round" />
+            <path class="mr-side__arch" d="M178 14 V6 M206 14 V8" stroke-width="2" stroke-linecap="round" />
+            <circle class="mr-side__port" cx="92" cy="77" r="3.5" /><circle class="mr-side__port" cx="108" cy="76.5" r="3.5" /><circle class="mr-side__port" cx="318" cy="72" r="3.5" />
+            <text class="mr-side__name" x="70" y="108">SOUTHERLY</text>
+            <path class="mr-side__ripple" d="M60 132 H110 M150 138 H230 M270 130 H340 M30 144 H70 M300 144 H360" stroke-width="2" stroke-linecap="round" />
           </svg>
           <span class="mr-dim mr-dim--draft"><i></i><b>1.6 m</b></span></div>
         </div>
-        <ul class="mr-ves__links">${links.map(([ic, t]) => `<li><span class="mr-dot">${I(ic, 20)}</span>${t}</li>`).join('')}</ul>
+        <ul class="mr-ves__links">${links.map(([ic, t, d]) => `<li><span class="mr-dot">${I(ic, 20)}</span>${t}<small>${d}</small></li>`).join('')}</ul>
       </div>`;
     },
     // Berths that fit: a pontoon with slips; the 12.4 m boat goes to the one free 14 m slip, the free 10 m slips are too short
@@ -5879,15 +6051,15 @@ window.FS = (() => {
       // [state, length in m, boat length share]
       const top = [['boat', 12, .78], ['short', 10], ['boat', 14, .9], ['boat', 12, .74], ['boat', 15, .92]];
       const bot = [['boat', 10, .7], ['fit', 14, .74], ['boat', 12, .76], ['short', 10], ['boat', 15, .88]];
-      const slip = ([st, m, l]) => `<span class="mr-slip is-${st}" style="--l:${l || 0}">${st === 'boat' || st === 'fit' ? hull : ''}${st !== 'boat' ? `<small>${m} m</small>` : ''}</span>`;
+      const slip = (off) => ([st, m, l], i) => `<span class="mr-slip is-${st}" style="--l:${l || 0}"><em class="mr-slip__no">B${i + 1 + off}</em>${st === 'boat' || st === 'fit' ? hull : ''}${st !== 'boat' ? `<small>${m} m</small>` : ''}</span>`;
       return `
       <div class="lx mr mr-mar">
         <div class="mr-mar__map">
-          <div class="mr-mar__row">${top.map(slip).join('')}</div>
-          <div class="mr-mar__dock"></div>
-          <div class="mr-mar__row mr-mar__row--b">${bot.map(slip).join('')}</div>
+          <div class="mr-mar__row">${top.map(slip(0)).join('')}</div>
+          <div class="mr-mar__dock"><span>B pontoon</span><i class="mr-mar__gang"></i></div>
+          <div class="mr-mar__row mr-mar__row--b">${bot.map(slip(5)).join('')}</div>
         </div>
-        <span class="mr-fit">${I('circle-check', 18)}B7 fits the 12.4 m boat</span>
+        <div class="mr-mar__foot"><span class="mr-key"><i class="is-boat"></i>Booked</span><span class="mr-key"><i class="is-short"></i>Too short</span><span class="mr-fit">${I('circle-check', 18)}B7 fits the 12.4 m boat · 1 Mar to 31 Aug</span></div>
       </div>`;
     },
     // Service and haul-out: the boat lifted out of the water, and its work order from haul-out to launch
@@ -5899,31 +6071,41 @@ window.FS = (() => {
         <svg class="mr-lift" viewBox="0 0 260 230" aria-hidden="true">
           <path class="mr-lift__ground" d="M0 214 H260" stroke-width="3" stroke-linecap="round" />
           <path class="mr-lift__frame" d="M22 212 V26 H238 V212" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
-          <path class="mr-lift__sling" d="M78 30 V134 M182 30 V134" stroke-width="3" stroke-linecap="round" />
+          <path class="mr-lift__truss" d="M22 44 H238 M40 26 L58 44 L76 26 L94 44 L112 26 L130 44 L148 26 L166 44 L184 26 L202 44 L220 26" stroke-width="1.5" stroke-linejoin="round" />
+          <path class="mr-lift__truss" d="M22 70 L46 44 M238 70 L214 44" stroke-width="3" stroke-linecap="round" />
+          <rect class="mr-lift__block" x="70" y="46" width="16" height="12" rx="3" /><rect class="mr-lift__block" x="174" y="46" width="16" height="12" rx="3" />
+          <path class="mr-lift__sling" d="M78 58 V134 M182 58 V134" stroke-width="3" stroke-linecap="round" />
           <path class="mr-side__hull" d="M40 96 L236 90 Q232 112 214 130 L62 130 Q44 130 40 114 Z" stroke-width="2.5" stroke-linejoin="round" />
+          <path class="mr-lift__af" d="M46 121 L227 117 Q222 124 214 129 L63 129 Q50 129 46 121 Z" />
           <path class="mr-side__stripe" d="M42 106 L226 101" stroke-width="4" stroke-linecap="round" />
           <path class="mr-side__cabin" d="M92 96 L104 72 L170 72 L190 96 Z" stroke-width="2.5" stroke-linejoin="round" />
           <path class="mr-side__glass" d="M110 78 H134 V90 H106 Z M142 78 H166 L174 90 H142 Z" />
           <path class="mr-lift__sling" d="M66 132 Q78 142 90 132 M170 132 Q182 142 194 132" stroke-width="3" stroke-linecap="round" />
+          <path class="mr-lift__stand" d="M96 214 L106 131 L116 214 M150 214 L160 130 L170 214" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
           <circle class="mr-lift__wheel" cx="22" cy="206" r="8" stroke-width="3" />
           <circle class="mr-lift__wheel" cx="238" cy="206" r="8" stroke-width="3" />
         </svg>
-        <ol class="mr-wo">${steps.map(([st, t, d]) => `<li class="is-${st}"><span class="mr-wo__mark">${st === 'done' ? I('check', 16) : st === 'now' ? I('wrench', 16) : ''}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+        <div class="mr-wo-card">
+          <div class="mr-wo-card__h"><b>WO-214 · Southerly</b><small>Mia Kerr · 12.4 m</small></div>
+          <ol class="mr-wo">${steps.map(([st, t, d]) => `<li class="is-${st}"><span class="mr-wo__mark">${st === 'done' ? I('check', 16) : st === 'now' ? I('wrench', 16) : ''}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+          <div class="mr-wo-card__parts">${I('package', 14)}<span>Antifoul 2 × 4 L</span><em>From stock</em></div>
+        </div>
       </div>`;
     },
     // Charters, dives and tickets: one dive trip seen from above, seats booked, waivers kept as restricted documents (12/10: 'waiver missing' check removed, not in the summary)
     mrDive: () => {
       const I = window.FI.icon;
-      const seats = ['ok', 'ok', 'ok', 'ok', 'free', 'ok', 'ok', 'ok', 'ok', 'ok'];
+      const seats = [['ok', 'AL'], ['ok', 'JB'], ['ok', 'TN'], ['ok', 'SR'], ['free'], ['ok', 'KM'], ['ok', 'DP'], ['ok', 'LW'], ['ok', 'HC'], ['ok', 'RO']];
       return `
       <div class="lx mr mr-dive">
         <div class="mr-dive__h"><span class="mr-trip">${I('waves', 18)}Reef dive · Sat 8:00</span><b>9 of 10</b></div>
         <div class="mr-dive__boat">
           <svg class="mr-deck" viewBox="0 0 440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 Q6 6 22 6 H300 C380 6 426 50 434 85 C426 120 380 164 300 164 H22 Q6 164 6 150 Z" stroke-width="3" stroke-linejoin="round" /></svg>
-          <span class="mr-dive__helm"></span>
-          <div class="mr-seats">${seats.map(s => `<span class="mr-seat is-${s}">${s === 'ok' ? I('check', 16) : s === 'miss' ? I('file-pen-line', 16) : ''}</span>`).join('')}</div>
+          <span class="mr-dive__helm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" /><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg></span>
+          <span class="mr-dive__tanks">${'<i></i>'.repeat(10)}</span>
+          <div class="mr-seats">${seats.map(([st, ini]) => `<span class="mr-seat is-${st}">${st === 'ok' ? `<b>${ini}</b>` : '<small>Free</small>'}</span>`).join('')}</div>
         </div>
-        <span class="mr-flag mr-flag--note">${I('lock', 16)}Waivers kept private</span>
+        <div class="mr-dive__foot"><span class="mr-key"><i class="is-ok"></i>Booked</span><span class="mr-key"><i class="is-free"></i>1 seat left</span><span class="mr-flag mr-flag--note">${I('lock', 16)}Waivers kept private</span></div>
       </div>`;
     },
     // Approval first: an agent's draft offer waits for a person, expires after 72 hours, and is checked again when it sends

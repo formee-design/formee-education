@@ -583,7 +583,7 @@
     const bd = bundleFor(b.id);
     const inBundle = bd && bd.tools.includes(p.slug);
     const crmParent = p.parent ? b.products.find(x => x.slug === p.parent) : null; // AI CRM edition pages (12/09)
-    const others = crmParent ? CRM_EDITIONS.filter(x => x !== p && x.page) : b.products.filter(x => x !== p);
+    const others = crmParent ? CRM_EDITIONS.filter(x => x !== p && x.page).sort((x, y) => x.name.localeCompare(y.name)) : b.products.filter(x => x !== p); // 12/10: editions in A to Z order
     const ph = (label, cls = '') => `<div class="ph-visual ${cls}" role="img" aria-label="${label} (placeholder)">${S.I('image', 20)}<span>${label}</span></div>`;
     const iconItems = items => items.map(([ic, t, d], i) => `
           <article class="tp-item r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
@@ -727,6 +727,15 @@
           ${j.foot ? `<p class="gates__foot">${S.I('file-check', 16)}${j.foot}</p>` : ''}
         </div>`;
     // Sign-off steps (Childcare robotics, 2026-12-01): each rollout step is a short checklist, with who signs it off. steps: { t, d, checks: [], who }
+    // baton (AutoPulse, 12/10): one sale, two lanes. Agents draft each step (dashed), a named person approves it (solid). One short line each.
+    const baton = j => `
+        <div class="bat r up" style="--n:${j.steps.length}">
+          <span class="bat__lane bat__lane--top">${S.I('sparkles', 16)}${j.lanes[0]}</span>
+          ${j.steps.map((st, i) => `<div class="bat__stage" style="grid-column:${i + 2}"><span class="bat__ico">${S.I(st.icon, 20)}</span><b>${st.t}</b></div>`).join('')}
+          ${j.steps.map((st, i) => `<div class="bat__draft" style="grid-column:${i + 2}">${S.I('pen-line', 14)}<span>${st.draft}</span></div>`).join('')}
+          <span class="bat__lane bat__lane--bot">${S.I('user-check', 16)}${j.lanes[1]}</span>
+          ${j.steps.map((st, i) => `<div class="bat__ok" style="grid-column:${i + 2}"><span class="bat__who"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('')}</i>${st.who}</span><span class="bat__check">${S.I('circle-check', 16)}${st.ok}</span></div>`).join('')}
+        </div>`;
     const signoff = j => `
         <ol class="signoff r up" style="--n:${j.steps.length}">${j.steps.map((st, i) => `
           <li class="signoff__step"><span class="signoff__num">Step ${i + 1}</span><h3>${st.t}</h3><p>${st.d}</p>
@@ -872,13 +881,118 @@
     </div>
   </section>`;
     };
+    // Statement pictures instead of the pill row (12/10, user: CloseBird and PostHub opened the same way and the pills hid the point).
+    // relay (CloseBird): the stages from a new prospect to a booked meeting on one line, a rail of rules in code under every
+    // stage that sends something, and the two places a person decides. local (PostHub): the edge of your computer, what
+    // happens inside it, and the only two things that leave.
+    const relaySec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--relay" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="rly r up" style="--n:${st.stages.length}">
+        <div class="rly__ends"><span>${S.I('user-check', 14)}${st.from}</span><span class="is-end">${S.I('calendar-check', 14)}${st.to}</span></div>
+        <ol class="rly__track">${st.stages.map(([ic, t, flag, sends]) => `<li class="${sends ? 'is-send' : ''}">
+          <span class="rly__flag">${flag ? `${S.I('user-check', 13)}${flag}` : ''}</span>
+          <span class="rly__node">${S.I(ic, 20)}</span>
+          <b>${t}</b>
+          <i class="rly__drop" aria-hidden="true"></i>
+        </li>`).join('')}</ol>
+        <div class="rly__rail">${S.I('shield-check', 16)}<b>${st.rail}</b><span>${st.checks.map(c => `<em>${c}</em>`).join('')}</span></div>
+      </div>
+    </div>
+  </section>`;
+    const localSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--local" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="lcl r up">
+        <div class="lcl__box">
+          <span class="lcl__label">${S.I('monitor', 16)}<b>${st.box}</b><small>${st.os}</small></span>
+          <div class="lcl__flow">
+            <span class="lcl__file">${S.I('film', 22)}<b>${st.file}</b><small>${st.fileSub}</small></span>
+            ${S.I('arrow-right', 18)}
+            <ul class="lcl__steps">${st.steps.map(([ic, t, tags]) => `<li>${S.I(ic, 16)}<b>${t}</b>${tags ? `<span>${tags.map(x => `<em>${x}</em>`).join('')}</span>` : ''}</li>`).join('')}</ul>
+            ${S.I('arrow-right', 18)}
+            <span class="lcl__gate">${S.I('shield-check', 20)}<b>${st.gate}</b><small>${st.gateSub}</small></span>
+          </div>
+          <span class="lcl__stay">${S.I('lock', 14)}${st.stays}</span>
+        </div>
+        <ul class="lcl__out">${st.out.map(([ic, t, sub, ratios]) => `<li>
+          <i class="lcl__wire" aria-hidden="true"></i>
+          <span class="lcl__card">${S.I(ic, 16)}<b>${t}</b><small>${sub}</small>${ratios ? `<span class="lcl__ratios">${ratios.map(r => `<em data-r="${r}"><i></i>${r}</em>`).join('')}</span>` : ''}</span>
+        </li>`).join('')}</ul>
+      </div>
+    </div>
+  </section>`;
+    // hub (AgriCore, 12/10): one spoken note becomes one record, and the places that record updates fan out from it.
+    // st.say: [icon, quote]; st.center: [icon, title, sub]; st.outs: [[icon, title, value]]; st.foot: small line under the picture
+    // mosaic (Tessera, 12/10): one client record in the middle, the modules around it as tiles (tessera = a mosaic tile).
+    const mosaicSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--mosaic" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="mos r up">
+        <div class="mos__core"><span class="mos__logo">${st.center[0]}</span><b>${st.center[1]}</b><small>${st.center[2]}</small>
+          <ul>${st.center[3].map(t => `<li>${S.I('check', 14)}${t}</li>`).join('')}</ul></div>
+        ${st.tiles.map(([ic, t, v, m]) => `<div class="mos__tile"><span class="mos__ico">${S.I(ic, 18)}</span><small>${t}</small><b>${v}</b>${m != null ? `<span class="mos__meter"><i style="--w:${m}%"></i></span>` : ''}</div>`).join('')}
+      </div>
+      ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
+    </div>
+  </section>`;
+    // preset (Marine, 12/10): pick the preset for your kind of business, see which modules it switches on, change any switch.
+    const presetSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--preset" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="pst r up">
+        <div class="pst__pick"><small>${st.pickLabel}</small>
+          <ul>${st.presets.map(([ic, t], i) => `<li class="${i === st.sel ? 'is-on' : ''}"><span class="pst__radio"></span>${S.I(ic, 18)}<span>${t}</span></li>`).join('')}</ul></div>
+        <div class="pst__mods"><div class="pst__head"><b>${st.presets[st.sel][1]}</b><small>${st.modsLabel}</small></div>
+          <ul>${st.mods.map(([ic, t, on]) => `<li class="${on ? 'is-on' : ''}"><span class="pst__ico">${S.I(ic, 16)}</span><span>${t}</span><span class="pst__tog"></span></li>`).join('')}</ul></div>
+      </div>
+      ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
+    </div>
+  </section>`;
+    const hubSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--hub" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="hub r up">
+        <span class="hub__say">${S.I(st.say[0], 16)}<span>${st.say[1]}</span></span>
+        <i class="hub__line" aria-hidden="true"></i>
+        <span class="hub__rec">${S.I(st.center[0], 22)}<b>${st.center[1]}</b><small>${st.center[2]}</small></span>
+        <ul class="hub__outs">${st.outs.map(([ic, t, v]) => `<li><span class="hub__ico">${S.I(ic, 16)}</span><b>${t}</b><small>${v}</small></li>`).join('')}</ul>
+      </div>
+      ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
+    </div>
+  </section>`;
+    // twin (Pulse Ledger, 12/10): the same ledger set up for two countries, side by side, row by row.
+    // st.cols: [[code, name]]; st.rows: [[icon, label, [left, right]]]; st.foot
+    const twinSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--twin" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="twin r up">
+        <div class="twin__head"><span></span>${st.cols.map(([c, n]) => `<span><em>${c}</em>${n}</span>`).join('')}</div>
+        ${st.rows.map(([ic, l, v]) => `<div class="twin__row"><span class="twin__l">${S.I(ic, 16)}${l}</span>${v.map(x => `<b>${x}</b>`).join('')}</div>`).join('')}
+        <div class="twin__spine">${S.I('book-open-check', 16)}${st.spine}</div>
+      </div>
+      ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
+    </div>
+  </section>`;
     const SEC = {
       journey: pg.journey ? `
     <section class="tp-sec">
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
-        ${pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
+        ${pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? baton(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         <ol class="tp-flow r up" style="--n:${pg.journey.steps.length}">${pg.journey.steps.map(([t, d], i) => `
           <li style="--i:${i}"><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
@@ -965,10 +1079,11 @@
       editions: pg.editions ? `
     <section class="tp-sec" id="editions">
       <div class="container">
-        <h2 class="tp-title r up">${pg.editions.title}</h2>
-        ${pg.editions.text ? `<p class="tp-sub r up">${pg.editions.text}</p>` : ''}
-        <ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.map(e => `
-          <li><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
+        <div class="tp-more-head crm-eds-head r up"><div><h2 class="tp-title">${pg.editions.title}</h2>
+        ${pg.editions.text ? `<p class="tp-sub">${pg.editions.text}</p>` : ''}</div>
+        <label class="ind-select"><span class="sr-only">Industry</span><select id="edInd"><option value="">All industries</option>${[...new Set(CRM_EDITIONS.map(e => e.ind))].sort((x, y) => x.localeCompare(y)).map(ind => `<option>${ind}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></div>
+        <ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
+          <li data-ed-ind="${e.ind}"><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
             <span class="crm-ed__top"><span class="app-icon app-icon--sm" style="--c1:${b.c1};--c2:${b.c2}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
             <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>
             <span class="crm-ed__go">${e.page ? 'View edition' : 'Request a demo'} ${ARROW}</span>
@@ -976,7 +1091,7 @@
         </ul>
       </div>
     </section>` : '',
-      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement ? `
+      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement ? `
     <section class="tp-sec tp-statement" style="${vars(b)}">
       <div class="container">
         <h2 class="tp-statement__title r up">${pg.statement.title}</h2>
@@ -1289,6 +1404,9 @@
     s.setAttribute('aria-disabled', 'true'); s.innerHTML = a.innerHTML; a.replaceWith(s);
   });
   if (!S.BUY_ON || !S.TRIAL_ON) inactivate(main);
+  // AI CRM page (12/10): industry filter on the "Pick your edition" grid
+  const edInd = $('#edInd', main);
+  if (edInd) edInd.addEventListener('change', () => $$('.crm-eds > li', main).forEach(li => { li.hidden = !!edInd.value && li.dataset.edInd !== edInd.value; }));
   // Plan cards: the lead line can wrap to two lines on some cards, which pushed their buttons lower (Primeform, Plotara).
   // Give every lead in a row the height of the tallest so prices and buttons line up (2026-12-03, same as Figma).
   const alignLeads = (root = main) => $$('.pr-cards', root).forEach(row => {
@@ -1369,6 +1487,15 @@
   { const sel = $('#priceIndustry'); if (sel) {
     const pane = $('#industryPricing'), bill = $('#billingPage'), pending = $('#pricingPending');
     const pill = bill && $('.save-pill', bill);
+    // 12/10 (user): one switch sits over tools whose annual saving differs (Save 20%, 2 months free, Save 15% ...).
+    // One wording for all of them -> that wording; mixed -> "Save up to 20%" (the largest saving, so it is never overstated).
+    // Shared-tier tools save 20%; tools with their own plans use their own label; tools sold elsewhere or priced with the team are left out.
+    const saveWord = ind => {
+      const list = (ind ? ind.products : BUSINESSES.flatMap(x => x.products)).filter(p => !p.status && !p.external && !isContact(p));
+      const words = new Set(list.map(p => p.page && p.page.plans ? p.page.plans.saveLabel || '' : 'Save 20%').filter(Boolean));
+      return words.size === 1 ? [...words][0] : 'Save up to 20%';
+    };
+    if (pill) pill.textContent = saveWord(null);
     const show = v => {
       const b = BUSINESSES.find(x => x.id === v);
       $$('.price-pane').forEach(pn => { pn.hidden = !!b; });
@@ -1400,9 +1527,7 @@
         ann.hidden = noAnnual; bill.hidden = false;
         dispatchEvent(new Event('resize')); // re-measure the sliding indicator
       }
-      // Own wording only when no shared-tier tool sits beside it (12/08: Sales and Marketing = BlueGen 20% + Pulse 15% -> Save 20%)
-      const own = b && !apHasTiers(b) && b.products.find(p => p.page && p.page.plans && p.page.plans.saveLabel);
-      if (pill) pill.textContent = own ? own.page.plans.saveLabel : 'Save 20%';
+      if (pill) pill.textContent = saveWord(b);
       const u = new URL(location.href); if (v) u.searchParams.set('industry', v); else u.searchParams.delete('industry'); history.replaceState(null, '', u);
     };
     const pre = q.get('industry'); if (pre && BUSINESSES.some(b => b.id === pre)) { sel.value = pre; show(pre); }

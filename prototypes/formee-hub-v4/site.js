@@ -107,7 +107,7 @@ window.FSite = (() => {
   const LOGO_FOOT = '<img class="hub-logo__img" src="assets/logo-formee.png" alt="Formee" width="110" height="28">';
 
   // Products for every industry (2026-12-09): kept out of the eight industry blocks, shown as one "Across industries" row in both mega menus
-  const ACROSS = ['ai-crm', 'reception-24-7', 'pulse-ledger'];
+  const ACROSS = ['ai-crm', 'reception-24-7']; // 12/10: Pulse Ledger moved into the AI CRM editions
   const acrossTools = () => ACROSS.map(s => BUSINESSES.flatMap(b => b.products).find(p => p.slug === s)).filter(Boolean);
   const acrossHTML = () => `
           <div class="mega-across mega-col" style="--i:8">

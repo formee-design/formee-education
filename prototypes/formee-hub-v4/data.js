@@ -7553,6 +7553,7 @@ window.FD = (() => {
         "rowScene": "cbThread",
         "scene": "cbGate",
         "pricing": "contact",
+        "archived": [{"date": "2026-12-10", "reason": "Statement pills replaced by a picture (user 12/10: CloseBird and PostHub opened the same way and the pills hid the point). Restore by copying back.", "from": {"page.statement": {"title": "An AI sales agent that works inside your rules.", "text": "CloseBird does the work between a new prospect and a booked meeting. Code, not the AI model, decides what can be sent.", "items": [["search", "Finds and researches prospects"], ["pen-line", "Drafts personal outreach"], ["messages-square", "Holds the conversation"], ["handshake", "Discusses price"], ["calendar-check", "Books meetings"], ["database", "Updates your CRM"]]}}}],
         "summary": "An AI sales agent that finds leads, talks to them and books meetings.",
         "desc": "CloseBird researches prospects, drafts outreach and handles replies across email, phone, messaging and social channels in one conversation per person. A rules engine checks every send and caps every discount, and a person approves before anything goes out.",
         "highlights": [
@@ -7582,15 +7583,56 @@ window.FD = (() => {
           ],
           "salesNote": "CloseBird is set up for your company with your channels, rules and price limits, so the Formee team plans and prices it with you.",
           "statement": {
+            "type": "relay",
             "title": "An AI sales agent that works inside your rules.",
             "text": "CloseBird does the work between a new prospect and a booked meeting. Code, not the AI model, decides what can be sent.",
-            "items": [
-              ["search", "Finds and researches prospects"],
-              ["pen-line", "Drafts personal outreach"],
-              ["messages-square", "Holds the conversation"],
-              ["handshake", "Discusses price"],
-              ["calendar-check", "Books meetings"],
-              ["database", "Updates your CRM"]
+            "from": "New prospect",
+            "to": "Meeting booked",
+            "stages": [
+              [
+                "search",
+                "Find and research",
+                "",
+                false
+              ],
+              [
+                "pen-line",
+                "Draft outreach",
+                "You approve each send",
+                true
+              ],
+              [
+                "messages-square",
+                "Hold the conversation",
+                "",
+                true
+              ],
+              [
+                "handshake",
+                "Discuss price",
+                "Past your cap, you decide",
+                true
+              ],
+              [
+                "calendar-check",
+                "Book the meeting",
+                "",
+                true
+              ],
+              [
+                "database",
+                "Update the CRM",
+                "",
+                false
+              ]
+            ],
+            "rail": "Rules in code check every message and call before it goes out",
+            "checks": [
+              "Opt-outs",
+              "Consent",
+              "Quiet hours",
+              "Daily limits",
+              "Price cap"
             ]
           },
           "features": [
@@ -7707,6 +7749,7 @@ window.FD = (() => {
         "rowScene": "phbFan",
         "scene": "phbApprove",
         "pricing": "contact",
+        "archived": [{"date": "2026-12-10", "reason": "Statement pills replaced by a picture (user 12/10: CloseBird and PostHub opened the same way and the pills hid the point). Restore by copying back.", "from": {"page.statement": {"title": "Your footage, edited and posted from your own computer.", "text": "PostHub is a desktop app for Windows, macOS and Linux. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.", "items": [["monitor", "Runs on your computer"], ["scissors", "Edits the footage you shot"], ["languages", "Chinese, Japanese and Korean subtitles"], ["mic", "Takes voice commands"], ["shield-check", "Posts only after you approve"], ["key-round", "Never asks for a paid AI key"]]}}}],
         "summary": "A desktop app that edits your video and posts it after you approve.",
         "desc": "PostHub is a desktop app for Windows, macOS and Linux. Drop in a video, say or type what you want, and it trims the reel, makes a version for each platform's frame, writes captions and adds English, Chinese, Japanese and Korean subtitles. Nothing is posted until you approve it.",
         "highlights": [
@@ -7736,15 +7779,55 @@ window.FD = (() => {
           ],
           "salesNote": "PostHub is set up on your own computer with your own platform connections, so the Formee team plans it with you.",
           "statement": {
+            "type": "local",
             "title": "Your footage, edited and posted from your own computer.",
-            "text": "PostHub is a desktop app for Windows, macOS and Linux. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.",
-            "items": [
-              ["monitor", "Runs on your computer"],
-              ["scissors", "Edits the footage you shot"],
-              ["languages", "Chinese, Japanese and Korean subtitles"],
-              ["mic", "Takes voice commands"],
-              ["shield-check", "Posts only after you approve"],
-              ["key-round", "Never asks for a paid AI key"]
+            "text": "PostHub is a desktop app. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.",
+            "box": "Your computer",
+            "os": "Windows, macOS or Linux",
+            "file": "One video",
+            "fileSub": "Dropped in",
+            "steps": [
+              [
+                "scissors",
+                "Cut and reframed",
+                null
+              ],
+              [
+                "captions",
+                "Subtitled",
+                [
+                  "EN",
+                  "中文",
+                  "日本語",
+                  "한국어"
+                ]
+              ],
+              [
+                "type",
+                "A caption for each platform",
+                null
+              ]
+            ],
+            "gate": "You approve",
+            "gateSub": "Click, or say yes",
+            "stays": "Media, drafts and keys stay here",
+            "out": [
+              [
+                "sparkles",
+                "AI requests",
+                "Free tiers only, or none with a local model",
+                null
+              ],
+              [
+                "send",
+                "The final post",
+                "In the right shape for each platform",
+                [
+                  "9:16",
+                  "1:1",
+                  "16:9"
+                ]
+              ]
             ]
           },
           "features": [
@@ -7857,235 +7940,13 @@ window.FD = (() => {
         "pricingSource": "No PostHub price in the folder or the 12/07 CEO email (summary 2-43: Concept 'not yet decided', Deck 'Free core plus optional Pro; no figure set yet', Benchmark proposes no figure, Manual 'not yet decided'). The code has no pricing, licence or payment code (code rule: 'Nothing you do in PostHub costs money'). Benchmark and Deck prices are competitors', not ours. Consult-type, CEO to confirm, 12/10."
       },
       {
-        "slug": "pulse-ledger",
-        "name": "Pulse Ledger",
-        "short": "Pulse Ledger",
-        "shortNote": "Summary 2-35 suggests the short-name chip 'Accounting'; on this site short renders as the product name (breadcrumb, View button, FAQ title, film label), so it stays Pulse Ledger (12/10).",
-        "rowScene": "pldMatch",
-        "scene": "pldPractice",
-        "summary": "Cloud accounting with a built-in CRM for Australian and Malaysian businesses.",
-        "desc": "Pulse Ledger keeps the books, invoices, bank reconciliation, GST, SST and e-invoicing in one place, with the sales pipeline on the same customer record. AI suggests matches and categories with a reason, and people approve before anything is posted or paid.",
-        "highlights": [
-          [
-            "Built for Australia and Malaysia",
-            "Designed to support GST and BAS, SST, MyInvois and Peppol in one product.",
-            "receipt"
-          ],
-          [
-            "Books and clients together",
-            "Pipeline, quotes, invoices and payments on the same contact.",
-            "users"
-          ],
-          [
-            "AI that shows its working",
-            "Every suggestion comes with a confidence score and a reason.",
-            "sparkles"
-          ]
-        ],
-        "page": {
-          "order": [
-            "statement",
-            "journey",
-            "features",
-            "ai",
-            "principles",
-            "pricing",
-            "faq"
-          ],
-          "statement": {
-            "title": "Your books and your clients, in one place.",
-            "text": "Pulse Ledger is cloud accounting with a CRM built in, for small businesses and accounting practices in Australia and Malaysia. AI prepares matches, drafts and reminders, and a person approves anything that is posted, paid or lodged.",
-            "items": [
-              ["book-open-check", "Double-entry books and invoices"],
-              ["landmark", "Bank feeds and reconciliation"],
-              ["receipt-text", "GST and BAS, SST"],
-              ["send", "MyInvois and Peppol e-invoicing"],
-              ["banknote", "Australian and Malaysian payroll"],
-              ["users", "Pipeline and client records"]
-            ]
-          },
-          "journey": {
-            "type": "close",
-            "title": "One month-end close, day by day.",
-            "text": "An example July close for one company. Tinted steps are prepared by agents, dark ones are done by a person, and the right column shows who approves each one.",
-            "months": [["July", 1], ["August", 6]],
-            "days": ["27", "28", "29", "30", "31", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
-            "periodEnd": 5,
-            "endLabel": "Period ends",
-            "steps": [
-              { "t": "Bank feeds in", "d": "Bank lines arrive each day.", "icon": "landmark", "from": 1, "to": 14, "bar": "Every day" },
-              { "t": "Pay run", "d": "July wages.", "icon": "banknote", "from": 2, "to": 2, "ai": true, "who": ["DR", "Owner", "approves the pay run"] },
-              { "t": "Reconcile", "d": "Bank lines matched to invoices and bills.", "icon": "link", "from": 6, "to": 8, "ai": true, "bar": "Matches suggested", "who": ["AH", "Bookkeeper", "approves each match"] },
-              { "t": "Review suggestions", "d": "Categories and receipts checked.", "icon": "sparkles", "from": 8, "to": 9, "ai": true, "bar": "Categories", "who": ["AH", "Bookkeeper", "accepts or changes"] },
-              { "t": "Lock July", "d": "The period is closed to changes.", "icon": "lock", "from": 10, "to": 10, "who": ["ML", "Accountant", "locks the period"] },
-              { "t": "GST or SST return", "d": "Figures prepared from the books.", "icon": "receipt-text", "from": 11, "to": 12, "ai": true, "bar": "Prepared", "who": ["ML", "Accountant", "reviews and signs off"] },
-              { "t": "Lodge", "d": "Submitted by a person, never by AI.", "icon": "send", "from": 14, "to": 14, "who": ["ML", "Accountant", "lodges the return"] }
-            ]
-          },
-          "features": [
-            {
-              "title": "Reconcile with a reason",
-              "text": "Bank lines come in through bank feeds. An agent suggests the match with a confidence score and a one-line reason, and a person approves it.",
-              "points": [
-                "Matched to invoices, bills and receipts",
-                "A confidence score and a plain-English reason",
-                "Nothing is posted until someone approves"
-              ],
-              "visual": "scene:pldMatch",
-              "still": true
-            },
-            {
-              "title": "Tax returns ready for sign-off",
-              "text": "GST and BAS in Australia and SST in Malaysia are prepared from the books in one tax centre. A person reviews the figures and lodges.",
-              "points": [
-                "Every return and its deadline in one list",
-                "Prepared from the posted books",
-                "AI never lodges a return"
-              ],
-              "visual": "scene:pldReturn",
-              "still": true
-            },
-            {
-              "title": "E-invoices with their status",
-              "text": "Pulse Ledger is designed to support MyInvois e-invoicing in Malaysia and Peppol in Australia. Each invoice shows where it is, from approved to validated.",
-              "points": [
-                "Designed to support MyInvois and Peppol",
-                "Status kept on the invoice",
-                "Sent only after approval"
-              ],
-              "visual": "scene:pldEinvoice",
-              "still": true
-            },
-            {
-              "title": "Every client company at a glance",
-              "text": "Accounting practices manage all their client companies with one login. One console shows where each client's close stands.",
-              "points": [
-                "One login for every client company",
-                "Items to reconcile, missing receipts and next deadline",
-                "Australian and Malaysian clients side by side"
-              ],
-              "visual": "scene:pldPractice",
-              "still": true
-            },
-            {
-              "title": "Clients and books on one record",
-              "text": "The sales pipeline, conversations, quotes, invoices and payments sit on the same contact, so sales and accounts see the same customer.",
-              "points": [
-                "Pipeline from lead to won",
-                "Quotes and unpaid invoices on the contact",
-                "Payment reminders drafted for approval"
-              ],
-              "visual": "scene:pldContact",
-              "still": true
-            }
-          ],
-          "ai": {
-            "type": "ask",
-            "title": "Ask the books in plain English.",
-            "text": "Search the whole ledger with a question. Answers point to the records they came from.",
-            "label": "Ask Pulse Ledger",
-            "who": "Harbour Creative · July",
-            "q": "Which clients still owe us from June?",
-            "a": "Three clients owe A$4,180 from June invoices. Reyes Plumbing owes the most: A$2,200 over two invoices, one of them 5 days overdue. Reminder drafts are ready for you to review.",
-            "sources": ["Receivables · June", "INV-1042", "INV-1051"],
-            "side": [
-              ["gauge", "A confidence score and a reason", "Every match, category and draft says how sure the agent is and why."],
-              ["user-check", "Drafts, never actions", "Agents do not post entries, calculate tax or pay, lodge returns, send money or change permissions."],
-              ["toggle-right", "Each agent can be switched off", "Turn any agent off for a company and that work stays manual."]
-            ]
-          },
-          "principles": {
-            "type": "rules",
-            "title": "Rules the books always keep.",
-            "items": [
-              ["scale", "Debits always equal credits.", "An entry that does not balance cannot be posted."],
-              ["undo-2", "Posted entries are reversed, not edited.", "A mistake is fixed with a reversing entry, so the history stays."],
-              ["lock", "Locked periods stay locked.", "Once a period is closed nothing changes inside it, and numbers never skip."]
-            ]
-          },
-          "faq": [
-            [
-              "Is Pulse Ledger part of Pulse?",
-              "No. Pulse Ledger is a different product from Pulse, Formee's social content tool. The two share only part of the name."
-            ],
-            [
-              "What is different for Australia and Malaysia?",
-              "Each company is set up for its country. Australian companies get GST and BAS, Single Touch Payroll and Peppol e-invoicing. Malaysian companies get SST, MyInvois e-invoicing and statutory payroll with EPF, SOCSO, EIS and PCB. Pulse Ledger is designed to support these schemes; check returns with your tax adviser before you lodge."
-            ],
-            [
-              "Can an accounting practice manage many clients?",
-              "Yes. A practice works across all its client companies with one login. The practice console shows each client's close status, items to reconcile, missing receipts and next deadline, and each client's books stay separate."
-            ],
-            [
-              "Does the AI post, pay or lodge anything?",
-              "No. Agents suggest matches, categories and drafts, each with a confidence score and a reason. A person approves anything that is posted, paid or lodged, and each agent can be switched off."
-            ],
-            [
-              "Where is my data kept?",
-              "Australian companies are hosted in Australia and Malaysian companies in Malaysia. The location is set when the company is created."
-            ],
-            [
-              "How much does it cost, and can I buy it today?",
-              "Plans are proposed per company a month with users included, from A$33. Pulse Ledger is not sold online yet, so request a demo and the Formee team will walk you through it."
-            ]
-          ],
-          "plans": {
-            "toggle": true,
-            "saveLabel": "2 months free",
-            "source": "Pulse Ledger folder (zips shared 12/09, summary 2-35): Financial and Accounting CRM - Price Benchmark (8 Dec 2026) ch.9 'Recommended pricing', per company a month, users included: Starter A$33 / Growth A$75 / Practice A$99 / Group A$459; Malaysia RM69 / RM159 / RM269 / RM949. Add-ons: extra user A$12 / RM20, extra entity A$99 / RM199, payroll employee A$5 (Growth 2, Practice 5, Group 25 included), Engage pack (lead, messaging and voice agents) A$49 / RM129 a month, included in Group, channel costs passed through. Annual prepaid = 2 months free (A$27.50 / 62.50 / 82.50 / 382.50 a month, exact, so two decimals kept). Agent counts per plan (5 / 11 / 14 / 17) are internal and not shown. The doc says 'Proposed prices are not yet in the product'; the code only has demo cost-plus prices (not used). Tax inclusion is not stated in the summary, so not shown. Not sold online (cart is in US dollars): Request a demo, no buy block. Shown in A$; RM only here. CEO to confirm name, prices and currency (12/10).",
-            "sub": "One price per company a month, with users included. Proposed prices in Australian dollars.",
-            "foot": "Engage pack: lead, messaging and voice agents for A$49 a month, included in Group. Prices in Australian dollars per company a month. Annual billing is two months free. Proposed prices, to be confirmed.",
-            "items": [
-              {
-                "name": "Starter",
-                "lead": "For one business getting started.",
-                "m": 33,
-                "a": 27.5,
-                "cur": "A$",
-                "cta": "demo",
-                "checks": ["1 user", "1 entity"]
-              },
-              {
-                "name": "Growth",
-                "lead": "For a small team that runs payroll.",
-                "m": 75,
-                "a": 62.5,
-                "cur": "A$",
-                "rec": true,
-                "cta": "demo",
-                "checks": ["3 users", "Payroll for 2 employees"]
-              },
-              {
-                "name": "Practice",
-                "lead": "For a larger team.",
-                "m": 99,
-                "a": 82.5,
-                "cur": "A$",
-                "cta": "demo",
-                "checks": ["5 users", "Payroll for 5 employees"]
-              },
-              {
-                "name": "Group",
-                "lead": "For groups with more than one entity.",
-                "m": 459,
-                "a": 382.5,
-                "cur": "A$",
-                "cta": "demo",
-                "checks": ["10 users", "3 entities", "Payroll for 25 employees", "Engage pack included"]
-              }
-            ]
-          }
-        },
-        "pricingSource": "Price Benchmark proposal (summary 2-35), see page.plans.source. Not in the cart: shown with Request a demo, 12/10."
-      },
-      {
         "slug": "ai-crm",
         "name": "AI CRM",
         "short": "AI CRM",
         "rowScene": "crmRow",
         "scene": "crmRow",
         "pricing": "contact",
-        "editions": 18,
+        "editions": 19,
         "heroPhoto": "assets/industries/sales-marketing-banner.jpg",
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
@@ -14768,174 +14629,127 @@ window.FD = (() => {
           "clipboard-check"
         ]
       ],
-      "page": {
+      "archived": [{"date": "2026-12-10", "reason": "Page refined (user 12/10): top two sections not convincing, every graphic a stack of cards, AI minis too wordy. Statement is now the record-once picture, the stages journey is removed, features 7 to 4 with new pictures, AI minis simplified. Restore by copying back.", "from": {"page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"], "page.statement": {"title": "Built for farms and agribusiness.", "text": "Start from a preset for your kind of farm in Australia or Malaysia, in English, Malay or Chinese.", "items": [["beef", "Graziers"], ["wheat", "Broadacre farms"], ["leaf", "Malaysian estates"], ["truck", "Aggregators"], ["building-2", "Agribusiness"]]}, "page.journey": {"type": "stages", "title": "From the paddock to the invoice.", "text": "One record moves through the whole system, so nothing is typed twice.", "steps": [{"t": "Set up", "d": "Paddocks, blocks, crops and mobs, set up from a preset for your farm.", "out": "Block 7", "outSub": "Wheat, 24 ha"}, {"t": "Record", "d": "Spray, feed and treatment records, by voice or tap, in the field.", "out": "36 L", "outSub": "Glyphosate used"}, {"t": "Get audit ready", "d": "Withholding dates and checklists fill from the records you keep.", "out": "11 of 12", "outSub": "Checklist items"}, {"t": "Sell", "d": "Contracts with buyers, and weighbridge tickets against each one.", "out": "79.60 t", "outSub": "Delivered"}, {"t": "Get paid", "d": "Invoices drafted from deliveries, for your team to approve.", "out": "A$28,019", "outSub": "Invoice draft"}]}, "page.features": [{"title": "Record once, updated everywhere", "text": "A spray record is saved once. Stock, the spray diary, traceability and block costs all update from it.", "points": ["Stock taken off as you record", "The spray diary ready for audits", "Costs and traceability by block"], "visual": "scene:acRecord", "still": true}, {"title": "Works in the field, with or without signal", "text": "Record on your phone in the paddock. Say what you did and AgriCore drafts the record for you to check. It syncs when you are back in range.", "points": ["Works offline on your phone", "Voice notes become draft records", "You check the draft before it is saved"], "visual": "scene:acField", "still": true}, {"title": "Livestock and withholding periods", "text": "Treatments are recorded against each mob, with the withholding and export slaughter interval dates worked out for you. A sale booked inside them is held for you to check.", "points": ["Mobs, paddocks and treatments", "Withholding dates from each record", "Sale bookings checked against them"], "visual": "scene:acStock", "still": true}, {"title": "Checklists that fill from your records", "text": "Switch on the certification checklists you use, such as LPA, Freshcare, GLOBALG.A.P. or MSPO. Items fill from the records you already keep, and gaps are shown before the audit.", "points": ["Checklists written as our own summaries", "Gaps shown before the audit", "Designed to support your certifier's review"], "visual": "scene:acAudit", "still": true}, {"title": "Contracts, weighbridge and invoices", "text": "Contracts with buyers sit next to the weighbridge tickets delivered against them. Invoices are drafted from the deliveries for your team to approve.", "points": ["Tonnes delivered against each contract", "Invoices drafted from deliveries", "Designed to support MyInvois in Malaysia"], "visual": "scene:acTrade", "still": true}, {"title": "Every agent is a switch", "text": "Each agent is switched on or off, with how far it may go: suggest, draft for approval, act after approval or act within limits. Try one in shadow mode first, and set a monthly cost cap for each.", "points": ["A level for each agent", "Shadow mode logs and sends nothing", "A monthly cost cap and an audit log"], "visual": "scene:acAgents", "still": true}], "page.ai": {"type": "minis", "title": "Agents that draft, while you decide.", "text": "Each agent has its own switch and level. Four of them at work:", "items": [["Crop advisory", "Turns what you saw in a block into a note for your agronomist to check.", "acMiniAdvice"], ["Market intelligence", "Sums up the week's prices for the crops you grow.", "acMiniMarket"], ["Document processing", "Reads dockets and invoices into records, matched to your orders.", "acMiniDocs"], ["Audit check", "Flags a withholding period or a missing record before it matters.", "acMiniCheck"]]}}}],
+        "page": {
         "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+            "statement",
+            "features",
+            "ai",
+            "principles",
+            "pricing",
+            "faq"
+          ],
         "statement": {
-          "title": "Built for farms and agribusiness.",
-          "text": "Start from a preset for your kind of farm in Australia or Malaysia, in English, Malay or Chinese.",
-          "items": [
-            [
-              "beef",
-              "Graziers"
+            "type": "hub",
+            "title": "Record it once. The whole farm keeps up.",
+            "text": "AgriCore joins the farm records, audits, sales and money that farms usually keep across three or four tools.",
+            "say": [
+              "mic",
+              "\"Sprayed Block 7, 1.5 litres a hectare.\""
             ],
-            [
-              "wheat",
-              "Broadacre farms"
+            "center": [
+              "sprout",
+              "Spray record",
+              "Block 7 · saved once"
             ],
-            [
-              "leaf",
-              "Malaysian estates"
+            "outs": [
+              [
+                "package",
+                "Stock",
+                "36 L taken off"
+              ],
+              [
+                "clipboard-check",
+                "Spray diary",
+                "Entry added"
+              ],
+              [
+                "calendar-check",
+                "Withholding",
+                "Harvest from 16 Dec"
+              ],
+              [
+                "coins",
+                "Block costs",
+                "Updated"
+              ]
             ],
-            [
-              "truck",
-              "Aggregators"
-            ],
-            [
-              "building-2",
-              "Agribusiness"
-            ]
-          ]
-        },
-        "journey": {
-          "type": "stages",
-          "title": "From the paddock to the invoice.",
-          "text": "One record moves through the whole system, so nothing is typed twice.",
-          "steps": [
-            {
-              "t": "Set up",
-              "d": "Paddocks, blocks, crops and mobs, set up from a preset for your farm.",
-              "out": "Block 7",
-              "outSub": "Wheat, 24 ha"
-            },
-            {
-              "t": "Record",
-              "d": "Spray, feed and treatment records, by voice or tap, in the field.",
-              "out": "36 L",
-              "outSub": "Glyphosate used"
-            },
-            {
-              "t": "Get audit ready",
-              "d": "Withholding dates and checklists fill from the records you keep.",
-              "out": "11 of 12",
-              "outSub": "Checklist items"
-            },
-            {
-              "t": "Sell",
-              "d": "Contracts with buyers, and weighbridge tickets against each one.",
-              "out": "79.60 t",
-              "outSub": "Delivered"
-            },
-            {
-              "t": "Get paid",
-              "d": "Invoices drafted from deliveries, for your team to approve.",
-              "out": "A$28,019",
-              "outSub": "Invoice draft"
-            }
-          ]
-        },
+            "foot": "Presets for graziers, broadacre farms, Malaysian estates, aggregators and agribusiness. In English, Malay or Chinese."
+          },
+        
         "features": [
-          {
-            "title": "Record once, updated everywhere",
-            "text": "A spray record is saved once. Stock, the spray diary, traceability and block costs all update from it.",
-            "points": [
-              "Stock taken off as you record",
-              "The spray diary ready for audits",
-              "Costs and traceability by block"
-            ],
-            "visual": "scene:acRecord",
-            "still": true
-          },
-          {
-            "title": "Works in the field, with or without signal",
-            "text": "Record on your phone in the paddock. Say what you did and AgriCore drafts the record for you to check. It syncs when you are back in range.",
-            "points": [
-              "Works offline on your phone",
-              "Voice notes become draft records",
-              "You check the draft before it is saved"
-            ],
-            "visual": "scene:acField",
-            "still": true
-          },
-          {
-            "title": "Livestock and withholding periods",
-            "text": "Treatments are recorded against each mob, with the withholding and export slaughter interval dates worked out for you. A sale booked inside them is held for you to check.",
-            "points": [
-              "Mobs, paddocks and treatments",
-              "Withholding dates from each record",
-              "Sale bookings checked against them"
-            ],
-            "visual": "scene:acStock",
-            "still": true
-          },
-          {
-            "title": "Checklists that fill from your records",
-            "text": "Switch on the certification checklists you use, such as LPA, Freshcare, GLOBALG.A.P. or MSPO. Items fill from the records you already keep, and gaps are shown before the audit.",
-            "points": [
-              "Checklists written as our own summaries",
-              "Gaps shown before the audit",
-              "Designed to support your certifier's review"
-            ],
-            "visual": "scene:acAudit",
-            "still": true
-          },
-          {
-            "title": "Contracts, weighbridge and invoices",
-            "text": "Contracts with buyers sit next to the weighbridge tickets delivered against them. Invoices are drafted from the deliveries for your team to approve.",
-            "points": [
-              "Tonnes delivered against each contract",
-              "Invoices drafted from deliveries",
-              "Designed to support MyInvois in Malaysia"
-            ],
-            "visual": "scene:acTrade",
-            "still": true
-          },
-          {
-            "title": "Every agent is a switch",
-            "text": "Each agent is switched on or off, with how far it may go: suggest, draft for approval, act after approval or act within limits. Try one in shadow mode first, and set a monthly cost cap for each.",
-            "points": [
-              "A level for each agent",
-              "Shadow mode logs and sends nothing",
-              "A monthly cost cap and an audit log"
-            ],
-            "visual": "scene:acAgents",
-            "still": true
-          }
-        ],
+            {
+              "title": "Works in the field, with or without signal",
+              "text": "Say what you did in the paddock. AgriCore drafts the record on your phone, and it syncs when you are back in range.",
+              "points": [
+                "Works offline on your phone",
+                "Voice notes become draft records",
+                "You check the draft before it is saved"
+              ],
+              "visual": "scene:acxField",
+              "still": true
+            },
+            {
+              "title": "Withholding periods, worked out for you",
+              "text": "Treatments and sprays set their own withholding dates. A sale or harvest booked inside them is held for you to check.",
+              "points": [
+                "Dates from each treatment record",
+                "Sales checked against them",
+                "Livestock and crops alike"
+              ],
+              "visual": "scene:acxWithhold",
+              "still": true
+            },
+            {
+              "title": "Audit checklists that fill themselves",
+              "text": "Switch on the checklists you use, such as LPA, Freshcare, GLOBALG.A.P. or MSPO. Items fill from your records and gaps show before the audit.",
+              "points": [
+                "Filled from the records you keep",
+                "Gaps shown before the audit",
+                "Designed to support your certifier's review"
+              ],
+              "visual": "scene:acxAudit",
+              "still": true
+            },
+            {
+              "title": "From the weighbridge to the invoice",
+              "text": "Each load is weighed against its contract, and the invoice is drafted from the deliveries for your team to approve.",
+              "points": [
+                "Tonnes delivered against each contract",
+                "Invoices drafted from deliveries",
+                "Designed to support MyInvois in Malaysia"
+              ],
+              "visual": "scene:acxTrade",
+              "still": true
+            }
+          ],
         "ai": {
-          "type": "minis",
-          "title": "Agents that draft, while you decide.",
-          "text": "Each agent has its own switch and level. Four of them at work:",
-          "items": [
-            [
-              "Crop advisory",
-              "Turns what you saw in a block into a note for your agronomist to check.",
-              "acMiniAdvice"
-            ],
-            [
-              "Market intelligence",
-              "Sums up the week's prices for the crops you grow.",
-              "acMiniMarket"
-            ],
-            [
-              "Document processing",
-              "Reads dockets and invoices into records, matched to your orders.",
-              "acMiniDocs"
-            ],
-            [
-              "Audit check",
-              "Flags a withholding period or a missing record before it matters.",
-              "acMiniCheck"
+            "type": "minis",
+            "title": "Agents that draft, while you decide.",
+            "text": "Each agent has its own switch, level and monthly cost cap. Four of them at work:",
+            "items": [
+              [
+                "Crop advisory",
+                "Field notes become a note for your agronomist.",
+                "acxMiniAdvice"
+              ],
+              [
+                "Market intelligence",
+                "A weekly price summary for your crops.",
+                "acxMiniMarket"
+              ],
+              [
+                "Document processing",
+                "Dockets read and matched to your orders.",
+                "acxMiniDocs"
+              ],
+              [
+                "Audit check",
+                "Withholding and missing records flagged early.",
+                "acxMiniCheck"
+              ]
             ]
-          ]
-        },
+          },
         "principles": {
           "type": "rules",
           "title": "Rules AgriCore always keeps.",
@@ -15072,6 +14886,7 @@ window.FD = (() => {
           "shield-check"
         ]
       ],
+      "archived": [{"date": "2026-12-10", "reason": "Signoff journey (4 cards with a line, two checks and a role each) had too much text (user 12/10). Replaced by the baton picture: agents draft, people approve. Restore by copying back.", "from": {"page.journey": {"type": "signoff", "title": "Who signs off each step of a sale.", "text": "Agents do the drafting. The people you choose approve what costs money.", "steps": [{"t": "Enquiry", "d": "A reply drafted for every message.", "checks": ["Customer record made", "Test drive offered"], "who": "Sales executive"}, {"t": "Deal", "d": "Price, discount and trade-in agreed.", "checks": ["Discount inside your limit", "Trade-in value checked"], "who": "Branch manager"}, {"t": "Finance", "d": "The paperwork pack for the bank.", "checks": ["Every document in the pack", "Customer details masked"], "who": "Finance officer"}, {"t": "Handover", "d": "The car, the papers and the keys.", "checks": ["Transfer papers ready", "First service booked"], "who": "Sales manager"}]}}}],
       "page": {
         "order": [
           "statement",
@@ -15105,45 +14920,41 @@ window.FD = (() => {
           ]
         },
         "journey": {
-          "type": "signoff",
+          "type": "baton",
           "title": "Who signs off each step of a sale.",
-          "text": "Agents do the drafting. The people you choose approve what costs money.",
+          "text": "Agents draft. The people you choose approve.",
+          "lanes": [
+            "Agents draft",
+            "People approve"
+          ],
           "steps": [
             {
               "t": "Enquiry",
-              "d": "A reply drafted for every message.",
-              "checks": [
-                "Customer record made",
-                "Test drive offered"
-              ],
-              "who": "Sales executive"
+              "icon": "message-square",
+              "draft": "A reply to every message",
+              "who": "Sales executive",
+              "ok": "Test drive offered"
             },
             {
               "t": "Deal",
-              "d": "Price, discount and trade-in agreed.",
-              "checks": [
-                "Discount inside your limit",
-                "Trade-in value checked"
-              ],
-              "who": "Branch manager"
+              "icon": "handshake",
+              "draft": "Price and trade-in offer",
+              "who": "Branch manager",
+              "ok": "Discount inside your limit"
             },
             {
               "t": "Finance",
-              "d": "The paperwork pack for the bank.",
-              "checks": [
-                "Every document in the pack",
-                "Customer details masked"
-              ],
-              "who": "Finance officer"
+              "icon": "landmark",
+              "draft": "The pack for the bank",
+              "who": "Finance officer",
+              "ok": "Every document in"
             },
             {
               "t": "Handover",
-              "d": "The car, the papers and the keys.",
-              "checks": [
-                "Transfer papers ready",
-                "First service booked"
-              ],
-              "who": "Sales manager"
+              "icon": "key-round",
+              "draft": "Transfer papers",
+              "who": "Sales manager",
+              "ok": "First service booked"
             }
           ]
         },
@@ -15467,6 +15278,7 @@ window.FD = (() => {
           "toggle-right"
         ]
       ],
+      "archived": [{"date": "2026-12-10", "reason": "Tessera refresh (user 12/10: the page looked empty, graphics too sparse). Statement pills replaced by the mosaic picture; feature pictures tx* replaced by denser tx2* screens. Old scenes stay in scenes.js. Restore by copying back.", "from": {"page.statement": {"title": "Built for managed service providers.", "text": "For IT teams of 10 to 100 technicians, starting in Malaysia, Singapore and Australia.", "items": [["server", "MSPs"], ["laptop", "IT service companies"], ["network", "Systems integrators"], ["handshake", "Reseller partners"]]}, "page.features[].visual": ["scene:txWon", "scene:txSla", "scene:txDispatch", "scene:txBill", "scene:txApprove", "scene:txSwitch"]}}],
       "page": {
         "order": [
           "statement",
@@ -15477,26 +15289,63 @@ window.FD = (() => {
           "faq"
         ],
         "statement": {
+          "type": "mosaic",
           "title": "Built for managed service providers.",
-          "text": "For IT teams of 10 to 100 technicians, starting in Malaysia, Singapore and Australia.",
-          "items": [
+          "text": "For MSPs, IT service companies, systems integrators and reseller partners with 10 to 100 technicians.",
+          "center": [
+            "HD",
+            "Harbour Dental",
+            "Managed IT · 42 seats",
             [
-              "server",
-              "MSPs"
-            ],
-            [
-              "laptop",
-              "IT service companies"
-            ],
-            [
-              "network",
-              "Systems integrators"
-            ],
-            [
-              "handshake",
-              "Reseller partners"
+              "Sold, delivered and billed here",
+              "Every agent draft waits for a person"
             ]
-          ]
+          ],
+          "tiles": [
+            [
+              "workflow",
+              "Pipeline",
+              "Renewal in March"
+            ],
+            [
+              "file-text",
+              "Quote",
+              "Q-1042 accepted"
+            ],
+            [
+              "file-pen-line",
+              "Agreement",
+              "Gold · 4h response"
+            ],
+            [
+              "ticket",
+              "Tickets",
+              "3 open · 1 near breach",
+              72
+            ],
+            [
+              "clock",
+              "Time",
+              "18.5 h this month",
+              62
+            ],
+            [
+              "monitor",
+              "Assets",
+              "42 laptops · 2 servers"
+            ],
+            [
+              "receipt",
+              "Invoice",
+              "December drafted"
+            ],
+            [
+              "chart-column",
+              "Report",
+              "Monthly report drafted"
+            ]
+          ],
+          "foot": "One client record across sales, service desk, projects, billing and assets. Example client and figures."
         },
         "journey": {
           "type": "phases",
@@ -15556,7 +15405,7 @@ window.FD = (() => {
               "Quotes and contracts from the pipeline",
               "No copying between teams"
             ],
-            "visual": "scene:txWon",
+            "visual": "scene:tx2Won",
             "still": true
           },
           {
@@ -15567,7 +15416,7 @@ window.FD = (() => {
               "Close-to-breach tickets first",
               "Replies drafted for the desk"
             ],
-            "visual": "scene:txSla",
+            "visual": "scene:tx2Sla",
             "still": true
           },
           {
@@ -15578,7 +15427,7 @@ window.FD = (() => {
               "New work into free slots",
               "Time logged on the job"
             ],
-            "visual": "scene:txDispatch",
+            "visual": "scene:tx2Disp",
             "still": true
           },
           {
@@ -15589,7 +15438,7 @@ window.FD = (() => {
               "Extra time added to the invoice",
               "Checked before it is sent"
             ],
-            "visual": "scene:txBill",
+            "visual": "scene:tx2Bill",
             "still": true
           },
           {
@@ -15600,7 +15449,7 @@ window.FD = (() => {
               "Approval locked on",
               "Calls and documents always need a person"
             ],
-            "visual": "scene:txApprove",
+            "visual": "scene:tx2Appr",
             "still": true
           },
           {
@@ -15611,7 +15460,7 @@ window.FD = (() => {
               "Data kept when hidden",
               "Every change logged"
             ],
-            "visual": "scene:txSwitch",
+            "visual": "scene:tx2Sw",
             "still": true
           }
         ],
@@ -16088,6 +15937,7 @@ window.FD = (() => {
           "shield-check"
         ]
       ],
+      "archived": [{"date": "2026-12-10", "reason": "Statement pills replaced by the preset picture (user 12/10: review the whole Marine page). Restore by copying back.", "from": {"page.statement": {"title": "Built for businesses on the water.", "text": "Start from a preset for your kind of business, then switch on only what you run.", "items": [["anchor", "Marinas and harbours"], ["wrench", "Boatyards and dealers"], ["sailboat", "Charter and rental"], ["waves", "Dive centres"], ["fish", "Aquariums"], ["fish-symbol", "Aquaculture"]]}}}],
       "page": {
         "order": [
           "statement",
@@ -16098,16 +15948,18 @@ window.FD = (() => {
           "faq"
         ],
         "statement": {
+          "type": "preset",
           "title": "Built for businesses on the water.",
           "text": "Start from a preset for your kind of business, then switch on only what you run.",
-          "items": [
+          "pickLabel": "Your kind of business",
+          "presets": [
             [
               "anchor",
-              "Marinas and harbours"
+              "Marina and harbour"
             ],
             [
               "wrench",
-              "Boatyards and dealers"
+              "Boatyard and dealer"
             ],
             [
               "sailboat",
@@ -16115,17 +15967,62 @@ window.FD = (() => {
             ],
             [
               "waves",
-              "Dive centres"
+              "Dive centre"
             ],
             [
               "fish",
-              "Aquariums"
+              "Aquarium"
             ],
             [
               "fish-symbol",
               "Aquaculture"
             ]
-          ]
+          ],
+          "sel": 0,
+          "modsLabel": "Switched on by this preset",
+          "mods": [
+            [
+              "map",
+              "Berths and marina map",
+              true
+            ],
+            [
+              "wrench",
+              "Service and boatyard",
+              true
+            ],
+            [
+              "receipt",
+              "Billing and payments",
+              true
+            ],
+            [
+              "message-circle",
+              "Messages and owner portal",
+              true
+            ],
+            [
+              "sailboat",
+              "Charters and rentals",
+              false
+            ],
+            [
+              "waves",
+              "Dive and water centre",
+              false
+            ],
+            [
+              "fish",
+              "Aquarium tickets",
+              false
+            ],
+            [
+              "fish-symbol",
+              "Aquaculture batches",
+              false
+            ]
+          ],
+          "foot": "Every feature has its own switch. A feature switched off is hidden, and the change is logged."
         },
         "journey": {
           "type": "flow",
@@ -16648,6 +16545,272 @@ window.FD = (() => {
           ]
         }
       }
+    },
+    {
+      "slug": "pulse-ledger",
+      "name": "Pulse Ledger",
+      "short": "Pulse Ledger",
+      "parent": "ai-crm",
+      "ind": "Accounting",
+      "icon": "book-open-check",
+      "shortNote": "Summary 2-35 suggests the short-name chip 'Accounting'; on this site short renders as the product name (breadcrumb, View button, FAQ title, film label), so it stays Pulse Ledger (12/10).",
+      "from": "From A$33 per company a month",
+      "rowScene": "pldMatch",
+      "scene": "pldPractice",
+      "summary": "Cloud accounting with a built-in CRM for Australian and Malaysian businesses.",
+      "desc": "Pulse Ledger keeps the books, invoices, bank reconciliation, GST, SST and e-invoicing in one place, with the sales pipeline on the same customer record. AI suggests matches and categories with a reason, and people approve before anything is posted or paid.",
+      "highlights": [
+        [
+          "Built for Australia and Malaysia",
+          "Designed to support GST and BAS, SST, MyInvois and Peppol in one product.",
+          "receipt"
+        ],
+        [
+          "Books and clients together",
+          "Pipeline, quotes, invoices and payments on the same contact.",
+          "users"
+        ],
+        [
+          "AI that shows its working",
+          "Every suggestion comes with a confidence score and a reason.",
+          "sparkles"
+        ]
+      ],
+      "archived": [{"date": "2026-12-10", "reason": "Placement: was a standalone product in Sales and Marketing and in the mega menu Across industries. Moved into the AI CRM editions as the 19th (user decision; summary 2-35 calls it a Pulse CRM family edition). Restore by moving the object back to the Sales and Marketing products and adding pulse-ledger to site.js ACROSS.", "from": {"business": "sales-marketing", "ACROSS": true}}, {"date": "2026-12-10", "reason": "Statement pills replaced by the Australia and Malaysia picture (user 12/10). Restore by copying back.", "from": {"page.statement": {"title": "Your books and your clients, in one place.", "text": "Pulse Ledger is cloud accounting with a CRM built in, for small businesses and accounting practices in Australia and Malaysia. AI prepares matches, drafts and reminders, and a person approves anything that is posted, paid or lodged.", "items": [["book-open-check", "Double-entry books and invoices"], ["landmark", "Bank feeds and reconciliation"], ["receipt-text", "GST and BAS, SST"], ["send", "MyInvois and Peppol e-invoicing"], ["banknote", "Australian and Malaysian payroll"], ["users", "Pipeline and client records"]]}}}],
+      "page": {
+        "order": [
+          "statement",
+          "journey",
+          "features",
+          "ai",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "statement": {
+          "type": "twin",
+          "title": "Australian and Malaysian books, in one place.",
+          "text": "Cloud accounting with a CRM built in, for small businesses and accounting practices. AI prepares matches, drafts and reminders, and a person approves anything that is posted, paid or lodged.",
+          "cols": [
+            [
+              "AU",
+              "Australia"
+            ],
+            [
+              "MY",
+              "Malaysia"
+            ]
+          ],
+          "rows": [
+            [
+              "receipt-text",
+              "Tax returns",
+              [
+                "GST and BAS",
+                "SST"
+              ]
+            ],
+            [
+              "send",
+              "E-invoicing",
+              [
+                "Peppol",
+                "MyInvois"
+              ]
+            ],
+            [
+              "banknote",
+              "Payroll",
+              [
+                "Single Touch Payroll",
+                "EPF, SOCSO, EIS and PCB"
+              ]
+            ],
+            [
+              "map-pin",
+              "Data kept in",
+              [
+                "Australia",
+                "Malaysia"
+              ]
+            ]
+          ],
+          "spine": "One ledger, one CRM, and one login for every client company",
+          "foot": "Designed to support each country's tax, payroll and e-invoicing rules."
+        },
+        "journey": {
+          "type": "close",
+          "title": "One month-end close, day by day.",
+          "text": "An example July close for one company. Tinted steps are prepared by agents, dark ones are done by a person, and the right column shows who approves each one.",
+          "months": [["July", 1], ["August", 6]],
+          "days": ["27", "28", "29", "30", "31", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+          "periodEnd": 5,
+          "endLabel": "Period ends",
+          "steps": [
+            { "t": "Bank feeds in", "d": "Bank lines arrive each day.", "icon": "landmark", "from": 1, "to": 14, "bar": "Every day" },
+            { "t": "Pay run", "d": "July wages.", "icon": "banknote", "from": 2, "to": 2, "ai": true, "who": ["DR", "Owner", "approves the pay run"] },
+            { "t": "Reconcile", "d": "Bank lines matched to invoices and bills.", "icon": "link", "from": 6, "to": 8, "ai": true, "bar": "Matches suggested", "who": ["AH", "Bookkeeper", "approves each match"] },
+            { "t": "Review suggestions", "d": "Categories and receipts checked.", "icon": "sparkles", "from": 8, "to": 9, "ai": true, "bar": "Categories", "who": ["AH", "Bookkeeper", "accepts or changes"] },
+            { "t": "Lock July", "d": "The period is closed to changes.", "icon": "lock", "from": 10, "to": 10, "who": ["ML", "Accountant", "locks the period"] },
+            { "t": "GST or SST return", "d": "Figures prepared from the books.", "icon": "receipt-text", "from": 11, "to": 12, "ai": true, "bar": "Prepared", "who": ["ML", "Accountant", "reviews and signs off"] },
+            { "t": "Lodge", "d": "Submitted by a person, never by AI.", "icon": "send", "from": 14, "to": 14, "who": ["ML", "Accountant", "lodges the return"] }
+          ]
+        },
+        "features": [
+          {
+            "title": "Reconcile with a reason",
+            "text": "Bank lines come in through bank feeds. An agent suggests the match with a confidence score and a one-line reason, and a person approves it.",
+            "points": [
+              "Matched to invoices, bills and receipts",
+              "A confidence score and a plain-English reason",
+              "Nothing is posted until someone approves"
+            ],
+            "visual": "scene:pldMatch",
+            "still": true
+          },
+          {
+            "title": "Tax returns ready for sign-off",
+            "text": "GST and BAS in Australia and SST in Malaysia are prepared from the books in one tax centre. A person reviews the figures and lodges.",
+            "points": [
+              "Every return and its deadline in one list",
+              "Prepared from the posted books",
+              "AI never lodges a return"
+            ],
+            "visual": "scene:pldReturn",
+            "still": true
+          },
+          {
+            "title": "E-invoices with their status",
+            "text": "Pulse Ledger is designed to support MyInvois e-invoicing in Malaysia and Peppol in Australia. Each invoice shows where it is, from approved to validated.",
+            "points": [
+              "Designed to support MyInvois and Peppol",
+              "Status kept on the invoice",
+              "Sent only after approval"
+            ],
+            "visual": "scene:pldEinvoice",
+            "still": true
+          },
+          {
+            "title": "Every client company at a glance",
+            "text": "Accounting practices manage all their client companies with one login. One console shows where each client's close stands.",
+            "points": [
+              "One login for every client company",
+              "Items to reconcile, missing receipts and next deadline",
+              "Australian and Malaysian clients side by side"
+            ],
+            "visual": "scene:pldPractice",
+            "still": true
+          },
+          {
+            "title": "Clients and books on one record",
+            "text": "The sales pipeline, conversations, quotes, invoices and payments sit on the same contact, so sales and accounts see the same customer.",
+            "points": [
+              "Pipeline from lead to won",
+              "Quotes and unpaid invoices on the contact",
+              "Payment reminders drafted for approval"
+            ],
+            "visual": "scene:pldContact",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "ask",
+          "title": "Ask the books in plain English.",
+          "text": "Search the whole ledger with a question. Answers point to the records they came from.",
+          "label": "Ask Pulse Ledger",
+          "who": "Harbour Creative · July",
+          "q": "Which clients still owe us from June?",
+          "a": "Three clients owe A$4,180 from June invoices. Reyes Plumbing owes the most: A$2,200 over two invoices, one of them 5 days overdue. Reminder drafts are ready for you to review.",
+          "sources": ["Receivables · June", "INV-1042", "INV-1051"],
+          "side": [
+            ["gauge", "A confidence score and a reason", "Every match, category and draft says how sure the agent is and why."],
+            ["user-check", "Drafts, never actions", "Agents do not post entries, calculate tax or pay, lodge returns, send money or change permissions."],
+            ["toggle-right", "Each agent can be switched off", "Turn any agent off for a company and that work stays manual."]
+          ]
+        },
+        "principles": {
+          "type": "rules",
+          "title": "Rules the books always keep.",
+          "items": [
+            ["scale", "Debits always equal credits.", "An entry that does not balance cannot be posted."],
+            ["undo-2", "Posted entries are reversed, not edited.", "A mistake is fixed with a reversing entry, so the history stays."],
+            ["lock", "Locked periods stay locked.", "Once a period is closed nothing changes inside it, and numbers never skip."]
+          ]
+        },
+        "faq": [
+          [
+            "Is Pulse Ledger part of Pulse?",
+            "No. Pulse Ledger is a different product from Pulse, Formee's social content tool. The two share only part of the name."
+          ],
+          [
+            "What is different for Australia and Malaysia?",
+            "Each company is set up for its country. Australian companies get GST and BAS, Single Touch Payroll and Peppol e-invoicing. Malaysian companies get SST, MyInvois e-invoicing and statutory payroll with EPF, SOCSO, EIS and PCB. Pulse Ledger is designed to support these schemes; check returns with your tax adviser before you lodge."
+          ],
+          [
+            "Can an accounting practice manage many clients?",
+            "Yes. A practice works across all its client companies with one login. The practice console shows each client's close status, items to reconcile, missing receipts and next deadline, and each client's books stay separate."
+          ],
+          [
+            "Does the AI post, pay or lodge anything?",
+            "No. Agents suggest matches, categories and drafts, each with a confidence score and a reason. A person approves anything that is posted, paid or lodged, and each agent can be switched off."
+          ],
+          [
+            "Where is my data kept?",
+            "Australian companies are hosted in Australia and Malaysian companies in Malaysia. The location is set when the company is created."
+          ],
+          [
+            "How much does it cost, and can I buy it today?",
+            "Plans are proposed per company a month with users included, from A$33. Pulse Ledger is not sold online yet, so request a demo and the Formee team will walk you through it."
+          ]
+        ],
+        "plans": {
+          "toggle": true,
+          "saveLabel": "2 months free",
+          "source": "Pulse Ledger folder (zips shared 12/09, summary 2-35): Financial and Accounting CRM - Price Benchmark (8 Dec 2026) ch.9 'Recommended pricing', per company a month, users included: Starter A$33 / Growth A$75 / Practice A$99 / Group A$459; Malaysia RM69 / RM159 / RM269 / RM949. Add-ons: extra user A$12 / RM20, extra entity A$99 / RM199, payroll employee A$5 (Growth 2, Practice 5, Group 25 included), Engage pack (lead, messaging and voice agents) A$49 / RM129 a month, included in Group, channel costs passed through. Annual prepaid = 2 months free (A$27.50 / 62.50 / 82.50 / 382.50 a month, exact, so two decimals kept). Agent counts per plan (5 / 11 / 14 / 17) are internal and not shown. The doc says 'Proposed prices are not yet in the product'; the code only has demo cost-plus prices (not used). Tax inclusion is not stated in the summary, so not shown. Not sold online (cart is in US dollars): Request a demo, no buy block. Shown in A$; RM only here. CEO to confirm name, prices and currency (12/10).",
+          "sub": "One price per company a month, with users included. Proposed prices in Australian dollars.",
+          "foot": "Engage pack: lead, messaging and voice agents for A$49 a month, included in Group. Prices in Australian dollars per company a month. Annual billing is two months free. Proposed prices, to be confirmed.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For one business getting started.",
+              "m": 33,
+              "a": 27.5,
+              "cur": "A$",
+              "cta": "demo",
+              "checks": ["1 user", "1 entity"]
+            },
+            {
+              "name": "Growth",
+              "lead": "For a small team that runs payroll.",
+              "m": 75,
+              "a": 62.5,
+              "cur": "A$",
+              "rec": true,
+              "cta": "demo",
+              "checks": ["3 users", "Payroll for 2 employees"]
+            },
+            {
+              "name": "Practice",
+              "lead": "For a larger team.",
+              "m": 99,
+              "a": 82.5,
+              "cur": "A$",
+              "cta": "demo",
+              "checks": ["5 users", "Payroll for 5 employees"]
+            },
+            {
+              "name": "Group",
+              "lead": "For groups with more than one entity.",
+              "m": 459,
+              "a": 382.5,
+              "cur": "A$",
+              "cta": "demo",
+              "checks": ["10 users", "3 entities", "Payroll for 25 employees", "Engage pack included"]
+            }
+          ]
+        }
+      },
+      "pricingSource": "Price Benchmark proposal (summary 2-35), see page.plans.source. Not in the cart: shown with Request a demo, 12/10."
     }
   ];
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; }
