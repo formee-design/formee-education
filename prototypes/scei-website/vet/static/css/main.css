@@ -132,13 +132,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .staff-menu-btn { display: inline-flex; align-items: center; gap: 4px; color: #fff; font: 700 15px/20px var(--font-body); }
 .staff-menu-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .staff-menu-btn .icon { width: 16px; height: 16px; transition: transform .15s; }
-.staff-menu-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
 .staff-menu-panel {
   position: absolute; top: calc(100% + 8px); left: -16px; z-index: 60; min-width: 280px; margin: 0; padding: 8px 0; list-style: none;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-search);
 }
 .staff-menu-panel[hidden] { display: none; }
-.utility-bar .staff-menu-panel a { display: block; padding: 10px 16px; color: var(--text); font: 400 16px/24px var(--font-body); white-space: nowrap; }
+.utility-bar .staff-menu-panel a { display: block; padding: 10px 16px; color: var(--text); font: 400 14px/20px var(--font-body); white-space: nowrap; }
 .utility-bar .staff-menu-panel a:hover, .utility-bar .staff-menu-panel a:focus-visible { background: var(--bg-tint); color: var(--link); text-decoration: none; }
 .utility-bar .staff-menu-panel a:focus-visible { outline-offset: -3px; }
 
