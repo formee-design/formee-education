@@ -3490,6 +3490,8 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .rec__top small { color: var(--color-neutral-500); }
 /* Automation log icons: filled industry-colour tile, white icon */
 .feed__ico { background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 6px 14px color-mix(in srgb, var(--c2) 22%, transparent); color: var(--color-neutral-0); }
+/* Automation log tags follow Figma (12/10): grey chip with a neutral-300 outline, 14px */
+.feed__tag { background: var(--color-neutral-200); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
 
 /* =====================================================================
    SMS views as photo placeholders + Lumina page rework (2026-11-30)
@@ -3505,12 +3507,13 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .lanes__name { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); }
 .lanes__name b { display: block; font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
 .lanes__name small { display: block; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
-.lanes__ico { display: grid; place-items: center; flex: none; width: var(--spacing-5xl); height: var(--spacing-5xl); border-radius: var(--radius-xl); background: var(--color-neutral-0); color: var(--color-neutral-700); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+.lanes__ico { display: grid; place-items: center; flex: none; width: var(--spacing-5xl); height: var(--spacing-5xl); border-radius: var(--radius-xl); background: var(--color-neutral-0); color: var(--color-neutral-700); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); }
 .lanes__row--1 .lanes__ico { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--color-neutral-0); box-shadow: none; }
 .lanes__track { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--spacing-md); align-items: stretch; }
-.lanes__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--color-neutral-200); }
-.lanes__row--1 .lanes__track::before { border-color: color-mix(in srgb, var(--c2) 30%, transparent); }
-.lanes__step { position: relative; grid-row: 1; padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+/* Dashed guide line, 4 on / 2 off, as in Figma (12/10) */
+.lanes__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.6px; translate: 0 -50%; background: repeating-linear-gradient(90deg, var(--color-neutral-400) 0 4px, transparent 4px 6px); }
+.lanes__row--1 .lanes__track::before { background: repeating-linear-gradient(90deg, var(--color-neutral-500) 0 4px, transparent 4px 6px); }
+.lanes__step { position: relative; grid-row: 1; padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); }
 .lanes__row--1 .lanes__step { background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 8px 20px color-mix(in srgb, var(--c2) 24%, transparent); border-radius: var(--radius-2xl); }
 .lanes__step b { font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
 .lanes__step p { margin-top: var(--spacing-xs); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-600); }
@@ -4759,12 +4762,13 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .day__item { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--spacing-sm); overflow: hidden; border-radius: var(--radius-md); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); font-weight: var(--font-weight-medium); white-space: nowrap; }
 .day__item small { font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); font-weight: var(--font-weight-regular); opacity: .8; }
 .day__item.is-kids { background: var(--color-badge-blue-bg); color: var(--color-badge-blue-text); }
-.day__item.is-bot { background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); border: var(--border-width-1) solid var(--color-badge-orange-text); }
+.day__item.is-bot { background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); border: var(--border-width-1) dashed var(--color-badge-orange-text); }
 .day__item.is-park { background: var(--color-neutral-50); border: var(--border-width-1) dashed var(--color-neutral-300); color: var(--color-neutral-500); }
 .day__item.is-report { background: var(--color-neutral-900); color: var(--color-neutral-0); }
+/* Notes sit under the day box, not inside it (Figma 12/10) */
 .day__notes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-lg); }
-.day__note { display: flex; gap: var(--spacing-sm); padding: var(--spacing-md); border-radius: var(--radius-lg); background: var(--color-neutral-50); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-700); }
-.day__note svg { flex: none; margin-top: 2px; color: var(--color-badge-orange-text); }
+.day__note { display: flex; gap: var(--spacing-sm); padding: var(--spacing-md); border-radius: var(--radius-lg); background: var(--color-neutral-100); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-700); }
+.day__note svg { flex: none; margin-top: 2px; color: var(--color-neutral-700); }
 .day__note b { display: block; color: var(--color-neutral-900); font-weight: var(--font-weight-semibold); }
 /* Calm panel visual (2026-12-01): one window with a title and a plain table or list, bleeding off the bottom right of the stage */
 .pnl__layer { position: absolute; left: 6%; top: 8%; right: -6%; bottom: -8%; border-radius: var(--radius-3xl); background: var(--color-neutral-0); opacity: .5; }

@@ -741,8 +741,8 @@
           <div class="day__hours"><i></i><div>${hrs.map(h => `<span style="left:${pos(h)}">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</span>`).join('')}</div></div>
           ${a.tracks.map(t => `<div class="day__track"><div class="day__name"><span class="day__ico">${S.I(t.icon, 18)}</span><span><b>${t.name}</b><small>${t.sub}</small></span></div>
             <div class="day__lane">${t.items.map(([f, to, l, sub, k]) => `<span class="day__item is-${k}" style="left:${pos(f)};width:calc(${pos(to)} - ${pos(f)} - 4px)">${l}${sub ? `<small>${sub}</small>` : ''}</span>`).join('')}</div></div>`).join('')}
-          ${a.notes ? `<div class="day__notes" style="--n:${a.notes.length}">${a.notes.map(([ic, t, d]) => `<p class="day__note">${S.I(ic, 18)}<span><b>${t}</b>${d}</span></p>`).join('')}</div>` : ''}
-        </div>`;
+        </div>
+        ${a.notes ? `<div class="day__notes r up" style="--n:${a.notes.length}">${a.notes.map(([ic, t, d]) => `<p class="day__note">${S.I(ic, 18)}<span><b>${t}</b>${d}</span></p>`).join('')}</div>` : ''}`;
     };
     // Stages (Plotara, 2026-12-01): one address through each stage, with what you get at each step. steps: { t, d, out, outSub }
     const stages = j => `
