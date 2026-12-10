@@ -32,6 +32,21 @@
 - 섹션 번호를 바꾸지 않으려고 A→Z 순서 대신 맨 뒤(2-35)에 둠
 - 다른 CRM과 달리 영업 CRM이 아니라 **회계 소프트웨어 + 내장 CRM**(Xero, MYOB, AutoCount가 경쟁 상대). 가격 제안 회사당 월 A$33 / 75 / 99 / 459(RM69 / 159 / 269 / 949)
 
+12/09 추가 2: 농업 CRM **AgriCore CRM**(2-36)과 자동차 CRM **AutoPulse**(2-37) 추가. 사용자가 대화에 올린 zip 4개(AgriCore 문서 6개·코드 zip 6개, AutoPulse 문서 8개·코드 zip 8개) 기준. 전체 37개 제품
+- 2-35와 같은 이유로 맨 뒤(2-36, 2-37)에 둠. 둘 다 12/08 결정대로 AI CRM 에디션
+- 가격: AgriCore는 폴더 문서 제안가 조직당 월 A$89 / 299 / 1,190~. AutoPulse는 폴더에 금액이 없어 12/07 메일 출시 임시가 표기
+- 둘 다 화면 캡처·목업·로고 없음
+
+12/10 추가: IT 서비스 CRM **Tessera IT CRM**(2-38, Tessera는 working name) 추가. 사용자가 대화에 올린 zip 3개(문서 5개, 코드 zip 6개, Archive 문서 3개) 기준. 전체 38개 제품
+- 같은 이유로 맨 뒤(2-38)에 둠. 12/08 결정대로 AI CRM 에디션
+- 가격 문서가 두 벌(Concept·Deck 사용자당 월 $15 / 39 / 69 / 109 vs Price Benchmark $19 / 49 / 89 / 139). 사이트 표는 가격 전용 문서인 Price Benchmark 기준
+- 목업 PNG 18장 + 실제 웹 앱 캡처 10장 있음
+
+12/10 추가 2: 법률 **LegalCRM**(2-39), 해양·수산 **Marine and Aquatic CRM**(2-40), 스포츠 **Sports CRM**(2-41) 추가. 사용자가 대화에 올린 zip 3개(legal, marine_and_aquatic, sports) 기준. 전체 41개 제품
+- 같은 이유로 맨 뒤에 둠. 셋 다 12/08 결정대로 AI CRM 에디션. Sports CRM은 Sports 교차 노출 검토(Primeform과 크게 겹침)
+- 가격: LegalCRM·Marine and Aquatic CRM은 폴더에 금액이 없어 12/07 메일 출시 임시가. Sports CRM은 문서 제안가 Starter 무료(회원 150명) / Pro 월 $99~$299 / Enterprise 연간 계약
+- 셋 다 화면 캡처·목업·로고 없음
+
 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
 - 각 제품 폴더의 Archive/, Superseded/는 목록만 보고, 필요한 곳(가격 문서 등)만 확인함.
@@ -84,6 +99,12 @@
 | 34 | Well-being & Fitness CRM (12/08 `Well-being & Fitness (Harbour Fitness)`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 헬스장·PT·스튜디오·웰니스용 AI-first CRM("Recreational CRM"의 웰빙·피트니스 모듈을 별도 코드로): 회원, 수업 예약, 체크인, 결제, 회원 앱, 에이전트 13개. **"Harbour Fitness"는 가상 데모 고객 이름** | 1인 PT부터 다지점 헬스장·프랜차이즈 (호주·뉴질랜드, 말레이시아·동남아) | 코드 일부 동작 (테스트 57 직접 셈·주장 없음, 화면 템플릿 44개, 실제 화면 캡처 docx 안 28장, AI 기본 오프라인, 결제 기본 가짜, 배포 0). 가격 두 벌: 코드 지점당 $79/199/399, 보고서 $149/329/549 | 12/09: 32행 Kinetic과 별개 에디션(피트니스 담당). 제품 이름 없음, 가격 두 벌 |
 | 35 | Defence CRM (12/08 `Defence`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Security 교차 노출 검토) · **새로 추가 필요, 문의형 공개 권장** | 방산업체·군 고객·탄약 공급망용 CRM: 입찰·계약, 수출 통제(제한 당사자 심사, 분류, 허가), 절충교역, 사이버 증거, 탄약(로트, 저장 거리, 리콜), 정비, 오프라인 현장 앱, 보안 등급별 열람 제한, 에이전트 17개 | 방산업체 수주·계약·규정·정비팀 (말레이시아 중심으로 보임) | 코드 일부 동작 (v2 테스트 164 일치, React UI, 화면 캡처 영어 37·말레이어 36장, AI 기본 echo 가짜, Keycloak·OPA·Temporal·Vault 실서버 없이 시험, 배포 0). 가격 제안: 사용자당 US$110/165/225 + Light $30, 최소 10명 | 법적 책임이 가장 큰 영역(수출 통제, 탄약)인데 인증·판매 자격 없음. 규정 이름이 많아 "준수 제품"으로 읽힐 위험 |
 | 36 | Financial and Accounting CRM · Pulse Ledger (12/09 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션(12/08 결정 적용 시) 또는 업종 공통(Across industries, 제안) · **새로 추가 필요** | 호주·말레이시아 중소기업과 회계사무소용 클라우드 회계 + 내장 CRM: 복식부기, 청구서, 은행 대사, GST/BAS·SST, MyInvois·Peppol, AU STP·MY 법정 급여, 에이전트 17개 | 호주·말레이시아 소규모 사업자, 회계·장부 대행 사무소, 다법인 그룹, 서비스 기업 | 코드 일부 동작 (테스트 1~6단계 126 문서와 일치, 최종 약 174는 문서 갱신 안 됨. 화면 캡처 43장, AI 기본 local, 모든 연동 TEST 모드, 규칙 29개 미승인, 배포·고객 0). 가격 제안: 회사당 월 A$33 / 75 / 99 / 459 | 세금·급여 규칙 미승인인데 출시된 회계 소프트웨어처럼 보임. 이름 "Pulse Ledger"가 우리 Pulse와 혼동 |
+| 37 | AgriCore CRM (12/09 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 호주·말레이시아 농장과 농업 기업용 AI CRM 겸 운영 플랫폼: 구획·작물·가축·장비 기록, 살포 기록·인증(LPA, MSPO, EUDR), 계약·정산·재무, 에이전트 10개, 기능 스위치 94개 | 호주 목축·곡물 농장, 말레이시아 팜유 농장·소농 협동조합·수집상, 농업 기업 | 코드 일부 동작 (백엔드 테스트 136 README와 일치, AI 기본 mock, 외부 연동 실연결 0, 화면 캡처 없음, 배포·고객 0). 가격 제안: 조직당 월 A$89 / 299 / 1,190~ | 인증·출하 금지 기간처럼 틀리면 출하·수출이 막히는 기능인데 체크리스트가 자체 요약이고 실제 농장 검증 0 |
+| 38 | AutoPulse (12/09 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 말레이시아·동남아 자동차 딜러와 정비소용 AI CRM: 리드·시승·계약, 재고, 할부 서류, JPJ·Puspakom, 정비·부품, WhatsApp 우선, 에이전트 18개, 기능 110개 | 말레이시아 딜러, 딜러 그룹, 수입사, 독립 정비소 | 코드 일부 동작 (테스트 README 91 + 42, 직접 센 수 96 + 약 45, 모든 연동 sandbox, Bicep 미컴파일, 화면 캡처 없음, 배포·고객 0). 폴더에 가격 금액 없음 | 거래 성사에 직결되는 연동이 모두 sandbox인데 "all built in version 1.0"으로 출시품처럼 보임. 이름이 우리 Pulse와 겹침 |
+| 39 | Tessera IT CRM (12/10 대화로 받은 zip, working name) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | MSP·IT 서비스 회사용 CRM + PSA + AI 에이전트 8개: 파이프라인·견적, 티켓·SLA, 프로젝트·시간 기록, 정기 청구·Xero 연동, 자산, 기능 스위치 76개, 파트너(리셀러) 콘솔 | MSP(기술자 10~100명), IT 서비스 회사·SI, SaaS 영업팀 | 코드 일부 동작 (6단계 모두 Done, 테스트 함수 73개(문서에 수 주장 없음), AI·연동 기본 sandbox, 목업 18장 + 실제 캡처 10장, 배포·고객 0). 가격 제안 2벌: 사용자당 월 $19 / 49 / 89 / 139 (Concept는 $15 / 39 / 69 / 109) | 범위가 매우 넓고 목업이 완성품처럼 보이는데 AI·연동이 모두 sandbox. 가격 문서가 두 벌 |
+| 40 | LegalCRM (12/10 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 말레이시아 법률사무소용 AI CRM + 업무 관리(접수·이해충돌 확인, 사건, 문서, 시간·청구, 예치금 계정, 법원 기일, 포털, PDPA, EN/BM/中文)와 사람 승인형 AI 에이전트 12개 | 말레이시아 법률사무소 | 코드 일부 동작 (테스트 123개 README와 일치, AI·연동 모두 sandbox, 배포·고객 0). 폴더 가격 없음 → 12/07 출시 임시가 $49 / $99 / 문의 | 법원 기일·예치금·이해충돌처럼 틀리면 사무소가 책임지는 기능이 핵심인데 규칙 공식 확인 전이고 연동·고객 0 |
+| 41 | Marine and Aquatic CRM (12/10 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 마리나·보트야드·딜러·차터·다이브 센터·아쿠아리움·양식장용 멀티테넌트 AI CRM: 선박 중심 고객 기록, 정박지 예약·지도, 작업지시, 청구, 기능 130개 테넌트별 스위치, AI 기능 25개(대체 자동화 포함), 에이전트 8개 + 승인함 | 해양·수상·수산 사업자 7개 분야(고객·파일럿 없음) | 코드 일부 동작 (테스트 212개 통과 기록과 직접 센 수 일치, AI·연동은 코드상 sandbox로 잠김, SQLite, 배포·고객 0). 폴더 가격 없음 → 12/07 출시 임시가 | 7~8개 분야를 한 제품에 담아 범위가 매우 넓은데 실제 연동·AI·운영 DB가 없어 완성품처럼 보일 위험 |
+| 42 | Sports CRM (12/10 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 스포츠 클럽·아카데미·리그·경기장용 멀티테넌트 AI CRM: 회원·가입, 팀·일정, 경기장 대관, 청구와 리드·견적·스폰서십·계약을 한 기록에, AI 기능 14개·에이전트 9개, 모든 발송은 승인함 | 풀뿌리 클럽, 아카데미, 리그·협회, 경기장, 프로팀 영업팀 | 코드 일부 동작 (테스트 167개 통과 기록과 직접 센 수 일치, AI 기본 규칙 모드, 발송 sandbox, SQLite, 97개 중 12개 planned, 고객 0). 문서 제안가 Starter 무료(150명) / Pro $99~$299 / Enterprise 연간 계약 | Sports의 Primeform과 클럽 운영·고객·가격이 정면으로 겹쳐 같은 고객에게 두 제품이 경쟁함 |
 
 공통으로 보이는 것
 - 거의 모든 폴더가 **같은 방식**으로 만들어짐: AI 코딩 도구로 단계별(Phase, Part, Build, M) 코드를 만들고, 각 단계 README에 "테스트 N개 통과"를 적음. 세어 보면 개수는 대체로 맞지만, 외부 연동(AI 모델, 결제, 문자, 로봇, 카메라, 정부 시스템)은 전부 가짜이고 배포된 적이 없음.
@@ -92,7 +113,7 @@
 
 ## 2. 제품별 정리
 
-각 제품의 원본 검토 노트를 그대로 옮김. 순서: 제품 이름 A→Z (12/09에 바꿈. 그전에는 산업·추가 순서). 12/09에 추가한 2-35(Financial and Accounting CRM)는 번호 유지를 위해 맨 뒤. 각 항목에 "읽은 파일, 무엇인지, 핵심 기능과 단계, 소구점과 가격, 규정 주장, 코드 실제 상태, 근거 없거나 안 맞는 부분, 사이트 배치안, CEO 확인, 가장 큰 리스크"가 있음.
+각 제품의 원본 검토 노트를 그대로 옮김. 순서: 제품 이름 A→Z (12/09에 바꿈. 그전에는 산업·추가 순서). 12/09에 추가한 2-35(Financial and Accounting CRM), 2-36(AgriCore CRM), 2-37(AutoPulse), 12/10에 추가한 2-38(Tessera IT CRM), 2-39(LegalCRM), 2-40(Marine and Aquatic CRM), 2-41(Sports CRM)은 번호 유지를 위해 맨 뒤. 각 항목에 "읽은 파일, 무엇인지, 핵심 기능과 단계, 소구점과 가격, 규정 주장, 코드 실제 상태, 근거 없거나 안 맞는 부분, 사이트 배치안, CEO 확인, 가장 큰 리스크"가 있음.
 
 AI Human Rights Stack은 11/27 별도 정리본만 있고 이 장에 섹션이 없었는데, 12/09에 같은 형식으로 옮겨 2-1로 넣음(그 뒤 번호가 한 칸씩 밀림).
 
@@ -7046,6 +7067,640 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 세금·급여·전자세금계산서는 틀리면 고객이 과태료를 무는 영역인데, 규칙 29개가 전부 미승인이고 국세청 제출·은행 연동·결제가 모두 시뮬레이터 위에서만 돌아감. 그런데 화면 43장·매뉴얼·"112 features built" 문구가 갖춰져 출시된 회계 소프트웨어처럼 보이고, Xero·MYOB·AutoCount와 정면 비교하는 자료까지 있어 과장 광고·책임 위험이 큼. 이름 "Pulse Ledger"는 우리 Pulse와 혼동됨
 
 
+### 2-36. AgriCore CRM (Agriculture)
+
+#### 읽은 파일
+- 경로: 사용자가 12/09 대화에 올린 zip 2개(`docs.zip` 문서 6개, `code.zip` 코드 zip 6개). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- 문서 6개(9 Dec 2026, "Prepared for Zubair"): Benchmark and AI Features, Concept Design, System Architecture, Stakeholder Deck(첫 장 "Scoping only, no application code"), Administrator Manual(release 0.5.1), Pricing Benchmark
+- 코드 zip: `Phase 1`, `2`, `3`, `4`, `5`, `5.1`(누적 스냅샷, 파일 100 → 134 → 164 → 180 → 203 → 218). 최종본 = `Phase 5.1`
+- 정독: Concept 1~7장, Pricing Benchmark 추천안·가격표, Stakeholder Deck 앞부분, 최종 README 전체, `backend/app/core/config.py`(AI 설정), 테스트 수
+
+#### 무엇인지
+- **호주·말레이시아 농장과 농업 기업용 AI CRM 겸 운영 플랫폼.** 농장 기록(구획, 작물, 가축, 장비), 규정(농약 살포 기록, 인증), 영업·계약·정산, 재무를 한 시스템에 묶음. Concept 표현: "joins what the market splits across three or four tools"
+- 이름이 "~Pulse"가 아닌 **AgriCore**. 다른 CRM과 같은 멀티테넌트 + 기능 스위치 + 에이전트 구조
+- 용어: WHP/ESI = 가축 약 투여 후 출하 금지 기간, NLIS/eNVD = 호주 가축 이력·이동 신고, MSPO = 말레이시아 팜유 인증, EUDR = EU 산림 파괴 방지 규정(팜유 수출에 필요), NDVI = 위성 식생 지수
+
+#### 누구를 위한 것인지
+- 호주 목축·곡물 농장, 말레이시아 팜유 농장·소농 협동조합·수집상(aggregator), 농업 기업. 가입 때 업종 프리셋(AU grazier, AU broadacre, MY estate, MY aggregator, Agribusiness)
+- 언어: 영어, 말레이어, 중국어(화면 문구 약 1,860개 번역). 실제 고객·파일럿: 없음(가격 문서가 호주 농장 10~15곳, 말레이시아 농장·협동조합 10곳 검증을 제안)
+
+#### 핵심 특징
+- AI 에이전트 10개, 각각 끄기 가능: 리드 생성, 이메일, WhatsApp, 협상, 음성, 작물 자문, 시세 정보, 규정 점검, IoT·센서 감시, 문서 처리
+- 자율 수준 0~4(제안 → 초안 → 승인 후 실행 → 한도 안 실행), 에이전트 승인함, 감사 기록, 그림자 모드, 에이전트별 월 비용 상한
+- 기능 스위치 94개(Concept 93 + Phase 4 `livestock.nlis`). 끄면 메뉴·API·자동화·에이전트에서 모두 사라짐
+- 현장 우선: 오프라인 현장 앱(PWA), 음성으로 기록 초안("Sprayed Block 7 with Roundup at 1.5 litres a hectare…")
+- 한 번 기록: 살포 기록 하나가 재고·규정·원가·이력 추적에 함께 반영
+
+#### 주요 기능
+- 모듈 20개(Concept). 코드 단계: 1 핵심·멀티테넌시·에이전트 3개(이메일, 문서, 규정) → 2 가축, 장비, 직원·근무표, 재고, IoT, 시세, WhatsApp, 오프라인 앱 → 3 견적·주문·계약, 계량 전표, 재무(청구서, MyInvois), 소농 등록·수매, 바이어·재배자 포털, 음성, 리드·협상 에이전트(10개 모두 동작) → 4 인증(LPA, Freshcare, GLOBALG.A.P., MSPO), 이력 추적·리콜, EUDR 실사 자료, 방역(QR 출입 기록), NLIS·eNVD, 텔레매틱스, 위성 NDVI, 변량 시비 구역, 용수(호주) → 5 수확량 예측, 컴퓨터 비전(병해충, 팜 열매 등급, Enterprise), 탄소·ESG, 질소 권장, 파트너 API·마켓, 고객 관리 키, SMS, 전체 번역
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (문서 제안가: 조직당 Standard A$89 / Pro A$299 / Enterprise A$1,190~ 월)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 출처: `AgriCore CRM Pricing Benchmark.docx` 4장
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **AgriCore CRM** | Standard | A$89 | 약 A$74 | A$890 | 2 months free | 사용자 3명. 말레이시아 RM149 / 연 RM1,490 |
+| | Pro | A$299 | 약 A$249 | A$2,990 | | 사용자 10명, "the plan to sell". RM549 / 연 RM5,490 |
+| | Enterprise | A$1,190부터 | 약 A$992부터 | A$11,900부터 | | 사용자 25명. RM2,490부터 / 연 RM24,900부터 |
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 있음 (`AgriCore CRM Pricing Benchmark.docx`, December 2026). 조직당 구독 + 정해진 사용자 수(1인당·두당·헥타르당 아님), 연간 결제 2개월 무료, 추가 사용자 월 Standard A$15 / RM25, Pro A$25 / RM39, Enterprise A$29 / RM49. 부가 기능은 4장. 문서 스스로 "Validate with buyers … before publishing"
+- **코드에는 판매 가격 없음**(직접 검색)
+- **12/07 출시 임시가(US$49 / 99 / 199)와 비교:** 통화·플랜 수가 다르고 Pro·Enterprise가 훨씬 높음
+- 참고가(판매 가격 아님): AgriWebb 연 A$1,030~1,854, Agworld 연 A$1,495~3,995, Figured 월 A$90, Croptracker 약 A$4,700 등. "Pro는 Agworld + Figured 조합보다 약 40% 저렴"(모델 계산)
+- 숫자 소구점(문서 주장): 플랫폼 20개 비교, 기능 61개 중 38개는 시장에 AI가 없음, 에이전트 10개, 스위치 93개
+
+#### 규정/컴플라이언스 주장
+- 언급: 호주 GST, NLIS/eNVD, LPA, Freshcare, GLOBALG.A.P., 용수 허가 / 말레이시아 SST, MyInvois, MSPO, 개인정보 / EU EUDR
+- 인증 체크리스트는 "summaries in our own words"(공식 기준서 원문 아님). 인증 취득 주장 없음
+- 데이터 위치: 호주·말레이시아 각 리전(문서). 단 고객 관리 키는 **AWS KMS** 예시라 다른 CRM(Azure)과 클라우드가 섞여 있음
+- MyInvois는 sandbox, pre-production, production 모드가 코드에 있음. 실제 제출 기록 없음
+
+#### 코드 실제 상태
+- 스택: Python FastAPI 백엔드 + PostgreSQL(PostGIS, RLS) + Redis, 프론트엔드(TypeScript, 번역 파일 포함), Docker Compose
+- **테스트(직접 셈): 백엔드 테스트 함수 136개 = README "136 backend tests"와 일치.** 프론트 테스트·빌드는 README 주장만. 실행 안 함
+- **AI:** 기본 `llm_default_provider = "mock"`. Anthropic·OpenAI·호환 엔드포인트 설정 가능. 실제 호출 기록 없음
+- 연동: WhatsApp(Meta), Twilio 음성·SMS, ABN Lookup("GUID 설정 전에는 sample data로 표시"), Copernicus 위성, 텔레매틱스, MyInvois. 실연결 기록 없음
+- 배포·실제 고객: 0. 화면 캡처·목업 없음
+- **판정: 코드 일부 동작** (기능 범위가 넓고 테스트 수가 정확하지만, AI 기본 mock, 외부 연동 실연결 0, 배포·고객 0)
+
+#### 디자인 시각 자료
+- **목업, 화면 캡처, 로고: 없음**(zip 안 png·jpg 0개). Concept에 와이어프레임 설명(홈 대시보드, 모바일 살포 기록, 고객 360, 에이전트 승인함, 기능 설정)만 글로 있음
+- 디자인 방향: "clean, Western SaaS", 한 가지 강조색, 여백 넉넉, 장식 없음. 프론트엔드 코드는 실행하면 볼 수 있음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- Stakeholder Deck "Scoping only, no application code" vs 같은 묶음의 코드 Phase 5.1("every one of the 94 toggles now has a working feature behind it")
+- 스위치 수: 문서 93개 vs 코드 94개(Phase 4에서 1개 추가, README가 설명)
+- 경쟁사 가격 일부는 "historical or not vendor-sourced"라고 문서 스스로 표시
+- 클라우드: 다른 CRM 문서는 Azure 리전 중심인데 AgriCore 코드 예시는 AWS KMS
+
+#### 업종
+- 농업: 허브 8개 산업 중 맞는 곳 없음 → 12/08 결정대로 **Sales and Marketing의 AI CRM 에디션**, 교차 노출 없음
+
+#### 겹침
+- 다른 CRM 에디션과 같은 뼈대(에이전트 이름 Lead Generation·Email·WhatsApp·Negotiation·Voice)
+- Financial and Accounting CRM(2-35): 청구서·MyInvois·재무가 겹침
+- HR Module: 직원·근무표·시간표가 일부 겹침
+- Pulse: 이름 충돌 없음(AgriCore)
+
+#### 사이트 배치안
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션
+##### Tool row
+- name: AgriCore CRM
+- short-name chip: Agriculture
+- summary: Farm records, compliance and sales in one system for farms and agribusinesses.
+- desc: AgriCore brings paddocks, crops, livestock, spray records, contracts and invoices together, with AI that drafts records and advice while your team decides what is saved or sent.
+- highlights
+  - [Record once, "A spray record updates stock, compliance and traceability together.", sprout]
+  - [Works in the field, "Record with no signal and sync when you are back in range.", smartphone]
+  - [Ready for audits, "Certification checklists fill from the records you already keep.", clipboard-check]
+- 쓰면 안 되는 주장: "38 of 61 features have no AI anywhere"(문서 판단), 인증·EUDR "준수"·"승인", 수확량·탄소 숫자를 실측처럼, "40% cheaper"(모델 계산), 위성·텔레매틱스·NLIS가 연결된 것처럼
+
+#### CEO에게 확인할 것
+- 이름 "AgriCore" 확정 여부, AI CRM 에디션으로 둘지
+- 가격: 문서 제안가(A$89 / 299 / 1,190~, RM149 / 549 / 2,490~)와 출시 임시가 중 무엇을 쓸지
+- 클라우드: AWS 사용 여부(다른 제품은 Azure), 원본 폴더 위치
+
+#### 가장 큰 리스크
+- 인증(LPA, MSPO, EUDR)과 출하 금지 기간처럼 틀리면 출하·수출이 막히는 기능이 많은데, 체크리스트는 자체 요약이고 외부 연동·실제 농장 검증이 0. 기능 범위가 매우 넓어(위성, 비전, 탄소까지) 완성 제품처럼 보이기 쉬움
+
+### 2-37. AutoPulse (Automotive)
+
+#### 읽은 파일
+- 경로: 사용자가 12/09 대화에 올린 zip 2개(`docs.zip` 문서 8개, `code.zip` 코드 zip 8개). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함
+- 문서 8개(December 2026): Automotive CRM - Benchmark, Feature Specification, AI Agents Recommendation, AutoPulse System Architecture, Stakeholder Deck, Administrative Manual, User Guide, Data Entry Guide
+- 코드 zip: `Phase0_Foundation` ~ `Phase6_Hardening_and_Docs`(단계별) + **`AutoPulse_v1.0_Complete.zip`(최종, 파일 202개)**
+- 정독: Stakeholder Deck, 가격·연동 관련 문장(전 문서 검색), 최종 README, 테스트 수
+
+#### 무엇인지
+- **말레이시아·동남아 자동차 딜러와 정비소용 AI CRM.** 영업(리드, 시승, 계약), 재고(신차·중고·재조립·위탁), 할부 서류, 정비·부품, 마케팅, 분석을 한 고객 기록에. Deck 표현: "one platform for sales, service, parts and finance, with 18 AI agents built in"
+- "Pulse CRM family" 소속, 이름도 **AutoPulse**("~Pulse" 계열)
+- 용어: JPJ = 말레이시아 도로교통국(명의 이전), Puspakom = 차량 검사, 할부(hire-purchase) = 은행 자동차 대출
+
+#### 누구를 위한 것인지
+- 말레이시아 딜러, 딜러 그룹, 수입사, 독립 정비소(데모: Enterprise 딜러 그룹 + Starter 정비소). 이후 동남아(LINE, Zalo 채널 포함)
+- 실제 고객·파일럿: 없음
+
+#### 핵심 특징
+- AI 에이전트 18개(핵심 A1~A13 + 현지 보완 X1~X5), 자율 수준(L1 먼저 승인 ~ L2 한도 안 실행), 승인 매트릭스(할인, 보상 판매가, 환불, 가격 변경을 금액·지점별로)
+- WhatsApp 우선 응대(WhatsApp, SMS, 이메일, Facebook, Instagram, LINE, Zalo)
+- 말레이시아 서류: 여러 은행 할부 서류 묶음, JPJ 명의 이전, Puspakom, MyInvois, SST, PDPA 2024(DPO, 유출 통지, 데이터 이동)
+- 멀티테넌트 화이트라벨(딜러 그룹, 수입사, 리셀러). Deck 주장: 벤치마크 15개 중 이를 기본 제공하는 곳 0
+
+#### 주요 기능
+- 기능 110개, 모듈 15개(Feature Specification). 코드 단계: 0 기반 → 1 영업·고객 → 2 재고·계약·금융 → 3 정비·부품 → 4 마케팅·분석·워크플로 → 5 플랫폼·포털·위젯 → 6 보안 강화·문서
+- 예: 에이전트 A7 Merchandising & Pricing(다국어 매물 글, 사진 점검, 범위 안 가격 변경, 30/60/90일 재고 알림), X5 데이터 이전(엑셀을 시험 가져오기 후 승인)
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (금액 없음. Deck에 과금 구조만: Starter·Growth·Enterprise 공개 요금제, 기본료 + 사용자당 + 지점당, AI 크레딧·메시지 포함 + 초과 요금, 리셀러 가격표)
+- **사이트 표기:** 피그마에 없음, 폴더 가격도 없음 → 12/07 메일 CRM 출시 임시가($49 / $99 / $199, 연간 20%)를 임시로 쓰거나 문의형. 대표님 확인 필요
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **AutoPulse** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+| | Growth | $99 | $79 | $948 | | |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 폴더 요금제 이름은 Starter·Growth·Enterprise(Scale 없음) |
+
+#### 소구점 · 숫자 · 가격
+- 폴더 안 가격 정보: 없음(위). 문서 속 US$7, US$150, US$399 등은 **경쟁사 가격**(판매 가격 아님). Deck: 10석 딜러가 Dynamics 365·Salesforce에 연 US$7.8k~87k
+- 숫자 소구점(문서 주장): CRM 15개 × 기능 34개 비교, 기능 110개 "all built in version 1.0", 에이전트 18개, 화이트라벨 제공 경쟁사 0
+
+#### 규정/컴플라이언스 주장
+- 언급: PDPA 2024, MyInvois, SST, JPJ, Puspakom, 할부 서류. 개인정보는 IC 번호 테넌트별 키 암호화·마스킹, TOTP 2단계, OIDC SSO, 감사 기록
+- 모든 외부 연동이 sandbox 기본(`AP_WHATSAPP_MODE`, `AP_MYINVOIS_MODE`, `AP_PAYMENT_GATEWAY_MODE` 등), JPJ·Puspakom·차량 이력은 "Sandbox adapters". 인증 취득 주장 없음
+
+#### 코드 실제 상태
+- 스택: Python 3.12 FastAPI, async SQLAlchemy, PostgreSQL 16(RLS), Redis·Arq 작업, Alembic, 프론트엔드(Vitest), Azure Bicep(`malaysiawest`)
+- **테스트:** README 백엔드 91 + 프론트 42. 직접 센 수 백엔드 함수 96, 프론트 `it/test(` 약 45로 **README보다 조금 많음**(문서가 최신 수로 갱신 안 된 것으로 보임). 실행 안 함
+- **AI:** Azure OpenAI 또는 결정론적 로컬 제공자, 설정 안 하면 로컬. 실제 호출 기록 없음
+- **배포:** README가 "Bicep templates … have not been compiled in this build environment"라고 직접 밝힘. 배포·고객 0
+- 연동(WhatsApp, SMS, 결제 FPX·DuitNow, MyInvois, 은행 할부 포털, 보험사, JPJ, Puspakom, Carlist·Mudah·Carsome 매물 게시): 전부 sandbox
+- **판정: 코드 일부 동작**
+
+#### 디자인 시각 자료
+- **목업, 화면 캡처, 로고: 없음**(zip 안 png·jpg 0개). 사용자 가이드·데이터 입력 가이드에 화면 설명은 글로만. 프론트엔드 코드는 실행하면 볼 수 있음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- "110 features, all built in version 1.0" vs 모든 연동 sandbox, Bicep 미컴파일, 고객 0
+- 테스트 수 README(91 / 42)와 직접 센 수(96 / 약 45)가 조금 다름
+- 요금제 이름(Starter·Growth·Enterprise)은 있지만 금액 없음
+
+#### 업종
+- 자동차 딜러·정비: 허브 8개 산업 중 맞는 곳 없음 → 12/08 결정대로 **Sales and Marketing의 AI CRM 에디션**, 교차 노출 없음
+
+#### 겹침
+- **Pulse(우리 제품):** "AutoPulse", "Pulse CRM family" 이름 겹침
+- 다른 CRM 에디션과 같은 뼈대. MarketPulse와 마케팅·캠페인, Financial and Accounting CRM과 청구서·MyInvois가 겹침
+- Reception 24/7: WhatsApp·전화 응대가 겹침
+
+#### 사이트 배치안
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션
+##### Tool row
+- name: AutoPulse
+- short-name chip: Automotive
+- summary: One CRM for car sales, service and parts, with WhatsApp built in.
+- desc: AutoPulse keeps leads, test drives, stock, finance paperwork and workshop bookings on one customer record. AI drafts replies, listings and follow-ups, and managers approve discounts, prices and anything outside the limits they set.
+- highlights
+  - [Sales to service, "Every enquiry, deal and service visit on one customer record.", car]
+  - [WhatsApp first, "Reply where your customers already message you.", message-circle]
+  - [Approvals you set, "Discounts, trade-in values and price changes follow your approval rules.", shield-check]
+- 쓰면 안 되는 주장: "all 110 features built"을 출시 상태처럼, JPJ·Puspakom·은행 할부·MyInvois·매물 사이트가 연결된 것처럼, "no competitor offers white-label"(문서 판단), PDPA "준수"
+
+#### CEO에게 확인할 것
+- 가격: 금액이 없음. 출시 임시가를 쓸지, 기본료 + 사용자 + 지점 구조로 따로 정할지
+- 시장: 말레이시아 먼저 확정인지(허브는 호주 중심 제품이 많음), 이름 AutoPulse 확정, 원본 폴더 위치
+
+#### 가장 큰 리스크
+- 할부 서류·명의 이전·전자세금계산서처럼 거래 성사에 직결되는 연동이 모두 sandbox인데 문서가 "all built in version 1.0"이라고 써 출시품처럼 보임. 가격이 없어 허브 표기 기준이 없고, 이름이 우리 Pulse와 겹침
+
+### 2-38. Tessera IT CRM (Information Technology)
+
+#### 읽은 파일
+- 경로: 사용자가 12/10 대화에 올린 zip 3개(`docs.zip` 문서 5개, `code.zip` 코드 zip 6개, `Archive.zip` 문서 3개). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- `docs.zip`(모두 9 Dec 2026, "Prepared for Zubair"): IT CRM Benchmark(20 Platforms + Multi-tenant Toggles + 8 AI Agents, 첫 줄 "Research and design document only: no code has been written"), Concept Design, Stakeholder Deck(14장), System Architecture, Front-end Design Concept(zip, 클릭 가능한 HTML 목업 + PNG 18장)
+- `Archive.zip`: Administration Manual(Tessera 1.0, phases 1-6), Price Benchmark Summary(docx), Price Benchmark(xlsx). 이름은 Archive지만 파일 작성 시각은 docs.zip 문서보다 약 2시간 뒤
+- 코드 zip: `Phase 1` ~ `Phase 5`(누적, 파일 60 → 75 → 85 → 94 → 103) + **`Final Build (Phases 1-6)`(최종, 파일 136개)**
+- 정독: Concept 전체(요금제·에이전트 카드·로드맵·리스크), Stakeholder Deck 전체, Price Benchmark Summary 전체, Administration Manual 앞부분과 AI 설정, 최종 README 전체, Front-end Design Concept README, 테스트 수, AI 설정 코드
+
+#### 무엇인지
+- **MSP(IT 관리 서비스 회사)와 IT 서비스 회사용 CRM + PSA + AI 에이전트 8개.** 영업(파이프라인, 견적), 서비스 데스크(티켓, SLA), 업무 수행(프로젝트, 시간 기록, 배차), 청구(정기 청구, Xero·QuickBooks 연동), 자산을 한 고객 기록에 묶음. Deck 표현: "One platform to sell, deliver and bill IT services"
+- **이름 "Tessera"는 working name**(모든 문서에 표기). 다른 CRM과 같은 멀티테넌트 + 기능 스위치 + 에이전트 구조
+- Concept: 대표님의 **CloseBird 플랫폼**(release 1.0, December 2026)의 멀티테넌시, 규정 엔진, 승인함, 이메일·WhatsApp·음성 채널, 협상 엔진, MCP 서버를 재사용한다고 가정. CloseBird는 이 정리 문서의 제품 목록에 없음
+- 용어: MSP = 고객사 IT를 월정액으로 관리하는 회사, PSA = 티켓·시간·계약·청구를 관리하는 MSP 업무 소프트웨어, RMM = 원격 장비 관리 도구(직접 만들지 않고 연동), SLA = 응답·해결 시간 약속
+
+#### 누구를 위한 것인지
+- 1순위 MSP(기술자 10~100명), 2순위 IT 서비스 회사·SI, 3순위 SaaS·IT 영업팀(같은 제품에서 PSA 기능을 끄고 사용)
+- 출시 시장 가정: 영어권 아시아·태평양 먼저(말레이시아, 싱가포르, 호주), 이후 영국·EU·미국. 가격은 USD + 현지 통화 청구
+- 페르소나 예: 쿠알라룸푸르 기술자 25명 MSP 대표 Maya, 서비스 데스크 리드, 영업, 재무, 테넌트 관리자, 리셀러 파트너
+- 실제 고객·파일럿: 없음(Deck "Next 30 days: recruit 10-15 design-partner MSPs")
+
+#### 핵심 특징
+- AI 에이전트 8개: 리드 생성, 이메일, WhatsApp, 협상, 음성(이상 "Zubair's agent"), 일정, 문서·계약, 보고(이상 "Zee's agent"). 모두 기본 꺼짐
+- 외부로 나가는 모든 것(이메일, 메시지, 통화 목록, 역제안, 문서)은 승인함에서 사람이 승인. `ai.require_approval`은 잠금(끌 수 없음). 예외는 관리자가 만드는 좁은 자동 발송 규칙(하루 한도, 최대 90일). 통화·역제안·문서는 예외 불가
+- 기능 스위치 76개, 모듈 14개. 요금제는 "기본값"일 뿐이고 테넌트·파트너별로 켜고 끔. 끄면 데이터는 지우지 않고 숨김, 모든 변경은 사유와 함께 감사 기록
+- 파트너(리셀러) 층: 파트너 콘솔, 고객 테넌트 지원 모드(배너 + 감사 기록), 화이트라벨 브랜딩
+- AI 크레딧: 에이전트별 월 상한에 닿으면 추가 요금 대신 멈춤
+
+#### 주요 기능
+- 모듈 14개: 핵심 CRM, 영업 파이프라인, 커뮤니케이션, 견적·계약, 서비스 데스크, 업무 수행(PSA), 청구, 자산, 자동화·연동, 보고, 마케팅, AI 에이전트, 플랫폼·보안, 멀티테넌시
+- 코드 단계(README, 6단계 모두 "Done"): 1 테넌시·권한·기능 스위치·감사 → 2 CRM·영업·커뮤니케이션 → 3 서비스 데스크·업무 수행 → 4 견적·계약·청구·자산 → 5 AI 에이전트 → 6 보고·자동화·마케팅·SSO·SCIM·MCP 서버·웹 앱
+- 웹 앱(`/app`, 빌드 없는 HTML·CSS·JS): 로그인·테넌트 전환, 홈, 승인함, 파이프라인, Account 360, 티켓·SLA, 견적, 에이전트 허브, 기능 스위치, KPI 보고, 설정. 760px 아래는 모바일 화면
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (문서 제안가 2벌이 서로 다름: Concept·Deck $15 / 39 / 69 / 109~ vs Price Benchmark $19 / 49 / 89 / 139~, 사용자당 월, 연간 결제)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 가격 전용 문서이고 더 늦게 작성된 `Tessera IT CRM - Price Benchmark Summary.docx` 3장을 씀. Concept·Deck 가격과 다르므로 대표님 확인 필요
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Tessera IT CRM** | Starter | $23 | $19 | $228 | Save about 17% | 사용자당, 최소 3명. AI 어시스턴트 꺼짐 |
+| | Growth | $59 | $49 | $588 | | 최소 3명. 에이전트 4개, 사용자당 월 300 크레딧 |
+| | Scale | $107 | $89 | $1,068 | | 최소 5명. 에이전트 8개, 600 크레딧 |
+| | Enterprise | $167부터 | $139부터 | $1,668부터 | | 최소 25명. 에이전트 8개, 1,000 크레딧 |
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 있음, 단 두 벌
+  - `Concept Design.docx` 6.1장·`Stakeholder Deck.pptx` 11장: 사용자당 월(연간) Starter $15 / Growth $39 / Scale $69 / Enterprise $109부터, 월 결제 $19 / 49 / 85. 포함 크레딧 테넌트당 월 Growth 2,000, Scale 8,000, Enterprise 25,000. 추가 크레딧 1,000당 $10
+  - `Price Benchmark Summary.docx`·`Price Benchmark.xlsx`(Archive.zip): 사용자당 월(연간) $19 / 49 / 89 / 139부터, 월 결제 $23 / 59 / 107 / 167. 크레딧은 사용자당 월 300 / 600 / 1,000, 1크레딧 $0.01, 팩 5,000개 $50 ~ 500,000개 $2,750. 파트너 할인 50~199석 15%, 200~499석 25%, 500석 이상 30%
+  - 두 문서 모두 "proposed"이고 "validate with 10-15 design partners"라고 씀
+- **코드에는 판매 가격 없음**(요금제 이름 Starter·Growth·Scale·Enterprise만, 직접 검색)
+- **12/07 출시 임시가(US$49 / 99 / 199)와 비교:** 단위가 사용자당이고 요금제가 4개라 다름. Growth $49는 우연히 같음
+- 참고가(판매 가격 아님): Kaseya 365 Ops 약 $129, Syncro $129~179(기술자당), HubSpot Sales Hub Pro $90, Pipedrive Growth $39, HaloPSA 약 $89~109
+- 숫자 소구점(문서 주장): 플랫폼 20개 비교, 기능 32개 매트릭스, 스위치 76개, 에이전트 8개, "기술자 10명 MSP 기준 Scale 연 $10,680, 비교 조합 중간값보다 약 $4,700 저렴"(모델 계산)
+
+#### 규정/컴플라이언스 주장
+- 언급: 말레이시아·싱가포르 PDPA, 호주 Privacy Act, Spam Act, GDPR, WhatsApp 정책, 통화 녹음 동의. 규칙 묶음은 "[LEGAL REVIEW]" 표시(법률 검토 전)
+- 보증: "SOC 2 Type II readiness from release 1.1; ISO 27001 later". 인증 취득 주장 없음
+- 데이터 위치: 싱가포르 리전 먼저, 시드니·EU 다음("a major provider", 클라우드 이름 없음). 테넌트 격리는 PostgreSQL 강제 RLS
+
+#### 코드 실제 상태
+- 스택: Python 3.12 FastAPI + PostgreSQL 16(강제 RLS, DB 역할 3개) + Redis·워커, 웹 앱은 빌드 없는 HTML·JS, Docker Compose. Python 코드 약 13,000줄
+- **테스트(직접 셈): 테스트 함수 73개**(파일 6개, parametrize 없음). README·매뉴얼에 테스트 수 주장 없음. 실행 안 함(테스트에 PostgreSQL 슈퍼유저 필요)
+- **AI:** 기본 `TX_LLM_PROVIDER = "sandbox"`(오프라인 고정 응답). Anthropic·OpenAI 선택 가능. 실제 호출 기록 없음
+- **연동:** `TX_SANDBOX=true` 기본, 이메일·WhatsApp·음성·AI·회계 연동 모두 시뮬레이션. 실연결 기록 없음
+- 화면: `docs/screens`에 실제 웹 앱 캡처 10장(데모 테넌트 Northwind Managed IT, 데이터 적음)
+- 배포·실제 고객: 0
+- **판정: 코드 일부 동작** (6단계 모두 "Done"이고 범위가 넓지만, AI·연동 모두 sandbox, 배포·고객 0)
+
+#### 디자인 시각 자료
+- **Front-end Design Concept:** 클릭 가능한 HTML 목업 17화면 + 스타일 가이드, PNG 18장(2160×1350). 흰 배경 + 청록 강조색, AI 부분 보라, 라이트·다크. 데모 테넌트 Northwind Managed IT(청록), Kestrel Cloud(남색), Harbour Systems(호박색)
+- **실제 웹 앱 캡처 10장**(코드 `docs/screens`, 1440×900, 모바일 1장). 목업보다 데이터가 적음
+- Administration Manual 안 그림 6장. 로고 파일 없음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **가격 두 벌:** Concept·Deck $15 / 39 / 69 / 109 vs Price Benchmark $19 / 49 / 89 / 139. 크레딧도 테넌트당(2,000 / 8,000 / 25,000) vs 사용자당(300 / 600 / 1,000), 추가 크레딧 1,000당 $10 vs 1크레딧 $0.01(팩 할인)
+- Benchmark "no code has been written", Deck "MVP in seven months"(6~8명 기준) vs 같은 묶음의 코드 Final Build(6단계 모두 "Done")
+- Concept "MVP는 에이전트 4개" vs 코드는 8개 모두 구현
+- "Zee's agent": 이 묶음에는 Zee 설명 없음. 다른 폴더(2-16 Iceman, 2-18 Kinetic)에서는 Zubair 대신 Claude 채팅을 운영한 사람으로 나옴. 에이전트 3개(일정, 문서·계약, 보고)를 Zee가 요청한 것으로 보임
+- CloseBird 재사용 가정: 코드에는 CloseBird가 주석 1곳(`app/agents/voice.py`)에만 나옴. 가져온 코드인지는 확인할 수 없음(재사용 여부는 문서 주장)
+
+#### 업종
+- IT 서비스: 허브 8개 산업 중 맞는 곳 없음 → 12/08 결정대로 **Sales and Marketing의 AI CRM 에디션**, 교차 노출 없음
+
+#### 겹침
+- 다른 CRM 에디션과 같은 뼈대(에이전트 이름 Lead Generation·Email·WhatsApp·Negotiation·Voice)
+- BlueGen: 리드 찾기·승인 후 발송이 겹침
+- Reception 24/7: 음성·WhatsApp 응대, 예약이 겹침
+- Financial and Accounting CRM(2-35): 청구서·Xero 연동이 겹침
+- MarketPulse: 이메일 캠페인·랜딩 페이지가 겹침
+- Pulse: 이름 충돌 없음(Tessera)
+
+#### 사이트 배치안
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션
+##### Tool row
+- name: Tessera IT CRM (공개 이름 확정 전, working name)
+- short-name chip: IT services
+- summary: Sell, deliver and bill IT services from one system, built for MSPs.
+- desc: Tessera keeps deals, tickets, SLAs, time, contracts and invoices on one client record. AI agents draft outreach, replies, proposals and reports, and a person approves anything that leaves the company.
+- highlights
+  - [Lead to invoice, "A won deal becomes the agreement, the tickets and the recurring bill.", workflow]
+  - [Approval first, "Every email, message and document an agent drafts waits for a person.", shield-check]
+  - [Switch features per client, "Turn modules on or off for each tenant without losing data.", toggle-right]
+- 쓰면 안 되는 주장: "no platform combines all four"(문서 판단), "$4,700 cheaper"(모델 계산), SOC 2·ISO 27001, PDPA·Spam Act "준수", CloseBird 기반이라 검증된 것처럼, Xero·QuickBooks·RMM·WhatsApp이 연결된 것처럼
+
+#### CEO에게 확인할 것
+- 가격: Concept·Deck($15 / 39 / 69 / 109)와 Price Benchmark($19 / 49 / 89 / 139) 중 무엇이 최신인지
+- 이름: "Tessera"는 working name. 공개 이름
+- CloseBird가 무엇인지(허브에 올릴 제품인지, 내부 플랫폼인지), Zee의 에이전트 3개가 확정 범위인지
+- 출시 시장(말레이시아·싱가포르·호주 먼저), 원본 폴더 위치
+
+#### 가장 큰 리스크
+- CRM + PSA + 청구 + 에이전트 8개로 범위가 매우 넓고, 목업이 완성 제품처럼 보이는데 AI·연동이 모두 sandbox이고 고객 0. 가격 문서가 두 벌이라 허브 가격 기준이 흔들림
+
+### 2-39. LegalCRM (Legal)
+
+#### 읽은 파일
+- 경로: 사용자가 12/10 대화에 올린 `legal.zip`(폴더 `docs/` 문서 4개, `code/` 코드 zip 4개, 빈 `logos/` 폴더). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- `docs/`(모두 "Version 1.0 | 9 December 2026", "Prepared for: Zubair, Director, SCEI / Formee Holdings", 문서 속성 작성 9 Dec 2026): LegalCRM Benchmarking(법률 CRM 15개 비교), Concept Design, System Architecture, Stakeholder Deck(13장, "December 2026")
+- 코드 zip: `legalcrm-phase1` ~ `phase3`(누적, 파일 34 → 50 → 64, 폴더 항목 포함 시 42 → 60 → 77) + **`legalcrm-v1.0-final.zip`(최종, 파일 74개, 폴더 항목 포함 88)**
+- 정독: Concept 전체(모듈 24개, 에이전트 12개, 여정, 권한, 규정, 릴리스 계획), Stakeholder Deck 전체, Benchmarking 요약·매트릭스·갭 분석, Architecture 전체, 최종 README·`docs/AGENT_PLAN.md`, `app/config.py`, `app/ai/gateway.py`, `app/integrations/__init__.py`, `app/features.py`, 테스트 수
+
+#### 무엇인지
+- **말레이시아 법률사무소용 AI CRM + 업무 관리(practice management) + AI 에이전트 12개.** 의뢰 접수·이해충돌 확인, 사건(matter), 문서, 시간 기록, 청구, 의뢰인 예치금 계정(clients' account), 법원 기일 달력, 고객 포털, PDPA를 한 시스템에. Deck 표현: "One platform to win, run and bill legal work"
+- 이름은 **LegalCRM**(코드·문서 모두 같은 이름, 일반명사형). "~Pulse" 아님. 다른 CRM과 같은 멀티테넌트 + 기능 스위치 + 에이전트 구조
+- 용어: matter = 사건·수임 건, clients' account = 의뢰인 예치금(신탁) 계정, 이해충돌 확인(conflict check) = 상대방·관련인과 기존 의뢰인이 겹치는지 확인, SST = 말레이시아 서비스세, LEDES = 법률 청구서 표준 형식
+
+#### 누구를 위한 것인지
+- 말레이시아 법률사무소(문서 일부는 "Malaysian and ASEAN law firms"). Benchmarking 순위 기준은 "Malaysian multi-practice firm group"
+- 페르소나: 대표 파트너 Puan Aisyah, 소송 시니어 어소시에이트 Mr Tan, 법률 사무원 Encik Hafiz, 회계 Ms Lim, 의뢰인(포털), 그룹 IT·Formee 관리자
+- 언어: 영어, 말레이어, 중국어(간체). 통화 MYR, SST, 시간대 쿠알라룸푸르
+- 실제 고객·파일럿: 없음(Deck 마지막 장 "Confirm the pilot firm")
+
+#### 핵심 특징
+- AI 에이전트 12개, 각각 스위치: 문서 검토, 법률 리서치, 초안 작성, 기일·규정, 의뢰 접수, 청구, 지식 베이스, 리드 생성, 이메일, WhatsApp, 협상, 음성
+- 사람 승인 원칙: 에이전트는 제안만 하고 의뢰인에게 가는 메시지, 청구서, 돈 이동은 항상 사람이 승인. 낮은 위험의 내부 작업(작업 생성 등)만 사무소별 자동 승인 가능. "Agents never give legal advice directly to a client without a lawyer's approval"
+- "Cite or stay silent": AI 답변마다 근거 기록을 표시하고, 확인 안 되는 인용은 버림(citation verifier)
+- 기능 스위치: 모듈 24개 + 에이전트 12개, 사무소별 켜고 끔, 의존 관계 검사(예: 청구 에이전트는 청구 모듈 필요). 끄면 메뉴에서 사라지고 API는 "feature disabled"
+- 현지화: 말레이·중국 이름 표기 차이를 고려한 이해충돌 이름 매칭, 말레이시아 법원 규칙식 기일 계산, SST 8%, 예치금 계정 마이너스 금지
+- 테넌트 격리: PostgreSQL 강제 RLS + 우회 불가 앱 DB 역할
+
+#### 주요 기능
+- 모듈 24개(Concept M01~M24): 테넌시·사무소 설정, 사용자·권한, 기능 스위치, 연락처, 의뢰 접수·리드, 이해충돌 확인, 사건 관리, 문서 관리, 시간 기록, 청구(LEDES), 예치금 계정, 법원·기일 달력, 작업·워크플로, 이메일, WhatsApp, 음성, 고객 포털(전자서명 sandbox), 지식 베이스, 리서치·협상, 리드 생성·BD, 전자 제출(e-Filing), 보고, PDPA, 다국어
+- 주요 여정(Concept): 밤 11시 WhatsApp 문의 → 말레이어 응답, 이해충돌 확인, 점수, 상담 예약 / 이메일로 온 법원 명령 → 기일 3개와 7·3·1일 전 알림 / 활동 기록 → 시간 기록 제안 → 청구서 초안 → 파트너 승인 → 포털 결제(sandbox)
+- 코드 단계: 1 핵심(테넌시, RLS, 로그인, 권한, 스위치, 감사, 연락처, 사건, 다국어) → 2 업무(접수, 이해충돌, 문서, 시간, 청구, 예치금, 달력, 워크플로, 채널, 포털, PDPA, 보고) → 3 AI(게이트웨이, 에이전트 12개, 승인함, 모듈별 AI) → v1.0 최종(반응형 웹 앱, 패키징)
+- 웹 앱(빌드 없는 HTML·CSS·JS, 약 600줄): 홈, 접수, 사건, 연락처, 달력, 작업, 문서, 청구, 받은편지함, 지식, 보고, 포털, 에이전트, 승인함, 설정. 화면 문구 100개 × 3개 언어
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (문서·코드 모두 판매 금액 없음. 요금제 이름도 없음. Benchmarking에 "pricing accessibility" 평가 항목만)
+- **사이트 표기:** 피그마에 없음, 폴더 가격도 없음 → 12/07 메일 CRM 출시 임시가($49 / $99 / $199, 연간 20%)를 임시로 쓰거나 문의형. CEO 확인 필요
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **LegalCRM** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+| | Growth | $99 | $79 | $948 | | |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 폴더에 요금제 이름도 없음 |
+
+#### 소구점 · 숫자 · 가격
+- 폴더 안 가격 정보: 없음(위). 경쟁사 가격도 문서에 금액으로는 없음(Filevine "metered AI usage", HubSpot "credit-based pricing", Intapp "enterprise pricing" 같은 말만)
+- **코드에는 판매 가격 없음**(직접 검색). 코드 속 금액은 청구서·SST 계산용
+- 숫자 소구점(문서 주장): 플랫폼 15개 비교(가중 점수 100점: 핵심 기능 40, AI 40, 말레이시아 적합도 20, 1위 Clio 83점), 모듈 24개, 에이전트 12개, 언어 3개, "0 live connections in v1.0: all sandboxed"
+- 차별점 주장(문서 판단): "No benchmarked vendor offers a negotiation agent", "None of the 15 benchmarked products offers a Malay or Chinese practice-management interface", 상위 제품도 말레이시아 적합도 20점 중 12점 이하
+- 목표 지표(Concept, 실측 아님): 새 리드 첫 응답 중앙값 5분 이하 24/7, 법원 기일 누락 0, 30일 넘은 미청구 시간 절반, 에이전트 초안 60% 이상 가벼운 수정 후 승인
+
+#### 규정/컴플라이언스 주장
+- 언급: 말레이시아 PDPA(2024 개정: 동의 기록, 목적 기록, 데이터 이동 내보내기, 유출 대장·통지, DPO 역할), 의뢰인 예치금 규정(Solicitors' Account Rules 언급, 마이너스 금지, 수정 대신 반대 기록, 3자 대사), 직업윤리(사건 개시 전 이해충돌 확인, AI 결과물은 초안 표시, 의뢰인에게 자동 법률 자문 금지), Rules of Court 2012 방식 기일 계산, Evidence Act 1950 s.126 "style" 특권 표시, SST 8%
+- README가 직접 "Before going live (not done in v1.0)"에 적음: 공휴일·기일 규칙을 공식 자료로 확인하고 소송 파트너 승인 필요, 보안 검토·침투 테스트, PDPA DPIA와 DPO 등록. 코드 주석도 "Lunar/Islamic dates move each year and MUST be confirmed against the official federal gazette"
+- 인증(SOC 2, ISO 등) 취득 주장 없음
+- 데이터 위치: "Hosting in a Malaysian region is recommended"(클라우드 이름 없음). Deck: 실제 LLM 제공자와 호스팅 리전은 "Decisions for stakeholders"(미정)
+
+#### 코드 실제 상태
+- 스택: Python 3.12 FastAPI + PostgreSQL 16(강제 RLS, `legalcrm_owner`·`legalcrm_app` 역할, 앱 역할 NOBYPASSRLS) + SQLAlchemy 2.0, 웹 앱은 빌드 없는 HTML·JS, Dockerfile·docker-compose("not deployed", "evaluation only"). 앱 Python 약 6,200줄. Redis·작업 큐 없음(자동화는 요청 시 실행)
+- **테스트(직접 셈): 테스트 함수 119개**(파일 4개: phase1 40, phase2 37, phase3 35, phase4 7) + parametrize 1곳(이름 매칭 5건) → 수집 기준 **123개 = README "123 tests"와 일치**. 실행 안 함(로컬 PostgreSQL 필요)
+- **AI:** 기본 제공자 `sandbox`(모델 이름 `legalcrm-sandbox-1`, 결정론적 오프라인 응답). Anthropic·OpenAI는 이름만 있는 stub이고 sandbox 모드에서는 실행 거부. 실제 호출 기록 없음
+- **연동:** `LEGALCRM_INTEGRATIONS_MODE` 기본 `sandbox`, 이메일·WhatsApp·음성·결제(FPX 형식)·전자 제출 모두 sandbox 구현만 있고 live 어댑터는 만들기를 거부(설계상). 테스트 `test_sandbox_is_default`가 이를 확인
+- 데모 로그인: 사무소 `demo-firm`, 사용자 5명(파트너, 어소시에이트, 사무원, 회계, 의뢰인)
+- 배포·실제 고객: 0
+- **판정: 코드 일부 동작** (4단계 모두 코드와 테스트가 있고 테스트 수가 README와 정확히 맞지만, AI·연동 모두 sandbox, 배포·고객 0)
+
+#### 디자인 시각 자료
+- **목업, 화면 캡처, 로고: 없음.** 코드 zip 4개 안 png·jpg·svg·pdf 0개, 문서 4개 안 이미지 0개(Deck은 PptxGenJS로 만든 글·도형 슬라이드), `logos/` 폴더는 비어 있음
+- Concept에 화면 설명(홈, 사건, 접수 칸반, 달력, 청구, 승인함, 설정 → 기능)과 내비게이션 구조(왼쪽 메뉴 + 오른쪽 에이전트 패널, 360px 휴대폰부터)만 글로 있음. 웹 앱은 실행하면 볼 수 있음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **모듈 24개의 구성이 문서마다 다름:** Concept M01~M24에는 테넌시·권한·기능 스위치가 모듈로 들어 있고 "Every module is a feature toggle"이라고 씀. Architecture의 모듈 스위치 키는 23개. 코드 `features.py`는 24개인데 Concept에 없는 `payments`, `tasks`·`workflows` 분리가 들어 있고 테넌시·권한·스위치는 없음
+- Benchmarking 요약 "None offers Malay and Chinese interfaces" vs 같은 문서 매트릭스에서 HubSpot·Salesforce는 "Multi-language UI (incl. Malay/Chinese)" ●(완전 지원). Deck은 "practice-management interface"로 범위를 좁혀 씀
+- 경쟁사 점수·매트릭스는 문서 스스로 "analyst assessment … directional and should be re-checked before procurement or marketing use"
+- 문서는 9 Dec 2026 작성인데 코드는 이미 v1.0 최종까지 있음. 문서와 코드가 서로 "sandbox only"로 일치하고, "no code" 같은 모순 문장은 없음
+- 요금제·가격이 전혀 없음
+
+#### 업종
+- 법률: 허브 8개 산업 중 맞는 곳 없음 → 12/08 결정대로 **Sales and Marketing의 AI CRM 에디션**, 교차 노출 없음
+
+#### 겹침
+- 다른 CRM 에디션과 같은 뼈대(에이전트 이름 Lead Generation·Email·WhatsApp·Negotiation·Voice)
+- Reception 24/7: 밤사이 WhatsApp·전화 응대, 의뢰 접수, 상담 예약이 겹침
+- BlueGen: 리드 생성 에이전트의 휴면 관계 찾기·승인 후 발송 초안이 일부 겹침
+- Financial and Accounting CRM: 청구서·SST·결제, 예치금(신탁) 원장·대사가 겹침
+- MarketPulse: 캠페인 모듈이 가볍게 겹침
+- Pulse: 이름 충돌 없음(LegalCRM)
+
+#### 사이트 배치안
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션
+##### Tool row
+- name: LegalCRM (공개 이름 확정 전)
+- short-name chip: Legal
+- summary: Win, run and bill legal work in one system, built for Malaysian law firms.
+- desc: LegalCRM keeps intake, conflict checks, matters, documents, time, invoices and the clients' account in one place, in English, Bahasa Malaysia and Chinese. AI agents draft replies, deadlines and invoices with sources, and a lawyer approves anything that reaches a client or moves money.
+- highlights
+  - [Intake to invoice, "A new enquiry becomes a conflict-checked matter, then time and a draft bill.", workflow]
+  - [Lawyer approves, "Client messages, invoices and money movements always wait for a person.", shield-check]
+  - [Three languages, "Work and reply in English, Bahasa Malaysia or Chinese.", languages]
+- 쓰면 안 되는 주장: "no vendor offers a negotiation agent"·"no product built for Malaysia"(문서 판단), "zero missed court deadlines" 같은 목표 지표를 실적처럼, PDPA·Solicitors' Account Rules "준수", 법원 기일 계산이 검증된 것처럼(README가 파트너 승인 필요라고 씀), WhatsApp·이메일·결제·e-Filing·LLM이 연결된 것처럼, 법률 자문을 하는 것처럼
+
+#### CEO에게 확인할 것
+- 가격: 폴더에 금액도 요금제 이름도 없음. 출시 임시가를 쓸지, 법률사무소용으로 따로 정할지
+- 이름 "LegalCRM" 확정 여부, 파일럿 사무소와 실제 LLM 제공자·호스팅 리전(Deck의 미결 항목), 원본 폴더 위치
+
+#### 가장 큰 리스크
+- 법원 기일 계산, 예치금 계정, 이해충돌 확인처럼 틀리면 사무소가 징계·손해배상 위험을 지는 기능이 핵심인데, 규칙은 공식 확인·파트너 승인 전이고 AI·연동은 모두 sandbox, 고객 0. 가격이 없어 허브 표기 기준도 없음
+
+### 2-40. Marine and Aquatic CRM (Marine and Aquatic)
+
+#### 읽은 파일
+- 경로: 사용자가 12/10 대화에 올린 `marine_and_aquatic.zip`(`docs/` 문서 5개, `code/` 코드 zip 5개). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- 문서 5개: 01 Benchmarking Report, 02 Concept Design, 03 System Architecture(docx 3개, 본문 날짜 "10 December 2026", 파일 속성 12/09 21:25 UTC, 상태 "Final, approved under standing authority"), 04 Stakeholder Deck(15장, 12/09 21:27 UTC), 04 Stakeholder Deck_v2(15장, 12/09 22:01 UTC). 모두 "Prepared for / Owner: Zubair Rahaman, Director"
+- 코드 zip(누적 스냅샷, `unzip -l` 항목 수 기준): `v1.0` 49 → `v1.1` 60 → `v1.2` 65 → `v1.3` 70 → **`FINAL` 70(최종)**. `FINAL.zip`과 `v1.3.zip`은 md5가 같은 **완전히 같은 파일**(실제 파일 60개, 버전 1.3.0)
+- 정독: Deck v1·v2 전체와 차이, Concept 전체(원칙, 페르소나, 프리셋, 에이전트, 개인정보, 릴리스 계획, 결정 기록), Architecture 품질·테스트 표, Benchmark 목차·가격 행, 최종 README·CHANGELOG·DECISIONS 전체, `app/config.py`, 테스트 수
+
+#### 무엇인지
+- **마리나, 보트야드, 보트 딜러·브로커, 요트 차터, 다이브 센터, 아쿠아리움, 양식·수산 업체용 멀티테넌트 AI CRM.** 고객과 선박(vessel) 기록 하나에 정박지(berth) 예약·계약, 정비 작업지시, 판매, 차터, 강습·투어, 입장권·회원, 양식 배치·수질, 공급·선박 일정, 청구를 묶음. Deck 표현: "One intelligent platform for every business on the water"
+- 별도 브랜드 이름 없음(문서·코드 모두 "Marine and Aquatic CRM"). 다른 CRM과 같은 멀티테넌트 + 기능 스위치 + 에이전트 구조
+- 용어: berth·slip·mooring = 배를 대는 자리, LOA·beam·draft = 배 길이·폭·흘수, haul and launch = 배를 육상으로 올리고 내리기, APA = 차터 선지급 경비, F&I = 보트 구매 금융·보험
+
+#### 누구를 위한 것인지
+- 페르소나(Concept 2장): 마리나 관리자·항만장, 독 직원, 정비 책임자, 딜러·차터 영업 관리자, 차터 운영, 다이브 센터 대표, 아쿠아리움 방문객 서비스·후원 담당, 양식장 관리자, 구매·물류, 테넌트 관리자
+- 가입 프리셋 7개: Marina & harbour, Boatyard & dealer, Charter & rental, Dive & aquatic, Aquarium, Aquaculture, Full suite
+- 출시 시장: 문서에 명시 없음. 데모 데이터는 호주 느낌(Airlie Beach 차터, 12~2월 여름 성수기, +61 전화)이지만 코드 기본 통화는 USD. 개인정보는 "GDPR / PDPA" 언급
+- 실제 고객·파일럿: 없음(Deck 마지막 장 "Next: pilots with three marine businesses")
+
+#### 핵심 특징
+- 기능 130개, 모두 테넌트별 스위치(끄면 화면에서 숨고 API가 403으로 거절, 변경은 감사 기록). 코드 `features.json`도 130개(모듈 16개)
+- AI 기능 25개(필수 10 + 추가 15), 각각 규칙 기반 대체(fallback)가 있어 AI를 꺼도 자동화로 동작
+- AI 에이전트 8개: 필수 5개(리드 생성, 이메일, WhatsApp, 협상, 음성) + 추가 3개(Booking Concierge, Collections, Operations Monitor는 내부 전용)
+- 고객에게 나가는 모든 행동(발송, 전화, 제안, 예약 확정)은 승인함에서 사람이 승인. 72시간 만료, 한 번만 실행, 마진 하한·WhatsApp 24시간 창·수신 동의를 실행 직전에 다시 확인
+- 해양 특화: 선박 크기(길이·폭·흘수)에 맞춘 정박지 배정과 중복 예약 방지, 마리나 지도, QR 게이트 패스, 날씨·조석, 폭풍 대비 계획
+
+#### 주요 기능
+- 모듈 14개(Concept·Deck): 핵심 CRM, 마리나·정박지, 정비·보트야드, 보트 판매·중개, 차터·렌탈, 다이브·수상 센터, 아쿠아리움·관광지, 양식·수산, 공급·선적·선박 일정, 청구·결제·POS, 커뮤니케이션·포털, 운영·안전·규정, 분석, 플랫폼·자동화
+- 코드 단계(CHANGELOG): v1.0 테넌시·인증·역할·스위치·감사·핵심 CRM·스키마 엔진(엔티티 67개) → v1.1 선박, 정박지 예약·계약(sandbox 전자서명), 마리나 지도, 작업지시, 재고, 선적·선박 일정, 청구서·sandbox 결제, 메시징, 날씨·조석 → v1.2 AI 기능 25개 + AI 실행 기록 → v1.3 승인함, 에이전트 8개, 후속 연락 시퀀스, 워크플로, 웹훅, API 키, 코파일럿(읽기 전용)
+- 웹 앱: 빌드 없는 HTML·JS 한 페이지(대시보드, CRM, 모듈 화면, 승인함, 에이전트, AI studio, 코파일럿, 기능 스위치, 감사 기록). 다이브 강습·후원·급이 기록 같은 나머지 모듈은 스키마로 자동 생성되는 표·폼 화면
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (문서·코드 어디에도 판매 금액, 요금제 이름 없음)
+- **사이트 표기:** 피그마에 없음, 폴더 가격도 없음 → 12/07 메일 CRM 출시 임시가($49 / $99, 연간 20%, Enterprise 문의형)를 임시로 씀. 대표님 확인 필요
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Marine and Aquatic CRM** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+| | Growth | $99 | $79 | $948 | | |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 폴더에 요금제 이름도 없음 |
+
+#### 소구점 · 숫자 · 가격
+- 폴더 안 가격 정보: 없음(위). Benchmark의 US$200(기능당 월), US$299·249(월, 약 100석), €4·€8(정박지당 연), 약 US$100(사용자당 월) 등은 **경쟁사 가격**(판매 가격 아님). 대부분 "Quote"
+- 코드의 금액(PADI Open Water 강습 690, 차터 주간 9,800 등)은 데모 데이터일 뿐
+- 숫자 소구점(문서 주장): 플랫폼 15개 비교(7개 분야), "0 offer AI agents with human approval", 기능 130개, AI 기능·에이전트 33개, "Our design covers 100% of the matrix"
+- 첫 시즌 목표(Concept 11장, Deck 14장, "to be confirmed with pilot tenants"): 정박 점유율 +5~10포인트, 리드 응답 15분 이내, 견적 작성 시간 -60%, 연체 -25%, 이탈 위험 고객 이탈 -20%, 승인 중간값 30분 이내
+
+#### 규정/컴플라이언스 주장
+- 언급: "GDPR / PDPA"(개인정보 내보내기·삭제 요청 지원), WhatsApp Business 정책(24시간 창, 승인 템플릿), 채널별 수신 동의·조용한 시간, 면책 동의서·의료 양식은 접근 제한 문서로 보관, WCAG 2.2 AA(디자인 목표)
+- 인증 취득 주장 없음(SOC 2, ISO 등 언급 없음). 해양 규정(선박 등록, 보험 만료)은 "Compliance documents" 만료 추적 기능 수준
+- 데이터 위치: "Region per tenant group (production target)", 클라우드 이름 없음. 테넌트 격리는 ORM 자동 필터, PostgreSQL RLS는 "production에서 추가" 예정
+
+#### 코드 실제 상태
+- 스택: Python 3.12 FastAPI + SQLAlchemy 2.0, **개발·테스트 DB는 SQLite**(PostgreSQL은 운영 목표), 표준 라이브러리 JWT·PBKDF2, 빌드 없는 JS 웹 앱, Dockerfile 1개. Python·정적 파일 약 5,600줄
+- **테스트(직접 셈): 테스트 함수 96개**(파일 4개), parametrize 6곳(프리셋 7, 핵심 CRUD 6, 엔티티 67, 모듈 게이트 9, AI 기능 25, 에이전트 8)으로 펼치면 **212개 = `TEST_RESULTS_v1.3.txt` "212 passed"와 일치**. 단계별 결과 파일: v1.0 101, v1.1 130, v1.2 176, v1.3 212 passed. 실행 안 함
+- **AI:** 기본 `AI_PROVIDER = "sandbox"`(결정론적 모델 `mock-marine-1`, 통계·패턴·템플릿). **다른 값이면 앱이 시작을 거부**(`config.py`). Anthropic·OpenAI 등 실제 제공자 구현 없음
+- **연동:** `SANDBOX_MODE=true` 기본이고 false면 시작 거부. 결제, 이메일, SMS, WhatsApp, 음성, 지도, 날씨·조석, 전자서명, 대출 심사, 웹훅 모두 sandbox(웹훅은 서명만 하고 보내지 않음). README "Nothing is sent outside the system"
+- 배포·실제 고객: 0(배포 설정은 Dockerfile뿐)
+- **판정: 코드 일부 동작** (4단계 모두 테스트 결과 파일이 있고 수가 맞지만, AI·연동이 코드상 sandbox로 잠겨 있고 SQLite, 배포·고객 0)
+
+#### 디자인 시각 자료
+- **목업 이미지, 화면 캡처, 로고 파일: 없음**(코드 zip 안 png·jpg·svg 0개, docx 3개 안 이미지 0개)
+- Deck(v1·v2 같음) 안 이미지 18장: 모두 256×256 흰색 아이콘 PNG(닻 등, 투명 배경). 화면처럼 보이는 그림은 Deck 12장 하나로, 이미지가 아니라 도형으로 그린 UI 목업(남색 사이드바 Dashboard·Contacts·Leads·Marina map·Work orders·Approvals·Agents·Copilot, KPI 타일 Occupancy 87%·Pipeline $1.42M·Pending approvals 6, 청록·주황 정박지 격자)
+- 디자인 방향(문서): "Navy and ocean teal on white", 여백 넉넉, AI 결과에 'AI'·'Automation' 표시, 미터·피트 선택. 웹 앱은 실행하면 볼 수 있음(앱 아이콘은 청록 원 안 닻 SVG)
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **Deck v1 → v2 차이(약 34분 뒤 저장):** 6장 프리셋 막대그래프에 숫자를 붙임(Marina 96, Boatyard & dealer 90, Charter 88, Dive 85, Aquarium 81, Aquaculture 86, Full suite 130)과 각주를 "Preset counts are indicative"에서 "Counts from the built presets"로 바꿈. 나머지 14장 글과 이미지는 같음
+- Deck 3장 제목 "seven kinds of marine and aquatic business" vs 카드 8개(Supply & logistics 포함). 모듈 수도 문서 14개 vs 코드 16개(AI·에이전트 모듈 포함으로 보임)
+- 문서 본문 날짜 "10 December 2026"이고 "brief and updates of 10 December 2026"를 입력으로 적음 vs 파일 속성은 12/09 21:25 UTC(아시아 시간으로는 12/10 새벽이라 모순은 아님)
+- 결정 기록: 승인함을 "programme's Legal CRM" 방식으로 맞췄다고 씀. 같은 날 받은 LegalCRM(2-39)을 가리키는 것으로 보임(LegalCRM도 에이전트 결과를 사람이 승인한 뒤 내보냄). DECISIONS "Questions would go to Zee; none needed raising"
+- "0 offer AI agents with human approval", "covers 100% of the matrix"는 자체 벤치마크 판단(문서 스스로 ○는 "no public evidence"일 뿐 부재 증명 아님이라고 씀)
+- Architecture "RLS added in production" vs 코드는 SQLite + ORM 필터만
+
+#### 업종
+- 해양·수산: 허브 8개 산업 중 맞는 곳 없음 → 12/08 결정대로 **Sales and Marketing의 AI CRM 에디션**
+- Sports 교차 노출: 권하지 않음. "Dive & aquatic centres"는 다이빙 강습·투어·장비·면책서이고 수영 강습·수영장 운영 기능은 없음(코드에 swim·pool 없음). 기존 Kinetic Recreation Cloud(2-18, 코트·트레일·공원·활동), Well-being & Fitness CRM(2-34, 체육관·스튜디오)과 대상이 다름
+
+#### 겹침
+- 다른 CRM 에디션과 같은 뼈대(에이전트 이름 Lead Generation·Email·WhatsApp·Negotiation·Voice, 승인함, 기능 스위치)
+- Kinetic Recreation Cloud(2-18): 시설 예약·회원·입장 관리가 일부 겹침(정박지·다이브 투어·아쿠아리움 시간 지정 입장권)
+- Reception 24/7: WhatsApp·전화 응대, Booking Concierge 에이전트의 예약 응대가 겹침
+- HospitalityPulse: 차터·관광지 예약, 리뷰 답변 초안이 조금 겹침
+- Financial and Accounting CRM(2-35): 청구서·연체 독촉(Collections 에이전트)·정기 청구가 겹침
+- Pulse: 이름 충돌 없음
+
+#### 사이트 배치안
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션
+##### Tool row
+- name: Marine and Aquatic CRM (브랜드 이름 없음, 확정 필요)
+- short-name chip: Marine
+- summary: One CRM for marinas, boatyards, charters, dive centres and aquaculture.
+- desc: Marine and Aquatic CRM keeps customers and their vessels on one record, with berth bookings, service work, sales, charters and invoices in the same place. AI drafts quotes, replies and follow-ups, and a person approves anything that reaches a client.
+- highlights
+  - [Built around the vessel, "Berths, service, charters and invoices link to each boat and its owner.", anchor]
+  - [Turn on what you run, "Switch features on or off for a marina, a dive centre or a fish farm.", toggle-right]
+  - [Approval first, "Every email, message, call and offer an agent drafts waits for a person.", shield-check]
+- 쓰면 안 되는 주장: "no vendor offers AI agents with human approval", "covers 100% of the matrix"(문서 판단), 점유율 +5~10포인트·견적 시간 -60% 등 목표치를 실적처럼, GDPR·PDPA "준수", 결제·WhatsApp·날씨·전자서명·대출 심사가 연결된 것처럼, 수영장·수영 강습 지원
+
+#### CEO에게 확인할 것
+- 가격: 폴더에 금액이 없음. 출시 임시가를 쓸지, 마리나(정박지 수)·양식장처럼 업종별로 따로 정할지
+- 이름과 시장: "Marine and Aquatic CRM"을 공개 이름으로 쓸지, 첫 시장(데모는 호주, 통화는 USD), 7개 분야를 한 제품으로 낼지 일부 분야부터 낼지
+- 결정 기록의 "Legal CRM"이 LegalCRM(2-39)이 맞는지, 원본 폴더 위치
+
+#### 가장 큰 리스크
+- 마리나부터 양식장까지 7~8개 분야를 한 제품에 담아 범위가 매우 넓고, 테스트 212개가 통과해도 AI·결제·메시징·날씨가 코드상 sandbox로 잠겨 있고 DB도 SQLite라 실제 운영까지 거리가 멂. 가격이 없어 허브 표기 기준이 없음
+
+### 2-41. Sports CRM (Sports)
+
+#### 읽은 파일
+- 경로: 사용자가 12/10 대화에 올린 `sports.zip`(문서 4개 `docs/`, 코드 zip 5개 `code/`). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- 문서 4개(본문 표기 모두 "Version 1.0 · 10 December 2026", "Prepared for Zubair (via Zee)", 파일 속성 작성 시각 2026-12-09 22:14~22:16 UTC): 01 Benchmarking Report(SCRM-01, 경쟁 15개), 02 Concept Design(SCRM-02), 03 System Architecture(SCRM-03, 그림 2장), 04 Stakeholder Deck(12장)
+- 코드 zip: `SportsCRM_v1.0`(파일 47) → `v1.1`(62) → `v1.2`(92) → `v1.3`(122) + **`SportsCRM_Final_v1.4.zip`(최종, 파일 93개)**. 최종본이 v1.3보다 파일이 적은 이유는 테스트가 남긴 `media/` 샘플 jpg가 22개 → 3개로 줄었기 때문(코드는 v1.3보다 늘어남)
+- 정독: Concept 전체(기능 97개 표, AI 기능·에이전트, 요금제, 로드맵), Stakeholder Deck 전체, Architecture 전체, Benchmark 요약·가격 비교, 최종 README·CHANGELOG·FEATURES.md, `app/ai/providers.py`, `.env.example`, 테스트 수, `test-results/`
+
+#### 무엇인지
+- **스포츠 클럽·아카데미·리그·협회·경기장·프로팀·스포츠 사업체용 멀티테넌트 AI CRM.** 운영(회원, 가입, 팀·명단, 일정·경기 편성, 경기장 대관, 청구, 장비 재고)과 영업(리드, 파이프라인, 견적, 스폰서십, 계약)을 한 시스템에 묶음. Concept 표현: "the one platform that unifies operations and commercial CRM, with governed AI"
+- **이름은 그냥 "Sports CRM"**(문서·코드 모두 브랜드 이름 없음). 다른 CRM과 같은 멀티테넌트 + 기능 스위치 + 에이전트 + 승인함 구조
+- 용어: 스폰서 fulfilment = 스폰서 계약에서 약속한 노출(간판, 유니폼, 디지털 등) 이행 기록, dunning = 미납 회비 단계별 독촉, DSAR = 개인정보 열람·삭제 요청
+
+#### 누구를 위한 것인지
+- 7개 고객층(Concept·Deck): 풀뿌리 클럽(회원 50~1,500명), 아카데미·코칭 사업(선수 100~5,000명), 리그·협회(클럽 10~500개), 국가 협회(federation), 경기장·시설(1~50곳), 프로·세미프로팀(영업 인력 5~100명), 스포츠 사업체(소매, 대회 운영, 에이전시)
+- 페르소나 8명: 자원봉사 클럽 총무 Sarah, 아카데미 대표 Marcus, 프로 클럽 영업 매니저 Priya, 리그 운영 Daniel, 경기장 매니저 Aisha, 코치 Tom, 재무 Lena, 테넌트 관리자 Raj
+- 출시 순서 제안(Deck "Decisions for Zubair"): 아카데미, 경기장, 프로 클럽 영업팀 먼저. 시장 국가는 정하지 않음(개인정보 법은 GDPR, 영국, 말레이시아, 호주, COPPA 언급)
+- 실제 고객·파일럿: 없음(Deck "Nominate three pilot organisations for a 90-day trial")
+
+#### 핵심 특징
+- 기능 97개, 모듈 16개, 모두 테넌트별 스위치(티어 자격 + 의존 관계 검사). AI 기능은 AI / Rules / Off 3단 모드, 테넌트 전체 AI 끄기 스위치
+- AI 기능 11개 + 추가 3개(다음 행동 추천, 스폰서-자산 매칭, 데이터 품질). 모두 규칙 기반 대체 동작이 있고, 결과마다 AI인지 규칙인지·신뢰도·이유 표시(신뢰도 0.6 미만이면 규칙)
+- 에이전트 5개(리드 생성, 이메일, WhatsApp, 협상, 음성) + 추가 4개(갱신, 미납 독촉, 스폰서 이행, 일정 조정). 고객에게 나가는 모든 것은 승인함을 거치고 승인 후에도 **sandbox outbox**에만 기록
+- 청소년 보호: 미성년자에게 가는 메시지는 보호자에게 돌림(guardian copy), 사진 동의 없는 사람 사진 게시 차단
+- 해시 체인 감사 기록(변조 탐지, `/audit/verify`)
+
+#### 주요 기능
+- 모듈 16개: 연락처·관계, 회원·가입, 영업 파이프라인, 스폰서십, 계약·문서, 팀·선수·코칭, 일정·경기 편성·경기장, 결제·재무, 재고·용품, 커뮤니케이션, 미디어, 분석, 거버넌스·안전, 회원 포털·연동, AI 기능, AI 에이전트
+- 코드 단계(CHANGELOG): v1.0 플랫폼 핵심(테넌시, 권한 7개, 스위치, 연락처·가구, 회원·가입, 리드·딜·견적, 스폰서 자산, 팀·경기장·일정, 청구, 재고, 승인함·감사) → v1.1 AI 층(리드 점수, 이탈 위험, 견적 초안, 계약 조항 추출, 관리자 copilot) → v1.2 운영 AI(일정 예측·경기 편성, 재고 이상, 후속 메시지, 통화 요약, 스포츠 사진 인식(유니폼 색 매칭), 협상) → v1.3 에이전트 9개, 다음 행동 추천, 분석 → v1.4 개인정보 요청, 보존 기간, 분할 납부, 환불, 선수 평가, 코치 자격, 심판 배정, 스폰서 ROI 보고, 보안 헤더, Dockerfile
+- 화면(Jinja2 서버 렌더링): 홈(KPI, 다음 행동, 이탈 위험), 승인함, 연락처, 리드, 딜, 견적, 협상, 계약, 스폰서십, 통화, 팀, 일정, 미디어, 청구, 재고, 에이전트, 분석, outbox, 감사, 기능 설정
+- 코드 자체 표기 **97개 중 85개 delivered, 12개 planned**(`FEATURES.md`): 협회 등록·이적, 가격표, 문서 템플릿, 전자서명, 선수 개발 계획, 의료·부상 기록, 용품 쇼핑몰, 자동 여정(journeys), 보고서 빌더, KPI 목표, 회원 셀프 포털, 웹훅
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (문서 제안가 "Indicative price": Starter 회원 150명까지 무료 + 결제 수수료 / Pro 월 $99~$299 / Enterprise 연간 계약)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 출처: `02_Sports_CRM_Concept_Design.docx` 10장, `04_Sports_CRM_Stakeholder_Deck.pptx` 10장(두 문서 금액 같음). 단 Pro가 한 금액이 아니라 범위이고, 연간 결제·할인은 문서에 없어 연간 칸은 비움. 대표님 확인 필요
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Sports CRM** | Starter | Free | 문서에 없음 | 문서에 없음 | - | 회원 150명까지 무료, 결제 수수료로 수익(수수료율 문서에 없음). 풀뿌리 클럽용 |
+| | Pro | $99~$299 | 문서에 없음 | 문서에 없음 | | 범위만 있음(무엇으로 금액이 정해지는지 없음). WhatsApp, 스폰서십, 계약, 재고, AI 기능 전체, 에이전트 대부분 |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 문서 "Annual contract". 음성·스폰서 이행 에이전트, 보존 정책, 웹훅, SSO, SLA |
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 있음(위). Concept 10장 "Prices are indicative positioning against the benchmark … should be validated with pilot customers. Zubair has final say." Deck 12장도 "Approve indicative Starter / Pro / Enterprise packaging for pilot testing"
+- **코드에는 판매 가격 없음**(직접 검색. 티어 이름 starter·pro·enterprise와 데모 계약서 금액만 있음)
+- **12/07 출시 임시가(US$49 / 99 / 199)와 비교:** Starter가 무료라 크게 다름. Pro 하한 $99는 Growth $99와 같음. Enterprise는 문서가 금액 없이 연간 계약. 연간 20% 할인 규칙을 Pro에 그대로 적용하면 연간 · 월 $79~$239, 연간 · 년 $948~$2,868이 되지만 문서 근거는 없음
+- 참고가(판매 가격 아님, Benchmark 5장): Jersey Watch $29 / 49 / 89(연간), TeamSnap 팀당 $9.99, SportsEngine HQ $69~79부터, Pitchero 약 $50, TeamLinkt 연 $425 / 795, Hudl 연 $400~4,000, Spond·TeamLinkt 핵심 무료. 문서 판단 "Mid-market clubs and academies accept $49-$299/month"
+- 숫자 소구점(문서 주장): 경쟁 15개, 기능 비교 74줄, "0 of 15 offer native WhatsApp", "0 of 15 put AI actions behind a human approval queue", "4 of 15 ship any meaningful AI", "3 of 15 offer sponsorship or pipeline CRM", 기능 97개, AI 기능 11 + 3, 에이전트 9개
+
+#### 규정/컴플라이언스 주장
+- 언급(Architecture 7장): GDPR / UK GDPR, 말레이시아 PDPA 2010(2024 개정), 호주 Privacy Act, COPPA 고려, DSAR 열람·삭제. OWASP ASVS L2 목표
+- 보증: "SOC 2 Type II and ISO 27001 within 12-18 months of commercial launch". 인증 취득 주장 없음
+- 미성년자: 생년월일로 나이 계산, 보호자 사본, 사진 동의 차단, 의료 기록 제한(의료·부상 기록 기능은 코드에서 planned)
+- 데이터 위치: Enterprise·협회는 전용 DB, 지역 선택(EU, UK, APAC, US) "production target". 클라우드 이름 없음. 코드의 PostgreSQL RLS는 미구현(README "add row-level security policies as described in the architecture document")
+
+#### 코드 실제 상태
+- 스택: Python FastAPI + SQLAlchemy 2 + **SQLite**(기본 `sqlite:////data/sportscrm.db`), Jinja2 서버 렌더링 화면 + 손으로 쓴 CSS, Pillow, Dockerfile + docker-compose(컨테이너 1개). Redis·워커·Postgres 없음. Python 약 7,200줄(테스트 포함, 앱 약 5,800줄)
+- **테스트(직접 셈): 테스트 함수 156개(파일 7개), 그중 1개가 parametrize로 화면 12개 → 실행 단위 167개.** README는 숫자 주장 없이 `test-results/`를 가리킴. 동봉 결과 `pytest_v1.4.txt` "167 passed"(junit 시각 2026-12-10 06:48 +08:00, 실패 0)와 **일치**. 단계별 동봉 결과 71 → 101 → 127 → 150 → 167 passed. 직접 실행 안 함
+- **AI:** 기본 제공자 없음. `ANTHROPIC_API_KEY`가 비어 있으면 생성형 기능(제안서 문장, 후속 메시지, 조항 추출, copilot, 사진 인식)은 규칙 기반으로 동작하고 `fallback_reason` 표시. 키를 넣으면 Claude(`ANTHROPIC_MODEL=claude-sonnet-5-5`). 음성은 `SPEECH_API_URL` 필요. 점수·이탈·이상 탐지는 네트워크 없는 자체 계산. 테스트는 가짜 제공자(`tests/fakes.py`), README "the real Claude/speech HTTP calls are not exercised"
+- **연동:** 이메일·WhatsApp·SMS·웹훅 모두 sandbox outbox, 결제는 sandbox gateway. Xero·QuickBooks, Hudl·YouTube·Veo, 협회 등록 시스템은 "Planned". iCal 피드만 실제 제공
+- 인증: 데모 API 키(`demo-riverside-owner` 등). OIDC·SSO는 문서 계획
+- 데모 테넌트: Riverside Football Club(Pro), Apex Tennis Academy(Starter), Metro Sports Arena(Enterprise)
+- 배포·실제 고객: 0
+- **판정: 코드 일부 동작** (테스트 167개 통과 기록이 있고 범위가 넓지만, AI 기본 규칙 모드, 모든 발송 sandbox, SQLite, 12개 기능 planned, 배포·고객 0)
+
+#### 디자인 시각 자료
+- **목업, 화면 캡처, 로고: 없음.**
+- 문서 안 그림: Architecture docx 그림 2장(논리 구조도 2316×1002, 핵심 엔티티도 2787×781, 흰 배경 남색 선 + 청록 테두리 도식). Deck 이미지 21장 중 1장은 같은 구조도(2316×1002), 나머지 20장은 256×256 아이콘
+- 코드 `media/` jpg 3개(200×200, 초록 사각형): 유니폼 색 인식 테스트가 남긴 샘플이라 시각 자료로 못 씀(v1.3 zip에는 22개)
+- 디자인 방향(Concept 9장, 글만): 흰·회색 바탕, 남색 기본, 청록 강조, Inter, 둥근 카드, 왼쪽 메뉴 + 상단 "Ask copilot" 명령줄, AI 결과마다 AI·Rules 배지. 화면은 코드를 실행해야 볼 수 있음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- 문서는 "Every one of the 97 features is a per-tenant toggle"이고 기능 표에 의료·부상 기록, 회원 포털, 쇼핑몰, 전자서명 등을 넣었지만, 코드 `FEATURES.md`는 **12개가 planned**(스위치만 있고 기능 없음). Deck 11장 "Final: Hardened release … full test suite"는 이 점을 말하지 않음
+- Architecture "Shared schema + tenant_id + Postgres row-level security", 구조도 "Auth (JWT/API key)" vs 코드는 SQLite + API 키만, RLS 없음(README가 production notes로 인정)
+- Deck 11장 "Final: Docker deployment" vs Dockerfile·compose 파일만 있고 배포 기록 없음
+- Python 버전: Architecture "3.12+" vs README "3.11+"
+- 문서 날짜는 본문 "10 December 2026"인데 파일 속성은 12/09 22시 UTC(시간대 차이로 보임). 코드 테스트 결과 시각도 12/10 오전(+08:00)이라 문서와 코드가 같은 날 함께 만들어진 묶음. 다른 폴더와 달리 "no code has been written" 같은 모순 문장은 없음
+- 스폰서·WhatsApp·승인함 관련 "0 of 15"는 공개 자료 기준 분석(Benchmark 스스로 "analyst assessment from public sources, not a vendor-certified audit")
+- Pro $99~$299: 범위가 무엇(회원 수, 기능, 에이전트)에 따라 달라지는지 문서에 없음. Starter 결제 수수료율도 없음
+- "Zee": 모든 문서 "Prepared for Zubair (via Zee)". 이 묶음에는 Zee 설명 없음
+
+#### 업종
+- 스포츠: 12/08 결정대로 새 CRM은 **Sales and Marketing의 AI CRM 에디션**에 두되, 허브에 이미 **Sports 산업**이 있으므로 **Sports 교차 노출 검토**
+- 교차 노출 찬성: 대상(클럽, 아카데미, 리그, 경기장)이 Sports 방문자와 정확히 같음. AI CRM 에디션에만 두면 스포츠 고객이 못 찾음
+- 교차 노출 주의: Sports에는 이미 Primeform(클럽 운영)이 있어 같은 페이지에서 두 제품이 "클럽 운영"을 함께 말하면 혼란. 교차 노출한다면 "스폰서·회원 갱신·미납 독촉 같은 영업·수익 쪽 CRM"으로 역할을 좁혀 설명해야 함
+
+#### 겹침
+- **Primeform(Sports, 우리 제품):** 가장 크게 겹침
+  - 겹치는 부분: 클럽 운영(회원·가입, 팀·명단, 출석, 선수 평가·트라이아웃, 코치 자격), 대상 고객(풀뿌리 클럽, 아카데미, 리그). Sports CRM의 planned 기능(선수 개발 계획, 의료·부상 기록)이 들어가면 Primeform의 선수 기록과 더 겹침
+  - 다른 부분: Sports CRM은 영업·수익 쪽(리드, 딜 파이프라인, 견적, 스폰서 자산·이행·ROI, 계약 조항 추출, 경기장 대관 판매, 미납 독촉, 용품 재고, WhatsApp 에이전트). 훈련 부하, 선발(selection) 분석, 유소년~시니어 선수 경력 기록은 없음. 티켓 판매는 둘 다 아님(Sports CRM은 팬을 연락처 종류로만 둠)
+  - 가격도 부딪힘: Primeform Grassroots $29 / Club $79 / Pro-Academy $199 / Elite-League $999 vs Sports CRM Starter 무료(150명) / Pro $99~$299 / Enterprise 연간 계약. 같은 클럽에게 무료와 $29를 동시에 보여주게 됨
+- **Sportsman(Sports):** 겹침 작음. Sports CRM의 사진 인식(유니폼 색 매칭)과 경기장·자원 관리가 현장 운영과 조금 닿지만, 카메라·현장 장비·의료는 없음
+- **Kinetic Recreation Cloud(AI CRM 에디션):** 경기장·코트 예약, 대관 가격 규칙, 충돌 검사가 겹침
+- **Well-being & Fitness CRM(AI CRM 에디션):** 회원권 플랜, 갱신, 시간표·출석이 겹침
+- 다른 CRM 에디션과 같은 뼈대(에이전트 이름 Lead generation·Email·WhatsApp·Negotiation·Voice, 승인함, 기능 스위치)
+- Reception 24/7: WhatsApp 답장·통화 기록이 겹침
+- MarketPulse: 이메일 템플릿·자동 여정(여정은 planned)이 겹침
+- Financial and Accounting CRM(2-35): 청구서, 분할 납부, 미납 독촉이 겹침
+- Pulse: 이름 충돌 없음("Sports CRM", 문서·코드에 Pulse 없음)
+
+#### 사이트 배치안
+- **12/08 결정:** Sales and Marketing의 AI CRM 에디션 + Sports 교차 노출 검토(Primeform과 역할 구분 문구 필요)
+##### Tool row
+- name: Sports CRM (공개 이름 없음, 문서·코드 모두 일반 이름)
+- short-name chip: Sports clubs
+- summary: Members, sponsors and club revenue in one CRM for clubs, academies, leagues and venues.
+- desc: Sports CRM keeps members, families, teams, fixtures, venue hire, invoices and sponsor deals on one record. AI drafts renewals, reminders and proposals, and a person approves every message before it goes out.
+- highlights
+  - [Sponsors in one place, "Track sponsor assets, deliverables and renewals next to every deal.", handshake]
+  - [Approval before sending, "Every email, WhatsApp and quote an agent drafts waits for a person.", shield-check]
+  - [Safe for youth sport, "Messages to minors copy a guardian, and photos need consent.", users]
+- 쓰면 안 되는 주장: "0 of 15 competitors"(문서 판단), "the one platform that unifies operations and commercial CRM", 97개 기능 모두 제공(12개 planned), WhatsApp·결제·Xero·Hudl이 연결된 것처럼, AI가 늘 동작하는 것처럼(키 없으면 규칙), GDPR·PDPA·COPPA "준수", SOC 2·ISO 27001, Kubernetes·RLS 운영 중인 것처럼
+
+#### CEO에게 확인할 것
+- Primeform과의 관계: 둘 다 Sports에 둘지, Sports CRM을 Primeform의 영업·스폰서 모듈로 합칠지, AI CRM 에디션에만 둘지
+- 가격: Starter 무료 + Pro $99~$299 범위를 그대로 쓸지, 출시 임시가($49 / $99 / $199)로 맞출지, 연간 할인 여부. Primeform 가격($29 / 79 / 199 / 999)과 정리
+- 이름: "Sports CRM"은 일반 이름. 공개 이름, 출시 국가, 원본 폴더 위치
+
+#### 가장 큰 리스크
+- 허브 Sports에 이미 있는 Primeform과 클럽 운영·대상 고객·가격이 정면으로 겹쳐(무료 vs $29) 같은 고객에게 두 제품이 경쟁함. 테스트 167개 통과 기록은 있지만 AI는 키 없으면 규칙, 모든 발송 sandbox, SQLite, 97개 중 12개 planned라 완성 제품처럼 보이기 쉬움
+
 ## 3. 사이트 구성 제안 (제품 전체)
 
 ### 3-1. 산업별 묶음 제안
@@ -7094,6 +7749,10 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 에디션 12개를 툴 12개로 펼치지 않고 "AI CRM" 툴 하나 안에서 고르는 12/08 전제 유지
 - 툴 페이지(`tool.html?id=...`)를 에디션마다 만들 경우, 각 섹션 "사이트 배치안"의 Tool row·Tool page를 그대로 쓸 수 있음(카피는 영어)
 - 12/09 추가 **Financial and Accounting CRM(Pulse Ledger, 2-35)**: 12/08 결정대로면 AI CRM 13번째 에디션. 다만 회계 소프트웨어라 v4 메뉴 시안의 "Across industries"(업종 공통) 줄에 따로 두는 안을 제안
+- 12/09 추가 **AgriCore CRM(2-36), AutoPulse(2-37)**: 12/08 결정대로 AI CRM 에디션(농업, 자동차). 허브에 맞는 산업이 없어 교차 노출 없음
+- 12/10 추가 **Tessera IT CRM(2-38)**: 12/08 결정대로 AI CRM 에디션(IT 서비스). 교차 노출 없음
+- 12/10 추가 **LegalCRM(2-39), Marine and Aquatic CRM(2-40)**: AI CRM 에디션(법률, 해양·수산). 교차 노출 없음(Marine의 다이브 센터는 수영장·수영 강습이 아니라 Sports에 맞지 않음)
+- 12/10 추가 **Sports CRM(2-41)**: AI CRM 에디션 + Sports 교차 노출 검토. 단 Primeform과 클럽 운영·고객·가격이 겹쳐, 교차 노출하면 스폰서·갱신·미납 독촉 같은 영업·수익 쪽으로 역할을 좁혀 설명해야 함(2-41 겹침)
 
 ### 3-2. 겹치거나 중복되는 제품
 
@@ -7310,6 +7969,25 @@ No bundle. Pulse has its own plans on the Pulse site. (피그마: BlueGen, Pulse
 | | Practice | A$99 | A$82.50 | A$990 | | 사용자 5명, 급여 5명. RM269 |
 | | Group | A$459 | A$382.50 | A$4,590 | | 사용자 10명, 법인 3개. RM949 |
 | | Engage pack | A$49 | - | - | | 리드·WhatsApp·음성 에이전트. RM129 |
+| **AgriCore CRM** | Standard | A$89 | 약 A$74 | A$890 | 2 months free | 조직당 월, 사용자 3명. 말레이시아 RM149 |
+| | Pro | A$299 | 약 A$249 | A$2,990 | | 사용자 10명. RM549 |
+| | Enterprise | A$1,190부터 | 약 A$992부터 | A$11,900부터 | | 사용자 25명. RM2,490부터 |
+| **AutoPulse** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+| | Growth | $99 | $79 | $948 | | |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 폴더 요금제 이름은 Starter·Growth·Enterprise(Scale 없음) |
+| **Tessera IT CRM** | Starter | $23 | $19 | $228 | Save about 17% | 사용자당, 최소 3명. Concept·Deck는 $15 / 39 / 69 / 109 |
+| | Growth | $59 | $49 | $588 | | 최소 3명. 에이전트 4개 |
+| | Scale | $107 | $89 | $1,068 | | 최소 5명. 에이전트 8개 |
+| | Enterprise | $167부터 | $139부터 | $1,668부터 | | 최소 25명 |
+| **LegalCRM** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+| | Growth | $99 | $79 | $948 | | |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 폴더에 요금제 이름도 없음 |
+| **Marine and Aquatic CRM** | Starter | $49 | $39 | $468 | Save 20% | 폴더 가격 없음, 12/07 메일 출시가 임시 |
+| | Growth | $99 | $79 | $948 | | |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 폴더에 요금제 이름도 없음 |
+| **Sports CRM** | Starter | Free | 문서에 없음 | 문서에 없음 | - | 회원 150명까지, 결제 수수료(율 없음) |
+| | Pro | $99~$299 | 문서에 없음 | 문서에 없음 | | 범위만, 연간 할인 문서에 없음 |
+| | Enterprise | Talk to Our Team | Talk to Our Team | - | | 문서 "Annual contract" |
 
 ##### Security
 No bundle. (피그마: Watchdog, BigBrother, Aegis. Iceman은 피그마에 없음 → 문의형. Defence CRM은 AI CRM 에디션)
@@ -7486,6 +8164,12 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | Well-being & Fitness CRM | 있음 (두 벌, 서로 다름) | 코드 `catalog.json`: 지점당 월 $79 / 199 / 399(placeholder). Price Benchmark 9장: $149 / 329 / 549 | 코드값은 Growth·Scale 근처, 보고서값은 높음 |
 | Defence CRM | 있음 | 사용자당 월 US$110 / 165 / 225 + Light US$30, **최소 10명**, 격리 T2 US$3,000/월, 구축 US$30,000~ | 수십 배 차이 |
 | Financial and Accounting CRM (12/09) | 있음 (문서만, 코드는 데모 원가 + 마크업) | Price Benchmark 9장: 회사당 월 A$33 / 75 / 99 / 459, RM69 / 159 / 269 / 949, 사용자 A$12, 법인 A$99, 급여 직원 A$5, Engage pack A$49, 연간 2개월 무료 | 통화·요금제 수가 다름. Starter는 낮고 Group은 훨씬 높음 |
+| AgriCore CRM (12/09) | 있음 (문서만, 코드에는 없음) | Pricing Benchmark 4장: 조직당 월 Standard A$89 / Pro A$299 / Enterprise A$1,190~, RM149 / 549 / 2,490~, 사용자 3 / 10 / 25명, 추가 사용자 A$15 / 25 / 29, 연간 2개월 무료 | 통화·단위가 다르고 Pro·Enterprise가 훨씬 높음 |
+| AutoPulse (12/09) | 없음 (금액 없음) | Stakeholder Deck에 구조만: Starter·Growth·Enterprise, 기본료 + 사용자당 + 지점당, AI 크레딧·메시지 포함 + 초과 요금, 리셀러 가격표 | 비교 불가. 출시 임시가를 임시 표기 |
+| Tessera IT CRM (12/10) | 있음, 2벌 (문서만, 코드에는 없음) | Concept 6.1장·Deck 11장: 사용자당 월 $15 / 39 / 69 / 109~ (월 결제 $19 / 49 / 85). Price Benchmark(Archive.zip): $19 / 49 / 89 / 139~ (월 결제 $23 / 59 / 107 / 167), 최소 3 / 3 / 5 / 25명, 크레딧 팩, 파트너 할인 15~30% | 단위가 사용자당이고 요금제 4개. Growth $49만 같음 |
+| LegalCRM (12/10) | 없음 (금액·요금제 이름 모두 없음) | 문서 4개·코드 모두 없음 (Benchmarking에 "pricing accessibility" 평가 항목만) | 비교 대상 없음, 출시 임시가 US$49/99/199를 임시 사용 |
+| Marine and Aquatic CRM (12/10) | 없음 (금액·요금제 이름 없음, 경쟁사 가격만) | - | 비교 대상 없음, 출시 임시가 US$49/99/199를 임시 사용 |
+| Sports CRM (12/10) | 있음 (indicative, Concept·Deck 같음) | Concept 10장·Deck 10장: Starter 무료(회원 150명) / Pro 월 $99~$299 / Enterprise 연간 계약 | Starter 무료라 $49와 다름, Pro 하한 $99는 Growth $99와 같음, Enterprise 금액 없음 |
 
   - **(12/09 결정)** 피그마에 없는 새 CRM은 위 폴더 가격(B)으로 문서에 기록(3-4-0 표). 아래 문장은 12/08 판단 기록
   - **허브 반영 판단:** 12/07 출시 임시가(US$49 / 99 / 199)는 위 폴더 가격과 거의 다 다름(단위: 회사당·사용자당·사이트당·학생당·아동당이 섞여 있음). 툴 페이지에 가격을 넣기 전에 CEO에게 "CRM 12개 모두 출시 임시가로 통일할지, 폴더 가격을 쓸지, Logistics·Defence처럼 최소 인원이 있는 것은 문의형으로 둘지"를 확인해야 함(4장 48번)
@@ -7557,6 +8241,12 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | Well-being & Fitness CRM | **실제 화면 캡처**(docx 안 그림: Concept v2 28장, Administrator Manual 46장. 흰 배경 + 청록). 별도 이미지 파일 없음 | `docs/Concept and Design Document v2 (with mockups).docx` |
 | Defence CRM | **실제 화면 캡처 영어 37 + 말레이어 36장**(1440×900, 진남색 + 노란 등급 띠) + 같은 화면 HTML. `logos/`는 빈 폴더 | `docs/Defence CRM v2 Interface Mockups.zip` |
 | Financial and Accounting CRM (12/09) | **실제 화면 캡처 43장**(1440폭, 흰 배경 + 파랑, AI 부분만 연보라, 라이트·다크). 로고 없음, 앱 아이콘만 | `accounting-crm_full_phase7.zip` 안 `docs/screens/` |
+| AgriCore CRM (12/09) | **목업·화면 캡처·로고 없음**(zip 안 이미지 0개). Concept에 와이어프레임 설명만 글로 | - |
+| AutoPulse (12/09) | **목업·화면 캡처·로고 없음**(zip 안 이미지 0개). 사용자 가이드에 화면 설명만 글로 | - |
+| Tessera IT CRM (12/10) | **클릭 가능한 HTML 목업 17화면 + PNG 18장**(2160×1350, 흰 배경 + 청록, AI 부분 보라, 라이트·다크) + **실제 웹 앱 캡처 10장**(1440×900, 데이터 적음). 로고 없음 | `docs/Tessera IT CRM - Front-end Design Concept.zip` › `screens/`, 코드 `docs/screens/` |
+| LegalCRM (12/10) | **목업·캡처·로고 없음.** Deck은 글·도형만, 화면은 Concept에 글로만 설명. `logos/` 빈 폴더 | - |
+| Marine and Aquatic CRM (12/10) | **목업·캡처·로고 없음.** Deck 안 흰색 아이콘 PNG 18장(256×256), 12장에 도형으로 그린 UI 목업 1개 | `docs/04 Stakeholder Deck`(v1·v2) |
+| Sports CRM (12/10) | **목업·캡처·로고 없음.** 구조도 2장(2316×1002, 2787×781), Deck 아이콘 20장(256×256), 테스트 샘플 jpg 3장(200×200 초록 사각형) | 03 Architecture docx, 04 Deck pptx, 코드 `media/` |
 
 - 12/04 폴더에서 "없음"이던 BuildPulse, CarePulse, EstatePulse, HospitalityPulse가 12/08에는 모두 목업이나 실제 화면 캡처를 가짐
 - 툴 페이지 비주얼 참고로 가장 쓸 만한 것: 실제 코드 화면 캡처(HospitalityPulse 56장, Defence 73장, CarePulse 의료 13장, Fitness docx 안 캡처). 목업 중에는 AI 생성으로 보이는 것(CarePulse 의료 승인본, KinderPulse 목업)이 있어 "시안" 표기 필요
@@ -7639,3 +8329,16 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 ### 12/09 Financial and Accounting CRM
 58. **Pulse Ledger:** 공개 이름(우리 Pulse와 혼동), 허브 위치(AI CRM 에디션 vs 업종 공통), 가격(문서 제안 A$33 / 75 / 99 / 459 vs 출시 임시가 US$49 / 99 / 199, 통화 표기)
 59. **회계 규정 승인:** 세금·급여·전자세금계산서 규칙 29개 승인자(세무사·급여 전문가), ATO DSP·LHDN 중개자·Peppol 액세스 포인트 등록 계획. Concept에서 "계획 없음"이던 설치형·영국·미국·인도 기능을 판매 범위에 넣을지. 원본 폴더 위치
+
+### 12/09 AgriCore CRM, AutoPulse
+60. **AgriCore CRM:** 이름 확정, 가격(문서 제안 A$89 / 299 / 1,190~ vs 출시 임시가 US$49 / 99 / 199), 클라우드(코드 예시 AWS KMS, 다른 제품은 Azure), 인증 체크리스트(LPA, MSPO, EUDR) 검토자, 원본 폴더 위치
+61. **AutoPulse:** 가격 금액 없음(출시 임시가 vs 기본료 + 사용자 + 지점 구조), 말레이시아 먼저 출시 확정 여부, 이름(우리 Pulse와 겹침), 원본 폴더 위치
+
+### 12/10 Tessera IT CRM
+62. **Tessera IT CRM:** 가격 두 벌(Concept·Deck $15 / 39 / 69 / 109 vs Price Benchmark $19 / 49 / 89 / 139) 중 최신, 공개 이름(Tessera는 working name), 출시 시장(말레이시아·싱가포르·호주 먼저)
+63. **CloseBird와 Zee:** Concept가 재사용한다는 대표님의 CloseBird 플랫폼(release 1.0)이 무엇인지, 허브에 올릴 제품인지. "Zee's agent" 3개(일정, 문서·계약, 보고)가 확정 범위인지. 원본 폴더 위치
+
+### 12/10 LegalCRM, Marine and Aquatic CRM, Sports CRM
+64. **LegalCRM:** 폴더에 금액도 요금제 이름도 없음. 출시 임시가를 쓸지, 법률사무소용으로 따로 정할지. 이름 확정, 파일럿 사무소, 실제 AI 제공자·호스팅 리전(Deck의 미결 항목)
+65. **Marine and Aquatic CRM:** 가격 없음(출시 임시가 vs 정박지 수·업종별). 공개 이름, 첫 시장(데모는 호주, 통화 USD), 7개 분야를 한 번에 낼지
+66. **Sports CRM과 Primeform:** 둘 다 Sports에 둘지, Sports CRM을 Primeform의 영업·스폰서 모듈로 합칠지, AI CRM 에디션에만 둘지. 가격(Starter 무료 + Pro $99~$299 vs 출시 임시가 vs Primeform $29 / 79 / 199 / 999), 공개 이름

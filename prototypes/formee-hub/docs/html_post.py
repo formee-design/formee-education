@@ -21,7 +21,7 @@ body = re.sub(r'CEO(?! agent| 역할)', 'Zubair', body)
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
 sec = {n: sid for sid, n in ids}
 OVERVIEW = '1-전체-한눈에-보기'
-NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
+NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35, 36, 37, 38, 39, 40, 41}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
 # (label, section number or None) · 'x' = shown here as a cross-listed AI CRM edition
 GROUPS = [
     ('HR', [('HR Module', 15), ('Crew OS', 10)]),
@@ -31,14 +31,15 @@ GROUPS = [
         ('HospitalityPulse', 14), ('RetailPulse', 29), ('KinderPulse CRM', 17),
         ('Logistics CRM', 20), ('Kinetic Recreation Cloud', 18), ('MarketPulse', 22),
         ('Well-being &amp; Fitness CRM', 34), ('Defence CRM', 11),
-        ('Financial and Accounting CRM', 35)]),
+        ('Financial and Accounting CRM', 35), ('AgriCore CRM', 36), ('AutoPulse', 37),
+        ('Tessera IT CRM', 38), ('LegalCRM', 39), ('Marine and Aquatic CRM', 40), ('Sports CRM', 41)]),
     ('Security', [('BigBrother', 3), ('Watchdog', 33), ('Aegis', 2), ('Iceman', 16), ('Defence CRM', '11x')]),
     ('Education', [('Learning Management System', 19), ('Student Management System', 30), ('Lumina for Kids', 21),
         ('Course Design', 9), ('Marking &amp; Grading Tool', 23), ('EduPulse CRM', '12x')]),
     ('Health', [('AI Human Rights Stack', 1), ('ClinicOS', 8), ('CarePulse', '6x')]),
     ('Childcare', [('Childcare Humanoid Robotics', 7), ('KinderPulse CRM', '17x')]),
     ('Real Estate', [('Plotara', 25), ('EstatePulse', '13x')]),
-    ('Sports', [('Primeform', 26), ('Sportsman', 32), ('Kinetic Recreation Cloud', '18x'), ('Well-being &amp; Fitness CRM', '34x')]),
+    ('Sports', [('Primeform', 26), ('Sportsman', 32), ('Kinetic Recreation Cloud', '18x'), ('Well-being &amp; Fitness CRM', '34x'), ('Sports CRM', '41x')]),
 ]
 # total = unique products: skip section headers ('#...') and cross-listed editions ('Nx')
 TOTAL = sum(1 for _, items in GROUPS for nm, n in items if not nm.startswith('#') and not isinstance(n, str))
@@ -54,7 +55,7 @@ for g, items in GROUPS:
         tag = '<span class="xl">AI CRM</span>' if cross else ('<span class="nw">new</span>' if num in NEW else '')
         out.append('<a class="pi%s" href="#%s">%s%s</a>' % (' xc' if cross else '', href, name, tag))
     out.append('</details>')
-out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. AI CRM 에디션 12개(+ 12/09 회계 CRM)는 Sales and Marketing 소속. "AI CRM" 표시는 업종 페이지에도 보여줄 에디션(Sports, Security는 교차 노출 검토)</div>')
+out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. AI CRM 에디션 12개(+ 12/09 회계·농업·자동차, 12/10 IT·법률·해양·스포츠 CRM)는 Sales and Marketing 소속. "AI CRM" 표시는 업종 페이지에도 보여줄 에디션(Sports, Security는 교차 노출 검토)</div>')
 out.append('<div class="pt pt2">문서 목차</div></div>')
 panel = ''.join(out)
 body = re.sub(r'<div class="pn">.*?<div class="pt pt2">문서 목차</div></div>', '', body, flags=re.S)
@@ -81,7 +82,7 @@ body = re.sub(r'<h4 id="[^"]*">읽은 파일</h4>(.*?)(?=<h[2-4][ >])',
 
 # 7) product section layout (12/09 trial: 2-12 only). Summary card on top (from the chapter 1 table row), then the h4 blocks
 #    grouped into cards. The md stays as is; only the HTML is rearranged. Add section numbers to LAYOUT to roll it out.
-LAYOUT = {'2-%d' % i for i in range(1, 36)}   # batches 1~5 (2-1~2-33)
+LAYOUT = {'2-%d' % i for i in range(1, 42)}   # batches 1~5 (2-1~2-33)
 GORDER = [('understand', '제품 이해'), ('price', '가격'), ('facts', '사실 확인'), ('extra', '추가 메모'), ('site', '사이트 반영'), ('decide', '결정 필요')]
 GROUPS7 = [
     ('understand', '제품 이해', ['무엇인지', '누구를 위한 것인지', '핵심 특징', '주요 기능']),
@@ -141,6 +142,12 @@ SCREEN = {
     '2-34': ('shot', '만든 화면 캡처(Concept v2 안 28장, 매뉴얼 안 46장) + 화면 템플릿 44개'),
     '2-11': ('shot', '실제 UI 캡처 영어 37 + 말레이어 36장 + React UI'),
     '2-35': ('shot', '실제 화면 캡처 43장(docs/screens) + 서버 렌더 웹 화면'),
+    '2-36': ('code', '프론트엔드 코드만(TypeScript), 화면 캡처·목업·로고 없음'),
+    '2-37': ('code', '프론트엔드 코드만(Vitest 테스트 포함), 화면 캡처·목업·로고 없음'),
+    '2-38': ('both', 'HTML 목업 17화면(PNG 18장) + 실제 웹 앱 캡처 10장'),
+    '2-39': ('code', '빌드 없는 HTML·JS 웹 앱(약 600줄), 화면 캡처·목업·로고 없음'),
+    '2-40': ('code', '빌드 없는 HTML·JS 한 페이지 웹 앱, 화면 캡처·목업·로고 없음'),
+    '2-41': ('code', 'Jinja2 서버 렌더 화면 약 20개, 화면 캡처·목업·로고 없음'),
 }
 # "화면 자료" strip (12/09): about 5 representative screens per product for look & feel, logos where there is no screen.
 # Files are resized copies in docs/img/<2-N>/ (originals stay in the CEO folder, read only). (file, caption)
@@ -276,6 +283,11 @@ GALLERY = {
         ('3.jpg', 'Practice console · 고객사 전체 (04)'), ('4.jpg', 'Tax centre · 신고 기한과 준비도 (12a)'),
         ('5.jpg', 'Contact 360 · 채널별 동의 (14b)'),
     ]),
+    '2-38': ('12/10 받은 docs.zip › Tessera IT CRM - Front-end Design Concept.zip › screens (목업 PNG 18장 중 5장, 데모 테넌트 Northwind Managed IT, 예시 데이터)', [
+        ('1.jpg', 'Home dashboard (03)'), ('2.jpg', 'Agents hub · 에이전트 8개 (08)'),
+        ('3.jpg', 'Approval queue · 승인 전 미리보기 (09)'), ('4.jpg', 'Tickets & SLA (06)'),
+        ('5.jpg', 'Account 360 (05)'),
+    ]),
     '2-34': ('Well-being & Fitness (Harbour Fitness)/Concept and Design Document v2 (with mockups).docx (목업 22장 중 5장, 데모 스튜디오 Harbour Fitness)', [
         ('1.jpg', 'Home dashboard (Mockup 3)'), ('2.jpg', 'Weekly timetable (Mockup 10)'),
         ('3.jpg', 'AI agents · Insight / Draft / Act (Mockup 17)'), ('4.jpg', 'Approval queue (Mockup 18)'),
@@ -292,6 +304,11 @@ GALLERY = {
 
 # products with nothing to show: one muted line instead of the strip
 GALLERY_NONE = {
+    '2-39': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음(logos 폴더 비어 있음). 화면은 웹 앱 코드를 실행해야 볼 수 있음',
+    '2-40': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음. Deck 안 아이콘과 도형으로 그린 UI 목업 1개뿐',
+    '2-41': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음. 문서 안 구조도 2장과 아이콘뿐',
+    '2-36': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음. 화면은 프론트엔드 코드를 실행해야 볼 수 있음',
+    '2-37': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음. 화면은 프론트엔드 코드를 실행해야 볼 수 있음',
     '2-2': '폴더에 화면 캡처, 목업, 로고 이미지 없음 (문서 안 이미지는 테스트 수 그래프 1장뿐). 화면은 콘솔 코드를 실행해야 볼 수 있음',
     '2-4': '폴더에 이미지 없음 (zip 안에도 화면 캡처 없음)',
     '2-7': '폴더에 이미지 없음 (문서 안에도 그림 없음)',
@@ -346,7 +363,7 @@ def _card(title, html):
 #     - unlabeled short points = 2-column checklist; "1. a 2. b 3. c" in one line = numbered chips
 #     - chips only for real lists (4+ short items, no sentences); everything else stays prose (user 12/09)
 #     Add section numbers to UND2 to roll out.
-UND2 = {'2-%d' % i for i in range(1, 36)}   # all products (trial 2-15 + batches 1~4)
+UND2 = {'2-%d' % i for i in range(1, 42)}   # all products (trial 2-15 + batches 1~4)
 def _tree(html):
     # top-level <li> items of one list: [(own_html, [child_html, ...])]; deeper levels stay inside the child html
     toks = re.split(r'(<ul>|</ul>|<ol>|</ol>|<li>|</li>)', html)
