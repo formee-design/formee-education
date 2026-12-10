@@ -34,7 +34,11 @@
     if (e.key === "Escape") { closeAllMega(null); closeDrawer(); }
   });
   document.querySelectorAll(".mega").forEach(function (menu) {
-    menu.addEventListener("click", function (e) { e.stopPropagation(); });
+    // A click on the dimmed page below the panel (the panel's ::after) closes it.
+    menu.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (e.target === menu) closeAllMega(null);
+    });
   });
 
   // Mobile drawer
@@ -64,6 +68,10 @@
 /* ---------- Part 2: prototype interactions ---------- */
 (function () {
   "use strict";
+
+  // Drawer: Courses starts open on mobile only (Figma 1024 panel starts closed).
+  var firstDrawerSection = document.querySelector(".drawer-body details[open]");
+  if (firstDrawerSection && window.matchMedia("(min-width: 768px)").matches) firstDrawerSection.open = false;
 
   // Drawer: only one section open at a time (Figma: Mobile / Menu open).
   document.querySelectorAll(".drawer-body details").forEach(function (d, _, all) {
@@ -278,7 +286,7 @@
   document.querySelectorAll("[data-about-subnav]").forEach(function (nav) {
     var scroller = nav.querySelector(".container");
     var current = nav.querySelector("[aria-current]");
-    if (!scroller || !current) return;
+    if (!scroller || !current || nav.hasAttribute("data-subnav-start")) return;
     var left = current.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
     if (left + current.offsetWidth > scroller.clientWidth - 20) scroller.scrollLeft = left - 20;
   });
@@ -890,7 +898,11 @@
   // ---------- International Agents (Figma 376:11679, Note 377:12278) ----------
   var root = document.querySelector("[data-agents]");
   if (root) {
-    var pageSize = parseInt(root.getAttribute("data-page-size"), 10) || 12;
+    // Mobile shows a shorter first page (Figma 376:13078: 4 of 74); "Show more agents" adds the next batch.
+    var pageSizeDesktop = parseInt(root.getAttribute("data-page-size"), 10) || 12;
+    var pageSizeMobile = parseInt(root.getAttribute("data-page-size-mobile"), 10) || pageSizeDesktop;
+    var mobileMq = window.matchMedia("(max-width: 767px)");
+    function pageSize() { return mobileMq.matches ? pageSizeMobile : pageSizeDesktop; }
     var cards = Array.prototype.slice.call(root.querySelectorAll(".agent-card"));
     var form = root.querySelector("[data-agents-form]");
     var input = root.querySelector("[data-agents-q]");
@@ -906,7 +918,7 @@
     var showCount = show.querySelector("[data-agents-show-count]");
     var options = Array.prototype.slice.call(show.querySelectorAll("[role=option]"));
     var loc = "";
-    var limit = pageSize;
+    var limit = pageSize();
     var matches = cards;
 
     function matchesQuery(card, q) {
@@ -933,7 +945,8 @@
       moreBtn.hidden = limit >= matches.length;
       showCount.textContent = matches.length;
     }
-    function apply() { limit = pageSize; render(); }
+    function apply() { limit = pageSize(); render(); }
+    mobileMq.addEventListener("change", function () { if (limit < pageSize()) { limit = pageSize(); render(); } });
 
     form.addEventListener("submit", function (e) { e.preventDefault(); apply(); });
     // Clearing the field (or its clear button) brings the full list back, as Reset does.
@@ -942,7 +955,7 @@
 
     moreBtn.addEventListener("click", function () {
       var first = matches[limit];
-      limit += pageSize;
+      limit += pageSize();
       render();
       if (first) { var link = first.querySelector("a"); if (link) link.focus({ preventScroll: true }); }
     });

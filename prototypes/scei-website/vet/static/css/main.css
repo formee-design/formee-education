@@ -134,24 +134,39 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .brand { display: flex; align-items: center; width: 138px; }
 .brand img { width: 118px; height: 44px; }
 .main-nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
-.nav-item { position: relative; }
 .nav-link { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; height: 40px; padding: 10px; border-radius: var(--radius-sm); color: var(--text); font: 700 15px/20px var(--font-body); }
-.nav-link:hover, .nav-link[aria-expanded="true"] { background: var(--bg-tint); text-decoration: none; color: var(--text); }
+.nav-link:hover { background: var(--bg-tint); text-decoration: none; color: var(--text); }
+/* Open menu: stronger tint, chevron stays pointing down (Figma 10:164) */
+.nav-link[aria-expanded="true"] { background: #DAE8EA; text-decoration: none; color: var(--text); }
 .nav-link .icon { width: 16px; height: 16px; color: var(--primary); transition: transform .15s; }
-.nav-link[aria-expanded="true"] .icon { transform: rotate(180deg); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .menu-toggle, .header-search-mobile { display: none; }
 
-/* Mega menu: same panel style as Dropdown / Study area */
-.mega {
-  display: none; position: absolute; top: calc(100% + 18px); left: 0; z-index: 50;
-  min-width: 280px; padding: 8px 0; background: var(--surface);
-  border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-search);
-}
+/* Mega menu (Figma: Desktop / Mega menu / Courses open 10:164).
+   A full-width panel under the header, a tinted footer link bar, and a dimmed page below. */
+.nav-item { position: static; }
+.mega { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 50; background: var(--surface); border-top: 1px solid var(--border); }
 .mega.open { display: block; }
-.mega a { display: block; padding: 10px 16px; color: var(--text); font: 400 16px/24px var(--font-body); white-space: nowrap; }
-.mega a:hover { background: var(--bg-tint); text-decoration: none; }
-.mega .mega-parent { color: var(--link); font-weight: 700; font-size: 15px; line-height: 20px; padding-top: 12px; padding-bottom: 12px; border-top: 1px solid var(--border); margin-top: 8px; }
+.mega::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; background: rgba(26, 26, 46, .35); }
+/* The header's own .container rule (80px tall, centred) must not reach the panel's containers. */
+.site-header .mega .container { height: auto; display: block; padding: 0 var(--gutter); }
+.site-header .mega .mega-inner { display: flex; align-items: flex-start; }
+.site-header .mega .mega-inner { gap: 48px; padding-top: 40px; padding-bottom: 48px; }
+.mega a { text-decoration: none; }
+.mega-areas { flex: 1; display: grid; grid-template-columns: repeat(3, 286px); column-gap: 32px; row-gap: 32px; align-content: start; }
+.mega-area, .mega-list { display: flex; flex-direction: column; gap: 4px; }
+.mega-area a, .mega-list a { padding: 6px 0; color: var(--text); font: 400 14px/20px var(--font-body); }
+.mega-area a:hover, .mega-list a:hover { color: var(--link); text-decoration: underline; }
+.mega-area .mega-area-title { padding: 0 0 6px; color: var(--primary); font: 700 15px/20px var(--font-body); }
+.mega-feature { flex: none; width: 228px; align-self: flex-start; background: var(--bg-tint); border-radius: 12px; overflow: hidden; }
+.mega-feature img { display: block; width: 228px; height: 140px; object-fit: cover; }
+.mega-feature-body { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.mega-feature-body p { margin: 0; color: var(--text); font: 700 15px/20px var(--font-body); }
+.mega-feature-body a { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--link); font: 400 14px/20px var(--font-body); }
+.mega-footer { position: relative; z-index: 1; background: var(--bg-tint); box-shadow: 0 16px 32px rgba(0, 0, 0, .12); }
+.site-header .mega-footer .container { padding-top: 4px; padding-bottom: 4px; }
+.mega-footer a { display: inline-flex; align-items: center; gap: 8px; color: var(--link); font: 700 15px/20px var(--font-body); }
+.mega-footer .icon, .mega-feature-body .icon { width: 16px; height: 16px; }
 
 /* ---------- Mobile drawer (Figma: Mobile / Menu open) ---------- */
 .drawer { display: none; }
@@ -172,14 +187,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .drawer-body summary::-webkit-details-marker { display: none; }
 .drawer-body details[open] summary { color: var(--primary); }
 .drawer-body summary .icon { width: 16px; height: 16px; color: var(--primary); transition: transform .15s; }
-.drawer-body details[open] summary .icon { transform: rotate(180deg); }
+/* Plus / minus toggle (Figma 11:178): the vertical bar fades out when open */
 .drawer-body .drawer-row { border-bottom: 1px solid var(--border); }
 .drawer-links { padding: 0 0 12px 16px; }
 .drawer-links a { display: block; padding: 10px 0; color: var(--text); font: 400 14px/20px var(--font-body); }
 .drawer-links a.overview { color: var(--link); font: 700 15px/20px var(--font-body); }
 .drawer-utility { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; }
 .drawer-utility a { color: var(--text-soft); font: 400 14px/20px var(--font-body); }
-.drawer-actions { display: flex; gap: 12px; padding: 16px 20px; background: var(--surface); box-shadow: 0 -1px 0 var(--border); flex: none; }
+.drawer-actions { display: flex; gap: 12px; padding: 16px 20px; background: var(--surface); box-shadow: 0 -4px 16px rgba(27, 20, 100, .08); flex: none; }
 .drawer-actions .btn { flex: 1; }
 
 /* ---------- Home: hero ---------- */
@@ -200,6 +215,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .cs-keyword { flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 16px; color: var(--text-soft); }
 .cs-keyword input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 400 16px/24px var(--font-body); color: var(--text); }
+/* Smaller, heavier glass, as in Figma 28:325 */
+.cs-keyword > .icon { transform: scale(.8); stroke-width: 2.2; }
 .cs-keyword input::placeholder { color: var(--text-soft); opacity: 1; }
 .cs-select { position: relative; }
 .cs-select > button {
@@ -208,6 +225,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .cs-select > button .icon { color: var(--text); }
 .cs-select[data-open] > button .icon { transform: rotate(180deg); }
+/* Open field: 2px teal ring (Figma: Dropdown / Study area) */
+.cs-select[data-open] > button { border-left-color: transparent; border-radius: var(--radius-sm); box-shadow: inset 0 0 0 2px var(--scei-teal-dark); }
 .cs-select.has-value > button { color: var(--primary); font-weight: 600; }
 .cs-options {
   display: none; position: absolute; top: calc(100% + 16px); left: 0; z-index: 30; width: 280px; padding: 8px 0;
@@ -218,6 +237,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cs-options button:first-child { color: var(--text-soft); }
 .cs-options button:hover, .cs-options button:focus-visible { background: var(--bg-tint); }
 .cs-options button[aria-selected="true"] { color: var(--primary); font-weight: 600; }
+/* "All …" stays a regular grey row even when it is the current choice */
+.cs-options button[data-value=""][aria-selected="true"] { color: var(--text-soft); font-weight: 400; }
 .cs-submit { margin-left: 8px; height: 48px; }
 
 /* ---------- Home: values row (Figma: Values) ---------- */
@@ -282,7 +303,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .campus-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
 .campus-card img { width: 100%; height: 300px; object-fit: cover; }
 .campus-body { display: flex; flex-direction: column; padding: 24px 28px; }
-.campus-body .text-link { margin-top: 16px; }
+.campus-body .text-link { margin-top: 0; }
 .campus-body h3 { font: 700 32px/48px var(--font-heading); }
 
 /* Testimonial (Figma: What our students say) */
@@ -307,7 +328,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .footer-grid { display: grid; grid-template-columns: 240px repeat(5, 160px); gap: 32px; }
 .footer-brand { display: flex; flex-direction: column; gap: 20px; }
 .footer-brand .logo { width: 190px; height: 71px; }
-.footer-partner { display: flex; flex-direction: column; gap: 12px; }
+.footer-partner { display: flex; flex-direction: column; gap: 20px; }
+.footer-partner .footer-h, .footer-legal span:last-child { color: rgba(255,255,255,.72); }
 .footer-partner img { width: 125px; height: 40px; }
 .footer-h { font: 700 14px/20px var(--font-body); letter-spacing: 0.107em; text-transform: uppercase; margin: 0; color: #fff; }
 .footer-col summary { list-style: none; pointer-events: none; }
@@ -351,7 +373,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero { display: block; min-height: 0; }
   .hero-photo { position: relative; height: 220px; }
   .hero-photo::after { display: none; }
-  .hero .container { padding: 32px 24px 40px; }
+  .hero .container { padding: 32px 20px 40px; }
   .hero-content { gap: 20px; }
   .hero h1 { font: 700 32px/40px var(--font-heading); }
   .hero .lede { font: 400 16px/24px var(--font-body); }
@@ -366,7 +388,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   /* Values */
   .values { border-bottom: 0; }
-  .values .container { display: block; padding: 0 24px 24px; }
+  .values .container { display: block; padding: 0 20px 24px; }
   .value, .value:first-child { padding: 20px 0; gap: 6px; border-left: 0; border-top: 1px solid var(--border); }
   .value + .value { border-left: 0; }
 
@@ -389,7 +411,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .area-row-arrow { display: block; color: var(--primary); }
 
   /* Stats */
-  .proof-band .container { grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 40px; padding-bottom: 40px; }
+  .proof-band .container { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-top: 40px; padding-bottom: 40px; }
   .stat { border-left-width: 3px; padding-left: 14px; gap: 8px; }
   .stat-value { font: 700 32px/40px var(--font-heading); }
   .stat-label { font: 400 14px/20px var(--font-body); }
@@ -504,7 +526,7 @@ html[data-audience-current="international"] [data-for-audience="domestic"] { dis
 .course-section-body p { font: 400 16px/24px var(--font-body); }
 .panel-overview { max-width: 640px; gap: 20px; }
 .course-section-body .lead { font: 400 20px/32px var(--font-body); }
-.panel-label { font: 700 14px/20px var(--font-body) !important; color: var(--text-soft); }
+.panel-label { font: 700 14px/20px var(--font-body) !important; color: var(--text-soft); letter-spacing: 0.107em; text-transform: uppercase; }
 .block-h { font: 700 20px/30px var(--font-body); color: var(--text); }
 h4.block-h { font-size: 16px; line-height: 24px; }
 .panel-block { display: flex; flex-direction: column; gap: 16px; }
@@ -541,15 +563,18 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 .test-table td strong { margin-top: 4px; font-weight: 600; color: var(--text); }
 .intake-table th { width: 188px; font: 600 14px/24px var(--font-body); color: var(--text-soft); }
 .intake-table td span { display: block; }
+.intake-table td span + span { margin-top: 4px; }
 .intake-table tr.is-key > * { background: var(--bg-tint); }
 .intake-table tr.is-key td { font-weight: 600; }
 .intake-table tr.is-list td { font: 400 14px/20px var(--font-body); color: var(--text-soft); }
 
 .fee-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 .fee-block { display: flex; flex-direction: column; gap: 12px; }
-.fee-block-h { font: 700 14px/20px var(--font-body); color: var(--text-soft); }
+.fee-block-h { font: 700 14px/20px var(--font-body); color: var(--text-soft); letter-spacing: 0.107em; text-transform: uppercase; }
 .fee-switch { display: none !important; }
 .fee-group + .fee-group { margin-top: 0; }
+/* "See all Fees & Payments" sits in a 44px row (Figma 71:3512) */
+.panel-fees > .text-link { align-self: flex-start; min-height: 44px; }
 
 .chip-row { display: flex; gap: 8px; }
 .chip { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font: 600 15px/20px var(--font-body); color: var(--text-soft); white-space: nowrap; }
@@ -565,7 +590,7 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 .video-play:hover { transform: scale(1.06); }
 .video-play svg { width: 24px; height: 24px; fill: var(--text); margin-left: 3px; }
 .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.testimonial-grid .testimonial { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 24px; margin: 0; padding: 32px; background: var(--surface); border-radius: var(--radius-sm); }
+.testimonial-grid .testimonial { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 24px; min-height: 364px; margin: 0; padding: 32px; background: var(--surface); border-radius: var(--radius-sm); }
 .testimonial-grid .quote-mark { display: block; height: 32px; margin-bottom: -16px; font: 700 40px/56px var(--font-heading); color: var(--accent); overflow: hidden; }
 .testimonial-grid blockquote { margin: 0; flex: 1; font: 400 16px/24px var(--font-body); font-style: normal; color: var(--text); }
 .testimonial-grid figcaption cite { font: normal 700 15px/20px var(--font-body); color: var(--text-soft); }
@@ -578,7 +603,11 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 .proof-band-light .stat-label { font: 400 16px/24px var(--font-body); color: var(--text-soft); }
 
 .related-courses { display: flex; flex-direction: column; gap: 32px; padding-top: 88px; padding-bottom: 96px; }
-.course-grid { display: grid; grid-template-columns: repeat(4, 282px); gap: 24px; }
+.course-grid { display: grid; grid-template-columns: repeat(4, 282px); gap: 24px; align-items: start; }
+/* Related cards hug their content; the button follows the badges (Figma 484:16109) */
+.related-courses .course-card-cta { margin-top: 0; }
+/* Long study area names wrap instead of being cut */
+.related-courses .chip-mist { height: auto; min-height: 28px; padding: 4px 12px; white-space: normal; }
 .course-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .course-card-photo { width: 100%; height: 148px; object-fit: cover; }
 .course-card-body { display: flex; flex-direction: column; gap: 16px; padding: 24px; flex: 1; }
@@ -618,7 +647,7 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 
   .audience-toggle .container { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 20px; padding-bottom: 20px; }
   .audience-buttons { display: grid; grid-template-columns: 1fr 1fr; }
-  .audience-btn { padding: 0 4px; font-size: 14px; }
+  .audience-btn { justify-content: flex-start; padding: 0 4px; font-size: 14px; }
 
   .course-layout { padding-top: 24px; padding-bottom: 40px; row-gap: 20px; }
   .key-facts { padding: 8px 24px 0; }
@@ -634,21 +663,28 @@ h4.block-h { font-size: 16px; line-height: 24px; }
   .course-section.is-active .course-section-body { display: flex; padding-bottom: 28px; }
   .course-section-body .lead { font-size: 18px; line-height: 28px; }
 
-  /* Nested accordions sit in a tint box with smaller titles (Note / Course mobile 5) */
-  .accordion-group { border-top: 0; display: flex; flex-direction: column; gap: 12px; }
-  .accordion-item { border: 0; background: var(--bg-tint); border-radius: var(--radius-sm); }
-  .accordion-item summary { padding: 16px; font: 600 15px/20px var(--font-body); }
-  .accordion-body { padding: 0 16px 16px; }
+  /* Nested accordions: one tint panel, rows split by lines (Figma 72:3075). Course page only. */
+  .course-section-body .accordion-group { padding: 4px 16px; background: var(--bg-tint); border-radius: var(--radius-sm); }
+  .course-section-body .accordion-item summary { padding: 24px 0; font: 600 15px/22px var(--font-body); }
+  .course-section-body .accordion-body { padding: 0 0 28px; }
 
   .pathway-cards { grid-template-columns: 1fr; }
-  .units-table td:first-child { width: 110px; }
+  .pathway-cards li { padding: 16px; }
+  /* Units: code above title in one cell (Figma 72:3245) */
+  .units-table, .units-table tbody { display: block; }
+  .units-table tr { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .units-table tr:last-child { border-bottom: 0; }
+  .units-table td { padding: 0; border: 0; font: 400 14px/20px var(--font-body); }
+  .units-table td:first-child { width: auto; }
   .fee-table th { width: 50%; }
+  /* Fee rows: 14px SemiBold amounts, 12/14 cells (Figma 72:3368) */
+  .fee-table th, .fee-table td { padding: 12px 14px; }
+  .fee-table td, .accordion-body .fee-table td { font: 600 14px/20px var(--font-body); }
 
-  .fee-switch { display: flex !important; margin-bottom: 4px; }
+  .fee-switch { display: flex !important; margin-bottom: 16px; }
   .fee-tables { grid-template-columns: 1fr; }
   .fee-block { display: none; }
   .fee-block.is-active { display: flex; }
-  .fee-block-h { letter-spacing: 0.107em; text-transform: uppercase; }
 
   .chip-row { overflow-x: auto; margin-right: -20px; padding-right: 20px; scrollbar-width: none; }
   .chip-row::-webkit-scrollbar { display: none; }
@@ -663,8 +699,9 @@ h4.block-h { font-size: 16px; line-height: 24px; }
   .test-table tbody th { border-bottom: 1px solid var(--border); }
   .test-table tr > td:last-child { border-bottom: 0; }
   .intake-table, .intake-table tbody, .intake-table tr, .intake-table th, .intake-table td { display: block; width: auto !important; }
-  .intake-table th { padding: 14px 16px 0; border: 0; }
-  .intake-table td { padding: 0 16px 14px; }
+  .intake-table th { padding: 12px 14px 0; border: 0; }
+  .intake-table td { padding: 4px 14px 12px; font-size: 14px; line-height: 20px; }
+  .panel-intakes > .block-h { font-size: 16px; line-height: 24px; }
   .intake-table tr { border-bottom: 1px solid var(--border); }
   .intake-table tr:last-child { border-bottom: 0; }
   .intake-table tr:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
@@ -695,6 +732,8 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 .intake-panel { display: none; }
 .intake-panel.is-active { display: block; }
 .video-card video { width: 100%; height: 100%; display: block; background: #000; }
+/* Entry Requirements URL reads as plain text in Figma and wraps after the slashes */
+.panel-entry-requirements .block-list a { color: inherit; text-decoration: none; overflow-wrap: break-word; }
 .list-note { display: block; margin-top: 8px; font: 400 14px/20px var(--font-body); color: var(--text-soft); }
 .panel-overview-copy { display: flex; flex-direction: column; gap: 20px; }
 
@@ -740,6 +779,8 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 /* =========================== International =========================== */
 .intl-hero { position: relative; height: 400px; display: flex; align-items: center; overflow: hidden; background: var(--primary); }
 .intl-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Frame the heads lower, closer to Figma 47:1739 */
+@media (min-width: 768px) { .intl-hero-photo { object-position: 50% 30%; } }
 .intl-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(27,20,100,.92) 0%, rgba(27,20,100,.7) 55%, rgba(27,20,100,.1) 100%); }
 .intl-hero-content { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; gap: 16px; }
 .intl-hero-content > * { max-width: 760px; }
@@ -851,6 +892,8 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 .about-accreditation-text a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .about-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
 .about-badges img { height: auto; }
+/* ASQA logo fits a 41px tall box, about 148x40 (Figma 49:2051) */
+.about-badges .badge-asqa { width: auto; height: 41px; }
 
 /* ============================ Org structure ============================ */
 .about-body-lead { display: flex; flex-direction: column; gap: 20px; max-width: 800px; }
@@ -983,6 +1026,8 @@ h4.block-h { font-size: 16px; line-height: 24px; }
   .city-card h3 { font: 700 20px/28px var(--font-heading); }
   .intl-acc { width: 100%; }
   .intl-acc-item[open] summary { padding-bottom: 0; }
+  /* Tighter title/icon gap so the ESOS title breaks after "and" (Figma 48:1914) */
+  .intl-acc-item summary { gap: 8px; }
   .intl-acc-item[open] .intl-acc-body { padding-top: 12px; }
   .intl-support-btn { width: 100%; }
   .intl-compliance .container { padding: 0 20px 40px; }
@@ -1020,10 +1065,12 @@ h4.block-h { font-size: 16px; line-height: 24px; }
   .about-facts { gap: 16px; }
   .about-fact { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
   .about-fact dd { font: 700 20px/30px var(--font-body); }
+  /* ABN stacks label over value (Figma 50:2209) */
+  .about-fact-abn { flex-direction: column; align-items: flex-start; gap: 8px; }
   .about-badges { gap: 16px 24px; }
   .about-badges .badge-anmac { width: 142px; }
   .about-badges .badge-cricos { width: 143px; }
-  .about-badges .badge-asqa { width: 142px; }
+  .about-badges .badge-asqa { width: auto; height: 24px; }
 
   /* Org structure */
   .about-body-lead p { font: 400 16px/24px var(--font-body); }
@@ -1037,8 +1084,9 @@ h4.block-h { font-size: 16px; line-height: 24px; }
   .team-group h2 { font: 700 24px/32px var(--font-heading); }
   .team-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
   .person-photo { height: 180px; margin-bottom: 10px; }
-  .person-tag { left: 8px; top: 8px; padding: 2px 8px; font-size: 12px; line-height: 18px; }
-  .person-name { font: 700 16px/20px var(--font-body); }
+  /* Tag 14/20 with 4/10 padding at 12/12, name 15 Bold (Figma 374:11724) */
+  .person-tag { left: 12px; top: 12px; padding: 4px 10px; font-size: 14px; line-height: 20px; }
+  .person-name { font: 700 15px/20px var(--font-body); }
   .person-role { font: 400 14px/20px var(--font-body); }
 
   /* Campuses */
@@ -1046,7 +1094,9 @@ h4.block-h { font-size: 16px; line-height: 24px; }
   .campus-content > .container { gap: 32px; }
   .campus-city-cards { grid-template-columns: 1fr; gap: 16px; }
   .campus-city-card > img { height: 200px; }
-  .campus-city-body { gap: 20px; padding: 20px; }
+  /* 24/20 padding, 24 above the link (Figma 371:10975) */
+  .campus-city-body { gap: 20px; padding: 24px 20px; }
+  .campus-city-link { margin-top: 4px; }
   .campus-city-body h2 { font: 700 24px/32px var(--font-heading); }
   .campus-detail { gap: 20px; padding: 20px; }
   .campus-gallery { gap: 8px; }
@@ -1082,6 +1132,8 @@ html[data-audience-current="international"] .apply-cta-slot[data-for-audience="i
 /* CTA band (Figma: CTA band, mist) */
 .apply-cta { background: var(--bg-mist); }
 .apply-cta .container { display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 56px; padding-bottom: 56px; }
+/* "See our courses": no fill, 1.5px navy border on the mist band */
+.apply-cta .btn-outline { background: transparent; border-width: 1.5px; }
 
 /* ---------- How to apply: timeline + Useful Links ---------- */
 .apply-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 80px; align-items: start; padding-top: 64px; padding-bottom: 96px; }
@@ -1156,6 +1208,8 @@ html[data-audience-current="international"] .apply-cta-slot[data-for-audience="i
 .intake-term { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .intake-term-h { font: 700 32px/48px var(--font-heading); color: var(--primary); }
 .intake-page .intake-table td span { display: block; }
+/* 4px more room so "… | Melbourne Cup (MEL)" stays on one line, as in Figma */
+.intake-page .intake-table td { padding-right: 12px; }
 
 /* ---------- Fees & Payments ---------- */
 .fees-head .container { gap: 32px; padding-bottom: 48px; }
@@ -1187,6 +1241,9 @@ html[data-audience-current="international"] .fees-group[data-for-audience="inter
 .fees-table-dense th:nth-child(6) { width: 10.17%; }
 .fees-table-dense th, .fees-table-dense td { padding-left: 8px; padding-right: 8px; }
 .fees-table-dense .fees-col-course { padding-left: 16px; }
+/* SA header cells: 16/12/16/8, course cell 16/12/16/16 (Figma 276:8562) */
+.fees-table-dense thead th { padding: 16px 12px 16px 8px; }
+.fees-table-dense thead th.fees-col-course { padding-left: 16px; }
 .fees-table-intl .fees-col-course { width: 28%; }
 .fees-code, .fees-course { display: block; }
 .fees-code { font: 400 14px/20px var(--font-body); color: var(--text-soft); }
@@ -1255,7 +1312,7 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   /* Breadcrumb sits inside the tinted page head */
   .apply-crumbs { background: var(--bg-tint); }
   .apply-crumbs .container { padding-top: 24px; padding-bottom: 0; gap: 6px; }
-  .apply-crumbs [aria-current] { color: var(--text-soft); }
+  .apply-crumbs [aria-current], .apply-crumbs a { color: var(--text-soft); }
   .apply-head .container { gap: 16px; padding-top: 16px; }
   .apply-head h1 { font: 700 32px/40px var(--font-heading); }
   .apply-tabs { gap: 0; display: grid; grid-template-columns: 1fr 1fr; }
@@ -1271,15 +1328,18 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   .apply-rail { width: 36px; }
   .apply-num { width: 36px; height: 36px; }
   .apply-step-body { gap: 8px; padding: 6px 0 32px; }
-  .apply-elig a { align-items: flex-start; padding: 12px 16px; }
-  .apply-elig .icon { margin-top: 2px; }
+  .apply-elig a { align-items: center; padding: 16px; }
+  .apply-elig .icon { width: 16px; height: 16px; }
 
   /* Useful Links become a full width tint block */
   .apply-links { margin: 0 calc(var(--margin-mobile) * -1); gap: 8px; padding: 24px var(--margin-mobile); background: var(--bg-tint); border: 0; border-radius: 0; }
   .apply-links h2 { font: 700 24px/32px var(--font-heading); }
+  .apply-links ul { display: flex; flex-direction: column; gap: 8px; }
 
   .apply-form-band .container { padding-top: 48px; padding-bottom: 48px; }
-  .apply-form-card { padding: 32px 0 40px; background: none; border: 0; border-radius: 0; }
+  /* Form sits 20px in from the band edges, fields 310 wide (Figma 120:4276) */
+  .apply-form-card { padding: 32px 20px 40px; background: none; border: 0; border-radius: 0; }
+  .apply-form-card .enq-form { gap: 16px; }
   .enq-form { gap: 20px; }
   .enq-head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .enq-title { font: 700 24px/32px var(--font-heading); }
@@ -1290,6 +1350,8 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   .intake-dates .container { gap: 16px; padding-top: 24px; padding-bottom: 40px; }
   .intake-chips { gap: 16px; }
   .intake-term-chips { display: flex; }
+  /* Chips are cut at the 20px page margin, not at the screen edge (Figma 177:4841) */
+  .intake-page .chip-row { margin-right: 0; padding-right: 0; }
   .intake-year.is-active { display: block; }
   .intake-term { display: none; }
   .intake-term.is-active { display: block; }
@@ -1307,14 +1369,14 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   .fees-h2 { font: 700 24px/32px var(--font-heading); }
   .fees-region-bar { flex-direction: column; align-items: flex-start; gap: 16px; }
   .fees-seg { order: -1; }
-  .fees-region-title { font: 700 20px/28px var(--font-body); }
+  .fees-region-title { font: 700 20px/28px var(--font-heading); }
   .fees-panel { gap: 16px; }
   .fees-table-wrap { display: none; }
   .fees-cards { display: flex; flex-direction: column; gap: 12px; }
   .fees-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   .fees-card summary { display: flex; flex-direction: column; gap: 12px; padding: 16px; list-style: none; cursor: pointer; }
   .fees-card summary::-webkit-details-marker { display: none; }
-  .fees-card[open] summary { padding-bottom: 0; }
+  .fees-card[open] summary { padding-bottom: 12px; }
   .fees-card-top { display: flex; align-items: flex-start; gap: 12px; }
   .fees-card-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .fees-card-top .icon { color: var(--primary); transition: transform .15s; }
@@ -1331,13 +1393,14 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   .fees-charges { grid-template-columns: 1fr; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 16px; }
   .fees-charge-col { padding: 0; border: 0; border-radius: 0; background: none; }
   .fees-charge-col + .fees-charge-col div:first-child { border-top: 1px solid var(--border); }
-  .fees-charge-col div { padding: 14px 0; }
+  .fees-charge-col div { padding: 12px 0; }
+  .fees-charge-col dt { font: 400 14px/20px var(--font-body); }
   .fees-related a { padding: 16px 20px; }
   .fees-actions { flex-direction: column; gap: 12px; }
   .fees-actions .btn { width: 100%; }
 
   /* Enquire */
-  .enquire-head .container { padding-bottom: 24px; }
+  .enquire-head .container { padding-bottom: 32px; }
   .enquire-lede { font: 400 16px/24px var(--font-body); }
   .enquire-layout { gap: 24px; padding-top: 32px; padding-bottom: 64px; }
   .enq-card { padding: 24px 20px; }
@@ -1407,6 +1470,7 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
 .contact-city h3 { display: flex; align-items: center; gap: 8px; font: 700 20px/30px var(--font-body); }
 .contact-city h3 .icon { color: var(--primary); stroke-width: 1.5; }
 .contact-city-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.contact-city-rows li { display: flex; }
 .contact-city-rows a { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/20px var(--font-body); color: var(--link); }
 .contact-city-rows .icon { stroke-width: 1.5; }
 
@@ -1517,11 +1581,17 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
 .nf-search .icon { stroke-width: 1.5; }
 .nf-search input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; font: 400 16px/24px var(--font-body); color: var(--text); }
 .nf-search input::placeholder { color: var(--text-soft); opacity: 1; }
+.nf-field { position: relative; flex: 1; min-width: 0; display: flex; }
+/* Copy of the placeholder that can wrap; only used on mobile */
+.field-ph { display: none; }
+/* 404 label: 18/24 Bold, no tracking (Figma 384:15236) */
+@media (min-width: 768px) { .nf .eyebrow { font-size: 18px; line-height: 24px; letter-spacing: 0; } }
 .nf-actions { display: flex; gap: 12px; }
 .nf-actions .btn { width: 200px; }
 .nf-popular { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; }
 .nf-popular h2 { font: 700 20px/30px var(--font-body); }
 .nf-popular ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.nf-popular li { display: flex; }
 .nf-popular a { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/20px var(--font-body); color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 .nf-popular .icon { color: var(--link); stroke-width: 1.5; }
 
@@ -1562,6 +1632,7 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
 @media (max-width: 767px) {
   /* Contact */
   .page-contact .breadcrumbs .container { padding-top: 24px; padding-bottom: 0; }
+  .page-contact .breadcrumbs a { color: var(--text-soft); }
   .contact-head .container { display: block; padding-top: 16px; padding-bottom: 32px; }
   .contact-head-text { gap: 16px; }
   .contact-head h1 { font: 700 32px/40px var(--font-heading); }
@@ -1592,6 +1663,10 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   /* Content pages: breadcrumb sits inside the tint intro */
   .cp-breadcrumbs { background: var(--bg-tint); }
   .cp-breadcrumbs .container { padding-top: 24px; padding-bottom: 0; }
+  /* One grey line of text that wraps mid-trail, as in Figma */
+  .cp-breadcrumbs .container { display: block; color: var(--text-soft); }
+  .cp-breadcrumbs .container a { color: var(--text-soft); }
+  .cp-breadcrumbs span[aria-hidden] { margin: 0 6px; }
   .cp-intro .container { padding-top: 16px; padding-bottom: 24px; }
   .cp-intro h1 { font: 700 32px/40px var(--font-heading); }
   .cp-lede { font: 400 16px/24px var(--font-body); }
@@ -1601,6 +1676,9 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   .cp-section h2 { font: 700 24px/32px var(--font-heading); }
   .cp-section h3 { font: 700 20px/28px var(--font-heading); }
   .cp-cta { flex-direction: column; align-items: stretch; gap: 20px; padding: 28px 24px; }
+  /* 48 above and 64 below the card (Figma 281:9238) */
+  .cp-content .cp-cta { margin-top: 16px; }
+  .cp-content:has(.cp-cta) .container { padding-bottom: 64px; }
   .cp-cta h2 { font: 700 24px/32px var(--font-heading); }
   .cp-cta .btn { width: 100%; }
 
@@ -1622,26 +1700,29 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   .nf-message { gap: 16px; }
   .nf h1 { font: 700 24px/32px var(--font-heading); }
   .nf-lede { font: 400 16px/24px var(--font-body); }
-  .nf-search { padding-left: 14px; }
+  .nf-search { min-height: 62px; padding-left: 14px; }
   .nf-actions { flex-direction: column; width: 100%; }
   .nf-actions .btn { width: 100%; }
   .nf-popular { padding-top: 16px; }
   .nf-popular ul { flex-direction: column; gap: 12px; }
 }
 
-/* Count line sits 12px above the table (Figma 362:9216) */
-#pf-panel { display: flex; flex-direction: column; gap: 12px; }
+/* Count line sits 24px above the table, 16px on mobile (Figma 362:9216, 364:11555) */
+#pf-panel { display: flex; flex-direction: column; gap: 24px; }
+@media (max-width: 767px) { #pf-panel { gap: 16px; } }
 #pf-panel > [hidden] { display: none; }
 
 /* Rich text block (CMS html): same rhythm as the other blocks */
 .cp-rich { display: flex; flex-direction: column; gap: 16px; }
 .cp-rich > * { margin: 0; }
-.cp-rich h3 { margin-top: 8px; }
+.cp-rich h3 { margin-top: 0; }
 .cp-rich ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font: 400 16px/24px var(--font-body); color: var(--text); }
 .cp-rich li { position: relative; padding-left: 36px; }
-.cp-rich li::before { content: "•"; position: absolute; left: 0; width: 24px; text-align: center; }
+.cp-rich li::before { content: "•"; position: absolute; left: 0; width: 24px; text-align: left; }
 .cp-rich li > ul { margin-top: 8px; }
 .cp-rich li li { padding-left: 28px; }
+/* Nested bullet sits 28px in from the parent bullet, text at 64 (Figma 485:18600) */
+.cp-rich li li::before { left: -8px; }
 
 /* =====================================================================
    Pages: Course finder, Study area, Search
@@ -1813,6 +1894,9 @@ html[data-audience-current="international"] .course-card-finder .course-card-fac
 /* ---------- Tablet: rail becomes the bottom sheet ---------- */
 @media (max-width: 1279px) {
   .finder-intro-row { flex-wrap: wrap; row-gap: 16px; }
+}
+/* Tablet only: on mobile the row is a column, where this basis would become a 420px height */
+@media (min-width: 768px) and (max-width: 1279px) {
   .finder-intro-row .finder-search { flex: 1 1 420px; }
 }
 @media (max-width: 1023px) {
@@ -1879,6 +1963,8 @@ html[data-audience-current="international"] .course-card-finder .course-card-fac
 
   .finder-toolbar .container { padding-left: var(--margin-mobile); padding-right: var(--margin-mobile); }
   .finder-count { font: 400 14px/20px var(--font-body); }
+  /* Study area: the whole count line is bold (Figma 255:8033) */
+  .page-study-area .finder-count { font-weight: 700; }
   .finder-crumbs a { color: var(--text-soft); }
   .finder-grid, .finder-grid-3 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .finder-empty-tiles { grid-template-columns: minmax(0, 1fr); }
@@ -2028,6 +2114,13 @@ html[data-audience-current="international"] .course-card-finder .course-card-fac
 
   .agents > .container { gap: 0; }
   .agents-search .btn { flex: none; }
+  .agents-field { position: relative; height: 62px; }
+  .agents-field .field-ph { left: 52px; right: 6px; }
+  /* Placeholders wrap to two lines (Figma 376:13078, 384:15800): the real one is hidden, the copy shows until typing */
+  .agents-field input::placeholder, .nf-field input::placeholder { color: transparent; }
+  .field-ph { display: block; position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; font: 400 16px/24px var(--font-body); color: var(--text-soft); }
+  .nf-field .field-ph { left: 0; right: 0; }
+  input:not(:placeholder-shown) + .field-ph { display: none; }
   .agent-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
   .agent-card { padding: 20px; }
   .agents-more { margin-top: 16px; }
