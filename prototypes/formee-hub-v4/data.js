@@ -9736,42 +9736,9 @@ window.FD = (() => {
             "title": "Site settings",
             "sub": "Northside Clinic · GP and allied health",
             "rows": [
-              [
-                "AI booking replies",
-                "Access agent",
-                "on",
-                0
-              ],
-              [
-                "Telehealth links",
-                "Video visits",
-                "off",
-                0
-              ],
-              [
-                "Visit note drafts",
-                "Saved only after a clinician signs off",
-                "sign",
-                1
-              ],
-              [
-                "Urgent word alerts",
-                "Sent to the front desk lead",
-                "lock",
-                2
-              ],
-              [
-                "Consent records",
-                "Locked on for every site",
-                "lock",
-                3
-              ],
-              [
-                "Audit log",
-                "Locked on for every site",
-                "lock",
-                3
-              ]
+              ["Visit note drafts", "Saved only after a clinician signs off", "sign", 1],
+              ["Urgent word alerts", "Sent to the front desk lead", "lock", 2],
+              ["Consent and audit", "Locked on for every site", "lock", 3]
             ]
           }
         },
@@ -9986,6 +9953,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "User: the two unnumbered rows above 1, 2, 3, 3 looked like something was missing. Panel now shows only the rows the three rules lock, numbered 1, 2, 3.", "principles.panel.rows (before)": [["AI booking replies", "Access agent", "on", 0], ["Telehealth links", "Video visits", "off", 0], ["Visit note drafts", "Saved only after a clinician signs off", "sign", 1], ["Urgent word alerts", "Sent to the front desk lead", "lock", 2], ["Consent records", "Locked on for every site", "lock", 3], ["Audit log", "Locked on for every site", "lock", 3]]},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles looked the same as each other. Rules became a locked site settings panel (type locks), roles became a preset matrix (type presets). Restore by copying back.", "principles": {"type": "rules", "title": "Rules CarePulse always keeps.", "items": [["stethoscope", "Clinical decisions stay with clinicians.", "AI prepares drafts. Clinicians check and sign off."], ["circle-alert", "Urgent messages go to people.", "Urgent words raise an alert for your team, and CarePulse does not give clinical advice."], ["lock", "Consent and audit are always on.", "These switches cannot be turned off for any site."]]}, "extra": {"type": "roles", "title": "Built for health services.", "text": "One system, set up for each kind of service.", "items": [["stethoscope", "GP and allied health", "Online booking, intake forms, telehealth links and recalls."], ["clipboard-list", "Dental", "A tooth chart, treatment plans, recalls and reminders."], ["building-2", "Hospitals", "Beds, admissions and care pathways, with follow-up after discharge."]]}},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$299 per site a month", "page.plans": {"source": "CarePulse folder 11/28 Concept Document s.11 and Customer Deck slide 15 (illustrative, per site): Essentials A$299, Growth A$699 a month, Enterprise contact. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma); 12/07 CEO email CRM $49 / $99 / $199 not used because the folder has a price. Enterprise stays contact (hospitals and groups, quoted in the folder).", "sub": "Priced per site.", "foot": "Prices in Australian dollars per site per month, before tax. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Essentials", "lead": "For a single practice.", "price": "A$299", "unit": "/month per site", "cta": "demo"}, {"name": "Growth", "lead": "For busy and growing sites.", "price": "A$699", "unit": "/month per site", "cta": "demo"}, {"name": "Enterprise", "lead": "For hospitals and groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
