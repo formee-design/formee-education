@@ -47,6 +47,12 @@
 - 가격: LegalCRM·Marine and Aquatic CRM은 폴더에 금액이 없어 12/07 메일 출시 임시가. Sports CRM은 문서 제안가 Starter 무료(회원 150명) / Pro 월 $99~$299 / Enterprise 연간 계약
 - 셋 다 화면 캡처·목업·로고 없음
 
+12/10 추가 3: CRM이 아닌 단독 제품 **CloseBird**(2-42, AI 영업 에이전트)와 **PostHub**(2-43, SNS 게시 데스크톱 앱) 추가. 사용자가 대화에 올린 zip 2개 기준. 전체 43개 제품
+- 둘 다 Sales and Marketing의 단독 도구(AI CRM 에디션 목록 아님)
+- CloseBird는 Tessera IT CRM(2-38)이 재사용한다고 한 그 플랫폼. 코드에 해당 기능이 실제로 있음(단 sandbox)
+- PostHub는 우리 Pulse와 "여러 SNS에 한 번에 게시"가 겹침
+- 가격: 둘 다 폴더에 판매가 없음 → 가격 미정(Talk to Our Team)
+
 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
 - 각 제품 폴더의 Archive/, Superseded/는 목록만 보고, 필요한 곳(가격 문서 등)만 확인함.
@@ -105,6 +111,8 @@
 | 40 | LegalCRM (12/10 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 말레이시아 법률사무소용 AI CRM + 업무 관리(접수·이해충돌 확인, 사건, 문서, 시간·청구, 예치금 계정, 법원 기일, 포털, PDPA, EN/BM/中文)와 사람 승인형 AI 에이전트 12개 | 말레이시아 법률사무소 | 코드 일부 동작 (테스트 123개 README와 일치, AI·연동 모두 sandbox, 배포·고객 0). 폴더 가격 없음 → 12/07 출시 임시가 $49 / $99 / 문의 | 법원 기일·예치금·이해충돌처럼 틀리면 사무소가 책임지는 기능이 핵심인데 규칙 공식 확인 전이고 연동·고객 0 |
 | 41 | Marine and Aquatic CRM (12/10 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 마리나·보트야드·딜러·차터·다이브 센터·아쿠아리움·양식장용 멀티테넌트 AI CRM: 선박 중심 고객 기록, 정박지 예약·지도, 작업지시, 청구, 기능 130개 테넌트별 스위치, AI 기능 25개(대체 자동화 포함), 에이전트 8개 + 승인함 | 해양·수상·수산 사업자 7개 분야(고객·파일럿 없음) | 코드 일부 동작 (테스트 212개 통과 기록과 직접 센 수 일치, AI·연동은 코드상 sandbox로 잠김, SQLite, 배포·고객 0). 폴더 가격 없음 → 12/07 출시 임시가 | 7~8개 분야를 한 제품에 담아 범위가 매우 넓은데 실제 연동·AI·운영 DB가 없어 완성품처럼 보일 위험 |
 | 42 | Sports CRM (12/10 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 스포츠 클럽·아카데미·리그·경기장용 멀티테넌트 AI CRM: 회원·가입, 팀·일정, 경기장 대관, 청구와 리드·견적·스폰서십·계약을 한 기록에, AI 기능 14개·에이전트 9개, 모든 발송은 승인함 | 풀뿌리 클럽, 아카데미, 리그·협회, 경기장, 프로팀 영업팀 | 코드 일부 동작 (테스트 167개 통과 기록과 직접 센 수 일치, AI 기본 규칙 모드, 발송 sandbox, SQLite, 97개 중 12개 planned, 고객 0). 문서 제안가 Starter 무료(150명) / Pro $99~$299 / Enterprise 연간 계약 | Sports의 Primeform과 클럽 운영·고객·가격이 정면으로 겹쳐 같은 고객에게 두 제품이 경쟁함 |
+| 43 | CloseBird (12/10 대화로 받은 zip) | Sales and Marketing · 단독 제품 (AI CRM 에디션 아님) · **새로 추가 필요** | 잠재 고객을 찾아 이메일·전화·WhatsApp·소셜로 대화하고 미팅 예약과 규칙 안 가격 협상까지 하는 AI 영업 에이전트 | B2B 영업팀·에이전시·지역 서비스 사업·1인 사업자(호주·말레이시아 중심) | 코드 일부 동작 (1.1까지 구현, 테스트 239개로 README와 일치, AI·채널 sandbox 기본, 실제 화면 캡처 10장, 배포·고객 0). 가격 없음 → Talk to Our Team | sandbox 상태인데 Tessera 등 다른 제품이 이미 "구현된 플랫폼"으로 재사용을 전제함 |
+| 44 | PostHub (12/10 대화로 받은 zip) | Sales and Marketing · 단독 제품 · **새로 추가 필요** | 영상·이미지 1개를 편집하고 CJK 자막·플랫폼별 캡션을 붙여 승인 후 여러 SNS에 올리는 로컬 데스크톱 앱(Windows·macOS·Linux) | 서양·아시아 플랫폼에 같이 올리는 크리에이터, 아시아 소상공인 | 코드 있음 (Tauri + Python, 모듈 8개 "Done", 테스트 166건 직접 셈, 공식 API 12개 연결 코드, 14개는 보조 게시, 게시 실적·서명 배포 없음). 가격 미정(문서 방향 "무료 코어 + Pro", 금액 없음) → Talk to Our Team | Pulse와 "여러 SNS 한 번에 게시"가 겹치는데 가격 미정·무료 규칙이라 유료 Pulse와 충돌할 수 있음 |
 
 공통으로 보이는 것
 - 거의 모든 폴더가 **같은 방식**으로 만들어짐: AI 코딩 도구로 단계별(Phase, Part, Build, M) 코드를 만들고, 각 단계 README에 "테스트 N개 통과"를 적음. 세어 보면 개수는 대체로 맞지만, 외부 연동(AI 모델, 결제, 문자, 로봇, 카메라, 정부 시스템)은 전부 가짜이고 배포된 적이 없음.
@@ -113,7 +121,7 @@
 
 ## 2. 제품별 정리
 
-각 제품의 원본 검토 노트를 그대로 옮김. 순서: 제품 이름 A→Z (12/09에 바꿈. 그전에는 산업·추가 순서). 12/09에 추가한 2-35(Financial and Accounting CRM), 2-36(AgriCore CRM), 2-37(AutoPulse), 12/10에 추가한 2-38(Tessera IT CRM), 2-39(LegalCRM), 2-40(Marine and Aquatic CRM), 2-41(Sports CRM)은 번호 유지를 위해 맨 뒤. 각 항목에 "읽은 파일, 무엇인지, 핵심 기능과 단계, 소구점과 가격, 규정 주장, 코드 실제 상태, 근거 없거나 안 맞는 부분, 사이트 배치안, CEO 확인, 가장 큰 리스크"가 있음.
+각 제품의 원본 검토 노트를 그대로 옮김. 순서: 제품 이름 A→Z (12/09에 바꿈. 그전에는 산업·추가 순서). 12/09에 추가한 2-35(Financial and Accounting CRM), 2-36(AgriCore CRM), 2-37(AutoPulse), 12/10에 추가한 2-38(Tessera IT CRM), 2-39(LegalCRM), 2-40(Marine and Aquatic CRM), 2-41(Sports CRM), CRM이 아닌 2-42(CloseBird), 2-43(PostHub)은 번호 유지를 위해 맨 뒤. 각 항목에 "읽은 파일, 무엇인지, 핵심 기능과 단계, 소구점과 가격, 규정 주장, 코드 실제 상태, 근거 없거나 안 맞는 부분, 사이트 배치안, CEO 확인, 가장 큰 리스크"가 있음.
 
 AI Human Rights Stack은 11/27 별도 정리본만 있고 이 장에 섹션이 없었는데, 12/09에 같은 형식으로 옮겨 2-1로 넣음(그 뒤 번호가 한 칸씩 밀림).
 
@@ -7266,7 +7274,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 #### 무엇인지
 - **MSP(IT 관리 서비스 회사)와 IT 서비스 회사용 CRM + PSA + AI 에이전트 8개.** 영업(파이프라인, 견적), 서비스 데스크(티켓, SLA), 업무 수행(프로젝트, 시간 기록, 배차), 청구(정기 청구, Xero·QuickBooks 연동), 자산을 한 고객 기록에 묶음. Deck 표현: "One platform to sell, deliver and bill IT services"
 - **이름 "Tessera"는 working name**(모든 문서에 표기). 다른 CRM과 같은 멀티테넌트 + 기능 스위치 + 에이전트 구조
-- Concept: 대표님의 **CloseBird 플랫폼**(release 1.0, December 2026)의 멀티테넌시, 규정 엔진, 승인함, 이메일·WhatsApp·음성 채널, 협상 엔진, MCP 서버를 재사용한다고 가정. CloseBird는 이 정리 문서의 제품 목록에 없음
+- Concept: 대표님의 **CloseBird 플랫폼**(release 1.0, December 2026)의 멀티테넌시, 규정 엔진, 승인함, 이메일·WhatsApp·음성 채널, 협상 엔진, MCP 서버를 재사용한다고 가정. CloseBird는 12/10에 2-42로 추가(나열한 기능이 코드에 실제로 있음, 단 sandbox)
 - 용어: MSP = 고객사 IT를 월정액으로 관리하는 회사, PSA = 티켓·시간·계약·청구를 관리하는 MSP 업무 소프트웨어, RMM = 원격 장비 관리 도구(직접 만들지 않고 연동), SLA = 응답·해결 시간 약속
 
 #### 누구를 위한 것인지
@@ -7701,6 +7709,262 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 #### 가장 큰 리스크
 - 허브 Sports에 이미 있는 Primeform과 클럽 운영·대상 고객·가격이 정면으로 겹쳐(무료 vs $29) 같은 고객에게 두 제품이 경쟁함. 테스트 167개 통과 기록은 있지만 AI는 키 없으면 규칙, 모든 발송 sandbox, SQLite, 97개 중 12개 planned라 완성 제품처럼 보이기 쉬움
 
+### 2-42. CloseBird (Sales)
+
+#### 읽은 파일
+- 경로: 사용자가 12/10 대화에 올린 `Closebird.zip`(`docs/` 문서 10개, `Code/` 코드 zip 11개, 빈 `logs/` 폴더, Mac `.DS_Store`). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- 문서 10개(모두 docx, 그림 0장)
+  - 이름 "AI Sales Agent" 묶음(파일 속성 날짜 없음, 본문 "December 2026"): `[For System Architect Review] Sellbird Benchmark & AI Features Catalogue`(경쟁 15개), `Concept Design - AI Sales Agent`, `Stakeholder Deck - AI Sales Agent`(docx로 쓴 12장 슬라이드 개요). 파일 이름의 대시는 여기서 "-"로 바꿔 적음, `System Architect Benchmark - AI Sales Agent`(참고 구조, FastAPI), `[For System Architect Build] AI Sales Agent - Feature & AI Functionality Spec`
+  - `CloseBird - Feature & AI Functionality Spec [For System Architect Build]`: 위 Spec과 본문 같고 3곳만 다름(제목, 이름 결정 문장 "CloseBird, chosen by Zubair on 9 Dec 2026", 열린 결정 목록)
+  - `CloseBird Administrative Manual`(release 0.7 + Phase 8 추가분, 속성 2026-12-09 01:37 UTC) → `CloseBird Administrative Manual (Final)`(release 1.0, 03:07 UTC). 둘 다 본문 "9 December 2026"
+  - `CloseBird Price Benchmarking Clause`(01:37 UTC) → `... v2 (clause 7.4 updated)`(01:54 UTC). 본문 둘 다 "Version 1.0, 9 December 2026"
+- 코드 zip 11개(누적, 파일 수 `unzip -l`): `salesagent-phase1`(39) → `phase2`(64) → `phase3`(76) → `phase4`(83) → `closebird-phase5`(92) → `phase6`(103) → `phase7`(111) → `phase8`(131) → `closebird-final`(142, release 1.0) → `closebird-v1.1-interim`(165) → **`closebird-v1.1-final`(최종, 파일 186개, release 1.1)**
+- 최종본 판단: `closebird-final`과 `v1.1-final`은 md5가 다른 별개 파일. v1.1-final은 final의 파일을 하나도 빼지 않고 44개를 더한 상위 버전(README "CloseBird 1.1", API `version="1.1.0"`). v1.1-interim은 v1.1-final의 중간본(빠진 파일 없음). zip 안 시각은 12-08 23:04(phase1) ~ 12-09 12:44(v1.1), 시간대 표시 없음
+- 코드 안 `docs/`의 매뉴얼·Clause는 폴더의 `Manual (Final)`·`Clause v2`와 내용이 같음(파일 md5는 다름)
+- 정독: Concept 전체, Deck 전체, Sellbird 카탈로그 요약·이름 후보, Architect Benchmark Part B, Spec 전체(특히 11장 멀티테넌시, 12장 UI, 14~15장), Clause 두 판 전체와 diff, 매뉴얼 두 판 diff, 최종 README 전체, `.env.example`, `docker-compose.yml`, CI 설정, 테스트 수, 화면 캡처 3장
+
+#### 무엇인지
+- **회사(테넌트)용 AI 영업 에이전트.** 잠재 고객 찾기·조사 → 맞춤 메시지 초안 → 이메일·전화·WhatsApp·SMS·Instagram·Messenger·TikTok·Telegram·LinkedIn 대화 → 미팅 예약 → 정해진 규칙 안에서 가격 협상 → CRM 갱신까지 한 흐름으로 처리. 매뉴얼 표현: "an AI sales agent that finds and researches prospects, drafts personalised outreach, holds conversations ... books meetings, discusses price within rules you set, and keeps your CRM up to date"
+- 핵심 차별점(문서 주장): AI와 모든 발송 사이에 **규정 엔진**(모델이 아니라 코드가 허용·차단·보류 결정)과 **협상 규칙 엔진**(할인 상한, 최저가, 사람 승인)을 둠. 사람 한 명당 채널을 합친 대화 하나
+- **AI CRM 에디션이 아님.** 업종 CRM이 아니라 영업 에이전트 단독 제품. 다만 1.1에서 리드·연락처·파이프라인 칸반·CRM 연결이 추가돼 CRM 기능도 일부 가짐
+- **이름 변천(파일 근거)**
+  - **Sellbird는 우리 이름이 아님.** 오픈소스 외부 영업 에이전트(sellbird.ai, AGPL v3.0, 예전 이름 "Harvey")로, 벤치마크의 기준 제품. 우리 제품은 "Sellbird에서 영감을 받은(inspired by Sellbird)" AI 영업 에이전트
+  - Concept·Deck·카탈로그: 일반 이름 "AI Sales Agent", working title **Pulsebird**(후보 PulseSDR, ConversaPulse). 카탈로그 설명 "Joins the 'Pulse' product family to Sellbird's bird theme"
+  - Spec(AI Sales Agent판): "later ranked shortlist put **Closlyn** first (runners-up Talqvo, Closnexa). Final name not decided"
+  - Spec(CloseBird판): "Final product name: **CloseBird** (chosen by Zubair on 9 Dec 2026)"
+  - 코드: phase1~4 폴더 `salesagent/`(README "working name Pulsebird / Closlyn") → phase5부터 `closebird/`. 설정 변수 접두어는 지금도 `SA_`(Sales Agent 흔적)
+  - 정리: AI Sales Agent(Pulsebird) → Closlyn 후보 → CloseBird. "Sellbird → CloseBird"가 아니라 Sellbird를 본뜬 새 제품
+- 용어: SDR = 잠재 고객에게 먼저 연락해 미팅을 잡는 영업 담당, DNC = 전화 권유 거부 명단(호주 Do Not Call Register), MCP = Claude·ChatGPT 같은 AI 비서가 외부 도구를 쓰게 하는 연결 규격, RLS = DB가 행 단위로 테넌트 데이터를 막는 기능
+
+#### 누구를 위한 것인지
+- Concept 4개 고객층: B2B 기업(창업자, 작은 영업팀, 에이전시, 유학원·채용 담당), 지역·서비스 사업(클리닉, 시공, 부동산, 교육 기관: "Answer every lead and call, book jobs"), 개인(1인 컨설턴트, 프리랜서, 구직자, 크리에이터), 에이전시(고객사별 워크스페이스)
+- 첫 사용자 후보: "our own sales teams, or agencies?"(열린 질문). Deck 권고 "6-8 week pilot with our own sales teams"
+- 시장: 호주·말레이시아 중심(규정 묶음 Spam Act, DNC, PDPA + GDPR). 첫 시장(호주, 말레이시아, 걸프, 인도) 미정. 언어 영어·말레이어·중국어·아랍어(1.1에서 한국어·일본어·중국어 번체 추가)
+- 실제 고객·파일럿: 없음
+
+#### 핵심 특징
+- **승인 기본값:** 모든 발송은 사람이 승인. 자동 발송(autopilot)은 채널별로 켜야 하고 9개 채널 모두 기본 꺼짐. 자동 발송도 규정 검사는 통과해야 함
+- **규정 엔진:** 규칙 묶음이 JSON 데이터(`universal`, `au_spam_act`, `au_dnc`, `gdpr`, `my_pdpa`). 수신 거부, 동의 기록, 조용한 시간, 발신자 표시, DNC 확인, 일일 한도를 검사하고 결정마다 규칙 id·사유 기록. 한 채널에서 거부하면 모든 채널 중단
+- **협상 엔진:** 테넌트별 할인 규칙(최대 %, 최대 금액, 최저가, 단계 폭, 역제안 횟수, 비가격 양보). 상한을 넘는 요청은 "팀에 확인하겠다" + 사람 승인 요청(앱, Slack·Teams·Telegram 알림 또는 서명된 웹훅). AI는 승인 불가. 상한·최저가는 고객에게 절대 말하지 않음
+- **가격 벤치마크 모듈:** 고객사가 경쟁사 공개 가격을 기록해 자기 가격·상한을 점검하는 기능(AI와 고객에게는 숨김). 운영 규칙이 `Price Benchmarking Clause`
+- **멀티테넌트:** 테넌트별 데이터·사용자·역할 8개·채널 연결·비밀값 금고(봉투 암호화). PostgreSQL 강제 RLS
+- **하이브리드:** 사용자 자신의 Claude·Codex 요금제로 초안을 쓰는 로컬 에이전트(`llm_mode = local`) + 클라우드 상시 작업
+- MCP 서버: Claude·ChatGPT에서 "What needs me?", 리드 목록, 초안 작성 가능. 승인 도구는 없음
+
+#### 주요 기능
+- Spec 기능 12개(F1~F12): AI 음성 에이전트(수신·발신), 실시간 가격 협상, WhatsApp 에이전트 + 감정 분석, 채널 공통 반론 대응, 리드 점수, 다국어, 지역 규정, CRM 양방향 동기화 + Google Sheets, 소셜 리드 생성, 채널 통합 대화, 소셜 DM 시퀀스, AI 소셜 워밍업. AI 기능 목록 AI-01~AI-30, 화면 18개
+- 코드 단계(README, 모두 "Done"): 1 테넌시·RLS·권한·큐·감사·사용량 → 2 이메일·조사·승인함·규정 엔진 → 3 통합 대화·답장 분류·캘린더 예약 → 4 WhatsApp·감정·다국어·리드 점수 → 5 CRM 연결(HubSpot, Salesforce, Pipedrive, Zoho, Dynamics, Sheets)·지식 베이스 → 6 음성(Twilio·Vapi)·협상 → 7 Instagram·Messenger·TikTok·Telegram·LinkedIn 작업·시퀀스 → 8 웹 앱 18화면·MCP·로컬 에이전트·가격 벤치마크 → 완성 패스(release 1.0: 개인정보 열람·삭제, 보존 기간, 답장으로 예약, 열람 추적, 메일 워밍업)
+- 1.1 추가(README 표 12줄): 리드 레코드·배정, 연락처 360, Microsoft 365 연락처·캘린더·Teams 통화, CRM 6개 추가(vTiger, SuiteCRM, EspoCRM, Odoo, Zoho Bigin, 일반 REST), 핫 리드 큐, 칸반 파이프라인, 통화 후 분석, 시퀀스 개선, 지식 베이스 버전·가격 문서, 일일 요약 메일, 소셜 게시·예약·Lead Ads·X·통합 소셜 inbox, 한국어·일본어·중국어 번체
+- 화면(빌드 없는 HTML·JS, `/app`): What needs me?, Inbox, Approvals, Calls, Meetings, Prospects, Research, Campaigns, Pipeline, Analytics, Negotiation rules, Compliance centre, Onboarding, Setup, Channels, Integrations & API, Team & usage, Platform admin
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (CloseBird 판매 가격·요금제 없음. `Price Benchmarking Clause`는 고객사가 경쟁사 가격을 기록하는 기능의 규칙이고, 그 안의 "Pro plan A$1,000"은 예시 고객의 가격표)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → 가격 미정 / Talk to Our Team. CRM이 아니므로 CRM 출시 임시가($49 / $99)는 쓰지 않음
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **CloseBird** | 가격 미정 | Talk to Our Team | Talk to Our Team | - | - | 폴더 가격 없음, 12/07 메일에도 이 제품 가격 없음 → Zubair 확인 |
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** CloseBird 판매가 없음. 코드에도 없음(플랫폼 관리의 `plan` 기본값 "standard"뿐, 결제 화면 없음)
+- **Price Benchmarking Clause(두 판):** CloseBird 안 협상·벤치마크 기능의 운영 규칙(출처 허용 범위, 30일·7일 유효, 제품 매칭 exact·close·indicative, 통화·세금 정규화, 할인 상한 계산, 비공개, 7년 기록 보존). 예시: Pro A$1,000, 최대 15%, 최저가 A$880 → 상한 12%
+  - **v2에서 바뀐 것(7.4 이상치 규칙만):** v1 "다른 유효 벤치마크 중간값에서 50% 넘게 벗어나면 항상 이상치로 보고 중간값 계산에서 뺌" → v2 "같은 제품에 exact·close 벤치마크가 **3개 이상일 때만**, 그 **전체** 중간값에서 50% 넘게 벗어나면 이상치로 보고 **요약에서** 뺌". 나머지 문장은 같고 판 번호는 둘 다 "Version 1.0"
+  - 코드(`app/api/benchmarks.py`)는 v2 규칙(3개 이상일 때만)을 구현
+- 참고가(판매 가격 아님, Deck 8장): Instantly 월 $47부터, Smartlead $39~$379, Apollo 좌석당 $49, Respond.io $79~$279, Bland 분당 $0.12~$0.14, 11x 연 $36,000부터
+- 숫자 소구점(문서 주장): 경쟁 15개 비교, 채널 9개, 기능 12개, AI 기능 30개, 화면 18개, 언어 4개(1.1에서 7개), "No tool combines prospecting, multi-channel conversation, live voice, native CRM sync and Australia/Malaysia/EU compliance"(문서 판단, 일부 "unv."), Spec 목표치(수신 전화 2번 울리기 전 응답, 음성 지연 중앙값 1.5초 이하, 감정 라벨 95% 이상)
+
+#### 규정/컴플라이언스 주장
+- 언급: 호주 Spam Act 2003, Do Not Call Register, Privacy Act(APP 8), Competition and Consumer Act, Australian Consumer Law, 말레이시아 PDPA 2010, Competition Act 2010, EU·영국 GDPR·e-privacy, WhatsApp·Meta·TikTok 플랫폼 정책, 통화 녹음 고지
+- 모든 규정 내용은 "[LEGAL REVIEW]" 표시(법률 검토 전). Concept "not web-verified". 매뉴얼 부록에 법률 검토 목록
+- 인증(SOC 2, ISO 27001 등) 주장 없음
+- 데이터 위치: "Australian or Malaysian region is usually preferred"(권고만). 고객이 직접 서버에 설치하는 방식이라 위치는 설치자가 정함
+- 라이선스: Sellbird가 AGPL이라 코드 재사용 전 법률 자문 필요(문서). 코드에 Sellbird 이름·코드 흔적 없음(직접 검색)
+
+#### 코드 실제 상태
+- 스택: Python 3.12 FastAPI + PostgreSQL 16(강제 RLS, DB 역할 3개) + Redis + 워커, 웹 앱은 빌드 없는 HTML·CSS·JS, Docker Compose(서비스 db, redis, api, worker). GitHub Actions CI 설정 있음(결과 기록 없음). Python 약 24,000줄(테스트 약 4,900줄)
+- **테스트(직접 셈): 최종 1.1 테스트 함수 226개(파일 19개), parametrize 3곳(+1, 언어 +7, CRM 연결 6종 +5) → 실행 단위 239개.** README "239 passing: the 170 from 1.0 ... plus 69 for 1.1"와 **일치**. 1.0(`closebird-final`)은 함수 169개 → 실행 단위 170개, README "170 passing"과 일치. 통과 결과 파일은 없고 직접 실행 안 함(테스트에 PostgreSQL 슈퍼유저 필요)
+- **AI:** 기본 `SA_LLM_PROVIDER=sandbox`("deterministic offline responses"). Anthropic(`claude-sonnet-5-5` 주석)·OpenAI 선택 가능. 임베딩·음성 인식도 기본 sandbox. 실제 호출 기록 없음
+- **연동:** `SA_SANDBOX=true` 기본("nothing is actually sent or called"). Gmail·Microsoft Graph·SMTP, Meta WhatsApp Cloud API, Twilio·Vapi 음성, 소셜, CRM 11종, Google·Outlook 캘린더 어댑터 코드는 있으나 모두 sandbox로 시작. 실연결 기록 없음
+- **Tessera IT CRM(2-38) 주장 확인:** 아래 항목은 코드에 **실제로 있음**
+  - 강제 RLS 멀티테넌시: `migrations/migrate.py`가 모든 테넌트 테이블에 `FORCE ROW LEVEL SECURITY`, CI 검사(`test_schema_guard.py`), Spec 11.8 격리 시험 11항목(README "all 11 tests ... are in the suite")
+  - 규정 엔진(`app/compliance/engine.py`, 약 500줄 + JSON 규칙 5개), 승인함(`app/api/outbox.py`)
+  - 이메일·WhatsApp·음성 채널(`app/channels/`, `app/voice/`), 협상 엔진(`app/negotiation/engine.py`), 예약(`app/integrations/calendar.py`), MCP 서버(`app/api/mcp.py`, OAuth 2.1)
+  - 단 "release 1.0"은 코드 기준 맞지만 **이미 1.1이 있음**. 그리고 "구현됨"은 코드와 테스트 수준이며 sandbox 기본, 운영 배포·고객 0. 실제 메일·WhatsApp·전화가 나간 기록 없음
+- 배포 방식: 매뉴얼은 고객사(또는 그 IT 업체)가 Linux 서버에 Docker로 직접 설치하는 방식. 호스팅 SaaS 계획은 Deck 5단계 "hosted tier"뿐
+- 화면: `docs/screenshots` 실제 웹 앱 캡처 10장(데모 워크스페이스 "Pulse Labs", 음성은 sandbox 시뮬레이터 대화)
+- 배포·실제 고객: 0. `logs/` 폴더 비어 있음
+- **판정: 코드 일부 동작** (12개 기능과 18화면이 1.0·1.1로 구현돼 있고 테스트 수가 README와 일치하지만, AI·모든 채널 sandbox 기본, 실연결·배포·고객 0)
+
+#### 디자인 시각 자료
+- **문서 10개 안 그림: 0장**(UI 방향은 Spec 12장에 글로만: 흰 바탕, Inter, Lucide 스타일 아이콘, 상태색 호박·초록·빨강·보라, 라이트 기본·다크 선택, 아랍어 RTL)
+- **실제 웹 앱 캡처 10장**(코드 `docs/screenshots`, 1.0과 1.1이 같은 파일): home, home_dark_rtl, inbox, outbox, mobile_outbox(390×844), negotiation, call_drawer, person_drawer, pipeline(1440×900), setup_full(1440×2409). 흰 바탕 + 인디고 #2F5BFF + 청록 #14B8A6. 1.1에서 추가된 칸반·소셜 inbox 화면은 캡처 없음
+- 목업·로고 이미지 파일: 없음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **이름 여러 개:** 문서 제목 "AI Sales Agent", working title Pulsebird, 후보 Closlyn·Talqvo·Closnexa, 최종 CloseBird. 같은 Spec이 두 이름으로 따로 있음. 코드 변수는 `SA_`, 데모 워크스페이스는 "Pulse Labs"(우리 Pulse 계열 이름과 헷갈림). CloseBird 이름 충돌 검사는 파일에 없음(카탈로그는 Pulsebird 후보만 검사, "DealBird, LeadBird"는 이미 사용 중이라 피하라고 적음). Sellbird와 이름이 비슷함
+- Spec 두 판 모두 "Status. Spec only (no code)" vs 같은 폴더에 1.1까지 코드
+- Deck "6-8 week pilot", 단계별 약 6~8주씩 로드맵 + "email + WhatsApp + inbound voice 먼저" vs Spec "ALL features ... are to be coded, not a subset" vs 코드는 zip 시각 기준 약 하루 안에 1.1까지 생성
+- 채널 수: Concept 6개 → Spec·매뉴얼 9개 → 1.1에 X·Threads 추가. 언어: Spec 4개 → 1.1 README "six-language support"인데 코드는 en·ms·ko·ja·zh·zh-Hant + 아랍어 유지(7개)
+- `Price Benchmarking Clause` 1.4 "clauses 9 to 11 describe behaviour implemented in CloseBird release 0.7 ... module delivered in build phase 8" vs 매뉴얼(Final) "release 1.0". v2는 내용이 바뀌었는데 판 번호 그대로 "Version 1.0"
+- 매뉴얼(Final)이 release 1.0용인데 설치 예시 파일 이름은 "closebird-phase7.zip"
+- 11x·Respond.io 등 경쟁 사실 일부 "unv."(검증 안 됨). "None documents Australian or Malaysian checks"는 문서 스스로 unverified
+- NECRM: 무엇을 뜻하는지 모름(중국 WeChat CRM이거나 NeoCRM 오타 추정), Zubair 확인 대상으로 남음
+- "Zubair's CloseBird platform"(Tessera 문서) 재사용: CloseBird 코드에는 Tessera 언급 없음. 재사용은 Tessera 쪽 계획일 뿐
+
+#### 업종
+- 판매·영업 도구: 허브 8개 산업 중 **Sales and Marketing**. AI CRM 에디션 목록이 아니라 **단독 제품(standalone tool)**으로 배치 권장. 파일에 다른 업종 지정 없음
+- Concept 고객층에 클리닉·부동산·교육 기관이 있지만 업종 전용 기능은 없어 교차 노출 불필요
+
+#### 겹침
+- **AI CRM 에디션:** 가장 깊게 겹침. 에디션들의 에이전트 뼈대(Lead generation·Email·WhatsApp·Negotiation·Voice, 승인함, 규정, MCP)가 CloseBird와 같은 구성이고, Tessera IT CRM은 CloseBird 재사용을 명시. 1.1의 리드·파이프라인 칸반·CRM 연결로 CloseBird 자체도 CRM처럼 보여 "AI CRM과 무엇이 다른가"를 설명해야 함
+- **BlueGen:** 리드 목록 만들기·조사, 사람이 승인한 뒤 발송이 겹침. CloseBird는 여기에 음성·WhatsApp·협상·예약까지 더함
+- **Reception 24/7:** AI 전화 수신(24/7), WhatsApp·이메일 답장, 예약이 겹침. Reception은 응대 중심, CloseBird는 먼저 연락하는 영업 + 협상
+- **SoloPilot:** 리드 답장, 예약, (1.1) 소셜 게시가 겹침. Concept 고객층 "Individuals: solo consultants, freelancers"도 같음. 견적은 CloseBird에선 협상 후 확인 메일 수준
+- **MarketPulse:** 이메일 시퀀스, 1.1 소셜 게시·예약·Lead Ads가 겹침
+- **Pulse:** 지금 이름 CloseBird는 충돌 없음. 다만 working title "Pulsebird"는 Pulse 계열에 넣으려던 이름이고, 데모 데이터 "Pulse Labs"가 화면 캡처에 보임
+
+#### 사이트 배치안
+- **권장:** Sales and Marketing의 단독 제품(AI CRM 에디션 목록 밖). 허브에 **새로 추가 필요**
+##### Tool row
+- name: CloseBird
+- short-name chip: AI sales agent
+- summary: An AI sales agent that finds leads, talks to them on every channel and books the meeting.
+- desc: CloseBird researches prospects, drafts outreach and handles replies across email, phone, WhatsApp and social messages in one conversation per person. A rules engine checks every send and caps every discount, and a person approves before anything goes out.
+- highlights
+  - [One conversation per person, "Email, calls, WhatsApp and social messages land in a single thread.", messages-square]
+  - [Discounts within your rules, "The agent can discuss price but never goes past the cap you set.", handshake]
+  - [Checks before every send, "Opt-outs, quiet hours and consent are checked before a message or call goes out.", shield-check]
+- 쓰면 안 되는 주장: "No tool combines ..."(문서 판단, 일부 미검증), Spam Act·DNC·PDPA·GDPR "준수"(모두 [LEGAL REVIEW]), SOC 2·ISO 27001, WhatsApp·Twilio·HubSpot 등이 연결돼 운영 중인 것처럼(모두 sandbox 기본), 실제 고객·미팅 성과, 음성 응답 1.5초·"2 rings"(Spec 목표치), 11개 채널·7개 언어가 검증된 것처럼, Sellbird와 관계가 있는 것처럼
+
+#### CEO에게 확인할 것
+- CloseBird를 허브에 판매 제품으로 올릴지, AI CRM 에디션들이 쓰는 내부 플랫폼으로 둘지. 올린다면 가격(폴더·12/07 메일 모두 없음)과 판매 방식(고객 서버 설치형 vs 호스팅)
+- 이름 확정 여부(CloseBird 이름 충돌 검사 없음, Sellbird와 비슷함), 첫 시장(호주·말레이시아 등), 원본 폴더 위치
+
+#### 가장 큰 리스크
+- 코드 범위와 테스트 수는 크지만 AI·모든 채널이 sandbox 기본이고 배포·고객 0인데, 다른 제품(Tessera)이 이미 "구현된 플랫폼"으로 재사용을 전제하고 있음. 규정 내용 전부 법률 검토 전이고 가격·이름 검사도 없어 허브에 올리면 완성·검증된 제품처럼 보이기 쉬움
+
+### 2-43. PostHub (Social Media Publishing, Desktop App)
+
+#### 읽은 파일
+- 경로: 사용자가 12/10 대화에 올린 `PostHub.zip`(`docs/` 문서 5개, `code/` 코드 zip 8개, `logos/` 빈 폴더). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- 문서 5개(파일 속성 작성 시각 2026-12-03 02:14~04:18 UTC, 작성자 "PostHub"/Deck "Zubair"): Benchmarking Report(3 December 2026, Draft v1.0, 경쟁 10개 + 지역 2개), Features and Concept(3 December 2026, Draft v1.0, Owner Zubair), System Architecture(3 December 2026, Draft v1.0, 그림 1장), Stakeholder Deck(11장, December 2026), User Manual("PostHub version 1.0.0 (Module 8, all eight modules complete)", 가장 늦게 작성, 코드 기준으로 씀)
+- 코드 zip(모듈 순서, 누적 스냅샷, 앞 모듈 파일이 모두 뒤 모듈에 들어 있음): `module-1`(파일 36) → `2-desktop-shell`(73) → `3-connectors`(85) → `4-reel-editor`(91) → `5-subtitles`(100) → `6-voice`(108) → `7-reach`(110) → **`8-polish-complete`(최종, 파일 133개)**
+- 정독: Features and Concept 전체, Stakeholder Deck 전체, Architecture 전체, Benchmark 요약·가격 표, User Manual 전체, 최종 README·MODULES.md·DECISIONS.md 앞부분·HOMEREEL_PROVENANCE.md, connectors 엔드포인트, `planner.py`, `build.yml`, `tauri.conf.json`, 테스트 수
+
+#### 무엇인지
+- **영상·이미지 1개를 여러 SNS에 올리는 로컬 데스크톱 앱(Windows, macOS, Linux).** 파일을 끌어다 놓고 말이나 글로 지시하면 릴 편집(무음·군말 제거, 세로 전환, 커버), 플랫폼별 화면 비율 버전, 플랫폼별 캡션, 자막(영어·중국어 간체/번체/이중·일본어·한국어)을 만들고, 사용자가 승인하면 게시. 문서 표현: "Post once. PostHub publishes everywhere, from your own computer."
+- Zubair의 기존 데스크톱 앱 **HomeReel**을 넓힌 제품(문서 주장). 코드의 AI 토큰 계층은 HomeReel 파일을 이름만 바꿔 복사했다고 적혀 있음(`HOMEREEL_PROVENANCE.md`). HomeReel은 이 정리 문서의 제품 목록에 없음
+- CRM이 아님. 고객 기록·파이프라인 없음
+- 용어: Direct publish = 공식 API로 바로 게시, Assisted publish = API가 없는 플랫폼은 파일·캡션을 준비하고 업로드 페이지를 열어 사용자가 직접 올림, CJK = 중국어·일본어·한국어, free-token AI = 무료 등급 AI 키만 쓰는 방식
+
+#### 누구를 위한 것인지
+- Concept: 서양·아시아 플랫폼에 같이 올리는 크리에이터(TikTok + Douyin, Instagram + Xiaohongshu), Google Business·LINE·Naver가 필요한 아시아 소상공인, 월 AI 비용을 원하지 않는 1인 크리에이터, 미디어·토큰을 자기 컴퓨터에 두려는 사용자
+- Deck 베타 모집 대상: 말레이시아, 대만, 일본, 한국의 국경 넘는 크리에이터
+- 팀·에이전시 기능 없음(팀 계정은 "Later versions")
+- 실제 고객·베타: 없음(Deck "Recruit beta users")
+
+#### 핵심 특징
+- **로컬 우선:** 편집, 자막, 음성 인식, 저장, 백업 AI가 모두 사용자 컴퓨터에서 동작. 밖으로 나가는 것은 AI 호출과 최종 게시뿐(문서 주장, 코드 구조도 같음)
+- **승인 후 게시:** 클릭 또는 음성 "Yes" 전에는 아무것도 게시 안 됨. 승인 뒤 편집하면 다시 검토로 돌아감(DECISIONS D19)
+- **무료 AI만:** Gemini 무료 → Groq 무료 → OpenRouter `:free` → 로컬 Ollama. 코드가 유료 키를 거부함(D3·D4). Concept의 "유료 키 선택 가능"은 코드에서 빠짐
+- **음성 명령:** 누르고 말하기(Ctrl+Space), 영어·중국어·일본어·한국어와 섞인 말. 음성은 업로드 안 함
+- **CJK 자막:** 번체는 AI 번역이 아니라 OpenCC 변환(대만·홍콩 표현), 이중 자막, SRT/VTT/ASS, 화면에 입히는 자막
+
+#### 주요 기능
+- 모듈 8개(MODULES.md, 모두 "Done"): 1 기반(작업 폴더, 키체인, HomeReel 무료 AI, 로컬 API) → 2 데스크톱 셸(5탭 Create·Edit·Subtitles·Publish·Calendar, Ctrl/Cmd+K 명령창, 첫 실행 3단계) → 3 HomeReel 연결(YouTube·Instagram·Facebook Pages·LinkedIn 직접, X·TikTok 파일 준비, 승인함) → 4 릴 편집기 → 5 자막 엔진 → 6 음성 → 7 Reach(플랫폼 추가) → 8 마무리(캘린더, 추천 시간, 템플릿, 저사양 모드, 업데이트 확인, 설치 파일 CI)
+- 플랫폼 26개(README): 직접 12개(YouTube, Instagram Reels, Facebook Pages, LinkedIn, Pinterest, Discord, Telegram, Reddit, Google Business, LINE Official Account 텍스트, Bluesky, Mastodon), 보조 14개(TikTok, X, Xiaohongshu, Douyin, Naver, Threads, WhatsApp Channels, Weibo, Bilibili, Kuaishou, WeChat, KakaoTalk, Zalo, VK) + Instagram 사진·LINE VOOM
+- 릴 편집: 자르기·나누기·순서·속도·음소거·되돌리기, 무음·군말 제거, AI 편집 계획, 플랫폼별 비율(IG 4:5, YT 16:9, TikTok 9:16 등), 얼굴 기준 자동 리프레임(OpenCV 선택), 커버, 로고, 음악 자동 덕킹
+- 캘린더: 월·주 보기, 끌어서 일정 변경, 추천 시간(코드 주석 "suggestions, not measurements: PostHub has no audience analytics")
+- 화면 언어 5개(영어, 간체, 번체, 일본어, 한국어)
+- **없는 것:** 이미지·영상을 AI로 새로 만드는 기능, 성과 분석(조회·반응 수), 팀·승인 권한, 모바일 앱
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 없음 (Concept "PostHub's own pricing is not yet decided", Deck "Free core plus optional Pro; no figure set yet", Benchmark "no figure is proposed here", Manual 부록도 "not yet decided")
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품), 금액 근거 없음 → 문의형
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **PostHub** | 가격 미정 | Talk to Our Team | Talk to Our Team | - | | 폴더 가격 없음, 12/07 메일에도 이 제품 가격 없음 → Zubair 확인. 문서 방향은 "무료 코어 + 선택형 Pro"(금액 없음) |
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 없음. 방향만 있음: Deck 11장 "Choose a pricing model: Free core plus optional Pro", Benchmark 5장 "A free core plus an optional one-time or low monthly Pro licence would undercut both"(makerzz·Blotato $29 기준)
+- **코드에는 판매 가격 없음**(직접 검색. 라이선스 키·결제·구독 코드 없음). 오히려 코드 규칙은 "Nothing you do in PostHub costs money"
+- CRM 임시가(12/07 메일)는 CRM용이라 쓰지 않음
+- 참고가(판매 가격 아님, Benchmark·Deck 3장): makerzz $29 / 49 / 99, Buffer 채널당 $5~6, Hootsuite 사용자당 $99~399, Later $25 / 50 / 110, Metricool $20부터, Publer $5부터, Postiz $29 / 39 / 49 / 99, Mixpost $299·$1,199 1회, Blotato $29 / 97 / 197
+- 숫자 소구점(문서 주장): 경쟁 10개 비교, "10개 중 0개가 음성 명령", "일반 도구 0개가 Xiaohongshu·Douyin·Naver·LINE 지원", 핵심 플랫폼 15개(코드는 26개), 언어 4개, "Zero AI cost", 테스트 166개(README)
+
+#### 규정/컴플라이언스 주장
+- 인증·법 준수 주장 없음(GDPR·PDPA 등 언급 없음)
+- 플랫폼 약관: "official APIs or user-driven assisted publish only; no scraping and no password storage", "within platform terms"(문서 주장). 코드도 보조 게시는 업로드 페이지 URL만 열고 로그인 세션을 조작하지 않음
+- 보안 설명: 로컬 서비스는 127.0.0.1만, 실행마다 토큰, 키·OAuth 토큰은 OS 키체인(D8, D13). SQLCipher 암호화는 Architecture에 "optional"로만 있음
+- 플랫폼 앱 심사(TikTok Content Posting API, Pinterest, Google Business 등)는 아직 안 받음(문서 "Review needed")
+
+#### 코드 실제 상태
+- 스택: **Tauri 2 데스크톱 셸(Rust) + Python 3.11+ FastAPI 코어(PyInstaller 사이드카) + 빌드 없는 HTML·JS UI**, SQLite. Python 약 11,900줄, JS 약 1,400줄. Architecture가 제안한 React·Rust/Node 코어 대신 Python·순수 JS로 바꿈(D11, D12)
+- **테스트(직접 셈): 테스트 함수 130개, parametrize 포함 166건**(파일 10개). README "166 tests, no network"와 일치. 실행 기록(결과 파일) 없음, 직접 실행 안 함
+- **AI:** 기본은 로컬만(D9: 키를 넣고 클라우드 폴백을 켜야 Gemini → Groq → OpenRouter free 사용). 로컬은 Ollama(설치 파일에 미포함, 따로 설치). 음성 인식·자막은 로컬 whisper.cpp 또는 faster-whisper, 번체는 OpenCC. 음성 답변(TTS)은 브라우저 내장 `speechSynthesis`. 유료 AI 업체 없음
+- **SNS 연결:** sandbox·mock 아님. 코드가 실제 공식 API 주소(YouTube Data API, Graph API, LinkedIn REST, Pinterest v5, Reddit OAuth, Google Business, Telegram, LINE, Bluesky)를 호출하도록 작성됨. 단 사용자가 플랫폼마다 **자기 개발자 앱(Client ID·secret)을 직접 만들어야 함**(D16). 실제 게시 성공 기록은 없음. 보조 게시 14개는 업로드 페이지 열기 + 캡션 복사뿐
+- 필요한 키: Gemini·Groq·OpenRouter 무료 키(선택), 플랫폼별 개발자 앱, Discord 웹훅, Telegram 봇 토큰, LINE 채널 토큰, Bluesky 앱 비밀번호, Mastodon 토큰
+- 배포: GitHub Actions가 버전 태그 때 Windows x64·macOS arm64/x64·Linux x64 설치 파일을 만듦. **코드 서명은 비밀값이 있을 때만**(선택), 다운로드 링크 없음, 업데이트 피드 주소 비어 있음(`update_url: ""`). D14 "Tauri 셸을 Module 8에서 Linux로 컴파일·실행"(코드 측 주장)
+- 실제 사용자: 0
+- **판정: 코드 있음** (8개 모듈 모두 "Done", 공식 API 연결 코드와 테스트 166건이 있지만 게시 실적·서명된 배포본·플랫폼 심사가 없음)
+
+#### 디자인 시각 자료
+- **실제 앱 화면 캡처·목업: 없음**(문서·코드 모두)
+- Architecture 그림 1장(3511×1508): 구성 요소·데이터 흐름도. 흰 바탕, 남색 테두리 상자, 청록 외곽선, "User's computer"와 "Internet" 두 영역
+- Stakeholder Deck 아이콘 PNG 11개(5·6장, 각 2~5KB 작은 아이콘). Benchmark·Concept·Manual 그림 0
+- 코드 앱 아이콘(`packaging/icon.png` 1024×1024 + Tauri 아이콘 세트 png 4·ico·icns): 짙은 남색 둥근 사각형 안 청록 사각형, 흰 "P", 오른쪽 위 주황 점
+- `logos/` 폴더는 비어 있음
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **모듈 이름 "Reach"는 도달·성과 분석이 아님:** 플랫폼 추가 단계(Deck phase 4). 코드는 "PostHub has no audience analytics". 사이트에서 "reach analytics"로 읽히지 않게 해야 함
+- 단계 수: Deck·Architecture 5단계 vs 코드 8개 모듈(같은 내용을 쪼갬)
+- 플랫폼 수: Deck·Concept "15 core" vs README 26개(지역 플랫폼까지 카탈로그에 넣음). 26개 중 14개는 보조 게시(파일 준비만)
+- TikTok·X: Architecture "assisted, then direct" vs 코드 둘 다 보조(TikTok 심사 전, X API 유료라서)
+- Concept "유료 키 선택 가능" vs 코드 유료 키 거부(D4)
+- Architecture React + Rust/Node 코어 vs 코드 순수 JS + Python
+- Ollama: 코드의 한 오류 메시지는 "ships with the PostHub installer", 빌드·README·라이선스 목록은 미포함(Manual이 지적)
+- "Zero AI cost", "10개 중 0개" 등은 문서 판단. HomeReel 기능("proven in Zubair's desktop app")은 이 묶음에 HomeReel 코드가 일부만 있어 확인 못 함
+- D10: AI 모델 이름(`gemini-3.8-flash` 등)은 HomeReel 설정 그대로이고 "not re-verified"
+- 모든 문서·코드 날짜가 12/03 하루(몇 시간 안에 문서 + 8개 모듈)
+
+#### 업종
+- 허브 8개 산업 중 맞는 곳: **Sales and Marketing의 단독 도구**(AI CRM 에디션 목록 아님). 교차 노출 없음
+
+#### 겹침
+- **Pulse(우리 제품, AI Social Media, 라이브, Basic $49 / Standard $129 / Premium $299): 많이 겹침.** 둘 다 "만든 콘텐츠를 여러 SNS에 게시"가 핵심
+  - 제작 vs 편집: Pulse는 AI로 브랜드 이미지·캐러셀·영상을 **새로 만듦**. PostHub는 사용자가 찍은 영상·이미지를 **편집**(컷, 비율, 자막, 커버)하고 AI는 글(캡션·번역·편집 계획)만 씀. 이미지 생성 없음
+  - 게시: 둘 다 여러 플랫폼 게시. PostHub는 아시아 플랫폼(Douyin, Xiaohongshu, Naver, LINE 등)을 보조 게시로 추가, 서양 플랫폼은 겹침
+  - 일정: 둘 다 예약·캘린더. PostHub 예약은 로컬 앱이 보냄(Concept "posts go out while the app runs, or are handed to a lightweight background service")
+  - 분석: PostHub는 성과 분석 없음
+  - 형태: Pulse 웹 SaaS vs PostHub 설치형 데스크톱(로컬 저장, 사용자 본인 API 키·개발자 앱 필요)
+  - 가격: Pulse 월 $49~$299 vs PostHub 미정(문서 방향 "무료 코어 + Pro", 코드 "costs nothing"). 같은 페이지에 두면 무료 데스크톱 앱이 Pulse를 깎아 먹을 수 있음
+  - 결론: **기능 축은 다르지만(편집·자막·음성·아시아 vs AI 생성) 대상(소상공인·크리에이터)과 "한 번에 여러 SNS 게시" 약속이 Pulse와 중복.** 별도 제품으로 올리려면 차별점(데스크톱, CJK 자막, 음성, 아시아 플랫폼)을 앞에 세워야 함
+- **MarketPulse(마케팅 CRM 에디션, SNS 콘텐츠 캘린더):** 콘텐츠 캘린더·예약이 겹침(이미 Pulse와 겹친다고 표시된 제품이라 세 제품이 같은 캘린더 기능을 가짐)
+- **SoloPilot(1인 사업자 콘텐츠 준비):** 1인 크리에이터·소상공인 대상, 게시물 캡션 준비가 일부 겹침
+- **BlueGen:** 실질 겹침 없음(리드 찾기·발송 중심)
+- 이름: "~Pulse" 아님, 이름 충돌 없음
+
+#### 사이트 배치안
+- **추천:** Sales and Marketing의 단독 도구. 단 Pulse와의 관계 결정 후
+##### Tool row
+- name: PostHub
+- short-name chip: Desktop posting
+- summary: Edit one video on your own computer and post it to every platform after you approve.
+- desc: PostHub is a desktop app for Windows, macOS and Linux. Drop in a video, say or type what you want, and it trims the reel, makes a version for each platform's frame, writes captions and adds English, Chinese, Japanese and Korean subtitles. Nothing is posted until you approve it.
+- highlights
+  - [Runs on your computer, "Editing, subtitles and drafts stay on your machine, with keys in your system keychain.", monitor]
+  - [Speak your edits, "Hold a key and give commands in English, Mandarin, Japanese or Korean.", mic]
+  - [CJK subtitles, "Simplified, Traditional and bilingual Chinese, plus Japanese and Korean, in SRT, VTT or burned in.", languages]
+- 쓰면 안 되는 주장: "publishes everywhere"를 모두 자동 게시처럼(14개는 보조 게시), Douyin·Xiaohongshu·Naver 직접 게시, "26 platforms"를 직접 연결처럼, "Zero AI cost"·"free forever"(무료 등급 정책은 바뀔 수 있음), "nobody combines all five"·"first tool"(문서 판단), 성과·도달 분석, 플랫폼 공식 승인·파트너, 서명된 설치 파일·다운로드 가능, 테스트 166건 통과(실행 기록 없음)
+
+#### CEO에게 확인할 것
+- Pulse와의 관계: PostHub를 허브에 별도 제품으로 올릴지, Pulse의 데스크톱·아시아 확장판으로 묶을지(대상과 "여러 SNS 게시"가 겹침)
+- 가격: 문서 방향 "무료 코어 + 선택형 Pro"의 금액(또는 무료 배포인지). HomeReel이 허브에 올릴 제품인지, 원본 폴더 위치
+
+#### 가장 큰 리스크
+- Pulse와 같은 고객에게 "여러 SNS에 한 번에 게시"를 약속하는데 가격은 미정(코드는 "무료"를 규칙으로 함)이라 유료 Pulse와 충돌할 수 있고, 26개 플랫폼 중 14개는 파일 준비만 하며 나머지도 사용자가 플랫폼마다 개발자 앱을 직접 만들어야 해 일반 사용자에게 설치·연결 장벽이 큼. 서명된 설치 파일·다운로드·게시 실적이 없음
+
 ## 3. 사이트 구성 제안 (제품 전체)
 
 ### 3-1. 산업별 묶음 제안
@@ -7753,6 +8017,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 12/10 추가 **Tessera IT CRM(2-38)**: 12/08 결정대로 AI CRM 에디션(IT 서비스). 교차 노출 없음
 - 12/10 추가 **LegalCRM(2-39), Marine and Aquatic CRM(2-40)**: AI CRM 에디션(법률, 해양·수산). 교차 노출 없음(Marine의 다이브 센터는 수영장·수영 강습이 아니라 Sports에 맞지 않음)
 - 12/10 추가 **Sports CRM(2-41)**: AI CRM 에디션 + Sports 교차 노출 검토. 단 Primeform과 클럽 운영·고객·가격이 겹쳐, 교차 노출하면 스폰서·갱신·미납 독촉 같은 영업·수익 쪽으로 역할을 좁혀 설명해야 함(2-41 겹침)
+- 12/10 추가 **CloseBird(2-42), PostHub(2-43)**: CRM이 아닌 단독 제품. Sales and Marketing의 단독 도구로(AI CRM 에디션 목록 아님). PostHub는 Pulse와 겹침(2-43 겹침), CloseBird는 AI CRM 에디션들의 공통 기반일 수 있음
 
 ### 3-2. 겹치거나 중복되는 제품
 
@@ -7905,8 +8170,10 @@ No bundle. Pulse has its own plans on the Pulse site. (피그마: BlueGen, Pulse
 |  | Pro | $297 | $238 | $2,856 |  |  |
 | **Picker** | 고객 서비스 수수료 | 주문액의 6% (최소 3.00) | - | - | - | 구독 없음 |
 | | 도매업체 수수료 | 0~40% (기본 0) | - | - | | |
+| **CloseBird** | 가격 미정 | Talk to Our Team | Talk to Our Team | - | - | 폴더 가격 없음, 12/07 메일에도 이 제품 가격 없음 → Zubair 확인 |
+| **PostHub** | 가격 미정 | Talk to Our Team | Talk to Our Team | - | - | 폴더 가격 없음, 12/07 메일에도 없음 → Zubair 확인. 문서 방향 "무료 코어 + 선택형 Pro"(금액 없음) |
 
-폴더 가격: BlueGen 없음 · Pulse 있음 · Reception 24/7 있음 · SoloPilot 없음 · Picker 있음
+폴더 가격: BlueGen 없음 · Pulse 있음 · Reception 24/7 있음 · SoloPilot 없음 · Picker 있음 · CloseBird 없음 · PostHub 없음
 
 ##### Sales and Marketing · AI CRM 에디션 (12개)
 피그마에 없음(새로 추가할 제품) → 12/09 결정: **대표님 폴더 문서 제안가(B)**. 폴더에 가격이 없는 HospitalityPulse, RetailPulse는 12/07 메일 CRM 출시가(A)를 임시 표기. 통화·단위가 제품마다 다름(회사당, 사용자당, 사이트당, 학생당, 아동당, 지점당)
@@ -8170,6 +8437,8 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | LegalCRM (12/10) | 없음 (금액·요금제 이름 모두 없음) | 문서 4개·코드 모두 없음 (Benchmarking에 "pricing accessibility" 평가 항목만) | 비교 대상 없음, 출시 임시가 US$49/99/199를 임시 사용 |
 | Marine and Aquatic CRM (12/10) | 없음 (금액·요금제 이름 없음, 경쟁사 가격만) | - | 비교 대상 없음, 출시 임시가 US$49/99/199를 임시 사용 |
 | Sports CRM (12/10) | 있음 (indicative, Concept·Deck 같음) | Concept 10장·Deck 10장: Starter 무료(회원 150명) / Pro 월 $99~$299 / Enterprise 연간 계약 | Starter 무료라 $49와 다름, Pro 하한 $99는 Growth $99와 같음, Enterprise 금액 없음 |
+| CloseBird (12/10) | 없음 (판매가·요금제 없음) | Price Benchmarking Clause의 Pro A$1,000은 고객 가격표 예시(데모), 판매가 아님 | Deck 참고가(Instantly $47, Apollo $49, Respond.io $79~279, 11x 연 $36k)는 경쟁사 가격 |
+| PostHub (12/10) | 없음 (방향만) | Concept "pricing is not yet decided", Deck 11장 "Free core plus optional Pro; no figure set yet" | 코드에 결제 없음("costs nothing" 규칙). Pulse $49 / 129 / 299와 충돌 가능 |
 
   - **(12/09 결정)** 피그마에 없는 새 CRM은 위 폴더 가격(B)으로 문서에 기록(3-4-0 표). 아래 문장은 12/08 판단 기록
   - **허브 반영 판단:** 12/07 출시 임시가(US$49 / 99 / 199)는 위 폴더 가격과 거의 다 다름(단위: 회사당·사용자당·사이트당·학생당·아동당이 섞여 있음). 툴 페이지에 가격을 넣기 전에 CEO에게 "CRM 12개 모두 출시 임시가로 통일할지, 폴더 가격을 쓸지, Logistics·Defence처럼 최소 인원이 있는 것은 문의형으로 둘지"를 확인해야 함(4장 48번)
@@ -8247,6 +8516,8 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | LegalCRM (12/10) | **목업·캡처·로고 없음.** Deck은 글·도형만, 화면은 Concept에 글로만 설명. `logos/` 빈 폴더 | - |
 | Marine and Aquatic CRM (12/10) | **목업·캡처·로고 없음.** Deck 안 흰색 아이콘 PNG 18장(256×256), 12장에 도형으로 그린 UI 목업 1개 | `docs/04 Stakeholder Deck`(v1·v2) |
 | Sports CRM (12/10) | **목업·캡처·로고 없음.** 구조도 2장(2316×1002, 2787×781), Deck 아이콘 20장(256×256), 테스트 샘플 jpg 3장(200×200 초록 사각형) | 03 Architecture docx, 04 Deck pptx, 코드 `media/` |
+| CloseBird (12/10) | **실제 웹 앱 캡처 10장**(1440×900, 데모 워크스페이스 "Pulse Labs", 흰 배경 + 파랑, 다크·아랍어 RTL 포함). 문서 그림 0장, 로고 없음 | `closebird-v1.1-final.zip` › `closebird/docs/screenshots/` |
+| PostHub (12/10) | **화면 캡처·목업 없음.** Architecture 구성도 1장(3511×1508), Deck 작은 아이콘 11개, 앱 아이콘(1024×1024, 남색·청록·흰 P·주황 점) | `docs/PostHub System Architecture.docx`, Deck 5·6장, 코드 `packaging/icon.png` (`logos/` 빈 폴더) |
 
 - 12/04 폴더에서 "없음"이던 BuildPulse, CarePulse, EstatePulse, HospitalityPulse가 12/08에는 모두 목업이나 실제 화면 캡처를 가짐
 - 툴 페이지 비주얼 참고로 가장 쓸 만한 것: 실제 코드 화면 캡처(HospitalityPulse 56장, Defence 73장, CarePulse 의료 13장, Fitness docx 안 캡처). 목업 중에는 AI 생성으로 보이는 것(CarePulse 의료 승인본, KinderPulse 목업)이 있어 "시안" 표기 필요
@@ -8336,9 +8607,13 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 
 ### 12/10 Tessera IT CRM
 62. **Tessera IT CRM:** 가격 두 벌(Concept·Deck $15 / 39 / 69 / 109 vs Price Benchmark $19 / 49 / 89 / 139) 중 최신, 공개 이름(Tessera는 working name), 출시 시장(말레이시아·싱가포르·호주 먼저)
-63. **CloseBird와 Zee:** Concept가 재사용한다는 대표님의 CloseBird 플랫폼(release 1.0)이 무엇인지, 허브에 올릴 제품인지. "Zee's agent" 3개(일정, 문서·계약, 보고)가 확정 범위인지. 원본 폴더 위치
+63. **CloseBird와 Zee:** Concept가 재사용한다는 대표님의 CloseBird 플랫폼(release 1.0)이 무엇인지, 허브에 올릴 제품인지. "Zee's agent" 3개(일정, 문서·계약, 보고)가 확정 범위인지. 원본 폴더 위치 (12/10: CloseBird는 2-42로 추가. 허브 판매 여부는 67번)
 
 ### 12/10 LegalCRM, Marine and Aquatic CRM, Sports CRM
 64. **LegalCRM:** 폴더에 금액도 요금제 이름도 없음. 출시 임시가를 쓸지, 법률사무소용으로 따로 정할지. 이름 확정, 파일럿 사무소, 실제 AI 제공자·호스팅 리전(Deck의 미결 항목)
 65. **Marine and Aquatic CRM:** 가격 없음(출시 임시가 vs 정박지 수·업종별). 공개 이름, 첫 시장(데모는 호주, 통화 USD), 7개 분야를 한 번에 낼지
 66. **Sports CRM과 Primeform:** 둘 다 Sports에 둘지, Sports CRM을 Primeform의 영업·스폰서 모듈로 합칠지, AI CRM 에디션에만 둘지. 가격(Starter 무료 + Pro $99~$299 vs 출시 임시가 vs Primeform $29 / 79 / 199 / 999), 공개 이름
+
+### 12/10 CloseBird, PostHub (CRM 아닌 단독 제품)
+67. **CloseBird:** 허브 판매 제품으로 올릴지, AI CRM 에디션들이 쓰는 내부 플랫폼으로 둘지. 올린다면 가격과 판매 방식(고객 서버 설치형 vs 호스팅). 이름 CloseBird 확정 여부(이름 충돌 검사 없음, 비교 대상 오픈소스 Sellbird와 비슷함)
+68. **PostHub:** 허브에 단독 제품으로 올릴지, Pulse의 데스크톱·아시아 플랫폼 확장으로 합칠지. 가격(문서 방향 "무료 코어 + Pro", 금액 없음), 무료 배포 여부. 바탕 앱 HomeReel도 허브 제품인지

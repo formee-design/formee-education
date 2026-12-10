@@ -21,11 +21,12 @@ body = re.sub(r'CEO(?! agent| 역할)', 'Zubair', body)
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
 sec = {n: sid for sid, n in ids}
 OVERVIEW = '1-전체-한눈에-보기'
-NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35, 36, 37, 38, 39, 40, 41}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
+NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
 # (label, section number or None) · 'x' = shown here as a cross-listed AI CRM edition
 GROUPS = [
     ('HR', [('HR Module', 15), ('Crew OS', 10)]),
     ('Sales and Marketing', [('BlueGen', 4), ('Pulse', 27), ('Reception 24/7', 28), ('SoloPilot', 31), ('Picker', 24),
+        ('CloseBird', 42), ('PostHub', 43),
         ('#AI CRM 에디션', None),
         ('BuildPulse', 5), ('CarePulse', 6), ('EduPulse CRM', 12), ('EstatePulse', 13),
         ('HospitalityPulse', 14), ('RetailPulse', 29), ('KinderPulse CRM', 17),
@@ -82,7 +83,7 @@ body = re.sub(r'<h4 id="[^"]*">읽은 파일</h4>(.*?)(?=<h[2-4][ >])',
 
 # 7) product section layout (12/09 trial: 2-12 only). Summary card on top (from the chapter 1 table row), then the h4 blocks
 #    grouped into cards. The md stays as is; only the HTML is rearranged. Add section numbers to LAYOUT to roll it out.
-LAYOUT = {'2-%d' % i for i in range(1, 42)}   # batches 1~5 (2-1~2-33)
+LAYOUT = {'2-%d' % i for i in range(1, 44)}   # batches 1~5 (2-1~2-33)
 GORDER = [('understand', '제품 이해'), ('price', '가격'), ('facts', '사실 확인'), ('extra', '추가 메모'), ('site', '사이트 반영'), ('decide', '결정 필요')]
 GROUPS7 = [
     ('understand', '제품 이해', ['무엇인지', '누구를 위한 것인지', '핵심 특징', '주요 기능']),
@@ -148,6 +149,8 @@ SCREEN = {
     '2-39': ('code', '빌드 없는 HTML·JS 웹 앱(약 600줄), 화면 캡처·목업·로고 없음'),
     '2-40': ('code', '빌드 없는 HTML·JS 한 페이지 웹 앱, 화면 캡처·목업·로고 없음'),
     '2-41': ('code', 'Jinja2 서버 렌더 화면 약 20개, 화면 캡처·목업·로고 없음'),
+    '2-42': ('shot', '실제 웹 앱 캡처 10장(docs/screenshots, 데모 워크스페이스 Pulse Labs)'),
+    '2-43': ('code', 'Tauri 데스크톱 앱(HTML·JS 화면), 화면 캡처·목업 없음, 앱 아이콘만'),
 }
 # "화면 자료" strip (12/09): about 5 representative screens per product for look & feel, logos where there is no screen.
 # Files are resized copies in docs/img/<2-N>/ (originals stay in the CEO folder, read only). (file, caption)
@@ -288,6 +291,11 @@ GALLERY = {
         ('3.jpg', 'Approval queue · 승인 전 미리보기 (09)'), ('4.jpg', 'Tickets & SLA (06)'),
         ('5.jpg', 'Account 360 (05)'),
     ]),
+    '2-42': ('12/10 받은 Closebird.zip › closebird-v1.1-final.zip › closebird/docs/screenshots (실제 화면 캡처 10장 중 5장, 데모 워크스페이스 Pulse Labs)', [
+        ('1.jpg', 'What needs me? · 승인 대기와 답장'), ('2.jpg', 'Calls · AI 통화 기록과 한도 안 할인'),
+        ('3.jpg', 'Negotiation rules · 비공개 가격 기준'), ('4.jpg', 'Inbox · 사람별 대화 하나'),
+        ('5.jpg', '다크 테마 · 아랍어 오른쪽→왼쪽 화면'),
+    ]),
     '2-34': ('Well-being & Fitness (Harbour Fitness)/Concept and Design Document v2 (with mockups).docx (목업 22장 중 5장, 데모 스튜디오 Harbour Fitness)', [
         ('1.jpg', 'Home dashboard (Mockup 3)'), ('2.jpg', 'Weekly timetable (Mockup 10)'),
         ('3.jpg', 'AI agents · Insight / Draft / Act (Mockup 17)'), ('4.jpg', 'Approval queue (Mockup 18)'),
@@ -304,6 +312,7 @@ GALLERY = {
 
 # products with nothing to show: one muted line instead of the strip
 GALLERY_NONE = {
+    '2-43': '받은 zip에 화면 캡처, 목업 없음. 문서 구성도 1장과 앱 아이콘뿐(logos 폴더 비어 있음)',
     '2-39': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음(logos 폴더 비어 있음). 화면은 웹 앱 코드를 실행해야 볼 수 있음',
     '2-40': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음. Deck 안 아이콘과 도형으로 그린 UI 목업 1개뿐',
     '2-41': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음. 문서 안 구조도 2장과 아이콘뿐',
@@ -363,7 +372,7 @@ def _card(title, html):
 #     - unlabeled short points = 2-column checklist; "1. a 2. b 3. c" in one line = numbered chips
 #     - chips only for real lists (4+ short items, no sentences); everything else stays prose (user 12/09)
 #     Add section numbers to UND2 to roll out.
-UND2 = {'2-%d' % i for i in range(1, 42)}   # all products (trial 2-15 + batches 1~4)
+UND2 = {'2-%d' % i for i in range(1, 44)}   # all products (trial 2-15 + batches 1~4)
 def _tree(html):
     # top-level <li> items of one list: [(own_html, [child_html, ...])]; deeper levels stay inside the child html
     toks = re.split(r'(<ul>|</ul>|<ol>|</ol>|<li>|</li>)', html)
