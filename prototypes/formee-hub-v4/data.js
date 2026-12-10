@@ -15651,262 +15651,409 @@ window.FD = (() => {
           "languages"
         ]
       ],
+      "archived": [
+        {"date": "2026-12-10", "reason": "LegalCRM review: pill statement to five role desks, modes journey to baton, conflict scene v2, switches feature and rules added", "from": {"order": ["statement", "journey", "features", "ai", "pricing", "faq"], "statement": {"title": "Built for Malaysian law firms.", "text": "One system for everyone in the firm, and a portal for its clients.", "items": [["scale", "Partners"], ["briefcase", "Associates"], ["folder-open", "Legal clerks"], ["calculator", "Accounts"], ["globe", "Clients (portal)"]]}, "journey": {"type": "modes", "title": "Agents prepare. A lawyer decides.", "text": "Agents work at any hour, drafting and checking. Anything that reaches a client or moves money waits for a lawyer.", "switchAt": 1, "switchLabel": "A lawyer approves before anything leaves", "segments": [{"t": "Agents prepare", "sub": "Drafts and checks, at any hour", "tone": "base", "steps": [["Enquiry", "A message at 11 pm gets a reply drafted in Bahasa Malaysia."], ["Conflict check", "Every name is checked against your clients and other parties."], ["Deadlines", "Dates are pulled from a court order, with reminders set."]]}, {"t": "Lawyer decides", "sub": "People approve and send", "tone": "live", "steps": [["Reply", "The reply goes out once a lawyer approves it."], ["Invoice", "A partner approves the bill before the client sees it."], ["Money", "Clients' account payments move only with approval."]]}]}, "feature0_visual": "scene:lwConflict"}}
+      ],
       "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "pricing",
-          "faq"
-        ],
-        "statement": {
-          "title": "Built for Malaysian law firms.",
-          "text": "One system for everyone in the firm, and a portal for its clients.",
-          "items": [
-            [
-              "scale",
-              "Partners"
-            ],
-            [
-              "briefcase",
-              "Associates"
-            ],
-            [
+          "order": [
+            "statement",
+            "journey",
+            "features",
+            "principles",
+            "ai",
+            "pricing",
+            "faq"
+          ],
+          "statement": {
+            "type": "desk",
+            "title": "Built for Malaysian law firms.",
+            "text": "One matter, five people. Each one sees the work that is theirs, in English, Bahasa Malaysia or Chinese.",
+            "matter": [
               "folder-open",
-              "Legal clerks"
+              "Matter 2027/0142 · Shop lease dispute",
+              "Civil suit · High Court"
             ],
-            [
-              "calculator",
-              "Accounts"
-            ],
-            [
-              "globe",
-              "Clients (portal)"
-            ]
-          ]
-        },
-        "journey": {
-          "type": "modes",
-          "title": "Agents prepare. A lawyer decides.",
-          "text": "Agents work at any hour, drafting and checking. Anything that reaches a client or moves money waits for a lawyer.",
-          "switchAt": 1,
-          "switchLabel": "A lawyer approves before anything leaves",
-          "segments": [
-            {
-              "t": "Agents prepare",
-              "sub": "Drafts and checks, at any hour",
-              "tone": "base",
-              "steps": [
-                [
-                  "Enquiry",
-                  "A message at 11 pm gets a reply drafted in Bahasa Malaysia."
-                ],
-                [
-                  "Conflict check",
-                  "Every name is checked against your clients and other parties."
-                ],
-                [
-                  "Deadlines",
-                  "Dates are pulled from a court order, with reminders set."
-                ]
-              ]
-            },
-            {
-              "t": "Lawyer decides",
-              "sub": "People approve and send",
-              "tone": "live",
-              "steps": [
-                [
-                  "Reply",
-                  "The reply goes out once a lawyer approves it."
-                ],
-                [
-                  "Invoice",
-                  "A partner approves the bill before the client sees it."
-                ],
-                [
-                  "Money",
-                  "Clients' account payments move only with approval."
-                ]
-              ]
-            }
-          ]
-        },
-        "features": [
-          {
-            "title": "Intake and conflict checks",
-            "text": "A new enquiry becomes a record, and every name is checked against your clients and other parties. Names written in a different order are matched too, and a lawyer decides.",
-            "points": [
-              "Every name checked at intake",
-              "Name order and spelling differences matched",
-              "A person clears each possible match"
-            ],
-            "visual": "scene:lwConflict",
-            "still": true
-          },
-          {
-            "title": "A court deadline calendar",
-            "text": "Dates from a court order go on the matter's calendar, with reminders 7, 3 and 1 day before. Computed dates are marked for a partner to confirm.",
-            "points": [
-              "Deadlines on each matter",
-              "Reminders 7, 3 and 1 day before",
-              "Computed dates confirmed by a partner"
-            ],
-            "visual": "scene:lwCourt",
-            "still": true
-          },
-          {
-            "title": "From time to invoice",
-            "text": "Emails, calls and documents suggest time entries. They become a draft invoice with SST, and nothing goes to the client until a partner approves it.",
-            "points": [
-              "Time entries suggested from your work",
-              "SST added to the draft",
-              "A partner approves every invoice"
-            ],
-            "visual": "scene:lwInvoice",
-            "still": true
-          },
-          {
-            "title": "The clients' account",
-            "text": "Client money is kept in its own ledger. A payout larger than the balance is blocked, and a mistake is put right with a reversing entry, never an edit.",
-            "points": [
-              "Client money in its own ledger",
-              "The balance cannot go below zero",
-              "Corrections as reversing entries"
-            ],
-            "visual": "scene:lwTrust",
-            "still": true
-          },
-          {
-            "title": "A client portal in three languages",
-            "text": "Clients follow their matter, read documents and see invoices in English, Bahasa Malaysia or Chinese. Your team can work in the same three languages.",
-            "points": [
-              "English, Bahasa Malaysia and Chinese",
-              "Matter updates and documents",
-              "Invoices in one place"
-            ],
-            "visual": "scene:lwPortal",
-            "still": true
-          }
-        ],
-        "ai": {
-          "type": "ask",
-          "title": "Cite or stay silent.",
-          "text": "Every answer shows the records it comes from. A citation that cannot be checked is dropped, not shown. Answers are drafts for a lawyer to read.",
-          "label": "Ask LegalCRM",
-          "who": "Associate · firm knowledge base",
-          "q": "How did we handle late rent on a shop lease before?",
-          "a": "Two earlier matters dealt with it. In both, a letter of demand went out first and gave the tenant 14 days to pay.",
-          "sources": [
-            "Letter of demand, 2024 lease matter",
-            "Knowledge base · Leases"
-          ],
-          "dropped": [
-            "A 2019 case citation",
-            "Not verified, dropped"
-          ],
-          "side": [
-            [
-              "file-search",
-              "Document review",
-              "Marks clauses and dates in a document for a lawyer to read."
-            ],
-            [
-              "file-pen-line",
-              "Drafting",
-              "Drafts letters and agreements, marked as drafts until a lawyer approves."
-            ],
-            [
-              "book-open",
-              "Knowledge base",
-              "Answers from your firm's own precedents and notes."
-            ],
-            [
-              "receipt",
-              "Billing",
-              "Suggests time entries and invoice drafts for a partner to approve."
-            ]
-          ]
-        },
-        "faq": [
-          [
-            "Does LegalCRM give legal advice?",
-            "No. Agents prepare drafts for your lawyers. A lawyer approves anything that reaches a client, and nothing is sent to a client as advice on its own."
-          ],
-          [
-            "Are court deadlines calculated for us?",
-            "LegalCRM is designed to support deadline rules and public holidays for Malaysian courts. Each computed date is marked for your firm's partner to confirm before anyone relies on it."
-          ],
-          [
-            "Which languages does it use?",
-            "English, Bahasa Malaysia and Chinese, for your team's screens, the client portal and drafted replies."
-          ],
-          [
-            "Can we switch modules off?",
-            "Yes. Each module and each agent has its own switch for your firm. A module switched off leaves the menu."
-          ],
-          [
-            "Does it connect to email, messaging, payments and e-filing?",
-            "These connections are set up for each firm with the Formee team."
-          ],
-          [
-            "Where is our data hosted?",
-            "The hosting region is decided with the Formee team when your firm is set up."
-          ]
-        ],
-        "plans": {
-          "toggle": true,
-          "saveLabel": "Save 20%",
-          "source": "No folder price (legal.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth only as in the summary table. CEO to confirm.",
-          "sub": "Launch prices while LegalCRM's own pricing is set.",
-          "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
-          "items": [
-            {
-              "name": "Starter",
-              "lead": "For small firms and sole practitioners.",
-              "m": 49,
-              "a": 39,
-              "buy": "starter"
-            },
-            {
-              "name": "Growth",
-              "lead": "For growing multi-practice firms.",
-              "m": 99,
-              "a": 79,
-              "buy": "growth",
-              "rec": true
-            },
-            {
-              "name": "Enterprise",
-              "lead": "For firm groups with several offices.",
-              "price": "Custom",
-              "cta": "contact",
-              "checks": [
-                "Planned with the Formee team"
-              ]
-            }
-          ],
-          "buy": {
-            "trialDays": 14,
-            "source": "12/07 CEO email CRM launch prices (placeholder for LegalCRM, no folder price); yearly = annual price x 12",
-            "items": [
+            "desks": [
               {
-                "key": "starter",
-                "name": "Starter",
-                "month": 49,
-                "year": 468
+                "who": "Puan Aisyah",
+                "role": "Partner",
+                "av": "amber",
+                "ini": "PA",
+                "lang": "EN",
+                "head": "Waiting for you",
+                "items": [
+                  [
+                    "receipt",
+                    "INV-0318",
+                    "Approve"
+                  ],
+                  [
+                    "gavel",
+                    "Defence date",
+                    "Confirm"
+                  ],
+                  [
+                    "message-square",
+                    "Client reply",
+                    "Approve"
+                  ]
+                ]
               },
               {
-                "key": "growth",
-                "name": "Growth",
-                "month": 99,
-                "year": 948
+                "who": "Mr Tan",
+                "role": "Associate",
+                "av": "blue",
+                "ini": "MT",
+                "lang": "EN",
+                "head": "Drafts from agents",
+                "items": [
+                  [
+                    "file-pen-line",
+                    "Defence, first draft",
+                    ""
+                  ],
+                  [
+                    "book-open",
+                    "2 earlier matters cited",
+                    ""
+                  ],
+                  [
+                    "clock",
+                    "1.5 h suggested",
+                    ""
+                  ]
+                ]
+              },
+              {
+                "who": "Encik Hafiz",
+                "role": "Legal clerk",
+                "av": "mint",
+                "ini": "EH",
+                "lang": "BM",
+                "head": "Tugasan hari ini",
+                "items": [
+                  [
+                    "folder-open",
+                    "Ikatan dokumen",
+                    ""
+                  ],
+                  [
+                    "calendar",
+                    "Sebutan kes, 3 Jun",
+                    ""
+                  ],
+                  [
+                    "bell",
+                    "Peringatan 7 hari",
+                    ""
+                  ]
+                ]
+              },
+              {
+                "who": "Ms Lim",
+                "role": "Accounts",
+                "av": "rose",
+                "ini": "ML",
+                "lang": "中文",
+                "head": "客户账户",
+                "items": [
+                  [
+                    "landmark",
+                    "余额 RM 5,000.00",
+                    ""
+                  ],
+                  [
+                    "undo-2",
+                    "冲销 +300.00",
+                    ""
+                  ],
+                  [
+                    "circle-check",
+                    "对账完成",
+                    ""
+                  ]
+                ]
+              },
+              {
+                "who": "Tan Wei Ming",
+                "role": "Client · portal",
+                "av": "amber",
+                "ini": "TW",
+                "lang": "BM",
+                "head": "Perkara anda",
+                "items": [
+                  [
+                    "file-text",
+                    "2 dokumen baharu",
+                    ""
+                  ],
+                  [
+                    "receipt",
+                    "Invois RM 1,296.00",
+                    ""
+                  ],
+                  [
+                    "calendar",
+                    "Tarikh mahkamah",
+                    ""
+                  ]
+                ]
               }
+            ],
+            "foot": "Names, dates and amounts are examples. Each person's screen follows their role and language."
+          },
+          "journey": {
+            "type": "baton",
+            "title": "Agents prepare. A lawyer decides.",
+            "text": "Agents draft at any hour. Anything that reaches a client or moves money waits for a person.",
+            "lanes": [
+              "Agents draft",
+              "People approve"
+            ],
+            "steps": [
+              {
+                "t": "Enquiry",
+                "icon": "message-square",
+                "draft": "A reply in Bahasa Malaysia at 11 pm",
+                "who": "Associate",
+                "ok": "Consultation booked"
+              },
+              {
+                "t": "Conflict check",
+                "icon": "user-check",
+                "draft": "Every party checked, one possible match",
+                "who": "Partner",
+                "ok": "Matter opened"
+              },
+              {
+                "t": "Court order",
+                "icon": "gavel",
+                "draft": "Three deadlines and their reminders",
+                "who": "Litigation partner",
+                "ok": "Dates confirmed"
+              },
+              {
+                "t": "Invoice",
+                "icon": "receipt",
+                "draft": "Time entries to a bill with SST",
+                "who": "Partner",
+                "ok": "Sent to the client portal"
+              },
+              {
+                "t": "Payout",
+                "icon": "landmark",
+                "draft": "A payment from the clients' account",
+                "who": "Accounts",
+                "ok": "Paid within the balance"
+              }
+            ]
+          },
+          "features": [
+            {
+              "title": "Intake and conflict checks",
+              "text": "A new enquiry becomes a record, and every name is checked against your clients and other parties. Names written in a different order are matched too, and a lawyer decides.",
+              "points": [
+                "Every name checked at intake",
+                "Name order and spelling differences matched",
+                "A person clears each possible match"
+              ],
+              "visual": "scene:lwConflict2",
+              "still": true
+            },
+            {
+              "title": "A court deadline calendar",
+              "text": "Dates from a court order go on the matter's calendar, with reminders 7, 3 and 1 day before. Computed dates are marked for a partner to confirm.",
+              "points": [
+                "Deadlines on each matter",
+                "Reminders 7, 3 and 1 day before",
+                "Computed dates confirmed by a partner"
+              ],
+              "visual": "scene:lwCourt",
+              "still": true
+            },
+            {
+              "title": "From time to invoice",
+              "text": "Emails, calls and documents suggest time entries. They become a draft invoice with SST, and nothing goes to the client until a partner approves it.",
+              "points": [
+                "Time entries suggested from your work",
+                "SST added to the draft",
+                "A partner approves every invoice"
+              ],
+              "visual": "scene:lwInvoice",
+              "still": true
+            },
+            {
+              "title": "The clients' account",
+              "text": "Client money is kept in its own ledger. A payout larger than the balance is blocked, and a mistake is put right with a reversing entry, never an edit.",
+              "points": [
+                "Client money in its own ledger",
+                "The balance cannot go below zero",
+                "Corrections as reversing entries"
+              ],
+              "visual": "scene:lwTrust",
+              "still": true
+            },
+            {
+              "title": "A client portal in three languages",
+              "text": "Clients follow their matter, read documents and see invoices in English, Bahasa Malaysia or Chinese. Your team can work in the same three languages.",
+              "points": [
+                "English, Bahasa Malaysia and Chinese",
+                "Matter updates and documents",
+                "Invoices in one place"
+              ],
+              "visual": "scene:lwPortal",
+              "still": true
+            },
+            {
+              "title": "Switch on what your firm uses",
+              "text": "Every module and every agent has its own switch for your firm, and a change is checked against what depends on it. PDPA tools keep consent and purpose records for each client.",
+              "points": [
+                "Modules and agents switched on or off",
+                "Dependencies checked before a change",
+                "Consent, purpose and export records"
+              ],
+              "visual": "scene:lwSwitch",
+              "still": true
+            }
+          ],
+          "ai": {
+            "type": "ask",
+            "title": "Cite or stay silent.",
+            "text": "Every answer shows the records it comes from. A citation that cannot be checked is dropped, not shown. Answers are drafts for a lawyer to read.",
+            "label": "Ask LegalCRM",
+            "who": "Associate · firm knowledge base",
+            "q": "How did we handle late rent on a shop lease before?",
+            "a": "Two earlier matters dealt with it. In both, a letter of demand went out first and gave the tenant 14 days to pay.",
+            "sources": [
+              "Letter of demand, 2024 lease matter",
+              "Knowledge base · Leases"
+            ],
+            "dropped": [
+              "A 2019 case citation",
+              "Not verified, dropped"
+            ],
+            "side": [
+              [
+                "file-search",
+                "Document review",
+                "Marks clauses and dates in a document for a lawyer to read."
+              ],
+              [
+                "file-pen-line",
+                "Drafting",
+                "Drafts letters and agreements, marked as drafts until a lawyer approves."
+              ],
+              [
+                "book-open",
+                "Knowledge base",
+                "Answers from your firm's own precedents and notes."
+              ],
+              [
+                "receipt",
+                "Billing",
+                "Suggests time entries and invoice drafts for a partner to approve."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does LegalCRM give legal advice?",
+              "No. Agents prepare drafts for your lawyers. A lawyer approves anything that reaches a client, and nothing is sent to a client as advice on its own."
+            ],
+            [
+              "Are court deadlines calculated for us?",
+              "LegalCRM is designed to support deadline rules and public holidays for Malaysian courts. Each computed date is marked for your firm's partner to confirm before anyone relies on it."
+            ],
+            [
+              "Which languages does it use?",
+              "English, Bahasa Malaysia and Chinese, for your team's screens, the client portal and drafted replies."
+            ],
+            [
+              "Can we switch modules off?",
+              "Yes. Each module and each agent has its own switch for your firm. A module switched off leaves the menu."
+            ],
+            [
+              "Does it connect to email, messaging, payments and e-filing?",
+              "These connections are set up for each firm with the Formee team."
+            ],
+            [
+              "Where is our data hosted?",
+              "The hosting region is decided with the Formee team when your firm is set up."
+            ]
+          ],
+          "plans": {
+            "toggle": true,
+            "saveLabel": "Save 20%",
+            "source": "No folder price (legal.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth only as in the summary table. CEO to confirm.",
+            "sub": "Launch prices while LegalCRM's own pricing is set.",
+            "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "For small firms and sole practitioners.",
+                "m": 49,
+                "a": 39,
+                "buy": "starter"
+              },
+              {
+                "name": "Growth",
+                "lead": "For growing multi-practice firms.",
+                "m": 99,
+                "a": 79,
+                "buy": "growth",
+                "rec": true
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For firm groups with several offices.",
+                "price": "Custom",
+                "cta": "contact",
+                "checks": [
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 14,
+              "source": "12/07 CEO email CRM launch prices (placeholder for LegalCRM, no folder price); yearly = annual price x 12",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 49,
+                  "year": 468
+                },
+                {
+                  "key": "growth",
+                  "name": "Growth",
+                  "month": 99,
+                  "year": 948
+                }
+              ]
+            }
+          },
+          "principles": {
+            "type": "rules",
+            "title": "Rules LegalCRM always keeps.",
+            "items": [
+              [
+                "scale",
+                "No advice without a lawyer.",
+                "Agents draft. A lawyer approves anything a client reads."
+              ],
+              [
+                "gavel",
+                "No court date without a partner.",
+                "A date worked out from a court order stays marked until a partner confirms it."
+              ],
+              [
+                "landmark",
+                "No payout beyond the balance.",
+                "The clients' account cannot go below zero, and a mistake is reversed, never edited."
+              ]
             ]
           }
         }
-      }
     },
     {
       "slug": "marine-crm",

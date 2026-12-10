@@ -942,6 +942,24 @@
       ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
     </div>
   </section>`;
+    // desk (LegalCRM, 12/10): one matter, five people. Each card is what that person sees, in their own language.
+    // st.matter: [icon, title, sub]; st.desks: [{who, role, av, ini, lang, head, items: [[icon, text, action]]}]; st.foot
+    const deskSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--desk" style="${vars(b)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="dsk r up">
+        <div class="dsk__matter">${S.I(st.matter[0], 18)}<b>${st.matter[1]}</b><small>${st.matter[2]}</small></div>
+        <ul class="dsk__row">${st.desks.map(d => `
+          <li class="dsk__card"><div class="dsk__who"><span class="ui-avatar ui-avatar--${d.av}">${d.ini}</span><span><b>${d.who}</b><small>${d.role}</small></span><em class="dsk__lang">${d.lang}</em></div>
+            <div class="dsk__screen"><small>${d.head}</small>
+              <ul>${d.items.map(([ic, t, act]) => `<li><span class="dsk__ico">${S.I(ic, 14)}</span><span>${t}</span>${act ? `<em>${act}</em>` : ''}</li>`).join('')}</ul></div></li>`).join('')}
+        </ul>
+      </div>
+      ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
+    </div>
+  </section>`;
     // preset (Marine, 12/10): pick the preset for your kind of business, see which modules it switches on, change any switch.
     const presetSec = (st, b) => `
   <section class="tp-sec tp-statement tp-statement--preset" style="${vars(b)}">
@@ -1091,7 +1109,7 @@
         </ul>
       </div>
     </section>` : '',
-      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement ? `
+      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement && pg.statement.type === 'desk' ? deskSec(pg.statement, b) : pg.statement ? `
     <section class="tp-sec tp-statement" style="${vars(b)}">
       <div class="container">
         <h2 class="tp-statement__title r up">${pg.statement.title}</h2>

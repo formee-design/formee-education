@@ -6014,6 +6014,42 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    // v2 (12/10 review): the intake record with every party checked, one possible match opened for a lawyer to decide
+    lwConflict2: () => {
+      const I = window.FI.icon;
+      const parties = [['Client', 'Tan Wei Ming', 'warn', 'Possible match'], ['Other side', 'Harbour Logistics Sdn Bhd', 'ok', 'No match'], ['Related', 'Lim Mei Ling', 'ok', 'No match']];
+      return `
+      <div class="lx lw lw-cf2">
+        <div class="lw-card lw-cf2__in">
+          <div class="lw-cf2__h"><span class="lw-dot">${I('inbox', 16)}</span><span><b>New enquiry</b><small>11:04 pm · Shop lease dispute</small></span></div>
+          <ul>${parties.map(([r, n, k, t]) => `<li class="is-${k}"><small>${r}</small><b>${n}</b><em>${I(k === 'ok' ? 'circle-check' : 'circle-alert', 14)}${t}</em></li>`).join('')}</ul>
+        </div>
+        <div class="lw-card lw-cf2__m">
+          <div class="lw-cf2__pair"><span class="ui-avatar ui-avatar--amber">TW</span><span><b>Wei Ming Tan</b><small>Other side · 2025 matter</small></span></div>
+          <span class="lw-cf2__why">${I('link', 14)}Same name, other order</span>
+          <div class="lw-cf2__act"><span class="is-pri">Clear</span><span>Decline</span></div>
+          <small class="lw-cf2__by">${I('user-check', 14)}A lawyer decides</small>
+        </div>
+      </div>`;
+    },
+    // Switches: modules and agents on or off for the firm, with the dependency shown, and the PDPA record for one client
+    lwSwitch: () => {
+      const I = window.FI.icon;
+      const mods = [['inbox', 'Intake and leads', 1], ['user-check', 'Conflict check', 1], ['receipt', 'Billing', 1], ['landmark', "Clients' account", 1], ['send', 'e-Filing', 0]];
+      return `
+      <div class="lx lw lw-sw">
+        <div class="lw-card lw-sw__mods">
+          <div class="lw-sw__h"><b>Modules</b><small>Your firm</small></div>
+          <ul>${mods.map(([ic, t, on]) => `<li class="${on ? 'is-on' : ''}"><span class="lw-sw__ico">${I(ic, 14)}</span><span>${t}</span><i class="lw-sw__tog"></i></li>`).join('')}
+            <li class="is-on is-agent"><span class="lw-sw__ico">${I('sparkles', 14)}</span><span>Billing agent<small>Needs Billing</small></span><i class="lw-sw__tog"></i></li></ul>
+        </div>
+        <div class="lw-card lw-sw__pdpa">
+          <div class="lw-sw__h">${I('shield-check', 16)}<b>PDPA</b></div>
+          <small>Tan Wei Ming</small>
+          <dl><dt>Consent</dt><dd>3 Jun 2027</dd><dt>Purpose</dt><dd>Lease dispute</dd><dt>Export</dt><dd>Ready</dd></dl>
+        </div>
+      </div>`;
+    },
     /* ---------- Marine and Aquatic CRM (v4, 12/10): AI CRM edition, mr- prefix. One picture per feature, few words, drawn large (user 12/10).
        Boats, names, berths and amounts are invented examples. No payment, messaging, weather, e-signing or loan service shown as connected. ---------- */
     // Built around the vessel: one boat with its size, its owner, and the berth, service and invoice linked to it
