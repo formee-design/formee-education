@@ -8894,26 +8894,26 @@ window.FD = (() => {
         "ai": {
           "type": "minis",
           "title": "What the five agents prepare.",
-          "text": "Each agent works in its own area. Anything involving stock, money or a message to many shoppers waits for a person.",
+          "text": "Stock, money and bulk messages wait for a person.",
           "items": [
             [
               "Ask RetailPulse",
-              "Ask a question in plain words and get a list you can act on.",
+              "Ask in plain words, get a list.",
               "rpMiniAsk"
             ],
             [
               "What changed today",
-              "The Analytics agent explains a change, shows the data it used and can be undone.",
+              "Changes explained, and undone if needed.",
               "rpMiniChange"
             ],
             [
               "Clients to contact",
-              "The Sales agent ranks who to contact today and drafts the message for an associate.",
+              "Who to contact today, with a draft.",
               "rpMiniClients"
             ],
             [
               "Stock to watch",
-              "The Operations agent flags low stock and suggests a transfer for a manager to approve.",
+              "Low stock flagged, with a transfer to approve.",
               "rpMiniStock"
             ]
           ]
@@ -9030,6 +9030,7 @@ window.FD = (() => {
           }
       },
       "archived": [
+        {"date": "2026-12-10", "reason": "User: too much small text. AI minis cut to one line each and their captions shortened.", "ai (before)": {"text": "Each agent works in its own area. Anything involving stock, money or a message to many shoppers waits for a person.", "captions": ["Ask a question in plain words and get a list you can act on.", "The Analytics agent explains a change, shows the data it used and can be undone.", "The Sales agent ranks who to contact today and drafts the message for an associate.", "The Operations agent flags low stock and suggests a transfer for a manager to approve."]}},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From $49 a month", "page.plans": {"toggle": true, "source": "No folder price: 1.0 and 2.0 documents name Starter / Growth / Scale / Enterprise with no amounts, the 2.0 Deck asks per location, per seat or both, and RM amounts in the pilot data are demo data, not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).", "sub": "Temporary launch prices while plans are confirmed.", "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.", "items": [{"name": "Starter", "lead": "To get started.", "m": 49, "a": 39, "cta": "demo"}, {"name": "Growth", "lead": "For growing retailers.", "m": 99, "a": 79, "cta": "demo"}, {"name": "Scale", "lead": "For larger retailers.", "m": 199, "a": 159, "cta": "demo"}, {"name": "Enterprise", "lead": "For retail groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
           "date": "2026-12-09",
@@ -9792,7 +9793,6 @@ window.FD = (() => {
           "journey",
           "features",
           "ai",
-          "principles",
           "pricing",
           "faq"
         ],
@@ -9848,92 +9848,71 @@ window.FD = (() => {
         "features": [
           {
             "title": "One student record",
-            "text": "From the first enquiry to the offer, everything about a student sits in one record your whole team can see.",
+            "text": "Every enquiry, call and offer in one record.",
             "points": [
-              "Stages from New to Handed off",
-              "Consent recorded for each channel",
-              "Notes, tasks and a full timeline"
+              "Stages from enquiry to hand-off",
+              "Consent for each channel",
+              "One timeline"
             ],
             "visual": "scene:euRecord",
             "still": true
           },
           {
             "title": "One inbox, every channel",
-            "text": "WhatsApp, email, text and web chat in one thread per student, with AI drafts your counsellors can edit.",
+            "text": "WhatsApp, email, text and chat in one thread, with AI drafts.",
             "points": [
-              "Replies about fees and visas held for a person",
-              "Copilot drafts and student summaries",
-              "WhatsApp window shown before you send"
+              "Fee and visa replies go to a person",
+              "Student summaries",
+              "WhatsApp window shown"
             ],
             "visual": "scene:euInbox",
             "still": true
           },
           {
             "title": "A send queue that checks first",
-            "text": "Every message is checked before it goes, whether a person or an agent wrote it.",
+            "text": "Every message is checked before it goes.",
             "points": [
-              "Consent checked on each channel",
-              "Quiet hours respected",
-              "Unsubscribe link on every bulk send"
+              "Consent on each channel",
+              "Quiet hours",
+              "Unsubscribe on bulk sends"
             ],
             "visual": "scene:euQueue",
             "still": true
           },
           {
             "title": "Audience studio",
-            "text": "Describe the students you want in plain English, and EduPulse builds the segment from consented data.",
+            "text": "Describe the students you want, and EduPulse builds the list.",
             "points": [
-              "Under-18s and opted-out contacts left out",
-              "Campaigns created paused",
-              "Ad spend always approved by a person"
+              "Under-18s left out",
+              "Campaigns start paused",
+              "Ad spend approved by a person"
             ],
             "visual": "scene:euAudience",
             "still": true
           },
           {
             "title": "An AI team you supervise",
-            "text": "Agents that qualify, follow up and draft replies, each one switched on by you and set to its own mode.",
+            "text": "Agents qualify, follow up and draft, in the mode you choose.",
             "points": [
               "Off, Approval-only or Automatic",
-              "Approval-only when first switched on",
-              "Every agent action logged"
+              "Starts in Approval-only",
+              "Every action logged"
             ],
             "visual": "scene:euAgents",
             "still": true
           },
           {
             "title": "Applications to offers",
-            "text": "Applications, documents and offers in the same record, with the education agent who referred the student.",
+            "text": "Applications, documents and offers in the same record.",
             "points": [
-              "A document checklist for each application",
-              "Offers issued only after approval",
+              "Document checklist",
+              "Offers only after approval",
               "Agent commissions tracked"
             ],
             "visual": "scene:euOffer",
             "still": true
           }
         ],
-        "principles": {
-          "type": "rules",
-          "title": "Rules EduPulse always keeps.",
-          "items": [
-            [
-              "shield-check",
-              "Fees, visas and offers go to a person.",
-              "Replies on these topics are held for a counsellor, whatever mode an agent is in."
-            ],
-            [
-              "users",
-              "Under-18s are never targeted.",
-              "Segments and campaigns leave out under-18s and anyone who opted out."
-            ],
-            [
-              "ban",
-              "No scraping.",
-              "Leads come from your own forms, ads and messages, never from collected profiles."
-            ]
-          ]
-        },
         "faq": [
           [
             "Does the AI talk to students on its own?",
@@ -10067,6 +10046,12 @@ window.FD = (() => {
         },
       },
       "archived": [
+        {
+          "date": "2026-12-10",
+          "reason": "User: too much small text. Feature copy shortened and the rules section removed (two of its three rules are already feature points).",
+          "features (before)": [{"title": "One student record", "text": "From the first enquiry to the offer, everything about a student sits in one record your whole team can see.", "points": ["Stages from New to Handed off", "Consent recorded for each channel", "Notes, tasks and a full timeline"]}, {"title": "One inbox, every channel", "text": "WhatsApp, email, text and web chat in one thread per student, with AI drafts your counsellors can edit.", "points": ["Replies about fees and visas held for a person", "Copilot drafts and student summaries", "WhatsApp window shown before you send"]}, {"title": "A send queue that checks first", "text": "Every message is checked before it goes, whether a person or an agent wrote it.", "points": ["Consent checked on each channel", "Quiet hours respected", "Unsubscribe link on every bulk send"]}, {"title": "Audience studio", "text": "Describe the students you want in plain English, and EduPulse builds the segment from consented data.", "points": ["Under-18s and opted-out contacts left out", "Campaigns created paused", "Ad spend always approved by a person"]}, {"title": "An AI team you supervise", "text": "Agents that qualify, follow up and draft replies, each one switched on by you and set to its own mode.", "points": ["Off, Approval-only or Automatic", "Approval-only when first switched on", "Every agent action logged"]}, {"title": "Applications to offers", "text": "Applications, documents and offers in the same record, with the education agent who referred the student.", "points": ["A document checklist for each application", "Offers issued only after approval", "Agent commissions tracked"]}],
+          "principles": {"type": "rules", "title": "Rules EduPulse always keeps.", "items": [["shield-check", "Fees, visas and offers go to a person.", "Replies on these topics are held for a counsellor, whatever mode an agent is in."], ["users", "Under-18s are never targeted.", "Segments and campaigns leave out under-18s and anyone who opted out."], ["ban", "No scraping.", "Leads come from your own forms, ads and messages, never from collected profiles."]]}
+        },
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles dropped: the lanes journey and the One student record feature already show the three teams. Restore by copying back.", "extra": {"type": "roles", "title": "One record, three teams.", "text": "Each team sees the same student, with the parts of the work that are theirs.", "items": [["users", "Counsellors", "Their students, held replies to approve, and a summary before every call."], ["file-check", "Admissions", "Applications, document checklists and offers waiting for approval."], ["megaphone", "Marketing", "Segments from a brief, paused campaigns and ad spend sent for approval."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$0.75 per active student a month", "page.plans": {"source": "Education_CRM_Price_Benchmark_2026 s.8 (12/06, indicative, for planning): Core A$0.75 to 1.00 per active student a month (site minimum about A$149, unlimited staff), Growth + AI + A$0.40 to 0.60 per student (about A$1.15 to 1.60 in total), Australian regulatory pack + A$0.25 per student or A$99 per site, Agency edition A$15 to 25 per counsellor a month (RM39 to 59), Enterprise published per-student rate with volume discount, no setup fee, annual 10 to 15% off. Malaysia RM2.00 to 2.75 per student (minimum about RM399, SST extra) and Growth + AI + RM1.00 to 1.50 not shown (other market, rule 5). Code plan names Starter / Growth / Enterprise have no amounts. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Agency edition card and the regulatory pack line removed from the page (agent portal screens not built; pack named after CRICOS / PRISMS work whose layout the folder marks as placeholder), kept here.", "sub": "Priced per active student, with unlimited staff.", "foot": "Prices in Australian dollars per active student per month, before tax. No setup fee. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Core", "lead": "For one college.", "price": "A$0.75 to 1.00", "unit": "/active student a month", "note": "Site minimum about A$149. Unlimited staff.", "cta": "demo"}, {"name": "Growth + AI", "lead": "Adds the AI agents.", "price": "+A$0.40 to 0.60", "unit": "/active student a month", "note": "About A$1.15 to 1.60 per student in total.", "cta": "demo"}, {"name": "Enterprise", "lead": "For larger institutions.", "price": "Custom", "cta": "contact", "checks": ["Published per-student rate", "Volume discount"]}]}},
         {

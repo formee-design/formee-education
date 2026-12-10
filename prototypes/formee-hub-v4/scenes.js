@@ -212,46 +212,42 @@ window.FS = (() => {
     },
     /* ---------- RetailPulse v2 (12/09 refine): still feature graphics and AI minis, rp- prefix, each centred in the stage (rp-f flex).
        Replaces the v1 rt- stills above (kept for rollback; rtRow stays for the card). Shopper, stores and amounts are examples. ---------- */
-    // Clienteling at the till: find the shopper, her summary with the data it used, a reward and a missing detail, then the basket
+    // Clienteling at the till: the shopper, a one-line summary and a reward, then the basket (12/10: trimmed to match Figma)
     rpTill: () => {
       const I = window.FI.icon;
       return `
       <div class="lx rp rp-f">
         <div class="ed-card rp-till">
-          <div class="rp-find">${I('search', 12)}<span>Phone, email or loyalty ID</span><b>0400 555 019</b></div>
           <div class="ed-h"><span class="ui-avatar ui-avatar--blue">NA</span><span><b>Nadia A.</b><small>Gold member · home store Central</small></span><span class="rp-pts"><small>Points</small><b>3,480</b></span></div>
-          <div class="rp-sum"><small>${I('sparkles', 12)}Sales agent summary</small><p>Wears size M tops. Visits about every five weeks. Looked at wide-leg trousers online this week.</p><small class="rp-used">Data used: purchases, browsing</small></div>
+          <div class="rp-sum"><small>${I('sparkles', 12)}Sales agent summary</small><p>Size M. Viewed wide-leg trousers online.</p></div>
           <div class="rp-tips">
             <span class="rp-tip"><small>Suggest redeeming</small><b>$30 off for 3,000 points</b><i class="rp-btn">Apply reward</i></span>
-            <span class="rp-tip"><small>Complete her profile</small><b>Birthday is missing</b><i class="rp-btn rp-btn--ghost">Add birthday</i></span>
           </div>
         </div>
         <div class="rp-col">
           <div class="ed-card rp-basket">
-            <div class="ed-h">${I('shopping-bag', 16)}<span><b>Basket</b><small>Central · Till 2</small></span></div>
+            <div class="ed-h">${I('shopping-bag', 16)}<span><b>Basket</b></span></div>
             <div class="rp-lines"><span>Linen shirt, M</span><b>$129</b><span>Slim jeans, 28</span><b>$179</b><span class="rp-save">Gold reward</span><b class="rp-save">−$30</b></div>
             <div class="rp-total"><span>Total</span><b>$278</b></div>
             <i class="rp-btn rp-btn--wide">Take payment</i>
           </div>
-          <div class="ed-card rp-tag">${I('wifi-off', 14)}<span><b>Connection lost</b><small>Sales keep going and sync when back online</small></span></div>
         </div>
       </div>`;
     },
-    // Five agents, one approval queue: agent states, proposals with the data they used, and the audit trail with undo
+    // Five agents, one approval queue: proposals waiting for a person and the audit trail with undo (12/10: trimmed to match Figma)
     rpQueue: () => {
       const I = window.FI.icon;
       const ag = [['Sales', 1], ['Support', 1], ['Marketing', 1], ['Analytics', 1], ['Operations', 0]];
       const rows = [['Marketing', 'violet', 'Win-back email to 1,240 lapsed buyers', 'Segment, consent, margin rules'], ['Operations', 'blue', 'Order 60 slim jeans across 3 sizes', 'Sales forecast, lead time'], ['Support', 'green', 'Public reply to a 2-star review', 'Review, order, policy']];
-      const log = [['Support agent', 'Offered an exchange on a return', '10:42', 1], ['Store manager', 'Approved a transfer of 18 jeans', '10:15', 0], ['Admin', 'Switched Operations AI off at Store 3', '9:30', 0]];
+      const log = [['Support agent', 'Offered an exchange on a return', '10:42', 1], ['Store manager', 'Approved a transfer of 18 jeans', '10:15', 0]];
       return `
       <div class="lx rp rp-f">
         <div class="ed-card rp-queue">
-          <div class="ed-h">${I('shield-check', 16)}<span><b>Approval queue</b><small>Each proposal shows the data it used</small></span><span class="ui-chip ui-chip--orange">3 waiting</span></div>
-          <div class="rp-agents">${ag.map(([t, on]) => `<span class="${on ? 'is-on' : ''}"><i></i>${t}<small>${on ? 'AI on' : 'Rules only'}</small></span>`).join('')}</div>
-          ${rows.map(([who, tone, t, data], i) => `<div class="rp-row"><span class="ui-chip ui-chip--${tone}">${who}</span><span class="rp-row__t"><b>${t}</b><small>Data used: ${data}</small></span>${i === 0 ? '<span class="rp-acts"><i class="rp-btn">Approve</i><i class="rp-btn rp-btn--ghost">Edit</i><i class="rp-btn rp-btn--ghost">Reject</i></span>' : ''}</div>`).join('')}
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Approval queue</b></span><span class="ui-chip ui-chip--orange">3 waiting</span></div>
+          ${rows.map(([who, tone, t, data], i) => `<div class="rp-row"><span class="ui-chip ui-chip--${tone}">${who}</span><span class="rp-row__t"><b>${t}</b></span>${i === 0 ? '<span class="rp-acts"><i class="rp-btn">Approve</i><i class="rp-btn rp-btn--ghost">Edit</i><i class="rp-btn rp-btn--ghost">Reject</i></span>' : ''}</div>`).join('')}
         </div>
         <div class="ed-card rp-log">
-          <div class="ed-h">${I('history', 16)}<span><b>Audit trail</b><small>Today</small></span></div>
+          <div class="ed-h">${I('history', 16)}<span><b>Audit trail</b></span></div>
           ${log.map(([who, t, when, undo]) => `<div class="rp-log__i"><b>${who}</b><small>${t} · ${when}</small>${undo ? '<span class="rp-undo">Undo</span>' : ''}</div>`).join('')}
         </div>
       </div>`;
@@ -287,89 +283,85 @@ window.FS = (() => {
         </div>
       </div>`;
     },
-    // AI minis: what each agent prepares
+    // AI minis: what each agent prepares (12/10: one line each, user: too much small text)
     rpMiniAsk: () => {
       const I = window.FI.icon;
       return `
       <div class="lx rp rp-m">
-        <span class="rp-ask">${I('sparkles', 12)}Which Gold clients have not visited in 60 days?</span>
-        <span class="rp-ans"><b>14 clients</b><small>Gold · no visit since 10 Oct</small><i>Open list</i></span>
+        <span class="rp-ask">${I('sparkles', 12)}Gold clients away 60 days?</span>
+        <span class="rp-ans"><b>14 clients</b><i>Open list</i></span>
       </div>`;
     },
     rpMiniChange: () => {
       const I = window.FI.icon;
       return `
       <div class="lx rp rp-m">
-        <span class="rp-note"><small>${I('trending-up', 12)}Analytics agent · what changed</small><b>Denim is up since Thursday's win-back email. Size 30 runs out by Monday.</b><small>Data used: sales, campaign sends</small><span class="rp-links"><i>Show working</i><i>Undo</i></span></span>
+        <span class="rp-note"><small>${I('trending-up', 12)}What changed</small><b>Denim is up since Thursday's email.</b><span class="rp-links"><i>Undo</i></span></span>
       </div>`;
     },
     rpMiniClients: () => {
-      const rows = [['NA', 'blue', 'Nadia A.', 'New arrivals in her size'], ['JL', 'mint', 'Jason L.', 'Birthday on Tuesday']];
+      const rows = ['Nadia A.', 'Jason L.'];
       return `
       <div class="lx rp rp-m">
-        <span class="rp-cl">${rows.map(([ini, av, n, why]) => `<span class="rp-cl__r"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="rp-row__t"><b>${n}</b><small>${why}</small></span><i>Draft message</i></span>`).join('')}</span>
+        <span class="rp-cl">${rows.map(n => `<span class="rp-cl__r"><span class="rp-row__t"><b>${n}</b></span><i>Draft</i></span>`).join('')}</span>
       </div>`;
     },
     rpMiniStock: () => {
       const I = window.FI.icon;
       return `
       <div class="lx rp rp-m">
-        <span class="rp-st"><span class="rp-st__r"><span class="rp-row__t"><b>Slim jeans, indigo, 30</b><small>4 on hand at Central</small></span><span class="ui-chip ui-chip--orange">2 days left</span></span>
-        <span class="rp-st__s">${I('truck', 12)}Move 6 from Store 2<span class="ui-chip">Waiting for approval</span></span></span>
+        <span class="rp-st"><span class="rp-st__r"><span class="rp-row__t"><b>Slim jeans, 30</b></span><span class="ui-chip ui-chip--orange">2 days left</span></span>
+        <span class="rp-st__s">${I('truck', 12)}Move 6 from Store 2</span></span>
       </div>`;
     },
     /* ---------- CarePulse v2 (12/09 refine): still feature graphics, hc- prefix, each centred in the stage (hc-f flex).
        Replaces the folder screenshots and the v1 cp- stills (cp- kept for rollback; cpSwitches stays for the card). Names, times and amounts are examples. ---------- */
-    // One schedule for every provider: a morning across four providers, visit types by colour, an open gap offered to the waitlist
+    // One schedule for every provider: a morning across four providers and an open gap offered to the waitlist (12/10: trimmed to match Figma)
     hcSchedule: () => {
       const I = window.FI.icon;
       const pr = [['LO', 'blue', 'Dr Ortiz', 'GP'], ['SO', 'mint', 'Dr Okafor', 'GP'], ['PS', 'amber', 'P. Shah', 'Physio'], ['BW', 'rose', 'Dr Walsh', 'Dental']];
       const times = ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30'];
       // [column, first row, rows, name, type, kind]
       const ap = [[1, 1, 1, 'Ava T.', 'Health check', 'gp'], [1, 3, 1, 'Noah W.', 'Telehealth', 'tele'], [1, 5, 2, 'Mia R.', 'Consult', 'gp'], [2, 1, 2, 'Liam B.', 'Consult', 'gp'], [2, 6, 1, 'Zoe K.', 'Telehealth', 'tele'], [3, 2, 2, 'Omar H.', 'Session', 'allied'], [3, 5, 1, 'Ruby C.', 'Review', 'allied'], [4, 1, 2, 'Jack T.', 'Check-up', 'dental'], [4, 4, 2, 'Ella M.', 'Filling', 'dental']];
-      const wl = [['TH', 'blue', 'Tom H.', 'GP · any time', 1], ['ES', 'mint', 'Emma S.', 'GP · mornings', 0], ['LA', 'amber', 'Leo A.', 'Physio · late', 0]];
+      const wl = [['GP', 'Any time', 1]];
       return `
       <div class="lx hc hc-f">
         <div class="ed-card hc-day">
-          <div class="ed-h">${I('calendar', 16)}<span><b>Tuesday 15 December</b><small>Northside Health · 4 providers</small></span><span class="ui-chip ui-chip--green">1 open</span></div>
+          <div class="ed-h">${I('calendar', 16)}<span><b>Tuesday 15 December</b></span><span class="ui-chip ui-chip--green">1 open</span></div>
           <div class="hc-grid">
-            <span></span>${pr.map(([ini, av, n, r]) => `<span class="hc-pr"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span><b>${n}</b><small>${r}</small></span></span>`).join('')}
+            <span></span>${pr.map(([ini, av, n, r]) => `<span class="hc-pr"><small>${r}</small></span>`).join('')}
             ${times.map((t, i) => `<small class="hc-t" style="grid-row:${i + 2}">${t}</small>`).join('')}
             ${times.map((t, i) => [1, 2, 3, 4].map(c => `<i class="hc-cell" style="grid-row:${i + 2};grid-column:${c + 1}"></i>`).join('')).join('')}
-            ${ap.map(([c, r, n, who, what, k]) => `<span class="hc-ap hc-ap--${k}" style="grid-column:${c + 1};grid-row:${r + 1} / span ${n}"><b>${who}</b>${n > 1 ? `<small>${what}</small>` : ''}</span>`).join('')}
-            <span class="hc-ap hc-ap--open" style="grid-column:3;grid-row:4 / span 2">${I('plus', 12)}<b>Open</b><small>10:00 to 11:00</small></span>
+            ${ap.map(([c, r, n, who, what, k]) => `<span class="hc-ap hc-ap--${k}" style="grid-column:${c + 1};grid-row:${r + 1} / span ${n}"><b>${who}</b></span>`).join('')}
+            <span class="hc-ap hc-ap--open" style="grid-column:3;grid-row:4 / span 2">${I('plus', 12)}<b>Open</b></span>
           </div>
-          <div class="hc-key">${[['gp', 'GP'], ['tele', 'Telehealth'], ['allied', 'Allied health'], ['dental', 'Dental']].map(([k, t]) => `<span><i class="hc-dot hc-dot--${k}"></i>${t}</span>`).join('')}</div>
         </div>
         <div class="hc-col">
           <div class="ed-card hc-wl">
-            <div class="ed-h">${I('hourglass', 16)}<span><b>Waitlist</b><small>3 waiting</small></span></div>
-            ${wl.map(([ini, av, n, d, on]) => `<div class="hc-row${on ? ' is-on' : ''}"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="hc-row__t"><b>${n}</b><small>${d}</small></span>${on ? '<i class="hc-btn hc-btn--wide">Offer 10:00 with Dr Okafor</i>' : ''}</div>`).join('')}
+            <div class="ed-h">${I('hourglass', 16)}<span><b>Waitlist</b></span></div>
+            ${wl.map(([n, d, on]) => `<div class="hc-row${on ? ' is-on' : ''}"><span class="hc-row__t"><b>${n}</b><small>${d}</small></span>${on ? '<i class="hc-btn hc-btn--wide">Offer 10:00</i>' : ''}</div>`).join('')}
           </div>
         </div>
       </div>`;
     },
-    // Intake before the visit: the patient's form steps, details read from a card photo for a person to check, and the front desk's list
+    // Intake before the visit: details read from a card photo, and the front desk's list (12/10: trimmed to match Figma)
     hcIntake: () => {
       const I = window.FI.icon;
       const steps = [['Details', 'done'], ['History', 'done'], ['Card', 'now'], ['Consent', '']];
-      const q = [['Ava T.', '9:00 · Dr Ortiz', 'green', 'Complete'], ['Liam B.', '9:00 · Dr Okafor', 'orange', '2 items missing'], ['Omar H.', '9:30 · Priya Shah', 'blue', 'In progress'], ['Jack T.', '9:00 · Dr Walsh', '', 'Not started']];
+      const q = [['Ava T.', '9:00 · Dr Ortiz', 'green', 'Complete'], ['Liam B.', '9:00 · Dr Okafor', 'orange', '2 items missing'], ['Omar H.', '9:30 · Priya Shah', 'blue', 'In progress']];
       return `
       <div class="lx hc hc-f">
         <div class="ed-card hc-form">
-          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Pre-visit form · Liam B.</b><small>Sent 2 days before the visit</small></span></div>
-          <ol class="hc-steps">${steps.map(([t, s], i) => `<li class="${s ? 'is-' + s : ''}"><i>${s === 'done' ? I('check', 12) : i + 1}</i>${t}</li>`).join('')}</ol>
+          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Pre-visit form · Liam B.</b></span></div>
           <div class="hc-scan">
             <span class="hc-card">${I('id-card', 28)}<small>Card photo</small></span>
             <span class="hc-arrow">${I('arrow-right', 14)}</span>
-            <span class="hc-fields"><small>${I('scan-line', 12)}Read from the photo</small><span>Name</span><b>Liam Brooks</b><span>Member no.</span><b>•••• 4821</b><span>Expires</span><b>08 / 2028</b></span>
+            <span class="hc-fields"><small>${I('scan-line', 12)}Read from the photo</small><span>Name</span><b>Liam Brooks</b><span>Expires</span><b>08 / 2028</b></span>
           </div>
-          <div class="hc-check">${I('user', 14)}<span>Front desk checks the details before they are saved</span></div>
         </div>
         <div class="ed-card hc-queue">
           <div class="ed-h">${I('inbox', 16)}<span><b>Today's intake</b><small>Before the first visit</small></span></div>
-          ${q.map(([n, d, tone, s]) => `<div class="hc-row"><span class="hc-row__t"><b>${n}</b><small>${d}</small></span><span class="ui-chip${tone ? ' ui-chip--' + tone : ''}">${s}</span></div>`).join('')}
-          <div class="hc-elig">${I('shield-check', 14)}<span><b>Eligibility check</b><small>Run before the visit</small></span></div>
+          ${q.map(([n, d, tone, s]) => `<div class="hc-row"><span class="hc-row__t"><b>${n}</b></span><span class="ui-chip${tone ? ' ui-chip--' + tone : ''}">${s}</span></div>`).join('')}
         </div>
       </div>`;
     },
@@ -391,22 +383,21 @@ window.FS = (() => {
         </div>
       </div>`;
     },
-    // Five agents, each with a rule-based twin: who is running now and why, and what the twin does for one enquiry
+    // Five agents, each with a rule-based twin: who is running now, and what the twin does for one enquiry (12/10: trimmed to match Figma)
     hcAgents: () => {
       const I = window.FI.icon;
-      const ag = [['calendar-check', 'Access', 'Enquiries and bookings', 1, 'AI'], ['file-text', 'Intake and revenue', 'Forms and invoices', 1, 'AI'], ['file-pen-line', 'Clinical documentation', 'Drafts for clinicians', 1, 'AI'], ['heart-pulse', 'Care coordination', 'Timed out at 9:12', 1, 'Twin'], ['trending-up', 'Insights', 'Switched off by the practice', 0, 'Twin']];
+      const ag = [['calendar-check', 'Access', 'Enquiries and bookings', 1, 'AI'], ['file-pen-line', 'Clinical documentation', 'Drafts for clinicians', 1, 'AI'], ['heart-pulse', 'Care coordination', 'Timed out at 9:12', 1, 'Twin'], ['trending-up', 'Insights', 'Switched off by the practice', 0, 'Twin']];
       return `
       <div class="lx hc hc-f">
         <div class="ed-card hc-ag">
-          <div class="ed-h">${I('bot', 16)}<span><b>Agents</b><small>Northside Health · today</small></span></div>
-          ${ag.map(([ic, t, d, on, by]) => `<div class="hc-row"><span class="hc-ico">${I(ic, 14)}</span><span class="hc-row__t"><b>${t}</b><small>${d}</small></span><span class="ui-chip ui-chip--${by === 'AI' ? 'green' : 'blue'}">${by === 'AI' ? 'AI running' : 'Rule twin running'}</span><i class="hc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
+          <div class="ed-h">${I('bot', 16)}<span><b>Agents</b></span></div>
+          ${ag.map(([ic, t, d, on, by]) => `<div class="hc-row"><span class="hc-ico">${I(ic, 14)}</span><span class="hc-row__t"><b>${t}</b></span><span class="ui-chip ui-chip--${by === 'AI' ? 'green' : 'blue'}">${by === 'AI' ? 'AI running' : 'Rule twin running'}</span><i class="hc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
         </div>
         <div class="ed-card hc-pair">
-          <div class="ed-h">${I('inbox', 16)}<span><b>One enquiry, two ways</b><small>Access agent</small></span></div>
+          <div class="ed-h">${I('inbox', 16)}<span><b>One enquiry, two ways</b></span></div>
           <p class="hc-q">"Can I see a GP tomorrow morning?"</p>
-          <div class="hc-way hc-way--ai"><small>${I('sparkles', 12)}AI on</small><span>Writes a reply with three open times that suit the morning.</span></div>
-          <div class="hc-way"><small>${I('list-checks', 12)}AI off or failing</small><span>Sends the approved template with the next three open times.</span></div>
-          <div class="hc-check">${I('check', 14)}<span>Same result: three times offered</span></div>
+          <div class="hc-way hc-way--ai"><small>${I('sparkles', 12)}AI on</small><span>Replies with three open times.</span></div>
+          <div class="hc-way"><small>${I('list-checks', 12)}AI off or failing</small><span>Sends the approved template.</span></div>
         </div>
       </div>`;
     },
@@ -564,23 +555,23 @@ window.FS = (() => {
     /* ---------- EduPulse v2 (12/09 refine): still feature graphics, eu- prefix, each centred in the stage (eu-f flex).
        Replaces the v1 ep- stills (kept above for rollback; epPipeline stays for the card). Students, agencies and dates are examples.
        No integration, SIS, LMS, payment or agent-portal names; WhatsApp appears only as a channel with its 24-hour window. ---------- */
-    // One student record: stage track, score, consent per channel and the activity timeline
+    // One student record: stage track, score, consent per channel and the timeline (12/10: text trimmed, user: too much small text)
     euRecord: () => {
       const I = window.FI.icon;
       const stages = ['New', 'Contacted', 'Engaged', 'Qualified', 'Handed off'];
       const now = 3;
-      const consent = [['mail', 'Email', 'Agreed', 'ok'], ['message-circle', 'WhatsApp', 'Agreed', 'ok'], ['smartphone', 'Text', 'Not asked', 'no']];
-      const tl = [['Lead form', 'Nursing open day · 4 Mar'], ['AI reply', 'Course, intake and English test'], ['Call booked', 'With Priya · 6 Mar'], ['Note', 'English test booked for April']];
+      const consent = [['mail', 'Email', 'Agreed', 'ok'], ['message-circle', 'WhatsApp', 'Agreed', 'ok']];
+      const tl = [['Lead form', '4 Mar'], ['AI reply', '4 Mar'], ['Call booked', '6 Mar']];
       return `
       <div class="lx eu eu-f">
         <div class="ed-card eu-rec">
-          <div class="ed-h">${I('graduation-cap', 16)}<span><b>Mei Chen</b><small>Bachelor of Nursing · July intake</small></span><span class="ui-chip ui-chip--orange">Warm · 58</span></div>
+          <div class="ed-h">${I('graduation-cap', 16)}<span><b>Mei Chen</b></span><span class="ui-chip ui-chip--orange">Warm · 58</span></div>
           <ol class="eu-stg">${stages.map((s, i) => `<li class="${i < now ? 'is-done' : i === now ? 'is-now' : ''}"><i></i><span>${s}</span></li>`).join('')}</ol>
           <small class="eu-cap">Consent by channel</small>
           ${consent.map(([ic, c, st, k]) => `<div class="eu-row"><span class="eu-ico">${I(ic, 14)}</span><span class="eu-row__t"><b>${c}</b></span><span class="ui-chip ui-chip--${k === 'ok' ? 'green' : 'blue'}">${st}</span></div>`).join('')}
         </div>
         <div class="ed-card eu-tl">
-          <div class="ed-h">${I('history', 16)}<span><b>Timeline</b><small>Newest last</small></span></div>
+          <div class="ed-h">${I('history', 16)}<span><b>Timeline</b></span></div>
           <ol class="eu-tl__list">${tl.map(([t, d]) => `<li><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
         </div>
       </div>`;
@@ -588,38 +579,37 @@ window.FS = (() => {
     // Unified inbox: one thread per student across channels; a reply about fees is held for a counsellor
     euInbox: () => {
       const I = window.FI.icon;
-      const list = [['Mei Chen', 'WhatsApp', 1, 1], ['Omar Haddad', 'Email', 0, 0], ['Lina Park', 'Web chat', 0, 0], ['Ravi Kumar', 'Text', 0, 0]];
+      const list = [['Mei Chen', 'WhatsApp', 1, 1], ['Omar Haddad', 'Email', 0, 0], ['Lina Park', 'Web chat', 0, 0]];
       return `
       <div class="lx eu eu-f">
         <div class="ed-card eu-list">
-          <div class="ed-h">${I('inbox', 16)}<span><b>Inbox</b><small>One thread per student</small></span></div>
+          <div class="ed-h">${I('inbox', 16)}<span><b>Inbox</b></span></div>
           ${list.map(([n, ch, on, held]) => `<div class="eu-conv${on ? ' is-on' : ''}"><span class="eu-row__t"><b>${n}</b><small>${ch}</small></span>${held ? '<span class="ui-chip ui-chip--orange">Held</span>' : ''}</div>`).join('')}
         </div>
         <div class="ed-card eu-thread">
-          <div class="ed-h">${I('message-circle', 16)}<span><b>Mei Chen</b><small>WhatsApp · window open, 21 h left</small></span></div>
+          <div class="ed-h">${I('message-circle', 16)}<span><b>Mei Chen</b><small>WhatsApp</small></span></div>
           <p class="eu-say">What are the fees for Nursing, and is there a scholarship?</p>
           <div class="eu-held">
-            <small>${I('shield-alert', 12)}Sensitive topic: fees · held for a counsellor</small>
-            <p>Hi Mei, thanks for asking. Priya will confirm the exact fees and the scholarships you can apply for today.</p>
+            <small>${I('shield-alert', 12)}Fees · held for a counsellor</small>
+            <p>Hi Mei, Priya will confirm the fees and scholarships today.</p>
             <span class="eu-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span><span class="rc-btn">${I('pencil', 12)}Edit</span></span>
           </div>
-          <small class="eu-by">${I('sparkles', 12)}Drafted by Copilot for Priya</small>
         </div>
       </div>`;
     },
     // Send queue: every message is checked for consent, quiet hours and the WhatsApp window before it goes
     euQueue: () => {
       const I = window.FI.icon;
-      const q = [['Open day reminder', '148 students · email', 'green', 'Sending'], ['Follow-up to Omar', 'Text · 10:40 pm', 'orange', 'Held to 8:00 am'], ['Message to Lina', 'WhatsApp · last reply 2 days ago', 'orange', 'Template only'], ['Reminder to Ravi', 'Text · no consent for text', 'red', 'Refused']];
+      const q = [['Open day reminder', 'green', 'Sending'], ['Follow-up to Omar', 'orange', 'Held to 8:00 am'], ['Reminder to Ravi', 'red', 'Refused']];
       const why = [['Consent for email', 'ok'], ['Outside quiet hours', 'ok'], ['Unsubscribe link added', 'ok']];
       return `
       <div class="lx eu eu-f">
         <div class="ed-card eu-q">
-          <div class="ed-h">${I('send', 16)}<span><b>Send queue</b><small>Checked before anything goes</small></span></div>
-          ${q.map(([t, d, k, st]) => `<div class="eu-row"><span class="eu-row__t"><b>${t}</b><small>${d}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+          <div class="ed-h">${I('send', 16)}<span><b>Send queue</b></span></div>
+          ${q.map(([t, k, st]) => `<div class="eu-row"><span class="eu-row__t"><b>${t}</b></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
         </div>
         <div class="ed-card eu-why">
-          <div class="ed-h">${I('list-checks', 16)}<span><b>Open day reminder</b><small>Checks for each student</small></span></div>
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Open day reminder</b></span></div>
           ${why.map(([t]) => `<div class="eu-chk">${I('circle-check', 14)}<span>${t}</span></div>`).join('')}
           <div class="eu-chk is-out">${I('ban', 14)}<span>6 opted out, not sent</span></div>
         </div>
@@ -628,14 +618,14 @@ window.FS = (() => {
     // Audience studio: a plain-English brief, how it was read, who was left out, and a paused campaign with ad spend waiting
     euAudience: () => {
       const I = window.FI.icon;
-      const chips = ['Course: Nursing', 'Country: Malaysia', 'Enquired: 2026', 'Not applied yet'];
+      const chips = ['Nursing', 'Malaysia', 'Not applied yet'];
       const n = [['Found', '214'], ['Under 18, left out', '-9'], ['Opted out, left out', '-17']];
       return `
       <div class="lx eu eu-f">
         <div class="eu-col eu-col--wide">
           <div class="ed-card eu-brief">${I('search', 16)}<span><small>Describe the students you want</small><b>Nursing enquiries from Malaysia this year who have not applied</b></span></div>
           <div class="ed-card eu-read">
-            <div class="ed-h">${I('sparkles', 16)}<span><b>How it was read</b><small>Lead finder · from consented data only</small></span></div>
+            <div class="ed-h">${I('sparkles', 16)}<span><b>How it was read</b></span></div>
             <div class="eu-chips">${chips.map(t => `<span class="ui-chip ui-chip--violet">${t}</span>`).join('')}</div>
           </div>
         </div>
@@ -645,7 +635,7 @@ window.FS = (() => {
             <div class="eu-kv eu-kv--sum"><span>In the segment</span><b>188</b></div>
           </div>
           <div class="ed-card eu-camp">
-            <div class="ed-h">${I('megaphone', 16)}<span><b>Nursing July intake</b><small>Campaign · created paused</small></span></div>
+            <div class="ed-h">${I('megaphone', 16)}<span><b>Nursing July intake</b><small>Created paused</small></span></div>
             <div class="eu-appr"><small>Ad spend needs approval</small><span class="rc-btn rc-btn--dark">Approve</span></div>
           </div>
         </div>
@@ -655,16 +645,16 @@ window.FS = (() => {
     euAgents: () => {
       const I = window.FI.icon;
       const modes = ['Off', 'Approval-only', 'Automatic'];
-      const ag = [['message-circle', 'Qualifier', 'Replies to new enquiries', 2], ['calendar-check', 'Nurture', 'Follow-ups and call bookings', 1], ['search', 'Lead finder', 'Segments from a brief', 1], ['sparkles', 'Copilot', 'Summaries and draft replies', 1]];
-      const always = ['Fees', 'Visas', 'Offers', 'Bulk sends', 'Ad spend'];
+      const ag = [['message-circle', 'Qualifier', 2], ['calendar-check', 'Nurture', 1], ['sparkles', 'Copilot', 1]];
+      const always = ['Fees', 'Visas', 'Offers', 'Ad spend'];
       return `
       <div class="lx eu eu-f">
         <div class="ed-card eu-ag">
-          <div class="ed-h">${I('bot', 16)}<span><b>Admissions team</b><small>Approval-only when first switched on</small></span></div>
-          ${ag.map(([ic, t, d, m]) => `<div class="eu-row"><span class="eu-ico">${I(ic, 14)}</span><span class="eu-row__t"><b>${t}</b><small>${d}</small></span><span class="eu-seg">${modes.map((x, i) => `<i class="${i === m ? 'is-on is-' + i : ''}">${x}</i>`).join('')}</span></div>`).join('')}
+          <div class="ed-h">${I('bot', 16)}<span><b>Admissions team</b></span></div>
+          ${ag.map(([ic, t, m]) => `<div class="eu-row"><span class="eu-ico">${I(ic, 14)}</span><span class="eu-row__t"><b>${t}</b></span><span class="eu-seg">${modes.map((x, i) => `<i class="${i === m ? 'is-on is-' + i : ''}">${x}</i>`).join('')}</span></div>`).join('')}
         </div>
         <div class="ed-card eu-always">
-          <div class="ed-h">${I('shield-check', 16)}<span><b>Always a person</b><small>Whatever the mode</small></span></div>
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Always a person</b></span></div>
           ${always.map(t => `<div class="eu-chk">${I('users', 14)}<span>${t}</span></div>`).join('')}
           <small class="eu-by">${I('history', 12)}Every action logged</small>
         </div>
@@ -673,12 +663,12 @@ window.FS = (() => {
     // Applications to offers: a document checklist, an offer that waits for approval, and the education agent behind the student
     euOffer: () => {
       const I = window.FI.icon;
-      const docs = [['Application form', 'Version 2', 'ok'], ['Passport', 'Checked by Priya', 'ok'], ['Academic transcript', 'Checked by Priya', 'ok'], ['English test result', 'Expected in April', 'wait']];
+      const docs = [['Passport', 'ok'], ['Academic transcript', 'ok'], ['English test result', 'wait']];
       return `
       <div class="lx eu eu-f">
         <div class="ed-card eu-app">
-          <div class="ed-h">${I('file-check', 16)}<span><b>Application · Mei Chen</b><small>Bachelor of Nursing · July intake</small></span></div>
-          ${docs.map(([t, d, s]) => `<div class="eu-row">${s === 'ok' ? I('circle-check', 16) : `<span class="eu-wait">${I('clock', 16)}</span>`}<span class="eu-row__t"><b>${t}</b><small>${d}</small></span></div>`).join('')}
+          <div class="ed-h">${I('file-check', 16)}<span><b>Application · Mei Chen</b></span></div>
+          ${docs.map(([t, s]) => `<div class="eu-row">${s === 'ok' ? I('circle-check', 16) : `<span class="eu-wait">${I('clock', 16)}</span>`}<span class="eu-row__t"><b>${t}</b></span></div>`).join('')}
         </div>
         <div class="eu-col">
           <div class="ed-card eu-offer">
@@ -686,7 +676,7 @@ window.FS = (() => {
             <div class="eu-appr"><small>Waits for the manager</small><span class="rc-btn rc-btn--dark">Approve</span></div>
           </div>
           <div class="ed-card eu-agent">
-            <div class="ed-h">${I('briefcase', 16)}<span><b>Harbour Study Group</b><small>Education agent · referred Mei</small></span></div>
+            <div class="ed-h">${I('briefcase', 16)}<span><b>Harbour Study Group</b><small>Education agent</small></span></div>
             <div class="eu-kv"><span>Commission</span><b>After enrolment</b></div>
           </div>
         </div>
