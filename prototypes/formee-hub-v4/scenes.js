@@ -2159,7 +2159,7 @@ window.FS = (() => {
       return `
       <div class="lx crm">
         <div class="ed-card crm-core">${I('layers', 16)}<span><b>AI CRM core</b><small>Approvals · feature switches · AI cap · audit</small></span></div>
-        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+6 more</span></div>
+        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+7 more</span></div>
       </div>`;
     },
     /* ---------- HospitalityPulse (v4, 12/09): AI CRM edition template, hp- prefix. Guests and rates are examples. ---------- */
@@ -5685,6 +5685,83 @@ window.FS = (() => {
           <b>19,400 km</b><small>Service at 20,000</small>
         </div>
         <p class="vh-b vh-b--ai vh-svc__msg"><span class="vh-ai">${I('sparkles', 12)}Draft</span>Your service is nearly due. Book Tuesday?</p>
+      </div>`;
+    },
+    /* ---------- Tessera IT CRM (v4, 12/10): AI CRM edition, tx- prefix. One picture per feature, few words (user 12/10).
+       Clients, times and amounts are invented examples. No accounting, RMM or messaging service shown as connected. ---------- */
+    // Lead to invoice: one won deal branches into the agreement, the tickets and the monthly bill
+    txWon: () => {
+      const I = window.FI.icon;
+      const out = [['file-pen-line', 'Agreement'], ['ticket', 'Tickets'], ['repeat', 'Monthly bill']];
+      return `
+      <div class="lx tx tx-won">
+        <div class="tx-won__deal"><span class="tx-won__ic">${I('handshake', 26)}</span><b>Won</b></div>
+        <span class="tx-won__fork" aria-hidden="true"><i></i><i></i><i></i></span>
+        <ul class="tx-won__out">${out.map(([ic, t]) => `<li><span class="tx-dot">${I(ic, 22)}</span>${t}</li>`).join('')}</ul>
+      </div>`;
+    },
+    // Service desk: each ticket's SLA clock as a shrinking bar
+    txSla: () => {
+      const I = window.FI.icon;
+      const rows = [['printer', 80, '4h', 'ok'], ['wifi', 62, '2h', 'ok'], ['mail', 30, '45m', 'warn'], ['laptop', 10, '12m', 'late']];
+      return `
+      <div class="lx tx tx-sla">
+        <ul>${rows.map(([ic, w, t, tone]) => `<li class="is-${tone}"><span class="tx-dot">${I(ic, 20)}</span><span class="tx-sla__bar"><i style="--w:${w}%"></i></span><b>${t}</b></li>`).join('')}</ul>
+        <small class="tx-sla__key">${I('timer', 14)}Time left on the SLA</small>
+      </div>`;
+    },
+    // Dispatch: technicians' days on one board, a new ticket dropping into a free slot
+    txDispatch: () => {
+      const I = window.FI.icon;
+      const techs = [['JT', 'blue', [[0, 30], [38, 34], [78, 22]]], ['RM', 'teal', [[0, 22], [70, 30]]], ['SK', 'rose', [[10, 40], [56, 44]]]];
+      return `
+      <div class="lx tx tx-disp">
+        <span class="tx-disp__new">${I('ticket', 16)}New ticket</span>
+        <div class="tx-disp__board">
+          <div class="tx-disp__hrs"><small>9</small><small>12</small><small>3</small><small>6</small></div>
+          ${techs.map(([ini, av, jobs], r) => `<div class="tx-disp__row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="tx-disp__lane">${jobs.map(([x, w]) => `<i style="--x:${x}%;--w:${w}%"></i>`).join('')}${r === 1 ? '<em class="tx-disp__gap" style="--x:24%;--w:44%"></em>' : ''}</span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Recurring billing: one agreement, a year of monthly bills, logged time joining this month's invoice
+    txBill: () => {
+      const I = window.FI.icon;
+      const mo = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+      return `
+      <div class="lx tx tx-bill">
+        <div class="tx-bill__doc"><span class="tx-won__ic">${I('file-pen-line', 24)}</span><b>Agreement</b><small>Monthly</small></div>
+        <div class="tx-bill__year">
+          <span class="tx-bill__time">${I('clock', 14)}+6.5 h</span>
+          <ol>${mo.map((m, i) => `<li class="${i < 5 ? 'is-paid' : i === 5 ? 'is-now' : ''}">${i < 5 ? I('check', 16) : i === 5 ? I('receipt', 18) : ''}<small>${m}</small></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // Approval inbox: every agent's draft lands in one tray, and the approval switch is locked on
+    txApprove: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx tx tx-appr">
+        <ul class="tx-appr__in">${['mail', 'message-circle', 'phone', 'file-text'].map(ic => `<li>${I(ic, 20)}</li>`).join('')}</ul>
+        <span class="tx-appr__wire" aria-hidden="true"></span>
+        <div class="tx-appr__tray">
+          <div class="tx-appr__head">${I('inbox', 22)}<b>4 waiting</b></div>
+          <div class="tx-appr__lock"><span class="tx-tog is-on"></span>Approval required${I('lock', 16)}</div>
+          <span class="tx-appr__btn">${I('check', 16)}Approve</span>
+        </div>
+      </div>`;
+    },
+    // Feature switches: modules on or off for each client, and an off module is hidden, not deleted
+    txSwitch: () => {
+      const I = window.FI.icon;
+      const mods = ['ticket', 'receipt', 'megaphone', 'bot'];
+      const rows = [['A', 'blue', [1, 1, 1, 1]], ['B', 'teal', [1, 1, 0, 1]], ['C', 'rose', [1, 1, 1, 0]]];
+      return `
+      <div class="lx tx tx-sw">
+        <div class="tx-sw__grid">
+          <span></span>${mods.map(ic => `<span class="tx-sw__mod">${I(ic, 20)}</span>`).join('')}
+          ${rows.map(([l, av, on]) => `<span class="ui-avatar ui-avatar--${av}">${l}</span>${on.map(v => `<span class="tx-sw__cell">${v ? '<span class="tx-tog is-on"></span>' : `<span class="tx-tog"></span>${I('eye-off', 14)}`}</span>`).join('')}`).join('')}
+        </div>
+        <small class="tx-sw__key">${I('eye-off', 14)}Hidden, not deleted</small>
       </div>`;
     }
   };

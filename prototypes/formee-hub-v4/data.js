@@ -7553,7 +7553,7 @@ window.FD = (() => {
         "rowScene": "crmRow",
         "scene": "crmRow",
         "pricing": "contact",
-        "editions": 14,
+        "editions": 15,
         "heroPhoto": "assets/industries/sales-marketing-banner.jpg",
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
@@ -7635,7 +7635,7 @@ window.FD = (() => {
             ],
             [
               "How is AI CRM priced?",
-              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse uses them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM and Defence CRM have their own plans, shown on their pages."
+              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse uses them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM, Defence CRM and Tessera IT CRM have their own plans, shown on their pages."
             ],
             [
               "How can I try an edition?",
@@ -14898,6 +14898,341 @@ window.FD = (() => {
                 "name": "Growth",
                 "month": 99,
                 "year": 948
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slug": "tessera",
+      "name": "Tessera IT CRM",
+      "short": "IT services",
+      "parent": "ai-crm",
+      "ind": "IT services",
+      "icon": "server",
+      "summary": "Sell, deliver and bill IT services from one system, built for MSPs.",
+      "from": "From $19 per user a month, billed yearly",
+      "rowScene": "txWon",
+      "scene": "txWon",
+      "desc": "Tessera keeps deals, tickets, SLAs, time, contracts and invoices on one client record. AI agents draft outreach, replies, proposals and reports, and a person approves anything that leaves the company.",
+      "highlights": [
+        [
+          "Lead to invoice",
+          "A won deal becomes the agreement, the tickets and the recurring bill.",
+          "workflow"
+        ],
+        [
+          "Approval first",
+          "Every email, message and document an agent drafts waits for a person.",
+          "shield-check"
+        ],
+        [
+          "Switch features per client",
+          "Turn modules on or off for each tenant without losing data.",
+          "toggle-right"
+        ]
+      ],
+      "page": {
+        "order": [
+          "statement",
+          "journey",
+          "features",
+          "ai",
+          "pricing",
+          "faq"
+        ],
+        "statement": {
+          "title": "Built for managed service providers.",
+          "text": "For IT teams of 10 to 100 technicians, starting in Malaysia, Singapore and Australia.",
+          "items": [
+            [
+              "server",
+              "MSPs"
+            ],
+            [
+              "laptop",
+              "IT service companies"
+            ],
+            [
+              "network",
+              "Systems integrators"
+            ],
+            [
+              "handshake",
+              "Reseller partners"
+            ]
+          ]
+        },
+        "journey": {
+          "type": "phases",
+          "title": "From first call to monthly bill, on one record.",
+          "text": "Agents draft the work at each step. Your team approves before anything leaves the company.",
+          "steps": [
+            {
+              "t": "Sell",
+              "icon": "briefcase",
+              "d": "Leads, outreach and the quote.",
+              "items": [
+                "Outreach email",
+                "Follow-up",
+                "Quote"
+              ],
+              "gate": "Won"
+            },
+            {
+              "t": "Agree",
+              "icon": "file-pen-line",
+              "d": "The contract and the service levels.",
+              "items": [
+                "Proposal",
+                "Service agreement"
+              ],
+              "gate": "Signed"
+            },
+            {
+              "t": "Deliver",
+              "icon": "ticket",
+              "d": "Tickets, projects and time.",
+              "items": [
+                "Ticket reply",
+                "Visit times",
+                "Time entries"
+              ],
+              "gate": "Resolved"
+            },
+            {
+              "t": "Bill",
+              "icon": "receipt",
+              "d": "The recurring invoice and the report.",
+              "items": [
+                "Monthly invoice",
+                "Client report"
+              ],
+              "gate": "Sent"
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "A won deal starts the work",
+            "text": "When a deal is won, it becomes the service agreement, the tickets and the recurring bill on the same client record. Nothing is typed in twice.",
+            "points": [
+              "Deal, agreement and bill on one record",
+              "Quotes and contracts from the pipeline",
+              "No copying between teams"
+            ],
+            "visual": "scene:txWon",
+            "still": true
+          },
+          {
+            "title": "A service desk that watches the clock",
+            "text": "Every ticket carries its SLA. The desk sees how much time is left on each one, and the ones close to breaching come first.",
+            "points": [
+              "SLA timers on every ticket",
+              "Close-to-breach tickets first",
+              "Replies drafted for the desk"
+            ],
+            "visual": "scene:txSla",
+            "still": true
+          },
+          {
+            "title": "Dispatch on one board",
+            "text": "Technicians' days sit side by side, so a new ticket goes to the person with a free slot. Time logged on the job goes straight to billing.",
+            "points": [
+              "Every technician's day at a glance",
+              "New work into free slots",
+              "Time logged on the job"
+            ],
+            "visual": "scene:txDispatch",
+            "still": true
+          },
+          {
+            "title": "Recurring billing from the agreement",
+            "text": "Each agreement bills every month on its own. Extra time logged by the team is added to that month's invoice for a person to check.",
+            "points": [
+              "Monthly invoices from each agreement",
+              "Extra time added to the invoice",
+              "Checked before it is sent"
+            ],
+            "visual": "scene:txBill",
+            "still": true
+          },
+          {
+            "title": "One approval inbox",
+            "text": "Every email, message, call list and document an agent drafts lands in one inbox. The approval rule is locked on and cannot be switched off.",
+            "points": [
+              "All agent drafts in one place",
+              "Approval locked on",
+              "Calls and documents always need a person"
+            ],
+            "visual": "scene:txApprove",
+            "still": true
+          },
+          {
+            "title": "Features switched per client",
+            "text": "Turn modules on or off for each client company. A module switched off is hidden, not deleted, and every change is logged with a reason.",
+            "points": [
+              "Modules on or off per client",
+              "Data kept when hidden",
+              "Every change logged"
+            ],
+            "visual": "scene:txSwitch",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "feed",
+          "title": "A day with the agents.",
+          "text": "Each agent is off until you switch it on. Everything they draft waits in the approval inbox.",
+          "items": [
+            [
+              "8:30 am",
+              "Lead generation",
+              "12 companies that match your best clients, ready to review.",
+              "Waiting for you",
+              "search"
+            ],
+            [
+              "9:10 am",
+              "Email",
+              "A follow-up drafted for each open quote.",
+              "Waiting for you",
+              "mail"
+            ],
+            [
+              "10:40 am",
+              "Scheduling",
+              "Site visits proposed around each technician's day.",
+              "Waiting for you",
+              "calendar-clock"
+            ],
+            [
+              "1:15 pm",
+              "Negotiation",
+              "A counter-offer drafted inside the discount you set.",
+              "Always a person",
+              "coins"
+            ],
+            [
+              "3:30 pm",
+              "Documents",
+              "A service agreement drafted from the won quote.",
+              "Always a person",
+              "file-pen-line"
+            ],
+            [
+              "5:00 pm",
+              "Reporting",
+              "Monthly client reports drafted from tickets and time.",
+              "Waiting for you",
+              "chart-column"
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Is Tessera part of Pulse?",
+            "No. Tessera IT CRM is an AI CRM edition for IT service companies. It is a different product from Pulse, Formee's social content tool. Tessera is a working name."
+          ],
+          [
+            "Does it connect to accounting and remote monitoring tools?",
+            "Tessera is designed to support accounting and remote monitoring connections. They are set up for each company with the Formee team."
+          ],
+          [
+            "Can the approval step be switched off?",
+            "No. The approval rule is locked on. An admin can allow narrow auto-send rules with a daily limit for up to 90 days, but calls, counter-offers and documents always wait for a person."
+          ],
+          [
+            "Can a reseller run it for its clients?",
+            "Yes. Partners get a console for their client companies, a support mode that shows a banner and is logged, and their own branding."
+          ],
+          [
+            "Can I switch the AI off?",
+            "Yes. All eight agents start switched off, and each has its own switch. Each agent also has a monthly AI credit cap and stops when it is reached, instead of adding extra charges. Starter has no AI assistant."
+          ],
+          [
+            "How can I try it?",
+            "Request a demo and the Formee team will walk you through it, or add a plan to your cart."
+          ]
+        ],
+        "plans": {
+          "toggle": true,
+          "saveLabel": "Save about 17%",
+          "source": "12/10: two price sets in the Tessera folder. Concept Design 6.1 and Stakeholder Deck slide 11: per user a month billed yearly $15 / 39 / 69 / from 109 (monthly $19 / 49 / 85), credits per tenant. Price Benchmark Summary and Price Benchmark.xlsx (Archive.zip, written later, pricing-only document): per user a month billed yearly $19 / 49 / 89 / from 139, monthly $23 / 59 / 107 / from 167, minimum 3 / 3 / 5 / 25 users, credits per user 300 / 600 / 1,000. Price Benchmark used (summary 2-38). Both say 'proposed, validate with 10-15 design partners'. No trial in the documents. Needs CEO confirmation.",
+          "sub": "Priced per user. Proposed prices from the product documents.",
+          "foot": "Prices in US dollars per user per month, before tax. Annual billing saves about 17%. Proposed prices from the product documents, to be confirmed.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "CRM and service desk, no AI assistant. Minimum 3 users.",
+              "m": 23,
+              "a": 19,
+              "unit": "/user",
+              "buy": "starter"
+            },
+            {
+              "name": "Growth",
+              "lead": "4 AI agents and 300 credits per user. Minimum 3 users.",
+              "m": 59,
+              "a": 49,
+              "unit": "/user",
+              "buy": "growth",
+              "rec": true
+            },
+            {
+              "name": "Scale",
+              "lead": "All 8 AI agents and 600 credits per user. Minimum 5 users.",
+              "m": 107,
+              "a": 89,
+              "unit": "/user",
+              "buy": "scale"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "8 AI agents and 1,000 credits per user. From 25 users.",
+              "price": "From $139",
+              "unit": "/user",
+              "note": "Billed yearly.",
+              "cta": "contact"
+            }
+          ],
+          "buy": {
+            "trialDays": 0,
+            "source": "Price Benchmark Summary (Tessera, 9 Dec 2026): per user, monthly or yearly (annual = 12 x the annual monthly price), minimum users per plan",
+            "items": [
+              {
+                "key": "starter",
+                "name": "Starter",
+                "month": 23,
+                "year": 228,
+                "qty": {
+                  "one": "user",
+                  "many": "users",
+                  "min": 3
+                }
+              },
+              {
+                "key": "growth",
+                "name": "Growth",
+                "month": 59,
+                "year": 588,
+                "qty": {
+                  "one": "user",
+                  "many": "users",
+                  "min": 3
+                }
+              },
+              {
+                "key": "scale",
+                "name": "Scale",
+                "month": 107,
+                "year": 1068,
+                "qty": {
+                  "one": "user",
+                  "many": "users",
+                  "min": 5
+                }
               }
             ]
           }
