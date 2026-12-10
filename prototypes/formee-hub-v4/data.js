@@ -3510,14 +3510,28 @@ window.FD = (() => {
           ]
         ],
         "page": {
-          "order": [
-            "statement",
-            "features",
-            "journey",
-            "principles",
-            "pricing",
-            "faq"
-          ],
+          "order": ["statement", "places", "features", "journey", "principles", "pricing", "faq"],
+          "places": {
+            "title": "Built for live road work.",
+            "text": "The work zone, the crew and the traffic around them.",
+            "items": [
+              {
+                "chip": "Work zone",
+                "brief": "A road-work zone on a suburban road with traffic cones and barriers lining a closed lane, morning light, no robot shown",
+                "src": ""
+              },
+              {
+                "chip": "The crew",
+                "brief": "A road crew in hi-vis vests working on fresh asphalt, a roller behind them, nobody looking at the camera",
+                "src": ""
+              },
+              {
+                "chip": "Traffic control",
+                "brief": "A lane closure at dusk with flashing arrow board and cones, cars passing slowly in the open lane, no readable signs",
+                "src": ""
+              }
+            ]
+          },
           "salesNote": "Iceman is planned for each site with its robots, approvals and traffic plan, so the Formee team plans and prices it with you.",
           "statement": {
             "title": "Five roles, one robot.",
@@ -3760,6 +3774,7 @@ window.FD = (() => {
           ]
         },
         "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section (user 12/10, second round)", "page.order": ["statement", "features", "journey", "principles", "pricing", "faq"]},
           {
             "date": "2026-12-10",
             "reason": "Roles section removed at the user's request (it repeated who the page is for, right under the rules).",
@@ -9162,14 +9177,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+        "order": ["journey", "places", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Built for the store and the online shop.",
+          "text": "The till, the shelves and the orders, in one record.",
+          "items": [
+            {
+              "chip": "In store",
+              "brief": "A small independent homewares store, a staff member helping a customer at the counter, warm natural light",
+              "src": ""
+            },
+            {
+              "chip": "On the shelves",
+              "brief": "A staff member restocking a neat shelf of products, close and candid, no readable labels",
+              "src": ""
+            },
+            {
+              "chip": "Online orders",
+              "brief": "A packing table in the back room, a staff member packing an online order into a plain box with tissue paper",
+              "src": ""
+            }
+          ]
+        },
         "journey": {
           "type": "record",
           "title": "One shopper record, from the till to the inbox.",
@@ -9439,6 +9468,7 @@ window.FD = (() => {
           }
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section (user 12/10, second round)", "page.order": ["journey", "features", "ai", "principles", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "User: too much small text. AI minis cut to one line each and their captions shortened.", "ai (before)": {"text": "Each agent works in its own area. Anything involving stock, money or a message to many shoppers waits for a person.", "captions": ["Ask a question in plain words and get a list you can act on.", "The Analytics agent explains a change, shows the data it used and can be undone.", "The Sales agent ranks who to contact today and drafts the message for an associate.", "The Operations agent flags low stock and suggests a transfer for a manager to approve."]}},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From $49 a month", "page.plans": {"toggle": true, "source": "No folder price: 1.0 and 2.0 documents name Starter / Growth / Scale / Enterprise with no amounts, the 2.0 Deck asks per location, per seat or both, and RM amounts in the pilot data are demo data, not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).", "sub": "Temporary launch prices while plans are confirmed.", "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.", "items": [{"name": "Starter", "lead": "To get started.", "m": 49, "a": 39, "cta": "demo"}, {"name": "Growth", "lead": "For growing retailers.", "m": 99, "a": 79, "cta": "demo"}, {"name": "Scale", "lead": "For larger retailers.", "m": 199, "a": 159, "cta": "demo"}, {"name": "Enterprise", "lead": "For retail groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {
@@ -10655,15 +10685,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+        "order": ["statement", "places", "journey", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Built for the room, the playground and drop-off.",
+          "text": "Where children learn and play, and where families arrive.",
+          "items": [
+            {
+              "chip": "In the room",
+              "brief": "A bright early learning room with low shelves and craft tables, an educator sitting with children, children seen from behind",
+              "src": ""
+            },
+            {
+              "chip": "Outdoor play",
+              "brief": "A childcare centre playground with a sandpit and garden beds, children playing in hats, faces not shown",
+              "src": ""
+            },
+            {
+              "chip": "Drop-off",
+              "brief": "A parent at the centre entrance handing a small backpack to an educator in the morning, child seen from behind",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
           "title": "Set up for your kind of service.",
           "text": "Questions, rooms and fees follow the service you run.",
@@ -10997,6 +11040,7 @@ window.FD = (() => {
           },
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section (user 12/10, second round)", "page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Set up for your kind of service.", "text": "Questions, rooms and fees follow the service you run.", "items": [["baby", "Long day care", "Rooms by age, ratios through the day, and fees after the subsidy."], ["school", "Kindergarten and preschool", "Terms, sessions and state kindergarten funding rules, set up with you."], ["calendar-check", "Outside school hours care", "Before and after school sessions, and holiday program bookings."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$2.00 per child a month", "page.plans": {"source": "Childcare_Software_Price_Benchmark_2026 s.8 (12/06, indicative): Core A$2.00 to 2.50 per child a month (centre minimum about A$79, cap about A$299), Growth + AI + A$1.00 to 1.50 per child (about A$3.00 to 4.00 in total), Group / Enterprise published per-child rate with volume discount, annual 10 to 15% off. Malaysia RM5 to 7 per child (minimum about RM199) not shown (other market, rule 5). Older 11/27 KinderPulse documents: A$149 / 299 / 499 per centre a month (illustrative), not used. 12/09: folder price used. 12/09 refine: folder price kept (rule 5, product not in Figma, folder has a price); 12/07 CEO email CRM $49 / $99 / $199 not used. Group stays contact (quoted per group).", "sub": "Priced per child, with a minimum and a cap for each centre.", "foot": "Prices in Australian dollars per child per month, before tax. Annual billing is 10 to 15% off. Indicative launch prices from the product documents, reviewed after the first quarter.", "items": [{"name": "Core", "lead": "For one centre.", "price": "A$2.00 to 2.50", "unit": "/child a month", "note": "Centre minimum about A$79, capped at about A$299.", "cta": "demo"}, {"name": "Growth + AI", "lead": "Adds the AI agents.", "price": "+A$1.00 to 1.50", "unit": "/child a month", "note": "About A$3.00 to 4.00 per child in total.", "cta": "demo"}, {"name": "Group", "lead": "For groups of centres.", "price": "Custom", "cta": "contact", "checks": ["Published per-child rate", "Volume discount"]}]}},
         {
@@ -11280,15 +11324,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+        "order": ["statement", "places", "journey", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Built for open homes, offices and rentals.",
+          "text": "Sales, property management and the office, in one place.",
+          "items": [
+            {
+              "chip": "Open home",
+              "brief": "A Saturday open home in a bright living room, an agent talking with a couple, a few visitors looking around",
+              "src": ""
+            },
+            {
+              "chip": "For sale",
+              "brief": "The front of a modern suburban family home in afternoon light, neat garden, no sign text visible",
+              "src": ""
+            },
+            {
+              "chip": "Rentals",
+              "brief": "A property manager doing a routine inspection in a tidy apartment kitchen, holding a tablet, taking a photo",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
           "title": "Set up for your kind of agency.",
           "text": "Start from a ready-made setup, then switch modules on or off for each office.",
@@ -11637,6 +11694,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section (user 12/10, second round)", "page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"]},
           {"date": "2026-12-10", "reason": "Feature graphics too text-heavy (user 12/10): replaced the et- stills with lighter et3- stills, one idea each", "features.visual": ["scene:etEnquiry", "scene:etRouting", "scene:etAgents", "scene:etOffers", "scene:etRentals", "scene:etTrust"]},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Set up for your kind of agency.", "text": "Start from a ready-made setup, then switch modules on or off for each office.", "items": [["house", "Sales agencies", "Leads, listings, inspections, offers and vendor reports in one pipeline."], ["building-2", "Property managers", "Rent roll, arrears, maintenance and inspections, with settings for your state."], ["briefcase", "Commercial and project teams", "Leases and key dates, or lots, holds and buyer updates for off-the-plan projects."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$99 per user a month", "page.plans": {"source": "EstatePulse 1.0 docs (Archive/docs: Concept Document s.12, Stakeholder Deck 'Pricing to test', illustrative): Starter A$99, Growth A$249, Pro A$399 per user a month plus usage credits; ad spend paid direct, never marked up. v2 docs have no price. 12/09: folder price used.", "sub": "Priced per user, plus usage credits.", "foot": "Prices in Australian dollars per user per month, before tax, plus usage credits. Ad spend is paid directly and never marked up. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "For a single office.", "price": "A$99", "unit": "/user a month", "cta": "demo"}, {"name": "Growth", "lead": "For growing agencies.", "price": "A$249", "unit": "/user a month", "cta": "demo"}, {"name": "Pro", "lead": "For multi-office and franchise groups.", "price": "A$399", "unit": "/user a month", "cta": "demo"}]}},
@@ -11790,15 +11848,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+        "order": ["statement", "places", "journey", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Built for the site, not just the office.",
+          "text": "From the first slab to handover, on site and in the office.",
+          "items": [
+            {
+              "chip": "On site",
+              "brief": "A residential building site with timber wall frames going up on a concrete slab, two carpenters at work, clear morning sky",
+              "src": ""
+            },
+            {
+              "chip": "Site walk",
+              "brief": "A site supervisor in a hi-vis vest and hard hat walking past a framed house, checking a phone",
+              "src": ""
+            },
+            {
+              "chip": "Handover",
+              "brief": "A finished new single-storey home at handover, a builder walking through the front door with the owners",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
           "title": "Set up for the way you build.",
           "text": "Start with the agents and modules your work needs, then switch more on as you grow.",
@@ -12012,26 +12083,8 @@ window.FD = (() => {
                 2
               ],
               [
-                "Supplier emails",
-                "Off for this company",
-                "off",
-                0
-              ],
-              [
-                "Sign-in",
-                "Locked on",
-                "lock",
-                3
-              ],
-              [
-                "At least one admin",
-                "Locked on",
-                "lock",
-                3
-              ],
-              [
-                "Audit log",
-                "Locked on",
+                "Sign-in, admin and audit log",
+                "Locked on for every company",
                 "lock",
                 3
               ]
@@ -12129,6 +12182,8 @@ window.FD = (() => {
           },
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Rules panel had too many numbers (user 12/10): 6 rows to 3, one per rule like CarePulse; Supplier emails row dropped, the three locked rows merged", "page.principles.panel.rows": [["Quote follow-ups", "Agent drafts, a person approves", "sign", 1], ["Client SMS updates", "Consent and calling hours checked first", "on", 2], ["Supplier emails", "Off for this company", "off", 0], ["Sign-in", "Locked on", "lock", 3], ["At least one admin", "Locked on", "lock", 3], ["Audit log", "Locked on", "lock", 3]]},
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section (user 12/10, second round)", "page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "12/10: rules shown as a company settings panel (type locks).", "principles": {"type": "rules", "title": "Rules BuildPulse always keeps.", "items": [["send", "Agents draft, people send.", "Anything that leaves the company waits in Approvals and goes out exactly as a person approved it."], ["shield-check", "Checked before it is sent.", "Consent, Do Not Call and calling hours are checked, and messages outside hours wait until they are allowed."], ["lock", "Some things never switch off.", "Sign-in, at least one admin and the audit log stay on, whatever else you switch off."]]}},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Set up for the way you build.", "text": "Start with the agents and modules your work needs, then switch more on as you grow.", "items": [["house", "Residential builders", "From first enquiry to handover, with clients kept up to date each week."], ["wrench", "Trades and subcontractors", "Answer new jobs quickly, compare supplier quotes and keep site logs."], ["building-2", "Commercial contractors", "Purchase orders, RFIs, quality and safety records across several projects."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$299 per company a month, billed yearly", "page.plans": {"source": "BuildPulse Pricing Benchmark 12/06 (latest build/docs/buildpulse-pricing-benchmark s.6, recommended): per company, billed yearly A$299 / A$749 / A$1,690 a month (monthly +15%: A$344 / A$861 / A$1,944), 5 / 15 / 40 users included (extra A$35 / 39 / 45), AI use A$50 / 150 / 400 a month, Enterprise from A$45,000 a year. Malaysia RM690 / 1,690 / 3,890 not shown. 11/28 per-user A$79 / 149 / 249 is the older build. 12/09: folder price used.", "sub": "Priced per company, with users and AI use included.", "foot": "Prices in Australian dollars per company, before GST. Monthly billing costs about 15% more. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "For small builders and trades.", "price": "A$299", "unit": "/month, billed yearly", "note": "5 users and A$50 of AI use a month included. Extra users A$35.", "cta": "demo"}, {"name": "Builder", "lead": "For growing builders.", "price": "A$749", "unit": "/month, billed yearly", "note": "15 users and A$150 of AI use a month included. Extra users A$39.", "cta": "demo"}, {"name": "Complete", "lead": "For commercial contractors.", "price": "A$1,690", "unit": "/month, billed yearly", "note": "40 users and A$400 of AI use a month included. Extra users A$45.", "cta": "demo"}, {"name": "Enterprise", "lead": "For large groups.", "price": "A$45,000", "unit": "/year, starting price", "cta": "contact", "checks": ["Billed yearly", "Planned with the Formee team"]}]}},
@@ -12359,15 +12414,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+        "order": ["statement", "places", "journey", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Built for the dock, the yard and the road.",
+          "text": "Every shipment, from the warehouse to the customer.",
+          "items": [
+            {
+              "chip": "Warehouse",
+              "brief": "A wide warehouse aisle with pallet racking, a forklift moving a pallet, cool daylight from high windows",
+              "src": ""
+            },
+            {
+              "chip": "At the port",
+              "brief": "Stacked shipping containers at a port at dusk, a gantry crane in the background, no company names visible",
+              "src": ""
+            },
+            {
+              "chip": "On the road",
+              "brief": "A truck being loaded at a loading dock, a worker guiding pallets in with a pallet jack",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
           "title": "Built for forwarders, carriers and 3PLs.",
           "text": "Start with the modules your work needs, then switch more on as you grow.",
@@ -12704,6 +12772,7 @@ window.FD = (() => {
         },
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section (user 12/10, second round)", "page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Built for forwarders, carriers and 3PLs.", "text": "Start with the modules your work needs, then switch more on as you grow.", "items": [["ship", "Freight forwarders", "Quotes, bookings, documents and customs preparation for each shipment."], ["truck", "Carriers", "Dispatch, routes, drivers and proof of delivery, even with no signal."], ["warehouse", "3PLs", "Warehouse work and billing, with each client run as its own account."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {
           "date": "2026-12-09",
