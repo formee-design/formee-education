@@ -7554,6 +7554,7 @@ window.FD = (() => {
         "scene": "crmRow",
         "pricing": "contact",
         "editions": 12,
+        "heroPhoto": "assets/industries/sales-marketing-banner.jpg",
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
         "highlights": [
@@ -8300,17 +8301,6 @@ window.FD = (() => {
         },
         "features": [
           {
-            "title": "A brief for every morning",
-            "text": "Tonight's occupancy, today's arrivals, approvals waiting and what the agents did overnight, on one screen.",
-            "points": [
-              "Arrivals with returning and VIP guests marked",
-              "Bookings on the books for the next two weeks",
-              "Housekeeping and tour departures at a glance"
-            ],
-            "visual": "scene:hyBrief",
-            "still": true
-          },
-          {
             "title": "AI guest agents",
             "text": "Booking, table, concierge and support agents on web chat, WhatsApp and phone, working within your rules.",
             "points": [
@@ -8352,17 +8342,6 @@ window.FD = (() => {
               "Allergy claims only from approved menu details"
             ],
             "visual": "scene:hyFloor",
-            "still": true
-          },
-          {
-            "title": "People approve what matters",
-            "text": "Agents draft. People decide. Money, signatures, rate changes and campaigns always wait for a person.",
-            "points": [
-              "Approve, edit or reject each draft",
-              "Who drafted it and why, on every item",
-              "Nothing outside your policy goes out on its own"
-            ],
-            "visual": "scene:hyQueue",
             "still": true
           }
         ],
@@ -8580,6 +8559,11 @@ window.FD = (() => {
           }
       },
       "archived": [
+        {
+          "date": "2026-12-10",
+          "reason": "Features 6 to 4 at the user's request: the morning brief and the approval queue were cut (approvals are covered by the AI CRM core page).",
+          "features (removed)": [{"title": "A brief for every morning", "text": "Tonight's occupancy, today's arrivals, approvals waiting and what the agents did overnight, on one screen.", "points": ["Arrivals with returning and VIP guests marked", "Bookings on the books for the next two weeks", "Housekeeping and tour departures at a glance"], "visual": "scene:hyBrief", "still": true}, {"title": "People approve what matters", "text": "Agents draft. People decide. Money, signatures, rate changes and campaigns always wait for a person.", "points": ["Approve, edit or reject each draft", "Who drafted it and why, on every item", "Nothing outside your policy goes out on its own"], "visual": "scene:hyQueue", "still": true}]
+        },
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles looked the same as each other. Rules became one guest chat with the rules pinned (type chat), roles became team first screens (type teams). Restore by copying back.", "principles": {"type": "rules", "title": "Rules the agents always keep.", "items": [["receipt", "Prices only from your rates.", "Agents quote your live rates and policy, and never reveal your floor price."], ["mail", "Consent on every send.", "Marketing goes only to guests who agreed, with quiet hours at night and a cap on how often."], ["credit-card", "Card numbers are masked.", "Deposits go through a payment link, and card details are never shown to the AI."]]}, "extra": {"type": "roles", "title": "Built for every part of hospitality.", "text": "From the front office to the events team.", "items": [["building-2", "General managers and owners", "One view of guests, bookings and revenue across properties."], ["headset", "Front office and reservations", "Fewer repeat questions, with AI handling routine requests."], ["calendar", "Sales and events teams", "Enquiries, proposals and event orders in one pipeline."]]}},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From $49 a month", "page.plans": {"toggle": true, "source": "No folder price: the 12/06 Pricing and Subscription Benchmark is a template with every amount \"[TBC - proposed for approval]\" and no competitor research; it sets the unit as per property per month. v1.2 code has plan names only (starter / growth / scale / enterprise). Sample room rates in MYR (demo data) are not prices. 12/09, rule 5: 12/07 CEO email CRM launch prices used as temporary values: Starter US$49, Growth US$99, Scale US$199 a month, Enterprise Talk to Our Team, annual 20% off (US$39 / 79 / 159 a month).", "sub": "Temporary launch prices while plans are confirmed.", "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.", "items": [{"name": "Starter", "lead": "To get started.", "m": 49, "a": 39, "cta": "demo"}, {"name": "Growth", "lead": "For growing teams.", "m": 99, "a": 79, "cta": "demo"}, {"name": "Scale", "lead": "For larger operations.", "m": 199, "a": 159, "cta": "demo"}, {"name": "Enterprise", "lead": "For hospitality groups.", "price": "Custom", "cta": "contact", "checks": ["Planned with the Formee team"]}]}},
         {

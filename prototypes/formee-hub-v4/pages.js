@@ -955,6 +955,13 @@
     </section>` : '',
     };
     const ORDER = pg.order || ['journey', 'features', 'ai', 'extra', 'pricing', 'faq'];
+    // Photo hero (AI CRM, 12/10): a page that lists editions opens like an industry page, with a wide photo instead of the product film.
+    // heroPhoto is a temporary Sales and Marketing banner until a CRM photo is chosen.
+    if (p.heroPhoto) return `
+    ${S.pageHero({ title: p.name, sub: p.desc, crumbs: [['Industries', U.industries], [b.name, U.industry(b.id)], [p.short]],
+      actions: `<a class="btn btn--md" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="#pricing"><span>See pricing</span></a>`,
+      extra: `<div class="ind-hero-photo fade-in"><img src="${p.heroPhoto}" alt="" width="2560" height="800"></div>` })}
+    ${ORDER.map(k => SEC[k] || '').join('')}`;
     return `
     <section class="hero page-hero tool-hero">
       <div class="container tool-hero__grid">
