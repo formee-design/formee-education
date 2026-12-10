@@ -4868,7 +4868,6 @@ window.FD = (() => {
             "features",
             "ai",
             "principles",
-            "extra",
             "pricing",
             "faq"
           ],
@@ -5000,28 +4999,6 @@ window.FD = (() => {
               ]
             ]
           },
-          "extra": {
-            "type": "roles",
-            "title": "Built for busy clinics.",
-            "text": "From a single GP practice to a group of sites.",
-            "items": [
-              [
-                "stethoscope",
-                "GP and family clinics",
-                "Fewer missed calls and a fuller, better-matched day."
-              ],
-              [
-                "trending-up",
-                "Practice managers",
-                "Clear numbers on calls answered, bookings made and gaps filled."
-              ],
-              [
-                "users",
-                "Reception teams",
-                "Time back for the patients standing at the desk."
-              ]
-            ]
-          },
           "faq": [
             [
               "Does ClinicOS give medical advice?",
@@ -5128,6 +5105,11 @@ window.FD = (() => {
           }
         },
         "archived": [
+          {
+            "date": "2026-12-10",
+            "reason": "Roles section removed at the user's request (it repeated who the page is for, right under the rules).",
+            "extra": {"type": "roles", "title": "Built for busy clinics.", "text": "From a single GP practice to a group of sites.", "items": [["stethoscope", "GP and family clinics", "Fewer missed calls and a fuller, better-matched day."], ["trending-up", "Practice managers", "Clear numbers on calls answered, bookings made and gaps filled."], ["users", "Reception teams", "Time back for the patients standing at the desk."]]}
+          },
           {
             "date": "2026-12-09",
             "reason": "12/09 rules: feature stills redrawn centred in the stage (ci-f flex; v1 scenes kept in scenes.js), max 3 to 4 rules with no orphan row (identity check is journey step 2, fees are in feature 1), photo placeholders replaced by roles, absolute 'never booked twice' softened, 'Spots' to 'Flags' for urgent symptoms",
