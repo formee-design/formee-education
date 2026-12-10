@@ -6349,7 +6349,7 @@ window.FD = (() => {
     "name": "Sales and Marketing",
     "headline": "AI tools for Sales and Marketing.",
     "tagline": "Lead data and on-brand social content.",
-    "desc": "BlueGen for lead data and outreach, Pulse for social content, Reception 24/7 for calls and messages, Picker for one-cart shopping and SoloPilot for one-person businesses.",
+    "desc": "BlueGen for lead data, Pulse for social content, PostHub for video posts, Reception 24/7 for calls, Picker for one-cart shopping, SoloPilot for solo businesses and CloseBird for sales.",
     "comingSoon": false,
     "products": [
       {
@@ -7547,13 +7547,545 @@ window.FD = (() => {
         ]
       },
       {
+        "slug": "closebird",
+        "name": "CloseBird",
+        "short": "CloseBird",
+        "rowScene": "cbThread",
+        "scene": "cbGate",
+        "pricing": "contact",
+        "summary": "An AI sales agent that finds leads, talks to them and books meetings.",
+        "desc": "CloseBird researches prospects, drafts outreach and handles replies across email, phone, messaging and social channels in one conversation per person. A rules engine checks every send and caps every discount, and a person approves before anything goes out.",
+        "highlights": [
+          [
+            "One conversation per person",
+            "Email, calls, messaging and social messages land in a single thread.",
+            "messages-square"
+          ],
+          [
+            "Discounts within your rules",
+            "The agent can discuss price but never goes past the cap you set.",
+            "handshake"
+          ],
+          [
+            "Checks before every send",
+            "Opt-outs, quiet hours and consent are checked before a message or call goes out.",
+            "shield-check"
+          ]
+        ],
+        "page": {
+          "order": [
+            "statement",
+            "features",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "salesNote": "CloseBird is set up for your company with your channels, rules and price limits, so the Formee team plans and prices it with you.",
+          "statement": {
+            "title": "An AI sales agent that works inside your rules.",
+            "text": "CloseBird does the work between a new prospect and a booked meeting. Code, not the AI model, decides what can be sent.",
+            "items": [
+              ["search", "Finds and researches prospects"],
+              ["pen-line", "Drafts personal outreach"],
+              ["messages-square", "Holds the conversation"],
+              ["handshake", "Discusses price"],
+              ["calendar-check", "Books meetings"],
+              ["database", "Updates your CRM"]
+            ]
+          },
+          "features": [
+            {
+              "title": "Prospects found and researched",
+              "text": "CloseBird finds prospects, researches each one and drafts a first message written for that person.",
+              "points": [
+                "Research kept with each prospect",
+                "Written for each person",
+                "Every draft waits for approval"
+              ],
+              "visual": "scene:cbResearch",
+              "still": true
+            },
+            {
+              "title": "One conversation per person",
+              "text": "Email, phone, messaging and social channels come together in one thread for each person.",
+              "points": [
+                "Replies sorted and answered in context",
+                "Calls summarised in the thread",
+                "The whole history in one place"
+              ],
+              "visual": "scene:cbThread",
+              "still": true
+            },
+            {
+              "title": "Checked before every send",
+              "text": "A rules engine sits between the AI and every message or call. It allows, holds or blocks each one.",
+              "points": [
+                "Opt-outs, consent and quiet hours",
+                "Do Not Call checks and daily limits",
+                "An opt-out on one channel stops them all"
+              ],
+              "visual": "scene:cbGate",
+              "still": true
+            },
+            {
+              "title": "Price within your rules",
+              "text": "The agent can discuss price inside the limits you set. Anything past them goes to a person.",
+              "points": [
+                "Maximum discount and floor price",
+                "Step size and number of counter-offers",
+                "Requests past your cap wait for a person"
+              ],
+              "visual": "scene:cbPrice",
+              "still": true
+            },
+            {
+              "title": "Meetings booked, CRM up to date",
+              "text": "When a prospect picks a time, the meeting goes in your calendar and the deal moves on in your CRM.",
+              "points": [
+                "Booked straight from a reply",
+                "Goes into your calendar",
+                "Contacts and deals kept up to date"
+              ],
+              "visual": "scene:cbMeet",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Rules CloseBird always keeps.",
+            "items": [
+              [
+                "shield-check",
+                "A person approves what goes out.",
+                "Every send waits for approval until you switch on autopilot for a channel. Autopilot sends still pass every rule."
+              ],
+              [
+                "user-check",
+                "The agent never approves a price.",
+                "A request past your cap goes to a person. The agent tells the buyer it will check with the team."
+              ],
+              [
+                "eye-off",
+                "Your limits stay private.",
+                "The agent never tells a buyer your cap or floor. Competitor prices you record are hidden from the agent and buyers."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Does CloseBird send anything on its own?",
+              "Not by default. Every message and call waits for a person to approve it. You can switch on autopilot channel by channel, and those sends still pass the rules engine."
+            ],
+            [
+              "How is CloseBird different from AI CRM?",
+              "AI CRM is a CRM with an edition for each industry. CloseBird is a sales agent: it finds prospects, holds the conversations, discusses price and books meetings, and keeps your CRM up to date."
+            ],
+            [
+              "Which channels does it use?",
+              "Email, phone, messaging and social channels, in one conversation per person. The Formee team sets up the channels and your CRM connection with you."
+            ],
+            [
+              "How does it handle price?",
+              "Within the rules you set: maximum discount, floor price, step size, number of counter-offers and what it can offer instead of a discount. Past your cap, it asks a person and tells the buyer it will check with the team."
+            ],
+            [
+              "What does it check before a send?",
+              "Opt-outs, consent records, quiet hours, sender details, Do Not Call checks and daily limits. Each decision is logged with the rule and the reason. The rule sets are designed to support Australian, Malaysian and EU rules, and should be checked with your own adviser."
+            ],
+            [
+              "Is my company's data kept apart?",
+              "Yes. Each company has its own data, users, roles and channel connections, kept apart at the database level."
+            ]
+          ]
+        },
+        "pricingSource": "No CloseBird price in the folder or the 12/07 CEO email (summary 2-42: price not set, Talk to Our Team, CEO to confirm). The Price Benchmarking Clause example (Pro A$1,000, max 15%, floor A$880, cap 12%) is a customer's own price list in the negotiation feature, not our price; Deck competitor prices are not ours either. Consult-type, 12/10."
+      },
+      {
+        "slug": "posthub",
+        "name": "PostHub",
+        "short": "PostHub",
+        "rowScene": "phbFan",
+        "scene": "phbApprove",
+        "pricing": "contact",
+        "summary": "A desktop app that edits your video and posts it after you approve.",
+        "desc": "PostHub is a desktop app for Windows, macOS and Linux. Drop in a video, say or type what you want, and it trims the reel, makes a version for each platform's frame, writes captions and adds English, Chinese, Japanese and Korean subtitles. Nothing is posted until you approve it.",
+        "highlights": [
+          [
+            "Runs on your computer",
+            "Editing, subtitles and drafts stay on your machine, with keys in your system keychain.",
+            "monitor"
+          ],
+          [
+            "Speak your edits",
+            "Hold a key and give commands in English, Mandarin, Japanese or Korean.",
+            "mic"
+          ],
+          [
+            "CJK subtitles",
+            "Simplified, Traditional and bilingual Chinese, plus Japanese and Korean, in SRT, VTT or burned in.",
+            "languages"
+          ]
+        ],
+        "page": {
+          "order": [
+            "statement",
+            "features",
+            "ai",
+            "pricing",
+            "faq"
+          ],
+          "salesNote": "PostHub is set up on your own computer with your own platform connections, so the Formee team plans it with you.",
+          "statement": {
+            "title": "Your footage, edited and posted from your own computer.",
+            "text": "PostHub is a desktop app for Windows, macOS and Linux. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.",
+            "items": [
+              ["monitor", "Runs on your computer"],
+              ["scissors", "Edits the footage you shot"],
+              ["languages", "Chinese, Japanese and Korean subtitles"],
+              ["mic", "Takes voice commands"],
+              ["shield-check", "Posts only after you approve"],
+              ["key-round", "Never asks for a paid AI key"]
+            ]
+          },
+          "features": [
+            {
+              "title": "The reel, cut for you",
+              "text": "Drop in one video or image. PostHub cuts the silences and filler words, reframes it to vertical and makes a cover.",
+              "points": [
+                "Silences and filler words removed",
+                "Vertical reframe that follows faces",
+                "Trim, split, reorder and undo by hand"
+              ],
+              "visual": "scene:phbCut",
+              "still": true
+            },
+            {
+              "title": "A version for every frame",
+              "text": "One clip becomes a version for each platform's aspect ratio, each with a caption written for that platform.",
+              "points": [
+                "9:16, 4:5, 1:1 and 16:9",
+                "A caption for each platform",
+                "Templates you can reuse"
+              ],
+              "visual": "scene:phbFan",
+              "still": true
+            },
+            {
+              "title": "Subtitles for Chinese, Japanese and Korean viewers",
+              "text": "English, Simplified and Traditional Chinese, Japanese and Korean subtitles, or two languages on screen at once.",
+              "points": [
+                "Bilingual subtitles in one frame",
+                "Traditional Chinese with Taiwan and Hong Kong wording",
+                "SRT, VTT or burned into the video"
+              ],
+              "visual": "scene:phbSubs",
+              "still": true
+            },
+            {
+              "title": "Say what you want",
+              "text": "Hold a key and talk, or type. PostHub turns the request into edits you can check before anything changes.",
+              "points": [
+                "English, Mandarin, Japanese and Korean, or a mix",
+                "Speech recognised on your computer",
+                "Your voice is never uploaded"
+              ],
+              "visual": "scene:phbVoice",
+              "still": true
+            },
+            {
+              "title": "Nothing posts until you say yes",
+              "text": "Every post waits for your click or a spoken yes. Then it goes out now, or at a time you pick on the calendar.",
+              "points": [
+                "Direct posting where a platform allows it",
+                "Assisted publish: files and caption ready, upload page opened for you",
+                "Suggested times are suggestions, not measurements"
+              ],
+              "visual": "scene:phbApprove",
+              "still": true
+            }
+          ],
+          "ai": {
+            "type": "specimen",
+            "title": "AI that writes, on your terms.",
+            "text": "One request for captions, and what happens around it.",
+            "label": "Ask PostHub",
+            "icon": "clapperboard",
+            "check": "Ran on this computer",
+            "checkIcon": "monitor",
+            "ai": "Draft",
+            "who": "Open day reel · 0:42",
+            "q": "Write a short, friendly caption for the 9:16 version.",
+            "a": "Saturday is open day! Come and see the new studio, meet the team and stay for coffee. Doors open at 9.",
+            "book": "Editable until you approve",
+            "bookIcon": "pen-line",
+            "notes": [
+              ["monitor", "Local AI first", "By default the AI runs on your computer, with a model you install."],
+              ["key-round", "Never a paid key", "A cloud fallback is optional and takes free-tier keys only. Paid keys are refused."],
+              ["lock", "Keys in your keychain", "AI keys and platform tokens are kept in your system keychain."],
+              ["type", "Text, not images", "AI writes captions, translations and edit plans. It never makes new images or video."],
+              ["languages", "Traditional Chinese by conversion", "Converted from Simplified with regional wording, not machine-translated."],
+              ["user-check", "You have the last word", "Every caption and edit plan waits for you to approve it."]
+            ]
+          },
+          "faq": [
+            [
+              "How is PostHub different from Pulse?",
+              "Pulse creates new brand images, carousels and videos with AI on the web. PostHub edits the footage you already shot and publishes it from your own computer."
+            ],
+            [
+              "Does PostHub post anything on its own?",
+              "No. Nothing goes out until you click or say yes. If you change a post after approving it, it goes back to you for review."
+            ],
+            [
+              "How does it post to each platform?",
+              "Where a platform's official connection allows it, PostHub posts directly; you set up your own developer app on that platform first. Elsewhere it uses assisted publish: it prepares the files and caption and opens the upload page for you to post. It never scrapes and never stores your passwords."
+            ],
+            [
+              "Where are my files and keys kept?",
+              "On your computer. Editing, subtitles, speech recognition and drafts run locally, and keys sit in your system keychain. Only AI requests and the final post leave your machine."
+            ],
+            [
+              "Do I need a paid AI service?",
+              "No. AI runs on your computer by default, with a local model you install. You can add free-tier keys for a cloud fallback; PostHub refuses paid keys."
+            ],
+            [
+              "Can I schedule posts?",
+              "Yes. A month and week calendar lets you drag posts to new times, with suggested times marked as suggestions. PostHub does not measure views or reactions. Scheduled posts go out while the app is running."
+            ]
+          ]
+        },
+        "pricingSource": "No PostHub price in the folder or the 12/07 CEO email (summary 2-43: Concept 'not yet decided', Deck 'Free core plus optional Pro; no figure set yet', Benchmark proposes no figure, Manual 'not yet decided'). The code has no pricing, licence or payment code (code rule: 'Nothing you do in PostHub costs money'). Benchmark and Deck prices are competitors', not ours. Consult-type, CEO to confirm, 12/10."
+      },
+      {
+        "slug": "pulse-ledger",
+        "name": "Pulse Ledger",
+        "short": "Pulse Ledger",
+        "shortNote": "Summary 2-35 suggests the short-name chip 'Accounting'; on this site short renders as the product name (breadcrumb, View button, FAQ title, film label), so it stays Pulse Ledger (12/10).",
+        "rowScene": "pldMatch",
+        "scene": "pldPractice",
+        "summary": "Cloud accounting with a built-in CRM for Australian and Malaysian businesses.",
+        "desc": "Pulse Ledger keeps the books, invoices, bank reconciliation, GST, SST and e-invoicing in one place, with the sales pipeline on the same customer record. AI suggests matches and categories with a reason, and people approve before anything is posted or paid.",
+        "highlights": [
+          [
+            "Built for Australia and Malaysia",
+            "Designed to support GST and BAS, SST, MyInvois and Peppol in one product.",
+            "receipt"
+          ],
+          [
+            "Books and clients together",
+            "Pipeline, quotes, invoices and payments on the same contact.",
+            "users"
+          ],
+          [
+            "AI that shows its working",
+            "Every suggestion comes with a confidence score and a reason.",
+            "sparkles"
+          ]
+        ],
+        "page": {
+          "order": [
+            "statement",
+            "journey",
+            "features",
+            "ai",
+            "principles",
+            "pricing",
+            "faq"
+          ],
+          "statement": {
+            "title": "Your books and your clients, in one place.",
+            "text": "Pulse Ledger is cloud accounting with a CRM built in, for small businesses and accounting practices in Australia and Malaysia. AI prepares matches, drafts and reminders, and a person approves anything that is posted, paid or lodged.",
+            "items": [
+              ["book-open-check", "Double-entry books and invoices"],
+              ["landmark", "Bank feeds and reconciliation"],
+              ["receipt-text", "GST and BAS, SST"],
+              ["send", "MyInvois and Peppol e-invoicing"],
+              ["banknote", "Australian and Malaysian payroll"],
+              ["users", "Pipeline and client records"]
+            ]
+          },
+          "journey": {
+            "type": "close",
+            "title": "One month-end close, day by day.",
+            "text": "An example July close for one company. Tinted steps are prepared by agents, dark ones are done by a person, and the right column shows who approves each one.",
+            "months": [["July", 1], ["August", 6]],
+            "days": ["27", "28", "29", "30", "31", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+            "periodEnd": 5,
+            "endLabel": "Period ends",
+            "steps": [
+              { "t": "Bank feeds in", "d": "Bank lines arrive each day.", "icon": "landmark", "from": 1, "to": 14, "bar": "Every day" },
+              { "t": "Pay run", "d": "July wages.", "icon": "banknote", "from": 2, "to": 2, "ai": true, "who": ["DR", "Owner", "approves the pay run"] },
+              { "t": "Reconcile", "d": "Bank lines matched to invoices and bills.", "icon": "link", "from": 6, "to": 8, "ai": true, "bar": "Matches suggested", "who": ["AH", "Bookkeeper", "approves each match"] },
+              { "t": "Review suggestions", "d": "Categories and receipts checked.", "icon": "sparkles", "from": 8, "to": 9, "ai": true, "bar": "Categories", "who": ["AH", "Bookkeeper", "accepts or changes"] },
+              { "t": "Lock July", "d": "The period is closed to changes.", "icon": "lock", "from": 10, "to": 10, "who": ["ML", "Accountant", "locks the period"] },
+              { "t": "GST or SST return", "d": "Figures prepared from the books.", "icon": "receipt-text", "from": 11, "to": 12, "ai": true, "bar": "Prepared", "who": ["ML", "Accountant", "reviews and signs off"] },
+              { "t": "Lodge", "d": "Submitted by a person, never by AI.", "icon": "send", "from": 14, "to": 14, "who": ["ML", "Accountant", "lodges the return"] }
+            ]
+          },
+          "features": [
+            {
+              "title": "Reconcile with a reason",
+              "text": "Bank lines come in through bank feeds. An agent suggests the match with a confidence score and a one-line reason, and a person approves it.",
+              "points": [
+                "Matched to invoices, bills and receipts",
+                "A confidence score and a plain-English reason",
+                "Nothing is posted until someone approves"
+              ],
+              "visual": "scene:pldMatch",
+              "still": true
+            },
+            {
+              "title": "Tax returns ready for sign-off",
+              "text": "GST and BAS in Australia and SST in Malaysia are prepared from the books in one tax centre. A person reviews the figures and lodges.",
+              "points": [
+                "Every return and its deadline in one list",
+                "Prepared from the posted books",
+                "AI never lodges a return"
+              ],
+              "visual": "scene:pldReturn",
+              "still": true
+            },
+            {
+              "title": "E-invoices with their status",
+              "text": "Pulse Ledger is designed to support MyInvois e-invoicing in Malaysia and Peppol in Australia. Each invoice shows where it is, from approved to validated.",
+              "points": [
+                "Designed to support MyInvois and Peppol",
+                "Status kept on the invoice",
+                "Sent only after approval"
+              ],
+              "visual": "scene:pldEinvoice",
+              "still": true
+            },
+            {
+              "title": "Every client company at a glance",
+              "text": "Accounting practices manage all their client companies with one login. One console shows where each client's close stands.",
+              "points": [
+                "One login for every client company",
+                "Items to reconcile, missing receipts and next deadline",
+                "Australian and Malaysian clients side by side"
+              ],
+              "visual": "scene:pldPractice",
+              "still": true
+            },
+            {
+              "title": "Clients and books on one record",
+              "text": "The sales pipeline, conversations, quotes, invoices and payments sit on the same contact, so sales and accounts see the same customer.",
+              "points": [
+                "Pipeline from lead to won",
+                "Quotes and unpaid invoices on the contact",
+                "Payment reminders drafted for approval"
+              ],
+              "visual": "scene:pldContact",
+              "still": true
+            }
+          ],
+          "ai": {
+            "type": "ask",
+            "title": "Ask the books in plain English.",
+            "text": "Search the whole ledger with a question. Answers point to the records they came from.",
+            "label": "Ask Pulse Ledger",
+            "who": "Harbour Creative · July",
+            "q": "Which clients still owe us from June?",
+            "a": "Three clients owe A$4,180 from June invoices. Reyes Plumbing owes the most: A$2,200 over two invoices, one of them 5 days overdue. Reminder drafts are ready for you to review.",
+            "sources": ["Receivables · June", "INV-1042", "INV-1051"],
+            "side": [
+              ["gauge", "A confidence score and a reason", "Every match, category and draft says how sure the agent is and why."],
+              ["user-check", "Drafts, never actions", "Agents do not post entries, calculate tax or pay, lodge returns, send money or change permissions."],
+              ["toggle-right", "Each agent can be switched off", "Turn any agent off for a company and that work stays manual."]
+            ]
+          },
+          "principles": {
+            "type": "rules",
+            "title": "Rules the books always keep.",
+            "items": [
+              ["scale", "Debits always equal credits.", "An entry that does not balance cannot be posted."],
+              ["undo-2", "Posted entries are reversed, not edited.", "A mistake is fixed with a reversing entry, so the history stays."],
+              ["lock", "Locked periods stay locked.", "Once a period is closed nothing changes inside it, and numbers never skip."]
+            ]
+          },
+          "faq": [
+            [
+              "Is Pulse Ledger part of Pulse?",
+              "No. Pulse Ledger is a different product from Pulse, Formee's social content tool. The two share only part of the name."
+            ],
+            [
+              "What is different for Australia and Malaysia?",
+              "Each company is set up for its country. Australian companies get GST and BAS, Single Touch Payroll and Peppol e-invoicing. Malaysian companies get SST, MyInvois e-invoicing and statutory payroll with EPF, SOCSO, EIS and PCB. Pulse Ledger is designed to support these schemes; check returns with your tax adviser before you lodge."
+            ],
+            [
+              "Can an accounting practice manage many clients?",
+              "Yes. A practice works across all its client companies with one login. The practice console shows each client's close status, items to reconcile, missing receipts and next deadline, and each client's books stay separate."
+            ],
+            [
+              "Does the AI post, pay or lodge anything?",
+              "No. Agents suggest matches, categories and drafts, each with a confidence score and a reason. A person approves anything that is posted, paid or lodged, and each agent can be switched off."
+            ],
+            [
+              "Where is my data kept?",
+              "Australian companies are hosted in Australia and Malaysian companies in Malaysia. The location is set when the company is created."
+            ],
+            [
+              "How much does it cost, and can I buy it today?",
+              "Plans are proposed per company a month with users included, from A$33. Pulse Ledger is not sold online yet, so request a demo and the Formee team will walk you through it."
+            ]
+          ],
+          "plans": {
+            "toggle": true,
+            "saveLabel": "2 months free",
+            "source": "Pulse Ledger folder (zips shared 12/09, summary 2-35): Financial and Accounting CRM - Price Benchmark (8 Dec 2026) ch.9 'Recommended pricing', per company a month, users included: Starter A$33 / Growth A$75 / Practice A$99 / Group A$459; Malaysia RM69 / RM159 / RM269 / RM949. Add-ons: extra user A$12 / RM20, extra entity A$99 / RM199, payroll employee A$5 (Growth 2, Practice 5, Group 25 included), Engage pack (lead, messaging and voice agents) A$49 / RM129 a month, included in Group, channel costs passed through. Annual prepaid = 2 months free (A$27.50 / 62.50 / 82.50 / 382.50 a month, exact, so two decimals kept). Agent counts per plan (5 / 11 / 14 / 17) are internal and not shown. The doc says 'Proposed prices are not yet in the product'; the code only has demo cost-plus prices (not used). Tax inclusion is not stated in the summary, so not shown. Not sold online (cart is in US dollars): Request a demo, no buy block. Shown in A$; RM only here. CEO to confirm name, prices and currency (12/10).",
+            "sub": "One price per company a month, with users included. Proposed prices in Australian dollars.",
+            "foot": "Engage pack: lead, messaging and voice agents for A$49 a month, included in Group. Prices in Australian dollars per company a month. Annual billing is two months free. Proposed prices, to be confirmed.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "For one business getting started.",
+                "m": 33,
+                "a": 27.5,
+                "cur": "A$",
+                "cta": "demo",
+                "checks": ["1 user", "1 entity"]
+              },
+              {
+                "name": "Growth",
+                "lead": "For a small team that runs payroll.",
+                "m": 75,
+                "a": 62.5,
+                "cur": "A$",
+                "rec": true,
+                "cta": "demo",
+                "checks": ["3 users", "Payroll for 2 employees"]
+              },
+              {
+                "name": "Practice",
+                "lead": "For a larger team.",
+                "m": 99,
+                "a": 82.5,
+                "cur": "A$",
+                "cta": "demo",
+                "checks": ["5 users", "Payroll for 5 employees"]
+              },
+              {
+                "name": "Group",
+                "lead": "For groups with more than one entity.",
+                "m": 459,
+                "a": 382.5,
+                "cur": "A$",
+                "cta": "demo",
+                "checks": ["10 users", "3 entities", "Payroll for 25 employees", "Engage pack included"]
+              }
+            ]
+          }
+        },
+        "pricingSource": "Price Benchmark proposal (summary 2-35), see page.plans.source. Not in the cart: shown with Request a demo, 12/10."
+      },
+      {
         "slug": "ai-crm",
         "name": "AI CRM",
         "short": "AI CRM",
         "rowScene": "crmRow",
         "scene": "crmRow",
         "pricing": "contact",
-        "editions": 15,
+        "editions": 18,
         "heroPhoto": "assets/industries/sales-marketing-banner.jpg",
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
@@ -7635,7 +8167,7 @@ window.FD = (() => {
             ],
             [
               "How is AI CRM priced?",
-              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse uses them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM, Defence CRM and Tessera IT CRM have their own plans, shown on their pages."
+              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse, LegalCRM and Marine and Aquatic CRM use them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM, Defence CRM, Tessera IT CRM and Sports CRM have their own plans, shown on their pages."
             ],
             [
               "How can I try an edition?",
@@ -7665,6 +8197,8 @@ window.FD = (() => {
     "c1": "var(--color-scale-cyan-300)",
     "c2": "var(--color-scale-blue-400)",
     "archived": [
+    { "date": "2026-12-10", "reason": "PostHub (2-43) added as a standalone tool; desc names it, and the other phrases are shortened to stay within 3 lines at 1440 in the home explorer.", "desc": "BlueGen for lead data, Pulse for social content, Reception 24/7 for calls and messages, Picker for one-cart shopping, SoloPilot for one-person businesses and CloseBird as an AI sales agent." },
+    { "date": "2026-12-10", "reason": "CloseBird (2-42) added as a standalone tool; desc names it and 'and outreach' after BlueGen dropped to stay within 3 lines at 1440.", "desc": "BlueGen for lead data and outreach, Pulse for social content, Reception 24/7 for calls and messages, Picker for one-cart shopping and SoloPilot for one-person businesses." },
     { "date": "2026-12-10", "reason": "Shortened to 3 lines for the home explorer panel; AI CRM moved to its own row there (user).", "desc": "Lead data checking and approved outreach with BlueGen, on-brand social content with Pulse, an AI front desk with Reception 24/7, one-cart shopping with Picker, a sales and marketing team for one-person businesses with SoloPilot, and AI CRM editions for each industry." },
       {
         "date": "2026-11-28",
@@ -15236,6 +15770,882 @@ window.FD = (() => {
               }
             ]
           }
+        }
+      }
+    },
+    {
+      "slug": "legalcrm",
+      "name": "LegalCRM",
+      "short": "Legal",
+      "parent": "ai-crm",
+      "ind": "Legal",
+      "icon": "scale",
+      "summary": "Win, run and bill legal work in one system, built for Malaysian law firms.",
+      "from": "From $49 a month",
+      "rowScene": "lwConflict",
+      "scene": "lwConflict",
+      "desc": "LegalCRM keeps intake, conflict checks, matters, documents, time, invoices and the clients' account in one place, in English, Bahasa Malaysia and Chinese. AI agents draft replies, deadlines and invoices with sources, and a lawyer approves anything that reaches a client or moves money.",
+      "highlights": [
+        [
+          "Intake to invoice",
+          "A new enquiry becomes a conflict-checked matter, then time and a draft bill.",
+          "workflow"
+        ],
+        [
+          "Lawyer approves",
+          "Client messages, invoices and money movements always wait for a person.",
+          "shield-check"
+        ],
+        [
+          "Three languages",
+          "Work and reply in English, Bahasa Malaysia or Chinese.",
+          "languages"
+        ]
+      ],
+      "page": {
+        "order": [
+          "statement",
+          "journey",
+          "features",
+          "ai",
+          "pricing",
+          "faq"
+        ],
+        "statement": {
+          "title": "Built for Malaysian law firms.",
+          "text": "One system for everyone in the firm, and a portal for its clients.",
+          "items": [
+            [
+              "scale",
+              "Partners"
+            ],
+            [
+              "briefcase",
+              "Associates"
+            ],
+            [
+              "folder-open",
+              "Legal clerks"
+            ],
+            [
+              "calculator",
+              "Accounts"
+            ],
+            [
+              "globe",
+              "Clients (portal)"
+            ]
+          ]
+        },
+        "journey": {
+          "type": "modes",
+          "title": "Agents prepare. A lawyer decides.",
+          "text": "Agents work at any hour, drafting and checking. Anything that reaches a client or moves money waits for a lawyer.",
+          "switchAt": 1,
+          "switchLabel": "A lawyer approves before anything leaves",
+          "segments": [
+            {
+              "t": "Agents prepare",
+              "sub": "Drafts and checks, at any hour",
+              "tone": "base",
+              "steps": [
+                [
+                  "Enquiry",
+                  "A message at 11 pm gets a reply drafted in Bahasa Malaysia."
+                ],
+                [
+                  "Conflict check",
+                  "Every name is checked against your clients and other parties."
+                ],
+                [
+                  "Deadlines",
+                  "Dates are pulled from a court order, with reminders set."
+                ]
+              ]
+            },
+            {
+              "t": "Lawyer decides",
+              "sub": "People approve and send",
+              "tone": "live",
+              "steps": [
+                [
+                  "Reply",
+                  "The reply goes out once a lawyer approves it."
+                ],
+                [
+                  "Invoice",
+                  "A partner approves the bill before the client sees it."
+                ],
+                [
+                  "Money",
+                  "Clients' account payments move only with approval."
+                ]
+              ]
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "Intake and conflict checks",
+            "text": "A new enquiry becomes a record, and every name is checked against your clients and other parties. Names written in a different order are matched too, and a lawyer decides.",
+            "points": [
+              "Every name checked at intake",
+              "Name order and spelling differences matched",
+              "A person clears each possible match"
+            ],
+            "visual": "scene:lwConflict",
+            "still": true
+          },
+          {
+            "title": "A court deadline calendar",
+            "text": "Dates from a court order go on the matter's calendar, with reminders 7, 3 and 1 day before. Computed dates are marked for a partner to confirm.",
+            "points": [
+              "Deadlines on each matter",
+              "Reminders 7, 3 and 1 day before",
+              "Computed dates confirmed by a partner"
+            ],
+            "visual": "scene:lwCourt",
+            "still": true
+          },
+          {
+            "title": "From time to invoice",
+            "text": "Emails, calls and documents suggest time entries. They become a draft invoice with SST, and nothing goes to the client until a partner approves it.",
+            "points": [
+              "Time entries suggested from your work",
+              "SST added to the draft",
+              "A partner approves every invoice"
+            ],
+            "visual": "scene:lwInvoice",
+            "still": true
+          },
+          {
+            "title": "The clients' account",
+            "text": "Client money is kept in its own ledger. A payout larger than the balance is blocked, and a mistake is put right with a reversing entry, never an edit.",
+            "points": [
+              "Client money in its own ledger",
+              "The balance cannot go below zero",
+              "Corrections as reversing entries"
+            ],
+            "visual": "scene:lwTrust",
+            "still": true
+          },
+          {
+            "title": "A client portal in three languages",
+            "text": "Clients follow their matter, read documents and see invoices in English, Bahasa Malaysia or Chinese. Your team can work in the same three languages.",
+            "points": [
+              "English, Bahasa Malaysia and Chinese",
+              "Matter updates and documents",
+              "Invoices in one place"
+            ],
+            "visual": "scene:lwPortal",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "ask",
+          "title": "Cite or stay silent.",
+          "text": "Every answer shows the records it comes from. A citation that cannot be checked is dropped, not shown. Answers are drafts for a lawyer to read.",
+          "label": "Ask LegalCRM",
+          "who": "Associate · firm knowledge base",
+          "q": "How did we handle late rent on a shop lease before?",
+          "a": "Two earlier matters dealt with it. In both, a letter of demand went out first and gave the tenant 14 days to pay.",
+          "sources": [
+            "Letter of demand, 2024 lease matter",
+            "Knowledge base · Leases"
+          ],
+          "dropped": [
+            "A 2019 case citation",
+            "Not verified, dropped"
+          ],
+          "side": [
+            [
+              "file-search",
+              "Document review",
+              "Marks clauses and dates in a document for a lawyer to read."
+            ],
+            [
+              "file-pen-line",
+              "Drafting",
+              "Drafts letters and agreements, marked as drafts until a lawyer approves."
+            ],
+            [
+              "book-open",
+              "Knowledge base",
+              "Answers from your firm's own precedents and notes."
+            ],
+            [
+              "receipt",
+              "Billing",
+              "Suggests time entries and invoice drafts for a partner to approve."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does LegalCRM give legal advice?",
+            "No. Agents prepare drafts for your lawyers. A lawyer approves anything that reaches a client, and nothing is sent to a client as advice on its own."
+          ],
+          [
+            "Are court deadlines calculated for us?",
+            "LegalCRM is designed to support deadline rules and public holidays for Malaysian courts. Each computed date is marked for your firm's partner to confirm before anyone relies on it."
+          ],
+          [
+            "Which languages does it use?",
+            "English, Bahasa Malaysia and Chinese, for your team's screens, the client portal and drafted replies."
+          ],
+          [
+            "Can we switch modules off?",
+            "Yes. Each module and each agent has its own switch for your firm. A module switched off leaves the menu."
+          ],
+          [
+            "Does it connect to email, messaging, payments and e-filing?",
+            "These connections are set up for each firm with the Formee team."
+          ],
+          [
+            "Where is our data hosted?",
+            "The hosting region is decided with the Formee team when your firm is set up."
+          ]
+        ],
+        "plans": {
+          "toggle": true,
+          "saveLabel": "Save 20%",
+          "source": "No folder price (legal.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth only as in the summary table. CEO to confirm.",
+          "sub": "Launch prices while LegalCRM's own pricing is set.",
+          "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For small firms and sole practitioners.",
+              "m": 49,
+              "a": 39,
+              "buy": "starter"
+            },
+            {
+              "name": "Growth",
+              "lead": "For growing multi-practice firms.",
+              "m": 99,
+              "a": 79,
+              "buy": "growth",
+              "rec": true
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For firm groups with several offices.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "Planned with the Formee team"
+              ]
+            }
+          ],
+          "buy": {
+            "trialDays": 14,
+            "source": "12/07 CEO email CRM launch prices (placeholder for LegalCRM, no folder price); yearly = annual price x 12",
+            "items": [
+              {
+                "key": "starter",
+                "name": "Starter",
+                "month": 49,
+                "year": 468
+              },
+              {
+                "key": "growth",
+                "name": "Growth",
+                "month": 99,
+                "year": 948
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slug": "marine-crm",
+      "name": "Marine and Aquatic CRM",
+      "short": "Marine CRM",
+      "parent": "ai-crm",
+      "ind": "Marine and aquatic",
+      "icon": "anchor",
+      "summary": "One CRM for marinas, boatyards, charters, dive centres and aquaculture.",
+      "from": "From $49 a month",
+      "rowScene": "mrBerth",
+      "scene": "mrBerth",
+      "desc": "Marine and Aquatic CRM keeps customers and their vessels on one record, with berth bookings, service work, sales, charters and invoices in the same place. AI drafts quotes, replies and follow-ups, and a person approves anything that reaches a client.",
+      "highlights": [
+        [
+          "Built around the vessel",
+          "Berths, service, charters and invoices link to each boat and its owner.",
+          "anchor"
+        ],
+        [
+          "Turn on what you run",
+          "Switch features on or off for a marina, a dive centre or a fish farm.",
+          "toggle-right"
+        ],
+        [
+          "Approval first",
+          "Every email, message, call and offer an agent drafts waits for a person.",
+          "shield-check"
+        ]
+      ],
+      "page": {
+        "order": [
+          "statement",
+          "journey",
+          "features",
+          "ai",
+          "pricing",
+          "faq"
+        ],
+        "statement": {
+          "title": "Built for businesses on the water.",
+          "text": "Start from a preset for your kind of business, then switch on only what you run.",
+          "items": [
+            [
+              "anchor",
+              "Marinas and harbours"
+            ],
+            [
+              "wrench",
+              "Boatyards and dealers"
+            ],
+            [
+              "sailboat",
+              "Charter and rental"
+            ],
+            [
+              "waves",
+              "Dive centres"
+            ],
+            [
+              "fish",
+              "Aquariums"
+            ],
+            [
+              "fish-symbol",
+              "Aquaculture"
+            ]
+          ]
+        },
+        "journey": {
+          "type": "flow",
+          "title": "From first enquiry to invoice, around one boat.",
+          "text": "Agents draft along the way. A person approves anything that reaches the owner.",
+          "steps": [
+            [
+              "Enquiry",
+              "A boat owner asks about a berth. An agent drafts the reply."
+            ],
+            [
+              "Vessel",
+              "The boat's length, beam and draft go on the owner's record."
+            ],
+            [
+              "Berth",
+              "Only berths that fit the boat and are free on those dates are offered."
+            ],
+            [
+              "Approve",
+              "A person approves the offer before it goes out."
+            ],
+            [
+              "Agreement",
+              "The berth agreement and a gate pass follow the booking."
+            ],
+            [
+              "Invoice",
+              "Berth and service are invoiced to the owner, with a reminder drafted if late."
+            ]
+          ]
+        },
+        "features": [
+          {
+            "title": "Built around the vessel",
+            "text": "Each customer's boats sit on their record with length, beam and draft. Berth bookings, service work, charters and invoices link to the boat and its owner.",
+            "points": [
+              "Length, beam and draft on every boat",
+              "Berths, service and invoices linked",
+              "One record for each owner"
+            ],
+            "visual": "scene:mrVessel",
+            "still": true
+          },
+          {
+            "title": "Berths that fit",
+            "text": "Berths are matched to the boat's size, and a berth already booked for those dates cannot be booked twice. The marina map shows what is free.",
+            "points": [
+              "Matched to length, beam and draft",
+              "No double bookings",
+              "A map of your marina"
+            ],
+            "visual": "scene:mrBerth",
+            "still": true
+          },
+          {
+            "title": "Service and haul-out",
+            "text": "Work orders follow a boat from haul-out to launch, with parts drawn from your stock. The owner's record shows what was done.",
+            "points": [
+              "A work order for each job",
+              "Haul-out and launch planned",
+              "Parts from your stock"
+            ],
+            "visual": "scene:mrYard",
+            "still": true
+          },
+          {
+            "title": "Charters, dives and tickets",
+            "text": "Book charters, dive trips, courses and timed aquarium entry. Waivers and medical forms stay with each booking, where only the right staff can open them.",
+            "points": [
+              "Charters, dive trips and courses",
+              "Timed tickets for aquariums",
+              "Waivers kept as restricted documents"
+            ],
+            "visual": "scene:mrDive",
+            "still": true
+          },
+          {
+            "title": "Approval first",
+            "text": "Every email, message, call and offer an agent drafts waits for a person. An approval expires after 72 hours and runs once, and consent, your price floor and the messaging reply window are checked again when it sends.",
+            "points": [
+              "Nothing reaches a client unapproved",
+              "Approvals expire after 72 hours",
+              "Checked again when it sends"
+            ],
+            "visual": "scene:mrApprove",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "feed",
+          "title": "Agents draft. Your team decides.",
+          "text": "Each agent is off until you switch it on, and every AI feature has a rule-based fallback. Anything for a client waits in the approval inbox.",
+          "items": [
+            [
+              "7:40 am",
+              "Booking concierge",
+              "A reply to an overnight berth enquiry, with two berths that fit.",
+              "Waiting for you",
+              "anchor"
+            ],
+            [
+              "9:15 am",
+              "Messaging",
+              "An answer to a charter question, sent only inside the reply window.",
+              "Waiting for you",
+              "message-circle"
+            ],
+            [
+              "11:50 am",
+              "Voice",
+              "A missed call summarised, with a call-back drafted.",
+              "Waiting for you",
+              "phone"
+            ],
+            [
+              "2:20 pm",
+              "Negotiation",
+              "A counter-offer on a boat sale, inside the price floor you set.",
+              "Always a person",
+              "coins"
+            ],
+            [
+              "4:45 pm",
+              "Collections",
+              "Reminders drafted for two invoices past due.",
+              "Waiting for you",
+              "receipt"
+            ],
+            [
+              "5:30 pm",
+              "Operations monitor",
+              "Work orders running late, flagged for the yard manager.",
+              "Internal only",
+              "wrench"
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Can we switch off what we don't run?",
+            "Yes. Every feature has its own switch for your business. A feature switched off leaves the menu, and each change is recorded."
+          ],
+          [
+            "Can we switch the AI off?",
+            "Yes. Each AI feature has a rule-based fallback, so your automations keep running without it. Agents stay off until you switch them on."
+          ],
+          [
+            "Does it cover swimming pools or swim schools?",
+            "No. Dive centres are covered, with courses, trips, gear and waivers. Pools and swim lessons are not part of Marine and Aquatic CRM."
+          ],
+          [
+            "Does it connect to payments, messaging, weather and e-signing?",
+            "These connections are set up for each business with the Formee team."
+          ],
+          [
+            "How is personal data handled?",
+            "Marine and Aquatic CRM is designed to support data export and deletion requests. Consent and quiet hours are kept for each channel, and waivers and medical forms are restricted documents."
+          ],
+          [
+            "Where is our data hosted?",
+            "The hosting region is decided with the Formee team when your business is set up."
+          ]
+        ],
+        "plans": {
+          "toggle": true,
+          "saveLabel": "Save 20%",
+          "source": "No folder price (marine_and_aquatic.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth as in the summary table. CEO to confirm.",
+          "sub": "Launch prices while Marine and Aquatic CRM's own pricing is set.",
+          "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For a single marina, yard or dive centre.",
+              "m": 49,
+              "a": 39,
+              "buy": "starter"
+            },
+            {
+              "name": "Growth",
+              "lead": "For busy operators running several services.",
+              "m": 99,
+              "a": 79,
+              "buy": "growth",
+              "rec": true
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For groups with several sites.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "Planned with the Formee team"
+              ]
+            }
+          ],
+          "buy": {
+            "trialDays": 14,
+            "source": "12/07 CEO email CRM launch prices (placeholder for Marine and Aquatic CRM, no folder price); yearly = annual price x 12",
+            "items": [
+              {
+                "key": "starter",
+                "name": "Starter",
+                "month": 49,
+                "year": 468
+              },
+              {
+                "key": "growth",
+                "name": "Growth",
+                "month": 99,
+                "year": 948
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slug": "sports-crm",
+      "name": "Sports CRM",
+      "short": "Sports CRM",
+      "parent": "ai-crm",
+      "ind": "Sports clubs",
+      "icon": "trophy",
+      "summary": "Members, sponsors and club revenue in one CRM for clubs, academies, leagues and venues.",
+      "from": "Free for up to 150 members",
+      "rowScene": "scSponsor",
+      "scene": "scSponsor",
+      "desc": "Sports CRM keeps members, families, teams, fixtures, venue hire, invoices and sponsor deals on one record. AI drafts renewals, reminders and proposals, and a person approves every message before it goes out.",
+      "highlights": [
+        [
+          "Sponsors in one place",
+          "Track sponsor assets, deliverables and renewals next to every deal.",
+          "handshake"
+        ],
+        [
+          "Approval before sending",
+          "Every email, message and quote an agent drafts waits for a person.",
+          "shield-check"
+        ],
+        [
+          "Safe for youth sport",
+          "Messages to minors copy a guardian, and photos need consent.",
+          "users"
+        ]
+      ],
+      "page": {
+        "order": [
+          "statement",
+          "journey",
+          "features",
+          "ai",
+          "pricing",
+          "faq"
+        ],
+        "statement": {
+          "title": "Built for every kind of sports organisation.",
+          "text": "Each club, academy or venue switches on only the modules it runs.",
+          "items": [
+            [
+              "users",
+              "Grassroots clubs"
+            ],
+            [
+              "graduation-cap",
+              "Academies and coaching"
+            ],
+            [
+              "network",
+              "Leagues and federations"
+            ],
+            [
+              "building-2",
+              "Venues and facilities"
+            ],
+            [
+              "trophy",
+              "Pro and semi-pro teams"
+            ],
+            [
+              "store",
+              "Sports businesses"
+            ]
+          ]
+        },
+        "journey": {
+          "type": "season",
+          "title": "One club, one season.",
+          "text": "Agents draft along the way. A person approves anything that reaches a member, a parent or a sponsor.",
+          "months": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "phases": [
+            {
+              "t": "Registration",
+              "from": 1,
+              "to": 2,
+              "icon": "user-plus",
+              "d": "Families sign up and pay. Each junior is linked to a guardian.",
+              "agent": "Reminders drafted"
+            },
+            {
+              "t": "Teams and fixtures",
+              "from": 3,
+              "to": 3,
+              "icon": "calendar",
+              "d": "Rosters are set and fixtures are built around free pitches.",
+              "agent": "Fixture list proposed"
+            },
+            {
+              "t": "Match days",
+              "from": 4,
+              "to": 9,
+              "icon": "flag",
+              "d": "Teams, parents and coaches get each week's times and venues.",
+              "agent": "Fee reminders drafted"
+            },
+            {
+              "t": "End of season",
+              "from": 10,
+              "to": 11,
+              "icon": "trophy",
+              "d": "Sponsors get a report on what was delivered. Kit comes back to stock.",
+              "agent": "Sponsor report drafted"
+            },
+            {
+              "t": "Renewals",
+              "from": 12,
+              "to": 12,
+              "icon": "handshake",
+              "d": "Members and sponsors are asked back for next season.",
+              "agent": "Renewal offers drafted"
+            }
+          ],
+          "runs": [
+            [
+              "building-2",
+              "Venue hire",
+              1,
+              12
+            ],
+            [
+              "handshake",
+              "Sponsor deliverables",
+              3,
+              10
+            ],
+            [
+              "receipt",
+              "Fees and instalments",
+              2,
+              9
+            ]
+          ]
+        },
+        "features": [
+          {
+            "title": "Members and families on one record",
+            "text": "Each member sits with their household, so a parent sees every child's team, membership and fees in one place. Juniors are always linked to a guardian.",
+            "points": [
+              "Families linked to each member",
+              "Teams and rosters on the record",
+              "Fees and payments in view"
+            ],
+            "visual": "scene:scFamily",
+            "still": true
+          },
+          {
+            "title": "Fixtures and venue hire without clashes",
+            "text": "Fixtures are built around the pitches and courts you have, next to the slots you hire out. A booking that clashes is flagged before it is saved, and families can follow fixtures in their own calendar.",
+            "points": [
+              "Fixtures built around free slots",
+              "Venue hire on the same grid",
+              "A calendar feed for families"
+            ],
+            "visual": "scene:scFixtures",
+            "still": true
+          },
+          {
+            "title": "Sponsors and what you promised them",
+            "text": "Each sponsor deal lists the assets it bought, from a shirt sleeve to a pitch-side board, and tracks every deliverable through the season. The renewal date sits on the same deal.",
+            "points": [
+              "Assets and value on each deal",
+              "Deliverables tracked all season",
+              "Renewals on the deal"
+            ],
+            "visual": "scene:scSponsor",
+            "still": true
+          },
+          {
+            "title": "Safe for youth sport",
+            "text": "A message to a member under 18 copies their guardian before it goes out. A photo cannot be posted while someone in it has no photo consent on record.",
+            "points": [
+              "Guardians copied on messages to minors",
+              "Photo consent checked before posting",
+              "Ages worked out from date of birth"
+            ],
+            "visual": "scene:scGuardian",
+            "still": true
+          },
+          {
+            "title": "Fees, instalments and reminders",
+            "text": "Split a season fee into instalments. When one is overdue, an agent drafts the reminder, and it waits in the approval inbox until a person sends it.",
+            "points": [
+              "Instalment plans for season fees",
+              "Overdue reminders drafted for you",
+              "Refunds recorded on the invoice"
+            ],
+            "visual": "scene:scFees",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "minis",
+          "title": "AI that shows its working.",
+          "text": "Every result is labelled AI or Rules, with a confidence and a reason. Below 0.6 confidence, rules take over, and one switch turns AI off for the whole organisation.",
+          "items": [
+            [
+              "Members at risk of leaving",
+              "A churn score for each member, with the reasons behind it.",
+              "scMiniChurn"
+            ],
+            [
+              "AI or Rules, always labelled",
+              "Low-confidence results fall back to rules, and say so.",
+              "scMiniRules"
+            ],
+            [
+              "Clauses from sponsor contracts",
+              "Term, exclusivity and notice dates pulled from the contract.",
+              "scMiniClause"
+            ],
+            [
+              "Teams matched by kit colour",
+              "Match photos are matched to a team by the colours of the kit.",
+              "scMiniKit"
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "How is Sports CRM different from Primeform and Sportsman?",
+            "Sports CRM runs the business side of sport: members, fees, fixtures, venue hire and sponsors. Primeform tracks player load and helps coaches pick squads, and Sportsman is the on-site robotics and camera system for venues. Sports CRM has no training load, injury records or on-site equipment."
+          ],
+          [
+            "Can we switch the AI off?",
+            "Yes. Each AI feature can run as AI, as rules or be switched off, and one switch turns AI off for the whole organisation. Every result shows whether AI or rules produced it."
+          ],
+          [
+            "Does anything go out without a person?",
+            "No. Every email, message, quote and call an agent drafts waits in the approval inbox until a person approves it."
+          ],
+          [
+            "How are juniors protected?",
+            "Ages are worked out from each member's date of birth. A message to a member under 18 copies their guardian, and a photo cannot be posted while someone in it has no photo consent on record."
+          ],
+          [
+            "Does it connect to payments, messaging and calendars?",
+            "Families can follow fixtures through a calendar feed. Payment and messaging connections are set up for each organisation with the Formee team."
+          ],
+          [
+            "How is personal data handled?",
+            "Sports CRM is designed to support data access and deletion requests and retention periods. Its audit log shows whether a record has been changed."
+          ]
+        ],
+        "plans": {
+          "source": "Sports CRM docs (sports.zip, 12/10): 02_Sports_CRM_Concept_Design.docx ch.10 and 04_Sports_CRM_Stakeholder_Deck.pptx slide 10, 'Indicative price': Starter free up to 150 members, income from payment fees (fee rate not in the docs) / Pro $99 to $299 a month (what sets the price inside the range is not in the docs) / Enterprise annual contract. No annual billing or discount in the docs, so no toggle. Not sold online yet: Request a demo, no buy block. CEO to confirm (Zubair has final say, per the concept design).",
+          "sub": "Indicative prices from the Sports CRM plans, to be confirmed with the Formee team.",
+          "foot": "Prices in US dollars, before tax. Indicative prices, to be confirmed.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For grassroots clubs.",
+              "price": "Free",
+              "unit": "",
+              "note": "Payment fees apply.",
+              "cta": "demo",
+              "checks": [
+                "Up to 150 members",
+                "No monthly fee"
+              ]
+            },
+            {
+              "name": "Pro",
+              "lead": "For academies, venues and club sales teams.",
+              "price": "$99 to $299",
+              "unit": "/month",
+              "note": "Price set within the range with the Formee team.",
+              "cta": "demo",
+              "rec": true,
+              "checks": [
+                "Sponsorship and contracts",
+                "Messaging and equipment inventory",
+                "All AI features and most agents"
+              ]
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For leagues, federations and larger organisations.",
+              "price": "Custom",
+              "note": "Annual contract.",
+              "cta": "contact",
+              "checks": [
+                "Voice and sponsor fulfilment agents",
+                "Retention policies",
+                "Single sign-on and a service agreement"
+              ]
+            }
+          ]
         }
       }
     }

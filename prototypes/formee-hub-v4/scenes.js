@@ -2159,7 +2159,7 @@ window.FS = (() => {
       return `
       <div class="lx crm">
         <div class="ed-card crm-core">${I('layers', 16)}<span><b>AI CRM core</b><small>Approvals · feature switches · AI cap · audit</small></span></div>
-        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+7 more</span></div>
+        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+10 more</span></div>
       </div>`;
     },
     /* ---------- HospitalityPulse (v4, 12/09): AI CRM edition template, hp- prefix. Guests and rates are examples. ---------- */
@@ -5763,6 +5763,621 @@ window.FS = (() => {
         </div>
         <small class="tx-sw__key">${I('eye-off', 14)}Hidden, not deleted</small>
       </div>`;
+    },
+    /* ---------- LegalCRM (v4, 12/10): AI CRM edition, lw- prefix. One picture per feature, few words (user 12/10).
+       Names, dates and RM amounts are invented examples. No court, bank, messaging or e-filing service shown as connected. ---------- */
+    // Intake and conflict check: the same person written in a different order is matched and flagged for a person
+    lwConflict: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lw lw-cf">
+        <div class="lw-cf__pair">
+          <div class="lw-card lw-cf__rec"><span class="ui-avatar ui-avatar--amber">TW</span><b>Tan Wei Ming</b><small>New enquiry</small></div>
+          <span class="lw-cf__link" aria-hidden="true"><i>${I('link', 18)}</i></span>
+          <div class="lw-card lw-cf__rec"><span class="ui-avatar ui-avatar--amber">WT</span><b>Wei Ming Tan</b><small>Other side, 2025</small></div>
+        </div>
+        <span class="lw-flag">${I('user-check', 16)}Possible match · a lawyer checks</span>
+      </div>`;
+    },
+    // Court deadlines: one deadline from a court order, reminders 7, 3 and 1 day before, the computed date marked for a partner
+    lwCourt: () => {
+      const I = window.FI.icon;
+      const due = 24, rem = [17, 21, 23];
+      const days = [];
+      for (let d = 14; d <= 34; d++) days.push(d);
+      return `
+      <div class="lx lw lw-ct">
+        <div class="lw-card lw-cal">
+          <div class="lw-cal__h"><b>June 2027</b><small>${I('bell', 14)}7, 3 and 1 day before</small></div>
+          <div class="lw-cal__g">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<small>${d}</small>`).join('')}${days.map(d => d > 30
+            ? `<span class="is-out">${d - 30}</span>`
+            : d === due ? `<span class="is-due">${I('gavel', 14)}${d}</span>`
+            : rem.includes(d) ? `<span class="is-rem">${I('bell', 12)}${d}</span>`
+            : `<span>${d}</span>`).join('')}</div>
+        </div>
+        <div class="lw-card lw-due"><span class="lw-due__ic">${I('gavel', 18)}</span><span><b>File the defence</b><small>24 June · computed from the order</small></span><em>${I('circle-alert', 14)}Partner to confirm</em></div>
+      </div>`;
+    },
+    // Time to invoice: work suggests time entries, they become a draft invoice with SST, and it waits for the partner
+    lwInvoice: () => {
+      const I = window.FI.icon;
+      const acts = [['mail', '0.5 h'], ['phone', '1.0 h'], ['file-text', '1.5 h']];
+      return `
+      <div class="lx lw lw-inv">
+        <ul class="lw-inv__acts">${acts.map(([ic, h]) => `<li><span class="lw-dot">${I(ic, 16)}</span><b>+${h}</b></li>`).join('')}</ul>
+        <span class="lw-inv__wire" aria-hidden="true"></span>
+        <div class="lw-card lw-inv__doc">
+          <div class="lw-inv__h">${I('receipt', 18)}<b>Draft invoice</b></div>
+          <dl>
+            <dt>Fees · 3.0 h</dt><dd>RM 1,200.00</dd>
+            <dt>SST 8%</dt><dd>RM 96.00</dd>
+            <dt class="is-tot">Total</dt><dd class="is-tot">RM 1,296.00</dd>
+          </dl>
+          <span class="lw-wait">${I('clock', 14)}Waiting for the partner</span>
+        </div>
+      </div>`;
+    },
+    // Clients' account: a payout larger than the balance is blocked, and a mistake is put right with a reversing entry
+    lwTrust: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx lw lw-tr">
+        <div class="lw-card lw-led">
+          <div class="lw-led__h">${I('landmark', 18)}<b>Clients' account</b><small>RM</small></div>
+          <div class="lw-led__row"><span>Deposit</span><span class="is-in">+5,000.00</span><b>5,000.00</b></div>
+          <div class="lw-led__row"><span>Search fee</span><span>-300.00</span><b>4,700.00</b></div>
+          <div class="lw-led__row is-rev"><span>${I('undo-2', 14)}Reversal</span><span class="is-in">+300.00</span><b>5,000.00</b></div>
+          <div class="lw-led__row is-block"><span>${I('ban', 14)}Payout</span><span>-6,500.00</span><b>Blocked</b></div>
+        </div>
+        <span class="lw-flag lw-flag--red">${I('lock', 14)}Cannot go below zero</span>
+      </div>`;
+    },
+    // Client portal: the same screen in English, Bahasa Malaysia and Chinese, switched by the client
+    lwPortal: () => {
+      const I = window.FI.icon;
+      const bar = (on, t) => `<div class="lw-win__bar"><b>${t}</b><span class="lw-lang">${['EN', 'BM', '中文'].map(l => `<em class="${l === on ? 'is-on' : ''}">${l}</em>`).join('')}</span></div>`;
+      return `
+      <div class="lx lw lw-po">
+        <div class="lw-po__stack">
+          <div class="lw-card lw-win lw-win--b1">${bar('EN', 'Your matter')}</div>
+          <div class="lw-card lw-win lw-win--b2">${bar('中文', '您的案件')}</div>
+          <div class="lw-card lw-win lw-win--front">${bar('BM', 'Perkara anda')}
+            <div class="lw-win__row"><span class="lw-dot">${I('file-text', 16)}</span>Dokumen baharu</div>
+            <div class="lw-win__row"><span class="lw-dot">${I('receipt', 16)}</span>Invois<strong>RM 1,296.00</strong></div>
+          </div>
+        </div>
+      </div>`;
+    },
+    /* ---------- Marine and Aquatic CRM (v4, 12/10): AI CRM edition, mr- prefix. One picture per feature, few words, drawn large (user 12/10).
+       Boats, names, berths and amounts are invented examples. No payment, messaging, weather, e-signing or loan service shown as connected. ---------- */
+    // Built around the vessel: one boat with its size, its owner, and the berth, service and invoice linked to it
+    mrVessel: () => {
+      const I = window.FI.icon;
+      const links = [['anchor', 'Berth B7'], ['wrench', 'Service'], ['receipt', 'Invoice']];
+      return `
+      <div class="lx mr mr-ves">
+        <span class="mr-own"><span class="ui-avatar ui-avatar--amber">MK</span><b>Mia Kerr</b><small>Owner</small></span>
+        <div class="mr-ves__boat">
+          <span class="mr-dim mr-dim--loa"><i></i><b>12.4 m</b><i></i></span>
+          <div class="mr-ves__pic"><svg class="mr-side" viewBox="0 0 400 150" aria-hidden="true">
+            <path class="mr-side__sea" d="M0 96 Q25 90 50 96 T100 96 T150 96 T200 96 T250 96 T300 96 T350 96 T400 96 V150 H0 Z" />
+            <path class="mr-side__hull" d="M28 70 L388 62 Q382 92 350 120 L64 120 Q34 120 28 96 Z" stroke-width="2.5" stroke-linejoin="round" />
+            <path class="mr-side__stripe" d="M30 86 L374 80" stroke-width="5" stroke-linecap="round" />
+            <path class="mr-side__cabin" d="M118 70 L138 34 L262 34 L300 70 Z" stroke-width="2.5" stroke-linejoin="round" />
+            <path class="mr-side__glass" d="M150 44 H206 V60 H143 Z M216 44 H258 L274 60 H216 Z" />
+            <path class="mr-side__rail" d="M300 66 L376 60" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="mr-dim mr-dim--draft"><i></i><b>1.6 m</b></span></div>
+        </div>
+        <ul class="mr-ves__links">${links.map(([ic, t]) => `<li><span class="mr-dot">${I(ic, 20)}</span>${t}</li>`).join('')}</ul>
+      </div>`;
+    },
+    // Berths that fit: a pontoon with slips; the 12.4 m boat goes to the one free 14 m slip, the free 10 m slips are too short
+    mrBerth: () => {
+      const I = window.FI.icon;
+      const hull = '<svg class="mr-top" viewBox="0 0 40 100" aria-hidden="true"><path d="M20 3 C33 20 36 48 34 94 Q20 99 6 94 C4 48 7 20 20 3 Z" stroke-width="2.5" stroke-linejoin="round" /><path d="M12 56 H28 V78 H12 Z" class="mr-top__deck" /></svg>';
+      // [state, length in m, boat length share]
+      const top = [['boat', 12, .78], ['short', 10], ['boat', 14, .9], ['boat', 12, .74], ['boat', 15, .92]];
+      const bot = [['boat', 10, .7], ['fit', 14, .74], ['boat', 12, .76], ['short', 10], ['boat', 15, .88]];
+      const slip = ([st, m, l]) => `<span class="mr-slip is-${st}" style="--l:${l || 0}">${st === 'boat' || st === 'fit' ? hull : ''}${st !== 'boat' ? `<small>${m} m</small>` : ''}</span>`;
+      return `
+      <div class="lx mr mr-mar">
+        <div class="mr-mar__map">
+          <div class="mr-mar__row">${top.map(slip).join('')}</div>
+          <div class="mr-mar__dock"></div>
+          <div class="mr-mar__row mr-mar__row--b">${bot.map(slip).join('')}</div>
+        </div>
+        <span class="mr-fit">${I('circle-check', 18)}B7 fits the 12.4 m boat</span>
+      </div>`;
+    },
+    // Service and haul-out: the boat lifted out of the water, and its work order from haul-out to launch
+    mrYard: () => {
+      const I = window.FI.icon;
+      const steps = [['done', 'Haul out', 'Mon'], ['now', 'Antifoul', 'Today'], ['next', 'Launch', 'Fri']];
+      return `
+      <div class="lx mr mr-yard">
+        <svg class="mr-lift" viewBox="0 0 260 230" aria-hidden="true">
+          <path class="mr-lift__ground" d="M0 214 H260" stroke-width="3" stroke-linecap="round" />
+          <path class="mr-lift__frame" d="M22 212 V26 H238 V212" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+          <path class="mr-lift__sling" d="M78 30 V134 M182 30 V134" stroke-width="3" stroke-linecap="round" />
+          <path class="mr-side__hull" d="M40 96 L236 90 Q232 112 214 130 L62 130 Q44 130 40 114 Z" stroke-width="2.5" stroke-linejoin="round" />
+          <path class="mr-side__stripe" d="M42 106 L226 101" stroke-width="4" stroke-linecap="round" />
+          <path class="mr-side__cabin" d="M92 96 L104 72 L170 72 L190 96 Z" stroke-width="2.5" stroke-linejoin="round" />
+          <path class="mr-side__glass" d="M110 78 H134 V90 H106 Z M142 78 H166 L174 90 H142 Z" />
+          <path class="mr-lift__sling" d="M66 132 Q78 142 90 132 M170 132 Q182 142 194 132" stroke-width="3" stroke-linecap="round" />
+          <circle class="mr-lift__wheel" cx="22" cy="206" r="8" stroke-width="3" />
+          <circle class="mr-lift__wheel" cx="238" cy="206" r="8" stroke-width="3" />
+        </svg>
+        <ol class="mr-wo">${steps.map(([st, t, d]) => `<li class="is-${st}"><span class="mr-wo__mark">${st === 'done' ? I('check', 16) : st === 'now' ? I('wrench', 16) : ''}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+      </div>`;
+    },
+    // Charters, dives and tickets: one dive trip seen from above, seats booked, waivers kept as restricted documents (12/10: 'waiver missing' check removed, not in the summary)
+    mrDive: () => {
+      const I = window.FI.icon;
+      const seats = ['ok', 'ok', 'ok', 'ok', 'free', 'ok', 'ok', 'ok', 'ok', 'ok'];
+      return `
+      <div class="lx mr mr-dive">
+        <div class="mr-dive__h"><span class="mr-trip">${I('waves', 18)}Reef dive · Sat 8:00</span><b>9 of 10</b></div>
+        <div class="mr-dive__boat">
+          <svg class="mr-deck" viewBox="0 0 440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 Q6 6 22 6 H300 C380 6 426 50 434 85 C426 120 380 164 300 164 H22 Q6 164 6 150 Z" stroke-width="3" stroke-linejoin="round" /></svg>
+          <span class="mr-dive__helm"></span>
+          <div class="mr-seats">${seats.map(s => `<span class="mr-seat is-${s}">${s === 'ok' ? I('check', 16) : s === 'miss' ? I('file-pen-line', 16) : ''}</span>`).join('')}</div>
+        </div>
+        <span class="mr-flag mr-flag--note">${I('lock', 16)}Waivers kept private</span>
+      </div>`;
+    },
+    // Approval first: an agent's draft offer waits for a person, expires after 72 hours, and is checked again when it sends
+    mrApprove: () => {
+      const I = window.FI.icon;
+      const C = 2 * Math.PI * 26, left = 71 / 72;
+      return `
+      <div class="lx mr mr-ap">
+        <div class="mr-ap__card">
+          <div class="mr-ap__top">
+            <span class="mr-dot">${I('sparkles', 20)}</span>
+            <span class="mr-ap__what"><small>Agent draft</small><b>Berth offer · B7</b></span>
+            <span class="mr-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" stroke-width="6" class="mr-ring__bg" /><circle cx="32" cy="32" r="26" stroke-width="6" class="mr-ring__fg" stroke-dasharray="${(C * left).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)" stroke-linecap="round" /></svg><span class="mr-ring__t"><b>71 h</b><small>left</small></span></span>
+          </div>
+          <div class="mr-ap__price">$1,240<small>a month</small></div>
+          <div class="mr-ap__chk"><small>Checked again when it sends</small>
+            <span>${['Consent', 'Price floor', 'Reply window'].map(t => `<em>${I('check', 14)}${t}</em>`).join('')}</span>
+          </div>
+          <div class="mr-ap__btns"><span class="mr-ap__ok">${I('check', 16)}Approve</span><span class="mr-ap__no">Reject</span></div>
+        </div>
+      </div>`;
+    },
+    /* ---------- Sports CRM (v4, 12/10): AI CRM edition, sc- prefix. One picture per feature, few words, drawn large.
+       Clubs, families, sponsors, teams and amounts are invented examples. No payment, messaging or calendar service shown as connected. ---------- */
+    // Members and families: one household as a small tree, guardian on top, two juniors with their teams, and the season's fees for the family ($200 + $160 = $360, paid $240 + due $120)
+    scFamily: () => {
+      const I = window.FI.icon;
+      const kids = [['LO', 'Leo', '13', 'U14 Hawks'], ['ZO', 'Zara', '9', 'U10 Comets']];
+      return `
+      <div class="lx sc sc-fam">
+        <span class="sc-who sc-who--lead"><span class="ui-avatar ui-avatar--amber">AO</span><span><b>Ama Okafor</b><small>Guardian</small></span></span>
+        <div class="sc-fam__kids">${kids.map(([ini, n, age, team]) => `
+          <span class="sc-kid"><span class="ui-avatar ui-avatar--amber">${ini}</span><b>${n}<em>${age}</em></b><span class="sc-team">${I('shirt', 14)}${team}</span></span>`).join('')}
+        </div>
+        <div class="sc-fam__fee">
+          <span class="sc-fam__fee-h"><b>Season fees</b><b>$360</b></span>
+          <span class="sc-bar"><i class="is-paid" style="flex:240"></i><i class="is-due" style="flex:120"></i></span>
+          <span class="sc-fam__fee-k"><small><i class="is-paid"></i>Paid $240</small><small><i class="is-due"></i>Due $120</small></span>
+        </div>
+      </div>`;
+    },
+    // Fixtures and venue hire: one Saturday on a pitch-by-time grid; matches and hired slots share it, and a match dropped on a hired slot is flagged
+    scFixtures: () => {
+      const I = window.FI.icon;
+      const times = ['9:00', '10:30', '12:00', '1:30'];
+      // [kind, label] per slot: m = match, h = hired, '' = free, x = clash
+      const rows = [
+        ['Pitch 1', [['m', 'U10'], ['m', 'U12'], ['', ''], ['h', 'Hired']]],
+        ['Pitch 2', [['m', 'U14'], ['h', 'Hired'], ['x', 'U16'], ['m', 'U18']]],
+        ['Court A', [['', ''], ['m', 'U11'], ['m', 'U13'], ['h', 'Hired']]]
+      ];
+      return `
+      <div class="lx sc sc-fx">
+        <div class="sc-fx__h"><b>${I('calendar', 18)}Saturday</b><span class="sc-chip">${I('calendar-check', 14)}Family calendar feed</span></div>
+        <div class="sc-fx__grid">
+          <span></span>${times.map(t => `<span class="sc-fx__t">${t}</span>`).join('')}
+          ${rows.map(([v, slots]) => `<span class="sc-fx__v">${v}</span>${slots.map(([k, l]) => `<span class="sc-slot${k ? ` is-${k}` : ''}">${k === 'x' ? `${I('triangle-alert', 14)}` : ''}${l}</span>`).join('')}`).join('')}
+        </div>
+        <span class="sc-flag">${I('triangle-alert', 16)}Pitch 2 is hired at 12:00</span>
+      </div>`;
+    },
+    // Sponsors: one deal and the assets it bought, drawn as the things themselves ($8,000 + $6,000 + $4,000 = $18,000)
+    scSponsor: () => {
+      const I = window.FI.icon;
+      const posts = Array.from({ length: 10 }, (_, i) => `<i${i < 6 ? ' class="is-on"' : ''}></i>`).join('');
+      return `
+      <div class="lx sc sc-sp">
+        <div class="sc-sp__deal"><span class="sc-sp__logo">K</span><span><b>Kestrel Motors</b><small>Season deal</small></span><strong>$18,000</strong></div>
+        <div class="sc-sp__assets">
+          <figure class="sc-asset">
+            <svg class="sc-shirt" viewBox="0 0 120 100" aria-hidden="true"><path class="sc-shirt__body" d="M42 8 Q60 20 78 8 L106 20 L116 46 L96 52 L94 94 H26 L24 52 L4 46 L14 20 Z" stroke-width="2.5" stroke-linejoin="round" /><path class="sc-shirt__patch" d="M98 26 L108 44 L96 48 L90 32 Z" /></svg>
+            <figcaption><b>Sleeve</b><small>$8,000</small></figcaption><span class="sc-ok">${I('check', 14)}</span>
+          </figure>
+          <figure class="sc-asset">
+            <span class="sc-board"><span>KESTREL</span></span>
+            <figcaption><b>Pitch-side board</b><small>$6,000</small></figcaption><span class="sc-ok">${I('check', 14)}</span>
+          </figure>
+          <figure class="sc-asset">
+            <span class="sc-phone"><span class="sc-phone__grid">${posts}</span></span>
+            <figcaption><b>6 of 10 posts</b><small>$4,000</small></figcaption>
+          </figure>
+        </div>
+        <span class="sc-chip sc-chip--soft">${I('handshake', 14)}Renewal talk in November</span>
+      </div>`;
+    },
+    // Safe for youth sport: a message to a 13-year-old copies the guardian; a photo can't be posted while one person in it has no photo consent
+    scGuardian: () => {
+      const I = window.FI.icon;
+      const fig = (k) => `<span class="sc-fig${k ? ` ${k}` : ''}"><i></i><i></i></span>`;
+      return `
+      <div class="lx sc sc-yt">
+        <div class="sc-msg">
+          <div class="sc-msg__to"><small>To</small><span class="sc-to"><span class="ui-avatar ui-avatar--amber">LO</span>Leo, 13</span><span class="sc-to is-auto">${I('link', 14)}Ama Okafor, guardian</span></div>
+          <p>Training moves to 5 pm on Thursday.</p>
+        </div>
+        <div class="sc-post">
+          <div class="sc-photo">${fig('')}${fig('is-hold')}${fig('')}</div>
+          <div class="sc-post__side"><span class="sc-flag">${I('camera-off', 16)}No photo consent</span><span class="sc-post__btn">${I('lock', 14)}Post</span></div>
+        </div>
+      </div>`;
+    },
+    // Fees and reminders: a $360 season fee in three instalments; the June one is overdue, and the drafted reminder waits for approval
+    scFees: () => {
+      const I = window.FI.icon;
+      const parts = [['paid', 'Feb', 'Paid'], ['paid', 'Apr', 'Paid'], ['due', 'Jun', 'Overdue']];
+      return `
+      <div class="lx sc sc-fee">
+        <div class="sc-fee__h"><b>Season fee · Leo Okafor</b><strong>$360</strong></div>
+        <ol class="sc-inst">${parts.map(([k, m, st]) => `<li class="is-${k}"><span class="sc-inst__amt">$120</span><small>${m}</small><em>${k === 'paid' ? I('check', 14) : I('clock', 14)}${st}</em></li>`).join('')}</ol>
+        <div class="sc-draft">
+          <span class="sc-draft__h"><span class="sc-dot">${I('sparkles', 16)}</span><b>Reminder draft</b><em>Waiting for you</em></span>
+          <p>Hi Ama, Leo's June instalment of $120 is now due.</p>
+          <span class="sc-draft__btns"><span class="is-ok">${I('check', 14)}Approve</span><span>Edit</span></span>
+        </div>
+      </div>`;
+    },
+    // AI minis (Sports CRM): small screens with an input and what AI or rules made of it
+    scMiniChurn: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx sc-m"><div class="sc-m__card">
+        <span class="sc-m__row"><span class="ui-avatar ui-avatar--amber">PS</span><b>Priya S · U14</b><em class="sc-tag">AI</em></span>
+        <span class="sc-m__risk"><small>Churn risk</small><span class="sc-bar"><i class="is-due" style="flex:72"></i><i style="flex:28"></i></span><b>High</b></span>
+        <span class="sc-m__why">${I('lightbulb', 12)}4 sessions missed · fee overdue</span>
+      </div></div>`;
+    },
+    scMiniRules: () => `
+      <div class="lx sc-m"><div class="sc-m__card">
+        <span class="sc-m__res"><span>Lead score <b>64</b></span><em class="sc-tag">AI · 0.82</em></span>
+        <span class="sc-m__res"><span>Churn risk <b>Low</b></span><em class="sc-tag is-rules">Rules</em></span>
+        <span class="sc-m__why">${window.FI.icon('info', 12)}AI unsure (0.48), rules used</span>
+      </div></div>`,
+    scMiniClause: () => `
+      <div class="lx sc-m"><div class="sc-m__doc">
+        <span class="sc-m__lines"><i></i><i class="is-hl"></i><i></i><i class="is-hl is-s"></i><i></i><i class="is-hl"></i></span>
+        <span class="sc-m__out">${[['Term', '2 seasons'], ['Exclusive', 'Motor trade'], ['Notice', '60 days']].map(([k, v]) => `<span><small>${k}</small><b>${v}</b></span>`).join('')}</span>
+      </div></div>`,
+    scMiniKit: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx sc-m"><div class="sc-m__kit">
+        <span class="sc-m__pic"><span class="sc-fig is-kit"><i></i><i></i></span><span class="sc-fig is-kit"><i></i><i></i></span></span>
+        <span class="sc-m__arrow">${I('arrow-right', 16)}</span>
+        <span class="sc-m__match"><span class="sc-m__sw"><i class="is-a"></i><i class="is-b"></i></span><b>U12 Hawks</b><small>Home kit</small></span>
+      </div></div>`;
+    },
+    /* ---------- CloseBird (v4, 12/10): standalone AI sales agent, cb- prefix. One picture per feature, few words, drawn large.
+       People, companies and amounts are invented examples. No channel, calendar or CRM service shown by name or as connected. ---------- */
+    // Prospects found and researched: one prospect pulled from the found list, two research notes, and the first email drafted from them
+    cbResearch: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx cb cb-res">
+        <div class="cb-res__who">
+          <span class="cb-res__found">${I('search', 14)}Prospects found</span>
+          <div class="cb-res__deck"><i></i><i></i>
+            <div class="cb-card cb-pro">
+              <span class="cb-pro__h"><span class="ui-avatar ui-avatar--amber">NR</span><span><b>Nadia Reyes</b><small>Harbourline Freight</small></span></span>
+              <ul class="cb-facts"><li><span>1</span>Opened a new depot</li><li><span>2</span>Hiring drivers</li></ul>
+            </div>
+          </div>
+        </div>
+        <span class="cb-arrow">${I('arrow-right', 22)}</span>
+        <div class="cb-card cb-draft">
+          <span class="cb-draft__h"><span class="cb-dot">${I('sparkles', 16)}</span><b>First email</b></span>
+          <p>Hi Nadia, congrats on the <mark><sup>1</sup>new depot</mark>. With <mark><sup>2</sup>more drivers</mark> on the road, route planning gets harder.</p>
+          <span class="cb-wait">${I('clock', 14)}Waiting for approval</span>
+        </div>
+      </div>`;
+    },
+    // One conversation per person: email, messaging, a call and a social message, all in Nadia's one thread
+    cbThread: () => {
+      const I = window.FI.icon;
+      const msgs = [['mail', 'out', 'Quick idea for your new depot', 'Email · Mon'], ['message-circle', 'in', 'Can you call me Thursday?', 'Messaging · Tue'], ['phone', 'out', 'Call · 6 min', 'Notes added · Thu'], ['at-sign', 'in', 'Sharing this with our fleet lead', 'Social · Fri']];
+      return `
+      <div class="lx cb cb-thr">
+        <span class="cb-thr__who"><span class="ui-avatar ui-avatar--amber">NR</span><b>Nadia Reyes</b><small>One conversation</small></span>
+        <ol class="cb-thr__list">${msgs.map(([ic, dir, t, d]) => `
+          <li class="is-${dir}"><span class="cb-thr__ch">${I(ic, 18)}</span><span class="cb-bub"><b>${t}</b><small>${d}</small></span></li>`).join('')}
+        </ol>
+      </div>`;
+    },
+    // Checked before every send: three drafts meet the rules engine; one is sent, one held for quiet hours, one blocked by an opt-out
+    cbGate: () => {
+      const I = window.FI.icon;
+      const rows = [['mail', 'Nadia R.', 'ok', 'check', 'Sent', ''], ['message-circle', 'Omar K.', 'hold', 'hourglass', 'Held', 'Quiet hours, until 9:00 am'], ['phone', 'Lee W.', 'no', 'ban', 'Blocked', 'Opted out, every channel stops']];
+      return `
+      <div class="lx cb cb-gate">
+        <div class="cb-gate__grid">
+          ${rows.map(([ic, who, k, oi, t, d], i) => `
+          <span class="cb-gate__in" style="grid-row:${i + 1}">${I(ic, 16)}${who}</span>
+          <span class="cb-gate__out is-${k}" style="grid-row:${i + 1}"><span class="cb-gate__mark">${I(oi, 16)}</span><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span></span>`).join('')}
+          <span class="cb-gate__wall"><span class="cb-dot">${I('shield-check', 20)}</span><b>Rules</b></span>
+        </div>
+        <span class="cb-chip">${I('file-text', 14)}Each decision logged with its rule and reason</span>
+      </div>`;
+    },
+    // Price within your rules: list $12,000, cap 10% ($10,800), floor $10,500. The agent offered 5% ($11,400); the buyer asks 12% ($10,560), past the cap, so a person decides
+    cbPrice: () => {
+      const I = window.FI.icon;
+      const lo = 10200, hi = 12000, x = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
+      return `
+      <div class="lx cb cb-neg">
+        <div class="cb-neg__h"><small>Annual plan</small><b>$12,000</b></div>
+        <div class="cb-neg__scale" style="--fl:${x(10500)};--cap:${x(10800)}">
+          <span class="cb-pin is-ask" style="--x:${x(10560)}"><b>Ask $10,560</b><i></i></span>
+          <span class="cb-pin is-offer" style="--x:${x(11400)}"><b>Offer $11,400</b><i></i></span>
+          <div class="cb-neg__track"><i class="is-below"></i><i class="is-person"></i><i class="is-agent"></i></div>
+          <span class="cb-tick" style="--x:${x(10500)}"><b>$10,500</b><small>Floor</small></span>
+          <span class="cb-tick" style="--x:${x(10800)}"><b>$10,800</b><small>Cap 10%</small></span>
+          <span class="cb-tick is-end" style="--x:100"><b>$12,000</b><small>List</small></span>
+        </div>
+        <div class="cb-neg__talk">
+          <span class="cb-bub is-in"><b>Can you do 12% off?</b></span>
+          <span class="cb-bub is-out"><b>Let me check with the team.</b></span>
+        </div>
+        <span class="cb-flag">${I('user-check', 16)}A person decides</span>
+      </div>`;
+    },
+    // Meetings booked, CRM kept up to date: the reply picks one of the offered times, the slot fills, and the deal moves to Meeting booked in your CRM
+    cbMeet: () => {
+      const I = window.FI.icon;
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+      // per time row, per day: '' free, b busy, o offered, k booked
+      const rows = [['9:00', ['b', '', 'o', '', 'b']], ['10:00', ['', 'b', '', 'k', '']], ['11:00', ['b', 'o', '', 'b', '']]];
+      return `
+      <div class="lx cb cb-meet">
+        <span class="cb-bub is-in cb-meet__reply"><span class="ui-avatar ui-avatar--amber">NR</span><b>Thursday at 10 works.</b></span>
+        <div class="cb-cal">
+          <span></span>${days.map(d => `<span class="cb-cal__d">${d}</span>`).join('')}
+          ${rows.map(([t, cells]) => `<span class="cb-cal__t">${t}</span>${cells.map(c => `<span class="cb-slot${c ? ` is-${c}` : ''}">${c === 'k' ? `${I('calendar-check', 14)}Nadia R.` : ''}</span>`).join('')}`).join('')}
+        </div>
+        <div class="cb-crm">
+          <span class="cb-crm__src">${I('database', 16)}Your CRM</span>
+          <span class="cb-crm__stage">Talking</span><span class="cb-crm__arr">${I('arrow-right', 14)}</span><span class="cb-crm__stage is-now">${I('check', 14)}Meeting booked</span>
+        </div>
+      </div>`;
+    },
+    // Industry card (Sales and Marketing): one person, four channels, one thread, a booked meeting
+    cbMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="cb-mini">
+        <span class="cb-mini__h"><span class="ui-avatar ui-avatar--amber">NR</span><b>Nadia Reyes</b><span class="cb-mini__ch">${['mail', 'message-circle', 'phone', 'at-sign'].map(ic => I(ic, 12)).join('')}</span></span>
+        <span class="cb-mini__bub">Thursday at 10 works.</span>
+        <span class="cb-mini__ok">${I('calendar-check', 12)}Meeting booked · Thu 10:00</span>
+      </div></div>`;
+    },
+    /* ---------- PostHub (v4, 12/10): standalone desktop posting app, phb- prefix (ph- is taken by .ph-visual). One picture per feature,
+       few words, drawn large. Video frames are simple drawn shapes, not photos. No platform names: versions are aspect-ratio frames. ---------- */
+    // A drawn video frame: sky, sun, ground and one adult silhouette. r = CSS aspect ratio, e.g. '9 / 16'
+    phbFrame: (r, cls = '') => `<span class="phb-fr ${cls}" style="aspect-ratio:${r}"><i class="phb-fr__sun"></i><i class="phb-fr__ground"></i><i class="phb-fr__who"></i></span>`,
+    // The reel, cut for you: a 0:58 waveform with two silences and an "um" cut out, then the tighter 0:41 reel (48 bars x 1.21 s, 14 cut = 34 kept)
+    phbCut: () => {
+      const I = window.FI.icon;
+      const N = 48, cuts = [[10, 6, 'Silence'], [25, 3, 'um'], [37, 5, 'Silence']];
+      const cutOf = i => cuts.find(([a, n]) => i >= a && i < a + n), inCut = i => !!cutOf(i);
+      const h = i => inCut(i) ? (cutOf(i)[2] === 'um' ? 34 : 6) : Math.round(28 + 62 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .53)));
+      const bars = Array.from({ length: N }, (_, i) => `<i${inCut(i) ? ' class="is-cut"' : ''} style="--h:${h(i)}%"></i>`).join('');
+      const kept = Array.from({ length: N }, (_, i) => i).filter(i => !inCut(i)).map(i => `<i style="--h:${h(i)}%"></i>`).join('');
+      return `
+      <div class="lx phb phb-cut">
+        <div class="phb-cut__row">
+          <span class="phb-time">0:58</span>
+          <div class="phb-wave">${bars}${cuts.map(([a, n, t]) => `<span class="phb-wave__cut" style="--a:${(a / N * 100).toFixed(2)};--n:${(n / N * 100).toFixed(2)}"><b>${I('scissors', 12)}${t}</b></span>`).join('')}</div>
+        </div>
+        <span class="phb-down">${I('arrow-down', 20)}</span>
+        <div class="phb-cut__row">
+          <span class="phb-time is-now">0:41</span>
+          <div class="phb-wave is-after" style="--w:${(34 / N * 100).toFixed(2)}">${kept}</div>
+        </div>
+      </div>`;
+    },
+    // A version for every frame: one landscape clip, four versions at equal height, each with its own caption lines
+    phbFan: () => {
+      const I = window.FI.icon, F = window.FS.SCENES.phbFrame;
+      const v = [['9 / 16', '9:16'], ['4 / 5', '4:5'], ['1 / 1', '1:1'], ['16 / 9', '16:9']];
+      return `
+      <div class="lx phb phb-fan">
+        <div class="phb-fan__src">${F('16 / 9', 'is-src')}<span class="phb-tag">${I('film', 12)}Your clip</span></div>
+        <span class="phb-down">${I('arrow-down', 20)}</span>
+        <div class="phb-fan__row">${v.map(([r, t]) => `
+          <span class="phb-fan__v">${F(r)}<b>${t}</b><span class="phb-cap"><i></i><i></i></span></span>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Subtitles: one landscape frame with English and Simplified Chinese lines on screen, and the language chips below (two picked = bilingual)
+    phbSubs: () => {
+      const I = window.FI.icon, F = window.FS.SCENES.phbFrame;
+      const langs = [['English', 1], ['简体中文', 1], ['繁體中文', 0], ['日本語', 0], ['한국어', 0]];
+      return `
+      <div class="lx phb phb-subs">
+        <div class="phb-subs__frame">${F('16 / 9', 'is-big')}
+          <span class="phb-subs__lines"><span>Doors open at nine tomorrow.</span><span lang="zh-Hans">明天九点开门。</span></span>
+        </div>
+        <div class="phb-langs">${langs.map(([t, on]) => `<span class="phb-lang${on ? ' is-on' : ''}">${on ? I('check', 14) : ''}${t}</span>`).join('')}</div>
+      </div>`;
+    },
+    // Say what you want: hold Ctrl + Space, speak, and the request becomes three edits
+    phbVoice: () => {
+      const I = window.FI.icon;
+      const steps = [['scissors', '6 pauses cut'], ['ratio', '9:16'], ['image', 'Cover added']];
+      return `
+      <div class="lx phb phb-voice">
+        <div class="phb-voice__keys"><kbd>Ctrl</kbd><span>+</span><kbd class="is-wide">Space</kbd><span class="phb-mic">${I('mic', 22)}</span></div>
+        <span class="phb-said">${I('audio-waveform', 18)}<b>“Cut the pauses and make it vertical.”</b></span>
+        <span class="phb-down">${I('arrow-down', 20)}</span>
+        <div class="phb-voice__plan">${steps.map(([ic, t], i) => `${i ? `<span class="phb-voice__arr">${I('arrow-right', 16)}</span>` : ''}<span class="phb-step">${I(ic, 16)}${t}</span>`).join('')}</div>
+      </div>`;
+    },
+    // Nothing posts until you say yes: the top post in the approval list, four versions (three direct, one assisted), a suggested time and a locked Post
+    phbApprove: () => {
+      const I = window.FI.icon, F = window.FS.SCENES.phbFrame;
+      const v = [['9 / 16', '9:16', 'Direct'], ['4 / 5', '4:5', 'Direct'], ['16 / 9', '16:9', 'Direct'], ['1 / 1', '1:1', 'Assisted']];
+      return `
+      <div class="lx phb phb-ok">
+        <div class="phb-ok__stack"><i></i><i></i>
+          <div class="phb-card phb-ok__card">
+            <div class="phb-ok__h">${F('9 / 16', 'is-thumb')}<span><b>Open day reel</b><span class="phb-sug">${I('calendar-clock', 14)}Thu 6:30 pm · Suggested</span></span></div>
+            <div class="phb-ok__dest">${v.map(([r, t, k]) => `<span class="phb-dest${k === 'Assisted' ? ' is-as' : ''}"><span class="phb-dest__fr" style="aspect-ratio:${r}"></span><b>${t}</b><small>${k === 'Assisted' ? I('external-link', 11) : ''}${k}</small></span>`).join('')}</div>
+            <div class="phb-ok__foot"><span class="phb-post">${I('lock', 15)}Post</span><span class="phb-yes">${I('check', 15)}Yes</span></div>
+          </div>
+        </div>
+      </div>`;
+    },
+    // Industry card (Sales and Marketing): a vertical frame with bilingual subtitles between a 4:5 and a 16:9 version, waiting for a yes
+    phbMini: () => {
+      const I = window.FI.icon, F = window.FS.SCENES.phbFrame;
+      return `
+      <div class="lx ed edm"><div class="phb-mini">
+        <div class="phb-mini__row">${F('4 / 5', 'is-side')}<span class="phb-mini__main">${F('9 / 16')}<span class="phb-mini__sub"><span>Doors open at nine.</span><span lang="zh-Hans">九点开门。</span></span></span>${F('16 / 9', 'is-side')}</div>
+        <span class="phb-mini__ok">${I('lock', 12)}Posts after you approve</span>
+      </div></div>`;
+    },
+    /* ---------- Pulse Ledger (v4, 12/10): cloud accounting with a CRM, pld- prefix (pl- is Plotara). One picture per feature, few words,
+       drawn large. Companies, people and amounts are invented; Australian examples in A$, Malaysian ones in RM. No bank, payment or
+       accounting service shown by name; government schemes only as what the product is designed to support. ---------- */
+    // Reconcile with a reason: one bank line, the invoice an agent matched it to, the confidence and the reason, waiting for a person
+    pldMatch: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx pld pld-match">
+        <div class="pld-match__pair">
+          <div class="pld-card pld-line">
+            <span class="pld-tag">${I('landmark', 14)}Bank line · 3 Aug</span>
+            <b class="pld-amt is-in">+A$1,650.00</b>
+            <small>BRIGHTLINE STUDIO INV1038</small>
+          </div>
+          <span class="pld-link"><span class="pld-ring" style="--p:94"><b>94%</b></span></span>
+          <div class="pld-card pld-inv">
+            <span class="pld-tag">${I('file-text', 14)}Invoice INV-1038</span>
+            <b class="pld-amt">A$1,650.00</b>
+            <small>Brightline Studio · due 1 Aug</small>
+          </div>
+        </div>
+        <div class="pld-why">
+          <span class="pld-dot">${I('sparkles', 16)}</span>
+          <p>Same amount, and the reference names INV-1038.</p>
+          <span class="pld-acts"><em>Change</em><em class="is-go">${I('check', 14)}Approve</em></span>
+        </div>
+      </div>`;
+    },
+    // Tax returns ready for sign-off: an Australian GST return prepared from the books (10% of A$12,000 = A$1,200; 1,200 - 450 = 750), Lodge locked until a person signs off
+    pldReturn: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx pld pld-ret">
+        <div class="pld-card pld-ret__card">
+          <div class="pld-ret__h"><span><b>BAS · July</b><small>Harbour Creative</small></span><span class="pld-flag">AU</span></div>
+          <ul class="pld-ret__rows">
+            <li><span>Sales</span><b>A$12,000</b></li>
+            <li><span>GST on sales</span><b>A$1,200</b></li>
+            <li><span>GST on purchases</span><b>- A$450</b></li>
+          </ul>
+          <div class="pld-ret__net"><span>GST to pay</span><b>A$750</b></div>
+          <div class="pld-ret__foot">
+            <span class="pld-wait">${I('clock', 14)}Waiting for sign-off</span>
+            <span class="pld-lodge">${I('lock', 14)}Lodge</span>
+          </div>
+        </div>
+        <span class="pld-chip">${I('book-open-check', 14)}Prepared from the posted books</span>
+      </div>`;
+    },
+    // E-invoices with their status: a Malaysian invoice (RM 2,000.00 + RM 160.00 service tax = RM 2,160.00) stamped Validated, with its status track
+    pldEinvoice: () => {
+      const I = window.FI.icon;
+      const steps = [['Approved', 'by Aiman'], ['Submitted', '3 Aug, 10:12'], ['Validated', '3 Aug, 10:13']];
+      return `
+      <div class="lx pld pld-ein">
+        <div class="pld-card pld-paper">
+          <div class="pld-paper__h"><b>Invoice INV-2207</b><span class="pld-flag">MY</span></div>
+          <small>Sinar Kopi Sdn Bhd</small>
+          <ul class="pld-ret__rows">
+            <li><span>Design services</span><b>RM 2,000.00</b></li>
+            <li><span>Service tax</span><b>RM 160.00</b></li>
+          </ul>
+          <div class="pld-ret__net"><span>Total</span><b>RM 2,160.00</b></div>
+          <span class="pld-stamp">${I('badge-check', 18)}Validated</span>
+        </div>
+        <div class="pld-track">
+          <span class="pld-track__h">${I('send', 14)}MyInvois e-invoice</span>
+          <ol>${steps.map(([t, d]) => `<li><span class="pld-track__dot">${I('check', 12)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // Every client company at a glance: a practice console with four client companies and where each close stands
+    pldPractice: () => {
+      const I = window.FI.icon;
+      const rows = [['Harbour Creative', 'AU', 'BAS 21 Aug', 0, 0, 'ok', 'Closed'], ['Sinar Kopi', 'MY', 'SST 31 Aug', 12, 3, 'run', 'In progress'], ['Brightline Studio', 'AU', 'BAS 21 Aug', 4, 0, 'rev', 'To review'], ['Tanjung Supplies', 'MY', 'Pay run 28 Aug', 0, 1, 'run', 'In progress']];
+      return `
+      <div class="lx pld pld-prac">
+        <div class="pld-card pld-prac__card">
+          <div class="pld-prac__h"><span class="pld-dot">${I('building-2', 16)}</span><b>Your clients · July close</b></div>
+          <div class="pld-prac__grid">
+            <span class="pld-prac__th">Client</span><span class="pld-prac__th">To reconcile</span><span class="pld-prac__th">Missing receipts</span><span class="pld-prac__th">Close</span>
+            ${rows.map(([n, c, nx, r, m, k, st]) => `
+            <span class="pld-prac__who"><b>${n}<span class="pld-flag">${c}</span></b><small>Next: ${nx}</small></span>
+            <span class="pld-num${r ? ' is-on' : ''}">${r}</span>
+            <span class="pld-num${m ? ' is-on' : ''}">${m}</span>
+            <span class="pld-prac__st"><span class="pld-st is-${k}">${k === 'ok' ? I('check', 12) : ''}${st}</span></span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    },
+    // Clients and books on one record: one contact with the pipeline stage and two unpaid invoices (1,320 + 880 = 2,200), a reminder draft waiting
+    pldContact: () => {
+      const I = window.FI.icon;
+      const stages = [['Lead', 'done'], ['Quote', 'done'], ['Won', 'now']];
+      return `
+      <div class="lx pld pld-con">
+        <div class="pld-card pld-con__card">
+          <div class="pld-con__h"><span class="ui-avatar ui-avatar--amber">DR</span><span><b>Daniel Reyes</b><small>Reyes Plumbing</small></span></div>
+          <ol class="pld-stages">${stages.map(([t, k]) => `<li class="is-${k}">${k === 'done' ? I('check', 12) : ''}${t}</li>`).join('')}</ol>
+          <div class="pld-con__sec"><span>Unpaid invoices</span><b>A$2,200</b></div>
+          <ul class="pld-con__invs">
+            <li><span>INV-1042</span><b>A$1,320</b><em class="is-late">5 days overdue</em></li>
+            <li><span>INV-1051</span><b>A$880</b><em>Due 12 Aug</em></li>
+          </ul>
+        </div>
+        <span class="pld-wait">${I('sparkles', 14)}Reminder drafted · waiting for approval</span>
+      </div>`;
+    },
+    // Industry card (Sales and Marketing): a bank line matched to an invoice, 94%, waiting for approval
+    pldMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="pld-mini">
+        <div class="pld-mini__row">
+          <span class="pld-mini__c"><small>${I('landmark', 12)}Bank line</small><b>+A$1,650.00</b></span>
+          <span class="pld-mini__pct">94%</span>
+          <span class="pld-mini__c"><small>${I('file-text', 12)}INV-1038</small><b>A$1,650.00</b></span>
+        </div>
+        <span class="pld-mini__ok">${I('user-check', 12)}Posted after a person approves</span>
+      </div></div>`;
     }
   };
 

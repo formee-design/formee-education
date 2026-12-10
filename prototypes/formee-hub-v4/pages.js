@@ -176,7 +176,7 @@
   // plans list those plans, contact tools say they are priced with the Formee team, and each industry bundle gets its own row.
   // Price list rows, shared by "All industries" and one chosen industry (pricing page, 2026-12-03)
   const apCell = (m, a) => `<td class="ap-price"><b>${priceSpan(m, a, '$')}</b><small>/mo</small></td>`;
-  const apPlanList = pl => pl.items.map(it => `<span class="ap-plan"><b>${it.name}</b> ${it.m != null ? `${priceSpan(it.m, it.a ?? it.m, '$')}${it.unit || '/mo'}` : `${it.price}${it.unit ? (it.unit[0] === '/' ? '' : ' ') + it.unit : ''}`}</span>`).join(''); // 12/10: space before word units (Picker "6% of the order")
+  const apPlanList = pl => pl.items.map(it => `<span class="ap-plan"><b>${it.name}</b> ${it.m != null ? `${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}${it.unit || '/mo'}` : `${it.price}${it.unit ? (it.unit[0] === '/' ? '' : ' ') + it.unit : ''}`}</span>`).join(''); // 12/10: space before word units (Picker "6% of the order"); the plan's own currency (Pulse Ledger A$)
   // act: add a last column with each tool's own button (one industry chosen), so a single tool can be bought on its own
   const apRow = (b, p, { act = false, plans = true } = {}) => {
     if (p.status) return '';
@@ -394,7 +394,7 @@
   // Figma 46:72391): Childcare and Plotara. The others use the small drawings below.
   const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara', 'ai-human-rights-stack']; // + Health 12/07 (user: too simple)
   const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
-    'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', primeform: 'pfMini', sportsman: 'spMini',
+    'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', closebird: 'cbMini', posthub: 'phbMini', 'pulse-ledger': 'pldMini', primeform: 'pfMini', sportsman: 'spMini',
     'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini' };
   const toolCards = (b, { noThumbs = false } = {}) => {
     const n = b.products.length;
@@ -650,15 +650,16 @@
           </div>`).join('')}
         </div>`;
     // Answer anatomy (AI section type 'specimen'): one real-looking question and answer, with what keeps it safe pinned around it.
+    // Optional (12/10, PostHub): label, icon, check, checkIcon, ai, bookIcon; defaults keep the Lumina wording.
     const specimen = a => `
         <div class="spec r up" style="${vars(b)}">
           <ul class="spec__notes spec__notes--l">${a.notes.slice(0, 3).map(([ic, t, d]) => `<li><span class="spec__ico">${S.I(ic, 18)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
           <div class="spec__chat">
-            <div class="spec__head"><span class="spec__lumi">${S.I('sparkles', 16)}</span><span><b>Ask Lumi</b><small>${a.who}</small></span></div>
+            <div class="spec__head"><span class="spec__lumi">${S.I(a.icon || 'sparkles', 16)}</span><span><b>${a.label || 'Ask Lumi'}</b><small>${a.who}</small></span></div>
             <p class="spec__q">${a.q}</p>
-            <span class="spec__check">${S.I('shield-check', 14)}Checked</span>
-            <p class="spec__a"><span class="spec__ai">AI</span>${a.a}</p>
-            ${a.book ? `<span class="spec__book">${S.I('book-open', 14)}${a.book}</span>` : ''}
+            <span class="spec__check">${S.I(a.checkIcon || 'shield-check', 14)}${a.check || 'Checked'}</span>
+            <p class="spec__a"><span class="spec__ai">${a.ai || 'AI'}</span>${a.a}</p>
+            ${a.book ? `<span class="spec__book">${S.I(a.bookIcon || 'book-open', 14)}${a.book}</span>` : ''}
           </div>
           <ul class="spec__notes spec__notes--r">${a.notes.slice(3).map(([ic, t, d]) => `<li><span class="spec__ico">${S.I(ic, 18)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
         </div>`;
@@ -751,14 +752,14 @@
             <span class="stages__out"><b>${st.out}</b><small>${st.outSub}</small></span></li>`).join('')}
         </ol>`;
     // Ask (AI section type, Primeform 2026-12-01): one real coach question with a sourced answer, and the other AI helpers listed beside it.
-    // a.who, a.q, a.a, a.sources: [], a.side: [[icon, title, text]]
+    // a.who, a.q, a.a, a.sources: [], a.side: [[icon, title, text]]; optional a.dropped: [citation, label] = an unverified citation shown struck out (LegalCRM 12/10)
     const ask = a => `
         <div class="ask r up" style="${vars(b)}">
           <div class="ask__chat">
             <div class="ask__head"><span class="ask__ico">${S.I('sparkles', 18)}</span><span><b>${a.label}</b><small>${a.who}</small></span></div>
             <p class="ask__q">${a.q}</p>
             <p class="ask__a">${a.a}</p>
-            <div class="ask__src">${a.sources.map(x => `<span>${S.I('file-text', 12)}${x}</span>`).join('')}</div>
+            <div class="ask__src">${a.sources.map(x => `<span>${S.I('file-text', 12)}${x}</span>`).join('')}${a.dropped ? `<span class="ask__drop">${S.I('circle-x', 12)}<s>${a.dropped[0]}</s><em>${a.dropped[1]}</em></span>` : ''}</div>
           </div>
           <ul class="ask__side">${a.side.map(([ic, t, d]) => `<li><span class="ask__ico">${S.I(ic, 18)}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ul>
         </div>`;
@@ -799,6 +800,46 @@
             ${j.note ? `<small class="oc__note">${j.note}</small>` : ''}
           </div>
         </div>`;
+    // Close (Pulse Ledger, 12/10): one month-end close on a strip of days. Each step is a row; its bar lands on the days it happens
+    // (AI-prepared bars tinted with a sparkle, steps a person does alone in dark), and the last column says who approves it.
+    // A dashed line marks the end of the period. j.days: [labels]; j.months: [[label, first column]]; j.periodEnd: last column of
+    // the period; j.steps: [{ t, d, icon, from, to, bar, ai, who: [initials, role, action] }] (columns from 1)
+    const close = j => {
+      const n = j.days.length, c = k => k + 1; // grid column of day k (column 1 is the step name)
+      return `
+        <div class="cls r up" style="--d:${n};${vars(b)}">
+          ${j.months.map(([m, at], i) => `<span class="cls__month" style="grid-column:${c(at)} / ${i < j.months.length - 1 ? c(j.months[i + 1][1]) : c(n) + 1}">${m}</span>`).join('')}
+          ${j.days.map((d, i) => `<span class="cls__day" style="grid-column:${c(i + 1)}">${d}</span>`).join('')}
+          <span class="cls__whohead">Who approves</span>
+          <span class="cls__end" style="grid-column:${c(j.periodEnd + 1)};grid-row:1 / ${j.steps.length + 3}"><small>${j.endLabel || 'Period ends'}</small></span>
+          ${j.steps.map((st, i) => { const r = i + 3, one = st.to === st.from; return `
+          <div class="cls__step" style="grid-row:${r}"><span class="cls__ico">${S.I(st.icon, 18)}</span><span><b>${st.t}</b><small>${st.d}</small></span></div>
+          <span class="cls__lane" style="grid-row:${r};grid-column:2 / ${c(n) + 1}"></span>
+          <span class="cls__bar ${st.ai ? 'is-ai' : st.who ? 'is-person' : 'is-auto'}${one ? ' is-one' : ''}" style="grid-row:${r};grid-column:${c(st.from)} / ${c(st.to) + 1}">${st.ai ? S.I('sparkles', 14) : st.who ? S.I(st.icon, 14) : ''}${!one && st.bar ? `<span>${st.bar}</span>` : ''}</span>
+          <div class="cls__who" style="grid-row:${r}">${st.who ? `<span class="ui-avatar ui-avatar--amber">${st.who[0]}</span><span><b>${st.who[1]}</b><small>${st.who[2]}</small></span>` : '<small>Automatic</small>'}</div>`; }).join('')}
+        </div>`;
+    };
+    // Season (Sports CRM, 12/10): one club season on a month ruler. Each phase is a bar on the ruler with a numbered card below it;
+    // runs are the jobs that carry on through the season. j.months: [labels]; j.phases: [{ t, from, to, icon, d, agent }] (months from 1);
+    // j.runs: [[icon, label, from, to]]
+    const season = j => {
+      const span = (f, t) => `grid-column:${f} / ${t + 1}`;
+      return `
+        <div class="ssn r up" style="--m:${j.months.length};${vars(b)}">
+          <div class="ssn__track">
+            ${j.months.map((m, i) => `<span class="ssn__month" style="grid-column:${i + 1}">${m}</span>`).join('')}
+            ${j.phases.map((ph, i) => `<span class="ssn__phase${ph.to === ph.from ? ' ssn__phase--short' : ''}" style="${span(ph.from, ph.to)}" title="${ph.t}"><b>${i + 1}</b>${ph.to > ph.from ? ph.t : ''}</span>`).join('')}
+            ${j.runs ? `<span class="ssn__label">All season</span>${j.runs.map(([ic, t, f, to], i) => `<span class="ssn__run" style="${span(f, to)};grid-row:${4 + i}">${S.I(ic, 16)}${t}</span>`).join('')}` : ''}
+          </div>
+          <ol class="ssn__cards" style="--n:${j.phases.length}">${j.phases.map((ph, i) => `
+            <li class="ssn__card">
+              <div class="ssn__top"><span class="ssn__num">${i + 1}</span><span class="ssn__ico">${S.I(ph.icon || 'calendar', 18)}</span><span class="ssn__when">${j.months[ph.from - 1]}${ph.to > ph.from ? ` to ${j.months[ph.to - 1]}` : ''}</span></div>
+              <h3>${ph.t}</h3><p>${ph.d}</p>
+              ${ph.agent ? `<span class="ssn__agent">${S.I('sparkles', 14)}${ph.agent}</span>` : ''}
+            </li>`).join('')}
+          </ol>
+        </div>`;
+    };
     // AI CRM core diagram (12/10): a few editions on top, the shared core below with five modules, each with a small still example.
     const coreUI = {
       switches: () => `<div class="cx-sw"><span><b>AI replies</b><small>Sydney site</small><i class="cx-tg is-on"></i></span><span><b>Campaigns</b><small>Front desk role</small><i class="cx-tg"></i></span></div>`,
@@ -837,7 +878,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
-        ${pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
+        ${pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         <ol class="tp-flow r up" style="--n:${pg.journey.steps.length}">${pg.journey.steps.map(([t, d], i) => `
           <li style="--i:${i}"><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
@@ -1313,7 +1354,7 @@
     const show = slug => {
       let pane = null;
       $$('.ind-pr-pane').forEach(p => { const on = !slug || p.dataset.tool === slug; if (on && !pane) pane = p; p.hidden = !(pane === p); });
-      if (pane) { wrap.style.visibility = pane.querySelector('[data-m]') ? '' : 'hidden'; if (pill) pill.textContent = pane.dataset.save || save0; }
+      if (pane) { wrap.style.visibility = pane.querySelector('[data-m]') ? '' : 'hidden'; if (pill) pill.textContent = pane.dataset.save || save0; alignLeads(pane); } // 12/10: a pane hidden at load had no heights, so line its cards up when shown
     };
     if (sel) sel.addEventListener('change', () => show(sel.value));
     show(sel ? sel.value : null);
