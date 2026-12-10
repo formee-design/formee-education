@@ -1507,8 +1507,8 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
 
 .contact-body { background: var(--bg-tint); }
 .contact-body .container { display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 64px; padding-bottom: 96px; }
-.contact-who { display: flex; flex-direction: column; gap: 24px; }
-.contact-audience { display: flex; flex-direction: column; gap: 8px; padding: 24px 28px; background: var(--surface); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.contact-who { display: flex; flex-direction: column; gap: 32px; }
+.contact-audience { display: flex; flex-direction: column; gap: 8px; }
 .contact-audience h2 { font: 700 20px/30px var(--font-body); }
 .contact-audience p { font: 400 16px/24px var(--font-body); color: var(--text); }
 .contact-cities { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -1687,8 +1687,7 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
 
   .contact-body { background: none; }
   .contact-body .container { display: block; padding: 0; }
-  .contact-who { gap: 12px; padding: 24px 20px; background: var(--bg-tint); }
-  .contact-audience { padding: 20px; }
+  .contact-who { gap: 20px; padding: 24px 20px; background: var(--bg-tint); }
   .contact-cities { grid-template-columns: 1fr; gap: 12px; }
   .contact-city { gap: 12px; padding: 20px; }
   .contact-city-rows { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
