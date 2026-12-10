@@ -1589,8 +1589,9 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
    ===================================================================== */
 .pf-content .container { display: flex; flex-direction: column; gap: 24px; padding-top: 64px; padding-bottom: 96px; }
 .pf-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.pf-tabs { display: flex; padding: 4px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 24px; }
-.pf-tab { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; border-radius: 20px; font: 700 15px/20px var(--font-body); color: var(--text); white-space: nowrap; }
+/* Same as Figma component Segmented control (45:760): 46 high, options hug their text with 24 px padding */
+.pf-tabs { display: flex; padding: 4px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px; }
+.pf-tab { display: flex; align-items: center; justify-content: center; height: 36px; padding: 0 24px; border-radius: 999px; font: 700 15px/20px var(--font-body); color: var(--text); white-space: nowrap; }
 .pf-tab:hover { background: var(--bg-tint); }
 .pf-tab.is-active { background: var(--primary); color: #fff; }
 .pf-search { display: flex; align-items: center; gap: 12px; width: 400px; height: 38px; padding: 0 6px 0 20px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); }
@@ -1733,9 +1734,8 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
   /* Policies & Forms: table becomes a list */
   .pf-content .container { gap: 16px; padding-top: 32px; padding-bottom: 64px; }
   .pf-toolbar { flex-direction: column; align-items: stretch; gap: 16px; }
-  /* Tabs size to their text with 20 px padding, as on desktop (Figma 364:11903) */
+  /* Tabs keep the desktop size (Segmented control component) */
   .pf-tabs { width: fit-content; max-width: 100%; }
-  .pf-tab { font-size: 14px; }
   .pf-search { width: 100%; }
   .pf-table { background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
   .pf-row-head { display: none; }
