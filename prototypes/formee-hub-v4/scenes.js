@@ -401,23 +401,22 @@ window.FS = (() => {
         </div>
       </div>`;
     },
-    // Switched on for each site: three sites, each from a preset, the features each one uses, locked rows and the change log
+    // Switched on for each site: three sites, the features each one uses, a locked row and the change log (12/10: about 70% of the earlier density)
     hcSites: () => {
       const I = window.FI.icon;
       const st = [['GP clinic', 'GP preset'], ['Dental', 'Dental preset'], ['Physio', 'Allied health preset']];
-      const rows = [['Online booking', [1, 1, 1]], ['Recalls', [1, 1, 1]], ['Telehealth links', [1, 0, 1]], ['Tooth chart', [0, 1, 0]], ['Consent records', ['L', 'L', 'L']], ['Audit log', ['L', 'L', 'L']]];
-      const log = [['Telehealth links on', 'Physio · Admin · 9:40'], ['Recalls on', 'Physio · Admin · 9:38'], ['Site added', 'Physio · from preset · 9:30']];
+      const rows = [['Online booking', [1, 1, 1]], ['Telehealth', [1, 0, 1]], ['Tooth chart', [0, 1, 0]], ['Consent and audit', ['L', 'L', 'L']]];
+      const log = [['Telehealth on', 'Physio · 9:40'], ['Site added', 'Physio · 9:30']];
       return `
       <div class="lx hc hc-f">
         <div class="ed-card hc-sw">
-          <div class="ed-h">${I('layers', 16)}<span><b>Features by site</b><small>Start from a preset, then switch</small></span></div>
-          <div class="hc-sw__grid"><span></span>${st.map(([n, p]) => `<span class="hc-site"><b>${n}</b><small>${p}</small></span>`).join('')}
+          <div class="ed-h">${I('layers', 16)}<span><b>Features by site</b></span></div>
+          <div class="hc-sw__grid"><span></span>${st.map(([n]) => `<span class="hc-site"><b>${n}</b></span>`).join('')}
             ${rows.map(([t, v]) => `<span class="hc-sw__f${v[0] === 'L' ? ' is-lock' : ''}">${t}</span>${v.map(x => x === 'L' ? `<i class="hc-lock">${I('lock', 12)}</i>` : `<i class="hc-cellt"><i class="hc-tgl${x ? ' is-on' : ''}"><i></i></i></i>`).join('')}`).join('')}
           </div>
-          <div class="hc-check">${I('lock', 14)}<span>Consent and audit stay on at every site</span></div>
         </div>
         <div class="ed-card hc-log">
-          <div class="ed-h">${I('history', 16)}<span><b>Changes</b><small>Recorded with who and when</small></span></div>
+          <div class="ed-h">${I('history', 16)}<span><b>Changes</b></span></div>
           ${log.map(([t, d]) => `<div class="hc-log__i"><b>${t}</b><small>${d}</small></div>`).join('')}
         </div>
       </div>`;
