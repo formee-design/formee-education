@@ -7553,7 +7553,7 @@ window.FD = (() => {
         "rowScene": "crmRow",
         "scene": "crmRow",
         "pricing": "contact",
-        "editions": 12,
+        "editions": 13,
         "heroPhoto": "assets/industries/sales-marketing-banner.jpg",
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
@@ -7635,7 +7635,7 @@ window.FD = (() => {
             ],
             [
               "How is AI CRM priced?",
-              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM and Defence CRM have their own plans, shown on their pages."
+              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM and Defence CRM have their own plans, shown on their pages."
             ],
             [
               "How can I try an edition?",
@@ -14219,6 +14219,310 @@ window.FD = (() => {
           "plansSource": "Well-being & Fitness Price Benchmark Report (12/06) s.9 'Recommended pricing model (benchmark-derived)', USD per location a month: Essentials $149, Growth $329 (2,000 AI actions), Pro $549 (6,000 AI actions, branded app), Enterprise by quote ($700+ basis); second and later locations 20% off; annual 10 to 20% off; overage $0.05 per AI action; 30-day trial, no free plan. Code catalog.json $79 / 199 / 399 is a placeholder, not used. 12/09: folder price used."
         }
       ]
+    },
+    {
+      "slug": "agricore",
+      "name": "AgriCore CRM",
+      "short": "AgriCore",
+      "parent": "ai-crm",
+      "ind": "Agriculture",
+      "icon": "sprout",
+      "summary": "Farm records, audits and sales in one system for farms and agribusinesses.",
+      "from": "From A$89 per organisation a month",
+      "rowScene": "acRecord",
+      "scene": "acRecord",
+      "desc": "AgriCore brings paddocks, crops, livestock, spray records, contracts and invoices together, with AI that drafts records and advice while your team decides what is saved or sent.",
+      "highlights": [
+        [
+          "Record once",
+          "A spray record updates stock, the spray diary and traceability together.",
+          "sprout"
+        ],
+        [
+          "Works in the field",
+          "Record with no signal and sync when you are back in range.",
+          "smartphone"
+        ],
+        [
+          "Ready for audits",
+          "Certification checklists fill from the records you already keep.",
+          "clipboard-check"
+        ]
+      ],
+      "page": {
+        "order": [
+          "statement",
+          "journey",
+          "features",
+          "ai",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "statement": {
+          "title": "Built for farms and agribusiness.",
+          "text": "Start from a preset for your kind of farm in Australia or Malaysia, in English, Malay or Chinese.",
+          "items": [
+            [
+              "beef",
+              "Graziers"
+            ],
+            [
+              "wheat",
+              "Broadacre farms"
+            ],
+            [
+              "leaf",
+              "Malaysian estates"
+            ],
+            [
+              "truck",
+              "Aggregators"
+            ],
+            [
+              "building-2",
+              "Agribusiness"
+            ]
+          ]
+        },
+        "journey": {
+          "type": "stages",
+          "title": "From the paddock to the invoice.",
+          "text": "One record moves through the whole system, so nothing is typed twice.",
+          "steps": [
+            {
+              "t": "Set up",
+              "d": "Paddocks, blocks, crops and mobs, set up from a preset for your farm.",
+              "out": "Block 7",
+              "outSub": "Wheat, 24 ha"
+            },
+            {
+              "t": "Record",
+              "d": "Spray, feed and treatment records, by voice or tap, in the field.",
+              "out": "36 L",
+              "outSub": "Glyphosate used"
+            },
+            {
+              "t": "Get audit ready",
+              "d": "Withholding dates and checklists fill from the records you keep.",
+              "out": "11 of 12",
+              "outSub": "Checklist items"
+            },
+            {
+              "t": "Sell",
+              "d": "Contracts with buyers, and weighbridge tickets against each one.",
+              "out": "79.60 t",
+              "outSub": "Delivered"
+            },
+            {
+              "t": "Get paid",
+              "d": "Invoices drafted from deliveries, for your team to approve.",
+              "out": "A$28,019",
+              "outSub": "Invoice draft"
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "Record once, updated everywhere",
+            "text": "A spray record is saved once. Stock, the spray diary, traceability and block costs all update from it.",
+            "points": [
+              "Stock taken off as you record",
+              "The spray diary ready for audits",
+              "Costs and traceability by block"
+            ],
+            "visual": "scene:acRecord",
+            "still": true
+          },
+          {
+            "title": "Works in the field, with or without signal",
+            "text": "Record on your phone in the paddock. Say what you did and AgriCore drafts the record for you to check. It syncs when you are back in range.",
+            "points": [
+              "Works offline on your phone",
+              "Voice notes become draft records",
+              "You check the draft before it is saved"
+            ],
+            "visual": "scene:acField",
+            "still": true
+          },
+          {
+            "title": "Livestock and withholding periods",
+            "text": "Treatments are recorded against each mob, with the withholding and export slaughter interval dates worked out for you. A sale booked inside them is held for you to check.",
+            "points": [
+              "Mobs, paddocks and treatments",
+              "Withholding dates from each record",
+              "Sale bookings checked against them"
+            ],
+            "visual": "scene:acStock",
+            "still": true
+          },
+          {
+            "title": "Checklists that fill from your records",
+            "text": "Switch on the certification checklists you use, such as LPA, Freshcare, GLOBALG.A.P. or MSPO. Items fill from the records you already keep, and gaps are shown before the audit.",
+            "points": [
+              "Checklists written as our own summaries",
+              "Gaps shown before the audit",
+              "Designed to support your certifier's review"
+            ],
+            "visual": "scene:acAudit",
+            "still": true
+          },
+          {
+            "title": "Contracts, weighbridge and invoices",
+            "text": "Contracts with buyers sit next to the weighbridge tickets delivered against them. Invoices are drafted from the deliveries for your team to approve.",
+            "points": [
+              "Tonnes delivered against each contract",
+              "Invoices drafted from deliveries",
+              "Designed to support MyInvois in Malaysia"
+            ],
+            "visual": "scene:acTrade",
+            "still": true
+          },
+          {
+            "title": "Every agent is a switch",
+            "text": "Each agent is switched on or off, with how far it may go: suggest, draft for approval, act after approval or act within limits. Try one in shadow mode first, and set a monthly cost cap for each.",
+            "points": [
+              "A level for each agent",
+              "Shadow mode logs and sends nothing",
+              "A monthly cost cap and an audit log"
+            ],
+            "visual": "scene:acAgents",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "minis",
+          "title": "Agents that draft, while you decide.",
+          "text": "Each agent has its own switch and level. Four of them at work:",
+          "items": [
+            [
+              "Crop advisory",
+              "Turns what you saw in a block into a note for your agronomist to check.",
+              "acMiniAdvice"
+            ],
+            [
+              "Market intelligence",
+              "Sums up the week's prices for the crops you grow.",
+              "acMiniMarket"
+            ],
+            [
+              "Document processing",
+              "Reads dockets and invoices into records, matched to your orders.",
+              "acMiniDocs"
+            ],
+            [
+              "Audit check",
+              "Flags a withholding period or a missing record before it matters.",
+              "acMiniCheck"
+            ]
+          ]
+        },
+        "principles": {
+          "type": "rules",
+          "title": "Rules AgriCore always keeps.",
+          "items": [
+            [
+              "users",
+              "Your team decides.",
+              "Agents draft records, advice and messages. Nothing is saved or sent past the level you set."
+            ],
+            [
+              "clipboard-check",
+              "Checklists help, certifiers decide.",
+              "Checklists are our own summaries of each standard. Your certifier and the scheme's own rules come first."
+            ],
+            [
+              "sprout",
+              "Advice is a draft.",
+              "Crop and market advice is drafted for your agronomist or manager to check, never applied on its own."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Does AgriCore certify my farm?",
+            "No. Checklists for schemes such as LPA, Freshcare, GLOBALG.A.P. and MSPO are our own summaries, designed to support your audit. Your certifier makes the decision."
+          ],
+          [
+            "Does it work without signal?",
+            "Yes. Records are made on your phone in the field and sync when you are back in range."
+          ],
+          [
+            "Which countries and languages does it support?",
+            "It is built for farms and agribusiness in Australia and Malaysia, in English, Malay and Chinese."
+          ],
+          [
+            "Does it connect to our other systems?",
+            "Connections are set up for each organisation with the Formee team."
+          ],
+          [
+            "Can I switch the AI off?",
+            "Yes. Every agent has its own switch, level and monthly cost cap, and can run in shadow mode first."
+          ],
+          [
+            "How can I try it?",
+            "Request a demo and the Formee team will walk you through it."
+          ]
+        ],
+        "plans": {
+          "source": "AgriCore CRM Pricing Benchmark.docx (December 2026) ch.4, per organisation a month with set users: Standard A$89 (A$890/yr, 3 users), Pro A$299 (A$2,990/yr, 10 users, 'the plan to sell'), Enterprise from A$1,190 (A$11,900/yr, 25 users); annual = 2 months free; extra users a month Standard A$15 / RM25, Pro A$25 / RM39, Enterprise A$29 / RM49. Malaysia RM149 / 549 / from 2,490 a month (RM1,490 / 5,490 / 24,900 a year), not shown. The document itself says 'Validate with buyers before publishing'. Code has no prices. 12/10: folder price used (A$, per organisation). Annual monthly-equivalent rounded: A$74 / A$249. No trial in the document, so buy has no trial (pay now). Pro marked Popular (rule: second plan).",
+          "toggle": true,
+          "saveLabel": "2 months free",
+          "sub": "Priced per organisation, with users included.",
+          "foot": "Prices in Australian dollars per organisation a month, before GST. Extra users A$15 (Standard), A$25 (Pro) or A$29 (Enterprise) a month. Annual billing gives 2 months free. Indicative prices from the product documents.",
+          "items": [
+            {
+              "name": "Standard",
+              "lead": "3 users included.",
+              "m": 89,
+              "a": 74,
+              "cur": "A$",
+              "unit": "/organisation a month",
+              "note": "Extra users A$15 a month.",
+              "cta": "demo",
+              "buy": "standard"
+            },
+            {
+              "name": "Pro",
+              "rec": true,
+              "lead": "10 users included.",
+              "m": 299,
+              "a": 249,
+              "cur": "A$",
+              "unit": "/organisation a month",
+              "note": "Extra users A$25 a month.",
+              "cta": "demo",
+              "buy": "pro"
+            },
+            {
+              "name": "Enterprise",
+              "lead": "25 users included.",
+              "price": "A$1,190",
+              "unit": "/month, starting price",
+              "note": "Quoted for your organisation.",
+              "cta": "contact"
+            }
+          ],
+          "buy": {
+            "trialDays": 0,
+            "cur": "A$",
+            "items": [
+              {
+                "key": "standard",
+                "name": "Standard",
+                "month": 89,
+                "year": 890
+              },
+              {
+                "key": "pro",
+                "name": "Pro",
+                "month": 299,
+                "year": 2990
+              }
+            ]
+          }
+        }
+      }
     }
   ];
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; }

@@ -2170,7 +2170,7 @@ window.FS = (() => {
       return `
       <div class="lx crm">
         <div class="ed-card crm-core">${I('layers', 16)}<span><b>AI CRM core</b><small>Approvals · feature switches · AI cap · audit</small></span></div>
-        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+4 more</span></div>
+        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+5 more</span></div>
       </div>`;
     },
     /* ---------- HospitalityPulse (v4, 12/09): AI CRM edition template, hp- prefix. Guests and rates are examples. ---------- */
@@ -5486,6 +5486,144 @@ window.FS = (() => {
           <ul class="cr-legend"><li><i></i>On their own</li><li><i class="is-h"></i>Checked by you</li></ul>
         </div>
       </div>`;
+    }
+    ,
+    /* ---------- AgriCore CRM (v4, 12/10): AI CRM edition, ac- prefix. Feature stills are flex rows centred in the stage (ac-f).
+       Farms, blocks, mobs, buyers and amounts are invented examples. No certification, satellite, telematics, NLIS or messaging
+       service shown as connected; checklists are the product's own summaries. No yield or carbon numbers. ---------- */
+    // Record once: one spray record, and the four places it updates
+    acRecord: () => {
+      const I = window.FI.icon;
+      const f = [['Block', 'Block 7 · Wheat'], ['Product', 'Glyphosate 450'], ['Rate', '1.5 L/ha'], ['Area', '24 ha'], ['Used', '36 L']];
+      const up = [['package', 'Stock', 'Glyphosate 450: 240 - 36 = 204 L'], ['clipboard-check', 'Spray diary', 'Entry added for the audit'], ['map-pin', 'Traceability', 'Linked to the Block 7 harvest'], ['coins', 'Block costs', 'Chemical cost added to Block 7']];
+      return `
+      <div class="lx ac ac-f">
+        <div class="ed-card ac-rec">
+          <div class="ed-h">${I('sprout', 16)}<span><b>Spray record</b><small>Tue 9 Dec · Sam K.</small></span></div>
+          ${f.map(([k, v], i) => `<div class="ac-kv${i === f.length - 1 ? ' is-sum' : ''}"><small>${k}</small><b>${v}</b></div>`).join('')}
+          <span class="ac-saved">${I('circle-check', 12)}Saved once</span>
+        </div>
+        <span class="ac-arrow" aria-hidden="true">${I('arrow-right', 16)}</span>
+        <div class="ac-ups">${up.map(([ic, t, d]) => `<div class="ed-card ac-up"><span class="ac-ico">${I(ic, 14)}</span><span class="ac-t"><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>
+      </div>`;
+    },
+    // Works in the field: a phone with no signal, a spoken note turned into a draft record, and the sync when back in range
+    acField: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ac ac-f">
+        <div class="ac-ph">
+          <span class="ac-ph__bar">${I('wifi-off', 12)}No signal · 2 waiting to sync</span>
+          <div class="ac-voice">${I('mic', 14)}<span>"Sprayed Block 7 with glyphosate at 1.5 litres a hectare."</span></div>
+          <div class="ac-draft">
+            <small class="ac-kick">${I('sparkles', 12)}Draft record</small>
+            <div class="ac-kv"><small>Block</small><b>Block 7</b></div>
+            <div class="ac-kv"><small>Product</small><b>Glyphosate 450</b></div>
+            <div class="ac-kv"><small>Rate</small><b>1.5 L/ha</b></div>
+          </div>
+          <div class="ac-acts"><span class="rc-btn rc-btn--dark">Save</span><span class="rc-btn">Edit</span></div>
+        </div>
+        <div class="ed-card ac-sync">
+          <div class="ed-h">${I('refresh-cw', 16)}<span><b>Back in range</b><small>Synced at 4:12 pm</small></span></div>
+          ${[['Spray record · Block 7', 'Saved by Sam K.'], ['Feed record · Mob 4', 'Saved by Sam K.'], ['Rain gauge · Home', '12 mm']].map(([t, d]) => `<div class="ac-row"><span class="ac-t"><b>${t}</b><small>${d}</small></span><span class="ui-chip ui-chip--green">Synced</span></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Livestock: a treated mob with its withholding periods, and a sale booking held because it falls inside them
+    acStock: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ac ac-f">
+        <div class="ed-card ac-mob">
+          <div class="ed-h">${I('beef', 16)}<span><b>Mob 4 · Angus steers</b><small>86 head · River paddock</small></span></div>
+          <div class="ac-kv"><small>Treated</small><b>2 Dec · Drench</b></div>
+          <div class="ac-wh"><span><small>Withholding period</small><b>28 days</b></span><span class="ac-wh__end">Ends 30 Dec</span></div>
+          <div class="ac-wh"><span><small>Export slaughter interval</small><b>42 days</b></span><span class="ac-wh__end">Ends 13 Jan</span></div>
+          <small class="ac-foot">${I('calendar-check', 12)}Dates worked out from the treatment record</small>
+        </div>
+        <div class="ed-card ac-hold">
+          <div class="ed-h">${I('truck', 16)}<span><b>Sale booking · 20 Dec</b><small>Mob 4 · 40 head</small></span></div>
+          <div class="ac-warn">${I('triangle-alert', 14)}<span class="ac-t"><b>Inside the withholding period</b><small>10 days before it ends</small></span></div>
+          <div class="ac-acts"><span class="rc-btn rc-btn--dark">Move to 30 Dec</span><span class="rc-btn">Keep, I'll check</span></div>
+        </div>
+      </div>`;
+    },
+    // Ready for audits: a checklist filled from records already kept, one item still missing, and the schemes it supports
+    acAudit: () => {
+      const I = window.FI.icon;
+      const it = [['Spray records', 'From 42 records', 1], ['Chemical store list', 'From stock', 1], ['Staff training', 'From staff records', 1], ['Water test', 'No record yet', 0]];
+      return `
+      <div class="lx ac ac-f">
+        <div class="ed-card ac-chk">
+          <div class="ed-h">${I('clipboard-check', 16)}<span><b>Freshcare checklist</b><small>Our summary of the standard</small></span><span class="ui-chip">11 of 12</span></div>
+          ${it.map(([t, d, ok]) => `<div class="ac-row"><span class="ac-dot${ok ? ' is-ok' : ''}">${I(ok ? 'check' : 'circle-alert', 12)}</span><span class="ac-t"><b>${t}</b><small>${d}</small></span>${ok ? '' : '<span class="rc-btn">Add a record</span>'}</div>`).join('')}
+        </div>
+        <div class="ed-card ac-schemes">
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Checklists</b><small>Switch on the ones you use</small></span></div>
+          ${[['LPA', 1], ['Freshcare', 1], ['GLOBALG.A.P.', 0], ['MSPO', 0]].map(([t, on]) => `<div class="ac-row"><span class="ac-t"><b>${t}</b></span><i class="ac-sw${on ? ' is-on' : ''}"></i></div>`).join('')}
+          <small class="ac-foot">${I('info', 12)}Your certifier decides. We help you get ready.</small>
+        </div>
+      </div>`;
+    },
+    // Sales: a contract, the weighbridge tickets delivered against it, and the invoice drafted from them
+    acTrade: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ac ac-f">
+        <div class="ed-card ac-con">
+          <div class="ed-h">${I('handshake', 16)}<span><b>Contract · Wheat, milling grade</b><small>Riverbend Grain · A$352 a tonne</small></span></div>
+          ${[['WB-0412 · 3 Dec', '38.40 t'], ['WB-0413 · 4 Dec', '41.20 t']].map(([t, v]) => `<div class="ac-ln">${I('weight', 12)}<span>${t}</span><b>${v}</b></div>`).join('')}
+          <div class="ac-ln is-sum"><span>Delivered</span><b>79.60 t</b></div>
+          <div class="ac-prog"><span class="ui-bar"><i style="--w:66%"></i></span><small>79.60 of 120 t · 40.40 t to go</small></div>
+        </div>
+        <div class="ed-card ac-inv">
+          <div class="ed-h">${I('receipt', 16)}<span><b>Invoice draft</b><small>From 2 weighbridge tickets</small></span></div>
+          <div class="ac-ln"><span>79.60 t x A$352</span><b>A$28,019.20</b></div>
+          <div class="ac-acts"><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Edit</span></div>
+          <small class="ac-foot">${I('landmark', 12)}Designed to support MyInvois in Malaysia</small>
+        </div>
+      </div>`;
+    },
+    // Agents: each with its own switch and level, shadow mode to try one first, and a monthly cost cap
+    acAgents: () => {
+      const I = window.FI.icon;
+      const ag = [['Crop advisory', 'Draft for approval', 1], ['Audit check', 'Suggest only', 1], ['Document processing', 'Act within limits', 1], ['Market intelligence', 'Suggest only', 1], ['Voice', 'Shadow mode', 2], ['Negotiation', 'Off', 0]];
+      return `
+      <div class="lx ac ac-f">
+        <div class="ed-card ac-ag">
+          <div class="ed-h">${I('bot', 16)}<span><b>Agents</b><small>Each one on its own switch</small></span></div>
+          ${ag.map(([t, d, on]) => `<div class="ac-row"><span class="ac-t"><b>${t}</b><small>${d}</small></span>${on === 2 ? '<span class="ui-chip ui-chip--violet">Shadow</span>' : ''}<i class="ac-sw${on ? ' is-on' : ''}"></i></div>`).join('')}
+        </div>
+        <div class="ac-side">
+          <div class="ed-card">
+            <div class="ed-h">${I('eye', 16)}<span><b>Shadow mode · Voice</b><small>Runs and logs, sends nothing</small></span></div>
+          </div>
+          <div class="ed-card">
+            <div class="ed-h">${I('coins', 16)}<span><b>Monthly cost cap</b><small>Crop advisory agent</small></span></div>
+            <div class="ac-prog"><span class="ui-bar"><i style="--w:58%"></i></span><small>A$58 of A$100 this month</small></div>
+          </div>
+          <div class="ed-card">
+            <div class="ed-h">${I('file-text', 16)}<span><b>Audit log</b><small>Every agent action, who approved it</small></span></div>
+          </div>
+        </div>
+      </div>`;
+    },
+    // AI minis (four agents at work, each a small screen: input and the draft)
+    acMiniAdvice: () => {
+      const I = window.FI.icon;
+      return `<div class="lx ac ac-m"><div class="ed-card"><small class="ac-kick">${I('sprout', 12)}Block 12 · Canola</small><p class="ac-msg">Leaf spots on the north side.</p><div class="ac-draft"><small class="ac-kick">${I('sparkles', 12)}Draft for your agronomist</small><span class="ac-skel" style="--w:92%"></span><span class="ac-skel" style="--w:70%"></span></div></div></div>`;
+    },
+    acMiniMarket: () => {
+      const I = window.FI.icon;
+      return `<div class="lx ac ac-m"><div class="ed-card"><small class="ac-kick">${I('trending-up', 12)}Wheat · this week</small><svg class="ac-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline points="0,28 20,24 40,26 60,18 80,20 100,12 120,14"/></svg><div class="ac-draft"><small class="ac-kick">${I('sparkles', 12)}Friday summary</small><span class="ac-skel" style="--w:86%"></span></div></div></div>`;
+    },
+    acMiniDocs: () => {
+      const I = window.FI.icon;
+      return `<div class="lx ac ac-m"><div class="ed-card"><small class="ac-kick">${I('file-text', 12)}Delivery docket photo</small><div class="ac-draft"><div class="ac-kv"><small>Supplier</small><b>Plains Rural</b></div><div class="ac-kv"><small>Item</small><b>Urea · 4 t</b></div></div><small class="ac-kick ac-kick--ok">${I('check', 12)}Matched to order PO-218</small></div></div>`;
+    },
+    acMiniCheck: () => {
+      const I = window.FI.icon;
+      return `<div class="lx ac ac-m"><div class="ed-card"><small class="ac-kick">${I('clipboard-check', 12)}Before harvest · Block 7</small><div class="ac-warn">${I('triangle-alert', 12)}<span class="ac-t"><b>Harvest withholding</b><small>7 days after the last spray</small></span></div><small class="ac-kick">${I('sparkles', 12)}Flag for the manager</small></div></div>`;
     }
   };
 
