@@ -7553,7 +7553,7 @@ window.FD = (() => {
         "rowScene": "crmRow",
         "scene": "crmRow",
         "pricing": "contact",
-        "editions": 13,
+        "editions": 14,
         "heroPhoto": "assets/industries/sales-marketing-banner.jpg",
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
@@ -7635,7 +7635,7 @@ window.FD = (() => {
             ],
             [
               "How is AI CRM priced?",
-              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM and Defence CRM have their own plans, shown on their pages."
+              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse uses them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM and Defence CRM have their own plans, shown on their pages."
             ],
             [
               "How can I try an edition?",
@@ -14503,6 +14503,401 @@ window.FD = (() => {
                 "name": "Pro",
                 "month": 299,
                 "year": 2990
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slug": "autopulse",
+      "name": "AutoPulse",
+      "short": "AutoPulse",
+      "parent": "ai-crm",
+      "ind": "Automotive",
+      "icon": "car",
+      "summary": "One CRM for car sales, service and parts, with messaging built in.",
+      "from": "From $49 a month",
+      "rowScene": "vhRecord",
+      "scene": "vhRecord",
+      "desc": "AutoPulse keeps leads, test drives, stock, finance paperwork and workshop bookings on one customer record. AI drafts replies, listings and follow-ups, and managers approve discounts, prices and anything outside the limits they set.",
+      "highlights": [
+        [
+          "Sales to service",
+          "Every enquiry, deal and service visit on one customer record.",
+          "car"
+        ],
+        [
+          "Messages first",
+          "Reply where your customers already message you.",
+          "message-circle"
+        ],
+        [
+          "Approvals you set",
+          "Discounts, trade-in values and price changes follow your approval rules.",
+          "shield-check"
+        ]
+      ],
+      "page": {
+        "order": [
+          "statement",
+          "journey",
+          "features",
+          "ai",
+          "principles",
+          "pricing",
+          "faq"
+        ],
+        "statement": {
+          "title": "Built for car dealers and workshops.",
+          "text": "Starting in Malaysia, for one showroom or a whole group.",
+          "items": [
+            [
+              "car",
+              "Dealers"
+            ],
+            [
+              "building-2",
+              "Dealer groups"
+            ],
+            [
+              "ship",
+              "Importers"
+            ],
+            [
+              "wrench",
+              "Independent workshops"
+            ]
+          ]
+        },
+        "journey": {
+          "type": "signoff",
+          "title": "Who signs off each step of a sale.",
+          "text": "Agents do the drafting. The people you choose approve what costs money.",
+          "steps": [
+            {
+              "t": "Enquiry",
+              "d": "A reply drafted for every message.",
+              "checks": [
+                "Customer record made",
+                "Test drive offered"
+              ],
+              "who": "Sales executive"
+            },
+            {
+              "t": "Deal",
+              "d": "Price, discount and trade-in agreed.",
+              "checks": [
+                "Discount inside your limit",
+                "Trade-in value checked"
+              ],
+              "who": "Branch manager"
+            },
+            {
+              "t": "Finance",
+              "d": "The paperwork pack for the bank.",
+              "checks": [
+                "Every document in the pack",
+                "Customer details masked"
+              ],
+              "who": "Finance officer"
+            },
+            {
+              "t": "Handover",
+              "d": "The car, the papers and the keys.",
+              "checks": [
+                "Transfer papers ready",
+                "First service booked"
+              ],
+              "who": "Sales manager"
+            }
+          ]
+        },
+        "features": [
+          {
+            "title": "One record from sale to service",
+            "text": "Enquiries, test drives, the deal and every service visit sit on one customer record, so sales and the workshop see the same history.",
+            "points": [
+              "Sales and service on one record",
+              "The whole history at a glance",
+              "No copying between teams"
+            ],
+            "visual": "scene:vhRecord",
+            "still": true
+          },
+          {
+            "title": "Messages first, with replies drafted",
+            "text": "Messages, email, calls and web enquiries land in one thread. AI drafts the reply and your team sends it.",
+            "points": [
+              "Every channel in one thread",
+              "A reply drafted for each message",
+              "Your team sends it"
+            ],
+            "visual": "scene:vhChat",
+            "still": true
+          },
+          {
+            "title": "Stock that does not sit too long",
+            "text": "New, used, reconditioned and consignment cars in one yard view, coloured by how long they have been in stock. Cars at 30, 60 and 90 days are flagged for a price review.",
+            "points": [
+              "Every car and how long it has waited",
+              "Flags at 30, 60 and 90 days",
+              "Price changes inside your range"
+            ],
+            "visual": "scene:vhLot",
+            "still": true
+          },
+          {
+            "title": "Approval limits you set",
+            "text": "Set who approves discounts, trade-in values, refunds and price changes, by amount and by branch. Anything over a limit goes to the next person.",
+            "points": [
+              "Limits by amount and branch",
+              "The right person approves",
+              "Every approval logged"
+            ],
+            "visual": "scene:vhLimit",
+            "still": true
+          },
+          {
+            "title": "Finance paperwork in one pack",
+            "text": "The documents a hire-purchase application needs are gathered in one pack for each deal, with anything missing shown before it goes to the bank.",
+            "points": [
+              "One pack for each deal",
+              "Missing documents shown",
+              "ID numbers masked"
+            ],
+            "visual": "scene:vhFin",
+            "still": true
+          },
+          {
+            "title": "Service that comes back",
+            "text": "Workshop bookings, jobs and parts sit with the customer. When a car nears its next service, a reminder is drafted for your team.",
+            "points": [
+              "Bookings, jobs and parts",
+              "Reminders before the service is due",
+              "Sent by your team"
+            ],
+            "visual": "scene:vhSvc",
+            "still": true
+          }
+        ],
+        "ai": {
+          "type": "day",
+          "title": "A Saturday with the agents.",
+          "text": "Agents draft, check and remind. Anything outside your limits waits for a person.",
+          "start": 8,
+          "end": 20,
+          "tracks": [
+            {
+              "name": "Messages",
+              "sub": "Replies and follow-ups",
+              "icon": "message-circle",
+              "items": [
+                [
+                  8,
+                  11,
+                  "14 replies drafted",
+                  "Sent by sales",
+                  "kids"
+                ],
+                [
+                  11,
+                  13,
+                  "A discount question",
+                  "Waiting for you",
+                  "bot"
+                ],
+                [
+                  13,
+                  17,
+                  "3 test drives booked",
+                  "",
+                  "kids"
+                ],
+                [
+                  17,
+                  20,
+                  "Follow-ups",
+                  "For Monday",
+                  "report"
+                ]
+              ]
+            },
+            {
+              "name": "Listings",
+              "sub": "Merchandising and pricing",
+              "icon": "car",
+              "items": [
+                [
+                  8,
+                  10,
+                  "Photos checked",
+                  "2 to retake",
+                  "report"
+                ],
+                [
+                  10,
+                  14,
+                  "4 listings drafted",
+                  "3 languages",
+                  "kids"
+                ],
+                [
+                  14,
+                  17,
+                  "A price change",
+                  "Waiting for you",
+                  "bot"
+                ],
+                [
+                  17,
+                  20,
+                  "60-day stock list",
+                  "",
+                  "report"
+                ]
+              ]
+            },
+            {
+              "name": "Service",
+              "sub": "Reminders and bookings",
+              "icon": "wrench",
+              "items": [
+                [
+                  8,
+                  12,
+                  "Reminders drafted",
+                  "Cars near service",
+                  "kids"
+                ],
+                [
+                  12,
+                  16,
+                  "5 bookings",
+                  "",
+                  "kids"
+                ],
+                [
+                  16,
+                  20,
+                  "Parts to order",
+                  "For Monday",
+                  "report"
+                ]
+              ]
+            }
+          ],
+          "notes": [
+            [
+              "shield-check",
+              "Levels for each agent",
+              "Approve first, or act inside the limits you set."
+            ],
+            [
+              "languages",
+              "Your customers' languages",
+              "Listings and replies drafted in the languages you choose."
+            ],
+            [
+              "file-text",
+              "Everything logged",
+              "Every agent action and every approval is in the audit log."
+            ]
+          ]
+        },
+        "principles": {
+          "type": "rules",
+          "title": "Rules AutoPulse always keeps.",
+          "items": [
+            [
+              "coins",
+              "People approve the money.",
+              "Discounts, trade-in values, refunds and price changes follow the approval rules you set."
+            ],
+            [
+              "lock",
+              "ID numbers stay masked.",
+              "Customer ID numbers are encrypted for each dealer and masked on screen."
+            ],
+            [
+              "send",
+              "Drafts are checked first.",
+              "Agents draft replies and listings. Nothing goes outside the limits you set."
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Is AutoPulse part of Pulse?",
+            "No. AutoPulse is an AI CRM edition for car dealers and workshops. It is a different product from Pulse, Formee's social content tool."
+          ],
+          [
+            "Does it connect to banks, transfer and inspection services?",
+            "AutoPulse is designed to support Malaysian paperwork such as hire-purchase packs, ownership transfer and inspections. Connections are set up for each dealer with the Formee team."
+          ],
+          [
+            "Can the AI change prices on its own?",
+            "Only inside the range you set. Anything outside it waits for the person your approval rules name."
+          ],
+          [
+            "Can a dealer group run many branches?",
+            "Yes. Each branch has its own limits and team, and groups and importers can run it under their own brand."
+          ],
+          [
+            "Can I switch the AI off?",
+            "Yes. Each agent has its own switch and level."
+          ],
+          [
+            "How can I try it?",
+            "Add it to your cart to start a 14-day free trial, or request a demo and the Formee team will walk you through it."
+          ]
+        ],
+        "plans": {
+          "toggle": true,
+          "source": "12/10: no prices in the AutoPulse folder (Stakeholder Deck gives only the shape: Starter, Growth and Enterprise public plans, base fee + per user + per branch, AI credits and messages included with overage, reseller price list; US$7, 150, 399 in the docs are competitor prices). Summary 2-37 suggests the 12/07 CEO email CRM launch prices as a placeholder: Starter US$49, Growth US$99 a month, 20% annual ($39 / $79), Enterprise Talk to Our Team, 14-day trial. Plan names from the folder (no Scale). Needs CEO confirmation.",
+          "sub": "Launch prices while AutoPulse's own pricing is set.",
+          "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
+          "items": [
+            {
+              "name": "Starter",
+              "lead": "For independent workshops and small showrooms.",
+              "m": 49,
+              "a": 39,
+              "buy": "starter"
+            },
+            {
+              "name": "Growth",
+              "lead": "For busy dealers.",
+              "m": 99,
+              "a": 79,
+              "buy": "growth",
+              "rec": true
+            },
+            {
+              "name": "Enterprise",
+              "lead": "For dealer groups and importers.",
+              "price": "Custom",
+              "cta": "contact",
+              "checks": [
+                "Planned with the Formee team"
+              ]
+            }
+          ],
+          "buy": {
+            "trialDays": 14,
+            "source": "12/07 CEO email CRM launch prices (placeholder for AutoPulse); yearly = annual price x 12",
+            "items": [
+              {
+                "key": "starter",
+                "name": "Starter",
+                "month": 49,
+                "year": 468
+              },
+              {
+                "key": "growth",
+                "name": "Growth",
+                "month": 99,
+                "year": 948
               }
             ]
           }

@@ -2159,7 +2159,7 @@ window.FS = (() => {
       return `
       <div class="lx crm">
         <div class="ed-card crm-core">${I('layers', 16)}<span><b>AI CRM core</b><small>Approvals · feature switches · AI cap · audit</small></span></div>
-        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+5 more</span></div>
+        <div class="crm-chips">${eds.map(([ic, t]) => `<span class="crm-chip">${I(ic, 12)}${t}</span>`).join('')}<span class="crm-chip crm-chip--more">+6 more</span></div>
       </div>`;
     },
     /* ---------- HospitalityPulse (v4, 12/09): AI CRM edition template, hp- prefix. Guests and rates are examples. ---------- */
@@ -5613,6 +5613,79 @@ window.FS = (() => {
     acMiniCheck: () => {
       const I = window.FI.icon;
       return `<div class="lx ac ac-m"><div class="ed-card"><small class="ac-kick">${I('clipboard-check', 12)}Before harvest · Block 7</small><div class="ac-warn">${I('triangle-alert', 12)}<span class="ac-t"><b>Harvest withholding</b><small>7 days after the last spray</small></span></div><small class="ac-kick">${I('sparkles', 12)}Flag for the manager</small></div></div>`;
+    },
+    /* ---------- AutoPulse (v4, 12/10): AI CRM edition, vh- prefix. One picture per feature, few words (user 12/10: graphics were too
+       busy and too many looked like 2 or 3 cards). Customers, cars and amounts are invented examples. No bank, JPJ, Puspakom, MyInvois,
+       listing site or messaging app shown as connected. ---------- */
+    // One record: a customer's whole life with the dealer on one line, sales on the left, service on the right
+    vhRecord: () => {
+      const I = window.FI.icon;
+      const st = [['message-circle', 'Enquiry'], ['key-round', 'Test drive'], ['car', 'Bought'], ['wrench', 'Service'], ['wrench', 'Service']];
+      return `
+      <div class="lx vh vh-rec">
+        <div class="vh-rec__who"><span class="ui-avatar ui-avatar--rose">AR</span><b>Aisha R.</b></div>
+        <div class="vh-rec__bands"><span class="is-sales">Sales</span><span class="is-svc">Service</span></div>
+        <ol class="vh-rec__line">${st.map(([ic, t], i) => `<li class="${i < 3 ? 'is-sales' : 'is-svc'}"><span class="vh-rec__dot">${I(ic, 20)}</span><small>${t}</small></li>`).join('')}</ol>
+      </div>`;
+    },
+    // Messages first: every channel lands in one thread, and AI drafts the reply for the team to send
+    vhChat: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx vh vh-chat">
+        <ul class="vh-chat__in">${['message-circle', 'mail', 'phone', 'globe'].map(ic => `<li>${I(ic, 18)}</li>`).join('')}</ul>
+        <span class="vh-chat__wire" aria-hidden="true"></span>
+        <div class="vh-phone">
+          <p class="vh-b vh-b--in">Is the white SUV still available?</p>
+          <p class="vh-b vh-b--ai"><span class="vh-ai">${I('sparkles', 12)}Draft</span>Yes. Would Saturday at 10 suit a test drive?</p>
+          <span class="vh-send">${I('send', 14)}Send</span>
+        </div>
+      </div>`;
+    },
+    // Stock age: the yard as a grid of cars coloured by days in stock, and one old car flagged for a price review
+    vhLot: () => {
+      const I = window.FI.icon;
+      const age = [0, 0, 1, 0, 2, 0, 1, 0, 0, 1, 0, 3, 2, 0, 0, 1];
+      return `
+      <div class="lx vh vh-lot">
+        <div class="vh-lot__grid">${age.map((a, i) => `<span class="vh-car is-a${a}">${I('car', 22)}${i === 11 ? `<em class="vh-pin">${I('sparkles', 12)}Price review</em>` : ''}</span>`).join('')}</div>
+        <ul class="vh-lot__key"><li class="is-a0">New</li><li class="is-a1">30 days</li><li class="is-a2">60 days</li><li class="is-a3">90 days</li></ul>
+      </div>`;
+    },
+    // Approval limits: one discount on a scale; where it lands decides who approves it
+    vhLimit: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx vh vh-lim">
+        <span class="vh-lim__tag" style="--x:62%">RM2,400 off</span>
+        <div class="vh-lim__bar"><span>${I('user', 16)}Sales</span><span class="is-on">${I('users', 16)}Manager</span><span>${I('building-2', 16)}Head office</span><i class="vh-lim__pin" style="--x:62%"></i></div>
+        <div class="vh-lim__ticks"><small style="--x:33.3%">RM1,000</small><small style="--x:66.6%">RM3,000</small></div>
+      </div>`;
+    },
+    // Finance paperwork: one folder per deal, the documents in it, and what is still missing
+    vhFin: () => {
+      const I = window.FI.icon;
+      const docs = [['IC', 1], ['Licence', 1], ['Payslips', 1], ['Bank statement', 0], ['Booking form', 1]];
+      return `
+      <div class="lx vh vh-fin">
+        <div class="vh-folder">
+          <span class="vh-folder__tab"></span>
+          <ul>${docs.map(([t, ok]) => `<li class="${ok ? '' : 'is-miss'}">${I(ok ? 'circle-check' : 'circle-alert', 16)}${t}</li>`).join('')}</ul>
+        </div>
+        <span class="vh-ring" style="--p:80"><b>4 of 5</b></span>
+      </div>`;
+    },
+    // Service: the odometer close to the next service, and the reminder drafted for it
+    vhSvc: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx vh vh-svc">
+        <div class="vh-gauge">
+          <svg viewBox="0 0 200 110" aria-hidden="true"><path class="vh-gauge__trk" d="M20 100 A80 80 0 0 1 180 100"/><path class="vh-gauge__val" d="M20 100 A80 80 0 0 1 175.2 72.6"/><circle class="vh-gauge__due" cx="178.8" cy="86.1" r="6"/></svg>
+          <b>19,400 km</b><small>Service at 20,000</small>
+        </div>
+        <p class="vh-b vh-b--ai vh-svc__msg"><span class="vh-ai">${I('sparkles', 12)}Draft</span>Your service is nearly due. Book Tuesday?</p>
+      </div>`;
     }
   };
 
