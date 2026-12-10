@@ -28,6 +28,10 @@
 - 12/05 기록 정정 1건: KinderPulse "kp.js 누락"은 기록 오류(2-17)
 - 3장(3-1 에디션 12개, 3-2 겹침, 3-3 slug·launchPricing 제안, 3-4 가격 표, 3-7 시각 자료), 4장 48~57번 추가
 
+12/09 추가: 회계·재무 CRM(Financial and Accounting CRM, 코드 이름 **Pulse Ledger**)을 2-35로 추가. 사용자가 대화에 올린 zip 2개(문서 11개, 코드 zip 14개) 기준. 전체 35개 제품
+- 섹션 번호를 바꾸지 않으려고 A→Z 순서 대신 맨 뒤(2-35)에 둠
+- 다른 CRM과 달리 영업 CRM이 아니라 **회계 소프트웨어 + 내장 CRM**(Xero, MYOB, AutoCount가 경쟁 상대). 가격 제안 회사당 월 A$33 / 75 / 99 / 459(RM69 / 159 / 269 / 949)
+
 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
 - 각 제품 폴더의 Archive/, Superseded/는 목록만 보고, 필요한 곳(가격 문서 등)만 확인함.
@@ -79,6 +83,7 @@
 | 33 | MarketPulse (12/08 `Sales & Marketing (MarketPulse)`) | Sales and Marketing · AI CRM 에디션(업종 없는 기본형) · **새로 추가 필요, Pulse 관계 확정 전 공개 보류 권장** | 호주·말레이시아 중소기업용 마케팅·영업 CRM: 받은편지함, 리드, 파이프라인, 견적, 예측, **SNS 게시 캘린더·콘텐츠 생성 에이전트**, 에이전트 16개 | 호주·말레이시아 중소·중견기업 마케팅·영업팀 | 코드 일부 동작 (테스트 85 직접 셈·주장 없음, 채널 기본 sandbox, AI 기본 오프라인 대체, 웹 화면 약 415줄, 목업 10장, 배포 0). **가격이 코드에도 있음:** A$249/690/1,590, RM549/1,490/3,490 | **우리 Pulse와 이름("Pulse CRM family")·SNS 콘텐츠 생성·승인 게시 기능이 정면으로 겹침** |
 | 34 | Well-being & Fitness CRM (12/08 `Well-being & Fitness (Harbour Fitness)`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 헬스장·PT·스튜디오·웰니스용 AI-first CRM("Recreational CRM"의 웰빙·피트니스 모듈을 별도 코드로): 회원, 수업 예약, 체크인, 결제, 회원 앱, 에이전트 13개. **"Harbour Fitness"는 가상 데모 고객 이름** | 1인 PT부터 다지점 헬스장·프랜차이즈 (호주·뉴질랜드, 말레이시아·동남아) | 코드 일부 동작 (테스트 57 직접 셈·주장 없음, 화면 템플릿 44개, 실제 화면 캡처 docx 안 28장, AI 기본 오프라인, 결제 기본 가짜, 배포 0). 가격 두 벌: 코드 지점당 $79/199/399, 보고서 $149/329/549 | 12/09: 32행 Kinetic과 별개 에디션(피트니스 담당). 제품 이름 없음, 가격 두 벌 |
 | 35 | Defence CRM (12/08 `Defence`) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Security 교차 노출 검토) · **새로 추가 필요, 문의형 공개 권장** | 방산업체·군 고객·탄약 공급망용 CRM: 입찰·계약, 수출 통제(제한 당사자 심사, 분류, 허가), 절충교역, 사이버 증거, 탄약(로트, 저장 거리, 리콜), 정비, 오프라인 현장 앱, 보안 등급별 열람 제한, 에이전트 17개 | 방산업체 수주·계약·규정·정비팀 (말레이시아 중심으로 보임) | 코드 일부 동작 (v2 테스트 164 일치, React UI, 화면 캡처 영어 37·말레이어 36장, AI 기본 echo 가짜, Keycloak·OPA·Temporal·Vault 실서버 없이 시험, 배포 0). 가격 제안: 사용자당 US$110/165/225 + Light $30, 최소 10명 | 법적 책임이 가장 큰 영역(수출 통제, 탄약)인데 인증·판매 자격 없음. 규정 이름이 많아 "준수 제품"으로 읽힐 위험 |
+| 36 | Financial and Accounting CRM · Pulse Ledger (12/09 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션(12/08 결정 적용 시) 또는 업종 공통(Across industries, 제안) · **새로 추가 필요** | 호주·말레이시아 중소기업과 회계사무소용 클라우드 회계 + 내장 CRM: 복식부기, 청구서, 은행 대사, GST/BAS·SST, MyInvois·Peppol, AU STP·MY 법정 급여, 에이전트 17개 | 호주·말레이시아 소규모 사업자, 회계·장부 대행 사무소, 다법인 그룹, 서비스 기업 | 코드 일부 동작 (테스트 1~6단계 126 문서와 일치, 최종 약 174는 문서 갱신 안 됨. 화면 캡처 43장, AI 기본 local, 모든 연동 TEST 모드, 규칙 29개 미승인, 배포·고객 0). 가격 제안: 회사당 월 A$33 / 75 / 99 / 459 | 세금·급여 규칙 미승인인데 출시된 회계 소프트웨어처럼 보임. 이름 "Pulse Ledger"가 우리 Pulse와 혼동 |
 
 공통으로 보이는 것
 - 거의 모든 폴더가 **같은 방식**으로 만들어짐: AI 코딩 도구로 단계별(Phase, Part, Build, M) 코드를 만들고, 각 단계 README에 "테스트 N개 통과"를 적음. 세어 보면 개수는 대체로 맞지만, 외부 연동(AI 모델, 결제, 문자, 로봇, 카메라, 정부 시스템)은 전부 가짜이고 배포된 적이 없음.
@@ -87,7 +92,7 @@
 
 ## 2. 제품별 정리
 
-각 제품의 원본 검토 노트를 그대로 옮김. 순서: 제품 이름 A→Z (12/09에 바꿈. 그전에는 산업·추가 순서). 각 항목에 "읽은 파일, 무엇인지, 핵심 기능과 단계, 소구점과 가격, 규정 주장, 코드 실제 상태, 근거 없거나 안 맞는 부분, 사이트 배치안, CEO 확인, 가장 큰 리스크"가 있음.
+각 제품의 원본 검토 노트를 그대로 옮김. 순서: 제품 이름 A→Z (12/09에 바꿈. 그전에는 산업·추가 순서). 12/09에 추가한 2-35(Financial and Accounting CRM)는 번호 유지를 위해 맨 뒤. 각 항목에 "읽은 파일, 무엇인지, 핵심 기능과 단계, 소구점과 가격, 규정 주장, 코드 실제 상태, 근거 없거나 안 맞는 부분, 사이트 배치안, CEO 확인, 가장 큰 리스크"가 있음.
 
 AI Human Rights Stack은 11/27 별도 정리본만 있고 이 장에 섹션이 없었는데, 12/09에 같은 형식으로 옮겨 2-1로 넣음(그 뒤 번호가 한 칸씩 밀림).
 
@@ -6866,6 +6871,181 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 #### 가장 큰 리스크
 - Kinetic 안에도 피트니스 모듈이 있어 범위가 겹치고, 이 폴더는 제품 이름 없이 데모 고객 이름("Harbour Fitness")으로 불리고 있어 이름·가격이 정해지지 않은 상태. 화면 캡처는 실제 화면이지만 AI·결제 기본값은 오프라인·가짜
 
+### 2-35. Financial and Accounting CRM · Pulse Ledger (Accounting & Finance)
+
+#### 읽은 파일
+- 경로: 사용자가 12/09 대화에 올린 zip 2개(`docs.zip` 문서 11개, `code.zip` 코드 zip 14개). 대표님 공유 폴더 안 위치는 아직 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+- 문서 11개 (모두 8 Dec 2026, "Prepared for Azeezur "Zubair" Rahaman")
+  - `CRM Benchmarking - Financial and Accounting.docx` + `… Feature Matrix.xlsx`: 마스터 문서. 세계 회계 소프트웨어 15개를 기능 112개(모듈 23개)로 비교
+  - `Concept Design Document.docx`: 비전, 페르소나 5명, 모듈 범위, AI 에이전트 17개, 핵심 화면 17개 설명, 단계별 로드맵. "No interface has been built"라고 적음
+  - `System Architecture Document.docx`: 멀티테넌트 구조, AU/MY 데이터 위치. "No application code is included"
+  - `Stakeholder Deck.pptx`(14장 안팎): 시장, 경쟁 비교, 제품 소개
+  - `Price Benchmark.docx` + `.xlsx`: 경쟁사 15개 가격(19개 지역 가격표) + 우리 요금제 제안
+  - `Administrative Manual.docx`(v1.0): 제품 이름 **Pulse Ledger**. "기능 112개 중 98 완성, 14 일부"
+  - `Admin Manual (Claude Phase 7).docx` + `.pdf`(v1.7): 같은 매뉴얼의 Phase 7판. PDF는 docx를 내보낸 것(줄바꿈만 다름)
+  - `Compliance Sign-off Register.xlsx`: 세법·급여·전자세금계산서 규칙 29개, **29개 모두 "PENDING SIGN-OFF"**
+- 코드 zip 14개: `phase1~6`(각각 `_refreshed` 판 포함, 단계별 조각이라 누적 아님), `accounting-crm_full.zip`(1~6단계 합본, 파일 214개), `phase7.zip`, **`accounting-crm_full_phase7.zip`(최종 합본, 파일 410개)**. 정독은 최종 합본 기준: README, `docs/PHASE7.md`, `docs/TESTING.md`, `app/core/config.py`(AI 설정), `app/seed.py`(데모 데이터·요금), `app/services/pricing.py`, 테스트 폴더, 화면 캡처 일부(대시보드, 은행 대사) 직접 확인
+
+#### 무엇인지
+- **호주·말레이시아 중소기업과 회계사무소용 클라우드 회계 소프트웨어 + 내장 CRM.** 복식부기 장부, 청구서, 매출·매입, 은행 연동·대사, 세금(GST/BAS, SST), 전자세금계산서(MyInvois, Peppol), 급여(AU STP, MY 법정 급여)에 영업 파이프라인과 고객 기록을 한 제품에 묶음
+- Concept 표현: "a complete double-entry accounting system with a built-in CRM, native Australian and Malaysian compliance, and 17 AI agents"
+- "Pulse CRM family"의 새 에디션으로 소개(EduPulse, RetailPulse 등과 같은 계열). 코드·매뉴얼 이름은 **Pulse Ledger**, 문서 제목은 "Financial and Accounting CRM"
+- 다른 12/08 CRM들과 성격이 다름: 영업·고객 관리가 중심이 아니라 **회계 장부가 중심**이고 CRM은 부가 기능. 경쟁 상대도 Salesforce류가 아니라 Xero, QuickBooks, MYOB, AutoCount
+- 용어 설명
+  - 대사(reconciliation): 은행 거래 내역과 장부 기록을 하나씩 맞추는 일
+  - BAS: 호주 사업자가 국세청(ATO)에 내는 분기·월별 부가세 신고서. STP: 호주 급여 신고 방식
+  - SST: 말레이시아 판매·서비스세. MyInvois: 말레이시아 국세청(LHDN) 전자세금계산서. Peppol: 호주 전자 청구서 네트워크
+  - EPF / SOCSO / EIS / PCB: 말레이시아 퇴직연금, 사회보험, 고용보험, 월 원천징수
+  - 테넌트(tenant): 이 시스템을 쓰는 고객 회사 하나. 회계사무소는 여러 고객 회사를 한 로그인으로 관리
+
+#### 누구를 위한 것인지
+- 대상 4개(Concept 3장)
+  - 호주·말레이시아 소규모 사업자(서비스업, 시공업, 소매, 요식)
+  - 회계·장부 대행 사무소(여러 고객사를 관리)
+  - 여러 법인을 운영하는 성장 기업(호주·말레이시아 양쪽 법인 등)
+  - 영업 파이프라인이 있는 서비스 기업(에이전시, 컨설팅)
+- 페르소나 5명(문서 스스로 "illustrative composites, to be validated"): Mei Ling(쿠알라룸푸르 회계사무소 파트너, 고객사 약 60곳), Daniel(멜버른 12명 서비스 회사 대표), Priya(호주·말레이시아 그룹 재무 매니저), Aiman(장부 담당), Sarah(회계사무소 고객, 카페 운영)
+- 데모 데이터의 회사·사람(Harbour & Co Creative, Brightline, Meridian Group, Kopi Kita)은 모두 가상
+- 실제 고객·파일럿: 없음. Concept 다음 단계에 "pilot practice in each country"를 찾는 계획만 있음
+
+#### 핵심 특징
+- 회계 엔진은 엄격하게: 차변 = 대변, 기록 후 수정 불가(역분개만), 마감일 잠금, 번호 건너뛰기 없음
+- 호주·말레이시아 규정 기본 탑재: GST/BAS, SST, MyInvois, Peppol, STP, 말레이시아 법정 급여를 한 제품에서(문서 주장: 15개 경쟁사 중 이 4가지를 모두 기본 지원하는 곳 없음)
+- 장부 + CRM 한곳: 영업 파이프라인, 대화 기록(이메일·WhatsApp·전화), 견적, 청구서, 결제가 같은 고객 기록에
+- AI는 제안·설명·승인: 모든 제안에 확신도와 쉬운 영어 이유. **AI는 장부 기록, 세금·급여 계산, 신고, 송금, 권한 변경을 직접 하지 않음**(Concept "What AI never does"). 에이전트마다 끄기 가능
+- 회계사무소용: 한 로그인으로 고객사 전체 현황(마감 상태, 미대사 건수, 빠진 영수증, 다음 신고 기한)
+- 데이터 위치: 호주 고객사는 Azure Australia East, 말레이시아 고객사는 말레이시아 리전, 가입 때 고정
+
+#### 주요 기능
+- 모듈 23개, 기능 112개(마스터 매트릭스 기준): 총계정원장, 계정과목, 청구서, 견적·수주, 매출채권, 매입·지급, 은행 연동·대사, 경비·영수증, 급여, 재고, 프로젝트·시간, 다중 통화, 세금·전자세금계산서, 보고서·대시보드, 예산·예측, 고정자산, 연결 결산·다법인, CRM, 결제, 앱 마켓·API, 모바일, 권한·보안·감사, AI 기능
+- Concept 일정: MVP 62개, Phase 2 31개, Phase 3 9개, Phase 4 5개, 계획 없음 5개(영국 MTD, 미국 판매세, 인도 GST, 설치형, 근무표)
+- AI 에이전트 17개(4묶음)
+  - 재무 운영: 1 미수금 독촉, 2 영수증 매칭(거래처 패턴 학습), 5 은행 대사 제안, 7 계정 자동 분류(고객사별 학습), 9 환율 처리
+  - 분석·계획: 3 현금흐름 예측(13주·12개월), 10 고객사별 월간 재무 요약 초안, 12 장부 전체 자연어 검색
+  - 위험·통제: 4 경비 이상 감지, 8 세금 기한 알림, 11 중복·이상 송금 보류
+  - 고객·채널: 6 고객용 AI 도우미, 13 리드 생성, 14 이메일, 15 WhatsApp, 16 협상(조건 제안, 사람 승인 전 확정 안 함), 17 음성
+- 핵심 화면 17개(Concept 9장): 로그인·고객사 선택, 온보딩 체크리스트, 홈 대시보드, 회계사무소 콘솔, 청구서 목록·편집, 견적 온라인 수락, 은행 대사, 매입 받은편지함·승인, 모바일 영수증 촬영, 계정과목·분개, 보고서 + AI 요약, 세금 센터, 급여 실행, CRM 파이프라인·고객 360, AI 도우미·검토 대기열, 설정(권한·모듈·AI), 고객 포털
+- Phase 7에서 추가(코드 기준): 가격 관리(원가 기반 마크업 규칙 + 경쟁사 가격 비교 화면), 앱 마켓·개발자 포털, SAML SSO, 설치형 서버판·데스크톱판, iOS·Android 앱 프로젝트, 영국 VAT·미국 판매세·인도 GST 모듈(기본 꺼짐)
+
+#### 가격 한눈에 보기
+- **폴더 안 가격:** 있음 (문서 제안가: 회사당 월 A$33 / 75 / 99 / 459, RM69 / 159 / 269 / 949)
+- **사이트 표기:** 피그마에 없음(새로 추가할 제품) → **대표님 폴더 문서 제안가(B)**. 통화·단위는 문서 그대로. 출처: `Financial and Accounting CRM - Price Benchmark`(8 Dec 2026) 9장. 문서 스스로 "Proposed prices are not yet in the product"
+
+| 제품 | 플랜 | 월 결제 | 연간 · 월 | 연간 · 년 | 연간 칩 | 메모 |
+|---|---|---|---|---|---|---|
+| **Financial and Accounting CRM (Pulse Ledger)** | Starter | A$33 | A$27.50 | A$330 | 2 months free | 사용자 1명, 법인 1개, 에이전트 5개. 말레이시아 RM69 |
+| | Growth | A$75 | A$62.50 | A$750 | | 사용자 3명, 급여 2명 포함, 에이전트 11개. RM159 |
+| | Practice | A$99 | A$82.50 | A$990 | | 사용자 5명, 급여 5명 포함, 에이전트 14개. RM269 |
+| | Group | A$459 | A$382.50 | A$4,590 | | 사용자 10명, 법인 3개, 급여 25명, 에이전트 17개 전부. RM949 |
+| | Engage pack | A$49 | - | - | | 에이전트 13·15·17(리드, WhatsApp, 음성). RM129, Group은 포함 |
+
+#### 소구점 · 숫자 · 가격
+- **폴더 안 가격 정보:** 있음 (`Price Benchmark.docx`·`.xlsx`, 8 Dec 2026, 9장 "Recommended pricing")
+  - 회사당 고정 월 요금, 사용자 포함(Xero, QuickBooks처럼 사용자당 과금 아님): **Starter A$33 / Growth A$75 / Practice A$99 / Group A$459**, 말레이시아 **RM69 / 159 / 269 / 949**
+  - 추가: 사용자 A$12 / RM20, 법인 A$99 / RM199, 급여 직원 A$5(Growth 2명, Practice 5명, Group 25명 포함), Engage pack(에이전트 13·15·17) A$49 / RM129(Group 포함, 채널 사용료는 원가 그대로)
+  - 연간 선결제: 2개월 무료
+  - 근거: 각 요금제가 시장 중간값의 ±15% 안(호주 +7~+14%, 말레이시아 −9~−15%, Group은 −13%). 말레이시아 급여 요금은 비교 가격이 없어 정하지 않음
+  - **코드에는 판매 가격이 없음.** `app/seed.py`의 "Pulse Ledger Starter/Growth/Practice/Group"은 가격 관리 기능 시연용 데이터로, 원가(A$14 / 29 / 48 / 92, 코드 주석 "Illustrative … Replace with real costs") + 마크업 규칙(원가 + 160%, Group은 원가 + A$140 승인 대기)이라 문서 제안가와 다름. 결제·과금 화면 없음(매뉴얼 v1.0 "no billing or usage screen")
+  - **12/07 출시 임시가(CRM 툴 US$49 / 99 / 199)와 비교:** 통화(A$/RM)와 요금제 수(4개 + 팩)가 다름. 금액은 Starter가 더 낮고 Group이 훨씬 높음
+- 참고가(판매 가격 아님): Xero A$37~250, QuickBooks A$35.99~138, MYOB A$99/년~A$210/월, Zoho Books A$0~385·RM0~1,120, AutoCount RM70~180, Business Central 사용자당 A$119.70~, Sage Intacct A$1,250~(호주 Essentials). 시나리오 비교에서 "호주 단일 법인은 Xero의 84~89%", "3법인 그룹은 Sage Intacct·Business Central보다 61~63% 저렴" 등(모델 계산)
+- 숫자 소구점(문서 주장, 실측 아님)
+  - 시장: QuickBooks Online 유료 고객 890만, Xero 492만(호주 210만) 등 출처 표기된 시장 숫자
+  - "112개 기능 100% 커버"는 **계획 범위 기준**. Price Benchmark 스스로 "Until the features ship, sales material should compare features we have actually delivered"라고 경고
+  - 코드 숫자: 기능 112개 매핑, 에이전트 17개, 화면 캡처 43장, 테스트(아래 코드 실제 상태)
+
+#### 규정/컴플라이언스 주장
+- 언급: 호주 GST/BAS, PAYG, STP Phase 2, 퇴직연금(SG 12%, Payday Super), Peppol PINT A-NZ / 말레이시아 SST, MyInvois, EPF, SOCSO, EIS, PCB, 최저임금 / (Phase 7) 영국 MTD VAT, 미국 판매세, 인도 GST
+- **규칙 29개 모두 승인 전("PENDING SIGN-OFF").** 승인자는 Zubair + 세무사·급여 전문가로 지정, 승인 파일(`approvals.json`)은 비어 있음. README도 "must be confirmed by the AU and MY compliance owners … before production use"
+- 신고·제출은 전부 TEST 모드(내장 시뮬레이터): ATO BAS·STP, LHDN MyInvois, Peppol, HMRC, 인도 IRP. 실제 제출에 필요한 등록(ATO DSP, LHDN 중개자, Peppol 액세스 포인트 계약, 서명 인증서)은 0
+- 보안: WCAG 2.2 AA 목표, MFA, SSO, RLS 테넌트 분리, 감사 기록. ISO 27001·SOC 2 같은 인증 주장은 없음
+- AI가 세금 신고·송금을 하지 않는다는 원칙은 문서와 코드 매뉴얼이 일관됨
+
+#### 코드 실제 상태
+- 스택: Python FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16(강제 RLS) · 개발은 SQLite, 서버 렌더 웹 화면(라이트·다크), Azure Bicep(AU·MY 리전 각각), 설치형 서버(Docker Compose + Caddy), 데스크톱판(PyInstaller), Capacitor iOS·Android 프로젝트
+- **단계:** 1~6단계(합본 `full.zip`)에서 핵심 회계·AI·화면, Phase 7에서 "일부 기능 14개 완성"(은행 피드, STP, 근무표·수당, 환율, BAS 제출, 영국·미국·인도 세금, 카드 결제, 자동이체, 앱 마켓, 모바일 앱, 설치형·데스크톱, SAML)
+- **기능 완성도 주장이 문서마다 다름:** 매뉴얼 v1.0 "98 완성 + 14 일부" → README·PHASE7 "102 완성 + 10 TEST 모드로 완성, 일부 0"
+- **테스트 개수(직접 셈):** 1~6단계 합본 테스트 함수 100개, parametrize를 펼치면 126 → `docs/TESTING.md` "126 passed with PostgreSQL 16 (118 + 8 skipped without it)"와 **일치**. 최종 합본은 함수 148개(Phase 7 테스트 40개 등 추가), 펼치면 약 174인데 **TESTING.md는 126 그대로이고 PHASE7.md에도 숫자가 없음**(갱신 안 됨). 실행 안 함
+- **PHASE7.md가 직접 밝힌 "실행한 것 / 안 한 것":** 테스트, 마이그레이션, 모든 화면 크롤링, 데스크톱 빌드(Linux)는 실행. Docker 이미지 빌드, Azure 배포 검사, Android·iOS·Windows·macOS 빌드는 **실행 못 함**(샌드박스 제한, CI에만 작성)
+- **AI:** 기본 `PULSE_LLM_PROVIDER = "local"`(결정론적 내장 모델). 외부 LLM은 설정하면 사용. 실제 호출 기록 없음
+- **연동:** 모든 외부 연동(은행 피드 Basiq·Finverse, MyInvois, Peppol, Stripe·Curlec 결제, ATO, HMRC, TaxJar, 인도 IRP, 푸시, WhatsApp·Twilio)이 **TEST 모드 기본**. 실제로 켜려면 자격 증명 + 규칙 승인 + `PULSE_GO_LIVE_AUTHORISED_BY`(Zubair 서면 승인)가 모두 필요하고, 하나도 켜지지 않음
+- 배포·실제 고객: 0. 앱스토어 제출, 코드 서명 인증서도 없음
+- **판정: 코드 일부 동작** (규모가 매우 크고 화면·매뉴얼·테스트가 갖춰졌지만, AI 기본 로컬, 모든 외부 연동 TEST 모드, 규칙 29개 미승인, 배포·고객 0)
+
+#### 디자인 시각 자료
+- **실제 화면 캡처 43장**(`docs/screens/`, 1440폭 PNG): 로그인, 고객사 선택, 온보딩, 대시보드(라이트·다크), 회계사무소 콘솔, 청구서, 견적, 은행 대사, 매입함, 모바일 촬영, 계정과목, 분개, 보고서·손익·연결, 세금 센터, 급여, 파이프라인, 고객 360, 검토 대기열, AI 도우미, 설정, 고객 포털, 가격 관리 4장, 연동 스위치, 규정 승인 목록, 앱 마켓, SSO, 근무표, 은행 피드, 자동이체, 영국 VAT, 미국 판매세
+- 직접 본 2장: 흰 배경 + 연회색 사이드바, 파란 메인 버튼, AI 부분만 연보라(Assistant 버튼, "Needs your review" 띠, 확신도 칩), 금액은 큰 숫자. Concept 디자인 방향("one confident brand blue, a single AI accent")과 같음
+- 로고: 없음. 앱 아이콘 PNG(웹 192·512, Android·iOS 아이콘·스플래시)만, 화면 왼쪽 위는 고객사 이니셜 칸("HC")
+- 디자인 문서: `docs/DESIGN_SYSTEM.md`, `docs/SCREENS.md`, Concept 8장(Inter 글꼴, 8pt 그리드, 다크 모드, WCAG 2.2 AA). Figma 링크 없음
+- 사이트 비주얼 참고로 쓸 만함(실제 코드 화면). 단 캡처 속 회사·금액은 데모 데이터
+
+#### 근거 없거나 문서끼리 안 맞는 부분
+- **"계획 없음"이었던 것이 Phase 7에서 만들어짐:** Concept은 설치형("multi-tenant SaaS website라서 제공 안 함"), 영국·미국·인도 세금("AU/MY 밖")을 Not planned로 적었는데 Phase 7 코드와 매뉴얼 v1.7에는 설치형 서버판·데스크톱판과 세 나라 세금 모듈이 있음
+- **완성도 숫자 세 가지:** Concept "No interface has been built" → 매뉴얼 v1.0 "98 + 14 partly" → Phase 7 "102 + 10 TEST, 0 partial". 같은 날짜(12/08) 문서 묶음 안에서 상태가 계속 바뀜
+- **테스트 숫자 갱신 안 됨:** 최종 코드 약 174 vs TESTING.md 126(1~6단계 기준)
+- **가격 두 벌:** 문서 제안가(A$33~459)와 코드 데모 가격(원가 + 마크업, 약 A$37~232)이 다름. 코드 쪽은 기능 시연용이라 판매가로 보면 안 됨
+- **이름:** 문서는 "Financial and Accounting CRM", 코드·매뉴얼은 "Pulse Ledger". 다른 CRM의 "~Pulse" 뒤붙임 방식과도 다름("Pulse" 앞붙임)
+- "15개 경쟁사 중 아무도 4가지 규정을 모두 기본 지원하지 않음"은 마스터 문서의 매트릭스 판단(문서 스스로 "cells are indicative, re-verify before external publication")
+- 코드 zip 이름에 `_refreshed`가 붙은 판과 안 붙은 판이 단계마다 있음. 차이는 확인 안 함(최종 합본 기준으로 정리)
+
+#### 이름
+- "Pulse Ledger"(코드·매뉴얼) vs "Financial and Accounting CRM"(문서 제목). 공개 이름 미정
+- "Pulse"가 앞에 붙어 **우리 Pulse(AI 소셜미디어)의 회계판처럼 읽힘**. 다른 에디션(BuildPulse 등)보다 혼동이 큼
+
+#### 브랜딩
+- 로고 없음. 화면은 흰 배경 + 파랑 + AI 연보라, 글꼴 Inter
+
+#### 업종
+- 회계·재무: 허브 8개 산업 중 딱 맞는 곳 없음. 모든 업종의 사업자가 쓰는 업종 공통 제품
+- 12/08 결정(새 산업 안 만듦)에 따르면 Sales and Marketing의 AI CRM 에디션. 다만 성격이 CRM보다 회계 소프트웨어라 **AI CRM 안에 두면 어색함** → 12/09 v4 메뉴 시안의 "Across industries" 줄(AI CRM, Reception 24/7)에 따로 두는 안이 더 맞음(제안)
+
+#### 겹침
+- **Pulse(우리 제품):** 이름 "Pulse Ledger", "Pulse CRM family". 기능 겹침은 적음(회계)
+- **다른 CRM 에디션 12개:** 같은 틀(멀티테넌트, 에이전트 + 승인 대기열, 기능 스위치, 표준 에이전트 Lead Generation·Email·WhatsApp·Negotiation·Voice). 고객사 입장에서는 "업종 CRM + 회계"를 둘 다 사야 하는지 헷갈릴 수 있음(예: BuildPulse·Logistics CRM도 청구·Xero 연동을 가짐)
+- **Crew OS:** Accounts(회계) 에이전트 역할과 겹침
+- **HR Module:** 급여·근무표·수당 계산이 겹침(HR Module은 급여 계산 없음, 근무·휴가 중심)
+- **Reception 24/7:** 음성·WhatsApp 에이전트 구조가 같음
+- **Watchdog:** 송금 보류·승인·감사 개념이 겹침(여기는 자체 내장)
+
+#### 사이트 배치안
+
+- **제안:** 메뉴 "Across industries" 줄(또는 12/08 결정대로 Sales and Marketing의 AI CRM 에디션). 교차 노출 없음
+##### Tool row
+- name: Pulse Ledger (공개 이름 확정 전, 문서 제목은 Financial and Accounting CRM)
+- short-name chip: Accounting
+- summary: Cloud accounting with a built-in CRM for Australian and Malaysian businesses.
+- desc: Pulse Ledger keeps the books, invoices, bank reconciliation, GST, SST and e-invoicing in one place, with the sales pipeline on the same customer record. AI suggests matches and categories with a reason, and people approve before anything is posted or paid.
+- highlights
+  - [Built for Australia and Malaysia, "GST and BAS, SST, MyInvois and Peppol in one product.", receipt]
+  - [Books and clients together, "Pipeline, quotes, invoices and payments on the same contact.", users]
+  - [AI that shows its working, "Every suggestion comes with a confidence score and a reason.", sparkles]
+
+##### Tool page
+- hero desc: Small businesses keep their books in one tool and their clients in another, and e-invoicing rules keep changing. Pulse Ledger brings accounting, compliance and a CRM together for Australia and Malaysia. AI prepares matches, drafts and reminders, and a person approves anything that is posted, paid or lodged.
+- 섹션 4개
+  1. Reconcile in minutes · "Proposed matches come with a confidence score and a one-line reason." · 시각: 은행 대사 화면(왼쪽 은행 내역, 오른쪽 제안, 확신도 칩)
+  2. Compliance built in · "GST and BAS, SST, MyInvois and Peppol are prepared in the same place." · 시각: 세금 센터 기한 목록 + 준비도 막대
+  3. One place for practices · "See every client's period, missing receipts and next deadline at once." · 시각: 회계사무소 콘솔 표
+  4. Clients and books together · "Pipeline, conversations, quotes and invoices on one contact." · 시각: 고객 360 타임라인
+- FAQ
+  - Q: Does it lodge my BAS or e-invoices for me? A: It prepares the figures and the e-invoice, and a person reviews and submits. AI never lodges a return.
+  - Q: Which countries is it for? A: It is designed for Australia and Malaysia.
+  - Q: Where is my data kept? A: Australian businesses are hosted in Australia and Malaysian businesses in Malaysia.
+  - Q: How can I try it? A: Request a demo and the Formee team will walk you through it.
+- 쓰면 안 되는 주장: "all 112 features"·"100% coverage"(계획 범위), "native MyInvois / Peppol / STP"를 연결된 것처럼(전부 TEST 모드, 등록 0), "compliant"·"ATO / LHDN approved"(규칙 29개 미승인), 시나리오 절감률(Xero의 84~89% 등)을 실적처럼, 음성·WhatsApp 에이전트가 이미 응대하는 것처럼, 설치형·데스크톱·앱스토어 앱(제출 안 됨), 영국·미국·인도 세금 지원
+- 필요 아이콘(lucide): receipt, landmark, users, sparkles, calculator, shield-check
+
+#### CEO에게 확인할 것
+- 공개 이름: "Pulse Ledger"로 갈지. 우리 Pulse와 혼동 문제
+- 허브 위치: AI CRM 에디션(12/08 결정)인지, 회계 소프트웨어로 따로(Across industries)인지
+- 가격: 문서 제안가 A$33 / 75 / 99 / 459(RM69 / 159 / 269 / 949) + Engage pack과 12/07 출시 임시가 US$49 / 99 / 199 중 무엇을 쓸지. 호주 달러·링깃 표기를 허브(US$ 중심)에 그대로 쓸지
+- 범위: Concept의 "계획 없음"(설치형, 영국·미국·인도)이 Phase 7에서 만들어졌는데 판매 범위에 넣을지
+- 규정 승인: 규칙 29개를 승인할 세무사·급여 전문가, ATO DSP·LHDN 중개자·Peppol 액세스 포인트 등록 계획과 일정
+- 원본 폴더 위치: 대표님 공유 폴더 안 어디에 있는지(이번 정리는 대화에 올린 zip 기준)
+
+#### 가장 큰 리스크
+- 세금·급여·전자세금계산서는 틀리면 고객이 과태료를 무는 영역인데, 규칙 29개가 전부 미승인이고 국세청 제출·은행 연동·결제가 모두 시뮬레이터 위에서만 돌아감. 그런데 화면 43장·매뉴얼·"112 features built" 문구가 갖춰져 출시된 회계 소프트웨어처럼 보이고, Xero·MYOB·AutoCount와 정면 비교하는 자료까지 있어 과장 광고·책임 위험이 큼. 이름 "Pulse Ledger"는 우리 Pulse와 혼동됨
+
+
 ## 3. 사이트 구성 제안 (제품 전체)
 
 ### 3-1. 산업별 묶음 제안
@@ -6913,6 +7093,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 
 - 에디션 12개를 툴 12개로 펼치지 않고 "AI CRM" 툴 하나 안에서 고르는 12/08 전제 유지
 - 툴 페이지(`tool.html?id=...`)를 에디션마다 만들 경우, 각 섹션 "사이트 배치안"의 Tool row·Tool page를 그대로 쓸 수 있음(카피는 영어)
+- 12/09 추가 **Financial and Accounting CRM(Pulse Ledger, 2-35)**: 12/08 결정대로면 AI CRM 13번째 에디션. 다만 회계 소프트웨어라 v4 메뉴 시안의 "Across industries"(업종 공통) 줄에 따로 두는 안을 제안
 
 ### 3-2. 겹치거나 중복되는 제품
 
@@ -7124,6 +7305,11 @@ No bundle. Pulse has its own plans on the Pulse site. (피그마: BlueGen, Pulse
 | | Enterprise | - | US$225 / 사용자 | US$2,700 / 사용자 | | |
 | | Light user | - | US$30 / 사용자 | US$360 / 사용자 | | 읽기·승인·현장 메모 |
 | | 말레이시아 | - | RM450 / 680 / 920 | - | | Light RM125 |
+| **Financial and Accounting CRM (Pulse Ledger)** | Starter | A$33 | A$27.50 | A$330 | 2 months free | 회사당 월, 사용자 1명. 말레이시아 RM69 |
+| | Growth | A$75 | A$62.50 | A$750 | | 사용자 3명, 급여 2명. RM159 |
+| | Practice | A$99 | A$82.50 | A$990 | | 사용자 5명, 급여 5명. RM269 |
+| | Group | A$459 | A$382.50 | A$4,590 | | 사용자 10명, 법인 3개. RM949 |
+| | Engage pack | A$49 | - | - | | 리드·WhatsApp·음성 에이전트. RM129 |
 
 ##### Security
 No bundle. (피그마: Watchdog, BigBrother, Aegis. Iceman은 피그마에 없음 → 문의형. Defence CRM은 AI CRM 에디션)
@@ -7299,6 +7485,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | MarketPulse | 있음 (문서 + **코드**) | A$249 / 690 / 1,590 회사당 월(연간), Enterprise A$36,000/년~, 말레이시아 RM549 / 1,490 / 3,490, BuildPulse와 함께 15% 할인 | Starter는 Scale 근처, 나머지는 높음 |
 | Well-being & Fitness CRM | 있음 (두 벌, 서로 다름) | 코드 `catalog.json`: 지점당 월 $79 / 199 / 399(placeholder). Price Benchmark 9장: $149 / 329 / 549 | 코드값은 Growth·Scale 근처, 보고서값은 높음 |
 | Defence CRM | 있음 | 사용자당 월 US$110 / 165 / 225 + Light US$30, **최소 10명**, 격리 T2 US$3,000/월, 구축 US$30,000~ | 수십 배 차이 |
+| Financial and Accounting CRM (12/09) | 있음 (문서만, 코드는 데모 원가 + 마크업) | Price Benchmark 9장: 회사당 월 A$33 / 75 / 99 / 459, RM69 / 159 / 269 / 949, 사용자 A$12, 법인 A$99, 급여 직원 A$5, Engage pack A$49, 연간 2개월 무료 | 통화·요금제 수가 다름. Starter는 낮고 Group은 훨씬 높음 |
 
   - **(12/09 결정)** 피그마에 없는 새 CRM은 위 폴더 가격(B)으로 문서에 기록(3-4-0 표). 아래 문장은 12/08 판단 기록
   - **허브 반영 판단:** 12/07 출시 임시가(US$49 / 99 / 199)는 위 폴더 가격과 거의 다 다름(단위: 회사당·사용자당·사이트당·학생당·아동당이 섞여 있음). 툴 페이지에 가격을 넣기 전에 CEO에게 "CRM 12개 모두 출시 임시가로 통일할지, 폴더 가격을 쓸지, Logistics·Defence처럼 최소 인원이 있는 것은 문의형으로 둘지"를 확인해야 함(4장 48번)
@@ -7369,6 +7556,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | MarketPulse | **목업 PNG 10장**(진보라 + 분홍 "Pulse", 콘텐츠 캘린더 포함) | `docs/MarketPulse_Client_Mockups.zip` |
 | Well-being & Fitness CRM | **실제 화면 캡처**(docx 안 그림: Concept v2 28장, Administrator Manual 46장. 흰 배경 + 청록). 별도 이미지 파일 없음 | `docs/Concept and Design Document v2 (with mockups).docx` |
 | Defence CRM | **실제 화면 캡처 영어 37 + 말레이어 36장**(1440×900, 진남색 + 노란 등급 띠) + 같은 화면 HTML. `logos/`는 빈 폴더 | `docs/Defence CRM v2 Interface Mockups.zip` |
+| Financial and Accounting CRM (12/09) | **실제 화면 캡처 43장**(1440폭, 흰 배경 + 파랑, AI 부분만 연보라, 라이트·다크). 로고 없음, 앱 아이콘만 | `accounting-crm_full_phase7.zip` 안 `docs/screens/` |
 
 - 12/04 폴더에서 "없음"이던 BuildPulse, CarePulse, EstatePulse, HospitalityPulse가 12/08에는 모두 목업이나 실제 화면 캡처를 가짐
 - 툴 페이지 비주얼 참고로 가장 쓸 만한 것: 실제 코드 화면 캡처(HospitalityPulse 56장, Defence 73장, CarePulse 의료 13장, Fitness docx 안 캡처). 목업 중에는 AI 생성으로 보이는 것(CarePulse 의료 승인본, KinderPulse 목업)이 있어 "시안" 표기 필요
@@ -7448,3 +7636,6 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 56. **출시 상태 표기:** 여러 문서가 "complete", "BUILT", "production ready"라고 쓰지만 실제 연결·배포·고객 0. 허브에서 "Available now" 대신 "Request a demo"·파일럿 모집으로 표기할지
 57. **공유 폴더 정리:** Defence 빈 `logos/`, 깨진 iMac 충돌 사본, Kinetic의 "Authorship Verdict"(내부 작성 경위 문서), 폴더마다 많은 "- Copy 1·2" 사본
 
+### 12/09 Financial and Accounting CRM
+58. **Pulse Ledger:** 공개 이름(우리 Pulse와 혼동), 허브 위치(AI CRM 에디션 vs 업종 공통), 가격(문서 제안 A$33 / 75 / 99 / 459 vs 출시 임시가 US$49 / 99 / 199, 통화 표기)
+59. **회계 규정 승인:** 세금·급여·전자세금계산서 규칙 29개 승인자(세무사·급여 전문가), ATO DSP·LHDN 중개자·Peppol 액세스 포인트 등록 계획. Concept에서 "계획 없음"이던 설치형·영국·미국·인도 기능을 판매 범위에 넣을지. 원본 폴더 위치

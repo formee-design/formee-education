@@ -663,3 +663,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-09: '제품 이해' 한눈에 보기 묶음 3(2-17~2-25) 적용. 내용 변경 없이 레이아웃만 (html_post.py UND2 범위 확장)
 - 2026-12-09: '제품 이해' 한눈에 보기 묶음 4(2-26~2-34) 적용. 34개 제품 전체 완료. 내용 변경 없이 레이아웃만 (html_post.py UND2 = 2-1~2-34)
 - 2026-12-09: all-products-summary HTML의 CEO 표기를 전부 Zubair로(html_post.py, md는 그대로). 제품 용어 CEO agent(Crew OS)·CEO 역할은 유지. "Zubair에게 확인할 것" 카드도 결정 필요 묶음으로 분류되게 분류기 수정
+- 2026-12-09: all-products-summary에 회계·재무 CRM 추가(2-35 Financial and Accounting CRM · 코드 이름 Pulse Ledger, 사용자가 올린 docs.zip·code.zip 기준, 번호 유지를 위해 맨 뒤). 1장 36행, 3-1 메모, 3-4-0 가격표(문서 제안가 A$33/75/99/459, RM69/159/269/949), 3-4 폴더 가격 표, 3-7 시각 자료, 4장 58·59번. html_post.py: 내비(AI CRM 에디션 끝, new), 레이아웃·제품 이해 범위 2-35까지, 화면 칩, 갤러리 5장(docs/img/2-35, 실제 화면 캡처 축소본). 총 35개. 푸시 안 함

@@ -21,7 +21,7 @@ body = re.sub(r'CEO(?! agent| 역할)', 'Zubair', body)
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
 sec = {n: sid for sid, n in ids}
 OVERVIEW = '1-전체-한눈에-보기'
-NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
+NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
 # (label, section number or None) · 'x' = shown here as a cross-listed AI CRM edition
 GROUPS = [
     ('HR', [('HR Module', 15), ('Crew OS', 10)]),
@@ -30,7 +30,8 @@ GROUPS = [
         ('BuildPulse', 5), ('CarePulse', 6), ('EduPulse CRM', 12), ('EstatePulse', 13),
         ('HospitalityPulse', 14), ('RetailPulse', 29), ('KinderPulse CRM', 17),
         ('Logistics CRM', 20), ('Kinetic Recreation Cloud', 18), ('MarketPulse', 22),
-        ('Well-being &amp; Fitness CRM', 34), ('Defence CRM', 11)]),
+        ('Well-being &amp; Fitness CRM', 34), ('Defence CRM', 11),
+        ('Financial and Accounting CRM', 35)]),
     ('Security', [('BigBrother', 3), ('Watchdog', 33), ('Aegis', 2), ('Iceman', 16), ('Defence CRM', '11x')]),
     ('Education', [('Learning Management System', 19), ('Student Management System', 30), ('Lumina for Kids', 21),
         ('Course Design', 9), ('Marking &amp; Grading Tool', 23), ('EduPulse CRM', '12x')]),
@@ -53,7 +54,7 @@ for g, items in GROUPS:
         tag = '<span class="xl">AI CRM</span>' if cross else ('<span class="nw">new</span>' if num in NEW else '')
         out.append('<a class="pi%s" href="#%s">%s%s</a>' % (' xc' if cross else '', href, name, tag))
     out.append('</details>')
-out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. AI CRM 에디션 12개는 Sales and Marketing 소속. "AI CRM" 표시는 업종 페이지에도 보여줄 에디션(Sports, Security는 교차 노출 검토)</div>')
+out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. AI CRM 에디션 12개(+ 12/09 회계 CRM)는 Sales and Marketing 소속. "AI CRM" 표시는 업종 페이지에도 보여줄 에디션(Sports, Security는 교차 노출 검토)</div>')
 out.append('<div class="pt pt2">문서 목차</div></div>')
 panel = ''.join(out)
 body = re.sub(r'<div class="pn">.*?<div class="pt pt2">문서 목차</div></div>', '', body, flags=re.S)
@@ -80,7 +81,7 @@ body = re.sub(r'<h4 id="[^"]*">읽은 파일</h4>(.*?)(?=<h[2-4][ >])',
 
 # 7) product section layout (12/09 trial: 2-12 only). Summary card on top (from the chapter 1 table row), then the h4 blocks
 #    grouped into cards. The md stays as is; only the HTML is rearranged. Add section numbers to LAYOUT to roll it out.
-LAYOUT = {'2-%d' % i for i in range(1, 35)}   # batches 1~5 (2-1~2-33)
+LAYOUT = {'2-%d' % i for i in range(1, 36)}   # batches 1~5 (2-1~2-33)
 GORDER = [('understand', '제품 이해'), ('price', '가격'), ('facts', '사실 확인'), ('extra', '추가 메모'), ('site', '사이트 반영'), ('decide', '결정 필요')]
 GROUPS7 = [
     ('understand', '제품 이해', ['무엇인지', '누구를 위한 것인지', '핵심 특징', '주요 기능']),
@@ -139,6 +140,7 @@ SCREEN = {
     '2-22': ('both', '목업 PNG 10장 + 작은 웹 클라이언트(약 415줄)'),
     '2-34': ('shot', '만든 화면 캡처(Concept v2 안 28장, 매뉴얼 안 46장) + 화면 템플릿 44개'),
     '2-11': ('shot', '실제 UI 캡처 영어 37 + 말레이어 36장 + React UI'),
+    '2-35': ('shot', '실제 화면 캡처 43장(docs/screens) + 서버 렌더 웹 화면'),
 }
 # "화면 자료" strip (12/09): about 5 representative screens per product for look & feel, logos where there is no screen.
 # Files are resized copies in docs/img/<2-N>/ (originals stay in the CEO folder, read only). (file, caption)
@@ -269,6 +271,11 @@ GALLERY = {
         ('1.jpg', 'Staff dashboard (01)'), ('2.jpg', 'Court & facility booking (04)'), ('3.jpg', 'Trails & parks (05)'),
         ('4.jpg', 'AI agents hub (10)'), ('5.jpg', 'Member booking flow · 앱과 WhatsApp (15)'),
     ]),
+    '2-35': ('12/09 받은 code.zip › accounting-crm_full_phase7.zip › docs/screens (실제 화면 캡처 43장 중 5장, 데모 데이터)', [
+        ('1.jpg', 'Home dashboard (03)'), ('2.jpg', 'Bank reconciliation · 확신도 95% 기준 (07)'),
+        ('3.jpg', 'Practice console · 고객사 전체 (04)'), ('4.jpg', 'Tax centre · 신고 기한과 준비도 (12a)'),
+        ('5.jpg', 'Contact 360 · 채널별 동의 (14b)'),
+    ]),
     '2-34': ('Well-being & Fitness (Harbour Fitness)/Concept and Design Document v2 (with mockups).docx (목업 22장 중 5장, 데모 스튜디오 Harbour Fitness)', [
         ('1.jpg', 'Home dashboard (Mockup 3)'), ('2.jpg', 'Weekly timetable (Mockup 10)'),
         ('3.jpg', 'AI agents · Insight / Draft / Act (Mockup 17)'), ('4.jpg', 'Approval queue (Mockup 18)'),
@@ -339,7 +346,7 @@ def _card(title, html):
 #     - unlabeled short points = 2-column checklist; "1. a 2. b 3. c" in one line = numbered chips
 #     - chips only for real lists (4+ short items, no sentences); everything else stays prose (user 12/09)
 #     Add section numbers to UND2 to roll out.
-UND2 = {'2-%d' % i for i in range(1, 35)}   # all products (trial 2-15 + batches 1~4)
+UND2 = {'2-%d' % i for i in range(1, 36)}   # all products (trial 2-15 + batches 1~4)
 def _tree(html):
     # top-level <li> items of one list: [(own_html, [child_html, ...])]; deeper levels stay inside the child html
     toks = re.split(r'(<ul>|</ul>|<ol>|</ol>|<li>|</li>)', html)
