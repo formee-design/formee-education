@@ -304,7 +304,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Stats band (Figma: Stats band) */
 .proof-band { background: var(--primary); color: #fff; }
 .proof-band .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 72px; padding-bottom: 72px; }
-.stat { border-left: 3px solid var(--accent); padding-left: 24px; display: flex; flex-direction: column; gap: 12px; }
+.stat { display: flex; flex-direction: column; gap: 12px; }
 .stat-value { font: 700 60px/72px var(--font-heading); }
 .stat-label { font: 400 16px/24px var(--font-body); max-width: 255px; }
 
@@ -457,7 +457,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   /* Stats */
   .proof-band .container { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-top: 40px; padding-bottom: 40px; }
-  .stat { border-left-width: 3px; padding-left: 14px; gap: 8px; }
+  .stat { gap: 8px; }
   .stat-value { font: 700 32px/40px var(--font-heading); }
   .stat-label { font: 400 14px/20px var(--font-body); }
 
