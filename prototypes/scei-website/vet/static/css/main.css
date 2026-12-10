@@ -288,14 +288,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Study area cards (Figma: Study area / *) */
 .area-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.area-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 194px; border-radius: var(--radius-lg); overflow: hidden; color: #fff; isolation: isolate; }
+/* Titles start on one top line; count and link sit on one bottom line (Figma 54:2747) */
+.area-card { position: relative; display: flex; flex-direction: column; min-height: 224px; border-radius: var(--radius-lg); overflow: hidden; color: #fff; isolation: isolate; }
 .area-card:hover { text-decoration: none; }
 .area-art { position: absolute; inset: 0; z-index: -1; }
 .area-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .area-card:hover .area-art img { transform: scale(1.04); }
-.area-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,48,89,0) 0%, rgba(0,48,89,.35) 45%, rgba(0,48,89,.92) 100%); }
-.area-body { display: flex; flex-direction: column; gap: 8px; padding: 0 28px 28px; }
-.area-body h3 { color: #fff; font: 700 26px/34px var(--font-heading); }
+.area-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,48,89,.62) 0%, rgba(0,48,89,.5) 50%, rgba(0,48,89,.92) 100%); }
+.area-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 28px; }
+.area-body h3 { flex: 1; color: #fff; font: 700 26px/34px var(--font-heading); }
 .area-count { font: 400 15px/20px var(--font-body); color: rgba(255,255,255,.85); }
 .area-link { display: inline-flex; align-items: center; gap: 8px; padding-top: 8px; font: 700 15px/20px var(--font-body); }
 .area-row-arrow { display: none; }
@@ -447,6 +448,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .area-art { position: relative; z-index: 0; width: 88px; height: 72px; flex: none; border-radius: var(--radius-sm); overflow: hidden; }
   .area-art::after { display: none; }
   .area-body { flex: 1; padding: 0; gap: 4px; }
+  .area-card { min-height: 0; }
+  .area-body h3 { flex: none; }
   .area-body h3 { color: var(--primary); font: 700 20px/30px var(--font-body); }
   .area-count { color: var(--text-soft); font: 400 14px/20px var(--font-body); }
   .area-link { display: none; }
