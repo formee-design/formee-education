@@ -3515,7 +3515,6 @@ window.FD = (() => {
             "features",
             "journey",
             "principles",
-            "extra",
             "pricing",
             "faq"
           ],
@@ -3737,28 +3736,6 @@ window.FD = (() => {
               ]
             ]
           },
-          "extra": {
-            "type": "roles",
-            "title": "Built for work zones.",
-            "text": "Where crews work next to traffic, materials and weather.",
-            "items": [
-              [
-                "construction",
-                "Road-works contractors",
-                "Fewer people standing next to live traffic."
-              ],
-              [
-                "building-2",
-                "Construction sites",
-                "Materials moved and paths cleared around the crew."
-              ],
-              [
-                "snowflake",
-                "Winter sites",
-                "Ice cleared from ramps and walkways before work starts."
-              ]
-            ]
-          },
           "faq": [
             [
               "Does Iceman work on public roads?",
@@ -3783,6 +3760,11 @@ window.FD = (() => {
           ]
         },
         "archived": [
+          {
+            "date": "2026-12-10",
+            "reason": "Roles section removed at the user's request (it repeated who the page is for, right under the rules).",
+            "extra": {"type": "roles", "title": "Built for work zones.", "text": "Where crews work next to traffic, materials and weather.", "items": [["construction", "Road-works contractors", "Fewer people standing next to live traffic."], ["building-2", "Construction sites", "Materials moved and paths cleared around the crew."], ["snowflake", "Winter sites", "Ice cleared from ramps and walkways before work starts."]]}
+          },
           {
             "date": "2026-12-09",
             "reason": "Page refine 12/09: absolute \"never\" softened to \"designed to\" (all results so far are from simulation).",
