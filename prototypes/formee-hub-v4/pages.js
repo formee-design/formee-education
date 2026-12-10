@@ -911,7 +911,7 @@
         </div>`}
       </div>
     </section>` : '',
-      pricing: p.external || p.status ? '' : p.slug === 'ai-crm' ? crmPriceList(p, b) : isContact(p) ? contactPricing(p, b) : pg.plans ? planTable(p, b) : bundleTable(b, p),
+      pricing: p.external || p.status ? '' : p.slug === 'ai-crm' ? crmPriceList(p, b) : isContact(p) ? seeAllFoot(contactPricing(p, b), b) : pg.plans ? seeAllFoot(planTable(p, b), b) : bundleTable(b, p), // 12/10: See all pricing under every tool's pricing, like the industry pages
       faq: pg.faq ? `
     <section class="faq">
       <div class="container faq__grid">
