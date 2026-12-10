@@ -8565,15 +8565,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "principles",
-          "extra",
-          "pricing",
-          "faq"
-        ],
+        "order": ["statement", "places", "journey", "features", "principles", "extra", "pricing", "faq"],
+        "places": {
+          "title": "From the front desk to the dining room.",
+          "text": "Every part of a hospitality business, in one record.",
+          "items": [
+            {
+              "chip": "Front office",
+              "brief": "A hotel front desk in a calm boutique lobby, a staff member handing a key card to a guest with a small suitcase",
+              "src": ""
+            },
+            {
+              "chip": "Restaurant",
+              "brief": "Evening service in a warm restaurant, a server bringing plates to a table of four, soft pendant lights",
+              "src": ""
+            },
+            {
+              "chip": "Events and tours",
+              "brief": "A venue being set for a small wedding or function, long tables, staff placing glassware, late afternoon light",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
           "title": "Set up for your kind of venue.",
           "text": "Start from a ready-made setup, then switch features on or off.",
@@ -8954,6 +8967,7 @@ window.FD = (() => {
           }
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["statement", "journey", "features", "principles", "extra", "pricing", "faq"]},
         {
           "date": "2026-12-10",
           "reason": "Features 6 to 4 at the user's request: the morning brief and the approval queue were cut (approvals are covered by the AI CRM core page).",
@@ -11410,7 +11424,7 @@ window.FD = (() => {
               "Price and legal questions handed to a person",
               "Consent for each channel shown beside the thread"
             ],
-            "visual": "scene:etEnquiry",
+            "visual": "scene:et3Enquiry",
             "still": true
           },
           {
@@ -11421,7 +11435,7 @@ window.FD = (() => {
               "Time limits that hand the lead on",
               "Every step logged on the lead"
             ],
-            "visual": "scene:etRouting",
+            "visual": "scene:et3Routing",
             "still": true
           },
           {
@@ -11432,7 +11446,7 @@ window.FD = (() => {
               "Falls back to automation when AI fails or the budget runs out",
               "The reason is shown when it falls back"
             ],
-            "visual": "scene:etAgents",
+            "visual": "scene:et3Agents",
             "still": true
           },
           {
@@ -11443,7 +11457,7 @@ window.FD = (() => {
               "Identity checks before any contract goes out",
               "Cooling-off dates from your state settings"
             ],
-            "visual": "scene:etOffers",
+            "visual": "scene:et3Offers",
             "still": true
           },
           {
@@ -11454,7 +11468,7 @@ window.FD = (() => {
               "Arrears reminders on the days you choose",
               "Notices drafted, then issued only by your team"
             ],
-            "visual": "scene:etRentals",
+            "visual": "scene:et3Rentals",
             "still": true
           },
           {
@@ -11465,7 +11479,7 @@ window.FD = (() => {
               "Reversals instead of edits",
               "Sign-off by the licensee"
             ],
-            "visual": "scene:etTrust",
+            "visual": "scene:et3Trust",
             "still": true
           }
         ],
@@ -11623,6 +11637,7 @@ window.FD = (() => {
         }
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Feature graphics too text-heavy (user 12/10): replaced the et- stills with lighter et3- stills, one idea each", "features.visual": ["scene:etEnquiry", "scene:etRouting", "scene:etAgents", "scene:etOffers", "scene:etRentals", "scene:etTrust"]},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Set up for your kind of agency.", "text": "Start from a ready-made setup, then switch modules on or off for each office.", "items": [["house", "Sales agencies", "Leads, listings, inspections, offers and vendor reports in one pipeline."], ["building-2", "Property managers", "Rent roll, arrears, maintenance and inspections, with settings for your state."], ["briefcase", "Commercial and project teams", "Leases and key dates, or lots, holds and buyer updates for off-the-plan projects."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "AI CRM editions on the 12/07 CEO email launch prices (user 12/10: seven editions to US$49 / 99 / 199 so they can be bought in the cart; tell the CEO they were put in this way). Restore by copying back.", "from": "From A$99 per user a month", "page.plans": {"source": "EstatePulse 1.0 docs (Archive/docs: Concept Document s.12, Stakeholder Deck 'Pricing to test', illustrative): Starter A$99, Growth A$249, Pro A$399 per user a month plus usage credits; ad spend paid direct, never marked up. v2 docs have no price. 12/09: folder price used.", "sub": "Priced per user, plus usage credits.", "foot": "Prices in Australian dollars per user per month, before tax, plus usage credits. Ad spend is paid directly and never marked up. Indicative prices from the product documents.", "items": [{"name": "Starter", "lead": "For a single office.", "price": "A$99", "unit": "/user a month", "cta": "demo"}, {"name": "Growth", "lead": "For growing agencies.", "price": "A$249", "unit": "/user a month", "cta": "demo"}, {"name": "Pro", "lead": "For multi-office and franchise groups.", "price": "A$399", "unit": "/user a month", "cta": "demo"}]}},
         {
@@ -13300,14 +13315,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+        "order": ["journey", "places", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Built for the places people play.",
+          "text": "Courts, trails and activity centres, run from one place.",
+          "items": [
+            {
+              "chip": "Courts and halls",
+              "brief": "Community tennis and pickleball courts at dusk, floodlights on, a few players mid rally, clubhouse in the soft background",
+              "src": ""
+            },
+            {
+              "chip": "Trails and parks",
+              "brief": "A guided group walk on a forest trail in the morning, a leader at the front, mixed ages, dappled light",
+              "src": ""
+            },
+            {
+              "chip": "Tours and activities",
+              "brief": "Kayaks lined up at a lakeside hire jetty, an instructor helping a family fit life jackets",
+              "src": ""
+            }
+          ]
+        },
         "journey": {
           "type": "day",
           "title": "One Saturday across every space.",
@@ -13667,6 +13696,7 @@ window.FD = (() => {
         },
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["journey", "features", "ai", "principles", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles dropped: the first three features (courts and leagues, trails and parks, tours and rentals) are the same three customer types. Restore by copying back.", "extra": {"type": "roles", "title": "Built for the people who run places to play.", "text": "Start with one venue, or set up many sites, each with its own modules, agents and channels.", "items": [["calendar-check", "Clubs and venues", "Padel, tennis and pickleball clubs: courts, leagues, ladders and open play."], ["trees", "Councils and parks departments", "Courts, trails, campsites and camps across many sites, with permits and zone limits."], ["waves", "Activity operators", "Tours, guided sessions and rentals, with guide rosters and equipment counts."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {
           "date": "2026-12-09",
@@ -13957,15 +13987,28 @@ window.FD = (() => {
         ]
       ],
       "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "principles",
-          "pricing",
-          "faq"
-        ],
+        "order": ["statement", "places", "journey", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Built for the floor, the studio and the session.",
+          "text": "Where members train, and where your team works.",
+          "items": [
+            {
+              "chip": "Gym floor",
+              "brief": "A coach guiding a member through a kettlebell movement on a bright, tidy gym floor, natural window light",
+              "src": ""
+            },
+            {
+              "chip": "Studio classes",
+              "brief": "A small spin or yoga class in a warm studio, instructor at the front, members focused, no faces to camera",
+              "src": ""
+            },
+            {
+              "chip": "Front desk",
+              "brief": "A friendly front desk at a boutique gym, a staff member greeting a member arriving with a towel and water bottle",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
           "title": "Built for gyms, coaches and studios.",
           "text": "Start with one location, or run many, each with its own switches, agents and branding.",
@@ -14424,6 +14467,7 @@ window.FD = (() => {
         },
       },
       "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "Annual billing added at 20% for now (user 12/10; the report says 10 to 20%, rate not set). Restore by copying back.", "from": {"page.plans.foot": "Prices in US dollars per location per month, before tax. Second and later locations save 20%, and annual billing saves 10 to 20%. Indicative prices from the product documents.", "page.plans.items prices": "$149 / $329 / $549 (price strings, no toggle)", "page.plans.buy": "monthly only"}},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles moved to the top as statement pills (type, name); descriptions dropped (features cover them). Restore by copying back.", "extra": {"type": "roles", "title": "Built for gyms, coaches and studios.", "text": "Start with one location, or run many, each with its own switches, agents and branding.", "items": [["dumbbell", "Personal trainers", "Clients, sessions, intake and payments, with check-ins drafted for you."], ["person-standing", "Class studios", "Pilates, yoga, spin and boxing: class capacity, waitlists and late-cancel rules."], ["building-2", "Gyms and groups", "One or many locations, a kiosk at each door, and a member app in your brand."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {
@@ -14597,16 +14641,31 @@ window.FD = (() => {
           "clipboard-check"
         ]
       ],
-      "archived": [{"date": "2026-12-10", "reason": "Page refined (user 12/10): top two sections not convincing, every graphic a stack of cards, AI minis too wordy. Statement is now the record-once picture, the stages journey is removed, features 7 to 4 with new pictures, AI minis simplified. Restore by copying back.", "from": {"page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"], "page.statement": {"title": "Built for farms and agribusiness.", "text": "Start from a preset for your kind of farm in Australia or Malaysia, in English, Malay or Chinese.", "items": [["beef", "Graziers"], ["wheat", "Broadacre farms"], ["leaf", "Malaysian estates"], ["truck", "Aggregators"], ["building-2", "Agribusiness"]]}, "page.journey": {"type": "stages", "title": "From the paddock to the invoice.", "text": "One record moves through the whole system, so nothing is typed twice.", "steps": [{"t": "Set up", "d": "Paddocks, blocks, crops and mobs, set up from a preset for your farm.", "out": "Block 7", "outSub": "Wheat, 24 ha"}, {"t": "Record", "d": "Spray, feed and treatment records, by voice or tap, in the field.", "out": "36 L", "outSub": "Glyphosate used"}, {"t": "Get audit ready", "d": "Withholding dates and checklists fill from the records you keep.", "out": "11 of 12", "outSub": "Checklist items"}, {"t": "Sell", "d": "Contracts with buyers, and weighbridge tickets against each one.", "out": "79.60 t", "outSub": "Delivered"}, {"t": "Get paid", "d": "Invoices drafted from deliveries, for your team to approve.", "out": "A$28,019", "outSub": "Invoice draft"}]}, "page.features": [{"title": "Record once, updated everywhere", "text": "A spray record is saved once. Stock, the spray diary, traceability and block costs all update from it.", "points": ["Stock taken off as you record", "The spray diary ready for audits", "Costs and traceability by block"], "visual": "scene:acRecord", "still": true}, {"title": "Works in the field, with or without signal", "text": "Record on your phone in the paddock. Say what you did and AgriCore drafts the record for you to check. It syncs when you are back in range.", "points": ["Works offline on your phone", "Voice notes become draft records", "You check the draft before it is saved"], "visual": "scene:acField", "still": true}, {"title": "Livestock and withholding periods", "text": "Treatments are recorded against each mob, with the withholding and export slaughter interval dates worked out for you. A sale booked inside them is held for you to check.", "points": ["Mobs, paddocks and treatments", "Withholding dates from each record", "Sale bookings checked against them"], "visual": "scene:acStock", "still": true}, {"title": "Checklists that fill from your records", "text": "Switch on the certification checklists you use, such as LPA, Freshcare, GLOBALG.A.P. or MSPO. Items fill from the records you already keep, and gaps are shown before the audit.", "points": ["Checklists written as our own summaries", "Gaps shown before the audit", "Designed to support your certifier's review"], "visual": "scene:acAudit", "still": true}, {"title": "Contracts, weighbridge and invoices", "text": "Contracts with buyers sit next to the weighbridge tickets delivered against them. Invoices are drafted from the deliveries for your team to approve.", "points": ["Tonnes delivered against each contract", "Invoices drafted from deliveries", "Designed to support MyInvois in Malaysia"], "visual": "scene:acTrade", "still": true}, {"title": "Every agent is a switch", "text": "Each agent is switched on or off, with how far it may go: suggest, draft for approval, act after approval or act within limits. Try one in shadow mode first, and set a monthly cost cap for each.", "points": ["A level for each agent", "Shadow mode logs and sends nothing", "A monthly cost cap and an audit log"], "visual": "scene:acAgents", "still": true}], "page.ai": {"type": "minis", "title": "Agents that draft, while you decide.", "text": "Each agent has its own switch and level. Four of them at work:", "items": [["Crop advisory", "Turns what you saw in a block into a note for your agronomist to check.", "acMiniAdvice"], ["Market intelligence", "Sums up the week's prices for the crops you grow.", "acMiniMarket"], ["Document processing", "Reads dockets and invoices into records, matched to your orders.", "acMiniDocs"], ["Audit check", "Flags a withholding period or a missing record before it matters.", "acMiniCheck"]]}}}],
+      "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["statement", "features", "ai", "principles", "pricing", "faq"]},{"date": "2026-12-10", "reason": "Page refined (user 12/10): top two sections not convincing, every graphic a stack of cards, AI minis too wordy. Statement is now the record-once picture, the stages journey is removed, features 7 to 4 with new pictures, AI minis simplified. Restore by copying back.", "from": {"page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"], "page.statement": {"title": "Built for farms and agribusiness.", "text": "Start from a preset for your kind of farm in Australia or Malaysia, in English, Malay or Chinese.", "items": [["beef", "Graziers"], ["wheat", "Broadacre farms"], ["leaf", "Malaysian estates"], ["truck", "Aggregators"], ["building-2", "Agribusiness"]]}, "page.journey": {"type": "stages", "title": "From the paddock to the invoice.", "text": "One record moves through the whole system, so nothing is typed twice.", "steps": [{"t": "Set up", "d": "Paddocks, blocks, crops and mobs, set up from a preset for your farm.", "out": "Block 7", "outSub": "Wheat, 24 ha"}, {"t": "Record", "d": "Spray, feed and treatment records, by voice or tap, in the field.", "out": "36 L", "outSub": "Glyphosate used"}, {"t": "Get audit ready", "d": "Withholding dates and checklists fill from the records you keep.", "out": "11 of 12", "outSub": "Checklist items"}, {"t": "Sell", "d": "Contracts with buyers, and weighbridge tickets against each one.", "out": "79.60 t", "outSub": "Delivered"}, {"t": "Get paid", "d": "Invoices drafted from deliveries, for your team to approve.", "out": "A$28,019", "outSub": "Invoice draft"}]}, "page.features": [{"title": "Record once, updated everywhere", "text": "A spray record is saved once. Stock, the spray diary, traceability and block costs all update from it.", "points": ["Stock taken off as you record", "The spray diary ready for audits", "Costs and traceability by block"], "visual": "scene:acRecord", "still": true}, {"title": "Works in the field, with or without signal", "text": "Record on your phone in the paddock. Say what you did and AgriCore drafts the record for you to check. It syncs when you are back in range.", "points": ["Works offline on your phone", "Voice notes become draft records", "You check the draft before it is saved"], "visual": "scene:acField", "still": true}, {"title": "Livestock and withholding periods", "text": "Treatments are recorded against each mob, with the withholding and export slaughter interval dates worked out for you. A sale booked inside them is held for you to check.", "points": ["Mobs, paddocks and treatments", "Withholding dates from each record", "Sale bookings checked against them"], "visual": "scene:acStock", "still": true}, {"title": "Checklists that fill from your records", "text": "Switch on the certification checklists you use, such as LPA, Freshcare, GLOBALG.A.P. or MSPO. Items fill from the records you already keep, and gaps are shown before the audit.", "points": ["Checklists written as our own summaries", "Gaps shown before the audit", "Designed to support your certifier's review"], "visual": "scene:acAudit", "still": true}, {"title": "Contracts, weighbridge and invoices", "text": "Contracts with buyers sit next to the weighbridge tickets delivered against them. Invoices are drafted from the deliveries for your team to approve.", "points": ["Tonnes delivered against each contract", "Invoices drafted from deliveries", "Designed to support MyInvois in Malaysia"], "visual": "scene:acTrade", "still": true}, {"title": "Every agent is a switch", "text": "Each agent is switched on or off, with how far it may go: suggest, draft for approval, act after approval or act within limits. Try one in shadow mode first, and set a monthly cost cap for each.", "points": ["A level for each agent", "Shadow mode logs and sends nothing", "A monthly cost cap and an audit log"], "visual": "scene:acAgents", "still": true}], "page.ai": {"type": "minis", "title": "Agents that draft, while you decide.", "text": "Each agent has its own switch and level. Four of them at work:", "items": [["Crop advisory", "Turns what you saw in a block into a note for your agronomist to check.", "acMiniAdvice"], ["Market intelligence", "Sums up the week's prices for the crops you grow.", "acMiniMarket"], ["Document processing", "Reads dockets and invoices into records, matched to your orders.", "acMiniDocs"], ["Audit check", "Flags a withholding period or a missing record before it matters.", "acMiniCheck"]]}}}],
         "page": {
-        "order": [
-            "statement",
-            "features",
-            "ai",
-            "principles",
-            "pricing",
-            "faq"
-          ],
+        "order": ["statement", "places", "features", "ai", "principles", "pricing", "faq"],
+        "places": {
+          "title": "Recorded where the work happens.",
+          "text": "In the paddock, the yards and the shed.",
+          "items": [
+            {
+              "chip": "In the paddock",
+              "brief": "A farmer standing in a green paddock at golden hour, checking a phone, cattle grazing in the background",
+              "src": ""
+            },
+            {
+              "chip": "In the yards",
+              "brief": "Cattle moving through timber stock yards, a worker in a wide-brim hat guiding them, dust in the light",
+              "src": ""
+            },
+            {
+              "chip": "At the shed",
+              "brief": "A produce packing shed with crates being loaded onto a small truck, two workers, open roller door",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
             "type": "hub",
             "title": "Record it once. The whole farm keeps up.",
@@ -16384,15 +16443,32 @@ window.FD = (() => {
           "users"
         ]
       ],
-      "page": {
-        "order": [
-          "statement",
-          "journey",
-          "features",
-          "ai",
-          "pricing",
-          "faq"
+      "archived": [
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["statement", "journey", "features", "ai", "pricing", "faq"]}
         ],
+        "page": {
+        "order": ["statement", "places", "journey", "features", "ai", "pricing", "faq"],
+        "places": {
+          "title": "Built for game day and every day around it.",
+          "text": "Training nights, match days and the clubhouse.",
+          "items": [
+            {
+              "chip": "Training night",
+              "brief": "Junior football training under floodlights, a coach with a whistle, kids in bibs doing a passing drill",
+              "src": ""
+            },
+            {
+              "chip": "Game day",
+              "brief": "A community club match day seen from the sideline, families on the grass bank, players in plain kits",
+              "src": ""
+            },
+            {
+              "chip": "Clubhouse",
+              "brief": "Volunteers at a clubhouse registration table, a parent signing up a child, team photos on the wall behind",
+              "src": ""
+            }
+          ]
+        },
         "statement": {
           "title": "Built for every kind of sports organisation.",
           "text": "Each club, academy or venue switches on only the modules it runs.",

@@ -878,6 +878,117 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    /* ---------- EstatePulse v3 (12/10, et3-): lighter feature stills. One idea per picture, fewer words, bigger shapes, each picture a different form.
+       The et- v2 stills above stay for rollback. People, addresses and amounts are invented examples. ---------- */
+    // Enquiry: one buyer message splits in two, facts drafted by the email agent, the price question goes to James
+    et3Enquiry: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx et et3 et3-enq">
+        <div class="et3-msg">
+          <span class="ui-avatar ui-avatar--rose">AR</span>
+          <p>Are both car spaces on title? Would the vendor take <mark>$1.2M</mark>?</p>
+        </div>
+                <div class="et3-enq__out">
+          <div class="ed-card et3-draft">
+            <small>${I('sparkles', 12)}Email agent · draft</small>
+            <p>Yes, both car spaces are on title. The plan is attached.</p>
+            <span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span>
+          </div>
+          <div class="ed-card et3-person">
+            <span class="ui-avatar ui-avatar--blue">JM</span>
+            <span><b>Price goes to James</b><small>Call today · 3:00 pm</small></span>
+          </div>
+        </div>
+        <div class="et3-consent">${[['mail', 'Email'], ['smartphone', 'SMS'], ['phone', 'Calls']].map(([ic, t]) => `<span>${I(ic, 14)}${t}${I('check', 12)}</span>`).join('')}</div>
+      </div>`;
+    },
+    // Routing: the listing agent first, ten minutes, then the next agent in the pool
+    et3Routing: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx et et3 et3-route">
+        <div class="ed-card et3-lead">${I('inbox', 18)}<span><b>Leo Park</b><small>22 Banksia Court</small></span></div>
+        <div class="et3-relay">
+          <div class="et3-stop is-miss">
+            <span class="et3-ring" style="--p:100"><span class="ui-avatar ui-avatar--amber">OL</span></span>
+            <b>Olivia</b><small>Listing agent</small>
+            <span class="ui-chip ui-chip--orange">${I('clock', 11)}No reply in 10 min</span>
+          </div>
+          <span class="et3-arrow">${I('arrow-right', 18)}</span>
+          <div class="et3-stop is-ok">
+            <span class="et3-ring" style="--p:20"><span class="ui-avatar ui-avatar--mint">TB</span></span>
+            <b>Tom</b><small>Next in the pool</small>
+            <span class="ui-chip ui-chip--green">${I('check', 11)}Accepted 9:14</span>
+          </div>
+        </div>
+      </div>`;
+    },
+    // Agents: five tiles, each on AI or automation, and the month's AI budget as a ring
+    et3Agents: () => {
+      const I = window.FI.icon;
+      const ag = [['target', 'Leads', 'ai'], ['mail', 'Email', 'ai'], ['message-circle', 'Messages', 'ai'], ['scale', 'Negotiation', 'ai'], ['phone', 'Calling', 'auto']];
+      return `
+      <div class="lx et et3 et3-ag">
+        <div class="et3-tiles">${ag.map(([ic, t, m]) => `
+          <div class="ed-card et3-tile${m === 'auto' ? ' is-auto' : ''}"><span class="et3-tile__ico">${I(ic, 18)}</span><b>${t}</b><span class="et3-mode">${m === 'ai' ? `${I('sparkles', 11)}AI` : `${I('refresh-cw', 11)}Automation`}</span></div>`).join('')}
+        </div>
+        <div class="ed-card et3-budget">
+          <span class="et3-donut" style="--p:63"><b>$412</b><small>of $650</small></span>
+          <span><b>AI budget</b><small>Then agents switch to automation</small></span>
+        </div>
+      </div>`;
+    },
+    // Offers: three offers fanned out for the vendor, the best one on top; the contract stays locked until checks are done
+    et3Offers: () => {
+      const I = window.FI.icon;
+      const offers = [['$1,240,000', 'Mia Lowe', 'Subject to sale', 'orange'], ['$1,250,000', 'Ben Cho', 'Subject to finance', 'orange'], ['$1,265,000', 'Ana Silva', 'Finance approved', 'green']];
+      return `
+      <div class="lx et et3 et3-off">
+        <div class="et3-fan">${offers.map(([a, w, c, k], i) => `
+          <div class="ed-card et3-offer et3-offer--${i}"><small>Offer ${3 - i}</small><b>${a}</b><span>${w}</span><span class="ui-chip ui-chip--${k}">${c}</span></div>`).join('')}
+        </div>
+        <div class="ed-card et3-lock">
+          <span class="et3-lock__ico">${I('lock', 20)}</span>
+          <b>Contract waits</b>
+          <ul>${[['Identity', 1], ['Watch lists', 1], ['Source of funds', 0]].map(([t, ok]) => `<li class="${ok ? 'is-ok' : 'is-wait'}">${I(ok ? 'circle-check' : 'clock', 14)}${t}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+    },
+    // Rentals: an inspection on a phone with photos, and an arrears path that ends at a notice a person issues
+    et3Rentals: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx et et3 et3-rent">
+        <div class="et3-phone">
+          <div class="et3-phone__top"><b>Inspection</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
+          <div class="et3-shots">${['', '', 'is-flag'].map(k => `<span class="${k}">${I(k ? 'triangle-alert' : 'camera', 16)}</span>`).join('')}</div>
+          <ul>${[['Smoke alarms', 1], ['Kitchen', 1], ['Bathroom grout', 'n']].map(([t, s]) => `<li class="${s === 'n' ? 'is-note' : ''}">${I(s === 'n' ? 'triangle-alert' : 'circle-check', 14)}${t}</li>`).join('')}</ul>
+          <small>Syncs when back online</small>
+        </div>
+        <div class="ed-card et3-path">
+          <div class="et3-path__h"><b>Rent arrears</b><span class="ui-chip ui-chip--orange">$1,240</span></div>
+          <ol>${[['Day 1', 'SMS', 'ok'], ['Day 3', 'SMS', 'ok'], ['Day 7', 'Call', 'now'], ['Notice', 'Person', 'person']].map(([d, t, k]) => `<li class="is-${k}"><span>${k === 'ok' ? I('check', 12) : k === 'person' ? I('user', 12) : I('phone', 12)}</span><b>${d}</b><small>${t}</small></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // Trust: one closing balance, three sources that match, a licensee sign-off
+    et3Trust: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx et et3 et3-trust">
+        <div class="ed-card et3-bal">
+          <small>${I('landmark', 14)}Sales trust account · December</small>
+          <b>$357,380.00</b>
+          <div class="et3-bars">${['Bank', 'Cash book', 'Ledgers'].map(t => `<div><span>${t}</span><i></i>${I('circle-check', 14)}</div>`).join('')}</div>
+          <div class="et3-bal__foot"><span class="ui-chip ui-chip--green">${I('check', 11)}Balanced</span><span class="rc-btn rc-btn--dark">${I('id-card', 12)}Licensee signs off</span></div>
+        </div>
+        <div class="et3-receipts">
+          <span class="ed-card"><em>R-2087</em>+$126,500</span>
+          <span class="ed-card is-rev"><em>R-2089</em>Reversal -$450</span>
+        </div>
+      </div>`;
+    },
     // BuildPulse (v4, 12/09, bp-): CRM and operations for builders and trades. Company, supplier and project names are invented examples.
     // BuildPulse: a new enquiry by text gets a reply with three site-visit times, sent within permitted hours
     bpEnquiry: () => {
@@ -953,24 +1064,24 @@ window.FS = (() => {
     // One inbox for forms, texts, calls and emails: replies with site-visit times, a late email held until permitted hours, a missed call handed to a person
     bdEnquiry: () => {
       const I = window.FI.icon;
-      const inbox = [['file-text', 'Nina Okafor', 'Granny flat, 60 m²', 'Replied', 'green'], ['message-square', 'Sam Turner', 'Deck and pergola', 'Visit booked', 'green'], ['phone-missed', 'Ruth Kaye', 'Bathroom renovation', 'Call back: Dana', 'blue'], ['mail', 'Lee Wong', 'Sent 8:40 pm', 'Held until 9:00 am', 'orange']];
+      const inbox = [['file-text', 'Nina Okafor', 'Granny flat', 'Replied', 'green'], ['message-square', 'Sam Turner', 'Deck', 'Booked', 'green'], ['phone-missed', 'Ruth Kaye', 'Bathroom', 'Call back', 'blue'], ['mail', 'Lee Wong', '8:40 pm', 'Sends 9 am', 'orange']];
       const slots = [['1', 'Tue', '8:30 am'], ['2', 'Wed', '1:00 pm'], ['3', 'Thu', '4:00 pm']];
       return `
       <div class="lx bd bd-f">
         <div class="ed-card bd-inbox">
-          <div class="ed-h">${I('inbox', 16)}<span><b>New enquiries</b><small>Forms, texts, calls and emails</small></span></div>
+          <div class="ed-h">${I('inbox', 16)}<span><b>New enquiries</b></span></div>
           ${inbox.map(([ic, who, t, st, k]) => `<div class="bd-row"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${who}</b><small>${t}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
         </div>
         <div class="ed-card bd-thread">
-          <div class="ed-h">${I('message-square', 16)}<span><b>Sam Turner</b><small>Text message</small></span></div>
-          <p class="bd-say">Hi, after a quote for a deck and a pergola out the back.</p>
+          <div class="ed-h">${I('message-square', 16)}<span><b>Sam Turner</b></span></div>
+          <p class="bd-say">After a quote for a deck out the back.</p>
           <div class="bd-draft">
-            <small>${I('sparkles', 12)}Reply with visit times</small>
-            <p>Thanks Sam. We can measure up at one of these times. Reply 1, 2 or 3.</p>
+            <small>${I('sparkles', 12)}AI reply</small>
+            <p>Thanks Sam. Pick a time to measure up:</p>
             <div class="bd-slots">${slots.map(([n, d, t]) => `<span class="bd-slot${n === '2' ? ' is-on' : ''}"><b>${n}</b><span>${d} ${t}</span></span>`).join('')}</div>
           </div>
           <p class="bd-say bd-say--me">2 please</p>
-          <div class="bd-by">${I('calendar-check', 12)}Wed 1:00 pm booked · travel time allowed</div>
+          <div class="bd-by">${I('calendar-check', 12)}Wed 1:00 pm booked</div>
         </div>
       </div>`;
     },
@@ -978,24 +1089,23 @@ window.FS = (() => {
     bdQuotes: () => {
       const I = window.FI.icon;
       const sup = ['Ironbark', 'Saltbush', 'Granite'];
-      const rows = [['Studs, 1,800 m', ['$5,760', '$5,490', '$5,940']], ['LVL beams, 24', ['$3,408', 'gap', '$3,240']], ['Nail plates, 400', ['$440', '$380', '$480']]];
+      const rows = [['Studs', ['$5,760', '$5,490', '$5,940']], ['LVL beams', ['$3,408', 'gap', '$3,240']], ['Nail plates', ['$440', '$380', '$480']]];
       const tot = [['$9,608', '', 'green'], ['$5,870', 'Incomplete', 'orange'], ['$9,660', '', '']];
       return `
       <div class="lx bd bd-f">
         <div class="ed-card bd-lev">
-          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Framing package · Lot 4</b><small>Kestrel Rise · lined up item by item</small></span></div>
+          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Framing package · Lot 4</b></span></div>
           <div class="bd-lev__grid"><span></span>${sup.map(s => `<b>${s}</b>`).join('')}
             ${rows.map(([t, v]) => `<span>${t}</span>${v.map(x => x === 'gap' ? '<i class="bd-gap">Not priced</i>' : `<i>${x}</i>`).join('')}`).join('')}
             <span class="bd-lev__tot">Total</span>${tot.map(([a, c, k]) => `<i class="bd-lev__tot${k === 'green' ? ' is-best' : ''}"><b>${a}</b>${c ? `<small class="ui-chip ui-chip--${k}">${c}</small>` : ''}</i>`).join('')}
           </div>
-          <div class="bd-best">${I('circle-check', 14)}<span>Lowest complete quote: <b>Ironbark, $9,608</b></span></div>
         </div>
         <div class="bd-col">
-          <div class="ed-card bd-flag">${I('triangle-alert', 16)}<span><b>1 item not priced</b><small>Saltbush left out the LVL beams</small></span></div>
+          <div class="ed-card bd-flag">${I('triangle-alert', 16)}<span><b>1 item not priced</b></span></div>
           <div class="ed-card bd-req">
-            <small>${I('sparkles', 12)}Drafted · approve first</small>
-            <p>Hi Saltbush team, could you add a price for the 24 LVL beams so we can compare like for like?</p>
-            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span><span class="rc-btn">${I('pencil', 12)}Edit</span></span>
+            <small>${I('sparkles', 12)}AI draft</small>
+            <p>Could you price the LVL beams?</p>
+            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span></span>
           </div>
         </div>
       </div>`;
@@ -1003,20 +1113,20 @@ window.FS = (() => {
     // Purchase orders for one project: an order above the buyer's limit waits for the construction manager, deliveries checked against the programme
     bdOrders: () => {
       const I = window.FI.icon;
-      const po = [['PO-0218', 'Ironbark Timber', 'Framing package', '$9,608', 'Sent', 'green'], ['PO-0219', 'Ashgrove Windows', 'Windows, 14', '$18,450', 'Received', 'green'], ['PO-0220', 'Corella Roofing', 'Roof sheets', '$27,900', 'Needs approval', 'orange'], ['PO-0221', 'Tallow Concrete', 'Driveway, 18 m³', '$6,240', 'Draft', 'blue']];
+      const po = [['PO-0218', 'Ironbark Timber', 'Framing package', '$9,608', 'Sent', 'green'], ['PO-0219', 'Ashgrove Windows', 'Windows, 14', '$18,450', 'Received', 'green'], ['PO-0220', 'Corella Roofing', 'Roof sheets', '$27,900', 'Approve', 'orange'], ['PO-0221', 'Tallow Concrete', 'Driveway, 18 m³', '$6,240', 'Draft', 'blue']];
       return `
       <div class="lx bd bd-f">
         <div class="ed-card bd-po">
-          <div class="ed-h">${I('package', 16)}<span><b>Purchase orders</b><small>Kestrel Rise · Lot 4</small></span></div>
-          ${po.map(([n, s, d, a, st, k]) => `<div class="bd-row"><span class="bd-num">${n}</span><span class="bd-row__t"><b>${s}</b><small>${d} · ${a}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+          <div class="ed-h">${I('package', 16)}<span><b>Purchase orders</b></span></div>
+          ${po.map(([n, s, d, a, st, k]) => `<div class="bd-row"><span class="bd-num">${n}</span><span class="bd-row__t"><b>${s}</b><small>${a}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
         </div>
         <div class="bd-col">
           <div class="ed-card bd-appr">
-            <div class="ed-h">${I('user-check', 16)}<span><b>PO-0220 · $27,900</b><small>Above the $25,000 limit for Jo</small></span></div>
-            <div class="bd-to"><span class="ui-avatar ui-avatar--blue">DM</span><span><b>Dana Moss</b><small>Construction manager</small></span></div>
-            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span><span class="rc-btn">Send back</span></span>
+            <div class="ed-h">${I('user-check', 16)}<span><b>PO-0220 · $27,900</b><small>Over the $25,000 limit</small></span></div>
+            <div class="bd-to"><span class="ui-avatar ui-avatar--blue">DM</span><span><b>Dana Moss</b></span></div>
+            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span></span>
           </div>
-          <div class="ed-card bd-late">${I('truck', 16)}<span><b>Roof sheets due 18 Dec</b><small>2 days after roofing starts on the programme</small></span></div>
+          <div class="ed-card bd-late">${I('truck', 16)}<span><b>Roof sheets due 18 Dec</b><small>2 days late for roofing</small></span></div>
         </div>
       </div>`;
     },
@@ -1024,45 +1134,44 @@ window.FS = (() => {
     bdDiary: () => {
       const I = window.FI.icon;
       const bars = [3, 6, 9, 5, 8, 12, 7, 10, 4, 9, 6, 11, 5, 8, 3, 7, 10, 6, 4, 8];
-      const crew = [['Our crew', 3], ['Bluegum Framing', 6], ['Ashgrove Plumbing', 2], ['Spark & Co Electrical', 2]];
+      const crew = [['Our crew', 3], ['Subcontractors', 10]];
       return `
       <div class="lx bd bd-f">
         <div class="bd-phone">
           <div class="bd-phone__bar"><b>Voice note</b><small>0:42</small></div>
           <div class="bd-wave">${bars.map(h => `<i style="--h:${h}"></i>`).join('')}</div>
-          <p class="bd-quote">"Frames up on lot 4, rain held the roof sheeting for two hours, plumber back Thursday."</p>
+          <p class="bd-quote">"Frames up, rain held the roof for two hours."</p>
           <span class="bd-rec">${I('mic', 14)}</span>
         </div>
         <div class="ed-card bd-log">
-          <div class="ed-h">${I('clipboard-check', 16)}<span><b>Daily log · Tue 10 Dec</b><small>Kestrel Rise · Lot 4</small></span><span class="ui-chip ui-chip--orange">Draft</span></div>
+          <div class="ed-h">${I('clipboard-check', 16)}<span><b>Daily log · Tue 10 Dec</b></span><span class="ui-chip ui-chip--orange">Draft</span></div>
           <div class="bd-kv"><span>${I('cloud-rain', 14)}Weather</span><b>19°C, showers</b></div>
           ${crew.map(([c, n]) => `<div class="bd-kv"><span>${c}</span><b>${n}</b></div>`).join('')}
           <div class="bd-kv bd-kv--sum"><span>On site</span><b>13 workers</b></div>
-          <div class="bd-issue"><span class="ui-chip ui-chip--orange">Delay</span><span>Roof sheeting held 2 hours by rain</span><small>Task for Dana</small></div>
-          <div class="bd-foot"><span class="rc-btn">${I('pencil', 12)}Edit</span><span class="rc-btn rc-btn--dark">${I('lock', 12)}Sign off and lock</span></div>
+          <div class="bd-issue"><span class="ui-chip ui-chip--orange">Delay</span><span>Rain held roofing 2 h</span></div>
+          <div class="bd-foot"><span class="rc-btn rc-btn--dark">${I('lock', 12)}Sign off</span></div>
         </div>
       </div>`;
     },
     // Quality and safety on site: a handover punch list by trade with photos, and a toolbox talk draft with induction checks for the supervisor
     bdSite: () => {
       const I = window.FI.icon;
-      const punch = [['Paint touch-up, hallway', 'Painter', 1], ['Door stop, bedroom 2', 'Carpenter', 0], ['Grout crack, ensuite', 'Tiler', 0], ['Downpipe sealant', 'Plumber', 1]];
-      const ind = [['12 workers inducted', 'ok'], ['Roof work permit signed', 'ok'], ['1 induction not on file', 'wait']];
+      const punch = [['Paint touch-up', 'Painter', 1], ['Door stop', 'Carpenter', 0], ['Grout crack', 'Tiler', 0], ['Downpipe seal', 'Plumber', 1]];
+      const ind = [['12 inducted', 'ok'], ['Roof permit', 'ok'], ['1 not inducted', 'wait']];
       return `
       <div class="lx bd bd-f">
         <div class="ed-card bd-punch">
-          <div class="ed-h">${I('list-checks', 16)}<span><b>Punch list · Lot 3 handover</b><small>2 of 4 closed</small></span></div>
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Punch list · Lot 3</b><small>2 of 4 closed</small></span></div>
           <span class="bd-bar"><i></i></span>
           ${punch.map(([t, w, ok]) => `<div class="bd-row"><span class="bd-tick${ok ? ' is-ok' : ''}">${ok ? I('check', 12) : ''}</span><span class="bd-row__t"><b>${t}</b><small>${w}</small></span>${ok ? `<span class="bd-photo">${I('camera', 12)}Photo</span>` : '<span class="ui-chip ui-chip--blue">Open</span>'}</div>`).join('')}
         </div>
         <div class="bd-col">
           <div class="ed-card bd-talk">
-            <div class="ed-h">${I('hard-hat', 16)}<span><b>Toolbox talk · Monday</b><small>Draft for the supervisor</small></span></div>
-            <p>Working at heights on the lot 4 roof: edge protection, harness checks and rain stops.</p>
+            <div class="ed-h">${I('hard-hat', 16)}<span><b>Toolbox talk · Monday</b></span></div>
+            <p>Working at heights: edge protection, harnesses, rain stops.</p>
           </div>
           <div class="ed-card bd-ind">
             ${ind.map(([t, s]) => `<div class="bd-chk${s === 'wait' ? ' is-wait' : ''}">${I(s === 'ok' ? 'circle-check' : 'circle-alert', 14)}<span>${t}</span></div>`).join('')}
-            <small class="bd-note">Supervisor told before work starts</small>
           </div>
         </div>
       </div>`;
@@ -1070,27 +1179,26 @@ window.FS = (() => {
     // One agent switched on at three levels with its abilities, the monthly AI spending cap, and the safeguards that never switch off
     bdAgents: () => {
       const I = window.FI.icon;
-      const lv = [['building-2', 'Company', 'Sandhill Builders', 1], ['house', 'Project', 'Kestrel Rise', 1], ['user', 'Person', 'Mia, site supervisor', 0]];
-      const ab = [['Weekly client updates', 1], ['Answers to client questions', 1], ['Variation explanations', 0]];
+      const lv = [['building-2', 'Company', '', 1], ['house', 'Project', '', 1], ['user', 'Person', '', 0]];
+      const ab = [['Weekly updates', 1], ['Client answers', 1]];
       const always = ['Sign-in', 'At least one admin', 'Audit log'];
       return `
       <div class="lx bd bd-f">
         <div class="ed-card bd-agent">
-          <div class="ed-h">${I('bot', 16)}<span><b>Client communication agent</b><small>Sends outside only after approval</small></span></div>
+          <div class="ed-h">${I('bot', 16)}<span><b>Client updates agent</b></span></div>
           <small class="bd-lbl">Switched on for</small>
-          ${lv.map(([ic, t, d, on]) => `<div class="bd-row"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${t}</b><small>${d}</small></span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
+          ${lv.map(([ic, t, d, on]) => `<div class="bd-row"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
           <small class="bd-lbl">Abilities</small>
           ${ab.map(([t, on]) => `<div class="bd-row bd-row--ab"><span class="bd-row__t"><b>${t}</b></span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
         </div>
         <div class="bd-col">
           <div class="ed-card bd-spend">
             <small>AI spend · December</small>
-            <b>$212 <span>of $400 cap</span></b>
+            <b>$212 <span>of $400</span></b>
             <span class="bd-bar bd-bar--spend"><i></i></span>
-            <small>Agents pause at the cap</small>
           </div>
           <div class="ed-card bd-always">
-            <div class="ed-h">${I('lock', 16)}<span><b>Always on</b><small>Cannot be switched off</small></span></div>
+            <div class="ed-h">${I('lock', 16)}<span><b>Always on</b></span></div>
             ${always.map(t => `<div class="bd-chk">${I('circle-check', 14)}<span>${t}</span></div>`).join('')}
           </div>
         </div>

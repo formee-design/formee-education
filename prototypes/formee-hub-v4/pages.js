@@ -1127,6 +1127,18 @@
         </div>`}
       </div>
     </section>` : '',
+      // places (12/10): where the product is used, as photos. Placeholders show the photo brief until item.src is set.
+      // pg.places: { title, text, items: [{ chip, src, brief }] } (first item is the large photo)
+      places: pg.places ? `
+    <section class="tp-sec">
+      <div class="container">
+        <h2 class="tp-title r up">${pg.places.title}</h2>
+        ${pg.places.text ? `<p class="tp-sub r up">${pg.places.text}</p>` : ''}
+        <div class="plc r up">${pg.places.items.map((it, i) => `
+          <figure class="plc__item${i === 0 ? ' plc__item--lead' : ''}">${it.src ? `<img src="${it.src}" alt="" loading="lazy">` : `<div class="plc__ph">${S.I('image', 20)}<b>Photo ${i + 1}</b><span>${it.brief}</span></div>`}<figcaption>${it.chip}</figcaption></figure>`).join('')}
+        </div>
+      </div>
+    </section>` : '',
     };
     const ORDER = pg.order || ['journey', 'features', 'ai', 'extra', 'pricing', 'faq'];
     // Photo hero (AI CRM, 12/10): a page that lists editions opens like an industry page, with a wide photo instead of the product film.
