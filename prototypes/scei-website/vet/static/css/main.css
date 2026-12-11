@@ -122,18 +122,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Utility bar ---------- */
 .utility-bar { background: var(--primary); color: #fff; }
-.utility-bar .container { display: flex; align-items: center; justify-content: space-between; height: 36px; }
-.utility-bar .links, .utility-bar .contact { display: flex; gap: 20px; align-items: center; }
-.utility-bar .links a { color: #fff; font: 700 15px/20px var(--font-body); }
-.utility-bar .contact a, .utility-bar .contact span { color: #fff; font: 400 14px/20px var(--font-body); }
+.utility-bar .container { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+.utility-bar .links, .utility-bar .contact { display: flex; gap: 24px; align-items: center; }
+.utility-bar .links a { display: inline-flex; align-items: center; gap: 6px; color: #fff; font: 600 14px/20px var(--font-body); }
+.utility-bar .icon-ext { width: 14px; height: 14px; stroke-width: 2; color: #CFCEDF; }
+.utility-bar .contact a, .utility-bar .contact span { color: #CFCEDF; font: 400 14px/20px var(--font-body); }
 /* Staff logins: small dropdown with the two staff portals (live site has both) */
 .utility-bar { position: relative; z-index: 45; }
 .staff-menu { position: relative; }
-.staff-menu-btn { display: inline-flex; align-items: center; gap: 4px; color: #fff; font: 700 15px/20px var(--font-body); }
+.staff-menu-btn { display: inline-flex; align-items: center; gap: 6px; color: #fff; font: 600 14px/20px var(--font-body); }
 .staff-menu-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
-.staff-menu-btn .icon { width: 16px; height: 16px; transition: transform .15s; }
+.staff-menu-btn .icon { width: 14px; height: 14px; }
 .staff-menu-panel {
-  position: absolute; top: calc(100% + 8px); left: -16px; z-index: 60; min-width: 280px; margin: 0; padding: 8px 0; list-style: none;
+  position: absolute; top: calc(100% + 8px); right: -16px; z-index: 60; min-width: 280px; margin: 0; padding: 8px 0; list-style: none;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-search);
 }
 .staff-menu-panel[hidden] { display: none; }
