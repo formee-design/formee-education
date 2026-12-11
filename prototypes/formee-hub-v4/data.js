@@ -3518,17 +3518,17 @@ window.FD = (() => {
               {
                 "chip": "Work zone",
                 "brief": "A road-work zone on a suburban road with traffic cones and barriers lining a closed lane, morning light, no robot shown",
-                "src": ""
+                "src": "assets/crm/iceman-1.jpg"
               },
               {
                 "chip": "The crew",
                 "brief": "A road crew in hi-vis vests working on fresh asphalt, a roller behind them, nobody looking at the camera",
-                "src": ""
+                "src": "assets/crm/iceman-2.jpg"
               },
               {
                 "chip": "Traffic control",
                 "brief": "A lane closure at dusk with flashing arrow board and cones, cars passing slowly in the open lane, no readable signs",
-                "src": ""
+                "src": "assets/crm/iceman-3.jpg"
               }
             ]
           },
@@ -8588,17 +8588,17 @@ window.FD = (() => {
             {
               "chip": "Front office",
               "brief": "A hotel front desk in a calm boutique lobby, a staff member handing a key card to a guest with a small suitcase",
-              "src": ""
+              "src": "assets/crm/hospitalitypulse-1.jpg"
             },
             {
               "chip": "Restaurant",
               "brief": "Evening service in a warm restaurant, a server bringing plates to a table of four, soft pendant lights",
-              "src": ""
+              "src": "assets/crm/hospitalitypulse-2.jpg"
             },
             {
               "chip": "Events and tours",
               "brief": "A venue being set for a small wedding or function, long tables, staff placing glassware, late afternoon light",
-              "src": ""
+              "src": "assets/crm/hospitalitypulse-3.jpg"
             }
           ]
         },
@@ -9185,17 +9185,17 @@ window.FD = (() => {
             {
               "chip": "In store",
               "brief": "A small independent homewares store, a staff member helping a customer at the counter, warm natural light",
-              "src": ""
+              "src": "assets/crm/retailpulse-1.jpg"
             },
             {
               "chip": "On the shelves",
               "brief": "A staff member restocking a neat shelf of products, close and candid, no readable labels",
-              "src": ""
+              "src": "assets/crm/retailpulse-2.jpg"
             },
             {
               "chip": "Online orders",
               "brief": "A packing table in the back room, a staff member packing an online order into a plain box with tissue paper",
-              "src": ""
+              "src": "assets/crm/retailpulse-3.jpg"
             }
           ]
         },
@@ -10693,17 +10693,17 @@ window.FD = (() => {
             {
               "chip": "In the room",
               "brief": "A bright early learning room with low shelves and craft tables, an educator sitting with children, children seen from behind",
-              "src": ""
+              "src": "assets/crm/kinderpulse-1.jpg"
             },
             {
               "chip": "Outdoor play",
               "brief": "A childcare centre playground with a sandpit and garden beds, children playing in hats, faces not shown",
-              "src": ""
+              "src": "assets/crm/kinderpulse-2.jpg"
             },
             {
               "chip": "Drop-off",
               "brief": "A parent at the centre entrance handing a small backpack to an educator in the morning, child seen from behind",
-              "src": ""
+              "src": "assets/crm/kinderpulse-3.jpg"
             }
           ]
         },
