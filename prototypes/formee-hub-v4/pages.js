@@ -568,6 +568,17 @@
           </form>
           <p class="notify__hint" id="notifyHint" data-name="${p.name}">We will email you when ${p.name} launches.</p>`;
 
+  // AI CRM edition -> industry whose colours its page uses (user 12/11, so the 19 edition pages are not all blue)
+  const EDITION_LOOK = {
+    marketpulse: 'sales-marketing', edupulse: 'education', 'marine-crm': 'sales-marketing',
+    carepulse: 'health', agricore: 'health',
+    kinderpulse: 'childcare', buildpulse: 'childcare',
+    estatepulse: 'real-estate', hospitalitypulse: 'real-estate',
+    retailpulse: 'sports', 'sports-crm': 'sports', 'fitness-crm': 'sports', kinetic: 'sports',
+    'defence-crm': 'security', autopulse: 'security',
+    legalcrm: 'hr', tessera: 'hr', 'pulse-ledger': 'hr', 'logistics-crm': 'hr'
+  };
+
   R.tool = () => {
     /* Tool page template (2026-11-26). Every tool page follows the same frame; content comes from p.page in data.js.
        Sections, in order (each only if the tool has content for it):
@@ -583,6 +594,11 @@
     const bd = bundleFor(b.id);
     const inBundle = bd && bd.tools.includes(p.slug);
     const crmParent = p.parent ? b.products.find(x => x.slug === p.parent) : null; // AI CRM edition pages (12/09)
+    // Edition colours (user 12/11): every edition page used the Sales and Marketing blue, so each edition now borrows the colour
+    // pair and data-ind hooks of one of the eight industries (closest match; editions with no industry of their own are grouped).
+    // Only the accent changes (--c1/--c2, icon and film colours); links, links in the crumbs and the More list still use b.
+    const lookOf = slug => BUSINESSES.find(x => x.id === EDITION_LOOK[slug]) || b;
+    const cb = crmParent ? lookOf(p.slug) : b;
     const others = crmParent ? CRM_EDITIONS.filter(x => x !== p && x.page).sort((x, y) => x.name.localeCompare(y.name)) : b.products.filter(x => x !== p); // 12/10: editions in A to Z order
     const ph = (label, cls = '') => `<div class="ph-visual ${cls}" role="img" aria-label="${label} (placeholder)">${S.I('image', 20)}<span>${label}</span></div>`;
     const iconItems = items => items.map(([ic, t, d], i) => `
@@ -592,7 +608,7 @@
     // Real product screens (2026-11-28): visual "shot:<path>" shows a capture from the product's own build, peeking out of the stage.
     const isShot = v => !!(v && v.startsWith('shot:'));
     // f.fit: app screens (tablet, phone) are shown whole and centred instead of peeking out.
-    const shot = (src, alt, fit) => `<div class="tp-row__stage tp-row__stage--shot${fit ? ' tp-row__stage--fit' : ''}" style="${vars(b)}"><img src="${src}" alt="${alt}" loading="lazy"></div>`;
+    const shot = (src, alt, fit) => `<div class="tp-row__stage tp-row__stage--shot${fit ? ' tp-row__stage--fit' : ''}" style="${vars(cb)}"><img src="${src}" alt="${alt}" loading="lazy"></div>`;
     const minPrice = Math.min(...paid.map(t => toolPrice(p, t, 'm')));
     // Sections are built first, then placed in pg.order (2026-11-28): tool pages may order them differently per product.
     // Default order = the HR Module page. Unknown or empty keys are skipped; hero, More for <industry> and the CTA stay fixed.
@@ -601,7 +617,7 @@
     const semester = j => {
       const n = j.cols.length;
       return `
-        <div class="sem r up" style="--tpl:minmax(0, 1.8fr) repeat(${n - 2}, minmax(0, 1fr)) minmax(0, 1.8fr);${vars(b)}">
+        <div class="sem r up" style="--tpl:minmax(0, 1.8fr) repeat(${n - 2}, minmax(0, 1fr)) minmax(0, 1.8fr);${vars(cb)}">
           <div class="sem__row sem__row--head"><span></span><div class="sem__track">${j.cols.map((c, i) => `<span class="sem__col${j.teach && i >= j.teach[0] && i <= j.teach[1] ? ' is-teach' : ' is-edge'}">${c}</span>`).join('')}</div></div>
           ${j.teach ? `<div class="sem__row sem__row--band"><span></span><div class="sem__track"><span class="sem__band" style="grid-column:${j.teach[0] + 1} / ${j.teach[1] + 2}">Teaching weeks</span></div></div>` : ''}
           ${j.steps.map(st => `
@@ -622,7 +638,7 @@
     // One record (SMS, 2026-11-30 v2): a single student record whose sections are filled stage by stage, each by its own team.
     // j.base = record title, j.sub = record subtitle; steps: { t, d, who, fields: [[label, value], ...] }
     const record = j => `
-        <div class="rec r up" style="--n:${j.steps.length};${vars(b)}">
+        <div class="rec r up" style="--n:${j.steps.length};${vars(cb)}">
           <div class="rec__top"><b>${j.base}</b>${j.sub ? `<small>${j.sub}</small>` : ''}</div>
           <ol class="rec__cols">${j.steps.map(st => `
             <li class="rec__col">
@@ -636,12 +652,12 @@
         </div>`;
     // Automation log (AI section type 'feed'): what runs on its own, as dated log lines instead of icon cards.
     const feed = a => `
-        <div class="feed r up" style="${vars(b)}">${a.items.map(([when, t, d, tagTxt, ic]) => `
+        <div class="feed r up" style="${vars(cb)}">${a.items.map(([when, t, d, tagTxt, ic]) => `
           <div class="feed__row"><span class="feed__when"><span class="feed__ico">${S.I(ic || 'clock', 20)}</span>${when}</span><div class="feed__body"><b>${t}</b><p>${d}</p></div><span class="feed__tag">${tagTxt}</span></div>`).join('')}
         </div>`;
     // Two lanes (Lumina, 2026-11-30): who does each step. lanes: [[name, sub, icon]]; steps: { t, d, lane }
     const lanes = j => `
-        <div class="lanes r up" style="--n:${j.steps.length};${vars(b)}">${j.lanes.map(([nm, sub, ic], li) => `
+        <div class="lanes r up" style="--n:${j.steps.length};${vars(cb)}">${j.lanes.map(([nm, sub, ic], li) => `
           <div class="lanes__row lanes__row--${li}">
             <div class="lanes__name"><span class="lanes__ico">${S.I(ic, 20)}</span><span><b>${nm}</b><small>${sub}</small></span></div>
             <div class="lanes__track">${j.steps.map((st, i) => st.lane === li ? `
@@ -652,7 +668,7 @@
     // Answer anatomy (AI section type 'specimen'): one real-looking question and answer, with what keeps it safe pinned around it.
     // Optional (12/10, PostHub): label, icon, check, checkIcon, ai, bookIcon; defaults keep the Lumina wording.
     const specimen = a => `
-        <div class="spec r up" style="${vars(b)}">
+        <div class="spec r up" style="${vars(cb)}">
           <ul class="spec__notes spec__notes--l">${a.notes.slice(0, 3).map(([ic, t, d]) => `<li><span class="spec__ico">${S.I(ic, 18)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
           <div class="spec__chat">
             <div class="spec__head"><span class="spec__lumi">${S.I(a.icon || 'sparkles', 16)}</span><span><b>${a.label || 'Ask Lumi'}</b><small>${a.who}</small></span></div>
@@ -666,7 +682,7 @@
     // Zones (BigBrother, 2026-11-30): where each step happens, with what crosses between zones written on the arrow.
     // zones: [{ t, sub, icon, steps: [[t, d]] }], links: [label between zone 1 and 2, label between 2 and 3]
     const zones = j => `
-        <div class="zones r up" style="${vars(b)}">${j.zones.map((z, i) => `
+        <div class="zones r up" style="${vars(cb)}">${j.zones.map((z, i) => `
           ${i ? `<div class="zones__link"><span>${S.I('arrow-right', 18)}</span><small>${j.links[i - 1]}</small></div>` : ''}
           <div class="zones__zone zones__zone--${i}">
             <div class="zones__head"><span class="zones__ico">${S.I(z.icon, 20)}</span><span><b>${z.t}</b><small>${z.sub}</small></span></div>
@@ -675,7 +691,7 @@
         </div>`;
     // 12/10 (CarePulse): rules beside a site settings panel; the rows the rules lock carry the rule number. panel.rows: [label, sub, 'on' | 'off' | 'sign' | 'lock', rule number or 0]
     const locks = pr => `
-        <div class="lk r up" style="${vars(b)}">
+        <div class="lk r up" style="${vars(cb)}">
           <ol class="lk__rules">${pr.items.map(([ic, t, d], i) => `<li><span class="lk__n">${i + 1}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
           <div class="lk__panel">
             <div class="lk__head"><b>${pr.panel.title}</b><small>${pr.panel.sub}</small></div>
@@ -684,14 +700,14 @@
         </div>`;
     // 12/10 (CarePulse): which features each kind of service starts with. cols: [[icon, name]]; rows: [label, [0 | 1 per col]]
     const presets = ex => `
-        <div class="pz r up" style="--n:${ex.cols.length};${vars(b)}">
+        <div class="pz r up" style="--n:${ex.cols.length};${vars(cb)}">
           <div class="pz__row pz__row--head"><span>Preset</span>${ex.cols.map(([ic, t]) => `<span><span class="pz__ico">${S.I(ic, 20)}</span>${t}</span>`).join('')}</div>
           ${ex.rows.map(([t, on]) => `<div class="pz__row"><span>${t}</span>${on.map(v => `<span class="pz__cell is-${v ? 'on' : 'off'}">${v ? S.I('circle-check', 20) : '<i></i>'}</span>`).join('')}</div>`).join('')}
           ${ex.foot ? `<p class="pz__foot">${S.I('lock', 14)}${ex.foot}</p>` : ''}
         </div>`;
     // 12/10 (HospitalityPulse): one guest chat; replies that a rule shapes carry its number, the rules are listed beside it. msgs: [who 'guest' | 'ai' | 'sys', text, rule, chip]
     const chatRules = pr => `
-        <div class="gc r up" style="${vars(b)}">
+        <div class="gc r up" style="${vars(cb)}">
           <div class="gc__chat">
             <div class="gc__head"><span class="gc__av">${S.I('sparkles', 16)}</span><span><b>${pr.head[0]}</b><small>${pr.head[1]}</small></span></div>
             ${pr.msgs.map(([w, t, n, chip]) => `<div class="gc__msg gc__msg--${w}">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : ''}<p>${w === 'sys' ? S.I('mail', 14) : ''}${t}${chip ? `<span class="gc__chip">${chip === 'Pay deposit' ? S.I('credit-card', 14) : S.I('lock', 12)}${chip}</span>` : ''}</p></div>`).join('')}
@@ -700,7 +716,7 @@
         </div>`;
     // 12/10 (HospitalityPulse): each team's first screen. items: [icon, title, text, [[icon, line, status]]]
     const teams = ex => `
-        <div class="tm" style="${vars(b)}">${ex.items.map(([ic, t, d, rows], i) => `
+        <div class="tm" style="${vars(cb)}">${ex.items.map(([ic, t, d, rows], i) => `
           <article class="tm__card r up" style="--rd:${i * .06}s">
             <div class="tm__screen"><span class="tm__label">${S.I(ic, 14)}Today</span>${rows.map(([ri, l, st]) => `<div class="tm__line"><span class="tm__ico">${S.I(ri, 16)}</span><span>${l}</span><em>${st}</em></div>`).join('')}</div>
             <h3>${t}</h3><p>${d}</p>
@@ -708,7 +724,7 @@
         </div>`;
     // Mini visuals (AI section type 'minis'): bento cards whose top is a small drawing instead of an icon. items: [title, text, scene]
     const minis = a => `
-        <div class="minis" style="${vars(b)}">${a.items.map(([t, d, sc], i) => `
+        <div class="minis" style="${vars(cb)}">${a.items.map(([t, d, sc], i) => `
           <article class="mini r up" style="--rd:${i * .06}s">
             <div class="mini__art"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc] ? SCENES[sc]() : ''}</div></div>
             <h3>${t}</h3><p>${d}</p>
@@ -717,7 +733,7 @@
     // Gates (AI Human Rights Stack, 2026-12-01 v2): the same four checks as columns, and two real requests as rows; one passes every check and reaches staff, the other stops at the first failed check.
     // j.cols: [[icon, label]]; j.cases: [{ ask, sub, checks: [[state 'ok' | 'no' | 'skip', text]], out: [tone 'ok' | 'no', title, text] }]; j.foot
     const gates = j => `
-        <div class="gates r up" style="--n:${j.cols.length};${vars(b)}">
+        <div class="gates r up" style="--n:${j.cols.length};${vars(cb)}">
           <div class="gates__head"><span>${j.askLabel || 'AI wants to'}</span>${j.cols.map(([ic, t]) => `<span>${S.I(ic, 16)}${t}</span>`).join('')}<span>Result</span></div>
           ${j.cases.map(c => `<div class="gates__case gates__case--${c.out[0]}">
             <div class="gates__ask">${S.I('sparkles', 16)}<span><b>${c.ask}</b><small>${c.sub}</small></span></div>
@@ -747,7 +763,7 @@
       const span = a.end - a.start; const pos = h => `${((h - a.start) / span * 100).toFixed(2)}%`;
       const hrs = []; for (let h = a.start; h <= a.end; h += 2) hrs.push(h);
       return `
-        <div class="day r up" style="${vars(b)}">
+        <div class="day r up" style="${vars(cb)}">
           <div class="day__hours"><i></i><div>${hrs.map(h => `<span style="left:${pos(h)}">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</span>`).join('')}</div></div>
           ${a.tracks.map(t => `<div class="day__track"><div class="day__name"><span class="day__ico">${S.I(t.icon, 18)}</span><span><b>${t.name}</b><small>${t.sub}</small></span></div>
             <div class="day__lane">${t.items.map(([f, to, l, sub, k]) => `<span class="day__item is-${k}" style="left:${pos(f)};width:calc(${pos(to)} - ${pos(f)} - 4px)">${l}${sub ? `<small>${sub}</small>` : ''}</span>`).join('')}</div></div>`).join('')}
@@ -763,7 +779,7 @@
     // Ask (AI section type, Primeform 2026-12-01): one real coach question with a sourced answer, and the other AI helpers listed beside it.
     // a.who, a.q, a.a, a.sources: [], a.side: [[icon, title, text]]; optional a.dropped: [citation, label] = an unverified citation shown struck out (LegalCRM 12/10)
     const ask = a => `
-        <div class="ask r up" style="${vars(b)}">
+        <div class="ask r up" style="${vars(cb)}">
           <div class="ask__chat">
             <div class="ask__head"><span class="ask__ico">${S.I('sparkles', 18)}</span><span><b>${a.label}</b><small>${a.who}</small></span></div>
             <p class="ask__q">${a.q}</p>
@@ -775,7 +791,7 @@
     // Modes (Watchdog, 2026-11-30): set-up, then shadow mode, then enforce mode, with the switch between the two drawn on the track.
     // segments: [{ t, sub, tone: 'base' | 'shadow' | 'live', steps: [[t, d]] }], switchAt: index of the segment the switch sits before, switchLabel
     const modes = j => `
-        <div class="modes r up" style="${vars(b)}">${j.segments.map((sg, i) => `
+        <div class="modes r up" style="${vars(cb)}">${j.segments.map((sg, i) => `
           ${i === j.switchAt ? `<div class="modes__switch"><span class="modes__toggle"><i></i></span><small>${j.switchLabel}</small></div>` : ''}
           <div class="modes__seg modes__seg--${sg.tone}" style="--k:${sg.steps.length}">
             <div class="modes__band"><b>${sg.t}</b><small>${sg.sub}</small></div>
@@ -785,7 +801,7 @@
     // Gated phases (Course Design, 2026-12-02 v3): four short cards in a row, with an approval lock sitting between each pair.
     // Each card: icon, phase number, name, one line, and how many documents AI drafts there. steps: { t, d, icon, items: [] }
     const phases = j => `
-        <ol class="phz r up" style="--n:${j.steps.length};${vars(b)}">${j.steps.map((st, i) => `
+        <ol class="phz r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
           <li class="phz__card">
             <div class="phz__top"><span class="phz__ico">${S.I(st.icon || 'file-text', 22)}</span><span class="phz__num">Phase ${i + 1}</span></div>
             <h3>${st.t}</h3>
@@ -797,7 +813,7 @@
     // Org chart (Crew OS, 2026-12-02): the owner's one-line description on the left, the AI team it becomes on the right.
     // j.prompt, j.lead: [title, sub], j.roles: [[icon, title, status, tone]], j.note
     const orgchart = j => `
-        <div class="oc r up" style="${vars(b)}">
+        <div class="oc r up" style="${vars(cb)}">
           <div class="oc__prompt"><span class="oc__label">${S.I('sparkles', 14)}Your description</span><p>${j.prompt}</p></div>
           <span class="oc__arrow">${S.I('arrow-right', 20)}</span>
           <div class="oc__tree">
@@ -816,7 +832,7 @@
     const close = j => {
       const n = j.days.length, c = k => k + 1; // grid column of day k (column 1 is the step name)
       return `
-        <div class="cls r up" style="--d:${n};${vars(b)}">
+        <div class="cls r up" style="--d:${n};${vars(cb)}">
           ${j.months.map(([m, at], i) => `<span class="cls__month" style="grid-column:${c(at)} / ${i < j.months.length - 1 ? c(j.months[i + 1][1]) : c(n) + 1}">${m}</span>`).join('')}
           ${j.days.map((d, i) => `<span class="cls__day" style="grid-column:${c(i + 1)}">${d}</span>`).join('')}
           <span class="cls__whohead">Who approves</span>
@@ -834,7 +850,7 @@
     const season = j => {
       const span = (f, t) => `grid-column:${f} / ${t + 1}`;
       return `
-        <div class="ssn r up" style="--m:${j.months.length};${vars(b)}">
+        <div class="ssn r up" style="--m:${j.months.length};${vars(cb)}">
           <div class="ssn__track">
             ${j.months.map((m, i) => `<span class="ssn__month" style="grid-column:${i + 1}">${m}</span>`).join('')}
             ${j.phases.map((ph, i) => `<span class="ssn__phase${ph.to === ph.from ? ' ssn__phase--short' : ''}" style="${span(ph.from, ph.to)}" title="${ph.t}"><b>${i + 1}</b>${ph.to > ph.from ? ph.t : ''}</span>`).join('')}
@@ -860,7 +876,7 @@
     const coreSec = (st, b) => {
       const eds = (st.editions || []).map(sl => CRM_EDITIONS.find(e => e.slug === sl)).filter(Boolean);
             return `
-  <section class="tp-sec tp-statement tp-statement--core" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--core" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -886,7 +902,7 @@
     // stage that sends something, and the two places a person decides. local (PostHub): the edge of your computer, what
     // happens inside it, and the only two things that leave.
     const relaySec = (st, b) => `
-  <section class="tp-sec tp-statement tp-statement--relay" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--relay" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -903,7 +919,7 @@
     </div>
   </section>`;
     const localSec = (st, b) => `
-  <section class="tp-sec tp-statement tp-statement--local" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--local" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -930,7 +946,7 @@
     // st.say: [icon, quote]; st.center: [icon, title, sub]; st.outs: [[icon, title, value]]; st.foot: small line under the picture
     // mosaic (Tessera, 12/10): one client record in the middle, the modules around it as tiles (tessera = a mosaic tile).
     const mosaicSec = (st, b) => `
-  <section class="tp-sec tp-statement tp-statement--mosaic" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--mosaic" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -945,7 +961,7 @@
     // desk (LegalCRM, 12/10): one matter, five people. Each card is what that person sees, in their own language.
     // st.matter: [icon, title, sub]; st.desks: [{who, role, av, ini, lang, head, items: [[icon, text, action]]}]; st.foot
     const deskSec = (st, b) => `
-  <section class="tp-sec tp-statement tp-statement--desk" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--desk" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -962,7 +978,7 @@
   </section>`;
     // preset (Marine, 12/10): pick the preset for your kind of business, see which modules it switches on, change any switch.
     const presetSec = (st, b) => `
-  <section class="tp-sec tp-statement tp-statement--preset" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--preset" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -976,7 +992,7 @@
     </div>
   </section>`;
     const hubSec = (st, b) => `
-  <section class="tp-sec tp-statement tp-statement--hub" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--hub" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -992,7 +1008,7 @@
     // twin (Pulse Ledger, 12/10): the same ledger set up for two countries, side by side, row by row.
     // st.cols: [[code, name]]; st.rows: [[icon, label, [left, right]]]; st.foot
     const twinSec = (st, b) => `
-  <section class="tp-sec tp-statement tp-statement--twin" style="${vars(b)}">
+  <section class="tp-sec tp-statement tp-statement--twin" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
@@ -1030,7 +1046,7 @@
               <p>${f.text}</p>
               ${f.points && f.points.length ? `<ul class="tp-points">${f.points.map(x => `<li>${S.I('check', 16)}<span>${x}</span></li>`).join('')}</ul>` : ''}
             </div>
-            ${isScene(f.visual) ? `<div class="tp-row__stage${f.photo ? ' tp-row__stage--photo' : ''}" style="${vars(b)}">${f.photo ? `<img class="tp-row__photo" src="${f.photo}" alt="" loading="lazy">` : ''}<div class="scene is-active scene--still${f.still ? ' scene--free' : ''}" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
+            ${isScene(f.visual) ? `<div class="tp-row__stage${f.photo ? ' tp-row__stage--photo' : ''}" style="${vars(cb)}">${f.photo ? `<img class="tp-row__photo" src="${f.photo}" alt="" loading="lazy">` : ''}<div class="scene is-active scene--still${f.still ? ' scene--free' : ''}" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
           </article>`).join('')}
         </div>` : `<div class="tp-cards">${features.map((f, i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s">
@@ -1046,7 +1062,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.ai.title}</h2>
         ${pg.ai.text ? `<p class="tp-sub r up">${pg.ai.text}</p>` : ''}
-        ${pg.ai.type === 'ask' ? ask(pg.ai) : pg.ai.type === 'day' ? day(pg.ai) : pg.ai.type === 'minis' ? minis(pg.ai) : pg.ai.type === 'specimen' ? specimen(pg.ai) : pg.ai.type === 'feed' ? feed(pg.ai) : `<div class="tp-bento tp-bento--type" data-tool="${p.slug}" style="${vars(b)}">${pg.ai.items.map(([ic, t, d], i) => `
+        ${pg.ai.type === 'ask' ? ask(pg.ai) : pg.ai.type === 'day' ? day(pg.ai) : pg.ai.type === 'minis' ? minis(pg.ai) : pg.ai.type === 'specimen' ? specimen(pg.ai) : pg.ai.type === 'feed' ? feed(pg.ai) : `<div class="tp-bento tp-bento--type" data-tool="${p.slug}" style="${vars(cb)}">${pg.ai.items.map(([ic, t, d], i) => `
           <article class="tp-type r up${i === 0 || i === 3 ? ' is-wide' : ''}" style="--rd:${i * .06}s">
             <span class="tool-row__ico tp-type__ico">${S.I(ic, 20)}</span>
             <div><h3>${t}</h3><p>${d}</p></div>
@@ -1062,7 +1078,7 @@
         ${pg.extra.type === 'presets' ? presets(pg.extra) : pg.extra.type === 'teams' ? teams(pg.extra) : pg.extra.type === 'views' ? `
         <div class="tp-views">${pg.extra.items.map(([t, d, sc, chip], i) => `
           <article class="tp-view r up" style="--rd:${i * .06}s">
-            ${SCENES[sc] ? `<div class="tp-view__stage" style="${vars(b)}"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc]()}</div></div>` : `<div class="tp-view__stage tp-view__stage--photo">${ph(sc, 'ph-visual--photo')}${chip ? `<span class="tp-view__chip">${chip}</span>` : ''}</div>`}
+            ${SCENES[sc] ? `<div class="tp-view__stage" style="${vars(cb)}"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc]()}</div></div>` : `<div class="tp-view__stage tp-view__stage--photo">${ph(sc, 'ph-visual--photo')}${chip ? `<span class="tp-view__chip">${chip}</span>` : ''}</div>`}
             <h3>${t}</h3><p>${d}</p>
           </article>`).join('')}
         </div>` : pg.extra.type === 'handoff' ? `
@@ -1102,7 +1118,7 @@
         <label class="ind-select"><span class="sr-only">Industry</span><select id="edInd"><option value="">All industries</option>${[...new Set(CRM_EDITIONS.map(e => e.ind))].sort((x, y) => x.localeCompare(y)).map(ind => `<option>${ind}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></div>
         <ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
           <li data-ed-ind="${e.ind}"><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
-            <span class="crm-ed__top"><span class="app-icon app-icon--sm" style="--c1:${b.c1};--c2:${b.c2}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
+            <span class="crm-ed__top"><span class="app-icon app-icon--sm" style="${vars(lookOf(e.slug))}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
             <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>
             <span class="crm-ed__go">${e.page ? 'View edition' : 'Request a demo'} ${ARROW}</span>
           </a></li>`).join('')}
@@ -1110,7 +1126,7 @@
       </div>
     </section>` : '',
       statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement && pg.statement.type === 'desk' ? deskSec(pg.statement, b) : pg.statement ? `
-    <section class="tp-sec tp-statement" style="${vars(b)}">
+    <section class="tp-sec tp-statement" style="${vars(cb)}">
       <div class="container">
         <h2 class="tp-statement__title r up">${pg.statement.title}</h2>
         ${pg.statement.text ? `<p class="tp-sub r up">${pg.statement.text}</p>` : ''}
@@ -1159,7 +1175,7 @@
           ${!p.external ? demoActions(p, b) : (NOTIFY.includes(p.slug) || !p.status) ? notifyHTML(p) : `<div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a>`)}</div>`}
           ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
         </div>
-        <div class="tp-frame tp-frame--light fade-in" data-ind="${b.id}" style="${vars(b)}">
+        <div class="tp-frame tp-frame--light fade-in" data-ind="${cb.id}" style="${vars(cb)}">
           <div class="tp-frame__bar"><i></i><i></i><i></i><span>${p.short}</span></div>
           <div class="tp-frame__body tp-frame__body--film">${filmSoon}</div>
         </div>
