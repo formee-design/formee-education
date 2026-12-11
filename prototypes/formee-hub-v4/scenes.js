@@ -1279,17 +1279,17 @@ window.FS = (() => {
     // One shipment record: status down the left, containers with their check digit, documents and the one open item
     loRecord: () => {
       const I = window.FI.icon;
-      const steps = [['Quoted', 'Mon 2 Dec', 1], ['Booked', 'Mon 2 Dec', 1], ['Picked up', 'Tue 3 Dec', 1], ['At the terminal', 'Wed 4 Dec', 2], ['Delivered', 'Due Fri 6 Dec', 0], ['Invoiced', '', 0]];
-      const docs = [['Quote Q-1184', 'Accepted', 'green'], ['Bill of lading', 'Checked', 'green'], ['Packing list', 'Checked', 'green'], ['Customer invoice', 'After delivery', 'blue']];
+      const steps = [['Quoted', '', 1], ['Booked', '', 1], ['Picked up', '', 1], ['At the terminal', 'Today', 2], ['Delivered', '', 0], ['Invoiced', '', 0]];
+      const docs = [['Quote', 'Accepted', 'green'], ['Bill of lading', 'Checked', 'green'], ['Invoice', 'Next', 'blue']];
       return `
       <div class="lx lo lo-f">
         <div class="ed-card lo-rec">
-          <div class="ed-h">${I('container', 16)}<span><b>SHP-30418 · Lantern Home Goods</b><small>North Port terminal to Kestrel Park warehouse</small></span><span class="ui-chip ui-chip--blue">At the terminal</span></div>
+          <div class="ed-h">${I('container', 16)}<span><b>SHP-30418</b><small>Lantern Home Goods</small></span></div>
           <div class="lo-rec__body">
             <ol class="lo-steps">${steps.map(([t, d, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i>${st === 1 ? I('check', 10) : ''}</i><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span></li>`).join('')}</ol>
             <div class="lo-rec__side">
-              <small class="lo-lbl">Containers · 2 × 40 ft</small>
-              ${['HBLU 304718 2', 'HBLU 304719 8'].map(c => `<div class="lo-box"><span class="lo-num">${c}</span><span class="lo-ok">${I('circle-check', 12)}Check digit</span></div>`).join('')}
+              <small class="lo-lbl">2 containers</small>
+              ${['HBLU 304718 2', 'HBLU 304719 8'].map(c => `<div class="lo-box"><span class="lo-num">${c}</span><span class="lo-ok">${I('circle-check', 12)}</span></div>`).join('')}
               <small class="lo-lbl">Documents</small>
               ${docs.map(([t, s, k]) => `<div class="lo-doc">${I('file-text', 12)}<span>${t}</span><span class="ui-chip ui-chip--${k}">${s}</span></div>`).join('')}
             </div>
@@ -1300,85 +1300,78 @@ window.FS = (() => {
     // A bill of lading read into a draft booking: each field numbered back to its line, one container number fails its check digit
     loIntake: () => {
       const I = window.FI.icon;
-      const lines = [['1', 'Shipper', 'Lantern Home Goods'], ['2', 'Port of loading', 'North Port'], ['3', 'Containers', 'HBLU 304718 2 · HBLU 304719 3'], ['4', 'Goods', '86 cartons, furniture']];
-      const fields = [['1', 'Customer', 'Lantern Home Goods', 0], ['2', 'From', 'North Port terminal', 0], ['3', 'Container 1', 'HBLU 304718 2', 0], ['3', 'Container 2', 'HBLU 304719 3', 1], ['4', 'Cargo', '86 cartons · 14,200 kg', 0]];
+      const lines = [['1', 'Shipper', 'Lantern Home Goods'], ['2', 'Port', 'North Port'], ['3', 'Container', 'HBLU 304719 3']];
+      const fields = [['1', 'Customer', 'Lantern Home Goods', 0], ['2', 'From', 'North Port', 0], ['3', 'Container', 'HBLU 304719 3', 1]];
       return `
       <div class="lx lo lo-f">
         <div class="lo-paper">
-          <div class="lo-paper__h"><b>Bill of lading</b><small>BL 88-20417 · from an email</small></div>
+          <div class="lo-paper__h"><b>Bill of lading</b></div>
           ${lines.map(([n, l, v]) => `<div class="lo-paper__l"><span class="lo-pin">${n}</span><span><small>${l}</small><b>${v}</b></span></div>`).join('')}
           <span class="lo-paper__rule"></span><span class="lo-paper__rule lo-paper__rule--s"></span>
         </div>
         <span class="lo-arrow">${I('sparkles', 14)}</span>
         <div class="ed-card lo-draft">
-          <div class="ed-h">${I('file-check', 16)}<span><b>Draft booking</b><small>Read from the bill of lading · check before saving</small></span></div>
+          <div class="ed-h">${I('file-check', 16)}<span><b>Draft booking</b></span></div>
           ${fields.map(([n, l, v, bad]) => `<div class="lo-fld${bad ? ' is-bad' : ''}"><span class="lo-pin">${n}</span><small>${l}</small><b>${v}</b>${bad ? I('triangle-alert', 14) : ''}</div>`).join('')}
-          <div class="lo-warn">${I('circle-alert', 14)}<span><b>Container 2 fails its check digit</b><small>A digit of 8 is expected. Ask the shipper before saving.</small></span></div>
-          <span class="lo-btns"><span class="rc-btn rc-btn--dark">${I('pencil', 12)}Fix and save</span><span class="rc-btn">Ask the shipper</span></span>
+          <div class="lo-warn">${I('circle-alert', 14)}<span><b>Check digit fails</b></span></div>
+          <span class="lo-btns"><span class="rc-btn rc-btn--dark">Ask the shipper</span></span>
         </div>
       </div>`;
     },
     // How far AI goes for each task (draft, approval queue, act within limits) and the approval queue for what is outside the limits
     loLimits: () => {
       const I = window.FI.icon;
-      const tasks = [['Replies to customers', 1], ['Bookings from email', 2], ['Payment reminders', 3]];
+      const tasks = [['Replies', 1], ['Bookings', 2], ['Reminders', 3]];
       const lv = ['Draft', 'Approve', 'Act'];
-      const q = [['tag', '8% discount on Q-1184', 'Sales desk limit: 5%', 'AR', 'blue', 'Aisha R.'], ['shield', 'Liability cover US$60,000', 'Desk limit: US$25,000', 'DT', 'mint', 'Daniel T.'], ['file-check', 'Customs: ready to lodge', 'Always a licensed agent', 'MS', 'amber', 'Mei S.']];
+      const q = [['tag', '8% discount', 'Limit 5%', 'AR', 'blue', ''], ['shield', 'Cover $60,000', 'Limit $25,000', 'DT', 'mint', ''], ['file-check', 'Customs entry', 'Licensed agent', 'MS', 'amber', '']];
       return `
       <div class="lx lo lo-f">
         <div class="ed-card lo-lv">
-          <div class="ed-h">${I('sliders-horizontal', 16)}<span><b>How far AI goes</b><small>Set for each task</small></span></div>
+          <div class="ed-h">${I('sliders-horizontal', 16)}<span><b>How far AI goes</b></span></div>
           ${tasks.map(([t, n]) => `<div class="lo-lv__r"><span>${t}</span><span class="lo-seg">${lv.map((x, k) => `<i class="${k + 1 === n ? 'is-on' : ''}">${x}</i>`).join('')}</span></div>`).join('')}
-          <small class="lo-lv__foot">Act stays inside your limits</small>
         </div>
         <div class="ed-card lo-q">
-          <div class="ed-h">${I('user-check', 16)}<span><b>Waiting for a person</b><small>Outside the limits · 3 items</small></span></div>
-          ${q.map(([ic, t, d, ini, av, who]) => `<div class="lo-q__r"><span class="lo-ico">${I(ic, 14)}</span><span class="lo-t"><b>${t}</b><small>${d}</small></span><span class="lo-who"><span class="ui-avatar ui-avatar--${av}">${ini}</span><small>${who}</small></span></div>`).join('')}
-          <div class="lo-audit">${I('history', 12)}Each decision is kept in the audit log</div>
+          <div class="ed-h">${I('user-check', 16)}<span><b>Waiting for a person</b></span></div>
+          ${q.map(([ic, t, d, ini, av, who]) => `<div class="lo-q__r"><span class="lo-ico">${I(ic, 14)}</span><span class="lo-t"><b>${t}</b><small>${d}</small></span><span class="lo-who"><span class="ui-avatar ui-avatar--${av}">${ini}</span></span></div>`).join('')}
         </div>
       </div>`;
     },
     // Dispatch and the driver app: today's route, a stop completed with no signal, and the sync that sends proof of delivery to billing
     loField: () => {
       const I = window.FI.icon;
-      const stops = [['Kestrel Park warehouse', 'Delivered 9:20 am', 1], ['Palmgrove Foods', 'Delivered 10:45 am', 1], ['Ridgeway Parts', 'Delivered 12:10 pm', 1], ['Lantern Home Goods', 'Now · no signal', 2], ['Osprey Hardware', '2:30 pm', 0]];
+      const stops = [['Kestrel Park', '', 1], ['Palmgrove Foods', '', 1], ['Ridgeway Parts', '', 1], ['Lantern Home Goods', 'Now · no signal', 2], ['Osprey Hardware', '', 0]];
       return `
       <div class="lx lo lo-f">
         <div class="ed-card lo-route">
-          <div class="ed-h">${I('route', 16)}<span><b>Truck 12 · Ravi K.</b><small>Today · 5 stops</small></span></div>
-          <ol class="lo-stops">${stops.map(([t, d, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i></i><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
+          <div class="ed-h">${I('route', 16)}<span><b>Truck 12</b></span></div>
+          <ol class="lo-stops">${stops.map(([t, d, st]) => `<li class="${st === 1 ? 'is-done' : st === 2 ? 'is-now' : ''}"><i></i><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span></li>`).join('')}</ol>
         </div>
         <div class="lo-phone">
           <div class="lo-phone__bar"><b>Stop 4 of 5</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
-          <small class="lo-phone__sub">${I('map-pin', 12)}Dock 2</small>
-          <div class="lo-pod">${['Photo of the goods', '86 cartons counted', 'Receiver signed'].map(t => `<span>${I('circle-check', 14)}${t}</span>`).join('')}</div>
-          <span class="lo-phone__btn">Complete delivery</span>
-        </div>
-        <div class="lo-col lo-col--3">
-          <div class="ed-card lo-sync">${I('refresh-cw', 14)}<span><b>Synced 1:42 pm</b><small>Signal is back</small></span></div>
-          <div class="ed-card lo-sync lo-sync--bill">${I('receipt', 14)}<span><b>Sent to billing</b><small>INV-2291 drafted</small></span></div>
+          <div class="lo-pod">${['Photo', '86 cartons', 'Signed'].map(t => `<span>${I('circle-check', 14)}${t}</span>`).join('')}</div>
+          <span class="lo-phone__btn">Complete</span>
         </div>
       </div>`;
     },
     // Billing and claims: the invoice drafted from the delivery (lines add up), reminders on schedule, and a damage claim with photos checked
     loBilling: () => {
       const I = window.FI.icon;
-      const lines = [['Sea freight, 2 × 40 ft', '2 × 1,450', '2,900'], ['Terminal handling', '2 × 180', '360'], ['Delivery to Kestrel Park', '1', '420'], ['Documents', '1', '65']];
+      const lines = [['Sea freight', '', '2,900'], ['Terminal handling', '', '360'], ['Delivery', '', '485']];
       return `
       <div class="lx lo lo-f">
         <div class="ed-card lo-inv">
-          <div class="ed-h">${I('receipt', 16)}<span><b>Invoice INV-2291</b><small>Lantern Home Goods</small></span><span class="ui-chip ui-chip--blue">Due 5 Jan</span></div>
+          <div class="ed-h">${I('receipt', 16)}<span><b>Invoice INV-2291</b></span><span class="ui-chip ui-chip--blue">Due 5 Jan</span></div>
           <div class="lo-inv__grid">${lines.map(([t, q, a]) => `<span>${t}</span><small>${q}</small><b>${a}</b>`).join('')}
-            <span class="lo-inv__tot">Total, US$</span><small class="lo-inv__tot"></small><b class="lo-inv__tot">3,745</b>
+            <span class="lo-inv__tot">Total</span><small class="lo-inv__tot"></small><b class="lo-inv__tot">$3,745</b>
           </div>
-          <div class="lo-rem">${[['Reminder 1', '7 days after due', 1], ['Reminder 2', '14 days after due', 0]].map(([t, d, on]) => `<span class="${on ? 'is-on' : ''}">${I('bell-ring', 12)}<b>${t}</b><small>${d}</small></span>`).join('')}</div>
+          <div class="lo-rem">${[['Reminder', 'Day 7', 1], ['Reminder', 'Day 14', 0]].map(([t, d, on]) => `<span class="${on ? 'is-on' : ''}">${I('bell-ring', 12)}<b>${d}</b></span>`).join('')}</div>
         </div>
         <div class="lo-col lo-col--claim">
           <div class="ed-card lo-claim">
-            <div class="ed-h">${I('package', 16)}<span><b>CLM-0087</b><small>Palmgrove Foods · open</small></span></div>
+            <div class="ed-h">${I('package', 16)}<span><b>Damage claim</b></span></div>
             <div class="lo-shots">${[1, 1, 0].map(d => `<span class="${d ? 'is-dmg' : ''}">${I('image', 16)}</span>`).join('')}</div>
-            <p class="lo-ai">${I('sparkles', 12)}Damage visible in 2 of 3 photos</p>
-            <div class="lo-to"><span class="ui-avatar ui-avatar--mint">DT</span><span><b>Daniel T.</b><small>Decides on the claim</small></span></div>
+            <p class="lo-ai">${I('sparkles', 12)}Damage in 2 of 3</p>
+            <div class="lo-to"><span class="ui-avatar ui-avatar--mint">DT</span><span><b>Daniel decides</b></span></div>
           </div>
         </div>
       </div>`;
@@ -1386,21 +1379,20 @@ window.FS = (() => {
     // Each company kept separate: a forwarder with two 3PL clients, each with its own switches and AI budget
     loCompanies: () => {
       const I = window.FI.icon;
-      const co = [['building-2', 'Harbourline Freight', 'Your company', 62, ''], ['warehouse', 'Palmgrove Foods', '3PL client · own portal', 38, 'is-sub'], ['warehouse', 'Ridgeway Parts', '3PL client · own portal', 84, 'is-sub is-warn']];
-      const sw = [['Warehouse', 1], ['Client portal', 1], ['Customs preparation', 0], ['Booking agent', 1]];
+      const co = [['building-2', 'Harbourline Freight', 'Your company', 62, ''], ['warehouse', 'Palmgrove Foods', '3PL client', 38, 'is-sub'], ['warehouse', 'Ridgeway Parts', '3PL client', 84, 'is-sub is-warn']];
+      const sw = [['Warehouse', 1], ['Client portal', 1], ['Customs', 0]];
       return `
       <div class="lx lo lo-f">
         <div class="ed-card lo-co">
-          <div class="ed-h">${I('layers', 16)}<span><b>Companies</b><small>Data, settings and AI budget kept separate</small></span></div>
-          ${co.map(([ic, t, d, pct, cls]) => `<div class="lo-co__r ${cls}"><span class="lo-ico">${I(ic, 14)}</span><span class="lo-t"><b>${t}</b><small>${d}</small></span><span class="lo-co__bar"><small>AI budget ${pct}%</small><span class="ui-bar"><i style="--w:${pct}%"></i></span></span></div>`).join('')}
-          <div class="lo-alert">${I('bell-ring', 12)}Ridgeway Parts passed 80% of its AI budget</div>
+          <div class="ed-h">${I('layers', 16)}<span><b>Companies</b></span></div>
+          ${co.map(([ic, t, d, pct, cls]) => `<div class="lo-co__r ${cls}"><span class="lo-ico">${I(ic, 14)}</span><span class="lo-t"><b>${t}</b><small>${d}</small></span><span class="lo-co__bar"><small>AI ${pct}%</small><span class="ui-bar"><i style="--w:${pct}%"></i></span></span></div>`).join('')}
         </div>
         <div class="lo-col">
           <div class="ed-card lo-sw">
-            <div class="ed-h">${I('toggle-right', 16)}<span><b>Ridgeway Parts</b><small>Switched on for this client</small></span></div>
+            <div class="ed-h">${I('toggle-right', 16)}<span><b>Ridgeway Parts</b></span></div>
             ${sw.map(([t, on]) => `<div class="lo-sw__r"><span>${t}</span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
           </div>
-          <div class="ed-card lo-note">${I('lock', 14)}<span>Your data never trains shared models</span></div>
+          <div class="ed-card lo-note">${I('lock', 14)}<span>Never trains shared models</span></div>
         </div>
       </div>`;
     },
@@ -1409,7 +1401,7 @@ window.FS = (() => {
       const I = window.FI.icon;
       return `
       <div class="lx lo lo-m">
-        <span class="lo-m__card"><small>${I('file-text', 12)}Rate sheet · read</small>${[['North Port to Kestrel Park', '420'], ['North Port to Osprey Bay', '510']].map(([t, v]) => `<span class="lo-m__r"><span>${t}</span><b>US$${v}</b></span>`).join('')}<i>Check and add to rates</i></span>
+        <span class="lo-m__card"><small>${I('file-text', 12)}Rate sheet · read</small>${[['North Port to Kestrel Park', '420'], ['North Port to Osprey Bay', '510']].map(([t, v]) => `<span class="lo-m__r"><span>${t}</span><b>$${v}</b></span>`).join('')}<i>Check and add to rates</i></span>
       </div>`;
     },
     loMiniAsk: () => {
@@ -1432,7 +1424,7 @@ window.FS = (() => {
       const I = window.FI.icon;
       return `
       <div class="lx lo lo-m">
-        <span class="lo-m__card"><small>${I('sparkles', 12)}Before the call · Lantern Home Goods</small>${[['Open shipments', '2'], ['Unpaid invoices', 'US$3,745'], ['Last email', 'Asked about January rates']].map(([t, v]) => `<span class="lo-m__r"><span>${t}</span><b>${v}</b></span>`).join('')}</span>
+        <span class="lo-m__card"><small>${I('sparkles', 12)}Before the call · Lantern Home Goods</small>${[['Open shipments', '2'], ['Unpaid invoices', '$3,745'], ['Last email', 'Asked about January rates']].map(([t, v]) => `<span class="lo-m__r"><span>${t}</span><b>${v}</b></span>`).join('')}</span>
       </div>`;
     },
     // MarketPulse (v4, 12/09, mp-): marketing and sales CRM for small teams in Australia and Malaysia. Names, prices and messages are invented examples.
