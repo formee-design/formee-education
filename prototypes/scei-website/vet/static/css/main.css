@@ -208,7 +208,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .drawer-links a { display: block; padding: 10px 0; color: var(--text); font: 400 14px/20px var(--font-body); }
 .drawer-links a.overview { color: var(--link); font: 700 15px/20px var(--font-body); }
 .drawer-utility { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; }
-.drawer-utility a { color: var(--text-soft); font: 400 14px/20px var(--font-body); }
+.drawer-utility a { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; color: var(--text-soft); font: 400 14px/20px var(--font-body); }
+.drawer-utility .icon-ext { width: 14px; height: 14px; stroke-width: 2; }
 .drawer-utility-group { display: flex; flex-direction: column; gap: 8px; }
 .drawer-utility-label { color: var(--text); font: 600 14px/20px var(--font-body); }
 .drawer-utility-group a { padding-left: 12px; border-left: 2px solid var(--border); }
@@ -1612,7 +1613,7 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
 .pf-doc { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .pf-tag { padding: 2px 6px; background: var(--bg-tint); border-radius: 4px; font: 400 14px/20px var(--font-body); color: var(--text-soft); }
 .pf-doc a { font: 600 14px/20px var(--font-body); color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
-.pf-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 0; text-align: center; }
+.pf-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 48px 0; text-align: left; }
 .pf-empty-title { font: 700 20px/30px var(--font-body); color: var(--primary); }
 .pf-empty p:not(.pf-empty-title) { font: 400 16px/24px var(--font-body); color: var(--text); }
 
@@ -1621,6 +1622,7 @@ html[data-audience-current="international"] .fees-related[data-for-audience="int
    ===================================================================== */
 .nf .container { padding-top: 120px; padding-bottom: 160px; }
 .nf-message { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 720px; }
+.nf-heading { display: flex; flex-direction: column; gap: 8px; }
 .nf h1 { font: 700 60px/72px var(--font-heading); }
 .nf-lede { font: 400 18px/28px var(--font-body); color: var(--text); }
 .nf-search { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 6px 6px 20px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); }
@@ -2123,7 +2125,8 @@ html[data-audience-current="international"] .course-card-finder .course-card-fac
 .agents-more[hidden], .agents-empty[hidden] { display: none; }
 .agents-more p { font: 400 14px/20px var(--font-body); color: var(--text-soft); }
 .agents-more [data-agents-more-btn][hidden] { display: none; }
-.agents-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; padding: 64px 0; text-align: center; }
+.agents-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 24px; padding: 64px 0; text-align: left; }
+.agents-empty-text { display: flex; flex-direction: column; gap: 12px; }
 .agents-empty h2 { font: 700 20px/30px var(--font-body); color: var(--primary); }
 .agents-empty p { font: 400 16px/24px var(--font-body); color: var(--text); }
 .agents-empty p a { text-decoration: underline; text-underline-offset: 3px; }
@@ -2170,7 +2173,6 @@ html[data-audience-current="international"] .course-card-finder .course-card-fac
   .agent-card { padding: 20px; }
   .agents-more { margin-top: 16px; }
   .agents-more .btn { width: 100%; }
-  .agents-empty { padding: 48px 0; }
 
 }
 
