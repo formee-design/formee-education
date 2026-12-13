@@ -9995,3 +9995,10 @@ body[data-tool="picker"] .zones__zone--1 .zones__steps li { background: var(--co
 .signoff__who--sig small { display: block; font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); color: var(--color-neutral-500); }
 .signoff__who--sig b { display: block; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); }
 .signoff__who--sig em { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-1); padding: var(--spacing-1) var(--spacing-xs); border-radius: var(--radius-full); background: var(--color-badge-green-bg); color: var(--color-badge-green-text); font-style: normal; font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); font-weight: var(--font-weight-semibold); }
+
+/* PostHub clip photos (12/13): stills from a creator's video, cropped per frame */
+.phb-fr--photo { background: var(--color-neutral-200); }
+.phb-fr--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
+/* Face positions: the man is near the middle, the woman right of centre, so tall crops keep each face */
+.phb-fr--a img { object-position: 48% 30%; }
+.phb-fr--b img { object-position: 66% 30%; }

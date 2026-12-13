@@ -1118,7 +1118,7 @@
         <label class="ind-select"><span class="sr-only">Industry</span><select id="edInd"><option value="">All industries</option>${[...new Set(CRM_EDITIONS.map(e => e.ind))].sort((x, y) => x.localeCompare(y)).map(ind => `<option>${ind}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></div>
         <ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
           <li data-ed-ind="${e.ind}"><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
-            <span class="crm-ed__top"><span class="app-icon app-icon--sm" style="${vars(lookOf(e.slug))}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
+            <span class="crm-ed__top"><span class="app-icon app-icon--sm" data-ind="${lookOf(e.slug).id}" style="${vars(lookOf(e.slug))}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
             <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>
             <span class="crm-ed__go">${e.page ? 'View edition' : 'Request a demo'} ${ARROW}</span>
           </a></li>`).join('')}

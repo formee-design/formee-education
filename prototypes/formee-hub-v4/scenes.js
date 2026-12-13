@@ -6829,9 +6829,12 @@ window.FS = (() => {
       </div></div>`;
     },
     /* ---------- PostHub (v4, 12/10): standalone desktop posting app, phb- prefix (ph- is taken by .ph-visual). One picture per feature,
-       few words, drawn large. Video frames are simple drawn shapes, not photos. No platform names: versions are aspect-ratio frames. ---------- */
-    // A drawn video frame: sky, sun, ground and one adult silhouette. r = CSS aspect ratio, e.g. '9 / 16'
-    phbFrame: (r, cls = '') => `<span class="phb-fr ${cls}" style="aspect-ratio:${r}"><i class="phb-fr__sun"></i><i class="phb-fr__ground"></i><i class="phb-fr__who"></i></span>`,
+       few words, drawn large. Video frames use one photo still (12/13; drawn shapes before). No platform names: versions are aspect-ratio frames. ---------- */
+    // The clip (12/13): a still from a creator's video, cropped to each frame. r = CSS aspect ratio, e.g. '9 / 16'.
+    // who: 'a' = coffee roaster (A version for every frame), 'b' = ceramics studio owner (Subtitles, Approve, industry card; matches the open day lines)
+    phbFrame: (r, cls = '', who = 'b') => `<span class="phb-fr phb-fr--photo phb-fr--${who} ${cls}" style="aspect-ratio:${r}"><img src="assets/tools/posthub-clip-${who}.jpg" alt="" decoding="async"></span>`,
+    // Before 12/13: a drawn video frame (sky, sun, ground and one adult silhouette), kept to switch back
+    phbFrameDrawn: (r, cls = '') => `<span class="phb-fr ${cls}" style="aspect-ratio:${r}"><i class="phb-fr__sun"></i><i class="phb-fr__ground"></i><i class="phb-fr__who"></i></span>`,
     // The reel, cut for you: a 0:58 waveform with two silences and an "um" cut out, then the tighter 0:41 reel (48 bars x 1.21 s, 14 cut = 34 kept)
     phbCut: () => {
       const I = window.FI.icon;
@@ -6859,10 +6862,10 @@ window.FS = (() => {
       const v = [['9 / 16', '9:16'], ['4 / 5', '4:5'], ['1 / 1', '1:1'], ['16 / 9', '16:9']];
       return `
       <div class="lx phb phb-fan">
-        <div class="phb-fan__src">${F('16 / 9', 'is-src')}<span class="phb-tag">${I('film', 12)}Your clip</span></div>
+        <div class="phb-fan__src">${F('16 / 9', 'is-src', 'a')}<span class="phb-tag">${I('film', 12)}Your clip</span></div>
         <span class="phb-down">${I('arrow-down', 20)}</span>
         <div class="phb-fan__row">${v.map(([r, t]) => `
-          <span class="phb-fan__v">${F(r)}<b>${t}</b><span class="phb-cap"><i></i><i></i></span></span>`).join('')}
+          <span class="phb-fan__v">${F(r, '', 'a')}<b>${t}</b><span class="phb-cap"><i></i><i></i></span></span>`).join('')}
         </div>
       </div>`;
     },
