@@ -1577,18 +1577,18 @@ window.FS = (() => {
     // Capture: one opportunity with the win likelihood explained and the bid decision prepared for the capture manager
     dnCapture: () => {
       const I = window.FI.icon;
-      const why = [['up', 'You hold the spares contract on this fleet'], ['up', 'Local partner named in the plan'], ['down', 'Delivery date is 4 months tighter than usual']];
+      const why = [['up', 'You hold the spares contract on this fleet'], ['down', 'Delivery 4 months tighter than usual']];
       const parties = [['Meridian Office', 'Buyer'], ['Halden Composites', 'Partner'], ['Tarn Electronics', 'Supplier']];
       return `
       <div class="lx dn dn-f">
         <div class="ed-card dn-opp">
-          <div class="ed-h">${I('target', 16)}<span><b>Simulator support</b><small>Programme Larkspur · Meridian Procurement Office</small></span><span class="ui-chip ui-chip--blue">Qualify</span></div>
-          <div class="dn-win"><span class="dn-win__n"><b>64%</b><small>Win likelihood</small></span><span class="dn-win__bar"><span class="ui-bar"><i style="--w:64%"></i></span><small>From your history with this buyer</small></span></div>
+          <div class="ed-h">${I('target', 16)}<span><b>Simulator support</b><small>Programme Larkspur</small></span><span class="ui-chip ui-chip--blue">Qualify</span></div>
+          <div class="dn-win"><span class="dn-win__n"><b>64%</b><small>Win likelihood</small></span><span class="dn-win__bar"><span class="ui-bar"><i style="--w:64%"></i></span></span></div>
           ${why.map(([d, t]) => `<div class="dn-why is-${d}"><i>${I(d === 'up' ? 'trending-up' : 'triangle-alert', 12)}</i><span>${t}</span></div>`).join('')}
-          <div class="dn-dec"><span class="ui-avatar ui-avatar--blue">AR</span><span class="dn-t"><b>Bid decision prepared</b><small>For Aisha R., capture manager</small></span><span class="rc-btn rc-btn--dark">Bid</span><span class="rc-btn">No bid</span></div>
+          <div class="dn-dec"><span class="ui-avatar ui-avatar--blue">AR</span><span class="dn-t"><b>Bid decision prepared</b></span><span class="rc-btn rc-btn--dark">Bid</span><span class="rc-btn">No bid</span></div>
         </div>
         <div class="ed-card dn-pty">
-          <div class="ed-h">${I('shield-check', 16)}<span><b>Parties</b><small>Screened when saved</small></span></div>
+          <div class="ed-h">${I('shield-check', 16)}<span><b>Parties</b></span></div>
           ${parties.map(([t, r]) => `<div class="dn-row"><span class="dn-t"><b>${t}</b><small>${r}</small></span><span class="dn-ok">${I('circle-check', 12)}Clear</span></div>`).join('')}
         </div>
       </div>`;
@@ -1596,41 +1596,39 @@ window.FS = (() => {
     // Tender: the solicitation's requirements read into a draft matrix, each line numbered back to its section, with owners and one gap
     dnTender: () => {
       const I = window.FI.icon;
-      const lines = [['1', 'L.2', 'shall provide a spares support plan for 10 years'], ['2', 'L.4', 'shall name a local industry partner'], ['3', 'M.1', 'shall hold prices firm for 180 days'], ['4', 'C.3', 'shall describe how controlled data is protected']];
-      const rows = [['1', 'Spares support plan', 'LW', 'mint', 'Lim W.'], ['2', 'Local industry partner', 'AR', 'blue', 'Aisha R.'], ['3', 'Prices firm 180 days', 'DT', 'amber', 'Daniel T.'], ['4', 'Controlled data plan', '', '', '']];
+      const lines = [['1', 'L.2', 'shall provide a 10-year spares plan'], ['2', 'L.4', 'shall name a local partner'], ['3', 'C.3', 'shall protect controlled data']];
+      const rows = [['1', 'Spares support plan', 'LW', 'mint', 'Lim W.'], ['2', 'Local industry partner', 'AR', 'blue', 'Aisha R.'], ['3', 'Controlled data plan', '', '', '']];
       return `
       <div class="lx dn dn-f">
         <div class="dn-paper">
-          <div class="dn-paper__h"><b>Solicitation</b><small>Programme Larkspur · 46 pages</small></div>
+          <div class="dn-paper__h"><b>Solicitation</b><small>46 pages</small></div>
           ${lines.map(([n, s, t]) => `<div class="dn-paper__l"><span class="dn-pin">${n}</span><span><small>Section ${s}</small>The contractor ${t}.</span></div>`).join('')}
           <span class="dn-paper__rule"></span><span class="dn-paper__rule dn-paper__rule--s"></span>
         </div>
         <span class="dn-arrow">${I('sparkles', 14)}</span>
         <div class="ed-card dn-mx">
-          <div class="ed-h">${I('list-checks', 16)}<span><b>Requirements matrix</b><small>Draft · the bid manager checks before it is saved</small></span></div>
+          <div class="ed-h">${I('list-checks', 16)}<span><b>Requirements matrix</b><small>Draft for the bid manager</small></span></div>
           ${rows.map(([n, t, ini, av, who]) => `<div class="dn-mx__r${ini ? '' : ' is-gap'}"><span class="dn-pin">${n}</span><span class="dn-t"><b>${t}</b></span>${ini ? `<span class="dn-who"><span class="ui-avatar ui-avatar--${av}">${ini}</span><small>${who}</small></span>` : `<span class="ui-chip ui-chip--orange">Needs an owner</span>`}</div>`).join('')}
-          <div class="dn-foot">${I('circle-check', 12)}4 of 4 requirements mapped · 3 owners</div>
+          <div class="dn-foot">${I('circle-check', 12)}3 of 3 mapped · 2 owners</div>
         </div>
       </div>`;
     },
     // Contracts: clauses extracted with risk flags and due dates, terms kept encrypted, and an offset obligation that adds up
     dnContract: () => {
       const I = window.FI.icon;
-      const cl = [['8.1', 'Payment within 30 days of invoice', 'Standard', 'green', ''], ['12.3', 'Liquidated damages with no cap', 'Risk', 'red', 'For the contracts officer'], ['14.2', 'Quarterly progress report', 'Due 31 Jan', 'blue', 'Reminder 14 days before'], ['15.1', 'Offset obligation of US$3.0M', 'Obligation', 'orange', 'Tracked below']];
-      const off = [['Local supplier orders', '1.2'], ['Technician training', '0.6']];
-      return `
+      const cl = [['8.1', 'Payment within 30 days', 'Standard', 'green', ''], ['12.3', 'Liquidated damages, no cap', 'Risk', 'red', ''], ['14.2', 'Quarterly progress report', 'Due 31 Jan', 'blue', ''], ['15.1', 'Offset of US$3.0M', 'Obligation', 'orange', '']];
+            return `
       <div class="lx dn dn-f">
         <div class="ed-card dn-con">
-          <div class="ed-h">${I('scroll-text', 16)}<span><b>Contract C-4471</b><small>Spares framework · read from the signed copy</small></span><span class="ui-chip">${I('file-lock', 11)}Terms encrypted</span></div>
+          <div class="ed-h">${I('scroll-text', 16)}<span><b>Contract C-4471</b><small>Spares framework</small></span><span class="ui-chip">${I('file-lock', 11)}Terms encrypted</span></div>
           ${cl.map(([n, t, s, k, d]) => `<div class="dn-cl"><span class="dn-ref">${n}</span><span class="dn-t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span><span class="ui-chip ui-chip--${k}">${s}</span></div>`).join('')}
         </div>
         <div class="ed-card dn-off">
-          <div class="ed-h">${I('handshake', 16)}<span><b>Offset obligation</b><small>Clause 15.1 · US$ millions</small></span></div>
-          ${off.map(([t, v]) => `<div class="dn-off__r"><span>${t}</span><b>${v}</b></div>`).join('')}
+          <div class="ed-h">${I('handshake', 16)}<span><b>Offset obligation</b><small>US$ millions</small></span></div>
           <div class="dn-off__r is-sum"><span>Credited so far</span><b>1.8</b></div>
           <div class="dn-off__r is-left"><span>Still to deliver</span><b>1.2</b></div>
           <span class="ui-bar"><i style="--w:60%"></i></span>
-          <small class="dn-off__n">1.8 of 3.0 credited · due 30 Jun</small>
+          <small class="dn-off__n">Due 30 Jun</small>
         </div>
       </div>`;
     },
@@ -1823,17 +1821,17 @@ window.FS = (() => {
     // Tours and rentals: a guided tour with its guide's qualification and a school group, and the rental fleet at the jetty
     krTours: () => {
       const I = window.FI.icon;
-      const fleet = [['Single kayaks', 9, 12], ['Double kayaks', 4, 6], ['Paddleboards', 6, 10], ['Bikes', 11, 14]];
+      const fleet = [['Single kayaks', 9, 12], ['Double kayaks', 4, 6], ['Paddleboards', 6, 10]];
       return `
       <div class="lx kr kr-f">
         <div class="ed-card kr-tour">
-          <div class="ed-h">${I('waves', 16)}<span><b>Sunset kayak tour</b><small>Saturday 5:30 pm · 2 hours</small></span><span class="ui-chip ui-chip--blue">8 of 10 places</span></div>
+          <div class="ed-h">${I('waves', 16)}<span><b>Sunset kayak tour</b><small>Saturday 5:30 pm</small></span><span class="ui-chip ui-chip--blue">8 of 10 places</span></div>
           <div class="kr-places">${Array.from({ length: 10 }, (_, i) => `<i class="${i < 8 ? 'is-on' : ''}"></i>`).join('')}</div>
-          <div class="kr-row"><span class="ui-avatar ui-avatar--mint">NK</span><span class="kr-t"><b>Nora K. · guide</b><small>Paddle guide qualification valid to March</small></span><span class="kr-ok">${I('badge-check', 12)}Valid</span></div>
-          <div class="kr-row"><span class="kr-ico">${I('school', 14)}</span><span class="kr-t"><b>Year 6 group · Thursday</b><small>24 students · 18 of 24 waivers signed</small></span><span class="ui-chip ui-chip--orange">6 to go</span></div>
+          <div class="kr-row"><span class="ui-avatar ui-avatar--mint">NK</span><span class="kr-t"><b>Nora K. · guide</b></span><span class="kr-ok">${I('badge-check', 12)}Valid</span></div>
+          <div class="kr-row"><span class="kr-ico">${I('school', 14)}</span><span class="kr-t"><b>Year 6 group</b><small>18 of 24 waivers signed</small></span><span class="ui-chip ui-chip--orange">6 to go</span></div>
         </div>
         <div class="ed-card kr-fleet">
-          <div class="ed-h">${I('bike', 16)}<span><b>Rentals out</b><small>Bay jetty · now</small></span></div>
+          <div class="ed-h">${I('bike', 16)}<span><b>Rentals out</b></span></div>
           ${fleet.map(([t, n, all]) => `<div class="kr-fl"><span class="kr-fl__t"><b>${t}</b><small>${n} of ${all} out</small></span><span class="kr-fl__d">${Array.from({ length: all }, (_, i) => `<i class="${i < n ? 'is-on' : ''}"></i>`).join('')}</span></div>`).join('')}
         </div>
       </div>`;
@@ -1866,26 +1864,23 @@ window.FS = (() => {
       <div class="lx kr kr-f">
         <div class="kr-ph">
           <small class="kr-ph__s">1 · Pick a time</small>
-          <b>Padel court · 60 min</b><small>Riverside Park · Sunday</small>
+          <b>Padel court · 60 min</b><small>Sunday</small>
           <div class="kr-times">${times.map(([t, k]) => `<span class="${k ? 'is-' + k : ''}">${t} pm</span>`).join('')}</div>
-          <span class="kr-pass">${I('ticket', 12)}<span class="kr-t"><b>Or use a court pass</b><small>4 of 10 credits left</small></span></span>
+          <span class="kr-pass">${I('ticket', 12)}<span class="kr-t"><b>Use a court pass</b></span></span>
           <span class="kr-ph__btn">Continue</span>
         </div>
         <div class="kr-ph">
           <small class="kr-ph__s">2 · Check out</small>
           <b>Padel 3 · Sunday 6:00 pm</b>
-          <span class="kr-ln"><span>Court hire, 60 min</span><b>$48.00</b></span>
-          <span class="kr-ln"><span>Member rate</span><b>- $12.00</b></span>
-          <span class="kr-ln is-sum"><span>Total</span><b>$36.00</b></span>
+          <span class="kr-ln is-sum"><span>Member price</span><b>$36.00</b></span>
           <span class="kr-ln"><span>Split 4 ways</span><b>$9.00 each</b></span>
           <span class="kr-ln"><span>Your waiver</span><b class="kr-ok">${I('check', 11)}Signed</b></span>
           <span class="kr-ph__btn">Pay $9.00</span>
         </div>
         <div class="kr-ph kr-ph--chat">
           <small class="kr-ph__s">3 · Or by message</small>
-          <span class="kr-msg is-in">Can I move Sunday's padel to 7 pm? Same four of us.</span>
-          <span class="kr-msg is-out">Done: Padel 1 at 7:00 pm, same price. Your guest still needs to sign the waiver, link sent.</span>
-          <span class="kr-msg is-in">Thanks!</span>
+          <span class="kr-msg is-in">Can we move Sunday's padel to 7 pm?</span>
+          <span class="kr-msg is-out">Done: Padel 1 at 7:00 pm, same price. Waiver link sent to your guest.</span>
           <small class="kr-ph__tag">${I('sparkles', 11)}Booking agent</small>
         </div>
       </div>`;
@@ -1983,19 +1978,18 @@ window.FS = (() => {
     // Members at risk: the nightly risk list with its reasons, and one check-in draft a person can edit, approve or dismiss
     gyRisk: () => {
       const I = window.FI.icon;
-      const ms = [['LW', 'mint', 'Lena W.', 'No visit in 19 days, usually every 4', 'High', 'orange'], ['BO', 'blue', 'Ben O.', 'No visit in 16 days, usually every 5', 'High', 'orange'], ['AP', 'amber', 'Ana P.', 'Visits down from 3 to 1 a week', 'Medium', '']];
+      const ms = [['LW', 'mint', 'Lena W.', 'No visit in 19 days', 'High', 'orange'], ['BO', 'blue', 'Ben O.', 'No visit in 16 days', 'High', 'orange'], ['AP', 'amber', 'Ana P.', 'Down to 1 visit a week', 'Medium', '']];
       return `
       <div class="lx gy gy-f">
         <div class="ed-card gy-list">
-          <div class="ed-h">${I('trending-down', 16)}<span><b>Members to check in with</b><small>Updated overnight</small></span></div>
+          <div class="ed-h">${I('trending-down', 16)}<span><b>Members to check in with</b></span></div>
           ${ms.map(([ini, av, n, d, r, k]) => `<div class="gy-row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="gy-t"><b>${n}</b><small>${d}</small></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${r}</span></div>`).join('')}
         </div>
         <div class="ed-card gy-appr">
-          <div class="ed-h">${I('sparkles', 16)}<span><b>Check-in for Lena W.</b><small>Member retention agent · draft</small></span></div>
+          <div class="ed-h">${I('sparkles', 16)}<span><b>Check-in for Lena W.</b><small>Draft</small></span></div>
           <p class="gy-draft">Hi Lena, we have missed you at Tuesday Spin. There is a spot this Thursday at 6:00 pm. Want us to save it for you?</p>
-          <div class="gy-meta"><span>${I('mail', 12)}By email, as she chose</span><span>${I('shield-check', 12)}1 of 2 contacts this week</span></div>
-          <div class="gy-acts"><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Edit</span><span class="rc-btn">Dismiss</span></div>
-          <small class="gy-foot">${I('refresh-cw', 12)}Your edit is checked again before it goes</small>
+          <div class="gy-meta"><span>${I('mail', 12)}By email, as she chose</span></div>
+          <div class="gy-acts"><span class="rc-btn rc-btn--dark">Approve</span><span class="rc-btn">Edit</span></div>
         </div>
       </div>`;
     },
@@ -2083,43 +2077,42 @@ window.FS = (() => {
     // Health notes: intake answers with health details kept apart, who can see them, and a reply that reads as medical advice held for a coach
     gyHealth: () => {
       const I = window.FI.icon;
-      const who = [['Coaches with permission', 'Full note', 'green'], ['Front desk', 'Hidden', ''], ['AI agents', 'A flag only', 'blue']];
+      const who = [['Coaches', 'Full note', 'green'], ['Front desk', 'Hidden', ''], ['AI agents', 'A flag only', 'blue']];
       return `
       <div class="lx gy gy-f">
         <div class="ed-card gy-intake">
-          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Intake · Priya D.</b><small>Answered before her trial</small></span></div>
-          <div class="gy-qa"><small>Goal</small><b>Get stronger, two classes a week</b></div>
+          <div class="ed-h">${I('clipboard-list', 16)}<span><b>Intake · Priya D.</b></span></div>
+          <div class="gy-qa"><small>Goal</small><b>Two classes a week</b></div>
           <div class="gy-qa"><small>Health details</small><b class="gy-lock">${I('lock', 12)}Kept apart from the record</b></div>
           ${who.map(([t, v, k]) => `<div class="gy-row"><span class="gy-t"><b>${t}</b></span><span class="ui-chip${k ? ' ui-chip--' + k : ''}">${v}</span></div>`).join('')}
         </div>
         <div class="ed-card gy-held">
           <div class="ed-h">${I('message-circle', 16)}<span><b>Member message</b><small>Ben O. · 7:40 pm</small></span></div>
-          <p class="gy-msg">My knee hurts after running. Should I still come to Thursday HIIT?</p>
+          <p class="gy-msg">My knee hurts. Should I still come to HIIT?</p>
           <div class="gy-hold">${I('shield-alert', 14)}<span class="gy-t"><b>Draft reply held</b><small>Reads as medical advice</small></span></div>
-          <div class="gy-row"><span class="ui-avatar ui-avatar--blue">TR</span><span class="gy-t"><b>Sent to Coach Tom R.</b><small>A person replies</small></span><span class="rc-btn">Open</span></div>
+          <div class="gy-row"><span class="ui-avatar ui-avatar--blue">TR</span><span class="gy-t"><b>Sent to Coach Tom R.</b></span><span class="rc-btn">Open</span></div>
         </div>
       </div>`;
     },
     // Agents and switches: each agent on or off for one location with how far it may go, and the limits every agent shares
     gyAgents: () => {
       const I = window.FI.icon;
-      const ag = [['Lead generation', 2, 1], ['Email', 1, 1], ['Churn prediction', 0, 1], ['Member retention', 1, 1], ['Class recommendation', 2, 1], ['Voice', -1, 0]];
+      const ag = [['Lead generation', 2, 1], ['Churn prediction', 0, 1], ['Member retention', 1, 1], ['Class recommendation', 2, 1], ['Voice', -1, 0]];
       const lv = ['Insight', 'Draft', 'Act'];
       return `
       <div class="lx gy gy-f">
         <div class="ed-card gy-ag">
-          <div class="ed-h">${I('bot', 16)}<span><b>AI agents</b><small>Cobalt Reed · Docklands</small></span></div>
+          <div class="ed-h">${I('bot', 16)}<span><b>AI agents</b><small>Docklands</small></span></div>
           ${ag.map(([n, l, on]) => `<div class="gy-row"><span class="gy-t"><b>${n}</b></span><span class="gy-seg${on ? '' : ' is-off'}">${lv.map((x, i) => `<i class="${i === l ? 'is-on' : ''}">${x}</i>`).join('')}</span><span class="gy-tog${on ? ' is-on' : ''}"><i></i></span></div>`).join('')}
         </div>
         <div class="gy-side">
           <div class="ed-card gy-lim">
-            <div class="ed-h">${I('shield-check', 16)}<span><b>Every agent, one set of limits</b></span></div>
-            <div class="gy-lim__g">${[['moon', 'Quiet hours', '8 pm to 7 am'], ['users', 'Contact limit', '2 a week a member'], ['mail', 'Channels', 'As each member chose']].map(([ic, l, v]) => `<span>${I(ic, 12)}<small>${l}</small><b>${v}</b></span>`).join('')}</div>
+            <div class="ed-h">${I('shield-check', 16)}<span><b>Shared limits</b></span></div>
+            <div class="gy-lim__g">${[['moon', 'Quiet hours', '8 pm to 7 am'], ['users', 'Contacts', '2 a week']].map(([ic, l, v]) => `<span>${I(ic, 12)}<small>${l}</small><b>${v}</b></span>`).join('')}</div>
           </div>
           <div class="ed-card gy-bud">
             <div class="ed-h">${I('gauge', 16)}<span><b>AI budget this month</b><small>$118 of $150</small></span></div>
             <span class="ui-bar"><i style="--w:79%"></i></span>
-            <small class="gy-foot">${I('toggle-right', 12)}Rules take over when it runs out</small>
           </div>
         </div>
       </div>`;
@@ -5773,6 +5766,105 @@ window.FS = (() => {
         </div>
         <span class="acx-tr__arrow">${I('arrow-down', 16)}</span>
         <span class="acx-tag acx-tag--dark">${I('receipt', 12)}Invoice drafted · A$28,019.20 · Approve</span>
+      </div>`;
+    },
+    /* AgriCore v3 (12/12, user: graphics too small and sparse). Same four ideas as acx, each drawn bigger with its own context:
+       a paddock map behind the phone, a dated hold card, a clipboard checklist, tickets into a contract and an invoice. acy- prefix.
+       Farms, mobs, buyers and amounts are invented examples. */
+    acyField: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx acy acy-field">
+        <div class="acy-map">
+          <svg viewBox="0 0 320 260" aria-hidden="true">
+            <rect class="acy-map__bg" x="0" y="0" width="320" height="260" rx="20"/>
+            <path class="acy-map__track" d="M0 196 C70 186 120 210 180 198 S290 168 320 176"/>
+            <ellipse class="acy-map__dam" cx="262" cy="214" rx="34" ry="18"/>
+            <path class="acy-map__blk" d="M18 18 H140 V104 H18 Z"/>
+            <path class="acy-map__blk is-b" d="M150 18 H300 V92 H150 Z"/>
+            <path class="acy-map__blk is-b" d="M18 114 H96 V176 H18 Z"/>
+            <path class="acy-map__blk is-on" d="M106 114 H236 V178 H106 Z"/>
+            <g class="acy-map__rows">${[124, 134, 144, 154, 164].map(y => `<line x1="114" y1="${y}" x2="228" y2="${y}"/>`).join('')}</g>
+            <circle class="acy-map__ring" cx="171" cy="146" r="16"/>
+            <circle class="acy-map__dot" cx="171" cy="146" r="6"/>
+          </svg>
+          <span class="acy-map__lbl" style="left:6%;top:9%">Block 5</span>
+          <span class="acy-map__lbl" style="left:49%;top:9%">Block 6</span>
+          <span class="acy-map__lbl is-on" style="left:35%;top:72%">${I('wheat', 12)}Block 7 · Wheat · 24 ha</span>
+        </div>
+        <div class="acy-ph">
+          <span class="acy-ph__bar">${I('wifi-off', 12)}No signal</span>
+          <span class="acy-ph__say">${I('mic', 14)}"Sprayed Block 7, 1.5 litres a hectare."</span>
+          <span class="acy-ph__draft"><small>${I('sparkles', 12)}Draft record</small><b>Block 7 · Glyphosate</b><b>1.5 L/ha · 24 ha</b></span>
+          <span class="acy-ph__save">Save</span>
+          <span class="acy-ph__q">${I('refresh-cw', 12)}2 records wait to sync</span>
+        </div>
+      </div>`;
+    },
+    acyWithhold: () => {
+      const I = window.FI.icon;
+      const days = ['2 Dec', '9', '16', '23', '30', '6 Jan', '13'];
+      return `
+      <div class="lx acy acy-c">
+        <div class="acy-wh">
+          <div class="acy-wh__h">
+            <span class="acy-ico">${I('beef', 16)}</span>
+            <span class="acy-t"><b>Mob 4 · 86 steers</b><small>Drenched 2 Dec · North paddock</small></span>
+            <span class="ui-chip ui-chip--orange">Sale held</span>
+          </div>
+          <div class="acy-wh__strip">
+            <i class="acy-wh__band" style="--s:0;--e:4"><em>Withholding · 28 days</em><small>to 30 Dec</small></i>
+            <i class="acy-wh__band is-esi" style="--s:0;--e:6"><em>Export interval · 42 days</em><small>to 13 Jan</small></i>
+            <span class="acy-wh__pin" style="--at:2.6"><b>${I('truck', 12)}Sale 20 Dec</b></span>
+            <span class="acy-wh__ok" style="--at:4">${I('check', 12)}Clear</span>
+          </div>
+          <div class="acy-wh__days">${days.map(d => `<small>${d}</small>`).join('')}</div>
+          <div class="acy-wh__f">
+            <span class="acy-warn">${I('triangle-alert', 14)}Inside the withholding period</span>
+            <span class="rc-btn rc-btn--dark">Move to 30 Dec</span>
+          </div>
+        </div>
+      </div>`;
+    },
+    acyAudit: () => {
+      const I = window.FI.icon;
+      const rows = [['Spray records', 'Spray diary'], ['Chemical store list', 'Stock'], ['Staff training', 'Training log'], ['Animal treatments', 'Mob records']];
+      return `
+      <div class="lx acy acy-c">
+        <div class="acy-clip">
+          <span class="acy-clip__clip" aria-hidden="true"></span>
+          <div class="acy-clip__paper">
+            <div class="acy-clip__h">
+              <span class="acy-t"><b>Audit checklist</b><small>Home farm · before 14 Jan</small></span>
+              <span class="acy-ring" style="--p:${11 / 12 * 100}"><b>11</b><small>of 12</small></span>
+            </div>
+            ${rows.map(([t, src]) => `<div class="acy-clip__r">${I('circle-check', 16)}<span>${t}</span><small>${src}</small></div>`).join('')}
+            <div class="acy-clip__r is-gap">${I('circle-alert', 16)}<span>Water test</span><small>No record yet</small></div>
+          </div>
+        </div>
+        <span class="acx-tag">${I('clipboard-check', 12)}Filled from the records you keep</span>
+      </div>`;
+    },
+    acyTrade: () => {
+      const I = window.FI.icon;
+      const tk = [['4418', '38.40 t', 'Mon 9:12'], ['4421', '41.20 t', 'Tue 7:48']];
+      return `
+      <div class="lx acy acy-trade">
+        <div class="acy-tk">${tk.map(([n, t, d]) => `<div class="acy-tk__i"><small>${I('scale', 12)}Weighbridge ${n}</small><b>${t}</b><small>${d}</small></div>`).join('')}</div>
+        <span class="acy-arrow">${I('arrow-right', 16)}</span>
+        <div class="acy-tr__col">
+          <div class="acy-ct">
+            <span class="acy-t"><b>Wheat contract</b><small>APW1 · 120 t</small></span>
+            <div class="acy-ct__bar"><i style="--w:32"></i><i style="--w:34.3"></i><s></s></div>
+            <span class="acy-ct__n"><b>79.60 t</b><small>delivered · 40.40 t to go</small></span>
+          </div>
+          <span class="acy-arrow acy-arrow--down">${I('arrow-down', 16)}</span>
+          <div class="acy-inv">
+            <small class="acy-inv__k">${I('sparkles', 12)}Invoice draft</small>
+            <div class="acy-inv__l"><span>79.60 t × A$352</span><b>A$28,019.20</b></div>
+            <span class="rc-btn rc-btn--dark">Approve</span>
+          </div>
+        </div>
       </div>`;
     },
     // AI minis v2: a chip or two per agent, no cards (like Watchdog)

@@ -14710,7 +14710,8 @@ window.FD = (() => {
           "clipboard-check"
         ]
       ],
-      "archived": [
+      "archived": [{"date": "2026-12-12", "reason": "Feature graphics redrawn bigger with context (user 12/12: AgriCore graphics small and sparse): paddock map behind the phone, a hold card with dates, a clipboard checklist, weighbridge tickets into the contract and an invoice draft. Scenes acy*; restore by copying back.", "from": {"page.features[].visual": ["scene:acxField", "scene:acxWithhold", "scene:acxAudit", "scene:acxTrade"]}},
+           
           {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["statement", "features", "ai", "principles", "pricing", "faq"]},{"date": "2026-12-10", "reason": "Page refined (user 12/10): top two sections not convincing, every graphic a stack of cards, AI minis too wordy. Statement is now the record-once picture, the stages journey is removed, features 7 to 4 with new pictures, AI minis simplified. Restore by copying back.", "from": {"page.order": ["statement", "journey", "features", "ai", "principles", "pricing", "faq"], "page.statement": {"title": "Built for farms and agribusiness.", "text": "Start from a preset for your kind of farm in Australia or Malaysia, in English, Malay or Chinese.", "items": [["beef", "Graziers"], ["wheat", "Broadacre farms"], ["leaf", "Malaysian estates"], ["truck", "Aggregators"], ["building-2", "Agribusiness"]]}, "page.journey": {"type": "stages", "title": "From the paddock to the invoice.", "text": "One record moves through the whole system, so nothing is typed twice.", "steps": [{"t": "Set up", "d": "Paddocks, blocks, crops and mobs, set up from a preset for your farm.", "out": "Block 7", "outSub": "Wheat, 24 ha"}, {"t": "Record", "d": "Spray, feed and treatment records, by voice or tap, in the field.", "out": "36 L", "outSub": "Glyphosate used"}, {"t": "Get audit ready", "d": "Withholding dates and checklists fill from the records you keep.", "out": "11 of 12", "outSub": "Checklist items"}, {"t": "Sell", "d": "Contracts with buyers, and weighbridge tickets against each one.", "out": "79.60 t", "outSub": "Delivered"}, {"t": "Get paid", "d": "Invoices drafted from deliveries, for your team to approve.", "out": "A$28,019", "outSub": "Invoice draft"}]}, "page.features": [{"title": "Record once, updated everywhere", "text": "A spray record is saved once. Stock, the spray diary, traceability and block costs all update from it.", "points": ["Stock taken off as you record", "The spray diary ready for audits", "Costs and traceability by block"], "visual": "scene:acRecord", "still": true}, {"title": "Works in the field, with or without signal", "text": "Record on your phone in the paddock. Say what you did and AgriCore drafts the record for you to check. It syncs when you are back in range.", "points": ["Works offline on your phone", "Voice notes become draft records", "You check the draft before it is saved"], "visual": "scene:acField", "still": true}, {"title": "Livestock and withholding periods", "text": "Treatments are recorded against each mob, with the withholding and export slaughter interval dates worked out for you. A sale booked inside them is held for you to check.", "points": ["Mobs, paddocks and treatments", "Withholding dates from each record", "Sale bookings checked against them"], "visual": "scene:acStock", "still": true}, {"title": "Checklists that fill from your records", "text": "Switch on the certification checklists you use, such as LPA, Freshcare, GLOBALG.A.P. or MSPO. Items fill from the records you already keep, and gaps are shown before the audit.", "points": ["Checklists written as our own summaries", "Gaps shown before the audit", "Designed to support your certifier's review"], "visual": "scene:acAudit", "still": true}, {"title": "Contracts, weighbridge and invoices", "text": "Contracts with buyers sit next to the weighbridge tickets delivered against them. Invoices are drafted from the deliveries for your team to approve.", "points": ["Tonnes delivered against each contract", "Invoices drafted from deliveries", "Designed to support MyInvois in Malaysia"], "visual": "scene:acTrade", "still": true}, {"title": "Every agent is a switch", "text": "Each agent is switched on or off, with how far it may go: suggest, draft for approval, act after approval or act within limits. Try one in shadow mode first, and set a monthly cost cap for each.", "points": ["A level for each agent", "Shadow mode logs and sends nothing", "A monthly cost cap and an audit log"], "visual": "scene:acAgents", "still": true}], "page.ai": {"type": "minis", "title": "Agents that draft, while you decide.", "text": "Each agent has its own switch and level. Four of them at work:", "items": [["Crop advisory", "Turns what you saw in a block into a note for your agronomist to check.", "acMiniAdvice"], ["Market intelligence", "Sums up the week's prices for the crops you grow.", "acMiniMarket"], ["Document processing", "Reads dockets and invoices into records, matched to your orders.", "acMiniDocs"], ["Audit check", "Flags a withholding period or a missing record before it matters.", "acMiniCheck"]]}}}],
         "page": {
         "order": ["statement", "places", "features", "ai", "principles", "pricing", "faq"],
@@ -14782,7 +14783,7 @@ window.FD = (() => {
                 "Voice notes become draft records",
                 "You check the draft before it is saved"
               ],
-              "visual": "scene:acxField",
+              "visual": "scene:acyField",
               "still": true
             },
             {
@@ -14793,7 +14794,7 @@ window.FD = (() => {
                 "Sales checked against them",
                 "Livestock and crops alike"
               ],
-              "visual": "scene:acxWithhold",
+              "visual": "scene:acyWithhold",
               "still": true
             },
             {
@@ -14804,7 +14805,7 @@ window.FD = (() => {
                 "Gaps shown before the audit",
                 "Designed to support your certifier's review"
               ],
-              "visual": "scene:acxAudit",
+              "visual": "scene:acyAudit",
               "still": true
             },
             {
@@ -14815,7 +14816,7 @@ window.FD = (() => {
                 "Invoices drafted from deliveries",
                 "Designed to support MyInvois in Malaysia"
               ],
-              "visual": "scene:acxTrade",
+              "visual": "scene:acyTrade",
               "still": true
             }
           ],
