@@ -6253,19 +6253,25 @@ window.FS = (() => {
         <span class="mr-own"><span class="ui-avatar ui-avatar--amber">MK</span><b>Mia Kerr</b><small>Owner</small><span class="mr-own__spec">Beam 4.1 m · Twin diesel · 2019</span></span>
         <div class="mr-ves__boat">
           <span class="mr-dim mr-dim--loa"><i></i><b>12.4 m</b><i></i></span>
-          <div class="mr-ves__pic"><svg class="mr-side" viewBox="0 0 400 150" aria-hidden="true">
-            <path class="mr-side__sea" d="M0 96 Q25 90 50 96 T100 96 T150 96 T200 96 T250 96 T300 96 T350 96 T400 96 V150 H0 Z" />
-            <path class="mr-side__hull" d="M28 70 L388 62 Q382 92 350 120 L64 120 Q34 120 28 96 Z" stroke-width="2.5" stroke-linejoin="round" />
-            <path class="mr-side__stripe" d="M30 86 L374 80" stroke-width="5" stroke-linecap="round" />
-            <path class="mr-side__cabin" d="M118 70 L138 34 L262 34 L300 70 Z" stroke-width="2.5" stroke-linejoin="round" />
-            <path class="mr-side__glass" d="M150 44 H206 V60 H143 Z M216 44 H258 L274 60 H216 Z" />
-            <path class="mr-side__rail" d="M300 66 L376 60" stroke-width="2" stroke-linecap="round" />
-            <path class="mr-side__rail" d="M310 66 V58 M330 64 V56 M350 63 V55 M370 61 V54 M310 58 L370 54" stroke-width="1.5" stroke-linecap="round" />
-            <path class="mr-side__arch" d="M150 34 L162 14 H222 L232 34" stroke-width="2.5" stroke-linejoin="round" />
-            <path class="mr-side__arch" d="M178 14 V6 M206 14 V8" stroke-width="2" stroke-linecap="round" />
-            <circle class="mr-side__port" cx="92" cy="77" r="3.5" /><circle class="mr-side__port" cx="108" cy="76.5" r="3.5" /><circle class="mr-side__port" cx="318" cy="72" r="3.5" />
-            <text class="mr-side__name" x="70" y="108">SOUTHERLY</text>
-            <path class="mr-side__ripple" d="M60 132 H110 M150 138 H230 M270 130 H340 M30 144 H70 M300 144 H360" stroke-width="2" stroke-linecap="round" />
+          <div class="mr-ves__pic"><svg class="mr-side mr-yacht" viewBox="0 0 400 150" aria-hidden="true">
+            <path class="mr-yacht__hull" d="M30 70 Q210 67 392 55 Q388 88 360 110 Q352 114 340 114 L66 114 Q42 114 34 106 Z" stroke-width="2" stroke-linejoin="round" />
+            <path class="mr-yacht__af" d="M33 99 L372 98 Q367 106 360 110 Q352 114 340 114 L66 114 Q42 114 34 106 Z" />
+            <path class="mr-yacht__boot" d="M33 95.5 L375 94.5" stroke-width="2.5" stroke-linecap="round" />
+            <path class="mr-yacht__sweep" d="M31 84 Q190 81 342 69 Q332 77 318 79.5 Q180 88 32 91 Z" />
+            <path class="mr-yacht__plat" d="M16 103 H35 V107 H16 Z" />
+            <path class="mr-yacht__line" d="M60 43.5 H92 M64 45 V68" stroke-width="2" stroke-linecap="round" />
+            <path class="mr-yacht__super" d="M88 69 L92 44 Q93 40 98 40 L250 40 Q257 40 262 44 L310 64 Z" stroke-width="2" stroke-linejoin="round" />
+            <path class="mr-yacht__glass" d="M104 48 L246 48 Q252 48 256 51 L288 62 L102 62 Z" />
+            <path class="mr-yacht__mull" d="M150 48 V62 M196 48 V62 M240 48 L244 62" stroke-width="2.5" />
+            <path class="mr-yacht__fly" d="M118 40 L124 30 L234 30 L252 40 Z" stroke-width="2" stroke-linejoin="round" />
+            <path class="mr-yacht__line" d="M146 20 L142 30 M228 19 L232 30 M234 30 L240 23" stroke-width="2" stroke-linecap="round" />
+            <path class="mr-yacht__top" d="M134 16 L238 13.5 Q244 13.5 243 17.5 L138 20.5 Q133 20.5 134 16 Z" stroke-width="1.5" stroke-linejoin="round" />
+            <ellipse class="mr-yacht__top" cx="188" cy="11" rx="10" ry="3.5" stroke-width="1.5" />
+            <path class="mr-yacht__line" d="M212 14 L206 2 M220 13.5 L215 4" stroke-width="1.5" stroke-linecap="round" />
+            <path class="mr-yacht__rail" d="M298 58 L380 51.5 M312 57 V62 M330 55.5 V60.5 M348 54 V59 M366 52.5 V57" stroke-width="1.5" stroke-linecap="round" />
+            <text class="mr-side__name" x="44" y="80">SOUTHERLY</text>
+            <path class="mr-yacht__sea" d="M0 99 Q25 95 50 99 T100 99 T150 99 T200 99 T250 99 T300 99 T350 99 T400 99 V150 H0 Z" />
+            <path class="mr-side__ripple" d="M4 106 Q14 102 26 106 M372 100 Q384 105 398 101 M80 130 H130 M170 136 H250 M290 128 H350 M40 142 H80 M310 142 H370" stroke-width="2" stroke-linecap="round" />
           </svg>
           <span class="mr-dim mr-dim--draft"><i></i><b>1.6 m</b></span></div>
         </div>
@@ -6303,11 +6309,23 @@ window.FS = (() => {
           <path class="mr-lift__truss" d="M22 70 L46 44 M238 70 L214 44" stroke-width="3" stroke-linecap="round" />
           <rect class="mr-lift__block" x="70" y="46" width="16" height="12" rx="3" /><rect class="mr-lift__block" x="174" y="46" width="16" height="12" rx="3" />
           <path class="mr-lift__sling" d="M78 58 V134 M182 58 V134" stroke-width="3" stroke-linecap="round" />
-          <path class="mr-side__hull" d="M40 96 L236 90 Q232 112 214 130 L62 130 Q44 130 40 114 Z" stroke-width="2.5" stroke-linejoin="round" />
-          <path class="mr-lift__af" d="M46 121 L227 117 Q222 124 214 129 L63 129 Q50 129 46 121 Z" />
-          <path class="mr-side__stripe" d="M42 106 L226 101" stroke-width="4" stroke-linecap="round" />
-          <path class="mr-side__cabin" d="M92 96 L104 72 L170 72 L190 96 Z" stroke-width="2.5" stroke-linejoin="round" />
-          <path class="mr-side__glass" d="M110 78 H134 V90 H106 Z M142 78 H166 L174 90 H142 Z" />
+          <g transform="translate(31 73) scale(.5)">
+            <path class="mr-yacht__hull" d="M30 70 Q210 67 392 55 Q388 88 360 110 Q352 114 340 114 L66 114 Q42 114 34 106 Z" stroke-width="4.5" stroke-linejoin="round" />
+            <path class="mr-lift__af" d="M33 99 L372 98 Q367 106 360 110 Q352 114 340 114 L66 114 Q42 114 34 106 Z" />
+            <path class="mr-yacht__boot" d="M33 95.5 L375 94.5" stroke-width="4" stroke-linecap="round" />
+            <path class="mr-yacht__sweep" d="M31 84 Q190 81 342 69 Q332 77 318 79.5 Q180 88 32 91 Z" />
+            <path class="mr-yacht__plat" d="M16 103 H35 V107 H16 Z" />
+            <path class="mr-yacht__line" d="M60 43.5 H92 M64 45 V68" stroke-width="3.5" stroke-linecap="round" />
+            <path class="mr-yacht__super" d="M88 69 L92 44 Q93 40 98 40 L250 40 Q257 40 262 44 L310 64 Z" stroke-width="4.5" stroke-linejoin="round" />
+            <path class="mr-yacht__glass" d="M104 48 L246 48 Q252 48 256 51 L288 62 L102 62 Z" />
+            <path class="mr-yacht__mull" d="M150 48 V62 M196 48 V62 M240 48 L244 62" stroke-width="3.5" />
+            <path class="mr-yacht__fly" d="M118 40 L124 30 L234 30 L252 40 Z" stroke-width="4.5" stroke-linejoin="round" />
+            <path class="mr-yacht__line" d="M146 20 L142 30 M228 19 L232 30 M234 30 L240 23" stroke-width="3.5" stroke-linecap="round" />
+            <path class="mr-yacht__top" d="M134 16 L238 13.5 Q244 13.5 243 17.5 L138 20.5 Q133 20.5 134 16 Z" stroke-width="3" stroke-linejoin="round" />
+            <ellipse class="mr-yacht__top" cx="188" cy="11" rx="10" ry="3.5" stroke-width="3" />
+            <path class="mr-yacht__line" d="M212 14 L206 2 M220 13.5 L215 4" stroke-width="3" stroke-linecap="round" />
+            <path class="mr-yacht__rail" d="M298 58 L380 51.5 M312 57 V62 M330 55.5 V60.5 M348 54 V59 M366 52.5 V57" stroke-width="3" stroke-linecap="round" />
+          </g>
           <path class="mr-lift__sling" d="M66 132 Q78 142 90 132 M170 132 Q182 142 194 132" stroke-width="3" stroke-linecap="round" />
           <path class="mr-lift__stand" d="M96 214 L106 131 L116 214 M150 214 L160 130 L170 214" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
           <circle class="mr-lift__wheel" cx="22" cy="206" r="8" stroke-width="3" />

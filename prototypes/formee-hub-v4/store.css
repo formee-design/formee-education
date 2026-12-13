@@ -9729,3 +9729,16 @@ body[data-tool] .ssn__card p { font-size: var(--font-size-text-17); line-height:
 .acy-inv__l span { color: var(--color-neutral-600); }
 .acy-inv__l b { font-size: var(--font-size-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
 .acy-inv .rc-btn { align-self: flex-start; }
+
+/* Marine vessel still v2 (12/13): motor yacht side view, mr-yacht prefix. Hull and cabin white on dark lines, c2 sweep, submerged part seen through the sea. */
+.mr-yacht__hull, .mr-yacht__super, .mr-yacht__fly, .mr-yacht__top { fill: var(--color-neutral-0); stroke: var(--color-neutral-800); }
+.mr-yacht__fly { fill: var(--color-neutral-50); }
+.mr-yacht__af { fill: color-mix(in srgb, var(--c2) 45%, var(--color-neutral-900)); }
+.mr-yacht__boot { fill: none; stroke: var(--c2); }
+.mr-yacht__sweep { fill: var(--c2); }
+.mr-yacht__plat { fill: var(--color-neutral-700); }
+.mr-yacht__line { fill: none; stroke: var(--color-neutral-700); }
+.mr-yacht__glass { fill: color-mix(in srgb, var(--c2) 40%, var(--color-neutral-900)); }
+.mr-yacht__mull { fill: none; stroke: var(--color-neutral-0); }
+.mr-yacht__rail { fill: none; stroke: var(--color-neutral-500); }
+.mr-yacht__sea { fill: color-mix(in srgb, var(--c1) 45%, var(--color-neutral-0)); opacity: .62; }
