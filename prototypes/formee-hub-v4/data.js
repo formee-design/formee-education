@@ -7990,11 +7990,24 @@ window.FD = (() => {
         ],
         "page": {
           "order": [
+            "basics",
             "statement",
             "editions",
             "pricing",
             "faq"
           ],
+          "basics": {
+            "type": "tour",
+            "title": "What AI CRM does for your team.",
+            "text": "One screen, one customer message. This is the work AI CRM takes off your team, and what stays with you.",
+            "items": [
+              ["inbox", "One inbox for every message", "Customer messages land in one list, not in five people's mailboxes."],
+              ["record", "The whole story on one record", "Bookings, notes and billing sit next to the message, so anyone can pick it up."],
+              ["draft", "Replies drafted for you", "An AI agent reads the record and prepares the reply and the change. Your team checks it instead of typing it."],
+              ["ok", "Nothing goes out without you", "Money, bookings and campaigns wait for a person, and AI use stays within a monthly cap you set."]
+            ],
+            "foot": "Shown in HospitalityPulse. Every edition works the same way with the records of its trade."
+          },
           "salesNote": "Seven editions share the AI CRM launch plans ($49, $99 and $199 a month, 20% off with annual billing). The others have their own plans, in their own currency and unit.",
           "statement": {
             "type": "core",

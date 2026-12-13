@@ -898,6 +898,65 @@
       fallback: () => `<div class="cx-fb"><span class="cx-fb__off">${S.I('pause', 12)}AI paused</span><span>${S.I('check', 12)}Booking replies</span><span>${S.I('check', 12)}Reminders</span></div>`,
       log: () => `<ol class="cx-log"><li><time>09:42</time>Agent drafted a reply</li><li><time>09:44</time>Sam approved</li><li><time>09:45</time>Reply sent</li></ol>`,
     };
+    const CB_UI = {
+      rec: () => `<div class="cb-rec"><span class="cb-rec__who"><i>SL</i><b>Sarah Lee</b><small>Customer</small></span>
+        <div class="cb-msg"><span class="cb-tag">${S.I('message-square', 12)}Website chat · 9:41</span><p>Can we move Saturday's booking for 6 to Sunday?</p></div>
+        <dl><dt>Booking 1042</dt><dd>Sat 7 pm · 6 people</dd><dt>Visits</dt><dd>3 before</dd></dl></div>`,
+      draft: () => `<div class="cb-draft"><span class="cb-tag cb-tag--ai">${S.I('sparkles', 12)}Drafted by an agent</span><p>Hi Sarah, Sunday 7 pm is free. I can move your table for 6 there.</p><span class="cb-chg">Booking 1042 · Sat → Sun 7 pm</span></div>`,
+      ok: () => `<div class="cb-ok"><span class="cb-tag cb-tag--wait">Needs approval</span><b>Reply to Sarah Lee</b><span class="cb-ok__acts"><em>Approve</em><em>Edit</em></span><small>${S.I('check', 12)}Sam approved · sent 9:44</small></div>`,
+      eds: () => `<ul class="cb-eds">${['hospitalitypulse', 'carepulse', 'marine-crm', 'edupulse'].map(sl => CRM_EDITIONS.find(e => e.slug === sl)).filter(Boolean).map(e => `<li>${S.I(e.icon, 16)}<b>${e.name}</b><small>${ED_FOR[e.slug] || e.ind}</small></li>`).join('')}</ul>`,
+    };
+    // AI CRM tour (12/13 v4): one large product screen with numbered areas; hovering a point on the left lights up its area (CSS :has).
+    const CB_PIN = n => `<span class="cbt-pin">${n}</span>`;
+    const cbTour = (st, b) => `
+    <section class="tp-sec crm-basics crm-basics--tour" style="${vars(cb)}">
+      <div class="container cbt">
+        <div class="cbt-copy">
+          <h2 class="tp-statement__title r up">${st.title}</h2>
+          ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+          <ol class="cbt-leg r up">${st.items.map(([a, t, d], i) => `<li data-a="${a}" tabindex="0">${CB_PIN(i + 1)}<span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
+        </div>
+        <figure class="cbt-fig r up">
+          <div class="cbt-win">
+            <div class="cbt-bar"><span class="cbt-dots"><i></i><i></i><i></i></span><b>HospitalityPulse</b><span class="cbt-cap" data-a="ok">AI use this month<i><s></s></i>62%</span></div>
+            <div class="cbt-body">
+              <div class="cbt-pane cbt-inbox" data-a="inbox">${CB_PIN(1)}
+                <span class="cbt-h">Inbox</span>
+                <span class="cbt-chips"><em class="on">All</em><em>Email</em><em>Chat</em></span>
+                <ul>
+                  <li class="on"><b>Sarah Lee</b><time>9:41</time><small>Can we move Saturday's booking…</small><span class="cbt-st cbt-st--ai">Draft ready</span></li>
+                  <li><b>Tom Reid</b><time>9:30</time><small>Could you resend the March invoice?</small><span class="cbt-st">Email</span></li>
+                  <li><b>Priya Nair</b><time>9:12</time><small>Table for 2 tonight?</small><span class="cbt-st cbt-st--done">Sent</span></li>
+                </ul>
+              </div>
+              <div class="cbt-pane cbt-convo">
+                <span class="cbt-h">Sarah Lee <small>Website chat</small></span>
+                <div class="cbt-bub">Hi, can we move Saturday's booking for 6 people to Sunday?<time>9:41</time></div>
+                <div class="cbt-draft" data-a="draft">${CB_PIN(3)}
+                  <span class="cbt-tag">${S.I('sparkles', 12)}Drafted by an agent</span>
+                  <p>Hi Sarah, Sunday at 7 pm is free. I can move your table for 6 there. Shall I confirm?</p>
+                  <span class="cbt-chg">${S.I('calendar-check', 14)}Booking 1042 · Sat 7 pm → Sun 7 pm</span>
+                </div>
+                <div class="cbt-ok" data-a="ok">${CB_PIN(4)}
+                  <span class="cbt-wait">Booking change · needs approval</span>
+                  <span class="cbt-acts"><em>Approve and send</em><em>Edit</em></span>
+                </div>
+              </div>
+              <div class="cbt-pane cbt-rec" data-a="record">${CB_PIN(2)}
+                <span class="cbt-who"><i>SL</i><b>Sarah Lee</b><small>Guest since 2024</small></span>
+                <dl>
+                  <dt>Upcoming</dt><dd>Booking 1042<small>Sat 7 pm · 6 people</small></dd>
+                  <dt>Visits</dt><dd>3 before</dd>
+                  <dt>Note</dt><dd>Prefers a window table</dd>
+                  <dt>Billing</dt><dd>Deposit paid</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          ${st.foot ? `<figcaption>${st.foot}</figcaption>` : ''}
+        </figure>
+      </div>
+    </section>`;
     const coreSec = (st, b) => {
       const eds = (st.editions || []).map(sl => CRM_EDITIONS.find(e => e.slug === sl)).filter(Boolean);
             return `
@@ -1134,6 +1193,20 @@
       </div>
     </section>` : '',
       // Optional sections (2026-11-28): a one-line promise with pills, and plain principle cards.
+      // AI CRM basics (12/13 v3): what a buyer gets, four benefit cards, each with a small screen showing it (one example customer).
+      // v1 (four abstract features) was too vague for the user. Names, times and the booking are examples.
+      basics: pg.basics && pg.basics.type === 'tour' ? cbTour(pg.basics, b) : pg.basics ? `
+    <section class="tp-sec crm-basics" style="${vars(cb)}">
+      <div class="container">
+        <h2 class="tp-statement__title r up">${pg.basics.title}</h2>
+        ${pg.basics.text ? `<p class="tp-sub r up">${pg.basics.text}</p>` : ''}
+        <ul class="cb-grid r up">${pg.basics.steps.map(([t, d, ui]) => `<li>
+          <div class="cb-ui">${CB_UI[ui] ? CB_UI[ui]() : ''}</div>
+          <b>${t}</b><p>${d}</p>
+        </li>`).join('')}</ul>
+        ${pg.basics.foot ? `<p class="cb-foot r up">${pg.basics.foot}</p>` : ''}
+      </div>
+    </section>` : '',
       // AI CRM editions directory (v4, 12/09): one card per edition; editions with a page link to it, the rest to a demo request; e.from = where that edition's own plans start (same as its page)
       editions: pg.editions ? `
     <section class="tp-sec" id="editions">

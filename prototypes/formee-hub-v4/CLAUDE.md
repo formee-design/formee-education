@@ -832,3 +832,6 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-13: 에디션 목록 아이콘 타일 40 → 48(아이콘 20 → 24), 제품 이름 16/24 → 20/28(display-xs). 설명은 그대로, 19개 모두 한 줄 유지.
 - 2026-12-13: 에디션 목록 설명 없는 3열 버전 시안 추가(pages.js ED_DESC false = 이름 + 업종만 3열, 섹션 높이 1,312 → 959). 기본값은 설명 있는 2열(true) 유지(이름만으로는 Kinetic, Tessera, Pulse Ledger 등이 무슨 제품인지 안 보여서).
 - 2026-12-13: 에디션 목록을 3열(ED_DESC false)로, 이름 아래 회색 줄을 업종 대신 '누구를 위한 제품인지' 짧은 구절로(pages.js ED_FOR, 19개, 각 summary 내용 안에서 줄임, 14px). 긴 summary는 그대로(다른 곳에서 씀). 섹션 높이 973(1920), 에러 0.
+- 2026-12-13: AI CRM 대표 페이지에 공통점 섹션 'What every edition does.' 추가(core 그림 앞, page.order 'basics'): 4칸(One record per customer · Agents do the routine · Your team approves · Built for your industry), 아이콘 타일은 core 그림과 같은 .cx-mods__ico, 위 구분선, 제목 20/28 Medium. 지금 그림은 'AI를 어떻게 통제하나', 새 섹션은 'CRM이 무슨 일을 하나'. pages.js SEC.basics, store.css .crm-basics. 아직 푸시 안 함
+- 2026-12-13 v3: AI CRM 공통점 섹션을 '사면 뭘 얻나'로 바꿈(사용자: v1 특징 4칸이 와닿지 않음). 제목 'What AI CRM does for your team.', 혜택 카드 4장(Every customer in one place · Routine work, drafted for you · You decide what goes out · Made for your industry), 카드마다 작은 화면(같은 예시 고객 Sarah Lee: 기록+메시지 / 에이전트 초안 / 승인 대기 / 에디션 4개 목록). pages.js CB_UI, store.css .cb-*. 이름·시간·예약은 예시. 아직 푸시 안 함
+- 2026-12-13 v4: AI CRM 공통점 섹션을 제품 화면 한 장 + 번호 설명으로 바꿈 (cbTour, data basics.type 'tour', .cbt-*, 왼쪽 항목 호버 시 해당 영역만 밝게). 예시 데이터는 가상. 아직 푸시 안 함
