@@ -582,6 +582,17 @@
   // AI CRM "Pick your edition" (12/13): ED_LAYOUT 'list' = group chips + a two column list; 'cards' = the 12/10 card grid with the industry select.
   // Groups are by kind of business, not the hub's eight industries (that split left nine editions under "Other").
   const ED_LAYOUT = 'list';
+  // Short "who it is for" line under the name when ED_DESC is false (12/13, taken from each edition's summary; falls back to e.ind)
+  const ED_FOR = {
+    agricore: 'Farms and agribusinesses', autopulse: 'Car sales, service and parts', buildpulse: 'Builders and trades',
+    carepulse: 'Hospitals, clinics and allied health', 'defence-crm': 'Defence contractors', edupulse: 'Student recruitment for colleges',
+    estatepulse: 'Australian real estate agencies', hospitalitypulse: 'Hotels, restaurants, venues and tours', kinderpulse: 'Childcare centres',
+    kinetic: 'Courts, trails, parks and activities', legalcrm: 'Malaysian law firms', 'logistics-crm': 'Forwarders, carriers and 3PLs',
+    'marine-crm': 'Marinas, charters and dive centres', marketpulse: 'Small marketing and sales teams', 'pulse-ledger': 'Accounting with a built-in CRM',
+    retailpulse: 'Retailers, in store and online', 'sports-crm': 'Clubs, academies and leagues', tessera: 'IT service providers (MSPs)',
+    'fitness-crm': 'Gyms, trainers and studios'
+  };
+  const ED_DESC = false; // 12/13: list without the one-line descriptions (name + industry only, three columns); true = two columns with descriptions
   const ED_GROUPS = [
     ['Health and care', ['carepulse', 'kinderpulse', 'fitness-crm']],
     ['Education', ['edupulse']],
@@ -1141,10 +1152,10 @@
           <button class="tool-chip is-on" type="button" data-g="" aria-pressed="true">All<span>${CRM_EDITIONS.length}</span></button>${ED_GROUPS.map(([g, list]) => `
           <button class="tool-chip" type="button" data-g="${g}" aria-pressed="false">${g}<span>${list.length}</span></button>`).join('')}
         </div>
-        <ul class="ed-list r up">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
+        <ul class="ed-list${ED_DESC ? '' : ' ed-list--short'} r up">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
           <li data-g="${edGroup(e.slug)}"><a class="ed-row" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
-            <span class="ed-row__ico">${S.I(e.icon, 20)}</span>
-            <span class="ed-row__txt"><b>${e.name}</b><small>${e.ind}</small><span>${e.summary}</span></span>
+            <span class="ed-row__ico">${S.I(e.icon, 24)}</span>
+            <span class="ed-row__txt"><b>${e.name}</b><small>${ED_DESC ? e.ind : (ED_FOR[e.slug] || e.ind)}</small>${ED_DESC ? `<span>${e.summary}</span>` : ''}</span>
             <span class="ed-row__go" aria-hidden="true">${ARROW}</span>
           </a></li>`).join('')}
         </ul>`}

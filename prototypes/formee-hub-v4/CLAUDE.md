@@ -829,3 +829,6 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-13: AI CRM 'Pick your edition'을 카드 그리드에서 그룹 칩 + 2열 목록으로 시안(pages.js ED_LAYOUT 'list', 'cards'면 12/10 카드 그리드와 업종 드롭다운 복구). 그룹 7개는 허브 8개 업종이 아니라 사업 종류 기준(Health and care, Education, Property, Hospitality and retail, Sport and leisure, Services, Industry; 허브 업종으로 나누면 9개가 Other에 몰려서). 줄 = 회색 아이콘 타일 + 이름 + 업종 작은 글자 + 한 줄 설명 + 화살표, 줄 전체 링크, View edition 글자 삭제. 섹션 높이 약 1,400 → 1,360(1920). 에러 0.
 - 2026-12-13: Defence CRM 에디션 아이콘 shield → shield-check(사용자가 Figma Edition Card 342:40951에서 바꾼 것과 맞춤, data.js).
 - 2026-12-13: AI CRM 에디션 설명(summary) 길이를 68~77자로 맞춤(2열 목록에서 모두 한 줄): Fitness, Kinetic, EduPulse, MarketPulse는 페이지 설명(desc)에 있는 내용으로 늘리고, RetailPulse, Defence, Sports, CarePulse, HospitalityPulse는 줄임. 새 사실 없음, 이전 문구는 git 기록에.
+- 2026-12-13: 에디션 목록 아이콘 타일 40 → 48(아이콘 20 → 24), 제품 이름 16/24 → 20/28(display-xs). 설명은 그대로, 19개 모두 한 줄 유지.
+- 2026-12-13: 에디션 목록 설명 없는 3열 버전 시안 추가(pages.js ED_DESC false = 이름 + 업종만 3열, 섹션 높이 1,312 → 959). 기본값은 설명 있는 2열(true) 유지(이름만으로는 Kinetic, Tessera, Pulse Ledger 등이 무슨 제품인지 안 보여서).
+- 2026-12-13: 에디션 목록을 3열(ED_DESC false)로, 이름 아래 회색 줄을 업종 대신 '누구를 위한 제품인지' 짧은 구절로(pages.js ED_FOR, 19개, 각 summary 내용 안에서 줄임, 14px). 긴 summary는 그대로(다른 곳에서 씀). 섹션 높이 973(1920), 에러 0.
