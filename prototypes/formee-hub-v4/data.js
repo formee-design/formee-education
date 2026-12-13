@@ -4874,27 +4874,33 @@ window.FD = (() => {
             "steps": [
               [
                 "Contact",
-                "A patient calls, messages on WhatsApp, emails or texts, at any hour."
+                "A patient calls, messages on WhatsApp, emails or texts, at any hour.",
+                "message-circle"
               ],
               [
                 "Identify",
-                "Name and date of birth are checked before any booking details are shared."
+                "Name and date of birth are checked before any booking details are shared.",
+                "id-card"
               ],
               [
                 "Understand",
-                "The reason for the visit is matched to the right appointment type. Urgent symptoms are flagged."
+                "The reason for the visit is matched to the right appointment type. Urgent symptoms are flagged.",
+                "stethoscope"
               ],
               [
                 "Find a time",
-                "If the first offer does not suit, it offers other times, another doctor, telehealth or the waitlist."
+                "If the first offer does not suit, it offers other times, another doctor, telehealth or the waitlist.",
+                "calendar-clock"
               ],
               [
                 "Book",
-                "The time is held while the patient decides, then booked into the calendar."
+                "The time is held while the patient decides, then booked into the calendar.",
+                "calendar-check"
               ],
               [
                 "Follow up",
-                "Confirmation, reminders, and a waitlist offer if a slot opens up."
+                "Confirmation, reminders, and a waitlist offer if a slot opens up.",
+                "bell-ring"
               ]
             ]
           },
@@ -8355,30 +8361,35 @@ window.FD = (() => {
               "t": "Capture",
               "d": "Leads arrive from forms, ads and messages and become one record.",
               "out": "One record",
+              "mini": "mpStCapture",
               "outSub": "for every lead, from any channel"
             },
             {
               "t": "Score and route",
               "d": "Each lead is scored and sent to the right person.",
               "out": "An owner",
+              "mini": "mpStScore",
               "outSub": "by score, region and language"
             },
             {
               "t": "Follow up",
               "d": "Replies and sequences are drafted for your team to send.",
               "out": "A draft",
+              "mini": "mpStFollow",
               "outSub": "approved before it goes out"
             },
             {
               "t": "Quote",
               "d": "Quotes are prepared from your price book, with tax added.",
               "out": "A quote",
+              "mini": "mpStQuote",
               "outSub": "with GST or SST"
             },
             {
               "t": "Close",
               "d": "Won deals update the pipeline and the forecast.",
               "out": "A forecast",
+              "mini": "mpStClose",
               "outSub": "for the quarter"
             }
           ]
@@ -12996,7 +13007,8 @@ window.FD = (() => {
                 "Win likelihood explained",
                 "Parties screened"
               ],
-              "who": "Capture manager"
+              "who": "Capture manager",
+              "mini": "dfStCapture"
             },
             {
               "t": "Tender",
@@ -13005,7 +13017,8 @@ window.FD = (() => {
                 "Every requirement mapped",
                 "Owners assigned"
               ],
-              "who": "Bid manager"
+              "who": "Bid manager",
+              "mini": "dfStTender"
             },
             {
               "t": "Contract",
@@ -13014,7 +13027,8 @@ window.FD = (() => {
                 "Risky clauses flagged",
                 "Due dates tracked"
               ],
-              "who": "Contracts officer"
+              "who": "Contracts officer",
+              "mini": "dfStContract"
             },
             {
               "t": "Export",
@@ -13023,7 +13037,8 @@ window.FD = (() => {
                 "Suggestion confirmed by a person",
                 "Licence checked"
               ],
-              "who": "Export control officer"
+              "who": "Export control officer",
+              "mini": "dfStExport"
             }
           ]
         },
@@ -13553,7 +13568,7 @@ window.FD = (() => {
               "Leagues, ladders and tournaments",
               "Open play matched by level"
             ],
-            "visual": "scene:krCourts",
+            "visual": "scene:kzCourts",
             "still": true
           },
           {
@@ -13564,7 +13579,7 @@ window.FD = (() => {
               "Campsite and picnic bookings",
               "Capacity limits by zone"
             ],
-            "visual": "scene:krTrails",
+            "visual": "scene:kzTrails",
             "still": true
           },
           {
@@ -13575,7 +13590,7 @@ window.FD = (() => {
               "Guide rosters with qualifications",
               "Camps, school and group bookings"
             ],
-            "visual": "scene:krTours",
+            "visual": "scene:kzTours",
             "still": true
           },
           {
@@ -13586,7 +13601,7 @@ window.FD = (() => {
               "Closing a trail needs a person",
               "Messages only on channels people chose"
             ],
-            "visual": "scene:krWeather",
+            "visual": "scene:kzWeather",
             "still": true
           },
           {
@@ -13597,7 +13612,7 @@ window.FD = (() => {
               "Passes, credits and gift cards",
               "Member rates and split payments"
             ],
-            "visual": "scene:krBook",
+            "visual": "scene:kzBook",
             "still": true
           },
           {
@@ -13608,7 +13623,7 @@ window.FD = (() => {
               "Refund caps, discount bands and price floors",
               "Settings for each site"
             ],
-            "visual": "scene:krAgents",
+            "visual": "scene:kzAgents",
             "still": true
           }
         ],
@@ -13765,6 +13780,7 @@ window.FD = (() => {
         },
       },
       "archived": [
+        {"date": "2026-12-13", "reason": "12/13 user: Kinetic graphic upgrade. The six kr- stills were all white card stacks; each feature is now one distinct object (kz-): courts seen from above, a contour trail map, the rental jetty with a guide badge, a storm-risk chart with the rule and the plan, one phone with booking by message, an agent level ladder with a refund past its cap. Same names and numbers. Restore by copying back.", "from": {"page.features[].visual": ["scene:krCourts", "scene:krTrails", "scene:krTours", "scene:krWeather", "scene:krBook", "scene:krAgents"]}},
           {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["journey", "features", "ai", "principles", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles dropped: the first three features (courts and leagues, trails and parks, tours and rentals) are the same three customer types. Restore by copying back.", "extra": {"type": "roles", "title": "Built for the people who run places to play.", "text": "Start with one venue, or set up many sites, each with its own modules, agents and channels.", "items": [["calendar-check", "Clubs and venues", "Padel, tennis and pickleball clubs: courts, leagues, ladders and open play."], ["trees", "Councils and parks departments", "Courts, trails, campsites and camps across many sites, with permits and zone limits."], ["waves", "Activity operators", "Tours, guided sessions and rentals, with guide rosters and equipment counts."]]}, "order": ["journey", "features", "ai", "principles", "extra", "pricing", "faq"]},
         {

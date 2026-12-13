@@ -753,10 +753,10 @@
           ${j.steps.map((st, i) => `<div class="bat__ok" style="grid-column:${i + 2}"><span class="bat__who"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('')}</i>${st.who}</span><span class="bat__check">${S.I('circle-check', 16)}${st.ok}</span></div>`).join('')}
         </div>`;
     const signoff = j => `
-        <ol class="signoff r up" style="--n:${j.steps.length}">${j.steps.map((st, i) => `
-          <li class="signoff__step"><span class="signoff__num">Step ${i + 1}</span><h3>${st.t}</h3><p>${st.d}</p>
+        <ol class="signoff r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
+          <li class="signoff__step${st.mini ? ' has-art' : ''}">${st.mini && SCENES[st.mini] ? `<div class="signoff__art" aria-hidden="true">${SCENES[st.mini]()}</div>` : ''}<span class="signoff__num">Step ${i + 1}</span><h3>${st.t}</h3><p>${st.d}</p>
             <ul class="signoff__list">${st.checks.map(c => `<li>${S.I('circle-check', 16)}${c}</li>`).join('')}</ul>
-            <span class="signoff__who">Signed off by <b>${st.who}</b></span></li>`).join('')}
+            ${st.mini ? `<span class="signoff__who signoff__who--sig"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('').slice(0, 2)}</i><span><small>Signed off by</small><b>${st.who}</b></span><em>${S.I('check', 12)}Signed</em></span>` : `<span class="signoff__who">Signed off by <b>${st.who}</b></span>`}</li>`).join('')}
         </ol>`;
     // Day timeline (AI section type 'day', Childcare robotics): one day on a shared clock. tracks: { name, sub, icon, items: [[from, to, label, sub, kind]] }, notes: [[icon, title, text]]
     const day = a => {
@@ -772,8 +772,8 @@
     };
     // Stages (Plotara, 2026-12-01): one address through each stage, with what you get at each step. steps: { t, d, out, outSub }
     const stages = j => `
-        <ol class="stages r up" style="--n:${j.steps.length}">${j.steps.map((st, i) => `
-          <li class="stages__step"><span class="stages__num">${String(i + 1).padStart(2, '0')}</span><h3>${st.t}</h3><p>${st.d}</p>
+        <ol class="stages r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
+          <li class="stages__step${st.mini ? ' has-art' : ''}">${st.mini && SCENES[st.mini] ? `<div class="stages__art" aria-hidden="true">${SCENES[st.mini]()}</div>` : ''}<span class="stages__num">${String(i + 1).padStart(2, '0')}</span><h3>${st.t}</h3><p>${st.d}</p>
             <span class="stages__out"><b>${st.out}</b><small>${st.outSub}</small></span></li>`).join('')}
         </ol>`;
     // Ask (AI section type, Primeform 2026-12-01): one real coach question with a sourced answer, and the other AI helpers listed beside it.
@@ -1027,8 +1027,8 @@
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
         ${pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? baton(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
-        <ol class="tp-flow r up" style="--n:${pg.journey.steps.length}">${pg.journey.steps.map(([t, d], i) => `
-          <li style="--i:${i}"><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
+        <ol class="tp-flow r up${pg.journey.steps.some(x => x[2]) ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
+          <li style="--i:${i}">${ic ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
         <div class="tp-inside">${pg.journey.steps.map(([t, d], i) => `
           <article class="tp-inside__card r up" style="--rd:${i * .06}s"><h3>${t}</h3><p>${d}</p></article>`).join('')}

@@ -545,7 +545,7 @@ window.FS = (() => {
         </div>
         <div class="ed-card kd-photo">
           <div class="ed-h">${I('camera', 16)}<span><b>Photo check</b><small>Before it is shared</small></span></div>
-          <div class="kd-pic" aria-hidden="true"><i class="kd-pic__easel"></i><i class="kd-pic__blk"></i><i class="kd-pic__blk kd-pic__blk--2"></i><i class="kd-blur"></i></div>
+          <div class="kd-pic kd-pic--photo" aria-hidden="true"><img src="assets/crm/kinderpulse-feat-photo.jpg" alt="" loading="lazy"><i class="kd-blur"></i></div>
           ${tags.map(([n, c, s]) => `<div class="kd-tag${s === 'no' ? ' is-no' : ''}">${s === 'ok' ? I('circle-check', 14) : I('camera-off', 14)}<b>${n}</b><small>${c}</small></div>`).join('')}
           <div class="kd-res">${I('eye-off', 14)}<span>Mia blurred · all 3 tagged</span></div>
         </div>
@@ -962,7 +962,7 @@ window.FS = (() => {
       <div class="lx et et3 et3-rent">
         <div class="et3-phone">
           <div class="et3-phone__top"><b>Inspection</b><span class="ui-chip ui-chip--orange">${I('wifi-off', 11)}Offline</span></div>
-          <div class="et3-shots">${['', '', 'is-flag'].map(k => `<span class="${k}">${I(k ? 'triangle-alert' : 'camera', 16)}</span>`).join('')}</div>
+          <div class="et3-shots et3-shots--photo">${[['smoke', ''], ['kitchen', ''], ['grout', 'is-flag']].map(([f, k]) => `<span class="${k}"><img src="assets/crm/estatepulse-feat-${f}.jpg" alt="" loading="lazy"></span>`).join('')}</div>
           <ul>${[['Smoke alarms', 1], ['Kitchen', 1], ['Bathroom grout', 'n']].map(([t, s]) => `<li class="${s === 'n' ? 'is-note' : ''}">${I(s === 'n' ? 'triangle-alert' : 'circle-check', 14)}${t}</li>`).join('')}</ul>
           <small>Syncs when back online</small>
         </div>
@@ -1156,14 +1156,14 @@ window.FS = (() => {
     // Quality and safety on site: a handover punch list by trade with photos, and a toolbox talk draft with induction checks for the supervisor
     bdSite: () => {
       const I = window.FI.icon;
-      const punch = [['Paint touch-up', 'Painter', 1], ['Door stop', 'Carpenter', 0], ['Grout crack', 'Tiler', 0], ['Downpipe seal', 'Plumber', 1]];
+      const punch = [['Paint touch-up', 'Painter', 'paint'], ['Door stop', 'Carpenter', 0], ['Grout crack', 'Tiler', 0], ['Downpipe seal', 'Plumber', 'downpipe']];
       const ind = [['12 inducted', 'ok'], ['Roof permit', 'ok'], ['1 not inducted', 'wait']];
       return `
       <div class="lx bd bd-f">
         <div class="ed-card bd-punch">
           <div class="ed-h">${I('list-checks', 16)}<span><b>Punch list · Lot 3</b><small>2 of 4 closed</small></span></div>
           <span class="bd-bar"><i></i></span>
-          ${punch.map(([t, w, ok]) => `<div class="bd-row"><span class="bd-tick${ok ? ' is-ok' : ''}">${ok ? I('check', 12) : ''}</span><span class="bd-row__t"><b>${t}</b><small>${w}</small></span>${ok ? `<span class="bd-photo">${I('camera', 12)}Photo</span>` : '<span class="ui-chip ui-chip--blue">Open</span>'}</div>`).join('')}
+          ${punch.map(([t, w, ok]) => `<div class="bd-row"><span class="bd-tick${ok ? ' is-ok' : ''}">${ok ? I('check', 12) : ''}</span><span class="bd-row__t"><b>${t}</b><small>${w}</small></span>${ok ? `<img class="bd-thumb" src="assets/crm/buildpulse-feat-${ok}.jpg" alt="" loading="lazy">` : '<span class="ui-chip ui-chip--blue">Open</span>'}</div>`).join('')}
         </div>
         <div class="bd-col">
           <div class="ed-card bd-talk">
@@ -1369,7 +1369,7 @@ window.FS = (() => {
         <div class="lo-col lo-col--claim">
           <div class="ed-card lo-claim">
             <div class="ed-h">${I('package', 16)}<span><b>Damage claim</b></span></div>
-            <div class="lo-shots">${[1, 1, 0].map(d => `<span class="${d ? 'is-dmg' : ''}">${I('image', 16)}</span>`).join('')}</div>
+            <div class="lo-shots lo-shots--photo">${[['damage-1', 1], ['damage-2', 1], ['ok', 0]].map(([f, d]) => `<span class="${d ? 'is-dmg' : ''}"><img src="assets/crm/logistics-crm-feat-${f}.jpg" alt="" loading="lazy"></span>`).join('')}</div>
             <p class="lo-ai">${I('sparkles', 12)}Damage in 2 of 3</p>
             <div class="lo-to"><span class="ui-avatar ui-avatar--mint">DT</span><span><b>Daniel decides</b></span></div>
           </div>
@@ -1429,6 +1429,98 @@ window.FS = (() => {
     },
     // MarketPulse (v4, 12/09, mp-): marketing and sales CRM for small teams in Australia and Malaysia. Names, prices and messages are invented examples.
     // MarketPulse: one inbox for every channel; a reply drafted in the customer's language waits for approval
+    // MarketPulse journey cards (12/13): one small picture per stage, same lead (Harbour Interiors) all the way through
+    // Defence CRM journey cards (12/13): what AI has prepared at each step, waiting for the person who signs it off
+    dfStCapture: () => {
+      return `
+      <div class="dfst">
+        <div class="dfst-h"><b>Bid decision</b><span class="dfst-tag">AI draft</span></div>
+        <div class="dfst-meter"><span>Win likelihood</span><b>64%</b></div>
+        <span class="dfst-bar"><i style="width:64%"></i></span>
+        <div class="dfst-chips"><span>Past work</span><span>Incumbent</span><span>Teaming</span></div>
+      </div>`;
+    },
+    dfStTender: () => {
+      const I = window.FI.icon;
+      const rows = [['R1', 'Security clearance', 'BM', 1], ['R2', 'Delivery schedule', 'TL', 1], ['R3', 'Spares support', 'OP', 1], ['R4', 'Training plan', '', 0]];
+      return `
+      <div class="dfst">
+        <div class="dfst-h"><b>Requirements matrix</b><span class="dfst-tag">AI draft</span></div>
+        <div class="dfst-rows">${rows.map(([id, t, o, ok]) => `<span class="dfst-row${ok ? '' : ' is-gap'}"><small>${id}</small><em>${t}</em>${o ? `<i>${o}</i>` : `<i class="is-open">?</i>`}${ok ? I('check', 12) : I('circle-alert', 12)}</span>`).join('')}</div>
+      </div>`;
+    },
+    dfStContract: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="dfst">
+        <div class="dfst-h"><b>Clauses</b><span class="dfst-tag">AI draft</span></div>
+        <div class="dfst-rows">
+          <span class="dfst-row"><em>Payment terms</em>${I('check', 12)}</span>
+          <span class="dfst-row is-flag"><em>Liquidated damages</em><span class="dfst-flag">Risky</span></span>
+          <span class="dfst-row"><em>First delivery</em><span class="dfst-date">${I('calendar-clock', 12)}14 Mar</span></span>
+        </div>
+      </div>`;
+    },
+    dfStExport: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="dfst">
+        <div class="dfst-h"><b>Export check</b><span class="dfst-tag">AI draft</span></div>
+        <div class="dfst-rows">
+          <span class="dfst-row"><em>Parties screened</em>${I('check', 12)}</span>
+          <span class="dfst-row is-wait"><em>Classification</em><span class="dfst-flag dfst-flag--wait">Suggested</span></span>
+          <span class="dfst-row"><em>Licence</em><span class="dfst-date">Valid to 2027</span></span>
+        </div>
+      </div>`;
+    },
+    mpStCapture: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="mpst mpst--cap">
+        <div class="mpst-src">${['mail', 'message-circle', 'instagram'].map(ic => `<span>${I(ic, 14)}</span>`).join('')}</div>
+        <svg class="mpst-lines" viewBox="0 0 40 72" preserveAspectRatio="none"><path d="M0 12 C20 12 20 36 40 36 M0 36 H40 M0 60 C20 60 20 36 40 36"/></svg>
+        <div class="mpst-card"><span class="mpst-av">HI</span><span><b>Harbour Interiors</b><small>3 messages · 1 record</small></span></div>
+      </div>`;
+    },
+    mpStScore: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="mpst mpst--score">
+        <div class="mpst-card"><span class="mpst-ring" style="--v:82"><b>82</b></span><span><b>Lead score</b><small>Hot · Malay</small></span></div>
+        <span class="mpst-arrow">${I('arrow-down', 14)}</span>
+        <div class="mpst-card mpst-card--owner"><span class="mpst-av mpst-av--b">DL</span><span><b>Daniel Lee</b><small>Owner · Kuala Lumpur</small></span></div>
+      </div>`;
+    },
+    mpStFollow: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="mpst mpst--follow">
+        <div class="mpst-bubble"><small>${I('sparkles', 12)}Draft reply</small><i></i><i></i><i class="is-short"></i></div>
+        <div class="mpst-acts"><span class="mpst-btn">Approve</span><span class="mpst-btn mpst-btn--ghost">Edit</span></div>
+      </div>`;
+    },
+    mpStQuote: () => {
+      return `
+      <div class="mpst mpst--quote">
+        <div class="mpst-doc">
+          <div class="mpst-doc__h"><b>Quote</b><small>Harbour Interiors</small></div>
+          <div class="mpst-doc__row"><span>20 office chairs</span><span>A$11,280</span></div>
+          <div class="mpst-doc__row"><span>GST 10%</span><span>A$1,128</span></div>
+          <div class="mpst-doc__row mpst-doc__total"><span>Total</span><span>A$12,408</span></div>
+        </div>
+      </div>`;
+    },
+    mpStClose: () => {
+      const I = window.FI.icon;
+      const bars = [34, 46, 40, 58, 72];
+      return `
+      <div class="mpst mpst--close">
+        <div class="mpst-chart">
+          <div class="mpst-chart__h"><b>Forecast</b><span class="mpst-won">${I('check', 12)}Won</span></div>
+          <div class="mpst-bars">${bars.map((h, i) => `<i style="height:${h}%"${i === bars.length - 1 ? ' class="is-now"' : ''}></i>`).join('')}</div>
+        </div>
+      </div>`;
+    },
     mpInbox: () => {
       const I = window.FI.icon;
       const ch = [['inbox', 'All messages', 12, 1], ['mail', 'Email', 4], ['message-circle', 'WhatsApp', 5], ['message-square', 'SMS', 1], ['instagram', 'Instagram', 2]];
@@ -1905,6 +1997,142 @@ window.FS = (() => {
             <div class="ed-h">${I('inbox', 16)}<span><b>Approvals</b></span><span class="ui-chip ui-chip--orange">2 waiting</span></div>
             ${ap.map(([t, d]) => `<div class="kr-row"><span class="kr-t"><b>${t}</b><small>${d}</small></span><span class="rc-btn">Review</span></div>`).join('')}
           </div>
+        </div>
+      </div>`;
+    },
+    /* ---------- Kinetic v3 (12/13): kz- prefix, one distinct object per feature (12/10 rule: not every graphic a stack of cards).
+       Same content as the kr- stills (kept above for rollback): courts seen from above, a contour trail map, the rental jetty and a guide badge,
+       a storm-risk chart with the rule and the plan, one phone with booking by message, and an agent level ladder with a refund over its cap.
+       Venues, people and amounts are invented examples. ---------- */
+    // Courts: Riverside Park from above at 6 pm, what each court is booked for, and the open play game filling by level
+    kzCourts: () => {
+      const I = window.FI.icon;
+      const tennis = (x, y) => { const w = 220, h = 104, c = x + w / 2, a = 12, s = 59; return `<rect class="kz-ct__s" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" /><path class="kz-ct__l" d="M${x} ${y}h${w}v${h}h${-w}z M${x} ${y + a}h${w} M${x} ${y + h - a}h${w} M${c - s} ${y + a}v${h - 2 * a} M${c + s} ${y + a}v${h - 2 * a} M${c - s} ${y + h / 2}h${2 * s}" stroke-width="2" /><path class="kz-ct__net" d="M${c} ${y - 4}v${h + 8}" stroke-width="3" stroke-linecap="round" />`; };
+      const padel = (x, y) => { const w = 100, h = 165, m = y + h / 2, s = 57; return `<rect class="kz-ct__s kz-ct__s--p" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" /><path class="kz-ct__l" d="M${x} ${m - s}h${w} M${x} ${m + s}h${w} M${x + w / 2} ${m - s}v${2 * s}" stroke-width="2" /><rect class="kz-ct__wall" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" stroke-width="4" /><path class="kz-ct__net" d="M${x - 4} ${m}h${w + 8}" stroke-width="3" stroke-linecap="round" />`; };
+      const pickle = (x, y) => { const w = 220, h = 70, c = x + w / 2, k = 35; return `<rect class="kz-ct__s kz-ct__s--k" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" /><path class="kz-ct__l" d="M${x} ${y}h${w}v${h}h${-w}z M${c - k} ${y}v${h} M${c + k} ${y}v${h} M${x} ${y + h / 2}h${w / 2 - k} M${c + k} ${y + h / 2}h${w / 2 - k}" stroke-width="2" /><path class="kz-ct__net" d="M${c} ${y - 4}v${h + 8}" stroke-width="3" stroke-linecap="round" />`; };
+      // [name, label x, label y, booking, kind]
+      const lab = [['Tennis 1', 20, 20, 'Junior league', 'b'], ['Tennis 2', 20, 150, 'Member · from 6:30', 'n'], ['Padel 1', 268, 20, 'League', 'b'], ['Padel 2', 388, 20, 'Coaching till 6', 'a']];
+      const ctr = [[130, 72], [130, 202], [318, 102], [438, 102]];
+      return `
+      <div class="lx kz kz-c">
+        <div class="kz-head">${I('calendar-check', 16)}<b>Riverside Park</b><small>Saturday</small><span class="kz-scrub"><i>4 pm</i><i>5 pm</i><i class="is-on">6 pm</i><i>7 pm</i><i>8 pm</i></span></div>
+        <div class="kz-plan">
+          <svg viewBox="0 0 508 290" aria-hidden="true"><rect class="kz-plan__bg" x="0" y="0" width="508" height="290" rx="16" />${tennis(20, 20)}${tennis(20, 150)}${padel(268, 20)}${padel(388, 20)}${pickle(268, 200)}</svg>
+          ${lab.map(([n, x, y], i) => `<small class="kz-ct__n" style="left:${x + 6}px;top:${y + 4}px">${n}</small>`).join('')}
+          ${lab.map(([, , , t, k], i) => `<span class="kz-tag is-${k}" style="left:${ctr[i][0]}px;top:${ctr[i][1]}px">${t}</span>`).join('')}
+          <small class="kz-ct__n" style="left:274px;top:204px">Pickleball</small>
+          <span class="kz-open" style="left:378px;top:243px"><span class="kz-avs"><span class="ui-avatar ui-avatar--blue">ML</span><span class="ui-avatar ui-avatar--amber">RR</span><span class="ui-avatar ui-avatar--mint">TH</span><i>${I('user-plus', 11)}</i></span><span class="acy-t"><b>Open play · 1 place left</b><small>Level 3.0 to 3.5</small></span></span>
+        </div>
+      </div>`;
+    },
+    // Trails and parks: a contour map of Alder Ridge with three zone trails, each zone's count against its limit (92 + 53 + 37 = 182)
+    kzTrails: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx kz kz-c">
+        <div class="kz-map">
+          <svg viewBox="0 0 540 320" aria-hidden="true">
+            <rect class="kz-map__land" x="0" y="0" width="540" height="320" />
+            <path class="kz-map__lake" d="M0 218 C 60 208, 130 228, 170 262 C 196 286, 200 320, 170 320 L 0 320 Z" />
+            <path class="kz-map__ct" d="M440 22 C 506 24, 528 80, 506 124 C 484 166, 398 158, 376 112 C 356 70, 388 20, 440 22 Z M440 44 C 488 46, 500 82, 486 110 C 470 138, 410 132, 396 102 C 384 74, 406 42, 440 44 Z M440 62 C 470 64, 478 86, 468 102 C 456 118, 424 114, 416 96 C 410 80, 420 60, 440 62 Z M300 104 C 356 102, 376 150, 344 184 C 312 210, 248 196, 244 162 C 240 126, 266 106, 300 104 Z M300 126 C 334 126, 346 152, 328 170 C 308 186, 272 176, 268 156 C 266 138, 280 126, 300 126 Z M150 40 C 230 20, 320 30, 360 70 M120 90 C 170 70, 210 80, 236 110" stroke-width="1.2" />
+                        <path class="kz-map__tr is-a" d="M40 194 C 96 186, 154 208, 204 246" stroke-width="4" stroke-linecap="round" />
+            <path class="kz-map__tr is-b" d="M204 246 C 240 222, 252 190, 290 174 C 332 158, 360 168, 390 140" stroke-width="4" stroke-linecap="round" />
+            <path class="kz-map__tr is-c" d="M390 140 C 408 122, 418 100, 438 76" stroke-width="4" stroke-linecap="round" />
+            <path class="kz-map__peak" d="M438 62 L 448 78 H 428 Z" />
+          </svg>
+          <span class="kz-pin is-title" style="left:16px;top:16px">${I('trees', 16)}<span class="acy-t"><b>Alder Ridge Trails</b><small>182 on the trails now</small></span></span>
+          <span class="kz-pin" style="left:16px;top:160px">${I('map-pin', 12)}Visitor centre</span>
+          <span class="kz-pin" style="left:330px;top:232px">${I('tent', 12)}Campsite · 18 of 24</span>
+          <span class="kz-zone is-a" style="left:60px;top:232px"><i>A</i><span class="acy-t"><b>Lakeside · 92 / 200</b><span class="ui-bar"><i style="--w:46%"></i></span></span></span>
+          <span class="kz-zone is-b" style="left:250px;top:186px"><i>B</i><span class="acy-t"><b>Ridge · 53 / 60</b><span class="ui-bar"><i style="--w:88%"></i></span></span></span>
+          <span class="kz-zone is-c" style="left:388px;top:156px"><i>C</i><span class="acy-t"><b>Summit · 37 / 60</b><span class="ui-bar"><i style="--w:62%"></i></span></span></span>
+          <span class="kz-pin is-note" style="right:16px;bottom:16px">${I('ticket', 12)}Day permits stop at each zone's limit</span>
+        </div>
+      </div>`;
+    },
+    // Tours and rentals: the jetty from above with the fleet counted as it goes out, and the guide's badge for the sunset tour
+    kzTours: () => {
+      const I = window.FI.icon;
+      const bays = [['Single kayaks', 9, 12, 's'], ['Double kayaks', 4, 6, 'd'], ['Paddleboards', 6, 10, 'p']];
+      const boat = (k, out) => `<i class="kz-k kz-k--${k}${out ? ' is-out' : ''}">${k === 'p' ? '' : '<b></b>'}${k === 'd' ? '<b></b>' : ''}</i>`;
+      return `
+      <div class="lx kz kz-c kz-c--row">
+        <div class="kz-jetty">
+          <div class="kz-pier">${I('anchor', 14)}<b>Jetty rentals</b><small>Out boats show as empty berths</small></div>
+          ${bays.map(([t, n, all, k]) => `<div class="kz-bay"><span class="acy-t"><b>${t}</b><small>${n} of ${all} out</small></span><span class="kz-boats">${Array.from({ length: all }, (_, i) => boat(k, i < n)).join('')}</span></div>`).join('')}
+        </div>
+        <div class="kz-badge">
+          <i class="kz-badge__slot"></i>
+          <span class="ui-avatar ui-avatar--mint">NK</span>
+          <b>Nora K.</b><small>Guide · Sunset kayak tour</small>
+          <span class="kz-ok">${I('badge-check', 12)}Qualification valid</span>
+          <span class="kz-badge__ln"><span>Sat 5:30 pm</span><b>8 of 10 places</b></span>
+          <span class="kz-badge__ln"><span>Year 6 group</span><b>18 of 24 waivers</b></span>
+        </div>
+      </div>`;
+    },
+    // Weather and closures: storm risk by the hour against the 60% setting; the safety rule runs with AI off, then the agent's plan waits for staff
+    kzWeather: () => {
+      const I = window.FI.icon;
+      const hrs = [['9 am', 10], ['10', 15], ['11', 20], ['12 pm', 30], ['1', 52], ['2', 72], ['3', 78], ['4', 70], ['5', 45], ['6', 30]];
+      return `
+      <div class="lx kz kz-c">
+        <div class="kz-wx">
+          <div class="kz-head">${I('cloud-lightning', 16)}<b>Storm risk</b><small>Saturday · Alder Ridge</small><span class="ui-chip ui-chip--orange">72% from 1:30 pm</span></div>
+          <div class="kz-chart">
+            <span class="kz-chart__th"><small>Your setting 60%</small></span>
+            ${hrs.map(([h, v]) => `<span class="kz-chart__c"><i class="${v >= 60 ? 'is-hi' : ''}" style="height:${v}%"></i><small>${h}</small></span>`).join('')}
+          </div>
+          <div class="kz-wx__row"><span class="ui-chip">${I('toggle-right', 11)}Safety rule · runs with AI off</span><span class="acy-t"><b>Close the Falls loop from 1:30 pm</b><small>46 permit holders booked on it</small></span><span class="rc-btn rc-btn--dark">Approve closure</span></div>
+          <div class="kz-wx__row"><span class="ui-chip ui-chip--orange">${I('sparkles', 11)}Rain-out plan</span><span class="acy-t"><b>3 bookings indoors, hikes moved to Zone A</b><small>Messages on the channels each person chose</small></span><span class="rc-btn rc-btn--dark">Approve plan</span></div>
+          <small class="kz-foot">${I('user-check', 12)}Closing a trail always needs a person</small>
+        </div>
+      </div>`;
+    },
+    // Members: one phone with the booking (member rate split four ways, 36 / 4 = 9, waiver signed) and a booking moved by message
+    kzBook: () => {
+      const I = window.FI.icon;
+      const times = [['5:00', ''], ['6:00', 'on'], ['7:00', ''], ['8:00', 'off']];
+      return `
+      <div class="lx kz kz-c kz-c--row">
+        <div class="kz-phone">
+          <small class="kz-phone__s">Riverside Park</small>
+          <b class="kz-phone__h">Padel 3 · Sunday</b>
+          <div class="kz-times">${times.map(([t, k]) => `<span class="${k ? 'is-' + k : ''}">${t} pm</span>`).join('')}</div>
+          <span class="kz-ln"><span>Member price</span><b>$36.00</b></span>
+          <span class="kz-ln"><span class="kz-avs"><span class="ui-avatar ui-avatar--blue">YO</span><span class="ui-avatar ui-avatar--amber">JS</span><span class="ui-avatar ui-avatar--mint">AL</span><span class="ui-avatar ui-avatar--rose">PK</span></span><b>$9.00 each</b></span>
+          <span class="kz-ln"><span>Your waiver</span><b class="kz-ok">${I('check', 11)}Signed</b></span>
+          <span class="kz-pass">${I('ticket', 12)}Pay with a court pass</span>
+          <span class="kz-phone__btn">Pay $9.00</span>
+        </div>
+        <div class="kz-chat">
+          <small class="kz-chat__h">${I('message-circle', 12)}Or change it by message</small>
+          <span class="kz-msg is-in">Can we move Sunday's padel to 7 pm?</span>
+          <span class="kz-msg is-out">Done: Padel 1 at 7:00 pm, same price. Waiver link sent to your guest.</span>
+          <small class="kz-chat__tag">${I('sparkles', 11)}Booking agent</small>
+        </div>
+      </div>`;
+    },
+    // Agents and limits: each agent's level on one ladder for one site, and a refund that goes past its cap waiting in Approvals
+    kzAgents: () => {
+      const I = window.FI.icon;
+      const lv = ['Off', 'Observe', 'Draft', 'Approve first', 'Within limits'];
+      const ag = [['Booking', 4], ['Member support', 3], ['Onboarding', 2], ['Safety', 1], ['Email', 0]];
+      return `
+      <div class="lx kz kz-c">
+        <div class="kz-ag">
+          <div class="kz-head">${I('bot', 16)}<b>Agents</b><small>Riverside Park · this site only</small></div>
+          <div class="kz-lad">
+            <span></span>${lv.map(l => `<small class="kz-lad__h">${l}</small>`).join('')}
+            ${ag.map(([n, k]) => `<b class="kz-lad__n">${n}${n === 'Safety' ? '<small>Rules run first</small>' : ''}</b>${lv.map((_, i) => `<span class="kz-lad__c${i < k ? ' is-fill' : ''}${i === k ? ' is-on' : ''}${i === 0 ? ' is-first' : ''}"><em></em><i></i></span>`).join('')}`).join('')}
+          </div>
+          <div class="kz-cap">
+            <span class="acy-t"><b>Refund $85</b><small>Cap $50</small></span>
+            <span class="kz-meter"><i class="kz-meter__ok"></i><i class="kz-meter__over"></i><em></em></span>
+            <span class="acy-arrow">${I('arrow-right', 14)}</span>
+            <span class="kz-appr">${I('inbox', 14)}<b>Approvals</b><span class="ui-chip ui-chip--orange">2 waiting</span></span>
+          </div>
+          <div class="kz-lims">${[['Discount', 'Up to 10%'], ['Price floor', '$32 / hour'], ['Refund cap', '$50']].map(([l, v]) => `<span><small>${l}</small><b>${v}</b></span>`).join('')}</div>
         </div>
       </div>`;
     },
@@ -6448,7 +6676,7 @@ window.FS = (() => {
           <p>Training moves to 5 pm on Thursday.</p>
         </div>
         <div class="sc-post">
-          <div class="sc-photo">${fig('')}${fig('is-hold')}${fig('')}</div>
+          <div class="sc-photo sc-photo--img"><img src="assets/crm/sports-crm-feat-safe.jpg" alt="" loading="lazy"><i class="sc-hold"></i></div>
           <div class="sc-post__side"><span class="sc-flag">${I('camera-off', 16)}No photo consent</span><span class="sc-post__btn">${I('lock', 14)}Post</span></div>
         </div>
       </div>`;
