@@ -826,3 +826,6 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-13: PostHub 남성 사진 교체(사용자가 Figma 585:53030에 넣은 새 사진, 노출 +0.09 · 그림자 +0.87). 같은 사진·밝기를 Figma 9:16·4:5·1:1·16:9 칸(585:53052/53063/53073/53083)에 적용, HTML posthub-clip-a.jpg는 그 밝기 그대로 1920x1080으로 내보내 교체(임시 프레임은 삭제).
 - 2026-12-13: AI CRM 히어로 사진 프롬프트 작성(docs 10번, Figma 344:41534, 16:5, 임시 Sales and Marketing 배너 대체 예정).
 - 2026-12-13: AI CRM 페이지 히어로 사진을 Figma(344:41534)와 같게: Figma 사진을 크롭·노출(+0.18) 그대로 2560x800으로 내보내 assets/tools/ai-crm-hero.jpg, data.js ai-crm heroPhoto 교체(임시 Sales and Marketing 배너 대신). 1920 화면 에러 0.
+- 2026-12-13: AI CRM 'Pick your edition'을 카드 그리드에서 그룹 칩 + 2열 목록으로 시안(pages.js ED_LAYOUT 'list', 'cards'면 12/10 카드 그리드와 업종 드롭다운 복구). 그룹 7개는 허브 8개 업종이 아니라 사업 종류 기준(Health and care, Education, Property, Hospitality and retail, Sport and leisure, Services, Industry; 허브 업종으로 나누면 9개가 Other에 몰려서). 줄 = 회색 아이콘 타일 + 이름 + 업종 작은 글자 + 한 줄 설명 + 화살표, 줄 전체 링크, View edition 글자 삭제. 섹션 높이 약 1,400 → 1,360(1920). 에러 0.
+- 2026-12-13: Defence CRM 에디션 아이콘 shield → shield-check(사용자가 Figma Edition Card 342:40951에서 바꾼 것과 맞춤, data.js).
+- 2026-12-13: AI CRM 에디션 설명(summary) 길이를 68~77자로 맞춤(2열 목록에서 모두 한 줄): Fitness, Kinetic, EduPulse, MarketPulse는 페이지 설명(desc)에 있는 내용으로 늘리고, RetailPulse, Defence, Sports, CarePulse, HospitalityPulse는 줄임. 새 사실 없음, 이전 문구는 git 기록에.

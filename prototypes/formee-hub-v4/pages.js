@@ -579,6 +579,20 @@
     legalcrm: 'hr', tessera: 'hr', 'pulse-ledger': 'hr', 'logistics-crm': 'hr'
   };
 
+  // AI CRM "Pick your edition" (12/13): ED_LAYOUT 'list' = group chips + a two column list; 'cards' = the 12/10 card grid with the industry select.
+  // Groups are by kind of business, not the hub's eight industries (that split left nine editions under "Other").
+  const ED_LAYOUT = 'list';
+  const ED_GROUPS = [
+    ['Health and care', ['carepulse', 'kinderpulse', 'fitness-crm']],
+    ['Education', ['edupulse']],
+    ['Property', ['estatepulse', 'buildpulse']],
+    ['Hospitality and retail', ['hospitalitypulse', 'retailpulse']],
+    ['Sport and leisure', ['sports-crm', 'kinetic', 'marine-crm']],
+    ['Services', ['legalcrm', 'pulse-ledger', 'tessera', 'marketpulse']],
+    ['Industry', ['logistics-crm', 'agricore', 'autopulse', 'defence-crm']]
+  ];
+  const edGroup = slug => (ED_GROUPS.find(g => g[1].includes(slug)) || ['Other'])[0];
+
   R.tool = () => {
     /* Tool page template (2026-11-26). Every tool page follows the same frame; content comes from p.page in data.js.
        Sections, in order (each only if the tool has content for it):
@@ -1115,14 +1129,25 @@
       <div class="container">
         <div class="tp-more-head crm-eds-head r up"><div><h2 class="tp-title">${pg.editions.title}</h2>
         ${pg.editions.text ? `<p class="tp-sub">${pg.editions.text}</p>` : ''}</div>
-        <label class="ind-select"><span class="sr-only">Industry</span><select id="edInd"><option value="">All industries</option>${[...new Set(CRM_EDITIONS.map(e => e.ind))].sort((x, y) => x.localeCompare(y)).map(ind => `<option>${ind}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></div>
-        <ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
+        ${ED_LAYOUT === 'cards' ? `<label class="ind-select"><span class="sr-only">Industry</span><select id="edInd"><option value="">All industries</option>${[...new Set(CRM_EDITIONS.map(e => e.ind))].sort((x, y) => x.localeCompare(y)).map(ind => `<option>${ind}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>` : ''}</div>
+        ${ED_LAYOUT === 'cards' ? `<ul class="crm-eds r up" data-ind="${b.id}" style="${vars(b)}">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
           <li data-ed-ind="${e.ind}"><a class="crm-ed" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
             <span class="crm-ed__top"><span class="app-icon app-icon--sm" data-ind="${lookOf(e.slug).id}" style="${vars(lookOf(e.slug))}">${S.I(e.icon, 18)}</span><small>${e.ind}</small></span>
             <b>${e.name}</b><span class="crm-ed__sum">${e.summary}</span>
             <span class="crm-ed__go">${e.page ? 'View edition' : 'Request a demo'} ${ARROW}</span>
           </a></li>`).join('')}
-        </ul>
+        </ul>` : `
+        <div class="ed-chips r up" role="group" aria-label="Filter editions">
+          <button class="tool-chip is-on" type="button" data-g="" aria-pressed="true">All<span>${CRM_EDITIONS.length}</span></button>${ED_GROUPS.map(([g, list]) => `
+          <button class="tool-chip" type="button" data-g="${g}" aria-pressed="false">${g}<span>${list.length}</span></button>`).join('')}
+        </div>
+        <ul class="ed-list r up">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
+          <li data-g="${edGroup(e.slug)}"><a class="ed-row" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
+            <span class="ed-row__ico">${S.I(e.icon, 20)}</span>
+            <span class="ed-row__txt"><b>${e.name}</b><small>${e.ind}</small><span>${e.summary}</span></span>
+            <span class="ed-row__go" aria-hidden="true">${ARROW}</span>
+          </a></li>`).join('')}
+        </ul>`}
       </div>
     </section>` : '',
       statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement && pg.statement.type === 'desk' ? deskSec(pg.statement, b) : pg.statement ? `
@@ -1453,6 +1478,12 @@
   // AI CRM page (12/10): industry filter on the "Pick your edition" grid
   const edInd = $('#edInd', main);
   if (edInd) edInd.addEventListener('change', () => $$('.crm-eds > li', main).forEach(li => { li.hidden = !!edInd.value && li.dataset.edInd !== edInd.value; }));
+  const edChips = $('.ed-chips', main);
+  if (edChips) edChips.addEventListener('click', ev => {
+    const c = ev.target.closest('.tool-chip'); if (!c) return;
+    $$('.tool-chip', edChips).forEach(x => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+    $$('.ed-list > li', main).forEach(li => { li.hidden = !!c.dataset.g && li.dataset.g !== c.dataset.g; });
+  });
   // Plan cards: the lead line can wrap to two lines on some cards, which pushed their buttons lower (Primeform, Plotara).
   // Give every lead in a row the height of the tallest so prices and buttons line up (2026-12-03, same as Figma).
   const alignLeads = (root = main) => $$('.pr-cards', root).forEach(row => {

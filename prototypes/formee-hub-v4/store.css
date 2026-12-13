@@ -10002,3 +10002,18 @@ body[data-tool="picker"] .zones__zone--1 .zones__steps li { background: var(--co
 /* Face positions: the man is near the middle, the woman right of centre, so tall crops keep each face */
 .phb-fr--a img { object-position: 48% 30%; }
 .phb-fr--b img { object-position: 66% 30%; }
+
+/* AI CRM "Pick your edition" as group chips + a two column list (12/13, pages.js ED_LAYOUT 'list'; 'cards' brings back the grid) */
+.ed-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-3xl); }
+.ed-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spacing-5xl); margin: var(--spacing-2xl) 0 0; padding: 0; list-style: none; }
+.ed-list > li { border-top: var(--border-width-1) solid var(--color-neutral-200); }
+.ed-list > li[hidden] { display: none; }
+.ed-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--spacing-lg); padding: var(--spacing-xl) 0; color: var(--color-neutral-900); text-decoration: none; }
+.ed-row__ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-lg); background: var(--color-neutral-100); color: var(--color-neutral-700); transition: background .2s, color .2s; }
+.ed-row__txt { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--spacing-sm); }
+.ed-row__txt b { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-semibold); }
+.ed-row__txt small { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+.ed-row__txt span { flex-basis: 100%; margin-top: var(--spacing-1); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
+.ed-row__go { align-self: center; color: var(--color-neutral-400); transition: color .2s, transform .2s; }
+.ed-row:hover .ed-row__ico { background: var(--color-neutral-900); color: var(--color-neutral-0); }
+.ed-row:hover .ed-row__go { color: var(--color-neutral-900); transform: translateX(var(--spacing-xs)); }
