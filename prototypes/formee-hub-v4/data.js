@@ -7968,7 +7968,7 @@ window.FD = (() => {
         "scene": "crmRow",
         "pricing": "contact",
         "editions": 19,
-        "heroPhoto": "assets/industries/sales-marketing-banner.jpg",
+        "heroPhoto": "assets/tools/ai-crm-hero.jpg",
         "summary": "An AI-first CRM, with an edition built for each industry.",
         "desc": "AI CRM is one core with an edition for each industry, from hotels and retail to clinics, schools and builders. AI agents draft replies, bookings and campaigns, and your team approves anything that matters.",
         "highlights": [

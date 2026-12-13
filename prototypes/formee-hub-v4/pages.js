@@ -1158,7 +1158,7 @@
     };
     const ORDER = pg.order || ['journey', 'features', 'ai', 'extra', 'pricing', 'faq'];
     // Photo hero (AI CRM, 12/10): a page that lists editions opens like an industry page, with a wide photo instead of the product film.
-    // heroPhoto is a temporary Sales and Marketing banner until a CRM photo is chosen.
+    // heroPhoto: the AI CRM banner (12/13, exported from Figma 344:41534 with its crop and brightness).
     if (p.heroPhoto) return `
     ${S.pageHero({ title: p.name, sub: p.desc, crumbs: [['Industries', U.industries], [b.name, U.industry(b.id)], [p.short]],
       actions: `<a class="btn btn--md" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a><a class="btn btn--md btn--outline" href="#pricing"><span>See pricing</span></a>`,

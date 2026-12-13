@@ -824,3 +824,5 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-13: PostHub 9a(남성) 사진 프롬프트를 배경 단순하게 다시 씀(사용자: 작은 칸에서 너무 복잡). 새 사진 오면 posthub-clip-a.jpg 교체 + Figma 587:228 5칸 다시 채우기.
 - 2026-12-13: PostHub 9a(남성) 프롬프트를 얼굴 밝게 다시 씀(정면 창 빛, 하이키, 밝은 셔츠·벽).
 - 2026-12-13: PostHub 남성 사진 교체(사용자가 Figma 585:53030에 넣은 새 사진, 노출 +0.09 · 그림자 +0.87). 같은 사진·밝기를 Figma 9:16·4:5·1:1·16:9 칸(585:53052/53063/53073/53083)에 적용, HTML posthub-clip-a.jpg는 그 밝기 그대로 1920x1080으로 내보내 교체(임시 프레임은 삭제).
+- 2026-12-13: AI CRM 히어로 사진 프롬프트 작성(docs 10번, Figma 344:41534, 16:5, 임시 Sales and Marketing 배너 대체 예정).
+- 2026-12-13: AI CRM 페이지 히어로 사진을 Figma(344:41534)와 같게: Figma 사진을 크롭·노출(+0.18) 그대로 2560x800으로 내보내 assets/tools/ai-crm-hero.jpg, data.js ai-crm heroPhoto 교체(임시 Sales and Marketing 배너 대신). 1920 화면 에러 0.
