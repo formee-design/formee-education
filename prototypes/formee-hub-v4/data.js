@@ -13010,46 +13010,31 @@ window.FD = (() => {
         ],
         "journey": {
           "type": "signoff",
+          "rail": true,
           "title": "AI prepares each step. A named person signs it off.",
           "text": "Anything that commits the company or releases controlled information waits for the right approver.",
           "steps": [
             {
               "t": "Capture",
-              "d": "Opportunities qualified and the bid decision prepared.",
-              "checks": [
-                "Win likelihood explained",
-                "Parties screened"
-              ],
+              "d": "The bid decision, with the reasons shown.",
               "who": "Capture manager",
               "mini": "dfStCapture"
             },
             {
               "t": "Tender",
-              "d": "A requirements matrix drafted from the solicitation.",
-              "checks": [
-                "Every requirement mapped",
-                "Owners assigned"
-              ],
+              "d": "A requirements matrix from the solicitation.",
               "who": "Bid manager",
               "mini": "dfStTender"
             },
             {
               "t": "Contract",
               "d": "Clauses extracted and obligations dated.",
-              "checks": [
-                "Risky clauses flagged",
-                "Due dates tracked"
-              ],
               "who": "Contracts officer",
               "mini": "dfStContract"
             },
             {
               "t": "Export",
-              "d": "Parties screened, classification suggested and licences tracked.",
-              "checks": [
-                "Suggestion confirmed by a person",
-                "Licence checked"
-              ],
+              "d": "Parties screened, classification suggested.",
               "who": "Export control officer",
               "mini": "dfStExport"
             }
@@ -13216,6 +13201,7 @@ window.FD = (() => {
           },
       },
       "archived": [
+        {"date": "2026-12-13", "reason": "User 12/13: sign-off journey too busy (Step label, two checks, Signed chip per card). Now rail: numbered heads joined by a line, one short line, who signs off. Restore by copying back and removing rail.", "from": {"page.journey.steps": [{"t": "Capture", "d": "Opportunities qualified and the bid decision prepared.", "checks": ["Win likelihood explained", "Parties screened"], "who": "Capture manager", "mini": "dfStCapture"}, {"t": "Tender", "d": "A requirements matrix drafted from the solicitation.", "checks": ["Every requirement mapped", "Owners assigned"], "who": "Bid manager", "mini": "dfStTender"}, {"t": "Contract", "d": "Clauses extracted and obligations dated.", "checks": ["Risky clauses flagged", "Due dates tracked"], "who": "Contracts officer", "mini": "dfStContract"}, {"t": "Export", "d": "Parties screened, classification suggested and licences tracked.", "checks": ["Suggestion confirmed by a person", "Licence checked"], "who": "Export control officer", "mini": "dfStExport"}]}},
         {"date": "2026-12-10", "reason": "12/10 user: rules and roles were two same-looking 3-column sections in a row. Roles dropped: the capture, export screening and sustainment features already cover the three teams. Restore by copying back.", "extra": {"type": "roles", "title": "Built for the business side of defence work.", "text": "Start with capture and contracts, then switch on export control and sustainment when your teams need them.", "items": [["briefcase", "Capture and contracts teams", "Opportunities, tenders, requirements matrices, contracts and obligations in one place."], ["shield-check", "Export control teams", "Party screening, classification suggestions and licences, with every decision logged."], ["wrench", "Sustainment and field teams", "Asset readiness, maintenance history and an offline app for technicians."]]}, "order": ["journey", "features", "principles", "extra", "pricing", "faq"]},
         {"date": "2026-12-10", "reason": "Defence CRM folder prices now shown (user 12/10); was Custom on every card. Restore by copying back.", "from": "Priced with the Formee team", "page.plans": {"source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only.", "sub": "Planned with each organisation before it is set up.", "foot": "Priced per user with a minimum number of users, plus dedicated deployments by quote. Talk to the Formee team about your organisation.", "items": [{"name": "Core", "lead": "For capture and contracts teams.", "price": "Custom", "cta": "contact", "checks": ["CRM, tenders and requirements matrix", "Contracts and obligations", "Audit log"]}, {"name": "Professional", "lead": "Adds export control and offsets.", "price": "Custom", "cta": "contact", "checks": ["Restricted-party screening", "Classification suggestions", "Offsets and cyber evidence"]}, {"name": "Enterprise", "lead": "Adds sustainment and connections.", "price": "Custom", "cta": "contact", "checks": ["Asset readiness and reliability", "Offline technician app", "Dedicated deployment options"]}]}},
         {
@@ -13420,17 +13406,17 @@ window.FD = (() => {
             {
               "chip": "Courts and halls",
               "brief": "Community tennis and pickleball courts at dusk, floodlights on, a few players mid rally, clubhouse in the soft background",
-              "src": ""
+              "src": "assets/crm/kinetic-place-courts.jpg"
             },
             {
               "chip": "Trails and parks",
               "brief": "A guided group walk on a forest trail in the morning, a leader at the front, mixed ages, dappled light",
-              "src": ""
+              "src": "assets/crm/kinetic-place-trails.jpg"
             },
             {
               "chip": "Tours and activities",
               "brief": "Kayaks lined up at a lakeside hire jetty, an instructor helping a family fit life jackets",
-              "src": ""
+              "src": "assets/crm/kinetic-place-tours.jpg"
             }
           ]
         },

@@ -570,11 +570,11 @@
 
   // AI CRM edition -> industry whose colours its page uses (user 12/11, so the 19 edition pages are not all blue)
   const EDITION_LOOK = {
-    marketpulse: 'sales-marketing', edupulse: 'education', 'marine-crm': 'sales-marketing',
+    marketpulse: 'sales-marketing', edupulse: 'education', 'marine-crm': 'sales-marketing', retailpulse: 'sales-marketing',
     carepulse: 'health', agricore: 'health',
-    kinderpulse: 'childcare', buildpulse: 'childcare',
+    kinderpulse: 'childcare', buildpulse: 'real-estate',
     estatepulse: 'real-estate', hospitalitypulse: 'real-estate',
-    retailpulse: 'sports', 'sports-crm': 'sports', 'fitness-crm': 'sports', kinetic: 'sports',
+    'sports-crm': 'sports', 'fitness-crm': 'sports', kinetic: 'sports',
     'defence-crm': 'security', autopulse: 'security',
     legalcrm: 'hr', tessera: 'hr', 'pulse-ledger': 'hr', 'logistics-crm': 'hr'
   };
@@ -777,7 +777,15 @@
           <span class="bat__lane bat__lane--bot">${S.I('user-check', 16)}${j.lanes[1]}</span>
           ${j.steps.map((st, i) => `<div class="bat__ok" style="grid-column:${i + 2}"><span class="bat__who"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('')}</i>${st.who}</span><span class="bat__check">${S.I('circle-check', 16)}${st.ok}</span></div>`).join('')}
         </div>`;
-    const signoff = j => `
+    // rail (Defence 12/13): big numbered step heads joined by a line, then a card with the AI draft, one line and who signs off
+    const signoffRail = j => `
+        <ol class="signoff signoff--rail r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
+          <li class="signoff__step">
+            <div class="signoff__head"><span class="signoff__no">${i + 1}</span><h3>${st.t}</h3></div>
+            <div class="signoff__card">${st.mini && SCENES[st.mini] ? `<div class="signoff__art" aria-hidden="true">${SCENES[st.mini]()}</div>` : ''}<p>${st.d}</p>
+              <span class="signoff__who signoff__who--rail"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('').slice(0, 2)}</i><span><b>${st.who}</b> signs off</span>${S.I('circle-check', 16)}</span></div></li>`).join('')}
+        </ol>`;
+    const signoff = j => j.rail ? signoffRail(j) : `
         <ol class="signoff r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
           <li class="signoff__step${st.mini ? ' has-art' : ''}">${st.mini && SCENES[st.mini] ? `<div class="signoff__art" aria-hidden="true">${SCENES[st.mini]()}</div>` : ''}<span class="signoff__num">Step ${i + 1}</span><h3>${st.t}</h3><p>${st.d}</p>
             <ul class="signoff__list">${st.checks.map(c => `<li>${S.I('circle-check', 16)}${c}</li>`).join('')}</ul>

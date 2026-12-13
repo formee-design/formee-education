@@ -10135,3 +10135,106 @@ body[data-tool="picker"] .zones__zone--1 .zones__steps li { background: var(--co
 .cbt:has(.cbt-leg li[data-a="draft"]:focus-visible) .cbt-win [data-a="draft"],
 .cbt:has(.cbt-leg li[data-a="ok"]:focus-visible) .cbt-win [data-a="ok"] { opacity: 1; }
 .cbt-convo > *, .cbt-cap { transition: opacity .25s; }
+
+/* KinderPulse colours from the Figma frame (12/13): play button in c2, service pills in badge orange,
+   the child's record and Ask KinderPulse in brand blue, feature icons in badge orange text, flipped stages mirror the gradient. */
+body[data-tool="kinderpulse"] .tp-frame--light .tp-film__play { background: var(--c2); }
+body[data-tool="kinderpulse"] .tp-statement__pills li { background: var(--color-badge-orange-bg); }
+body[data-tool="kinderpulse"] .tp-statement__pills svg { color: var(--color-badge-orange-text); }
+body[data-tool="kinderpulse"] .rec__cols::before { border-top-color: color-mix(in srgb, var(--color-brand-primary) 30%, transparent); }
+body[data-tool="kinderpulse"] .rec__dot { background: var(--color-brand-primary); }
+body[data-tool="kinderpulse"] .rec__fields div { background: var(--color-brand-primary-light); box-shadow: inset 3px 0 0 var(--color-brand-primary); }
+body[data-tool="kinderpulse"] .ask__ico { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+body[data-tool="kinderpulse"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="kinderpulse"] .kd .ed-h > svg, body[data-tool="kinderpulse"] .kd-ico, body[data-tool="kinderpulse"] .kd-say--ai small,
+body[data-tool="kinderpulse"] .kd-offer > svg, body[data-tool="kinderpulse"] .kd-due > svg, body[data-tool="kinderpulse"] .kd-plain > svg { color: var(--color-badge-orange-text); }
+
+/* EstatePulse colours from the Figma frame (12/13): warmer film, rose-500 for icons and warnings (badge red bg behind them),
+   Calling on automation in brand blue, no outline on the top offer, flipped stages mirror the gradient. */
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light { --film: var(--color-badge-orange-text); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__side i { background: color-mix(in srgb, var(--film) 20%, transparent); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__side i.is-accent { background: color-mix(in srgb, var(--film) 50%, transparent); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__play { background: color-mix(in srgb, var(--color-scale-orange-600) 85%, var(--color-scale-orange-200)); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__chart i,
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__chart i:nth-child(n+4) { background: linear-gradient(to bottom, transparent, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 50%, var(--color-scale-orange-500)) 32%, transparent) 40%); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-frame__body--film { background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 80%, var(--color-neutral-380)) 28%, transparent), transparent 100%), radial-gradient(70% 80% at 0% 100%, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 50%, var(--color-scale-orange-500)) 10%, transparent), transparent 100%), var(--color-neutral-50); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-statement__pills li { background: var(--color-badge-red-bg); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-statement__pills svg { color: var(--color-scale-rose-500); }
+body[data-tool="estatepulse"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="estatepulse"] .et3 .ed-h > svg, body[data-tool="estatepulse"] .et3-draft small, body[data-tool="estatepulse"] .et3-consent svg:not(:last-child),
+body[data-tool="estatepulse"] .et3-lead > svg, body[data-tool="estatepulse"] .et3-mode, body[data-tool="estatepulse"] .et3-bal > small svg,
+body[data-tool="estatepulse"] .et3-lock li.is-wait, body[data-tool="estatepulse"] .et3-receipts .is-rev { color: var(--color-scale-rose-500); }
+body[data-tool="estatepulse"] .et3-tile__ico { background: var(--color-badge-red-bg); color: var(--color-scale-rose-500); }
+body[data-tool="estatepulse"] .et3-stop.is-miss .et3-ring { --ring: var(--color-scale-rose-500); }
+body[data-tool="estatepulse"] .et3-stop.is-miss .ui-chip--orange, body[data-tool="estatepulse"] .et3-phone__top .ui-chip--orange { background: var(--color-badge-red-bg); color: var(--color-scale-rose-500); }
+body[data-tool="estatepulse"] .et3-tile.is-auto { box-shadow: var(--shadow-popover); }
+body[data-tool="estatepulse"] .et3-tile.is-auto .et3-tile__ico { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+body[data-tool="estatepulse"] .et3-tile.is-auto .et3-mode { color: var(--color-brand-primary); }
+body[data-tool="estatepulse"] .et3 .et3-offer--2 { box-shadow: var(--shadow-modal); }
+body[data-tool="estatepulse"] .et3-shots--photo .is-flag::after { box-shadow: inset 0 0 0 1.5px var(--color-scale-rose-500); }
+
+/* BuildPulse colours from the Figma frame (12/13): real-estate look (pages.js), the same film and service pills as EstatePulse,
+   rose-500 in place of c2 inside the feature graphics with badge red tiles, Ask BuildPulse in brand blue, flipped stages mirror the gradient. */
+body[data-tool="buildpulse"] .bd { --c2: var(--color-scale-rose-500); --bd-tint: var(--color-badge-red-bg); }
+body[data-tool="buildpulse"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="buildpulse"] .bd-slot > b { background: var(--c2); color: var(--color-neutral-0); }
+body[data-tool="buildpulse"] .bd-slot.is-on { box-shadow: none; }
+body[data-tool="buildpulse"] .bd-by { color: var(--color-brand-primary); }
+body[data-tool="buildpulse"] .bd-flag { background: var(--color-badge-red-bg); box-shadow: var(--shadow-popover), inset var(--spacing-2) 0 0 var(--c2); }
+body[data-tool="buildpulse"] .bd-flag > svg { color: var(--c2); }
+body[data-tool="buildpulse"] .bd-phone { box-shadow: var(--shadow-popover); }
+body[data-tool="buildpulse"] .ask__ico { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+body[data-tool="buildpulse"] .phz__gate { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+
+/* Logistics CRM colours from the Figma frame (12/13, 415:162066): film bars and glow lean blue-violet, softer side items,
+   service pills and all graphic accents in badge purple (text and bg); company AI bars keep the c1 to violet gradient. */
+body[data-tool="logistics-crm"] .tp-frame--light .tp-film__side i { background: color-mix(in srgb, color-mix(in srgb, var(--color-scale-purple-300) 85%, var(--color-scale-purple-500)) 16%, transparent); }
+body[data-tool="logistics-crm"] .tp-frame--light .tp-film__side i.is-accent { background: color-mix(in srgb, color-mix(in srgb, var(--color-scale-purple-300) 85%, var(--color-scale-purple-500)) 40%, transparent); }
+body[data-tool="logistics-crm"] .tp-frame--light .tp-film__chart i,
+body[data-tool="logistics-crm"] .tp-frame--light .tp-film__chart i:nth-child(n+4) { background: linear-gradient(to bottom, transparent, color-mix(in srgb, color-mix(in srgb, var(--color-brand-violet) 70%, var(--color-scale-blue-400)) 32%, transparent) 40%); }
+body[data-tool="logistics-crm"] .tp-frame--light .tp-frame__body--film { background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, color-mix(in srgb, var(--color-brand-violet) 60%, var(--color-scale-blue-300)) 22%, transparent), transparent 100%), var(--color-neutral-50); }
+body[data-tool="logistics-crm"] .tp-statement__pills li { background: var(--color-badge-purple-bg); }
+body[data-tool="logistics-crm"] .tp-statement__pills svg { color: var(--color-badge-purple-text); }
+body[data-tool="logistics-crm"] .lo { --c2: var(--color-badge-purple-text); --lo-tint: var(--color-badge-purple-bg); }
+body[data-tool="logistics-crm"] .lo-paper__l { background: var(--color-badge-purple-bg); }
+body[data-tool="logistics-crm"] .lo .ui-bar i { background: linear-gradient(90deg, var(--c1), var(--color-brand-violet)); }
+body[data-tool="logistics-crm"] .lo-co__r.is-warn .ui-bar i { background: var(--color-badge-orange-text); }
+body[data-tool="logistics-crm"] .lo-m__ask:not(.lo-m__ask--warn) { box-shadow: inset 0 0 0 var(--border-width-1) var(--color-brand-violet); }
+body[data-tool="logistics-crm"] .lo-rem > span.is-on { background: var(--color-badge-teal-bg); color: var(--color-neutral-900); }
+
+/* Defence CRM sign-off rail (12/13): numbered heads on one line across the four steps, lighter cards */
+.signoff--rail { gap: var(--spacing-2xl); }
+.signoff--rail .signoff__step { padding: 0; border: 0; background: none; border-radius: 0; gap: var(--spacing-lg); }
+.signoff__head { position: relative; display: flex; align-items: center; gap: var(--spacing-md); }
+.signoff__head h3 { font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs); font-weight: var(--font-weight-medium); }
+.signoff__no { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--spacing-4xl); height: var(--spacing-4xl); border-radius: var(--radius-full); background: var(--color-neutral-900); color: var(--color-neutral-0); font-size: var(--font-size-text-2xl); line-height: 1; font-weight: var(--font-weight-semibold); box-shadow: 0 0 0 var(--spacing-sm) var(--color-neutral-0); }
+.signoff--rail .signoff__step:not(:last-child) .signoff__head::after { content: ""; flex: 1; height: 0; margin-right: calc(var(--spacing-2xl) * -1); border-top: var(--border-width-1) dashed var(--color-neutral-300); }
+.signoff__card { flex: 1; display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-xl); background: var(--color-neutral-0); border: var(--border-width-1) solid var(--color-neutral-200); }
+.signoff--rail .signoff__art { margin: 0; }
+.signoff--rail .signoff__card > p { padding: 0 var(--spacing-xs); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-700); }
+.signoff__who--rail { display: flex; align-items: center; gap: var(--spacing-sm); margin: auto 0 0; padding: var(--spacing-md) var(--spacing-xs) var(--spacing-xs); border-top: var(--border-width-1) solid var(--color-neutral-150); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-500); }
+.signoff__who--rail > i { flex: none; display: grid; place-items: center; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); background: var(--color-neutral-100); color: var(--color-neutral-800); font-style: normal; font-size: var(--font-size-text-3xs); font-weight: var(--font-weight-bold); }
+.signoff__who--rail > span { flex: 1; min-width: 0; }
+.signoff__who--rail > svg { flex: none; color: var(--color-badge-green-text); }
+
+/* Kinetic Recreation Cloud = Figma 457:51467 (12/13): flipped stages, blue courts and jetty, green lake, pink storm bars, rose accents */
+body[data-tool="kinetic"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="kinetic"] .kz-head > svg, body[data-tool="kinetic"] .kz-pin.is-title > svg, body[data-tool="kinetic"] .kz-pass { color: var(--color-scale-rose-500); }
+body[data-tool="kinetic"] .kz-plan__bg { fill: var(--color-neutral-0); }
+body[data-tool="kinetic"] .kz-ct__s { fill: var(--color-brand-primary-pale); }
+body[data-tool="kinetic"] .kz-ct__s--p { fill: var(--color-brand-primary-mid); }
+body[data-tool="kinetic"] .kz-ct__s--k { fill: var(--color-brand-primary); }
+body[data-tool="kinetic"] .kz-tag.is-b, body[data-tool="kinetic"] .kz-tag.is-a, body[data-tool="kinetic"] .kz-tag.is-n { color: var(--color-neutral-900); }
+body[data-tool="kinetic"] .kz-map__lake { fill: var(--color-badge-green-text); }
+body[data-tool="kinetic"] .kz-jetty { background: var(--color-neutral-75); }
+body[data-tool="kinetic"] .kz-pier { background: var(--color-brand-primary-soft); border-bottom-color: var(--color-brand-primary); }
+body[data-tool="kinetic"] .kz-pier > svg, body[data-tool="kinetic"] .kz-pier b { color: var(--color-neutral-0); }
+body[data-tool="kinetic"] .kz-pier small { color: color-mix(in srgb, var(--color-neutral-0) 85%, transparent); }
+body[data-tool="kinetic"] .kz-k, body[data-tool="kinetic"] .kz-k--p { background: var(--color-brand-primary); }
+body[data-tool="kinetic"] .kz-k b { background: var(--color-brand-primary-dark); }
+body[data-tool="kinetic"] .kz-k.is-out { background: transparent; border-color: var(--color-brand-primary); }
+body[data-tool="kinetic"] .kz-badge { border-top-color: var(--color-brand-primary-soft); }
+body[data-tool="kinetic"] .kz-chart__c i.is-hi { background: var(--color-brand-accent); }
+body[data-tool="kinetic"] .kz-msg.is-in { background: var(--color-neutral-100); color: var(--color-avatar-blue-fg); }
+body[data-tool="kinetic"] .kz-meter__ok { background: var(--color-brand-accent); }
+body[data-tool="kinetic"] .kz-meter__over { background: var(--color-scale-rose-500); }
