@@ -244,6 +244,83 @@
         }).join('')}
         </div>`;
 
+  // Pricing page v2 draft (12/15, user: 40+ products made the list hard to read; open with pricing.html?v=2 to compare).
+  // The prices most tools share go once into three cards on top; below, every tool is one row of the same shape
+  // (name, how it is priced, starting price), still grouped by industry; a row opens in place to show all its prices.
+  const V2 = q.get('v') === '2';
+  const v2Kind = p => p.external ? 'site' : p.slug === 'ai-crm' ? 'own' : isContact(p) ? 'team' : p.page && p.page.plans ? 'own' : 'std';
+  const V2_KIND = { std: 'Standard plans', own: 'Own plans', team: 'Talk to Our Team', site: 'Own site' };
+  const v2Unit = it => it.unit ? `<small>${it.unit[0] === '/' ? '' : ' '}${it.unit}</small>` : '';
+  const v2From = pl => { const it = pl.items.find(x => x.m != null); if (it) return `From ${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}<small>${it.unit || '/mo'}</small>`; const f = pl.items[0]; return `${/^[A-Z]*\$/.test(f.price) && pl.items.length > 1 ? 'From ' : ''}${f.price}${v2Unit(f)}`; }; // no From on Free, Custom or a share of the order (Picker)
+  const v2Lines = list => `<ul class="v2-lines">${list.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>`;
+  const v2Plan = it => it.m != null ? `${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}<small>${it.unit || '/mo'}</small>` : `${it.price}${v2Unit(it)}`;
+  const v2Head = (id, name, tag, tagCls, from) => `
+              <button class="v2-row__head" type="button" aria-expanded="false" aria-controls="${id}">
+                <span class="v2-row__name">${name}</span>
+                <span class="v2-tag v2-tag--${tagCls}">${tag}</span>
+                <span class="v2-row__from">${from}</span>
+                <span class="v2-row__chev">${S.I('chevron-down', 20)}</span>
+              </button>`;
+  const v2Row = (b, p) => {
+    const k = v2Kind(p), id = `v2-${b.id}-${p.slug}`;
+    let from, body;
+    if (k === 'site') {
+      from = `<span class="v2-muted">On the ${p.name} site</span>`;
+      body = `<p>${p.name} has its own plans and free trial on the ${p.name} site.</p><a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`;
+    } else if (k === 'team') {
+      from = `<span class="v2-muted">${p.contactNote || 'Priced for your site'}</span>`;
+      body = `<p>${p.contactNote ? `${p.contactNote}. ` : ''}${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`;
+    } else if (p.slug === 'ai-crm') {
+      const launch = crmLaunch(), lp = launch[0].page.plans;
+      from = `${v2From(lp)}<small>on launch plans</small>`; // other editions start lower or higher (Sports CRM free, Tessera $23 a user), so not a plain From
+      body = `<div class="v2-crm">
+              <div class="v2-crm__launch"><h4>Launch plans<small>${launch.length} editions</small></h4>${v2Lines(lp.items.map(it => [it.name, v2Plan(it)]))}<p>${launch.map(e => `<a href="${U.tool(e)}">${e.name}</a>`).join(', ')}</p></div>
+              <div class="v2-crm__own"><h4>Editions with their own plans<small>${crmOwn().length} editions</small></h4><ul class="v2-lines">${crmOwn().map(e => `<li><a href="${U.tool(e)}#pricing">${e.name}</a><b>${v2From(e.page.plans)}</b></li>`).join('')}</ul></div>
+            </div><a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`;
+    } else if (k === 'own') {
+      from = v2From(p.page.plans);
+      body = `${v2Lines(p.page.plans.items.map(it => [it.name, v2Plan(it)]))}<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`;
+    } else {
+      from = `From ${priceSpan(toolPrice(p, paid[0], 'm'), toolPrice(p, paid[0], 'a'))}<small>/mo</small>`;
+      body = `${v2Lines(paid.map(t => [t.name, `${priceSpan(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))}<small>/mo</small>`]))}${S.BUY_ON ? cartBtn(p.slug, `${p.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`}`;
+    }
+    const name = `${p.name}${p.slug === 'ai-crm' ? `<small>${CRM_EDITIONS.length} editions</small>` : ''}`;
+    return `
+            <li class="v2-row" data-kind="${k === 'site' ? 'own' : k}">${v2Head(id, name, V2_KIND[k], k, from)}
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner">${body}</div></div>
+            </li>`;
+  };
+  const v2Bundle = b => {
+    const bd = bundleFor(b.id); if (!bd) return '';
+    const tools = b.products.filter(p => bd.tools.includes(p.slug)), id = `v2-${b.id}-bundle`;
+    const from = `From ${priceSpan(bundlePrice(tools, paid[0], 'm'), bundlePrice(tools, paid[0], 'a'))}<small>/mo</small>`;
+    const body = `${v2Lines(paid.map(t => [t.name, `${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'))}<small>/mo</small> <s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'))}</s>`]))}${S.BUY_ON ? cartBtn(bd.id, `${bd.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>`}`;
+    return `
+            <li class="v2-row v2-row--bundle" data-kind="std">${v2Head(id, `${bd.name}<small>Every ${b.name} tool</small>`, `Save ${PRICING.bundleDiscount}%`, 'bundle', from)}
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner">${body}</div></div>
+            </li>`;
+  };
+  const v2Page = () => {
+    const launch = crmLaunch(), lp = launch[0] && launch[0].page.plans;
+    const all = BUSINESSES.flatMap(b => b.products.filter(p => !p.status));
+    const nStd = all.filter(p => v2Kind(p) === 'std').length;
+    const card = (icon, h, sub, lines) => `<article class="v2-card"><span class="v2-card__ic">${S.I(icon, 20)}</span><h3>${h}</h3><p>${sub}</p>${v2Lines(lines)}</article>`;
+    const live = b => b.products.filter(p => !p.status).length;
+    return `
+        <div class="v2-cards r up">
+          ${card('layers', 'Standard plans', `The same three plans for ${nStd} software tools, with a free trial.`, paid.map(t => [t.name, `${priceSpan(t.monthly, t.annual_monthly)}<small>/mo</small>`]))}
+          ${lp ? card('users', 'AI CRM launch plans', `Shared by ${launch.length} AI CRM editions. Enterprise is planned with the Formee team.`, lp.items.filter(it => it.m != null).map(it => [it.name, `${priceSpan(it.m, it.a)}<small>/mo</small>`])) : ''}
+          ${card('package', 'Industry bundles', `Every tool in an industry on one subscription, ${PRICING.bundleDiscount}% less than one by one.`, PRICING.bundles.map(bd => { const tools = BUSINESSES.flatMap(x => x.products).filter(p => bd.tools.includes(p.slug)); return [bd.name, `From ${priceSpan(bundlePrice(tools, paid[0], 'm'), bundlePrice(tools, paid[0], 'a'))}<small>/mo</small>`]; }))}
+        </div>
+        <div class="v2-filter r up" role="group" aria-label="How it is priced">${[['all', 'All'], ['std', 'Standard plans'], ['own', 'Own plans'], ['team', 'Talk to Our Team']].map(([k, t], i) => `<button class="v2-chip${i ? '' : ' is-on'}" type="button" data-kind="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
+        <div class="v2-list">${indOrdered().map(b => `
+          <section class="v2-group r up" data-ind="${b.id}">
+            <header class="v2-group__head"><span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 18)}</span><h2>${b.name}</h2><span class="v2-group__n">${live(b)} ${live(b) > 1 ? 'tools' : 'tool'}</span><a class="v2-group__more" href="${U.industry(b.id)}"><span>Overview</span>${ARROW}</a></header>
+            <ul class="v2-rows">${pricedFirst(b.products.filter(p => !p.status)).map(p => v2Row(b, p)).join('')}${v2Bundle(b)}</ul>
+          </section>`).join('')}
+        </div>`;
+  };
+
   // One industry chosen (user 12/03, recommended option): the same price list for that industry only, every tool with its own
   // button so one tool can be bought on its own, and the bundle as a card on the right. Tools with their own plans stay in the list
   // with their plan names and a See plans button to the tool page (12/03: a separate Lumina block stood out).
@@ -1388,9 +1465,9 @@
       <div class="container">
         <div class="pricing-controls pricing-controls--split r up">
           ${S.billingToggleHTML('billingPage')}
-          <label class="ind-select"><span>Your industry</span><select id="priceIndustry"><option value="">All industries</option>${indOrdered().map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>
+          <label class="ind-select"><span>Your industry</span><select id="${V2 ? 'priceIndustry2' : 'priceIndustry'}"><option value="">All industries</option>${indOrdered().map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>
         </div>
-        <div class="price-pane" data-pane="tools">${allPrices()}</div>
+        <div class="price-pane" data-pane="tools">${V2 ? v2Page() : allPrices()}</div>
         <div id="industryPricing" hidden></div>
         <div class="plan-foot r up">
           <div class="plan-foot__inc">
@@ -1742,6 +1819,18 @@
     };
     const pre = q.get('industry'); if (pre && BUSINESSES.some(b => b.id === pre)) { sel.value = pre; show(pre); }
     sel.addEventListener('change', () => show(sel.value));
+  } }
+  // Pricing v2 draft (12/15): open a row in place, filter by how it is priced, and the industry picker keeps only that industry
+  { const list = $('.v2-list'); if (list) {
+    list.addEventListener('click', e => { const h = e.target.closest('.v2-row__head'); if (!h) return; const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(open)); $('#' + h.getAttribute('aria-controls')).hidden = !open; });
+    let kind = 'all', ind = '';
+    const apply = () => {
+      $$('.v2-row', list).forEach(r => { r.hidden = kind !== 'all' && r.dataset.kind !== kind; });
+      $$('.v2-group', list).forEach(g => { g.hidden = !!(ind && g.dataset.ind !== ind) || !$$('.v2-row', g).some(r => !r.hidden); });
+    };
+    $$('.v2-chip').forEach(c => c.addEventListener('click', () => { kind = c.dataset.kind; $$('.v2-chip').forEach(x => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); apply(); }));
+    const sel = $('#priceIndustry2'); if (sel) { const pre = q.get('industry'); if (pre) sel.value = pre; ind = sel.value; sel.addEventListener('change', () => { ind = sel.value; apply(); }); }
+    apply();
   } }
   // Pricing tabs
   const tabs = $('#priceTabs');
