@@ -303,10 +303,10 @@
   const v2Page = () => {
     // 12/15 (user): the three summary cards on top were removed; every price is in the rows below (the cards CSS .v2-card* is kept)
     const live = b => b.products.filter(p => !p.status).length;
-    // 12/15 (user): one line for the Standard plans so the plan word in the rows has its prices (See these tools removed 12/15)
+    // 12/15 (user): one line for the Standard plans so the plan word in the rows has its prices (See these tools removed 12/15; the thin line became a three-column panel 12/15, user: too low, it looked unsure)
     const nStd = BUSINESSES.flatMap(b => b.products.filter(p => !p.status)).filter(p => v2Kind(p) === 'std').length;
     return `
-        <div class="v2-std r up"><span class="v2-std__name">Standard plans</span><span class="v2-std__prices">${paid.map(t => `<span>${t.name} <b>${priceSpan(t.monthly, t.annual_monthly)}</b></span>`).join('<i aria-hidden="true">·</i>')}<small>/mo</small></span><span class="v2-std__note">The same three plans for ${nStd} software tools, with a free trial.</span></div>
+        <div class="v2-std2 r up"><div class="v2-std2__head"><h2>Standard plans</h2><p>The same three plans for ${nStd} software tools, with a free trial.</p></div>${paid.map(t => `<div class="v2-std2__plan"><span class="v2-std2__name">${t.name}</span><p class="v2-std2__price"><b>${priceSpan(t.monthly, t.annual_monthly)}</b><small>/month</small></p></div>`).join('')}</div>
         <div class="v2-filter r up" role="group" aria-label="How it is priced">${[['all', 'All'], ['std', 'Standard plans'], ['own', 'Own plans'], ['team', 'Talk to Our Team']].map(([k, t], i) => `<button class="v2-chip${i ? '' : ' is-on'}" type="button" data-kind="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
         <div class="v2-list">${indOrdered().map(b => `
           <section class="v2-group r up" data-ind="${b.id}">

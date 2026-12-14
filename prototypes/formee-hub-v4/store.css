@@ -10824,3 +10824,14 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-tag { padding: 0; border-radius: 0; background: none !important; font-size: var(--font-size-text-md); font-weight: var(--font-weight-regular); color: var(--color-neutral-600) !important; }
 .v2-tag--bundle { padding: 2px var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-badge-green-bg) !important; color: var(--color-badge-green-text) !important; font-size: var(--font-size-text-xs); font-weight: var(--font-weight-semibold); }
 .v2-std__name { font-size: var(--font-size-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+/* Pricing v2 (12/15, user: the thin Standard plans line looked unsure): a panel, title on the left, the three plans in columns */
+.v2-std2 { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); align-items: stretch; margin-top: var(--spacing-3xl); border: var(--border-width-1) solid var(--color-neutral-150); border-radius: var(--radius-xl); background: var(--color-neutral-25); }
+.v2-std2__head { padding: var(--spacing-2xl); }
+.v2-std2__head h2 { margin: 0 0 var(--spacing-xs); font-size: var(--font-size-text-xl); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.v2-std2__head p { margin: 0; max-width: 300px; font-size: var(--font-size-text-md); color: var(--color-neutral-600); }
+.v2-std2__plan { display: flex; flex-direction: column; justify-content: center; padding: var(--spacing-2xl); border-left: var(--border-width-1) solid var(--color-neutral-150); }
+.v2-std2__name { font-size: var(--font-size-text-md); color: var(--color-neutral-600); }
+.v2-std2__price b { font-size: var(--font-size-display-md); line-height: var(--line-height-display-md); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--color-neutral-900); }
+.v2-std2__price small { margin-left: var(--spacing-2); font-size: var(--font-size-text-sm); color: var(--color-neutral-500); }
+.v2-std2 + .v2-filter { margin-top: var(--spacing-2xl); }
+.v2-std2__price { margin: var(--spacing-xs) 0 0; display: flex; align-items: baseline; }
