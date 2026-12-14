@@ -178,6 +178,20 @@
   // Price list rows, shared by "All industries" and one chosen industry (pricing page, 2026-12-03)
   const apCell = (m, a) => `<td class="ap-price"><b>${priceSpan(m, a, '$')}</b><small>/mo</small></td>`;
   const apPlanList = pl => pl.items.map(it => `<span class="ap-plan"><b>${it.name}</b> ${it.m != null ? `${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}${it.unit || '/mo'}` : `${it.price}${it.unit ? (it.unit[0] === '/' ? '' : ' ') + it.unit : ''}`}</span>`).join(''); // 12/10: space before word units (Picker "6% of the order"); the plan's own currency (Pulse Ledger A$)
+  // AI CRM on the price list (12/14, user: every edition's price on the pricing page, not only on the AI CRM page):
+  // one row for the launch plans with the ten editions on them (PRICING.launchPricing.crm.tools, the CEO email list) linked by name,
+  // then one row per edition with its own plans (A to Z), each with See plans to its edition page.
+  const crmLaunch = () => CRM_EDITIONS.filter(e => e.page && e.page.plans && PRICING.launchPricing.crm.tools.includes(e.name)).sort((x, y) => x.name.localeCompare(y.name));
+  const crmOwn = () => CRM_EDITIONS.filter(e => !e.status && e.page && e.page.plans && !PRICING.launchPricing.crm.tools.includes(e.name)).sort((x, y) => x.name.localeCompare(y.name));
+  const edRow = (e, act, label = 'AI CRM edition') => `<tr class="ap-ed"><th scope="row"><a class="ap-tool ap-ed__name" href="${U.tool(e)}"><span>${e.name}</span></a><small>${label}</small></th><td class="ap-wide" colspan="${paid.length}"><span class="ap-plans">${apPlanList(e.page.plans)}</span></td>${act ? `<td class="ap-act"><a class="btn btn--md btn--outline" href="${U.tool(e)}#pricing"><span>See plans</span></a></td>` : ''}</tr>`;
+  const crmRows = (b, p, { act = false } = {}) => {
+    const launch = crmLaunch(), lp = launch[0] && launch[0].page.plans;
+    if (!lp) return [];
+    const names = launch.map(e => `<a href="${U.tool(e)}">${e.name}</a>`);
+    const list = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+    const head = `<tr class="ap-crm"><th scope="row"><a class="ap-tool" href="${U.tool(p)}">${p.name}</a><small>Launch plans</small></th><td class="ap-wide" colspan="${paid.length}"><span class="ap-plans">${apPlanList({ items: lp.items.filter(it => it.m != null) })}</span><span class="ap-note ap-crm__eds">For ${launch.length} editions: ${list}. Enterprise is planned with the Formee team.</span></td>${act ? `<td class="ap-act"><a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a></td>` : ''}</tr>`;
+    return [head, ...crmOwn().map(e => edRow(e, act))];
+  };
   // act: add a last column with each tool's own button (one industry chosen), so a single tool can be bought on its own
   const apRow = (b, p, { act = false, plans = true } = {}) => {
     if (p.status) return '';
@@ -186,13 +200,15 @@
     const name = `<th scope="row"><a class="ap-tool" href="${p.external ? p.href : U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}</a></th>`;
     const btn = html => act ? `<td class="ap-act">${html}</td>` : '';
     if (p.external) return `<tr>${name}${wide(`<span class="ap-note">Own plans on the ${p.name} site</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`)}</tr>`;
-    // AI CRM (12/10): the launch plans ten editions share (12/14: AutoPulse, LegalCRM, Marine and Aquatic CRM added), then a link to every edition's plans on the AI CRM page
-    if (p.slug === 'ai-crm') { const lp = (CRM_EDITIONS.find(e => e.page && e.page.plans && e.page.plans.items.some(it => it.name === 'Scale')) || {}).page; // one of the ten on the shared launch plans (12/10: MarketPulse got its own A$ cart plans, so not "the first with buy")
-      if (lp) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList({ items: lp.plans.items.filter(it => it.m != null) })}</span><span class="ap-note">Ten editions on the launch plans. Other editions have their own plans.</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`)}</tr>`; }
+    if (p.slug === 'ai-crm') return crmRows(b, p, { act }).join(''); // 12/14: a group of rows, see crmRows (callers use apRows so the bundle rowspan counts them)
     if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">${p.contactNote || 'Priced with the Formee team for your site'}</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
     if (p.page && p.page.plans) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList(p.page.plans)}</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`)}</tr>`;
     return `<tr>${name}${paid.map(t => apCell(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}${btn(S.BUY_ON ? cartBtn(p.slug, `${p.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`)}</tr>`;
   };
+  // Rows of one industry: AI CRM spreads into its edition rows (12/14)
+  const apRows = (b, opts) => pricedFirst(b.products).flatMap(p => p.slug === 'ai-crm' && !p.status ? crmRows(b, p, opts) : [apRow(b, p, opts)]).filter(Boolean);
+  // One industry chosen (12/14): its AI CRM editions (IND_EDITIONS, as on the industry pages) close the list
+  const indEdRows = b => b.products.some(p => p.slug === 'ai-crm') ? [] : indEditions(b).map(e => edRow(e, true));
   // Plan headers only when the industry has a tool on the shared plans (Childcare, Health: contact tools only, so no Basic / Standard / Premium)
   const apHasTiers = b => b.products.some(p => !p.status && !p.external && !isContact(p) && !(p.page && p.page.plans));
   const apHead = b => apHasTiers(b) ? paid.map(t => `<th>${t.name}</th>`).join('') : `<th colspan="${paid.length}"></th>`;
@@ -211,7 +227,7 @@
   const allPrices = () => `
         <div class="ap-groups">${indOrdered().map(b => {
           const bd = bundleFor(b.id);
-          const rows = pricedFirst(b.products).map(p => apRow(b, p, { act: S.BUY_ON })).filter(Boolean); // Add to cart on the All industries list too (12/07)
+          const rows = apRows(b, { act: S.BUY_ON }); // Add to cart on the All industries list too (12/07)
           return `
           <article class="pl-group ap-group r up" data-ind="${b.id}">
             <div class="pl-group__head">
@@ -233,7 +249,7 @@
   // with their plan names and a See plans button to the tool page (12/03: a separate Lumina block stood out).
   const industryList = b => {
     const bd = bundleFor(b.id);
-    const rows = pricedFirst(b.products).map(p => apRow(b, p, { act: true })).filter(Boolean);
+    const rows = apRows(b, { act: true }).concat(indEdRows(b));
     const tools = bd ? b.products.filter(p => bd.tools.includes(p.slug)) : [];
     const short = n => n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0];
     const card = bd ? `
@@ -252,7 +268,7 @@
             <tbody style="${vars(b)}">${rows.join('')}</tbody>
           </table>${card}
         </div>
-        ${b.products.some(p => !p.status && !isContact(p)) ? `<p class="pricing__note">Prices in US dollars per month, before tax. ${PRICING.pending}.</p>` : '' /* no price note when every tool is priced with the team (Health, Childcare), 12/03 */}
+        ${b.products.some(p => !p.status && !isContact(p)) || indEdRows(b).length ? `<p class="pricing__note">Prices in US dollars per month, before tax${b.products.some(p => p.slug === 'ai-crm') ? ', except prices marked A$, which are in Australian dollars' : ''}. ${PRICING.pending}.</p>` : '' /* no price note when every tool is priced with the team (Health, Childcare), 12/03 */}
     </div>` : ''}`;
   };
 
