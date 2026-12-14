@@ -866,3 +866,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-14 Figma 587:37 (PostHub statement) The final post 이미지 크게: 오른쪽 열 280 → 360(왼쪽 1000 → 920, 작업 행 FILL), final post 카드 높이를 왼쪽 카드에 맞춤, 9:16 / 1:1 / 16:9 프레임 25/44/78 x 44 → 46/82/146 x 82, 비율 라벨은 프레임 안 왼쪽 아래 흰 태그로. 프레임 이름 "Image 9:16" 등. 사진 프롬프트 12a, 12b를 docs/2026-12-12-feature-photo-prompts.md에 추가. HTML 미반영.
 - 2026-12-14 PostHub final post 프롬프트 12a, 12b 인물 변경: 커피 사장 대신 새 인물(20대 후반 여성, 꽃집 사장, 웨이브 적갈색 머리, 세이지 그린 셔츠, 흰 벽 배경).
 - 2026-12-14 Figma 587:398 (PostHub "Nothing posts until you say yes") 승인 카드: 사진 34x61 → 77x137, 비율 타일 4개를 사진 오른쪽 제목/칩 아래로 옮기고 작게(80x92 → 59x70, 회색 박스 높이 32 → 16, 비율 Text/xs, Direct/Assisted Text/2xs). 카드 높이 268 → 236. HTML 미반영.
+- 2026-12-14 Figma CRM 섹션(327:145214) 페이지 프레임 순서를 HTML과 같게: AI CRM 먼저, 에디션 19개 A-Z(AgriCore … Well-being & Fitness), x 124부터 2160 간격, 레이어 목록도 같은 순서. 'Frame 1410115450'(310x310)은 그대로.
