@@ -898,3 +898,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 가격 v2 시안: 필터 칩 위에 Standard plans 한 줄 띠 추가(파란 태그 + Basic $29 · Standard $79 · Premium $199 /mo + "The same three plans for 8 software tools, with a free trial." + See these tools 누르면 Standard plans 칩 켜짐, 연간 전환 시 가격 같이 바뀜).
 - 2026-12-15 가격 v2 시안: See these tools 제거, 가격 방식 태그(Standard plans, Own plans, Talk to Our Team, Own site)를 칩에서 회색 글자로, Save 25%만 초록 칩 유지, 띠의 파란 태그도 굵은 글자로(사용자: 업종 아이콘 색과 칩 색이 겹쳐 정신없음).
 - 2026-12-15 가격 v2 시안: Standard plans 얇은 띠를 3칸 패널로(왼쪽 제목과 설명, 오른쪽 Basic / Standard / Premium 큰 숫자 28px + /month, 연간 전환 시 같이 바뀜), 사용자 요청으로 푸시.
+- 2026-12-15 가격 v2를 정식 pricing.html로 전환(기존 목록은 pricing.html?v=1에 보존, ?industry= 링크 그대로 동작), 업종 하나 고르면 그 업종 AI CRM 에디션 행(IND_EDITIONS)이 툴 아래에 나오게(전체 보기에서는 숨김).

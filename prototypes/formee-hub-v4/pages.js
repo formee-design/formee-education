@@ -244,10 +244,10 @@
         }).join('')}
         </div>`;
 
-  // Pricing page v2 draft (12/15, user: 40+ products made the list hard to read; open with pricing.html?v=2 to compare).
+  // Pricing page v2 (12/15, user: 40+ products made the list hard to read). The pricing page since 12/15; the old list is pricing.html?v=1.
   // The prices most tools share go once into three cards on top; below, every tool is one row of the same shape
   // (name, how it is priced, starting price), still grouped by industry; a row opens in place to show all its prices.
-  const V2 = q.get('v') === '2';
+  const V2 = q.get('v') !== '1'; // 12/15 (user): v2 is now the pricing page; the old list stays at pricing.html?v=1
   const v2Kind = p => p.external ? 'site' : p.slug === 'ai-crm' ? 'own' : isContact(p) ? 'team' : p.page && p.page.plans ? 'own' : 'std';
   const V2_KIND = { std: 'Standard plans', own: 'Own plans', team: 'Talk to Our Team', site: 'Own site' };
   const v2Unit = it => it.unit ? `<small>${it.unit[0] === '/' ? '' : ' '}${it.unit}</small>` : '';
@@ -290,6 +290,15 @@
               <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner">${body}</div></div>
             </li>`;
   };
+  // One industry chosen (12/15, as on the old list since 12/14): its AI CRM editions (IND_EDITIONS) show under its tools; hidden on All industries
+  const v2EdRow = (b, e) => {
+    const id = `v2-${b.id}-ed-${e.slug}`;
+    const body = `${v2Lines(e.page.plans.items.map(it => [it.name, v2Plan(it)]))}<a class="btn btn--md btn--outline" href="${U.tool(e)}#pricing"><span>See plans</span></a>`;
+    return `
+            <li class="v2-row v2-row--ed" data-kind="own" hidden>${v2Head(id, `${e.name}<small>AI CRM edition</small>`, 'Own plans', 'own', v2From(e.page.plans))}
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner">${body}</div></div>
+            </li>`;
+  };
   const v2Bundle = b => {
     const bd = bundleFor(b.id); if (!bd) return '';
     const tools = b.products.filter(p => bd.tools.includes(p.slug)), id = `v2-${b.id}-bundle`;
@@ -311,7 +320,7 @@
         <div class="v2-list">${indOrdered().map(b => `
           <section class="v2-group r up" data-ind="${b.id}">
             <header class="v2-group__head"><span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 18)}</span><h2>${b.name}</h2><span class="v2-group__n">${live(b)} ${live(b) > 1 ? 'tools' : 'tool'}</span><a class="v2-group__more" href="${U.industry(b.id)}"><span>Overview</span>${ARROW}</a></header>
-            <ul class="v2-rows">${pricedFirst(b.products.filter(p => !p.status)).map(p => v2Row(b, p)).join('')}${v2Bundle(b)}</ul>
+            <ul class="v2-rows">${pricedFirst(b.products.filter(p => !p.status)).map(p => v2Row(b, p)).join('')}${b.products.some(p => p.slug === 'ai-crm') ? '' : indEditions(b).map(e => v2EdRow(b, e)).join('')}${v2Bundle(b)}</ul>
           </section>`).join('')}
         </div>`;
   };
@@ -1820,7 +1829,7 @@
     list.addEventListener('click', e => { const h = e.target.closest('.v2-row__head'); if (!h) return; const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(open)); $('#' + h.getAttribute('aria-controls')).hidden = !open; });
     let kind = 'all', ind = '';
     const apply = () => {
-      $$('.v2-row', list).forEach(r => { r.hidden = kind !== 'all' && r.dataset.kind !== kind; });
+      $$('.v2-row', list).forEach(r => { r.hidden = (kind !== 'all' && r.dataset.kind !== kind) || (!ind && r.classList.contains('v2-row--ed')); });
       $$('.v2-group', list).forEach(g => { g.hidden = !!(ind && g.dataset.ind !== ind) || !$$('.v2-row', g).some(r => !r.hidden); });
     };
     $$('.v2-chip').forEach(c => c.addEventListener('click', () => { kind = c.dataset.kind; $$('.v2-chip').forEach(x => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); apply(); }));
