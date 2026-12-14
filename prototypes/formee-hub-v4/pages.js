@@ -25,6 +25,7 @@
       : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Contact us</span></a>${view ? `<a class="link-arrow" href="${U.tool(p)}">View tool ${ARROW}</a>` : ''}`;
   const bundleFor = id => PRICING.bundles.find(x => x.industry === id);
   const isContact = p => p.pricing === 'contact';
+  // p.contactNote (12/14): software sold through the team (CloseBird, PostHub) says so instead of the on-site line used by the hardware tools
   const paid = PRICING.tiers.filter(t => !t.contact_sales);
   // Per-tool prices (data.js "prices"), falling back to the shared tiers; bundles add up the tools' own prices
   const toolPrice = (p, t, key) => { const o = p.prices && p.prices[t.id]; const k = key === 'a' ? 'annual_monthly' : 'monthly'; return o && o[k] != null ? o[k] : t[k]; };
@@ -139,7 +140,7 @@
       <div class="container">
         <div class="pr-head">
           <h2 class="tp-title r up">${p.name} pricing</h2>
-          <p class="tp-sub r up">${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p>
+          <p class="tp-sub r up">${p.contactNote ? `${p.contactNote}. ` : ''}${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p>
         </div>
         <div class="pr-sales-btns r up"><a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a></div>
       </div>
@@ -185,10 +186,10 @@
     const name = `<th scope="row"><a class="ap-tool" href="${p.external ? p.href : U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.name}</a></th>`;
     const btn = html => act ? `<td class="ap-act">${html}</td>` : '';
     if (p.external) return `<tr>${name}${wide(`<span class="ap-note">Own plans on the ${p.name} site</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`)}</tr>`;
-    // AI CRM (12/10): the launch plans seven editions share, then a link to every edition's plans on the AI CRM page
-    if (p.slug === 'ai-crm') { const lp = (CRM_EDITIONS.find(e => e.page && e.page.plans && e.page.plans.items.some(it => it.name === 'Scale')) || {}).page; // one of the seven on the shared launch plans (12/10: MarketPulse got its own A$ cart plans, so not "the first with buy")
-      if (lp) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList({ items: lp.plans.items.filter(it => it.m != null) })}</span><span class="ap-note">Seven editions on the launch plans. Other editions have their own plans.</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`)}</tr>`; }
-    if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">Priced with the Formee team for your site</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
+    // AI CRM (12/10): the launch plans ten editions share (12/14: AutoPulse, LegalCRM, Marine and Aquatic CRM added), then a link to every edition's plans on the AI CRM page
+    if (p.slug === 'ai-crm') { const lp = (CRM_EDITIONS.find(e => e.page && e.page.plans && e.page.plans.items.some(it => it.name === 'Scale')) || {}).page; // one of the ten on the shared launch plans (12/10: MarketPulse got its own A$ cart plans, so not "the first with buy")
+      if (lp) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList({ items: lp.plans.items.filter(it => it.m != null) })}</span><span class="ap-note">Ten editions on the launch plans. Other editions have their own plans.</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`)}</tr>`; }
+    if (isContact(p)) return `<tr>${name}${wide(`<div class="ap-contact"><span class="ap-note">${p.contactNote || 'Priced with the Formee team for your site'}</span>${act ? '' : `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`}</div>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`)}</tr>`;
     if (p.page && p.page.plans) return `<tr>${name}${wide(`<span class="ap-plans">${apPlanList(p.page.plans)}</span>`)}${btn(`<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`)}</tr>`;
     return `<tr>${name}${paid.map(t => apCell(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))).join('')}${btn(S.BUY_ON ? cartBtn(p.slug, `${p.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`)}</tr>`;
   };
@@ -306,7 +307,7 @@
     const tools = pricedFirst(b.products.filter(p => !p.status));
     const own = p => !p.external && p.page && p.page.plans;
     const pane = p => p.external && p.page && p.page.plans ? blockInner(planTable(p, b)) : p.external ? noteCard(p, `${p.name} has its own plans and free trial on the ${p.name} site.`, `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`, [])
-      : isContact(p) ? noteCard(p, (p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`, `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`, ['Set up for your site', 'Priced with the Formee team'])
+      : isContact(p) ? noteCard(p, `${p.contactNote ? `${p.contactNote}. ` : ''}${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}`, `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`, p.contactNote ? ['Planned with the Formee team'] : ['Set up for your site', 'Priced with the Formee team'])
       : own(p) ? blockInner(planTable(p, b)) : blockInner(bundleTable(b, p));
     const bd = bundleFor(b.id);
     // Industries with a bundle (HR, Education): the bundle is the first choice and shows the bundle cards
@@ -349,7 +350,7 @@
     return `
     <section class="section ind-pricing ind-pricing--pick tp-sec--band" id="pricing">
       <div class="container">
-        <div class="ind-pr-head r up"><h2 class="tp-title">${p.name} pricing</h2><p class="tp-sub">Seven editions share the launch plans from $49 a month. The others have their own plans, in their own currency and unit.</p></div>
+        <div class="ind-pr-head r up"><h2 class="tp-title">${p.name} pricing</h2><p class="tp-sub">Ten editions share the launch plans from $49 a month. The others have their own plans, in their own currency and unit.</p></div>
         <div class="pricing-controls pricing-controls--split ind-pr-controls r up">
           <span class="ind-pr-bill">${S.billingToggleHTML('billingPick')}</span>
           <span class="ind-pr-pick"><label class="ind-select"><span>Edition</span><select id="indTool">${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></span>

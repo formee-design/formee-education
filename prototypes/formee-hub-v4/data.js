@@ -7574,6 +7574,7 @@ window.FD = (() => {
         "rowScene": "cbThread",
         "scene": "cbGate",
         "pricing": "contact",
+        "contactNote": "Pricing coming soon",
         "archived": [{"date": "2026-12-10", "reason": "Statement pills replaced by a picture (user 12/10: CloseBird and PostHub opened the same way and the pills hid the point). Restore by copying back.", "from": {"page.statement": {"title": "An AI sales agent that works inside your rules.", "text": "CloseBird does the work between a new prospect and a booked meeting. Code, not the AI model, decides what can be sent.", "items": [["search", "Finds and researches prospects"], ["pen-line", "Drafts personal outreach"], ["messages-square", "Holds the conversation"], ["handshake", "Discusses price"], ["calendar-check", "Books meetings"], ["database", "Updates your CRM"]]}}}],
         "summary": "An AI sales agent that finds leads, talks to them and books meetings.",
         "desc": "CloseBird researches prospects, drafts outreach and handles replies across email, phone, messaging and social channels in one conversation per person. A rules engine checks every send and caps every discount, and a person approves before anything goes out.",
@@ -7770,6 +7771,7 @@ window.FD = (() => {
         "rowScene": "phbFan",
         "scene": "phbApprove",
         "pricing": "contact",
+        "contactNote": "Pricing coming soon",
         "archived": [{"date": "2026-12-14", "reason": "Figma 587:37 drops the OS line beside Your computer (the hero and desc still say Windows, macOS and Linux). Restore by copying back.", "from": {"page.statement.os": "Windows, macOS or Linux"}}, {"date": "2026-12-10", "reason": "Statement pills replaced by a picture (user 12/10: CloseBird and PostHub opened the same way and the pills hid the point). Restore by copying back.", "from": {"page.statement": {"title": "Your footage, edited and posted from your own computer.", "text": "PostHub is a desktop app for Windows, macOS and Linux. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.", "items": [["monitor", "Runs on your computer"], ["scissors", "Edits the footage you shot"], ["languages", "Chinese, Japanese and Korean subtitles"], ["mic", "Takes voice commands"], ["shield-check", "Posts only after you approve"], ["key-round", "Never asks for a paid AI key"]]}}}],
         "summary": "A desktop app that edits your video and posts it after you approve.",
         "desc": "PostHub is a desktop app for Windows, macOS and Linux. Drop in a video, say or type what you want, and it trims the reel, makes a version for each platform's frame, writes captions and adds English, Chinese, Japanese and Korean subtitles. Nothing is posted until you approve it.",
@@ -8012,7 +8014,7 @@ window.FD = (() => {
             ],
             "foot": "Shown in HospitalityPulse. Every edition works the same way with the records of its trade."
           },
-          "salesNote": "Seven editions share the AI CRM launch plans ($49, $99 and $199 a month, 20% off with annual billing). The others have their own plans, in their own currency and unit.",
+          "salesNote": "Ten editions share the AI CRM launch plans ($49, $99 and $199 a month, 20% off with annual billing). The others have their own plans, in their own currency and unit.",
           "statement": {
             "type": "core",
             "title": "One core, an edition for each industry.",
@@ -8066,7 +8068,7 @@ window.FD = (() => {
             ],
             [
               "How is AI CRM priced?",
-              "Seven editions (BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, RetailPulse and KinderPulse CRM) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse, LegalCRM and Marine and Aquatic CRM use them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM, Defence CRM, Tessera IT CRM and Sports CRM have their own plans, shown on their pages."
+              "Ten editions (AutoPulse, BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, KinderPulse CRM, LegalCRM, Marine and Aquatic CRM and RetailPulse) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse, LegalCRM and Marine and Aquatic CRM use them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM, Defence CRM, Tessera IT CRM and Sports CRM have their own plans, shown on their pages."
             ],
             [
               "How can I try an edition?",
@@ -8149,7 +8151,7 @@ window.FD = (() => {
   "launchPricing": {
     "confirmed": "2026-12-07, CEO email",
     "software": { "tools": ["watchdog", "bluegen", "lms", "sms", "hr-module", "course-design", "grading", "crew-os"], "plans": [["Basic", 29], ["Standard", 79], ["Premium", 199]], "annualDiscount": 20, "bundleDiscount": 25 },
-    "crm": { "tools": ["BuildPulse", "CarePulse", "EduPulse CRM", "EstatePulse", "HospitalityPulse", "RetailPulse", "KinderPulse CRM"], "plans": [["Starter", 49], ["Growth", 99], ["Scale", 199], ["Enterprise", "contact"]], "annualDiscount": 20, "bundleDiscount": 25 },
+    "crm": { "tools": ["AutoPulse", "BuildPulse", "CarePulse", "EduPulse CRM", "EstatePulse", "HospitalityPulse", "KinderPulse CRM", "LegalCRM", "Marine and Aquatic CRM", "RetailPulse"], "plans": [["Starter", 49], ["Growth", 99], ["Scale", 199], ["Enterprise", "contact"]], "annualDiscount": 20, "bundleDiscount": 25 },
     "solopilot": { "tools": ["SoloPilot"], "plans": [["Starter", 97], ["Pro", 297]], "annualDiscount": 20 }
   },
   "bundles": [
@@ -15317,7 +15319,7 @@ window.FD = (() => {
         ],
         "plans": {
           "toggle": true,
-          "source": "12/10: no prices in the AutoPulse folder (Stakeholder Deck gives only the shape: Starter, Growth and Enterprise public plans, base fee + per user + per branch, AI credits and messages included with overage, reseller price list; US$7, 150, 399 in the docs are competitor prices). Summary 2-37 suggests the 12/07 CEO email CRM launch prices as a placeholder: Starter US$49, Growth US$99 a month, 20% annual ($39 / $79), Enterprise Talk to Our Team, 14-day trial. Plan names from the folder (no Scale). Needs CEO confirmation.",
+          "source": "12/10: no prices in the AutoPulse folder (Stakeholder Deck gives only the shape: Starter, Growth and Enterprise public plans, base fee + per user + per branch, AI credits and messages included with overage, reseller price list; US$7, 150, 399 in the docs are competitor prices). Summary 2-37 suggests the 12/07 CEO email CRM launch prices as a placeholder: Starter US$49, Growth US$99 a month, 20% annual ($39 / $79), Enterprise Talk to Our Team, 14-day trial. Plan names from the folder (no Scale). Needs CEO confirmation. 12/14: Scale added to match the other launch-price editions, CEO to confirm.",
           "sub": "Launch prices while AutoPulse's own pricing is set.",
           "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
           "items": [
@@ -15335,6 +15337,13 @@ window.FD = (() => {
               "a": 79,
               "buy": "growth",
               "rec": true
+            },
+            {
+              "name": "Scale",
+              "lead": "For larger operations.",
+              "m": 199,
+              "a": 159,
+              "buy": "scale"
             },
             {
               "name": "Enterprise",
@@ -15361,6 +15370,13 @@ window.FD = (() => {
                 "name": "Growth",
                 "month": 99,
                 "year": 948
+
+              },
+              {
+                "key": "scale",
+                "name": "Scale",
+                "month": 199,
+                "year": 1908
               }
             ]
           }
@@ -16105,7 +16121,7 @@ window.FD = (() => {
           "plans": {
             "toggle": true,
             "saveLabel": "Save 20%",
-            "source": "No folder price (legal.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth only as in the summary table. CEO to confirm.",
+            "source": "No folder price (legal.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth only as in the summary table. CEO to confirm. 12/14: Scale added to match the other launch-price editions, CEO to confirm.",
             "sub": "Launch prices while LegalCRM's own pricing is set.",
             "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
             "items": [
@@ -16123,6 +16139,13 @@ window.FD = (() => {
                 "a": 79,
                 "buy": "growth",
                 "rec": true
+              },
+              {
+                "name": "Scale",
+                "lead": "For larger operations.",
+                "m": 199,
+                "a": 159,
+                "buy": "scale"
               },
               {
                 "name": "Enterprise",
@@ -16149,6 +16172,13 @@ window.FD = (() => {
                   "name": "Growth",
                   "month": 99,
                   "year": 948
+
+                },
+                {
+                  "key": "scale",
+                  "name": "Scale",
+                  "month": 199,
+                  "year": 1908
                 }
               ]
             }
@@ -16458,7 +16488,7 @@ window.FD = (() => {
         "plans": {
           "toggle": true,
           "saveLabel": "Save 20%",
-          "source": "No folder price (marine_and_aquatic.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth as in the summary table. CEO to confirm.",
+          "source": "No folder price (marine_and_aquatic.zip docs and code have no prices or plan names). 12/07 CEO email CRM launch price, Starter and Growth as in the summary table. CEO to confirm. 12/14: Scale added to match the other launch-price editions, CEO to confirm.",
           "sub": "Launch prices while Marine and Aquatic CRM's own pricing is set.",
           "foot": "Prices in US dollars per month, before tax. Annual billing saves 20%. Launch prices, reviewed after the first quarter.",
           "items": [
@@ -16476,6 +16506,13 @@ window.FD = (() => {
               "a": 79,
               "buy": "growth",
               "rec": true
+            },
+            {
+              "name": "Scale",
+              "lead": "For larger operations.",
+              "m": 199,
+              "a": 159,
+              "buy": "scale"
             },
             {
               "name": "Enterprise",
@@ -16502,6 +16539,13 @@ window.FD = (() => {
                 "name": "Growth",
                 "month": 99,
                 "year": 948
+
+              },
+              {
+                "key": "scale",
+                "name": "Scale",
+                "month": 199,
+                "year": 1908
               }
             ]
           }
@@ -17048,7 +17092,7 @@ window.FD = (() => {
         "plans": {
           "toggle": true,
           "saveLabel": "2 months free",
-          "source": "Pulse Ledger folder (zips shared 12/09, summary 2-35): Financial and Accounting CRM - Price Benchmark (8 Dec 2026) ch.9 'Recommended pricing', per company a month, users included: Starter A$33 / Growth A$75 / Practice A$99 / Group A$459; Malaysia RM69 / RM159 / RM269 / RM949. Add-ons: extra user A$12 / RM20, extra entity A$99 / RM199, payroll employee A$5 (Growth 2, Practice 5, Group 25 included), Engage pack (lead, messaging and voice agents) A$49 / RM129 a month, included in Group, channel costs passed through. Annual prepaid = 2 months free (A$27.50 / 62.50 / 82.50 / 382.50 a month, exact, so two decimals kept). Agent counts per plan (5 / 11 / 14 / 17) are internal and not shown. The doc says 'Proposed prices are not yet in the product'; the code only has demo cost-plus prices (not used). Tax inclusion is not stated in the summary, so not shown. Not sold online (cart is in US dollars): Request a demo, no buy block. Shown in A$; RM only here. CEO to confirm name, prices and currency (12/10).",
+          "source": "Pulse Ledger folder (zips shared 12/09, summary 2-35): Financial and Accounting CRM - Price Benchmark (8 Dec 2026) ch.9 'Recommended pricing', per company a month, users included: Starter A$33 / Growth A$75 / Practice A$99 / Group A$459; Malaysia RM69 / RM159 / RM269 / RM949. Add-ons: extra user A$12 / RM20, extra entity A$99 / RM199, payroll employee A$5 (Growth 2, Practice 5, Group 25 included), Engage pack (lead, messaging and voice agents) A$49 / RM129 a month, included in Group, channel costs passed through. Annual prepaid = 2 months free (A$27.50 / 62.50 / 82.50 / 382.50 a month; 12/14: shown rounded to whole dollars A$28 / 63 / 83 / 383 like Primeform, not sold online so no billed amount changes). Agent counts per plan (5 / 11 / 14 / 17) are internal and not shown. The doc says 'Proposed prices are not yet in the product'; the code only has demo cost-plus prices (not used). Tax inclusion is not stated in the summary, so not shown. Not sold online (cart is in US dollars): Request a demo, no buy block. Shown in A$; RM only here. CEO to confirm name, prices and currency (12/10).",
           "sub": "One price per company a month, with users included. Proposed prices in Australian dollars.",
           "foot": "Engage pack: lead, messaging and voice agents for A$49 a month, included in Group. Prices in Australian dollars per company a month. Annual billing is two months free. Proposed prices, to be confirmed.",
           "items": [
@@ -17056,7 +17100,7 @@ window.FD = (() => {
               "name": "Starter",
               "lead": "For one business getting started.",
               "m": 33,
-              "a": 27.5,
+              "a": 28,
               "cur": "A$",
               "cta": "demo",
               "checks": ["1 user", "1 entity"]
@@ -17065,7 +17109,7 @@ window.FD = (() => {
               "name": "Growth",
               "lead": "For a small team that runs payroll.",
               "m": 75,
-              "a": 62.5,
+              "a": 63,
               "cur": "A$",
               "rec": true,
               "cta": "demo",
@@ -17075,7 +17119,7 @@ window.FD = (() => {
               "name": "Practice",
               "lead": "For a larger team.",
               "m": 99,
-              "a": 82.5,
+              "a": 83,
               "cur": "A$",
               "cta": "demo",
               "checks": ["5 users", "Payroll for 5 employees"]
@@ -17084,7 +17128,7 @@ window.FD = (() => {
               "name": "Group",
               "lead": "For groups with more than one entity.",
               "m": 459,
-              "a": 382.5,
+              "a": 383,
               "cur": "A$",
               "cta": "demo",
               "checks": ["10 users", "3 entities", "Payroll for 25 employees", "Engage pack included"]
