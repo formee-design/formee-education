@@ -10644,14 +10644,12 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .bgm4-h small { display: block; font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); color: var(--color-neutral-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bgm4-score { flex: none; display: grid; place-content: center; width: 48px; height: 48px; border-radius: var(--radius-full); text-align: center; background: radial-gradient(closest-side, var(--color-neutral-0) 80%, transparent 82%), conic-gradient(var(--c2) calc(var(--s) * 1%), var(--color-neutral-150) 0); }
 .bgm4-score b { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-xs); }
-.bgm4-score small { font-size: var(--font-size-badge-xs); line-height: var(--line-height-text-3xs); color: var(--color-neutral-500); }
 .bgm4-row { display: flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-md); background: var(--color-neutral-50); font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); white-space: nowrap; }
 .bgm4-row > svg { flex: none; color: var(--color-neutral-500); }
 .bgm4-row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .bgm4-row.is-dup > span { text-decoration: line-through; color: var(--color-neutral-400); }
 .bgm4-row em { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-2); padding: 0 var(--spacing-xs); border-radius: var(--radius-full); font-style: normal; font-weight: var(--font-weight-semibold); background: var(--color-badge-green-bg); color: var(--color-badge-green-text); }
 .bgm4-row.is-dup em { background: var(--c1); color: var(--c2); }
-.bgm4-f { display: flex; align-items: center; gap: var(--spacing-xs); margin-top: var(--spacing-2); font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); font-weight: var(--font-weight-semibold); color: var(--c2); }
 /* Reception 24/7 card v2 (12/15): one night on a dark-to-dawn band, events on a time track, morning digest at sunrise */
 .rcm2 { position: relative; width: 372px; height: 172px; border-radius: var(--radius-xl); overflow: hidden; color: var(--color-neutral-0);
   background: linear-gradient(90deg, var(--color-neutral-900) 0%, color-mix(in srgb, var(--color-neutral-900) 70%, var(--c2)) 70%, var(--c1) 100%); box-shadow: var(--shadow-popover); }

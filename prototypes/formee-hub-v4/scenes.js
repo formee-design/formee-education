@@ -4189,16 +4189,15 @@ window.FS = (() => {
     },
     // Sales and Marketing
     // BlueGen card v4 (12/15, user: the funnel and step chips did not read): one lead record after BlueGen, each field marked
-    // (phone put into one format, LinkedIn address checked, duplicate merged) with its quality score. v3 (records, steps, batch) dropped.
+    // (phone put into one format, LinkedIn address checked, duplicate merged) with its quality score. v3 (records, steps, batch) dropped. 12/15: footer line and the Score label removed (Figma 46:72917).
     bgMini: () => {
       const I = window.FI.icon;
       const rows = [['phone', '+61 2 9000 1234', 'Formatted', 'is-ok'], ['linkedin', 'linkedin.com/in/sarah-chen', 'Genuine', 'is-ok'], ['copy', 'Little Steps Child Care', 'Merged', 'is-dup']];
       return `
       <div class="lx ed edm"><div class="ed-card bgm4">
         <div class="bgm4-h"><span class="ui-avatar ui-avatar--blue">SC</span><span><b>Sarah Chen</b><small>Director · Little Steps Childcare</small></span>
-          <span class="bgm4-score" style="--s:92"><b>92</b><small>Score</small></span></div>
+          <span class="bgm4-score" style="--s:92"><b>92</b></span></div>
         ${rows.map(([ic, v, tag, c]) => `<div class="bgm4-row ${c}">${I(ic, 12)}<span>${v}</span><em>${I('check', 12)}${tag}</em></div>`).join('')}
-        <div class="bgm4-f">${I('radar', 12)}In today's batch for Client A</div>
       </div></div>`;
     },
     // BlueGen card v2 (12/14, user: cut off in the card): records and the client audience side by side, the approval as a pin
