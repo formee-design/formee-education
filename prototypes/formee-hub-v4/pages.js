@@ -571,11 +571,11 @@
   // AI CRM edition -> industry whose colours its page uses (user 12/11, so the 19 edition pages are not all blue)
   const EDITION_LOOK = {
     marketpulse: 'sales-marketing', edupulse: 'education', 'marine-crm': 'sales-marketing', retailpulse: 'sales-marketing',
-    carepulse: 'health', agricore: 'health',
+    carepulse: 'health', agricore: 'sales-marketing',
     kinderpulse: 'childcare', buildpulse: 'real-estate',
     estatepulse: 'real-estate', hospitalitypulse: 'real-estate',
     'sports-crm': 'sports', 'fitness-crm': 'sports', kinetic: 'sports',
-    'defence-crm': 'security', autopulse: 'security',
+    'defence-crm': 'security', autopulse: 'sales-marketing',
     legalcrm: 'hr', tessera: 'hr', 'pulse-ledger': 'hr', 'logistics-crm': 'hr'
   };
 
