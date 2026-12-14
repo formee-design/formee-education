@@ -896,3 +896,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 BlueGen 카드: Figma 46:72917에 맞춰 아래 'In today's batch for Client A' 줄과 점수 링 안 'Score' 글자 삭제
 - 2026-12-15 가격 v2 시안: 위 요약 카드 3장 제거(사용자: 행에 이미 가격이 다 있음), 필터 칩 바로 아래에서 목록 시작, 칩 위 간격 4xl을 3xl로.
 - 2026-12-15 가격 v2 시안: 필터 칩 위에 Standard plans 한 줄 띠 추가(파란 태그 + Basic $29 · Standard $79 · Premium $199 /mo + "The same three plans for 8 software tools, with a free trial." + See these tools 누르면 Standard plans 칩 켜짐, 연간 전환 시 가격 같이 바뀜).
+- 2026-12-15 가격 v2 시안: See these tools 제거, 가격 방식 태그(Standard plans, Own plans, Talk to Our Team, Own site)를 칩에서 회색 글자로, Save 25%만 초록 칩 유지, 띠의 파란 태그도 굵은 글자로(사용자: 업종 아이콘 색과 칩 색이 겹쳐 정신없음).

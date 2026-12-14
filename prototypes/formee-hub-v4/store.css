@@ -10819,3 +10819,8 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-std__btn { display: inline-flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; padding: 0; border: 0; background: none; font: inherit; font-size: var(--font-size-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); cursor: pointer; }
 .v2-std__btn:hover { color: var(--color-brand-primary); }
 .v2-std + .v2-filter { margin-top: var(--spacing-xl); }
+/* Pricing v2 (12/15, user: coloured chips next to coloured industry icons were busy): how a tool is priced is plain grey text,
+   only Save 25% on the bundle rows stays a chip */
+.v2-tag { padding: 0; border-radius: 0; background: none !important; font-size: var(--font-size-text-md); font-weight: var(--font-weight-regular); color: var(--color-neutral-600) !important; }
+.v2-tag--bundle { padding: 2px var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-badge-green-bg) !important; color: var(--color-badge-green-text) !important; font-size: var(--font-size-text-xs); font-weight: var(--font-weight-semibold); }
+.v2-std__name { font-size: var(--font-size-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
