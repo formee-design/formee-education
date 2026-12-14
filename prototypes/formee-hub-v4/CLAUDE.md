@@ -899,3 +899,5 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 가격 v2 시안: See these tools 제거, 가격 방식 태그(Standard plans, Own plans, Talk to Our Team, Own site)를 칩에서 회색 글자로, Save 25%만 초록 칩 유지, 띠의 파란 태그도 굵은 글자로(사용자: 업종 아이콘 색과 칩 색이 겹쳐 정신없음).
 - 2026-12-15 가격 v2 시안: Standard plans 얇은 띠를 3칸 패널로(왼쪽 제목과 설명, 오른쪽 Basic / Standard / Premium 큰 숫자 28px + /month, 연간 전환 시 같이 바뀜), 사용자 요청으로 푸시.
 - 2026-12-15 가격 v2를 정식 pricing.html로 전환(기존 목록은 pricing.html?v=1에 보존, ?industry= 링크 그대로 동작), 업종 하나 고르면 그 업종 AI CRM 에디션 행(IND_EDITIONS)이 툴 아래에 나오게(전체 보기에서는 숨김).
+- 2026-12-15 홈 툴 탐색 영역: 모든 패널 높이를 왼쪽 인더스트리 목록 높이에 고정(Sales and Marketing, AI CRM만 길어지던 문제). 넘치는 툴 목록은 패널 안에서 따로 스크롤(제목은 고정; About AI CRM 링크는 사용자 요청으로 삭제), 더 있을 때 목록 아래쪽을 흐리게(site.js has-more)
+- 2026-12-15 홈 툴 탐색 AI CRM 패널: 3열 작은 카드 → 다른 인더스트리와 같은 2열 카드, 아래에 업종명 대신 에디션 summary(3열 CSS 오버라이드 삭제)

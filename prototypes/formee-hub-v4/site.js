@@ -604,7 +604,7 @@ window.FSite = (() => {
   // Home 'Every tool, by industry' explorer, also the Products page (moved here from store.js on 2026-11-30)
   function initToolExplore() {
     if (!$('#toolExplore')) return;
-    // 12/10 (user): AI CRM gets its own row under the eight industries, with all 12 editions in a 3-column grid;
+    // 12/10 (user): AI CRM gets its own row under the eight industries; 12/15: editions in the same 2-column cards as the others, with each summary;
     // its card leaves the Sales and Marketing panel. Entries: { b (colours), id, name, icon, art, headline, desc, tools, crm }.
     const sm = BUSINESSES.find(b => b.id === 'sales-marketing') || BUSINESSES[0];
     const crmTool = BUSINESSES.flatMap(b => b.products).find(p => p.slug === 'ai-crm');
@@ -633,12 +633,11 @@ window.FSite = (() => {
           </div>
           <div class="tool-explore__list${e.tools.length > 2 ? ' tool-explore__list--many' : ''}">${e.tools.map((p, k) => `
             <a class="tool-explore__tool" ${toolAttrs(p)} style="--k:${k}">
-              ${appIcon(p, e.b, e.crm ? 18 : 22)}
-              <span class="tool-explore__tool-text"><b>${e.crm ? p.short || p.name : p.name}${e.crm ? '' : tag(p)}</b><small>${e.crm ? p.ind : p.summary}</small></span>
+              ${appIcon(p, e.b, 22)}
+              <span class="tool-explore__tool-text"><b>${e.crm ? p.short || p.name : p.name}${e.crm ? '' : tag(p)}</b><small>${p.summary}</small></span>
               <span class="tool-explore__go">${p.external ? EXT : ARROW}</span>
             </a>`).join('')}
           </div>
-          ${e.crm ? `<a class="link-arrow tool-explore__more" href="${URL_.tool(crmTool)}">About AI CRM ${ARROW}</a>` : ''}
         </div>`).join('')}
       </div>`;
     if ($('#toolExploreScroll')) $('#toolExploreScroll').style.setProperty('--steps', entries.length);
@@ -672,6 +671,14 @@ window.FSite = (() => {
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     update();
+    // A list taller than its panel scrolls inside it (12/15): fade the bottom edge while more is below
+    const lists = $$('#toolExplore .tool-explore__list');
+    const more = l => l.classList.toggle('has-more', l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+    lists.forEach(l => l.addEventListener('scroll', () => more(l), { passive: true }));
+    const moreAll = () => lists.forEach(more);
+    new MutationObserver(moreAll).observe($('#toolExplore'), { subtree: true, attributeFilter: ['hidden'] });
+    addEventListener('resize', moreAll);
+    moreAll();
     inds.forEach((b, i) => b.addEventListener('click', () => {
       if (!pinned()) return show(i);
       const y = scroller.getBoundingClientRect().top + scrollY + span() * (i + .5) / N;
