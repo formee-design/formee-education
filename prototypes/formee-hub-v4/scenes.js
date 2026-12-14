@@ -4188,8 +4188,21 @@ window.FS = (() => {
       </div></div>`;
     },
     // Sales and Marketing
-    // BlueGen card v2 (12/14, user: cut off in the card): records and the client audience side by side, the approval as a pin
+    // BlueGen card v4 (12/15, user: the funnel and step chips did not read): one lead record after BlueGen, each field marked
+    // (phone put into one format, LinkedIn address checked, duplicate merged) with its quality score. v3 (records, steps, batch) dropped.
     bgMini: () => {
+      const I = window.FI.icon;
+      const rows = [['phone', '+61 2 9000 1234', 'Formatted', 'is-ok'], ['linkedin', 'linkedin.com/in/sarah-chen', 'Genuine', 'is-ok'], ['copy', 'Little Steps Child Care', 'Merged', 'is-dup']];
+      return `
+      <div class="lx ed edm"><div class="ed-card bgm4">
+        <div class="bgm4-h"><span class="ui-avatar ui-avatar--blue">SC</span><span><b>Sarah Chen</b><small>Director · Little Steps Childcare</small></span>
+          <span class="bgm4-score" style="--s:92"><b>92</b><small>Score</small></span></div>
+        ${rows.map(([ic, v, tag, c]) => `<div class="bgm4-row ${c}">${I(ic, 12)}<span>${v}</span><em>${I('check', 12)}${tag}</em></div>`).join('')}
+        <div class="bgm4-f">${I('radar', 12)}In today's batch for Client A</div>
+      </div></div>`;
+    },
+    // BlueGen card v2 (12/14, user: cut off in the card): records and the client audience side by side, the approval as a pin
+    bgMiniV2: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="xm bgm2">
@@ -6993,7 +7006,20 @@ window.FS = (() => {
       </div>`;
     },
     // Sales and Marketing cards (12/14, user: too plain or cut off): one card and one pin, from each tool's own page scenes
+    // Reception 24/7 v2 (12/15, user: S&M cards look alike): one night after closing on a dark-to-dawn band, from the page's
+    // "While you are closed" feed: a call answered, an urgent call paged to the owner, a WhatsApp booking, then the morning digest.
     rcMini: () => {
+      const I = window.FI.icon;
+      const ev = [['9:12 pm', 'phone', 'Call answered', '', 10], ['9:35 pm', 'bell-ring', 'Urgent · owner paged', 'is-warn', 32], ['10:40 pm', 'message-circle', 'WhatsApp · booked Thu', 'is-ok', 58]];
+      return `
+      <div class="lx ed edm"><div class="rcm2">
+        <span class="rcm2-h">${I('moon', 12)}Closed · the assistant answers</span>
+        ${ev.map(([t, ic, txt, c, x], i) => `<span class="rcm2-ev ${c} ${i % 2 ? 'is-low' : ''}" style="--x:${x}"><i>${I(ic, 12)}</i><span><small>${t}</small>${txt}</span></span>`).join('')}
+        <span class="rcm2-track">${ev.map(([, , , , x]) => `<i style="--x:${x}"></i>`).join('')}<i class="is-sun" style="--x:90">${I('sun', 12)}</i></span>
+        <span class="rcm2-dig"><small>6:30 am</small>Morning digest</span>
+      </div></div>`;
+    },
+    rcMiniV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="xm">
@@ -7006,7 +7032,21 @@ window.FS = (() => {
         <span class="xm-pin">${I('message-circle', 12)}Phone, WhatsApp and email · one assistant</span>
       </div></div>`;
     },
+    // Picker v2 (12/15, user: S&M cards look alike): the family photo (a child writing the list, a parent beside), the one checkout
+    // split into one order per supplier (groceries, meals, household), and the parent's approval. From the page's journey and features.
     pkMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="pkm2">
+        <div class="pkm2-photo"><img src="assets/tools/picker-families.jpg" alt="" decoding="async"><span class="pkm2-tag">${I('pen-line', 12)}Handwritten list read</span></div>
+        <div class="pkm2-tree">
+          <span class="pkm2-pay">${I('shopping-cart', 14)}One checkout</span>
+          <div class="pkm2-orders">${[['apple', 'Groceries'], ['utensils', 'Meals'], ['house', 'Household']].map(([ic, t]) => `<span>${I(ic, 12)}<b>${t}</b><small>${I('truck', 12)}Own order</small></span>`).join('')}</div>
+          <span class="pkm2-ok">${I('shield-check', 12)}Parent approved</span>
+        </div>
+      </div></div>`;
+    },
+    pkMiniV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="xm">
@@ -7017,7 +7057,23 @@ window.FS = (() => {
         <span class="xm-pin">${I('shopping-cart', 12)}One checkout · 3 suppliers</span>
       </div></div>`;
     },
+    // SoloPilot v2 (12/15, user: S&M cards look alike): "You touch each deal three times." A post SoloPilot drafted (the page's
+    // kitchen before and after photo) tilted in front, right of the owner's phone (12/15, user) with the day's three taps: approve posts, take the booked call, send the quote.
     soMini: () => {
+      const I = window.FI.icon;
+      const taps = [['image', 'Posts', 'Approved', 'is-done'], ['calendar-check', 'Call · Chris W.', 'Thu 2 pm', 'is-done'], ['file-text', 'Quote · $11,780', 'Send', 'is-now']];
+      return `
+      <div class="lx ed edm"><div class="som2">
+        <div class="som2-phone"><div class="som2-screen">
+          <b class="som2-h">3 taps today</b>
+          ${taps.map(([ic, t, v, c]) => `<span class="som2-tap ${c}">${I(ic, 12)}<span>${t}</span><em>${c === 'is-done' ? I('check', 12) : ''}${v}</em></span>`).join('')}
+          <small class="som2-f">SoloPilot did the rest</small>
+        </div></div>
+        <div class="ed-card som2-post"><img src="assets/tools/solopilot-before-after.jpg" alt="" decoding="async">
+          <b>Before and after: a kitchen in five days</b><small>${I('sparkles', 12)}Drafted in your voice</small></div>
+      </div></div>`;
+    },
+    soMiniV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="xm">
@@ -7031,7 +7087,20 @@ window.FS = (() => {
         <span class="xm-pin">${I('phone', 12)}Missed call 2:14 pm · text reply sent</span>
       </div></div>`;
     },
+    // AI CRM v2 (12/15, user: S&M cards look alike): "One core, an edition for each industry." The core in the middle with the shared
+    // rules, and the page's five sample editions (statement.editions) around it, plus the rest as one count. Spokes drawn in SVG.
     crmMini: () => {
+      const I = window.FI.icon;
+      const eds = [['building-2', 'Hospitality', 21, 13], ['stethoscope', 'Health', 79, 13], ['graduation-cap', 'Education', 88, 64], ['house', 'Real estate', 50, 88], ['truck', 'Logistics', 12, 64]];
+      return `
+      <div class="lx ed edm"><div class="crm2">
+        <svg class="crm2-spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${eds.map(([, , x, y]) => `<line x1="50" y1="50" x2="${x}" y2="${y}"/>`).join('')}</svg>
+        <span class="crm2-core">${I('layers', 16)}<b>AI CRM core</b><small>Approvals · AI cap · Audit log</small></span>
+        ${eds.map(([ic, t, x, y]) => `<span class="crm2-ed" style="left:${x}%;top:${y}%">${I(ic, 12)}${t}</span>`).join('')}
+        <span class="crm2-more">+14 more editions</span>
+      </div></div>`;
+    },
+    crmMiniV1: () => {
       const I = window.FI.icon;
       const eds = [['building-2', 'Hospitality'], ['store', 'Retail'], ['stethoscope', 'Health'], ['graduation-cap', 'Education'], ['baby', 'Childcare'], ['house', 'Real estate']];
       return `
@@ -7043,7 +7112,19 @@ window.FS = (() => {
         <span class="xm-pin">${I('message-circle', 12)}Agents draft, people decide</span>
       </div></div>`;
     },
+    // CloseBird v2 (12/15, user: S&M cards look alike): "Code, not the AI model, decides what can be sent." Three sends from the agent
+    // cross the rules line and come out sent, blocked (quiet hours) or held for a person (past your price cap). From the page's statement and cbGate.
     cbMini: () => {
+      const I = window.FI.icon;
+      const sends = [['mail', 'Email · Nadia R.', 'check', 'Sent', 'is-ok'], ['phone', 'Call · 9:40 pm', 'ban', 'Blocked · quiet hours', 'is-no'], ['handshake', 'Offer · 20% off', 'hand', 'Held · past your cap', 'is-hold']];
+      return `
+      <div class="lx ed edm"><div class="cbm2">
+        <span class="cbm2-rail"><b>${I('shield-check', 14)}Rules</b></span>
+        ${sends.map(([ic, t, oic, o, c]) => `<div class="cbm2-row ${c}"><span class="cbm2-send">${I(ic, 12)}${t}</span><span class="cbm2-out">${I(oic, 12)}${o}</span></div>`).join('')}
+        <small class="cbm2-f">Checked in code before every send</small>
+      </div></div>`;
+    },
+    cbMiniV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="cb-mini">
@@ -7133,8 +7214,26 @@ window.FS = (() => {
         </div>
       </div>`;
     },
-    // Industry card (Sales and Marketing): a vertical frame with bilingual subtitles between a 4:5 and a 16:9 version, waiting for a yes
+    // Industry card v2 (12/15, user: the three frames read vaguely): PostHub is a desktop app, so one app window on your computer:
+    // the vertical cut with bilingual subtitles, a spoken edit, the pauses cut, one version per frame, and Post waiting for your yes.
     phbMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="phm2">
+        <div class="phm2-bar"><i></i><i></i><i></i><span>PostHub</span></div>
+        <div class="phm2-body">
+          <span class="phm2-prev"><img src="assets/tools/posthub-post-9x16.jpg" alt="" decoding="async"><span class="phb-mini__sub"><span>Doors open at nine.</span><span lang="zh-Hans">九点开门。</span></span></span>
+          <div class="phm2-side">
+            <span class="phm2-say">${I('mic', 12)}“Cut pauses, add subtitles”</span>
+            <span class="phm2-cut"><span class="phm2-tl">${[18, 9, 22, 7, 16, 12].map(w => `<i style="flex:${w}"></i>`).join('<b></b>')}</span><small>${I('scissors', 12)}6 pauses cut</small></span>
+            <span class="phm2-fr">${['9 / 16', '1 / 1', '16 / 9'].map(r => `<span><i style="aspect-ratio:${r}"><img src="assets/tools/posthub-post-${r.replace(/ /g, '').replace('/', 'x')}.jpg" alt="" decoding="async"></i>${r.replace(/ /g, '').replace('/', ':')}</span>`).join('')}</span>
+            <span class="phm2-go"><span class="phm2-post">${I('lock', 12)}Post</span><span class="phm2-yes">${I('check', 12)}Approve</span></span>
+          </div>
+        </div>
+      </div></div>`;
+    },
+    // Before 12/15: a vertical frame with bilingual subtitles between a 4:5 and a 16:9 version, waiting for a yes
+    phbMiniV1: () => {
       const I = window.FI.icon, F = window.FS.SCENES.phbFrame;
       return `
       <div class="lx ed edm"><div class="phb-mini">
