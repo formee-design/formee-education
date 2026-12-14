@@ -7770,7 +7770,7 @@ window.FD = (() => {
         "rowScene": "phbFan",
         "scene": "phbApprove",
         "pricing": "contact",
-        "archived": [{"date": "2026-12-10", "reason": "Statement pills replaced by a picture (user 12/10: CloseBird and PostHub opened the same way and the pills hid the point). Restore by copying back.", "from": {"page.statement": {"title": "Your footage, edited and posted from your own computer.", "text": "PostHub is a desktop app for Windows, macOS and Linux. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.", "items": [["monitor", "Runs on your computer"], ["scissors", "Edits the footage you shot"], ["languages", "Chinese, Japanese and Korean subtitles"], ["mic", "Takes voice commands"], ["shield-check", "Posts only after you approve"], ["key-round", "Never asks for a paid AI key"]]}}}],
+        "archived": [{"date": "2026-12-14", "reason": "Figma 587:37 drops the OS line beside Your computer (the hero and desc still say Windows, macOS and Linux). Restore by copying back.", "from": {"page.statement.os": "Windows, macOS or Linux"}}, {"date": "2026-12-10", "reason": "Statement pills replaced by a picture (user 12/10: CloseBird and PostHub opened the same way and the pills hid the point). Restore by copying back.", "from": {"page.statement": {"title": "Your footage, edited and posted from your own computer.", "text": "PostHub is a desktop app for Windows, macOS and Linux. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.", "items": [["monitor", "Runs on your computer"], ["scissors", "Edits the footage you shot"], ["languages", "Chinese, Japanese and Korean subtitles"], ["mic", "Takes voice commands"], ["shield-check", "Posts only after you approve"], ["key-round", "Never asks for a paid AI key"]]}}}],
         "summary": "A desktop app that edits your video and posts it after you approve.",
         "desc": "PostHub is a desktop app for Windows, macOS and Linux. Drop in a video, say or type what you want, and it trims the reel, makes a version for each platform's frame, writes captions and adds English, Chinese, Japanese and Korean subtitles. Nothing is posted until you approve it.",
         "highlights": [
@@ -7804,7 +7804,11 @@ window.FD = (() => {
             "title": "Your footage, edited and posted from your own computer.",
             "text": "PostHub is a desktop app. Your media, drafts and keys stay on your machine. Only AI requests and the final post go out.",
             "box": "Your computer",
-            "os": "Windows, macOS or Linux",
+            "ratioImg": {
+              "9:16": "assets/tools/posthub-post-9x16.jpg",
+              "1:1": "assets/tools/posthub-post-1x1.jpg",
+              "16:9": "assets/tools/posthub-post-16x9.jpg"
+            },
             "file": "One video",
             "fileSub": "Dropped in",
             "steps": [

@@ -1017,7 +1017,7 @@
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
       <div class="lcl r up">
         <div class="lcl__box">
-          <span class="lcl__label">${S.I('monitor', 16)}<b>${st.box}</b><small>${st.os}</small></span>
+          <span class="lcl__label">${S.I('monitor', 16)}<b>${st.box}</b>${st.os ? `<small>${st.os}</small>` : ''}</span>
           <div class="lcl__flow">
             <span class="lcl__file">${S.I('film', 22)}<b>${st.file}</b><small>${st.fileSub}</small></span>
             ${S.I('arrow-right', 18)}
@@ -1029,7 +1029,7 @@
         </div>
         <ul class="lcl__out">${st.out.map(([ic, t, sub, ratios]) => `<li>
           <i class="lcl__wire" aria-hidden="true"></i>
-          <span class="lcl__card">${S.I(ic, 16)}<b>${t}</b><small>${sub}</small>${ratios ? `<span class="lcl__ratios">${ratios.map(r => `<em data-r="${r}"><i></i>${r}</em>`).join('')}</span>` : ''}</span>
+          <span class="lcl__card">${S.I(ic, 16)}<b>${t}</b><small>${sub}</small>${ratios ? `<span class="lcl__ratios">${ratios.map(r => `<em data-r="${r}"><i>${st.ratioImg && st.ratioImg[r] ? `<img src="${st.ratioImg[r]}" alt="" decoding="async">` : ''}</i><span>${r}</span></em>`).join('')}</span>` : ''}</span>
         </li>`).join('')}</ul>
       </div>
     </div>

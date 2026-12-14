@@ -6919,6 +6919,7 @@ window.FS = (() => {
       </div>`;
     },
     // Nothing posts until you say yes: the top post in the approval list, four versions (three direct, one assisted), a suggested time and a locked Post
+    // 12/14 (Figma 587:398): larger photo (its own still, posthub-approve.jpg) with the four versions as a small strip under the title
     phbApprove: () => {
       const I = window.FI.icon, F = window.FS.SCENES.phbFrame;
       const v = [['9 / 16', '9:16', 'Direct'], ['4 / 5', '4:5', 'Direct'], ['16 / 9', '16:9', 'Direct'], ['1 / 1', '1:1', 'Assisted']];
@@ -6926,8 +6927,8 @@ window.FS = (() => {
       <div class="lx phb phb-ok">
         <div class="phb-ok__stack"><i></i><i></i>
           <div class="phb-card phb-ok__card">
-            <div class="phb-ok__h">${F('9 / 16', 'is-thumb')}<span><b>Open day reel</b><span class="phb-sug">${I('calendar-clock', 14)}Thu 6:30 pm · Suggested</span></span></div>
-            <div class="phb-ok__dest">${v.map(([r, t, k]) => `<span class="phb-dest${k === 'Assisted' ? ' is-as' : ''}"><span class="phb-dest__fr" style="aspect-ratio:${r}"></span><b>${t}</b><small>${k === 'Assisted' ? I('external-link', 11) : ''}${k}</small></span>`).join('')}</div>
+            <div class="phb-ok__h"><span class="phb-fr phb-fr--photo is-thumb" style="aspect-ratio:9 / 16"><img src="assets/tools/posthub-approve.jpg" alt="" decoding="async"></span><span><b>Open day reel</b><span class="phb-sug">${I('calendar-clock', 14)}Thu 6:30 pm · Suggested</span>
+              <span class="phb-ok__dest">${v.map(([r, t, k]) => `<span class="phb-dest${k === 'Assisted' ? ' is-as' : ''}"><span class="phb-dest__fr" style="aspect-ratio:${r}"></span><b>${t}</b><small>${k === 'Assisted' ? I('external-link', 11) : ''}${k}</small></span>`).join('')}</span></span></div>
             <div class="phb-ok__foot"><span class="phb-post">${I('lock', 15)}Post</span><span class="phb-yes">${I('check', 15)}Yes</span></div>
           </div>
         </div>
