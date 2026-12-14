@@ -915,13 +915,16 @@
       eds: () => `<ul class="cb-eds">${['hospitalitypulse', 'carepulse', 'marine-crm', 'edupulse'].map(sl => CRM_EDITIONS.find(e => e.slug === sl)).filter(Boolean).map(e => `<li>${S.I(e.icon, 16)}<b>${e.name}</b><small>${ED_FOR[e.slug] || e.ind}</small></li>`).join('')}</ul>`,
     };
     // AI CRM tour (12/13 v4): one large product screen with numbered areas; hovering a point on the left lights up its area (CSS :has).
+    // 12/14 (Figma 648:53816): title and line centred above, the numbered points and the screen side by side under them.
     const CB_PIN = n => `<span class="cbt-pin">${n}</span>`;
     const cbTour = (st, b) => `
     <section class="tp-sec crm-basics crm-basics--tour" style="${vars(cb)}">
+      <div class="container cbt-head">
+        <h2 class="tp-statement__title r up">${st.title}</h2>
+        ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      </div>
       <div class="container cbt">
         <div class="cbt-copy">
-          <h2 class="tp-statement__title r up">${st.title}</h2>
-          ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
           <ol class="cbt-leg r up">${st.items.map(([a, t, d], i) => `<li data-a="${a}" tabindex="0">${CB_PIN(i + 1)}<span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
         </div>
         <figure class="cbt-fig r up">
