@@ -290,6 +290,18 @@
           <div><h3>${p.name}</h3><p>${text}</p>${checks.length ? `<ul class="pr-card__checks">${checks.map(c => `<li>${S.I('check', 16)}${c}</li>`).join('')}</ul>` : ''}</div>
           ${btn}
         </div>`;
+  // AI CRM editions with a clear industry (12/14, user): also on that industry page, as a strip under its tools and in its pricing
+  // dropdown under "AI CRM edition". Not counted as tools and not in the bundle. Education first; planned next: childcare kinderpulse,
+  // health carepulse, real-estate estatepulse, sports sports-crm + fitness-crm + kinetic (Defence CRM stays off Security).
+  const IND_EDITIONS = { education: ['edupulse'], childcare: ['kinderpulse'], health: ['carepulse'], 'real-estate': ['estatepulse'], sports: ['sports-crm', 'fitness-crm', 'kinetic'] };
+  const IND_ED_STYLE = 'card';
+  const edList = eds => (n => n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}` : n[0])(eds.map(e => e.name));
+  const indEditions = b => (IND_EDITIONS[b.id] || []).map(s => CRM_EDITIONS.find(e => e.slug === s)).filter(e => e && e.page && e.page.plans);
+  const crmStrip = b => { const eds = IND_ED_STYLE === 'strip' ? indEditions(b) : []; return eds.length ? `
+        <div class="ind-crm r up">
+          <p class="ind-crm__label">AI CRM edition for ${b.name}</p>${eds.map(e => `
+          <a class="ind-pr-ed ind-crm__ed" href="${U.tool(e)}"><span class="ind-pr-ed__ic">${S.I(e.icon, 18)}</span><span class="ind-pr-ed__txt"><b>${e.name}</b><span>${e.summary}</span></span><span class="link-arrow ind-pr-ed__go">View edition ${ARROW}</span></a>`).join('')}
+        </div>` : ''; };
   const indPriceList = b => {
     const tools = pricedFirst(b.products.filter(p => !p.status));
     const own = p => !p.external && p.page && p.page.plans;
@@ -298,38 +310,42 @@
       : own(p) ? blockInner(planTable(p, b)) : blockInner(bundleTable(b, p));
     const bd = bundleFor(b.id);
     // Industries with a bundle (HR, Education): the bundle is the first choice and shows the bundle cards
-    const opts = (bd ? [{ slug: bd.id, name: bd.name, bundle: true }] : []).concat(tools);
-    const anyPrice = tools.some(p => (!p.external || (p.page && p.page.plans)) && !isContact(p));
+    const eds = indEditions(b);
+    const opts = (bd ? [{ slug: bd.id, name: bd.name, bundle: true }] : []).concat(tools, eds.map(e => ({ slug: e.slug, name: e.name, edition: e })));
+    const opt = p => `<option value="${p.slug}">${p.name}</option>`;
+    const anyPrice = eds.length > 0 || tools.some(p => (!p.external || (p.page && p.page.plans)) && !isContact(p));
     const controls = anyPrice || opts.length > 1 ? `
         <div class="pricing-controls pricing-controls--split ind-pr-controls r up">
           <span class="ind-pr-bill"${anyPrice ? '' : ' hidden'}>${S.billingToggleHTML('billingPick')}</span>
-          ${opts.length > 1 ? `<label class="ind-select"><span>${bd ? 'Show' : 'Tool'}</span><select id="indTool">${opts.map(p => `<option value="${p.slug}">${p.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label>` : ''}
+          ${opts.length > 1 ? `<label class="ind-select"><span>${bd ? 'Show' : 'Tool'}</span><select id="indTool">${eds.length ? `<optgroup label="Tools">${opts.filter(p => !p.edition).map(opt).join('')}</optgroup><optgroup label="AI CRM edition">${opts.filter(p => p.edition).map(opt).join('')}</optgroup>` : opts.map(opt).join('')}</select>${S.I('chevron-down', 24)}</label>` : ''}
         </div>` : '';
     return `
     <section class="section ind-pricing ind-pricing--pick tp-sec--band" id="pricing">
       <div class="container">
-        <div class="ind-pr-head r up"><h2 class="tp-title">${b.name} pricing</h2><p class="tp-sub">${bd ? `Buy any tool on its own, or every ${b.name} tool in the ${bd.name} for ${PRICING.bundleDiscount}% less.` : tools.length > 1 ? 'Choose a tool to see its plans.' : isContact(tools[0]) ? 'Set up for your site and priced with the Formee team.' : `Plans for ${tools[0].name}.`}</p></div>
+        <div class="ind-pr-head r up"><h2 class="tp-title">${b.name} pricing</h2><p class="tp-sub">${bd ? `Buy any tool on its own, or every ${b.name} tool in the ${bd.name} for ${PRICING.bundleDiscount}% less.${eds.length ? ` ${edList(eds)}, ${eds.length > 1 ? 'AI CRM editions, have their own plans' : 'an AI CRM edition, has its own plans'}.` : ''}` : tools.length > 1 || eds.length ? `Choose a tool to see its plans.${eds.length ? ` ${edList(eds)}, ${eds.length > 1 ? 'AI CRM editions, have their own plans' : 'an AI CRM edition, has its own plans'}.` : ''}` : isContact(tools[0]) ? 'Set up for your site and priced with the Formee team.' : `Plans for ${tools[0].name}.`}</p></div>
         ${controls}
-        ${opts.map((p, i) => `<div class="ind-pr-pane" data-tool="${p.slug}" data-save="${(!p.bundle && p.page && p.page.plans && p.page.plans.saveLabel) || ''}"${i ? ' hidden' : ''}>${seeAllFoot(p.bundle ? blockInner(bundleTable(b)) : pane(p), b)}</div>`).join('')}
+        ${opts.map((p, i) => `<div class="ind-pr-pane" data-tool="${p.slug}" data-save="${p.edition ? p.edition.page.plans.saveLabel || '' : (!p.bundle && p.page && p.page.plans && p.page.plans.saveLabel) || ''}"${i ? ' hidden' : ''}>${p.edition ? edPricePane(p.edition, b, { line: false }) /* 12/14 (user): no edition line on industry pages */ : seeAllFoot(p.bundle ? blockInner(bundleTable(b)) : pane(p), b)}</div>`).join('')}
       </div>
     </section>`;
   };
 
   // AI CRM pricing (12/10, user: like the industry pages): an Edition dropdown, each edition's own plan cards (page.plans, same as
   // its page), the Monthly / Annual switch only where the edition has monthly prices, and a link to that edition's page below.
+  // One edition's plan cards with its edition line on top and the See all pricing foot (AI CRM pricing, and industry pricing since 12/14)
+  const edPricePane = (e, b, { line = true } = {}) => {
+    const tp = document.createElement('template'); tp.innerHTML = `<div>${blockInner(planTable(e, b))}</div>`;
+    const root = tp.content.firstElementChild;
+    let foot = root.querySelector('.pr-foot');
+    if (!foot) { root.insertAdjacentHTML('beforeend', '<div class="pr-foot r up"></div>'); foot = root.querySelector('.pr-foot'); }
+    foot.querySelectorAll('a.btn').forEach(a => a.remove());
+    foot.insertAdjacentHTML('beforeend', `<a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>See all pricing</span></a>`); // 12/10: same foot as every industry
+    // Edition line above the cards (12/10, user picked this over a button by the dropdown or a footnote link): names the edition and links to its page
+    if (line) root.insertAdjacentHTML('afterbegin', `<div class="ind-pr-ed r up"><span class="ind-pr-ed__ic">${S.I(e.icon, 18)}</span><span class="ind-pr-ed__txt"><b>${e.name}</b><span>${e.summary}</span></span><a class="link-arrow ind-pr-ed__go" href="${U.tool(e)}">About ${e.name} ${ARROW}</a></div>`);
+    return root.innerHTML;
+  };
   const crmPriceList = (p, b) => {
     const eds = CRM_EDITIONS.filter(e => e.page && e.page.plans);
-    const pane = e => {
-      const tp = document.createElement('template'); tp.innerHTML = `<div>${blockInner(planTable(e, b))}</div>`;
-      const root = tp.content.firstElementChild;
-      let foot = root.querySelector('.pr-foot');
-      if (!foot) { root.insertAdjacentHTML('beforeend', '<div class="pr-foot r up"></div>'); foot = root.querySelector('.pr-foot'); }
-      foot.querySelectorAll('a.btn').forEach(a => a.remove());
-      foot.insertAdjacentHTML('beforeend', `<a class="btn btn--lg btn--outline" href="${U.pricing}?industry=${b.id}"><span>See all pricing</span></a>`); // 12/10: same foot as every industry
-      // Edition line above the cards (12/10, user picked this over a button by the dropdown or a footnote link): names the edition and links to its page
-      root.insertAdjacentHTML('afterbegin', `<div class="ind-pr-ed r up"><span class="ind-pr-ed__ic">${S.I(e.icon, 18)}</span><span class="ind-pr-ed__txt"><b>${e.name}</b><span>${e.summary}</span></span><a class="link-arrow ind-pr-ed__go" href="${U.tool(e)}">About ${e.name} ${ARROW}</a></div>`);
-      return root.innerHTML;
-    };
+    const pane = e => edPricePane(e, b);
     return `
     <section class="section ind-pricing ind-pricing--pick tp-sec--band" id="pricing">
       <div class="container">
@@ -395,18 +411,21 @@
   const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara', 'ai-human-rights-stack']; // + Health 12/07 (user: too simple)
   const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
     'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', closebird: 'cbMini', posthub: 'phbMini', 'pulse-ledger': 'pldMini', primeform: 'pfMini', sportsman: 'spMini',
-    'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini' };
+    'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini', edupulse: 'epMini', kinderpulse: 'kpMini', carepulse: 'cpMini', clinicos: 'ciMini', estatepulse: 'esMini', 'sports-crm': 'scMini', 'fitness-crm': 'gyMini', kinetic: 'krMini', 'reception-24-7': 'rcMini', picker: 'pkMini', solopilot: 'soMini', 'ai-crm': 'crmMini' };
   const toolCards = (b, { noThumbs = false } = {}) => {
-    const n = b.products.length;
+    // 12/14 (user: the strip was hard to see): IND_ED_STYLE 'card' puts the industry's AI CRM editions in the tool grid with an
+    // "AI CRM edition" tag; 'strip' = the slim edition line under the grid (crmStrip)
+    const eds = IND_ED_STYLE === 'card' ? indEditions(b) : [];
+    const list = b.products.concat(eds);
+    const n = list.length;
     const thumbs = !noThumbs && IND_THUMBS.includes(b.id);
-    return `<div class="ind-tools ind-tools--${n === 1 ? 'one' : n === 2 ? 'two' : 'many'}">${b.products.map((p, i) => `
+    return `<div class="ind-tools ind-tools--${n === 1 ? 'one' : n === 2 ? 'two' : 'many'}">${list.map((p, i) => `
           <article class="ind-tool${thumbs ? ' ind-tool--thumb' : ''} r up" data-ind="${b.id}" style="${vars(b)};--rd:${(i % 3) * .06}s">
             ${!thumbs ? '' : IND_THUMB_ROW.includes(p.slug) && p.rowScene ? `<div class="ind-tool__thumb ind-tool__thumb--row" aria-hidden="true"><div class="scene is-active scene--still scene--free">${SCENES[p.rowScene]()}</div></div>`
               : IND_THUMB[p.slug] ? `<div class="ind-tool__thumb" aria-hidden="true">${SCENES[IND_THUMB[p.slug]]()}</div>`
               : p.rowScene ? `<div class="ind-tool__thumb" aria-hidden="true"><div class="ind-tool__stage"><div class="scene is-active scene--still scene--free">${SCENES[p.rowScene]()}</div></div></div>` : ''}
             <div class="ind-tool__copy">
-              ${S.appIcon(p, b, 22)}
-              <h3 class="ind-tool__name">${p.name}${tag(p)}</h3>
+              <h3 class="ind-tool__name">${p.name}${tag(p)}${eds.includes(p) ? '<span class="tag tag--crm">AI CRM edition</span>' : ''}</h3>
               <p class="ind-tool__sum">${p.summary}</p>
             </div>
             <ul class="ind-tool__list">${p.highlights.map(([t]) => `<li>${S.I('check', 16)}<b>${t}</b></li>`).join('')}</ul>
@@ -445,12 +464,14 @@
     const ownPlans = p => !p.external && p.page && p.page.plans;
     const shared = b.products.filter(p => !isContact(p) && !p.external && !ownPlans(p));
     const nContact = b.products.filter(isContact).length;
-    const trialLine = nContact === n ? 'Each one is planned with the Formee team for your site.' : [
+    const edsHere = IND_ED_STYLE === 'card' ? indEditions(b) : [];
+    const trialLine = nContact === n && !edsHere.length ? 'Each one is planned with the Formee team for your site.' : [
       shared.length === n ? 'Each tool here is software and starts with a 14-day free trial.'
         : shared.length === 1 ? `${shared[0].name} starts with a 14-day free trial.` : shared.length ? 'Software tools start with a 14-day free trial.' : '',
       ...b.products.filter(ownPlans).map(p => `${p.name} has its own plans${p.page.plans.trialDays ? `, with a ${p.page.plans.trialDays}-day free trial` : ''}.`),
       ...b.products.filter(p => p.external).map(p => `${p.name} has its own plans on the ${p.name} site.`),
-      nContact ? 'Robot and on-site services are planned with the Formee team.' : ''
+      nContact ? 'Robot and on-site services are planned with the Formee team.' : '',
+      edsHere.length ? `${edList(edsHere)} ${edsHere.length > 1 ? 'have their' : 'has its'} own plans.` : ''
     ].filter(Boolean).join(' ');
     return `
     ${/* Hero buttons (2026-12-04, like the CEO's formee.com): Request a demo for this industry + See pricing (jumps to this page's pricing) */ ''}${S.pageHero({ title: b.headline, sub: b.desc, crumbs: [['Industries', U.industries], [b.name]],
@@ -458,8 +479,8 @@
       extra: `<div class="ind-hero-photo fade-in"><img src="${b.banner || `assets/industries/${b.id}.jpg`}" alt="" width="2560" height="800"></div>` })}
     <section class="section">
       <div class="container">
-        ${head('', `${b.name} tools`, `${n} ${n > 1 ? 'tools' : 'tool'}${b.comingSoon ? ' today, with more on the way' : ''}. ${trialLine}`)}
-        ${(ver ? ver === 'rows' : IND_LAYOUT === 'rows') ? toolRowsLegacy(b) : toolCards(b, { noThumbs: ver === 'icons' })}
+        ${head('', `${b.name} tools`, `${n} ${n > 1 ? 'tools' : 'tool'}${b.comingSoon ? ' today, with more on the way' : ''}${(e => e ? ` and ${e} AI CRM edition${e > 1 ? 's' : ''}` : '')(IND_ED_STYLE === 'card' ? indEditions(b).length : 0)}. ${trialLine}`)}
+        ${(ver ? ver === 'rows' : IND_LAYOUT === 'rows') ? toolRowsLegacy(b) : toolCards(b, { noThumbs: ver === 'icons' })}${crmStrip(b)}
       </div>
     </section>
     ${/* Pricing on every industry page (2026-12-04, CEO likes the structure):
@@ -467,7 +488,7 @@
          - every tool has its own plans (Real Estate): those plan cards
          - the rest (Security, Sales and Marketing, Health, Childcare, Sports): the pricing page's price list for this industry,
            one row per tool with its own button (shared tiers, own plans, Formee team pricing, external site) */ ''}${/* 2026-12-04: HR and Education use the dropdown too: the bundle first, then each tool (tool price + bundle line, Lumina's own plans).
-         Only Real Estate (every tool on its own plans) keeps plain plan cards. */ ''}${b.products.every(ownPlans)
+         Only Real Estate (every tool on its own plans) keeps plain plan cards. */ ''}${b.products.every(ownPlans) && !indEditions(b).length
       ? b.products.filter(p => ownPlans(p) && !p.status).map(p => seeAllFoot(planTable(p, b), b)).join('')
       : indPriceList(b)}
     <section class="section ind-other">

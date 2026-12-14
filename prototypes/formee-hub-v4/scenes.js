@@ -4055,6 +4055,8 @@ window.FS = (() => {
         <div class="lmsx-prog"><small>13-week unit</small><ol>${Array.from({ length: 13 }, (_, i) => `<li class="is-${st(i + 1)}"></li>`).join('')}</ol><b>5 of 13 weeks live</b></div>
       </div>`;
     },
+    // Education cards synced with Figma 46:71739 (12/14): no passport pill (SMS), no safety pill (Lumina), no phase stepper or
+    // Director review flag (Course Design), no Released pill (Marking)
     edSmsMini: () => {
       const I = window.FI.icon;
       const st = [['inbox', 'Enquiry'], ['file-check', 'Offer'], ['badge-check', 'Enrolled'], ['calendar-check', 'Classes'], ['briefcase', 'Placement']];
@@ -4062,7 +4064,6 @@ window.FS = (() => {
       <div class="lx ed smsx">
         <div class="smsx-who"><span class="ui-avatar ui-avatar--blue">AP</span><span><b>Arjun Patel</b><small>Bachelor of IT</small></span></div>
         <ol class="smsx-path">${st.map(([ic, n], i) => `<li class="${i < 3 ? 'is-done' : i === 3 ? 'is-now' : ''}"><i>${I(ic, 16)}</i><small>${n}</small></li>`).join('')}</ol>
-        <span class="smsx-warn">${I('clock', 12)}Passport expires in 60 days</span>
       </div>`;
     },
     edLuminaMini: () => {
@@ -4076,19 +4077,15 @@ window.FS = (() => {
         <span class="lux-lumi" aria-hidden="true"><i></i><i></i></span>
         <p class="lux-bub lux-bub--q">Why is the sky blue?</p>
         <p class="lux-bub lux-bub--a">Sunlight has every colour. The air bends blue the most!</p>
-        <span class="lux-safe">${I('shield-check', 12)}Checked before Mia sees it</span>
       </div>`;
     },
     // Course Design v3 (2026-12-04, user: re-lay it out): the four phases as a stepper on top, the accreditation map below
     edCourseMini: () => {
       const I = window.FI.icon;
-      const ph = [['Business case', 'done'], ['Course', 'now'], ['Units', ''], ['Teaching', '']];
       const rows = [['Practice', ['A1', 'P2', 'PL1']], ['Ethics', ['A2', 'P1', '']], ['Research', ['A3', 'A4', 'PL2']]];
       return `
       <div class="lx ed cd3">
-        <ol class="cd3-steps">${ph.map(([n, k], i) => `<li class="${k ? `is-${k}` : ''}"><i>${k === 'done' ? I('check', 12) : i + 1}</i><small>${n}</small></li>`).join('')}</ol>
         <div class="cd3-map">
-          <span class="cd3-flag">Director review</span>
           <div class="cd3-h">${I('list-checks', 14)}<b>Accreditation map</b><small>Phase 2</small></div>
           <div class="cd3-grid"><small></small>${['Written', 'Practical', 'Placement'].map(c => `<small>${c}</small>`).join('')}
             ${rows.map(([r, v]) => `<span class="cd3-std">${r}</span>${v.map(x => x ? `<i>${x}</i>` : '<i class="is-gap">Gap</i>').join('')}`).join('')}
@@ -4110,7 +4107,6 @@ window.FS = (() => {
         <div class="grx-marks">${[['1', 'Analysis', '7.5', 'ok'], ['2', 'Evidence', '6.5', 'edit'], ['', 'Writing', '8', 'ok']].map(([n, c, s, k]) => `
           <span class="grx-row"><em>${n}</em><span>${c}</span><b>${SPARK}${s}</b><i class="is-${k}">${I(k === 'ok' ? 'check' : 'pencil', 12)}</i></span>`).join('')}
         </div>
-        <span class="grx-rel">${I('lock', 12)}Released by the coordinator</span>
       </div>`;
     },
     // HR card thumbnails (2026-12-04), same idea: one applicant with the AI match score; the Crew OS team of roles.
@@ -4192,7 +4188,23 @@ window.FS = (() => {
       </div></div>`;
     },
     // Sales and Marketing
+    // BlueGen card v2 (12/14, user: cut off in the card): records and the client audience side by side, the approval as a pin
     bgMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="xm bgm2">
+        <div class="ed-card bgm-col"><b class="bgm-h">${I('list-checks', 14)}Your records</b>
+          <span class="bgm-rec">Little Steps Childcare</span><span class="bgm-rec is-dup"><s>Little Steps Child Care</s><em>Duplicate</em></span><span class="bgm-rec">Harbour Aged Care</span>
+        </div>
+        <span class="bgm-arrow">${I('arrow-right', 16)}</span>
+        <div class="ed-card bgm-col"><b class="bgm-h">${I('radar', 14)}Client A</b>
+          <span class="bgm-count"><b>128</b><small>checked leads</small></span>
+          <span class="bgm-tags"><i>Childcare</i><i>Aged care</i></span>
+        </div>
+        <span class="xm-pin xm-pin--warn">${I('mail', 12)}First message · second person approves</span>
+      </div></div>`;
+    },
+    bgMiniV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="bgm">
@@ -4235,7 +4247,34 @@ window.FS = (() => {
       </div></div>`;
     },
     // Sports
+    // Sports cards v2 (12/14, user: all five looked the same, then trimmed in Figma 68:27388): each tool shows its own feature.
+    // Primeform: the youth to senior pathway over the suggested line-up (pfSquad names)
     pfMini: () => {
+      const I = window.FI.icon;
+      const st = [['U10', 'done'], ['U14', 'done'], ['U18', 'now'], ['Senior', '']];
+      return `
+      <div class="lx ed edm"><div class="pf2">
+        <div class="pf2-path">${st.map(([l, k]) => `<span class="pf2-st${k ? ' is-' + k : ''}"><small>${l}</small><i></i></span>`).join('')}</div>
+        <div class="ed-card pf2-card">
+          <div class="pf2-h">${I('list-checks', 14)}<b>Starting line-up · Round 6</b><span class="ui-chip ui-chip--blue">Suggested</span></div>
+          ${[['LM', 'mint', 'Liam M. starts', 'green', 'Starts'], ['JR', 'amber', 'Jack R. on the bench', 'orange', 'Bench']].map(([ini, av, t, k, c]) => `<div class="pf2-row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><b>${t}</b><span class="ui-chip ui-chip--${k}">${c}</span></div>`).join('')}
+        </div>
+      </div></div>`;
+    },
+    // Sportsman: the whole field with its stations, a fatigue alert and a coaching cue (spCoach, spMedical)
+    spMini: () => {
+      const I = window.FI.icon;
+      const st = [['1', 15.3, 25.8], ['2', 29.9, 52.5], ['3', 37.2, 27.5], ['4', 66.9, 62.5], ['5', 87.8, 82.5]];
+      return `
+      <div class="lx sp2">
+        <div class="sp2-field"><i class="sp2-mid"></i><i class="sp2-circle"></i><i class="sp2-box"></i><i class="sp2-box is-r"></i>
+          ${st.map(([n, x, y]) => `<span class="sp2-st" style="left:${x}%;top:${y}%">${n}</span>`).join('')}<span class="sp2-st is-alert" style="left:82%;top:50%">7</span>
+        </div>
+        <div class="sp2-alert"><span class="sp2-alert__ic">${I('heart-pulse', 13)}</span><span><b>Player 7 · fatigue alert</b><small>Level 2 of 4 · medical crew told</small></span></div>
+        <div class="sp2-cue">${I('pencil-ruler', 13)}<span><b>Plant your foot closer to the ball</b><small>Ava K. · Under 10s · station 1</small></span></div>
+      </div>`;
+    },
+    pfMiniV1: () => {
       const I = window.FI.icon;
       const load = [40, 55, 48, 62, 70, 58, 66];
       return `
@@ -4247,7 +4286,7 @@ window.FS = (() => {
         <span class="pfm-coach">${I('users', 12)}The coach picks the team</span>
       </div></div>`;
     },
-    spMini: () => {
+    spMiniV1: () => {
       const I = window.FI.icon;
       const st = [[18, 28], [50, 22], [82, 28], [18, 72], [50, 78], [82, 72]];
       return `
@@ -6844,6 +6883,166 @@ window.FS = (() => {
       </div>`;
     },
     // Industry card (Sales and Marketing): one person, four channels, one thread, a booked meeting
+    // EduPulse CRM card on the Education page (12/14, user: the pipeline thumb looked rough): a student's question, then the AI reply
+    // waiting for the team's approval. Two cards, few words, drawn large like the other *Mini drawings.
+    epMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="ep-mini">
+        <div class="ep-mini__q"><span class="ui-avatar ui-avatar--blue">PS</span><span class="ep-mini__bub">Is there a July intake for IT?</span></div>
+        <div class="ep-mini__draft">
+          <span class="ep-mini__ai">${I('sparkles', 12)}AI draft</span>
+          <p>Yes, IT has a July intake.</p>
+          <span class="ep-mini__go"><span class="ep-mini__btn">${I('check', 12)}Approve</span><small>Your team checks first</small></span>
+        </div>
+      </div></div>`;
+    },
+    // KinderPulse CRM card on the Childcare page (12/14). v2 (user: too sparse next to the robot photo card): the outdoor play photo
+    // from the KinderPulse page with today's rooms and ratios on top, plus one enrolment pin. Same rooms and ratios as kpRow.
+    kpMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx kp kpm">
+        <img class="kpm-photo" src="assets/crm/kinderpulse-2.jpg" alt="">
+        <div class="kp-mini">
+          <span class="kp-mini__h">${I('users', 14)}<b>Rooms today</b></span>
+          <div class="kp-mini__rooms">${[['Babies', '1:4', 'ok'], ['Toddlers', '1:5', 'ok'], ['Kindy', '1:11', 'warn']].map(([r, ratio, st]) => `
+            <span class="kp-mini__room${st === 'warn' ? ' is-warn' : ''}"><small>${r}</small><b>${ratio}</b><i>${I(st === 'warn' ? 'triangle-alert' : 'check', 12)}</i></span>`).join('')}
+          </div>
+        </div>
+        <span class="kpm-pin">${I('calendar-check', 12)}Tour booked · family approved</span>
+      </div>`;
+    },
+    // CarePulse card on the Health page (12/14): the per-site switches from cpSwitches, three rows drawn large
+    cpMini: () => {
+      const cols = ['GP clinic', 'Dental', 'Physio'];
+      const rows = [['Online booking', [1, 1, 1]], ['Recalls', [1, 1, 0]], ['Telehealth', [1, 0, 0]]];
+      return `
+      <div class="lx ed edm"><div class="cp-mini">
+        <b class="cp-mini__h">Features by site</b>
+        <div class="cp-mini__grid"><span></span>${cols.map(c => `<small>${c}</small>`).join('')}
+          ${rows.map(([t, v]) => `<span>${t}</span>${v.map(x => `<i><i class="rc-tgl${x ? ' is-on' : ''}"><i></i></i></i>`).join('')}`).join('')}
+        </div>
+      </div></div>`;
+    },
+    // ClinicOS card on the Health page (12/14, user: the scaled ciRow looked too plain): the 8:02 am call, the slot ladder and the
+    // front desk pin, drawn at real size like the Human Rights Stack card next to it. Same call and slots as ciRow.
+    ciMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ci ci-mini">
+        <div class="ed-card ci-mini__ask"><small>${I('phone', 12)}Call · 8:02 am</small><span>“Can I see Dr Lim this morning?”</span></div>
+        <ol class="ed-card ci-ladder ci-mini__ladder"><li class="ci-mini__lh"><b>Finding a time</b></li>${[['Dr Lim 9:00', 'no', 'Taken'], ['Nearby: 9:30 · 10:15', 'ok', 'Offered'], ['Dr Patel 9:15', '', '']].map(([t, st, c], i) => `<li class="${st ? `is-${st}` : ''}"><span class="ci-ladder__n">${i + 1}</span><span><b>${t}</b></span>${c ? `<span class="${st === 'ok' ? 'ui-chip ui-chip--green' : 'ci-x'}">${c}</span>` : ''}</li>`).join('')}</ol>
+        <span class="ci-mini__pin">${I('user-check', 12)}Front desk sees every booking</span>
+      </div>`;
+    },
+    // EstatePulse card on the Real Estate page (12/14). v2 (user: too far from Plotara's quality, then too close to its layout):
+    // the open home photo full bleed with a social ad checked before it goes out and a follow-up pin, as in Figma Tool=EstatePulse.
+    // Checks and wording are from the page's 'Checked before anything goes out.' section.
+    esMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx es esm">
+        <img class="esm-photo" src="assets/crm/estatepulse-openhome.jpg" alt="">
+        <div class="esm-card">
+          <span class="esm-card__h">${I('shield-check', 14)}<span><b>Social ad · open home</b><small>Checked before it goes out</small></span></span>
+          <ul>${[['Audience allowed', 'ok'], ['Agency named', 'ok'], ['Price below the guide range', 'held']].map(([t, k]) => `<li class="is-${k}"><i>${I(k === 'ok' ? 'check' : 'triangle-alert', 11)}</i>${t}</li>`).join('')}</ul>
+          <span class="esm-card__held">Held for the agent</span>
+        </div>
+        <span class="esm-pin">${I('mail', 12)}Visitors followed up · consent on record</span>
+      </div>`;
+    },
+    // Sports page AI CRM cards (12/14): one card and one pin each, like pfMini and spMini next to them. Names, amounts and slots
+    // are the examples already on each edition page (scSponsor, scGuardian, gyRisk, krCourts).
+    // Sports CRM: a training night with the message to a junior, the guardian copied in automatically (scGuardian)
+    scMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx scm2">
+        <img class="scm2-photo" src="assets/crm/sports-crm-place-training.jpg" alt="">
+        <div class="scm2-msg">
+          <div class="scm2-to"><small>To</small><span class="scm2-pill"><span class="ui-avatar ui-avatar--amber">LO</span>Leo, 13</span><span class="scm2-pill is-auto">${I('link', 11)}Ama Okafor, guardian</span></div>
+          <p>Training moves to 5 pm on Thursday.</p>
+        </div>
+      </div>`;
+    },
+    // Well-being & Fitness: three days of classes with how full each is, and the waitlist place offered (gySched)
+    gyMini: () => {
+      const I = window.FI.icon;
+      const wk = [['Tue', [['Spin', '6:00', 11, 22], ['Mobility', '12:15', 6, 16], ['Reformer', '6:00', 12, 12]]], ['Wed', [['HIIT', '6:00', 20, 20], ['Yoga', '9:30', 7, 18], ['Boxing', '7:00', 9, 16]]], ['Thu', [['Spin', '6:00', 15, 22], ['Mobility', '12:15', 8, 16], ['Reformer', '6:00', 12, 12]]]];
+      return `
+      <div class="lx ed edm"><div class="gy2">
+        <div class="ed-card gy2-card">
+          <div class="pf2-h">${I('calendar-check', 14)}<b>This week · Cobalt Reed Studio</b></div>
+          <div class="gy2-week">${wk.map(([d, cs]) => `<div class="gy2-day"><small>${d}</small>${cs.map(([n, t, b, c]) => `<span class="gy2-cls${b >= c ? ' is-full' : ''}"><span><b>${n}</b><small>${t}</small></span><i style="--f:${Math.round(b / c * 100)}%"></i></span>`).join('')}</div>`).join('')}</div>
+        </div>
+        <span class="gy2-pin"><i>${I('check', 11)}</i>Thu Reformer full · place offered to Mia T.</span>
+      </div></div>`;
+    },
+    // Kinetic: the courts with an open play game filling by level (krCourts)
+    krMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx krm2">
+        <img class="scm2-photo" src="assets/crm/kinetic-place-courts.jpg" alt="">
+        <div class="krm2-card">
+          <div class="krm2-h">${I('users', 14)}<span><b>Open play · Pickleball</b><small>6 pm · level 3.0 to 3.5</small></span></div>
+          ${[['ML', 'blue', 'Mei L.', '3.2'], ['RR', 'amber', 'Ravi R.', '3.4'], ['TH', 'mint', 'Tom H.', '3.0']].map(([ini, av, n, lv]) => `<div class="krm2-row"><span class="ui-avatar ui-avatar--${av}">${ini}</span><b>${n}</b><small>${lv}</small></div>`).join('')}
+          <div class="krm2-left">${I('user-plus', 13)}1 place left · 4 invites sent</div>
+        </div>
+      </div>`;
+    },
+    // Sales and Marketing cards (12/14, user: too plain or cut off): one card and one pin, from each tool's own page scenes
+    rcMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="xm">
+        <div class="ed-card xm-card">
+          <div class="ed-h">${I('phone-call', 16)}<span><b>Incoming call · 7:42 pm</b><small>AI assistant</small></span><span class="ui-chip">After hours</span></div>
+          <p class="xm-say">Can I book a cleaning this week?</p>
+          <p class="xm-say is-ai">Thursday at 9:30 am is free. Shall I hold it for you?</p>
+          <div class="xm-row"><span>${I('calendar-check', 12)} Thursday 9:30 am</span><span class="ui-chip ui-chip--green">Confirmed</span></div>
+        </div>
+        <span class="xm-pin">${I('message-circle', 12)}Phone, WhatsApp and email · one assistant</span>
+      </div></div>`;
+    },
+    pkMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="xm">
+        <div class="ed-card xm-card">
+          <div class="ed-h">${I('pen-line', 16)}<span><b>Your list</b><small>Drafted from your handwritten list</small></span></div>
+          ${[['Milk, 2 L', '1'], ['Wholemeal bread', '1'], ['Bananas or plantains?', '']].map(([t, q]) => `<div class="xm-row"><span>${t}</span>${q ? `<b>× ${q}</b>` : '<span class="ui-chip ui-chip--orange">Check this</span>'}</div>`).join('')}
+        </div>
+        <span class="xm-pin">${I('shopping-cart', 12)}One checkout · 3 suppliers</span>
+      </div></div>`;
+    },
+    soMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="xm">
+        <div class="ed-card xm-card">
+          <div class="ed-h">${I('file-text', 16)}<span><b>Quote · Chris W. kitchen</b><small>Drafted after the call</small></span></div>
+          <div class="xm-row"><span>Kitchen renovation</span><b>$12,400</b></div>
+          <div class="xm-row"><span>Discount 5%</span><b>-$620</b></div>
+          <div class="xm-row xm-row--total"><span>Quote total</span><b>$11,780</b></div>
+          <div class="xm-acts"><span class="rc-btn rc-btn--dark">Send</span><span class="rc-btn">Edit</span><span class="rc-btn">Hold</span></div>
+        </div>
+        <span class="xm-pin">${I('phone', 12)}Missed call 2:14 pm · text reply sent</span>
+      </div></div>`;
+    },
+    crmMini: () => {
+      const I = window.FI.icon;
+      const eds = [['building-2', 'Hospitality'], ['store', 'Retail'], ['stethoscope', 'Health'], ['graduation-cap', 'Education'], ['baby', 'Childcare'], ['house', 'Real estate']];
+      return `
+      <div class="lx ed edm"><div class="xm">
+        <div class="ed-card xm-card">
+          <div class="ed-h">${I('layers', 16)}<span><b>AI CRM core</b><small>Approvals · feature switches · AI cap · audit</small></span></div>
+          <div class="xm-eds">${eds.map(([ic, t]) => `<span>${I(ic, 12)}${t}</span>`).join('')}<span class="is-more">+13 more</span></div>
+        </div>
+        <span class="xm-pin">${I('message-circle', 12)}Agents draft, people decide</span>
+      </div></div>`;
+    },
     cbMini: () => {
       const I = window.FI.icon;
       return `
