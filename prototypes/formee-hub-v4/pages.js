@@ -303,7 +303,10 @@
   const v2Page = () => {
     // 12/15 (user): the three summary cards on top were removed; every price is in the rows below (the cards CSS .v2-card* is kept)
     const live = b => b.products.filter(p => !p.status).length;
+    // 12/15 (user): one line for the Standard plans so the blue tag in the rows has its prices; See these tools turns on that filter
+    const nStd = BUSINESSES.flatMap(b => b.products.filter(p => !p.status)).filter(p => v2Kind(p) === 'std').length;
     return `
+        <div class="v2-std r up"><span class="v2-tag v2-tag--std">Standard plans</span><span class="v2-std__prices">${paid.map(t => `<span>${t.name} <b>${priceSpan(t.monthly, t.annual_monthly)}</b></span>`).join('<i aria-hidden="true">·</i>')}<small>/mo</small></span><span class="v2-std__note">The same three plans for ${nStd} software tools, with a free trial.</span><button class="v2-std__btn" type="button" data-kind="std">See these tools${ARROW}</button></div>
         <div class="v2-filter r up" role="group" aria-label="How it is priced">${[['all', 'All'], ['std', 'Standard plans'], ['own', 'Own plans'], ['team', 'Talk to Our Team']].map(([k, t], i) => `<button class="v2-chip${i ? '' : ' is-on'}" type="button" data-kind="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
         <div class="v2-list">${indOrdered().map(b => `
           <section class="v2-group r up" data-ind="${b.id}">
@@ -1820,6 +1823,7 @@
       $$('.v2-row', list).forEach(r => { r.hidden = kind !== 'all' && r.dataset.kind !== kind; });
       $$('.v2-group', list).forEach(g => { g.hidden = !!(ind && g.dataset.ind !== ind) || !$$('.v2-row', g).some(r => !r.hidden); });
     };
+    const std = $('.v2-std__btn'); if (std) std.addEventListener('click', () => $('.v2-chip[data-kind="std"]').click());
     $$('.v2-chip').forEach(c => c.addEventListener('click', () => { kind = c.dataset.kind; $$('.v2-chip').forEach(x => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); apply(); }));
     const sel = $('#priceIndustry2'); if (sel) { const pre = q.get('industry'); if (pre) sel.value = pre; ind = sel.value; sel.addEventListener('change', () => { ind = sel.value; apply(); }); }
     apply();

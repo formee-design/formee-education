@@ -10809,3 +10809,13 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-crm h4 small { margin-left: var(--spacing-sm); font-weight: var(--font-weight-regular); color: var(--color-neutral-500); }
 .v2-crm__launch p { margin: var(--spacing-md) 0 0; font-size: var(--font-size-text-sm); color: var(--color-neutral-600); }
 .v2-crm__launch p a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-neutral-300); text-underline-offset: 3px; }
+/* Pricing v2 (12/15): one line for the Standard plans above the filter */
+.v2-std { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm) var(--spacing-xl); margin-top: var(--spacing-3xl); padding: var(--spacing-md) var(--spacing-xl); border-radius: var(--radius-lg); background: var(--color-neutral-25); border: var(--border-width-1) solid var(--color-neutral-150); }
+.v2-std__prices { display: inline-flex; align-items: baseline; gap: var(--spacing-sm); font-size: var(--font-size-text-md); color: var(--color-neutral-600); }
+.v2-std__prices b { margin-left: var(--spacing-2); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; color: var(--color-neutral-900); }
+.v2-std__prices i { font-style: normal; color: var(--color-neutral-300); }
+.v2-std__prices small { font-size: var(--font-size-text-xs); color: var(--color-neutral-500); }
+.v2-std__note { font-size: var(--font-size-text-md); color: var(--color-neutral-500); }
+.v2-std__btn { display: inline-flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; padding: 0; border: 0; background: none; font: inherit; font-size: var(--font-size-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); cursor: pointer; }
+.v2-std__btn:hover { color: var(--color-brand-primary); }
+.v2-std + .v2-filter { margin-top: var(--spacing-xl); }

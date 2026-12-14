@@ -895,3 +895,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 가격 페이지 v2 시안(pricing.html?v=2, 기존 페이지는 그대로): 위에 공통 가격 카드 3장(Standard plans, AI CRM launch plans, Industry bundles), 아래는 업종별로 묶은 같은 모양 한 줄 목록(툴 이름, 가격 방식 태그, 시작가, 펼치기), 행을 누르면 그 자리에서 전체 요금제와 버튼, AI CRM은 펼치면 런치가 10개와 자체 가격 9개, 가격 방식 칩 필터, 업종 선택 시 해당 업종만.
 - 2026-12-15 BlueGen 카드: Figma 46:72917에 맞춰 아래 'In today's batch for Client A' 줄과 점수 링 안 'Score' 글자 삭제
 - 2026-12-15 가격 v2 시안: 위 요약 카드 3장 제거(사용자: 행에 이미 가격이 다 있음), 필터 칩 바로 아래에서 목록 시작, 칩 위 간격 4xl을 3xl로.
+- 2026-12-15 가격 v2 시안: 필터 칩 위에 Standard plans 한 줄 띠 추가(파란 태그 + Basic $29 · Standard $79 · Premium $199 /mo + "The same three plans for 8 software tools, with a free trial." + See these tools 누르면 Standard plans 칩 켜짐, 연간 전환 시 가격 같이 바뀜).
