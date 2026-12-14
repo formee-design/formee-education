@@ -10773,7 +10773,7 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-lines small, .v2-row__from small { margin-left: var(--spacing-2); font-size: var(--font-size-text-xs); font-weight: var(--font-weight-regular); color: var(--color-neutral-500); }
 .v2-lines s { margin-left: var(--spacing-xs); font-weight: var(--font-weight-regular); color: var(--color-neutral-400); }
 .v2-card .v2-lines b { font-size: var(--font-size-text-lg); }
-.v2-filter { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-4xl); }
+.v2-filter { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-3xl); }
 .v2-chip { padding: var(--spacing-xs) var(--spacing-lg); border: var(--border-width-1) solid var(--color-neutral-200); border-radius: var(--radius-full); background: var(--color-neutral-0); font: inherit; font-size: var(--font-size-text-md); color: var(--color-neutral-700); cursor: pointer; }
 .v2-chip:hover { border-color: var(--color-neutral-400); }
 .v2-chip.is-on { border-color: var(--color-neutral-900); background: var(--color-neutral-900); color: var(--color-neutral-0); }

@@ -894,3 +894,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-14 가격표 AI CRM 행을 묶음으로 펼침: 첫 줄 Launch plans $49 / $99 / $199와 해당 에디션 10개 이름 링크(launchPricing.crm.tools 기준), 아래에 자체 가격 에디션 9개를 A to Z로 한 줄씩(요금제 목록 + See plans), 업종 하나 고르면 그 업종 에디션(IND_EDITIONS) 행 추가, Sales and Marketing 가격 안내에 A$ 표기 설명 추가.
 - 2026-12-15 가격 페이지 v2 시안(pricing.html?v=2, 기존 페이지는 그대로): 위에 공통 가격 카드 3장(Standard plans, AI CRM launch plans, Industry bundles), 아래는 업종별로 묶은 같은 모양 한 줄 목록(툴 이름, 가격 방식 태그, 시작가, 펼치기), 행을 누르면 그 자리에서 전체 요금제와 버튼, AI CRM은 펼치면 런치가 10개와 자체 가격 9개, 가격 방식 칩 필터, 업종 선택 시 해당 업종만.
 - 2026-12-15 BlueGen 카드: Figma 46:72917에 맞춰 아래 'In today's batch for Client A' 줄과 점수 링 안 'Score' 글자 삭제
+- 2026-12-15 가격 v2 시안: 위 요약 카드 3장 제거(사용자: 행에 이미 가격이 다 있음), 필터 칩 바로 아래에서 목록 시작, 칩 위 간격 4xl을 3xl로.

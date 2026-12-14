@@ -301,17 +301,9 @@
             </li>`;
   };
   const v2Page = () => {
-    const launch = crmLaunch(), lp = launch[0] && launch[0].page.plans;
-    const all = BUSINESSES.flatMap(b => b.products.filter(p => !p.status));
-    const nStd = all.filter(p => v2Kind(p) === 'std').length;
-    const card = (icon, h, sub, lines) => `<article class="v2-card"><span class="v2-card__ic">${S.I(icon, 20)}</span><h3>${h}</h3><p>${sub}</p>${v2Lines(lines)}</article>`;
+    // 12/15 (user): the three summary cards on top were removed; every price is in the rows below (the cards CSS .v2-card* is kept)
     const live = b => b.products.filter(p => !p.status).length;
     return `
-        <div class="v2-cards r up">
-          ${card('layers', 'Standard plans', `The same three plans for ${nStd} software tools, with a free trial.`, paid.map(t => [t.name, `${priceSpan(t.monthly, t.annual_monthly)}<small>/mo</small>`]))}
-          ${lp ? card('users', 'AI CRM launch plans', `Shared by ${launch.length} AI CRM editions. Enterprise is planned with the Formee team.`, lp.items.filter(it => it.m != null).map(it => [it.name, `${priceSpan(it.m, it.a)}<small>/mo</small>`])) : ''}
-          ${card('package', 'Industry bundles', `Every tool in an industry on one subscription, ${PRICING.bundleDiscount}% less than one by one.`, PRICING.bundles.map(bd => { const tools = BUSINESSES.flatMap(x => x.products).filter(p => bd.tools.includes(p.slug)); return [bd.name, `From ${priceSpan(bundlePrice(tools, paid[0], 'm'), bundlePrice(tools, paid[0], 'a'))}<small>/mo</small>`]; }))}
-        </div>
         <div class="v2-filter r up" role="group" aria-label="How it is priced">${[['all', 'All'], ['std', 'Standard plans'], ['own', 'Own plans'], ['team', 'Talk to Our Team']].map(([k, t], i) => `<button class="v2-chip${i ? '' : ' is-on'}" type="button" data-kind="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
         <div class="v2-list">${indOrdered().map(b => `
           <section class="v2-group r up" data-ind="${b.id}">
