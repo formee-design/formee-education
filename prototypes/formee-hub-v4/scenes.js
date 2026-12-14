@@ -2236,7 +2236,7 @@ window.FS = (() => {
       <div class="lx gy gy-f">
         <div class="ed-card gy-week">
           <div class="ed-h">${I('calendar-check', 16)}<span><b>This week</b><small>Cobalt Reed Studio</small></span></div>
-          <div class="gy-week__g">${wk.map(([d, cs]) => `<div class="gy-day"><small class="gy-day__d">${d}</small>${cs.map(([t, n, b, c]) => `<span class="gy-cls${b >= c ? ' is-full' : ''}"><small>${t}</small><b>${n}</b><span class="ui-bar"><i style="--w:${Math.round(b / c * 100)}%"></i></span><small>${b} / ${c}</small></span>`).join('')}</div>`).join('')}</div>
+          <div class="gy-week__g">${wk.map(([d, cs]) => `<div class="gy-day"><small class="gy-day__d">${d}</small>${cs.map(([t, n, b, c]) => `<span class="gy-cls${b >= c ? ' is-full' : ''}"><small>${t}</small><b>${n}</b></span>`).join('')}</div>`).join('')}</div>
         </div>
         <div class="ed-card gy-full">
           <div class="ed-h">${I('list-ordered', 16)}<span><b>Reformer · Thu 6:00 pm</b><small>12 of 12 · 3 on the waitlist</small></span></div>
@@ -2272,7 +2272,7 @@ window.FS = (() => {
         </div>
       </div>`;
     },
-    // Member app: home with the next class and check-in code, booking with places left and a waitlist, in the studio's own colours
+    // Member app: home with the next class, picks and check-in code, in the studio's own colours (Figma 457:52762, 12/14: one phone; the booking phone was removed)
     gyApp: () => {
       const I = window.FI.icon;
       const cls = [['6:00', 'HIIT', '6 places', 'Book'], ['9:30', 'Reformer', '2 places', 'Book'], ['6:00', 'Strength', 'Full', 'Waitlist']];
@@ -2281,23 +2281,15 @@ window.FS = (() => {
         <div class="gy-ph">
           <span class="gy-ph__brand"><span class="gy-logo">C</span><b>Cobalt Reed</b></span>
           <b>Hi Priya</b>
-          <div class="gy-next"><small>Next up</small><b>Yoga · Wed 9:30 am</b><small>with Maya C.</small></div>
+          <div class="gy-next"><small>Next up</small><b>Yoga · Wed 9:30 am</b></div>
           <small class="gy-ph__s">Picked for you</small>
-          ${[['9:30', 'Reformer', 'Thursday'], ['8:00', 'Spin', 'Saturday']].map(([t, n, s]) => `<div class="gy-slot"><span class="gy-time">${t}</span><span class="gy-t"><b>${n}</b><small>${s}</small></span><span class="gy-btn">Book</span></div>`).join('')}
+          ${[['9:30', 'Reformer'], ['8:00', 'Spin']].map(([t, n]) => `<div class="gy-slot"><span class="gy-time">${t}</span><span class="gy-t"><b>${n}</b></span><span class="gy-btn">Book</span></div>`).join('')}
           <div class="gy-ph__code"><small>Your check-in code</small><b>CR48 K2</b></div>
-        </div>
-        <div class="gy-ph">
-          <span class="gy-ph__brand"><span class="gy-logo">C</span><b>Book a class</b></span>
-          <small class="gy-ph__s">Monday</small>
-          ${cls.map(([t, n, s, a]) => `<div class="gy-slot"><span class="gy-time">${t}</span><span class="gy-t"><b>${n}</b><small>${s}</small></span><span class="gy-btn${a === 'Waitlist' ? ' is-ghost' : ''}">${a}</span></div>`).join('')}
-          <small class="gy-ph__s">Tuesday</small>
-          <div class="gy-slot"><span class="gy-time">6:00</span><span class="gy-t"><b>Spin</b><small>9 places</small></span><span class="gy-btn">Book</span></div>
-          <span class="gy-ph__nav">${I('house', 14)}${I('calendar-check', 14)}${I('credit-card', 14)}${I('circle-user-round', 14)}</span>
         </div>
         <div class="ed-card gy-brand">
           <div class="ed-h">${I('palette', 16)}<span><b>Your brand</b></span></div>
-          <div class="gy-sw"><i class="is-pick"></i><span class="gy-t"><b>Your colour</b><small>As picked</small></span></div>
-          <div class="gy-sw"><i class="is-use"></i><span class="gy-t"><b>Buttons</b><small>Darkened so white text reads clearly</small></span></div>
+          <div class="gy-sw"><i class="is-pick"></i><span class="gy-t"><b>Your colour</b></span></div>
+          <div class="gy-sw"><i class="is-use"></i><span class="gy-t"><b>Buttons</b></span></div>
           <small class="gy-foot">${I('globe', 12)}On your own web address</small>
         </div>
       </div>`;
@@ -6138,6 +6130,17 @@ window.FS = (() => {
         <ul class="vh-lot__key"><li class="is-a0">New</li><li class="is-a1">30 days</li><li class="is-a2">60 days</li><li class="is-a3">90 days</li></ul>
       </div>`;
     },
+    // Stock age on a photo (12/14): the yard photo behind, one car card on it with its days in stock (price review pin removed, Figma 660:65146)
+    vhYard: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx vh vh-yard">
+        <div class="vh-yard__card">
+          <span class="vh-car is-a3">${I('car', 22)}</span>
+          <span class="vh-yard__t"><b>White SUV</b><small>In stock 90 days</small></span>
+        </div>
+      </div>`;
+    },
     // Approval limits: one discount on a scale; where it lands decides who approves it
     vhLimit: () => {
       const I = window.FI.icon;
@@ -6513,7 +6516,7 @@ window.FS = (() => {
       // [state, length in m, boat length share]
       const top = [['boat', 12, .78], ['short', 10], ['boat', 14, .9], ['boat', 12, .74], ['boat', 15, .92]];
       const bot = [['boat', 10, .7], ['fit', 14, .74], ['boat', 12, .76], ['short', 10], ['boat', 15, .88]];
-      const slip = (off) => ([st, m, l], i) => `<span class="mr-slip is-${st}" style="--l:${l || 0}"><em class="mr-slip__no">B${i + 1 + off}</em>${st === 'boat' || st === 'fit' ? hull : ''}${st !== 'boat' ? `<small>${m} m</small>` : ''}</span>`;
+      const slip = (off) => ([st, m, l], i) => `<span class="mr-slip is-${st}" style="--l:${l || 0}"><em class="mr-slip__no">B${i + 1 + off}</em>${st === 'boat' || st === 'fit' ? hull : ''}${st === 'fit' ? `<small>${m} m</small>` : ''}</span>`;
       return `
       <div class="lx mr mr-mar">
         <div class="mr-mar__map">
@@ -6607,12 +6610,12 @@ window.FS = (() => {
     // Members and families: one household as a small tree, guardian on top, two juniors with their teams, and the season's fees for the family ($200 + $160 = $360, paid $240 + due $120)
     scFamily: () => {
       const I = window.FI.icon;
-      const kids = [['LO', 'Leo', '13', 'U14 Hawks'], ['ZO', 'Zara', '9', 'U10 Comets']];
+      const kids = [['LO', 'Leo', '13', 'U14 Hawks', 'violet'], ['ZO', 'Zara', '9', 'U10 Comets', 'teal']];
       return `
       <div class="lx sc sc-fam">
         <span class="sc-who sc-who--lead"><span class="ui-avatar ui-avatar--amber">AO</span><span><b>Ama Okafor</b><small>Guardian</small></span></span>
-        <div class="sc-fam__kids">${kids.map(([ini, n, age, team]) => `
-          <span class="sc-kid"><span class="ui-avatar ui-avatar--amber">${ini}</span><b>${n}<em>${age}</em></b><span class="sc-team">${I('shirt', 14)}${team}</span></span>`).join('')}
+        <div class="sc-fam__kids">${kids.map(([ini, n, age, team, tone]) => `
+          <span class="sc-kid"><span class="ui-avatar ui-avatar--${tone}">${ini}</span><b>${n}<em>${age}</em></b><span class="sc-team">${I('shirt', 14)}${team}</span></span>`).join('')}
         </div>
         <div class="sc-fam__fee">
           <span class="sc-fam__fee-h"><b>Season fees</b><b>$360</b></span>
@@ -6641,13 +6644,12 @@ window.FS = (() => {
         <span class="sc-flag">${I('triangle-alert', 16)}Pitch 2 is hired at 12:00</span>
       </div>`;
     },
-    // Sponsors: one deal and the assets it bought, drawn as the things themselves ($8,000 + $6,000 + $4,000 = $18,000)
+    // Sponsors (12/14 Figma 660:68203: assets on top, deal card below, renewal chip removed): one deal and the assets it bought, drawn as the things themselves ($8,000 + $6,000 + $4,000 = $18,000)
     scSponsor: () => {
       const I = window.FI.icon;
       const posts = Array.from({ length: 10 }, (_, i) => `<i${i < 6 ? ' class="is-on"' : ''}></i>`).join('');
       return `
       <div class="lx sc sc-sp">
-        <div class="sc-sp__deal"><span class="sc-sp__logo">K</span><span><b>Kestrel Motors</b><small>Season deal</small></span><strong>$18,000</strong></div>
         <div class="sc-sp__assets">
           <figure class="sc-asset">
             <svg class="sc-shirt" viewBox="0 0 120 100" aria-hidden="true"><path class="sc-shirt__body" d="M42 8 Q60 20 78 8 L106 20 L116 46 L96 52 L94 94 H26 L24 52 L4 46 L14 20 Z" stroke-width="2.5" stroke-linejoin="round" /><path class="sc-shirt__patch" d="M98 26 L108 44 L96 48 L90 32 Z" /></svg>
@@ -6662,7 +6664,7 @@ window.FS = (() => {
             <figcaption><b>6 of 10 posts</b><small>$4,000</small></figcaption>
           </figure>
         </div>
-        <span class="sc-chip sc-chip--soft">${I('handshake', 14)}Renewal talk in November</span>
+        <div class="sc-sp__deal"><span class="sc-sp__logo">K</span><span><b>Kestrel Motors</b><small>Season deal</small></span><strong>$18,000</strong></div>
       </div>`;
     },
     // Safe for youth sport: a message to a 13-year-old copies the guardian; a photo can't be posted while one person in it has no photo consent
@@ -6777,8 +6779,31 @@ window.FS = (() => {
         <span class="cb-chip">${I('file-text', 14)}Each decision logged with its rule and reason</span>
       </div>`;
     },
-    // Price within your rules: list $12,000, cap 10% ($10,800), floor $10,500. The agent offered 5% ($11,400); the buyer asks 12% ($10,560), past the cap, so a person decides
+    // Price within your rules (12/14, Figma 578:340): one rules card (the agent may offer up to 10% off, more than 10% goes to a person),
+    // then two requests and where each one lands: 5% off, the agent offers $11,400; 12% off, sent to a person
     cbPrice: () => {
+      const I = window.FI.icon;
+      const ask = [['Can you do 5% off?', 'is-agent', 'bot', 'Agent offers $11,400'], ['Can you do 12% off?', 'is-person', 'user-check', 'Sent to a person']];
+      return `
+      <div class="lx cb cb-rule">
+        <div class="cb-rule__card">
+          <div class="cb-rule__h"><b>Your pricing rules</b><small>Annual plan · $12,000</small></div>
+          <div class="cb-rule__bar">
+            <span class="cb-rule__zone is-agent"><b>Agent can offer</b><small>Up to 10% off</small></span>
+            <span class="cb-rule__zone is-person"><b>A person decides</b><small>More than 10% off</small></span>
+          </div>
+          <div class="cb-rule__scale"><span>$12,000</span><span>$10,800 cap</span></div>
+        </div>
+        ${ask.map(([q, k, ic, out]) => `
+        <div class="cb-rule__ask">
+          <span class="cb-rule__q">${q}</span>
+          <span class="cb-rule__arr">${I('arrow-right', 20)}</span>
+          <span class="cb-rule__out ${k}">${I(ic, 16)}${out}</span>
+        </div>`).join('')}
+      </div>`;
+    },
+    // Before 12/14: list $12,000, cap 10% ($10,800), floor $10,500. The agent offered 5% ($11,400); the buyer asks 12% ($10,560), past the cap, so a person decides. Kept to switch back
+    cbPriceScale: () => {
       const I = window.FI.icon;
       const lo = 10200, hi = 12000, x = v => ((v - lo) / (hi - lo) * 100).toFixed(1);
       return `
@@ -7007,7 +7032,7 @@ window.FS = (() => {
         </div>
       </div>`;
     },
-    // Clients and books on one record: one contact with the pipeline stage and two unpaid invoices (1,320 + 880 = 2,200), a reminder draft waiting
+    // Clients and books on one record: one contact with the pipeline stage and two unpaid invoices (1,320 + 880 = 2,200); the reminder chip was removed 12/14 (Figma 660:67429)
     pldContact: () => {
       const I = window.FI.icon;
       const stages = [['Lead', 'done'], ['Quote', 'done'], ['Won', 'now']];
@@ -7022,7 +7047,6 @@ window.FS = (() => {
             <li><span>INV-1051</span><b>A$880</b><em>Due 12 Aug</em></li>
           </ul>
         </div>
-        <span class="pld-wait">${I('sparkles', 14)}Reminder drafted · waiting for approval</span>
       </div>`;
     },
     // Industry card (Sales and Marketing): a bank line matched to an invoice, 94%, waiting for approval

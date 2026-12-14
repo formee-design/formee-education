@@ -834,13 +834,13 @@
     // Gated phases (Course Design, 2026-12-02 v3): four short cards in a row, with an approval lock sitting between each pair.
     // Each card: icon, phase number, name, one line, and how many documents AI drafts there. steps: { t, d, icon, items: [] }
     const phases = j => `
-        <ol class="phz r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
+        <ol class="phz${j.numbered ? ' phz--numbered' : ''} r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
           <li class="phz__card">
-            <div class="phz__top"><span class="phz__ico">${S.I(st.icon || 'file-text', 22)}</span><span class="phz__num">Phase ${i + 1}</span></div>
+            <div class="phz__top">${j.numbered ? `<span class="phz__big">${String(i + 1).padStart(2, '0')}</span><span class="phz__ico">${S.I(st.icon || 'file-text', 22)}</span>` : `<span class="phz__ico">${S.I(st.icon || 'file-text', 22)}</span><span class="phz__num">Phase ${i + 1}</span>`}</div>
             <h3>${st.t}</h3>
             <p>${st.d}</p>
             <span class="phz__count">${S.I('sparkles', 14)}${st.items.length} drafts</span>
-            ${i < j.steps.length - 1 ? `<span class="phz__gate" aria-label="Approval opens the next phase">${S.I('lock-open', 16)}</span>` : ''}
+            ${i < j.steps.length - 1 && !j.numbered ? `<span class="phz__gate" aria-label="Approval opens the next phase">${S.I('lock-open', 16)}</span>` : ''}
           </li>`).join('')}
         </ol>`;
     // Org chart (Crew OS, 2026-12-02): the owner's one-line description on the left, the AI team it becomes on the right.
@@ -874,7 +874,7 @@
           <div class="cls__step" style="grid-row:${r}"><span class="cls__ico">${S.I(st.icon, 18)}</span><span><b>${st.t}</b><small>${st.d}</small></span></div>
           <span class="cls__lane" style="grid-row:${r};grid-column:2 / ${c(n) + 1}"></span>
           <span class="cls__bar ${st.ai ? 'is-ai' : st.who ? 'is-person' : 'is-auto'}${one ? ' is-one' : ''}" style="grid-row:${r};grid-column:${c(st.from)} / ${c(st.to) + 1}">${st.ai ? S.I('sparkles', 14) : st.who ? S.I(st.icon, 14) : ''}${!one && st.bar ? `<span>${st.bar}</span>` : ''}</span>
-          <div class="cls__who" style="grid-row:${r}">${st.who ? `<span class="ui-avatar ui-avatar--amber">${st.who[0]}</span><span><b>${st.who[1]}</b><small>${st.who[2]}</small></span>` : '<small>Automatic</small>'}</div>`; }).join('')}
+          <div class="cls__who" style="grid-row:${r}">${st.who ? `<span class="ui-avatar ui-avatar--${st.who[3] || 'amber'}">${st.who[0]}</span><span><b>${st.who[1]}</b><small>${st.who[2]}</small></span>` : '<small>Automatic</small>'}</div>`; }).join('')}
         </div>`;
     };
     // Season (Sports CRM, 12/10): one club season on a month ruler. Each phase is a bar on the ruler with a numbered card below it;
@@ -1045,7 +1045,7 @@
       <div class="mos r up">
         <div class="mos__core"><span class="mos__logo">${st.center[0]}</span><b>${st.center[1]}</b><small>${st.center[2]}</small>
           <ul>${st.center[3].map(t => `<li>${S.I('check', 14)}${t}</li>`).join('')}</ul></div>
-        ${st.tiles.map(([ic, t, v, m]) => `<div class="mos__tile"><span class="mos__ico">${S.I(ic, 18)}</span><small>${t}</small><b>${v}</b>${m != null ? `<span class="mos__meter"><i style="--w:${m}%"></i></span>` : ''}</div>`).join('')}
+        ${st.tiles.map(([ic, t, v, m], ti) => `<div class="mos__tile"><span class="mos__ico${st.tones ? ` mos__ico--${st.tones[ti]}` : ''}">${S.I(ic, 18)}</span><small>${t}</small><b>${v}</b>${m != null ? `<span class="mos__meter"><i style="--w:${m}%"></i></span>` : ''}</div>`).join('')}
       </div>
       ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
     </div>
@@ -1138,7 +1138,7 @@
               <p>${f.text}</p>
               ${f.points && f.points.length ? `<ul class="tp-points">${f.points.map(x => `<li>${S.I('check', 16)}<span>${x}</span></li>`).join('')}</ul>` : ''}
             </div>
-            ${isScene(f.visual) ? `<div class="tp-row__stage${f.photo ? ' tp-row__stage--photo' : ''}" style="${vars(cb)}">${f.photo ? `<img class="tp-row__photo" src="${f.photo}" alt="" loading="lazy">` : ''}<div class="scene is-active scene--still${f.still ? ' scene--free' : ''}" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
+            ${isScene(f.visual) ? `<div class="tp-row__stage${f.photo || f.photoBrief ? ' tp-row__stage--photo' : ''}" style="${vars(cb)}">${f.photo ? `<img class="tp-row__photo" src="${f.photo}" alt="" loading="lazy">` : f.photoBrief ? ph(f.photoBrief, 'ph-visual--photo') : ''}<div class="scene is-active scene--still${f.still ? ' scene--free' : ''}" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
           </article>`).join('')}
         </div>` : `<div class="tp-cards">${features.map((f, i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s">
@@ -1293,7 +1293,7 @@
           ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
         </div>
         <div class="tp-frame tp-frame--light fade-in" data-ind="${cb.id}" style="${vars(cb)}">
-          <div class="tp-frame__bar"><i></i><i></i><i></i><span>${p.short}</span></div>
+          <div class="tp-frame__bar"><i></i><i></i><i></i><span>${pg.filmLabel || p.short}</span></div>
           <div class="tp-frame__body tp-frame__body--film">${filmSoon}</div>
         </div>
       </div>

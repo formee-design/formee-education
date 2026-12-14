@@ -14079,17 +14079,17 @@ window.FD = (() => {
             {
               "chip": "Gym floor",
               "brief": "A coach guiding a member through a kettlebell movement on a bright, tidy gym floor, natural window light",
-              "src": ""
+              "src": "assets/crm/fitness-crm-place-floor.jpg"
             },
             {
               "chip": "Studio classes",
               "brief": "A small spin or yoga class in a warm studio, instructor at the front, members focused, no faces to camera",
-              "src": ""
+              "src": "assets/crm/fitness-crm-place-studio.jpg"
             },
             {
               "chip": "Front desk",
               "brief": "A friendly front desk at a boutique gym, a staff member greeting a member arriving with a towel and water bottle",
-              "src": ""
+              "src": "assets/crm/fitness-crm-place-desk.jpg"
             }
           ]
         },
@@ -14998,7 +14998,7 @@ window.FD = (() => {
           "shield-check"
         ]
       ],
-      "archived": [{"date": "2026-12-10", "reason": "Signoff journey (4 cards with a line, two checks and a role each) had too much text (user 12/10). Replaced by the baton picture: agents draft, people approve. Restore by copying back.", "from": {"page.journey": {"type": "signoff", "title": "Who signs off each step of a sale.", "text": "Agents do the drafting. The people you choose approve what costs money.", "steps": [{"t": "Enquiry", "d": "A reply drafted for every message.", "checks": ["Customer record made", "Test drive offered"], "who": "Sales executive"}, {"t": "Deal", "d": "Price, discount and trade-in agreed.", "checks": ["Discount inside your limit", "Trade-in value checked"], "who": "Branch manager"}, {"t": "Finance", "d": "The paperwork pack for the bank.", "checks": ["Every document in the pack", "Customer details masked"], "who": "Finance officer"}, {"t": "Handover", "d": "The car, the papers and the keys.", "checks": ["Transfer papers ready", "First service booked"], "who": "Sales manager"}]}}}],
+      "archived": [{"date": "2026-12-14", "reason": "Stock feature picture: the yard grid became a yard photo with one car card on it (user 12/14 asked for a car photo in one feature). Restore by setting visual back and removing photo and photoBrief.", "page.features.2.visual": "scene:vhLot"}, {"date": "2026-12-10", "reason": "Signoff journey (4 cards with a line, two checks and a role each) had too much text (user 12/10). Replaced by the baton picture: agents draft, people approve. Restore by copying back.", "from": {"page.journey": {"type": "signoff", "title": "Who signs off each step of a sale.", "text": "Agents do the drafting. The people you choose approve what costs money.", "steps": [{"t": "Enquiry", "d": "A reply drafted for every message.", "checks": ["Customer record made", "Test drive offered"], "who": "Sales executive"}, {"t": "Deal", "d": "Price, discount and trade-in agreed.", "checks": ["Discount inside your limit", "Trade-in value checked"], "who": "Branch manager"}, {"t": "Finance", "d": "The paperwork pack for the bank.", "checks": ["Every document in the pack", "Customer details masked"], "who": "Finance officer"}, {"t": "Handover", "d": "The car, the papers and the keys.", "checks": ["Transfer papers ready", "First service booked"], "who": "Sales manager"}]}}}],
       "page": {
         "order": [
           "statement",
@@ -15101,7 +15101,9 @@ window.FD = (() => {
               "Flags at 30, 60 and 90 days",
               "Price changes inside your range"
             ],
-            "visual": "scene:vhLot",
+            "visual": "scene:vhYard",
+            "photo": "assets/crm/autopulse-feat-yard.jpg",
+            "photoBrief": "Photo: a dealer's used-car yard, rows of cars in daylight",
             "still": true
           },
           {
@@ -15392,6 +15394,7 @@ window.FD = (() => {
       ],
       "archived": [{"date": "2026-12-10", "reason": "Tessera refresh (user 12/10: the page looked empty, graphics too sparse). Statement pills replaced by the mosaic picture; feature pictures tx* replaced by denser tx2* screens. Old scenes stay in scenes.js. Restore by copying back.", "from": {"page.statement": {"title": "Built for managed service providers.", "text": "For IT teams of 10 to 100 technicians, starting in Malaysia, Singapore and Australia.", "items": [["server", "MSPs"], ["laptop", "IT service companies"], ["network", "Systems integrators"], ["handshake", "Reseller partners"]]}, "page.features[].visual": ["scene:txWon", "scene:txSla", "scene:txDispatch", "scene:txBill", "scene:txApprove", "scene:txSwitch"]}}],
       "page": {
+        "filmLabel": "Tessera IT CRM",
         "order": [
           "statement",
           "journey",
@@ -15457,10 +15460,12 @@ window.FD = (() => {
               "Monthly report drafted"
             ]
           ],
+          "tones": ["blue", "teal", "green", "purple", "orange", "teal", "pink", "blue"],
           "foot": "One client record across sales, service desk, projects, billing and assets. Example client and figures."
         },
         "journey": {
           "type": "phases",
+          "numbered": true,
           "title": "From first call to monthly bill, on one record.",
           "text": "Agents draft the work at each step. Your team approves before anything leaves the company.",
           "steps": [
@@ -16529,7 +16534,8 @@ window.FD = (() => {
         ]
       ],
       "archived": [
-          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["statement", "journey", "features", "ai", "pricing", "faq"]}
+          {"date": "2026-12-10", "reason": "Added a places photo section (photo placeholders) after the opening section", "page.order": ["statement", "journey", "features", "ai", "pricing", "faq"]},
+          {"date": "2026-12-14", "reason": "Statement chip removed to match Figma 660:68203 (five chips). Restore by adding it back after Academies and coaching.", "page.statement.items": [["network", "Leagues and federations"]]}
         ],
         "page": {
         "order": ["statement", "places", "journey", "features", "ai", "pricing", "faq"],
@@ -16540,17 +16546,17 @@ window.FD = (() => {
             {
               "chip": "Training night",
               "brief": "Junior football training under floodlights, a coach with a whistle, kids in bibs doing a passing drill",
-              "src": ""
+              "src": "assets/crm/sports-crm-place-training.jpg"
             },
             {
               "chip": "Game day",
               "brief": "A community club match day seen from the sideline, families on the grass bank, players in plain kits",
-              "src": ""
+              "src": "assets/crm/sports-crm-place-gameday.jpg"
             },
             {
               "chip": "Clubhouse",
               "brief": "Volunteers at a clubhouse registration table, a parent signing up a child, team photos on the wall behind",
-              "src": ""
+              "src": "assets/crm/sports-crm-place-clubhouse.jpg"
             }
           ]
         },
@@ -16565,10 +16571,6 @@ window.FD = (() => {
             [
               "graduation-cap",
               "Academies and coaching"
-            ],
-            [
-              "network",
-              "Leagues and federations"
             ],
             [
               "building-2",
@@ -16924,12 +16926,12 @@ window.FD = (() => {
           "endLabel": "Period ends",
           "steps": [
             { "t": "Bank feeds in", "d": "Bank lines arrive each day.", "icon": "landmark", "from": 1, "to": 14, "bar": "Every day" },
-            { "t": "Pay run", "d": "July wages.", "icon": "banknote", "from": 2, "to": 2, "ai": true, "who": ["DR", "Owner", "approves the pay run"] },
-            { "t": "Reconcile", "d": "Bank lines matched to invoices and bills.", "icon": "link", "from": 6, "to": 8, "ai": true, "bar": "Matches suggested", "who": ["AH", "Bookkeeper", "approves each match"] },
-            { "t": "Review suggestions", "d": "Categories and receipts checked.", "icon": "sparkles", "from": 8, "to": 9, "ai": true, "bar": "Categories", "who": ["AH", "Bookkeeper", "accepts or changes"] },
-            { "t": "Lock July", "d": "The period is closed to changes.", "icon": "lock", "from": 10, "to": 10, "who": ["ML", "Accountant", "locks the period"] },
-            { "t": "GST or SST return", "d": "Figures prepared from the books.", "icon": "receipt-text", "from": 11, "to": 12, "ai": true, "bar": "Prepared", "who": ["ML", "Accountant", "reviews and signs off"] },
-            { "t": "Lodge", "d": "Submitted by a person, never by AI.", "icon": "send", "from": 14, "to": 14, "who": ["ML", "Accountant", "lodges the return"] }
+            { "t": "Pay run", "d": "July wages.", "icon": "banknote", "from": 2, "to": 2, "ai": true, "who": ["DR", "Owner", "approves the pay run", "blue"] },
+            { "t": "Reconcile", "d": "Bank lines matched to invoices and bills.", "icon": "link", "from": 6, "to": 8, "ai": true, "bar": "Matches suggested", "who": ["AH", "Bookkeeper", "approves each match", "amber"] },
+            { "t": "Review suggestions", "d": "Categories and receipts checked.", "icon": "sparkles", "from": 8, "to": 9, "ai": true, "bar": "Categories", "who": ["AH", "Bookkeeper", "accepts or changes", "amber"] },
+            { "t": "Lock July", "d": "The period is closed to changes.", "icon": "lock", "from": 10, "to": 10, "who": ["ML", "Accountant", "locks the period", "teal"] },
+            { "t": "GST or SST return", "d": "Figures prepared from the books.", "icon": "receipt-text", "from": 11, "to": 12, "ai": true, "bar": "Prepared", "who": ["ML", "Accountant", "reviews and signs off", "teal"] },
+            { "t": "Lodge", "d": "Submitted by a person, never by AI.", "icon": "send", "from": 14, "to": 14, "who": ["ML", "Accountant", "lodges the return", "teal"] }
           ]
         },
         "features": [

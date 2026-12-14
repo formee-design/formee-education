@@ -10238,3 +10238,143 @@ body[data-tool="kinetic"] .kz-chart__c i.is-hi { background: var(--color-brand-a
 body[data-tool="kinetic"] .kz-msg.is-in { background: var(--color-neutral-100); color: var(--color-avatar-blue-fg); }
 body[data-tool="kinetic"] .kz-meter__ok { background: var(--color-brand-accent); }
 body[data-tool="kinetic"] .kz-meter__over { background: var(--color-scale-rose-500); }
+
+/* Well-being & Fitness CRM = Figma 457:52335 (12/14): flipped stages, rose icons and tags, blue app and agent controls */
+body[data-tool="fitness-crm"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="fitness-crm"] .gy .ed-h > svg, body[data-tool="fitness-crm"] .gy-lock, body[data-tool="fitness-crm"] .gy-lim__g svg { color: var(--color-scale-rose-500); }
+body[data-tool="fitness-crm"] .gy-cls.is-full { background: var(--color-badge-red-bg); }
+body[data-tool="fitness-crm"] .gy-n.is-on { background: var(--color-brand-accent); }
+body[data-tool="fitness-crm"] .gy-tag { background: var(--color-badge-red-bg); color: var(--color-scale-rose-500); }
+body[data-tool="fitness-crm"] .gy-logo { background: var(--color-brand-accent); }
+body[data-tool="fitness-crm"] .gy-ph { box-shadow: var(--shadow-popover), inset 0 0 0 calc(var(--border-width-1) * 4) var(--color-neutral-700); }
+body[data-tool="fitness-crm"] .gy-next { background: var(--color-neutral-100); color: var(--color-neutral-900); }
+body[data-tool="fitness-crm"] .gy-next small { color: var(--color-neutral-600); }
+body[data-tool="fitness-crm"] .gy .gy-ph__s { color: var(--color-neutral-600); }
+body[data-tool="fitness-crm"] .gy-btn, body[data-tool="fitness-crm"] .gy-sw i.is-pick, body[data-tool="fitness-crm"] .gy-sw i.is-use { background: var(--color-brand-primary); }
+body[data-tool="fitness-crm"] .gy-seg i.is-on { background: var(--color-neutral-100); color: var(--color-neutral-800); }
+body[data-tool="fitness-crm"] .gy-tog.is-on, body[data-tool="fitness-crm"] .gy-bud .ui-bar i { background: var(--color-brand-primary); }
+body[data-tool="fitness-crm"] .gy-lim__g > span { background: var(--color-badge-red-bg); }
+body[data-tool="fitness-crm"] .gy-cls { padding: var(--spacing-sm) var(--spacing-xs); }
+body[data-tool="fitness-crm"] .gy-slot { padding-block: var(--spacing-md); }
+body[data-tool="fitness-crm"] .gy-ph { gap: var(--spacing-sm); }
+body[data-tool="fitness-crm"] .gy .gy-foot svg { color: var(--color-neutral-600); }
+
+/* AutoPulse colours as set in Figma 660:64964 (user 12/14): cyan stages, brand blue graphics, teal for done and drafts.
+   The Automotive industry pair (red/rose) stays for other pages; only this tool page is overridden. */
+body[data-tool="autopulse"] [style*="--c1"] { --c1: var(--color-scale-cyan-300) !important; --c2: var(--color-scale-blue-400) !important; }
+body[data-tool="autopulse"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="autopulse"] .vh .ui-avatar { background: var(--color-avatar-blue-bg); color: var(--color-avatar-blue-fg); }
+body[data-tool="autopulse"] .vh-rec__bands .is-sales { background: var(--color-brand-primary-soft); color: var(--color-neutral-0); }
+body[data-tool="autopulse"] .vh-rec__bands .is-svc { background: var(--color-neutral-400); color: var(--color-neutral-700); }
+body[data-tool="autopulse"] .vh-rec__line li.is-sales .vh-rec__dot,
+body[data-tool="autopulse"] .vh-lim__bar span.is-on { background: var(--color-brand-primary); }
+body[data-tool="autopulse"] .vh-chat .vh-b--ai { background: var(--color-brand-primary-mid); box-shadow: none; }
+body[data-tool="autopulse"] .vh-chat .vh-ai { color: var(--color-brand-primary-dark); }
+body[data-tool="autopulse"] .vh-car.is-a0, body[data-tool="autopulse"] .vh-lot__key .is-a0::before { background: color-mix(in srgb, var(--color-scale-cyan-300) 40%, var(--color-neutral-0)); color: var(--color-badge-teal-text); }
+body[data-tool="autopulse"] .vh-car.is-a3, body[data-tool="autopulse"] .vh-lot__key .is-a3::before { background: var(--color-brand-primary); color: var(--color-neutral-0); box-shadow: inset 0 0 0 calc(var(--border-width-1) * 2) var(--color-brand-primary-dark); }
+body[data-tool="autopulse"] .vh-folder, body[data-tool="autopulse"] .vh-folder__tab { background: color-mix(in srgb, var(--color-scale-cyan-300) 40%, var(--color-neutral-0)); }
+body[data-tool="autopulse"] .vh-folder li > svg { color: var(--color-badge-teal-text); }
+body[data-tool="autopulse"] .vh-folder li.is-miss > svg { color: var(--color-badge-orange-text); }
+body[data-tool="autopulse"] .vh-ring { background: radial-gradient(closest-side, var(--color-neutral-0) 82%, transparent 83%), conic-gradient(var(--color-brand-primary) calc(var(--p) * 1%), var(--color-neutral-150) 0); }
+body[data-tool="autopulse"] .vh-gauge__val { stroke: var(--color-brand-primary); }
+body[data-tool="autopulse"] .vh-svc__msg { background: color-mix(in srgb, var(--color-scale-cyan-300) 40%, var(--color-neutral-0)); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-badge-teal-text); }
+body[data-tool="autopulse"] .vh-svc__msg .vh-ai { color: var(--color-badge-teal-text); }
+/* Stock feature on a photo (12/14): the yard photo fills the stage, one car card sits on it. Placeholder shows the brief until the photo is set. */
+.tp-row__stage--photo .ph-visual { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+.tp-row__stage--photo .scene { z-index: 1; }
+.vh-yard { align-items: flex-end; justify-content: flex-start; height: 100%; padding: var(--spacing-2xl); }
+.vh-yard__card { position: relative; display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) var(--spacing-md); border-radius: var(--radius-2xl); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); }
+.vh-yard__t { display: flex; flex-direction: column; }
+.vh .vh-yard__t small { color: var(--color-neutral-600); }
+body[data-tool="autopulse"] .tp-frame--light { --film: color-mix(in srgb, var(--color-badge-blue-text) 70%, var(--color-neutral-600)); }
+body[data-tool="autopulse"] .tp-frame--light .tp-film__play { background: var(--color-brand-primary); }
+.tp-row__stage--photo .ph-visual { width: 100%; aspect-ratio: auto; }
+body[data-tool="autopulse"] .tp-row__photo { object-position: 50% 50%; }
+
+/* Marine and Aquatic CRM as set in Figma 660:66668 (user 12/14): blue marina map with striped short berths (no length label),
+   the fit result and the trip chip filled in brand blue. */
+body[data-tool="marine-crm"] .mr-mar__map { background: var(--color-brand-primary-mid); }
+body[data-tool="marine-crm"] .mr-slip.is-short { background: repeating-linear-gradient(135deg, var(--color-brand-primary-soft) 0 var(--spacing-xs), transparent var(--spacing-xs) var(--spacing-sm)); }
+body[data-tool="marine-crm"] .mr-fit, body[data-tool="marine-crm"] .mr-trip { background: var(--color-brand-primary); color: var(--color-neutral-0); box-shadow: none; }
+body[data-tool="marine-crm"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+
+/* Pulse Ledger (12/14, Figma 660:67429): agent bars and the period line in badge purple (text bars without the sparkle),
+   approver avatars per role, match reason bar white, e-invoice track purple, practice icon purple, pipeline purple. */
+body[data-tool="pulse-ledger"] .cls__bar.is-ai { background: var(--color-badge-purple-bg); color: var(--color-badge-purple-text); }
+body[data-tool="pulse-ledger"] .cls__bar.is-ai:not(.is-one) svg { display: none; }
+body[data-tool="pulse-ledger"] .cls__end { border-left-color: var(--color-badge-purple-text); }
+body[data-tool="pulse-ledger"] .cls__end small { background: var(--color-badge-purple-text); color: var(--color-neutral-0); }
+.ui-avatar--teal { background: var(--color-avatar-teal-bg); color: var(--color-avatar-teal-fg); }
+body[data-tool="pulse-ledger"] .pld-why { background: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); }
+body[data-tool="pulse-ledger"] .pld-dot { background: var(--color-badge-purple-bg); color: var(--color-badge-purple-text); }
+body[data-tool="pulse-ledger"] .pld-track ol::before { border-left-color: var(--color-badge-purple-text); }
+body[data-tool="pulse-ledger"] .pld-track__dot { background: var(--color-badge-purple-text); }
+body[data-tool="pulse-ledger"] .pld-st.is-run { background: var(--color-brand-primary-light); color: var(--color-brand-primary-dark); }
+body[data-tool="pulse-ledger"] .pld-stages li.is-done { background: var(--color-badge-purple-bg); color: var(--color-badge-purple-text); }
+body[data-tool="pulse-ledger"] .pld-stages li.is-now { background: var(--color-badge-purple-text); color: var(--color-neutral-0); }
+
+/* Sports CRM (12/14, Figma 660:68203): household avatars per child, grey family tree, fee bar in brand blues,
+   fixture grid in brand blue with a dark clash note, team chips and the reminder dot in rose, flip stage gradient. */
+.ui-avatar--violet { background: var(--color-avatar-violet-bg); color: var(--color-avatar-violet-fg); }
+body[data-tool="sports-crm"] .sc-fam__kids::before, body[data-tool="sports-crm"] .sc-fam__kids::after { border-color: var(--color-neutral-500); }
+body[data-tool="sports-crm"] .sc-fam .sc-bar i.is-paid, body[data-tool="sports-crm"] .sc-fam__fee-k i { background: var(--color-brand-primary-soft); }
+body[data-tool="sports-crm"] .sc-fam .sc-bar i.is-due, body[data-tool="sports-crm"] .sc-fam__fee-k i.is-due { background: var(--color-brand-primary); }
+body[data-tool="sports-crm"] .sc-team { background: var(--color-badge-red-bg); color: var(--color-scale-rose-500); }
+body[data-tool="sports-crm"] .sc-slot.is-m { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+body[data-tool="sports-crm"] .sc-slot.is-x { background: var(--color-brand-primary-soft); box-shadow: inset 0 0 0 calc(var(--border-width-1) * 2) var(--color-brand-primary-dark); color: var(--color-neutral-0); }
+body[data-tool="sports-crm"] .sc-fx .sc-flag { background: var(--color-neutral-900); color: var(--color-neutral-0); box-shadow: none; }
+body[data-tool="sports-crm"] .sc-fee .sc-dot { background: var(--color-badge-red-bg); color: var(--color-scale-rose-500); }
+body[data-tool="sports-crm"] .tp-row--flip .tp-row__stage { background: linear-gradient(315deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="sports-crm"] .tp-statement__title { max-width: none; }
+body[data-tool="sports-crm"] .sc-ok { box-shadow: inset 0 0 0 var(--border-width-1) var(--color-badge-green-text); }
+body[data-tool="sports-crm"] .sc-m__risk .sc-bar i.is-due { background: var(--color-scale-rose-500); }
+body[data-tool="sports-crm"] .sc-m__lines i.is-hl { background: var(--color-neutral-150); }
+body[data-tool="sports-crm"] .sc-m__out > span { background: var(--color-badge-red-bg); }
+
+/* Tessera (12/14, Figma 660:68976): statement tiles with varied badge colours; phases as numbered white cards with a grey icon tile
+   and no lock gates (journey.numbered); feature graphics in neutral-100 rows and blocks, brand blue toggles, dark Reply drafted chip. */
+.mos__ico[class*="mos__ico--"] { box-shadow: none; }
+.mos__ico--blue { background: var(--color-badge-blue-bg); color: var(--color-badge-blue-text); }
+.mos__ico--teal { background: var(--color-badge-teal-bg); color: var(--color-badge-teal-text); }
+.mos__ico--green { background: var(--color-badge-green-bg); color: var(--color-badge-green-text); }
+.mos__ico--purple { background: var(--color-badge-purple-bg); color: var(--color-badge-purple-text); }
+.mos__ico--orange { background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); }
+.mos__ico--pink { background: var(--color-badge-pink-bg); color: var(--color-badge-pink-text); }
+.phz--numbered .phz__card { background: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+.phz--numbered .phz__big { font-size: var(--font-size-display-xl); line-height: var(--line-height-display-xl); font-weight: var(--font-weight-medium); letter-spacing: -.025em; color: var(--color-neutral-300); }
+.phz--numbered .phz__ico { background: var(--color-neutral-100); color: var(--color-neutral-700); box-shadow: none; }
+.phz--numbered .phz__count { background: var(--color-neutral-50); }
+body[data-tool="tessera"] .tp-statement--mosaic .tp-sub { max-width: none; }
+body[data-tool="tessera"] .tx2-sla__q li.is-late { background: var(--color-neutral-100); }
+body[data-tool="tessera"] .tx2-sla__q .tx2-chip--ai { background: var(--color-neutral-900); color: var(--color-neutral-0); }
+body[data-tool="tessera"] .tx2-sla__q .tx2-chip--ai svg { display: none; }
+body[data-tool="tessera"] .tx2-disp__lane { background: transparent; }
+body[data-tool="tessera"] .tx2-disp__lane i { justify-content: center; background: var(--color-neutral-100); color: var(--color-avatar-blue-fg); }
+body[data-tool="tessera"] .tx2-bill__lines li.is-new, body[data-tool="tessera"] .tx2-appr__box li.is-sel { background: var(--color-neutral-100); box-shadow: none; }
+body[data-tool="tessera"] .tx2-bill__lines li.is-new em, body[data-tool="tessera"] .tx2-bill__lines li.is-new svg { color: var(--color-badge-purple-text); }
+body[data-tool="tessera"] .tx-tog.is-on { background: var(--color-brand-primary); }
+body[data-tool="tessera"] .tp-row--flip .tp-row__stage { background: linear-gradient(315deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="tessera"] .tp-statement--mosaic .hub__foot { margin-top: var(--spacing-3xl); margin-bottom: var(--spacing-lg); }
+body[data-tool="tessera"] .mos__meter i { background: var(--color-badge-purple-text); }
+
+/* CloseBird "Price within your rules" (12/14, Figma 578:340): rules card + two requests */
+.cb-rule { gap: var(--spacing-lg); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+.cb-rule__card { width: 452px; display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-xl); border-radius: var(--radius-3xl); background: var(--color-neutral-0); box-shadow: var(--shadow-md); }
+.cb-rule__h, .cb-rule__scale { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm); }
+.cb-rule__h b { font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.cb-rule__h small { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+.cb-rule__bar { display: flex; gap: var(--spacing-xs); }
+.cb-rule__zone { display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-md); border-radius: var(--radius-md-lg); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); }
+.cb-rule__zone b { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-semibold); }
+.cb-rule__zone.is-agent { flex: 1; background: var(--color-brand-primary-light); color: var(--color-brand-primary-dark); }
+.cb-rule__zone.is-person { flex: 0 0 150px; background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); }
+.cb-rule__scale { font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); font-weight: var(--font-weight-medium); color: var(--color-neutral-500); padding-right: calc(150px + var(--spacing-xs)); }
+.cb-rule__scale span:last-child { transform: translateX(50%); }
+.cb-rule__ask { width: 452px; display: flex; align-items: center; gap: var(--spacing-md); }
+.cb-rule__q { width: 196px; padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-2xl); background: var(--color-neutral-0); box-shadow: var(--shadow-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); white-space: nowrap; }
+.cb-rule__arr { display: inline-flex; color: var(--color-neutral-400); }
+.cb-rule__out { display: inline-flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-full); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.cb-rule__out.is-agent { background: var(--color-brand-primary-light); color: var(--color-brand-primary-dark); }
+.cb-rule__out.is-person { background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); }
+.cb-rule__zone small { font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: inherit; }
+.cb-rule__h small { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
