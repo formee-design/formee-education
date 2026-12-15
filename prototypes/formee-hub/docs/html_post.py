@@ -784,12 +784,12 @@ if _i >= 0:
            '<button type="button" id="t1-clr">전체 보기</button></div></details>') % ''.join(
         '<label><input type="checkbox" value="%s"> %s</label>' % (x, x) for x in F_OPTS)
     _t = _t.replace('<th>산업 · 종류</th>', '<th>산업 · 종류' + flt + '</th>', 1)
-    _t = _t.replace('<table>', '<table class="t1">', 1)
+    _t = _t.replace('<table>', '<p class="t1-hint">칸 머리 오른쪽 경계를 끌어서 너비 조절 · 경계를 더블클릭하면 원래 너비</p><div class="t1-wrap" id="t1-wrap"><table class="t1">', 1)
     _t = _t.replace('<a href="https://', '<a target="_blank" rel="noopener" href="https://')
-    _t += '</table><p class="t1-n" id="t1-n"></p>'
+    _t += '</table></div><p class="t1-n" id="t1-n"></p>'
     body = body[:_i] + _t + body[_j + len('</table>'):]
     if 't1-css' not in body:
-        body = body.replace('</body>', '<style id="t1-css">table.t1{font-size:13px}table.t1 th{white-space:nowrap}table.t1 th:nth-child(3){min-width:130px}table.t1 td:nth-child(4){min-width:190px}table.t1 td:nth-child(5){min-width:160px}table.t1 td:last-child{min-width:150px}'
+        body = body.replace('</body>', '<style id="t1-css">.t1-wrap{overflow-x:auto;width:max(100%,calc(100vw - 352px))}table.t1{font-size:13px;table-layout:fixed;margin:0}table.t1 th{position:relative;word-break:keep-all;vertical-align:top}table.t1 td{overflow-wrap:anywhere}.t1-rs{position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:col-resize;z-index:5}.t1-rs:hover,.t1-rs.on{background:linear-gradient(90deg,transparent 3px,#6366f1 3px,#6366f1 5px,transparent 5px)}.t1-hint{font-size:12px;color:var(--mut,#6b7280);margin:4px 0 6px}'
             '.t1-name{display:block;font-weight:600}.t1-sec{font-size:12px;white-space:nowrap}.t1-kind{display:block;font-size:12px;color:var(--mut,#6b7280);margin-top:2px}'
             '.t1-dd{position:relative;margin-top:6px;font-weight:400}.t1-dd summary{list-style:none;cursor:pointer;font-size:12px;padding:3px 8px;border:1px solid #d1d5db;border-radius:6px;background:#fff;max-width:150px;overflow:hidden;text-overflow:ellipsis}.t1-dd summary::-webkit-details-marker{display:none}.t1-dd summary::after{content:" \\25BE"}.t1-dd.on summary{border-color:#6366f1;color:#4338ca}'
             '.t1-pop{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:#fff;border:1px solid #d1d5db;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px;min-width:190px}.t1-pop label{display:flex;gap:6px;align-items:center;font-size:12px;padding:4px 6px;border-radius:4px;cursor:pointer}.t1-pop label:hover{background:#f3f4f6}.t1-pop button{margin-top:4px;width:100%;font:inherit;font-size:12px;padding:4px;border:1px solid #e5e7eb;border-radius:6px;background:#f9fafb;cursor:pointer}'
@@ -800,7 +800,15 @@ if _i >= 0:
             'var lb=v;sm.textContent=v.length?(v.length>2?"필터: "+v.length+"개 선택":"필터: "+lb.join(", ")):"필터: 전체";sm.title=lb.join(", ");d.classList.toggle("on",v.length>0);'
             'n.textContent=v.length?("43개 중 "+c+"개"):""}'
             'bx.forEach(function(x){x.onchange=go});document.getElementById("t1-clr").onclick=function(){bx.forEach(function(x){x.checked=false});go()};'
-            'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});go()})();</script></body>', 1)
+            'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});go();'
+            'var tb=document.querySelector("table.t1"),wr=document.getElementById("t1-wrap"),th=[].slice.call(tb.querySelectorAll("thead th")),R=[0,10,10,23,21,9,27],def=[];'
+            'function tot(){tb.style.width=th.reduce(function(a,h){return a+parseFloat(h.style.width)},0)+"px"}'
+            'function init(){var W=Math.max(wr.clientWidth,1000)-48;th.forEach(function(h,i){def[i]=i?Math.floor(W*(R[i]||10)/100):44;h.style.width=def[i]+"px"});tot()}init();'
+            'th.forEach(function(h,i){var g=document.createElement("span");g.className="t1-rs";g.title="끌어서 너비 조절, 더블클릭으로 원래대로";h.appendChild(g);'
+            'g.addEventListener("pointerdown",function(e){e.preventDefault();var x=e.clientX,w=h.getBoundingClientRect().width;g.classList.add("on");g.setPointerCapture(e.pointerId);'
+            'function mv(ev){h.style.width=Math.max(48,w+ev.clientX-x)+"px";tot()}function up(){g.classList.remove("on");g.removeEventListener("pointermove",mv);g.removeEventListener("pointerup",up)}'
+            'g.addEventListener("pointermove",mv);g.addEventListener("pointerup",up)});'
+            'g.addEventListener("dblclick",function(){h.style.width=def[i]+"px";tot()});g.addEventListener("click",function(e){e.stopPropagation()})})})();</script></body>', 1)
 
 open(p, 'w', encoding='utf-8').write(head + body)
 print('post ok, sections', len(sec))
