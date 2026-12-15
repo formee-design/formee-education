@@ -752,5 +752,14 @@ body = re.sub(r'<script>\(function\(\)\{\nvar q=.*?</script>', '', body, flags=r
 body = body.replace('<div class="pn"><div class="pt">제품 한눈에 보기', SEARCH + '<div class="pn"><div class="pt">제품 한눈에 보기', 1)
 body = body.replace('</body>', JS + '</body>', 1) if '</body>' in body else body + JS
 
+# 10) chapter 0 table (12/15): "정리 섹션" cells link to the product section, test server links open in a new tab
+_i = body.find('id="0-')
+if _i >= 0:
+    _j = body.find('</table>', _i)
+    _t = body[_i:_j]
+    _t = re.sub(r'<td>(2-\d+)</td>', lambda m: (lambda sid: '<td><a href="#%s">%s</a></td>' % (sid.group(1), m.group(1)) if sid else m.group(0))(re.search(r'<h3 id="(%s-[^"]*)"' % m.group(1), body)), _t)
+    _t = _t.replace('<a href="https://', '<a target="_blank" rel="noopener" href="https://')
+    body = body[:_i] + _t + body[_j:]
+
 open(p, 'w', encoding='utf-8').write(head + body)
 print('post ok, sections', len(sec))
