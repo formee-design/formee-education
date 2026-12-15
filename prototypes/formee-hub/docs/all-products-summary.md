@@ -2,10 +2,8 @@
 
 ## 1. 전체 한눈에 보기
 
-제품 43개를 사이트 산업별로 나눈 표. 단독 제품 24개가 먼저, AI CRM 에디션 19개가 뒤에 있음. 제품 이름 아래 번호를 누르면 2장의 해당 제품 정리로 이동. 폴더 이름·slug·대상·가장 큰 리스크는 각 제품 정리 맨 위 요약 카드와 5장 "제품 기록 표"에 있음. 실제 상태 표기 뜻, 업데이트 기록, 읽는 법도 5장.
+제품 43개를 사이트 산업별로 나눈 표. 단독 제품 24개가 먼저, AI CRM 에디션 19개가 뒤에 있음. 제품 이름 아래 번호를 누르면 2장의 해당 제품 정리로 이동.
 - 테스트 서버: 12/15 전달받은 링크 16개(제품 15개). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
-- SMS(2-30)는 Staff 포털과 Student 포털 링크 두 개
-- Pulse는 테스트 서버가 아니라 실제 운영 중인 서비스 주소
 - 가격: 12/15 사이트(hub v4) 가격 그대로. 플랜마다 월 요금, 연간 결제가 있으면 괄호 안에 연간 월 환산과 연 합계(사이트에 있는 경우), 그 아래 할인·번들·추가 요금·최소 인원 등 사이트에 적힌 옵션. $는 미국 달러, A$는 호주 달러. 미정이거나 현장별 견적인 제품은 Talk to Our Team
 
 | # | 제품 | 산업 · 종류 | 한 줄로 | 실제 상태 | 테스트 서버 | 가격 (사이트) |
@@ -56,14 +54,6 @@
 
 
 ## 2. 제품별 정리
-
-각 제품의 원본 검토 노트를 그대로 옮김. 순서: 제품 이름 A→Z (12/09에 바꿈. 그전에는 산업·추가 순서). 12/09에 추가한 2-35(Financial and Accounting CRM), 2-36(AgriCore CRM), 2-37(AutoPulse), 12/10에 추가한 2-38(Tessera IT CRM), 2-39(LegalCRM), 2-40(Marine and Aquatic CRM), 2-41(Sports CRM), CRM이 아닌 2-42(CloseBird), 2-43(PostHub)은 번호 유지를 위해 맨 뒤. 각 항목에 "읽은 파일, 무엇인지, 핵심 기능과 단계, 소구점과 가격, 규정 주장, 코드 실제 상태, 근거 없거나 안 맞는 부분, 사이트 배치안, CEO 확인, 가장 큰 리스크"가 있음.
-
-AI Human Rights Stack은 11/27 별도 정리본만 있고 이 장에 섹션이 없었는데, 12/09에 같은 형식으로 옮겨 2-1로 넣음(그 뒤 번호가 한 칸씩 밀림).
-
-12/05에 추가한 Others_261204 폴더 제품(2-5 BuildPulse, 2-6 CarePulse, 2-8 ClinicOS, 2-12 EduPulse CRM, 2-13 EstatePulse, 2-14 HospitalityPulse, 2-16 Iceman, 2-17 KinderPulse CRM, 2-24 Picker, 2-28 Reception 24/7, 2-29 RetailPulse, 2-31 SoloPilot)은 섹션 형식은 같고, "코드 실제 상태" 다음에 "디자인 시각 자료"를 새로 넣음.
-
-12/09 번호 변경 (이전 번호 → 새 번호, 이전 기록을 읽을 때 참고): 2-1 BigBrother → 2-3 · 2-2 Watchdog → 2-33 · 2-3 Aegis → 2-2 · 2-4 BlueGen → 2-4 · 2-5 Childcare Support Robot → 2-7 · 2-6 Lumina → 2-21 · 2-7 LMS → 2-19 · 2-8 SMS → 2-30 · 2-9 Primeform → 2-26 · 2-10 Sportsman → 2-32 · 2-11 Plotara → 2-25 · 2-12 HR Module → 2-15 · 2-13 Crew OS → 2-10 · 2-14 Course Design → 2-9 · 2-15 Marking & Grading Tool → 2-23 · 2-16 Pulse → 2-27 · 2-17 BuildPulse → 2-5 · 2-18 CarePulse → 2-6 · 2-19 EduPulse CRM → 2-12 · 2-20 EstatePulse → 2-13 · 2-21 HospitalityPulse → 2-14 · 2-22 RetailPulse → 2-29 · 2-23 KinderPulse CRM → 2-17 · 2-24 ClinicOS → 2-8 · 2-25 Iceman → 2-16 · 2-26 Picker → 2-24 · 2-27 Reception 24/7 → 2-28 · 2-28 SoloPilot → 2-31 · 2-29 Logistics CRM → 2-20 · 2-30 Kinetic Recreation Cloud → 2-18 · 2-31 MarketPulse → 2-22 · 2-32 Well-being & Fitness CRM → 2-34 · 2-33 Defence CRM → 2-11.
 
 ### 2-1. AI Human Rights Stack (Aged Care Build)
 
