@@ -10966,3 +10966,28 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .ind-tool__thumb .pl2-plot { margin: 0 var(--spacing-xs); }
 .ind-tool__thumb .pl2-axis { margin-top: calc(var(--spacing-sm) - var(--spacing-2xl)); }
 .ind-tool__thumb .pl2-band { top: 16px; height: 12px; box-shadow: inset 0 0 0 1px var(--c2); }
+
+/* 12/15: Childcare card graphics from Figma (Childcare tools 46:72388).
+   Robotics: task list at 25 / 20, 263 wide; "Now" row orange fill with no outline; refused row red fill with no dashed line;
+   dark robot pin right of centre (Figma left 376, top 104 in the 628 stage); no "Educator present" pin.
+   KinderPulse: Rooms today card bottom right (right 25, bottom 20), 264 wide, 12px padding, 16px corners; no tour pin. */
+.ind-tool__thumb .cc2-list { left: 25px; top: 20px; width: 263px; border-radius: var(--radius-xl); box-shadow: 0 4px 4px #0f17290d, 0 12px 10px #0f17291a; }
+.ind-tool__thumb .cc-list__tasks li.is-now { background: var(--color-badge-orange-bg); box-shadow: none; }
+.ind-tool__thumb .cc-list__tasks li.is-now > i { background: var(--color-badge-orange-text); }
+.ind-tool__thumb .cc-list__tasks li.is-now > small { color: var(--color-badge-orange-text); }
+.ind-tool__thumb .cc-list__no { outline: 0; background: var(--color-badge-red-bg); color: var(--color-badge-red-text); }
+.ind-tool__thumb .cc2-pin--bot { left: calc(50% + 62px); right: auto; top: 104px; background: var(--color-neutral-900); color: var(--color-neutral-0); box-shadow: 0 4px 4px #0f17290d, 0 12px 10px #0f17291a; }
+.ind-tool__thumb .cc2-pin--bot > svg { color: var(--color-neutral-0); }
+.ind-tool__thumb .cc2-pin--edu, .ind-tool__thumb .kpm-pin { display: none; }
+.ind-tool__thumb .kpm .kp-mini { left: auto; top: auto; right: 25px; bottom: 20px; width: 264px; padding: var(--spacing-md); gap: var(--spacing-sm); border-radius: var(--radius-2xl); }
+.ind-tool__thumb .kpm .kp-mini__h svg { width: 14px; height: 14px; }
+.ind-tool__thumb .kpm .kp-mini__room { border-radius: var(--radius-xl); }
+.ind-tool__thumb .kpm .kp-mini__room i { top: 5px; right: 3px; border-radius: var(--radius-lg); }
+.ind-tool__thumb .kpm .kp-mini__room.is-warn { box-shadow: inset 0 0 0 var(--border-width-1) var(--color-badge-orange-text); }
+
+/* 12/15: EstatePulse card graphic spacing from Figma (Real Estate tools 46:72495): check card padding 12 / 14, 6px gaps,
+   "Held" chip 10px sides, pin 6 / 10 padding with a 6px gap. Positions were already the same. */
+.ind-tool__thumb .esm-card { padding: var(--spacing-md) 14px; }
+.ind-tool__thumb .esm-card__h, .ind-tool__thumb .esm-card li { gap: 6px; }
+.ind-tool__thumb .esm-card__held { padding: var(--spacing-xs) 10px; }
+.ind-tool__thumb .esm-pin { gap: 6px; padding: 6px 10px; }
