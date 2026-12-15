@@ -902,3 +902,5 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 홈 툴 탐색 영역: 모든 패널 높이를 왼쪽 인더스트리 목록 높이에 고정(Sales and Marketing, AI CRM만 길어지던 문제). 넘치는 툴 목록은 패널 안에서 따로 스크롤(제목은 고정; About AI CRM 링크는 사용자 요청으로 삭제), 더 있을 때 목록 아래쪽을 흐리게(site.js has-more)
 - 2026-12-15 홈 툴 탐색 AI CRM 패널: 3열 작은 카드 → 다른 인더스트리와 같은 2열 카드, 아래에 업종명 대신 에디션 summary(3열 CSS 오버라이드 삭제)
 - 2026-12-15 장바구니 추가 메뉴: 구매 불가 AI CRM 에디션(Defence CRM, Sports CRM, Pulse Ledger) 문구 Request a demo → Talk to Our Team(다른 상담형 제품과 통일, 사용자). 에디션 상세 페이지 플랜 버튼은 그대로
+- 2026-12-15 장바구니 추가 메뉴: 그룹 안 제품은 data.js 순서(대표 제품 먼저, 나머지 알파벳순), 묶음은 맨 위 유지, AI CRM 에디션은 'AI CRM' 그룹으로 분리해 맨 뒤(Sports 다음, 홈 탐색·메뉴처럼)에 둠(Figma 792:139547과 같게)
+- 2026-12-15 업종 안 툴 순서 규칙(사용자): 대표 제품 먼저(HR: HR Module / Sales and Marketing: Pulse, BlueGen), 나머지는 알파벳순, AI CRM 카드는 맨 뒤. data.js 끝에서 BUSINESSES products 정렬(FEATURED), 업종 페이지·홈 탐색·메가 메뉴·All industries·All products·카트·가격(가격 있는 툴 먼저 규칙 안에서)이 모두 따름. 업종 설명 문장과 AI CRM 에디션 순서는 그대로

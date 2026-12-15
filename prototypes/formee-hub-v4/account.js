@@ -292,13 +292,22 @@ window.FAccount = (() => {
   // can be added at once. Team-priced tools and Pulse are listed for the full picture but cannot be ticked; lines already in
   // the cart show "In cart".
   const pickName = x => x.kind === 'bundle' ? `${x.bd.name} (save ${PRICING.bundleDiscount}%): ${x.tools.map(t => t.p.short || t.p.name).join(', ')}` : x.p.name;
-  const pickGroups = () => S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).map(b => ({ b, items: [
-    ...BUNDLES.filter(x => x.b === b).map(x => ({ kind: 'bundle', id: x.bd.id, ...x })),
-    ...b.products.filter(p => !p.status).flatMap(p => p.slug === 'ai-crm' ? CRM_EDITIONS : [p]).map(p => ({ kind: 'tool', id: p.slug, p,
-      off: p.external ? `On the ${p.name} site` : TOOLS.concat(OWN).some(x => x.p === p) ? '' : 'Talk to Our Team' })) // 12/15: editions too (was Request a demo)
-  ] })).filter(g => g.items.length);
+  // 12/15 (user): tools in the data.js order (main products first, then A to Z), bundle first; AI CRM editions A to Z in their own group at the end
+  const pickTool = p => ({ kind: 'tool', id: p.slug, p,
+    off: p.external ? `On the ${p.name} site` : TOOLS.concat(OWN).some(x => x.p === p) ? '' : 'Talk to Our Team' }); // 12/15: editions too (was Request a demo)
+  const byName = (a, b) => a.p.name.localeCompare(b.p.name, 'en', { sensitivity: 'base' });
+  const pickGroups = () => {
+    const bs = S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean);
+    const groups = bs.map(b => ({ name: b.name, items: [
+      ...BUNDLES.filter(x => x.b === b).map(x => ({ kind: 'bundle', id: x.bd.id, ...x })),
+      ...b.products.filter(p => !p.status && p.slug !== 'ai-crm').map(pickTool)
+    ] }));
+    // AI CRM spans industries: its editions come last, after Sports (12/15, user), like the home explorer and the menus
+    if (bs.some(b => b.products.some(p => p.slug === 'ai-crm' && !p.status))) groups.push({ name: 'AI CRM', items: CRM_EDITIONS.map(pickTool).sort(byName) });
+    return groups.filter(g => g.items.length);
+  };
   const pickMenuHTML = picked => { const own = ownedIds(); return pickGroups().map(g => `
-    <div class="buy-pick__group" role="presentation">${g.b.name}</div>
+    <div class="buy-pick__group" role="presentation">${g.name}</div>
     ${g.items.map(x => { const inCart = cart.items.some(i => i.id === x.id), inBd = x.kind === 'tool' && BUNDLES.find(bu => cart.items.some(i => i.id === bu.bd.id) && bu.tools.some(t => t.p === x.p)),
         has = x.kind === 'bundle' ? x.tools.every(t => own.has(t.p.slug)) : own.has(x.id),
         off = x.off || (has ? 'Already purchased' : inCart ? 'In cart' : inBd ? `In ${inBd.bd.name}` : ''), on = !off && picked.includes(x.id);
