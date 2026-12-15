@@ -934,3 +934,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 Pricing v2 AI CRM 행(사용자): 펼치면 왼쪽에 Edition 선택(19개 에디션 한 목록, A to Z. 사용자 요청으로 그룹 나눔 뺌)과 View edition 링크, 오른쪽에 고른 에디션의 플랜 줄과 줄마다 Add to cart·Talk to Our Team·Request a demo(Own plans 행과 같은 방식). 19개 에디션 줄을 모두 그려 두고 선택에 따라 하나만 보임. 예전 두 칸 목록(.v2-crm)과 See editions 버튼은 뺌. 모바일 플랜 줄 간격 수정.
 - 2026-12-15 Pricing v2 AI CRM 행 선택 상자 라벨 Edition → Tool(사용자).
 - 2026-12-15 Pricing v2 AI CRM 행 링크(사용자): 선택 상자 아래 View <고른 도구 이름>(선택에 따라 바뀜, 그 도구 페이지)과 View all(AI CRM 페이지 #editions).
+- 2026-12-15 산업 페이지 도구 카드 본문을 Figma "Layout=Vertical"(Health tools 46:72222)에 맞춤(사용자): 카드 안쪽 여백 32→24, 이름이 그림 바로 아래(위 여백 20 없앰), 요약 14→15px·간격 2px, 체크 목록 15→16px·줄 간격 12→8, 체크 아이콘 회색→brand-primary, 버튼 48→46px, 테두리 neutral-200→300. 여러 도구 카드에만(도구 하나인 산업은 그대로). store.css 맨 끝. CarePulse 이름 옆 "AI CRM edition" 표시는 Figma에 없지만 확인 전이라 그대로

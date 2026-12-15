@@ -10941,3 +10941,15 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .site-search__none p { margin-bottom: var(--spacing-sm); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-500); }
 /* AI CRM row (12/15, user): View <tool> and View all under the Tool select */
 .v2-ed__links { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-2xl); }
+
+/* 12/15: industry tool card body from Figma "Layout=Vertical" (Health tools 46:72222): body padding 24, name right under the
+   graphic, summary 15/22 with 2px gap, checks 16/24 with 8px gap and brand-blue tick, 46px button, neutral-300 borders.
+   Side-by-side cards only (single-tool industries keep their own layout). */
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb { padding: 0 var(--spacing-2xl) var(--spacing-2xl); border-color: var(--color-neutral-300); }
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__thumb { margin: 0 calc(-1 * var(--spacing-2xl)) var(--spacing-2xl); border-bottom-color: var(--color-neutral-300); }
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__name { margin-top: 0; }
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__sum { margin-top: var(--spacing-2); font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); }
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__list { gap: var(--spacing-sm); }
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__list b { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__list li > svg { color: var(--color-brand-primary); }
+.ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__btns .btn--md { height: 46px; }
