@@ -287,7 +287,7 @@
     const name = `${p.name}${p.slug === 'ai-crm' ? `<small>${CRM_EDITIONS.length} editions</small>` : ''}`;
     return `
             <li class="v2-row" data-kind="${k === 'site' ? 'own' : k}">${v2Head(id, name, V2_KIND[k], k, from)}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines"') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   // One industry chosen (12/15, as on the old list since 12/14): its AI CRM editions (IND_EDITIONS) show under its tools; hidden on All industries
@@ -296,7 +296,7 @@
     const body = `${v2Lines(e.page.plans.items.map(it => [it.name, v2Plan(it)]))}<a class="btn btn--md btn--outline" href="${U.tool(e)}#pricing"><span>See plans</span></a>`;
     return `
             <li class="v2-row v2-row--ed" data-kind="own" hidden>${v2Head(id, `${e.name}<small>AI CRM edition</small>`, 'Own plans', 'own', v2From(e.page.plans))}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines"') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   const v2Bundle = b => {
@@ -306,7 +306,7 @@
     const body = `${v2Lines(paid.map(t => [t.name, `${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'))}<small>/mo</small> <s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'))}</s>`]))}${S.BUY_ON ? cartBtn(bd.id, `${bd.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>`}`;
     return `
             <li class="v2-row v2-row--bundle" data-kind="std">${v2Head(id, `${bd.name}<small>Every ${b.name} tool</small>`, `Save ${PRICING.bundleDiscount}%`, 'bundle', from)}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines"') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   const v2Page = () => {

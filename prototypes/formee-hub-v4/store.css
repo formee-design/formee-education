@@ -10844,3 +10844,11 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 @media (min-width: 768px) {
   .tool-explore__list.has-more { mask-image: linear-gradient(to bottom, var(--color-neutral-0) calc(100% - var(--spacing-4xl)), transparent); /* mask uses alpha only */ }
 }
+/* Pricing v2 (12/15, Figma 792:141350): an open row is on neutral-50, and its price lines start under the From column of the row
+   (same grid as the row head), each price right after its plan name */
+.v2-row__inner { background: var(--color-neutral-50); }
+.v2-row__inner--plans { display: grid; grid-template-columns: minmax(0, 1.3fr) 180px minmax(0, 1.4fr) 24px; column-gap: var(--spacing-xl); align-items: end; padding-left: 0; padding-right: 0; }
+.v2-row__inner--plans > .v2-lines { grid-column: 3 / 5; grid-row: 1; justify-self: start; display: grid; grid-template-columns: max-content max-content; gap: var(--spacing-sm) var(--spacing-lg); }
+.v2-row__inner--plans > .v2-lines li { display: contents; }
+.v2-row__inner--plans > .v2-lines b { text-align: left; }
+.v2-row__inner--plans > .btn { grid-column: 3 / 5; grid-row: 1; justify-self: end; margin-right: var(--spacing-xl); }
