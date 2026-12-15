@@ -10852,3 +10852,20 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-row__inner--plans > .v2-lines li { display: contents; }
 .v2-row__inner--plans > .v2-lines b { text-align: left; }
 .v2-row__inner--plans > .btn { grid-column: 3 / 5; grid-row: 1; justify-self: end; margin-right: var(--spacing-xl); }
+
+/* Iceman card (12/15): work-zone photo, the five roles on it, the role-switch check card */
+.icm2 { position: relative; width: 372px; height: 188px; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-popover); }
+.icm2-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+.icm2-roles { position: absolute; left: var(--spacing-md); top: var(--spacing-md); display: flex; gap: var(--spacing-xs); padding: var(--spacing-xs); border-radius: var(--radius-full); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); }
+.icm2-roles i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--radius-full); color: var(--color-neutral-500); background: var(--color-neutral-100); }
+.icm2-roles i.is-on { background: var(--color-badge-red-text); color: var(--color-neutral-0); }
+.edm .ed-card.icm2-card { position: absolute; right: var(--spacing-md); bottom: var(--spacing-md); display: flex; flex-direction: column; gap: var(--spacing-2); width: 176px; padding: var(--spacing-sm) var(--spacing-md); }
+.icm2-card small { font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); color: var(--color-neutral-500); }
+.icm2-card b { font-size: var(--font-size-text-2xs); line-height: var(--line-height-text-2xs); }
+.icm2-checks { display: flex; align-items: center; gap: var(--spacing-2); margin-top: var(--spacing-xs); }
+.icm2-checks i { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-badge-green-text); }
+.icm2-checks em { margin-left: var(--spacing-xs); font-style: normal; font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); font-weight: var(--font-weight-semibold); color: var(--color-badge-green-text); }
+.icm2-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-xs); margin-top: var(--spacing-xs); }
+.icm2-foot > span { display: inline-flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-2) var(--spacing-sm); border-radius: var(--radius-full); font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); font-weight: var(--font-weight-semibold); }
+.icm2-ok { background: var(--color-badge-green-bg); color: var(--color-badge-green-text); }
+.icm2-stop { background: var(--color-badge-red-text); color: var(--color-neutral-0); }

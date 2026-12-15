@@ -509,7 +509,7 @@
   const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara', 'ai-human-rights-stack']; // + Health 12/07 (user: too simple)
   const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
     'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', closebird: 'cbMini', posthub: 'phbMini', 'pulse-ledger': 'pldMini', primeform: 'pfMini', sportsman: 'spMini',
-    'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini', edupulse: 'epMini', kinderpulse: 'kpMini', carepulse: 'cpMini', clinicos: 'ciMini', estatepulse: 'esMini', 'sports-crm': 'scMini', 'fitness-crm': 'gyMini', kinetic: 'krMini', 'reception-24-7': 'rcMini', picker: 'pkMini', solopilot: 'soMini', 'ai-crm': 'crmMini' };
+    'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini', edupulse: 'epMini', kinderpulse: 'kpMini', carepulse: 'cpMini', clinicos: 'ciMini', estatepulse: 'esMini', 'sports-crm': 'scMini', 'fitness-crm': 'gyMini', kinetic: 'krMini', 'reception-24-7': 'rcMini', picker: 'pkMini', solopilot: 'soMini', 'ai-crm': 'crmMini', iceman: 'icMini' };
   const toolCards = (b, { noThumbs = false } = {}) => {
     // 12/14 (user: the strip was hard to see): IND_ED_STYLE 'card' puts the industry's AI CRM editions in the tool grid with an
     // "AI CRM edition" tag; 'strip' = the slim edition line under the grid (crmStrip)

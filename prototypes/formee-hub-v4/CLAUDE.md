@@ -908,3 +908,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 장바구니 추가 메뉴: 높이 440에서 안쪽 스크롤, 더 있을 때 아래쪽 흐림(account.css, account.js pickMore). Figma는 원본 792:139547 옆에 440 버전 추가
 - 2026-12-15 Figma Pricing_261215: v2 컴포넌트(Price line, Filter chip, Standard plans panel, Row body Plans/Note, Row State x Price, Group header)와 예시 화면 1개(전체 업종 Monthly, HR bundle과 SoloPilot 펼침, 기존 Nav/FAQ/CTA/Footer 인스턴스 유지) 추가. AI CRM 펼침은 다듬는 중이라 제외, 나머지 상태 화면은 사용자 요청으로 보류.
 - 2026-12-15 가격 펼친 행(Figma 792:141350): 바탕 neutral-50, 요금제 줄이 행의 From 열과 같은 위치에서 시작(행 머리와 같은 grid), 요금제 이름 바로 뒤에 가격(이름 열은 가장 긴 이름 폭), 버튼은 오른쪽 끝. 안내 문구형(Talk to Our Team, Own site)은 배경만 바뀜.
+- 2026-12-15 Iceman 카드 그림(사용자: 업그레이드): 축소한 상세 장면 대신 새 icMini. 공사 구간 사진(iceman-1.jpg) 위 왼쪽에 역할 5개 아이콘 줄(STOP/SLOW 켜짐), 오른쪽 아래 역할 전환 체크 카드(Robot wants to · Switch to STOP/SLOW · Lane 2, end A · 5 checks passed · Role starts / Stop). IND_THUMB iceman, CSS icm2-*

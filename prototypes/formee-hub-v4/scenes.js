@@ -7004,6 +7004,24 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    // Iceman card (12/15, user: upgrade the card drawing): the page's work-zone photo with the five roles on it (STOP/SLOW on),
+    // and the role-switch check from the page's journey: five checks passed, the role starts, a person can stop it.
+    icMini: () => {
+      const I = window.FI.icon;
+      const roles = [['octagon-x', 'STOP/SLOW', 1], ['traffic-cone', 'Cones'], ['package', 'Carrying'], ['snowflake', 'Ice'], ['truck', 'Vehicles']];
+      return `
+      <div class="lx ed edm"><div class="icm2">
+        <img class="icm2-photo" src="assets/crm/iceman-1.jpg" alt="" decoding="async">
+        <span class="icm2-roles">${roles.map(([ic, t, on]) => `<i class="${on ? 'is-on' : ''}" title="${t}">${I(ic, 12)}</i>`).join('')}</span>
+        <div class="ed-card icm2-card">
+          <small>Robot wants to</small>
+          <b>Switch to STOP/SLOW</b>
+          <small>Lane 2, end A</small>
+          <span class="icm2-checks">${'<i></i>'.repeat(5)}<em>5 checks passed</em></span>
+          <span class="icm2-foot"><span class="icm2-ok">${I('check', 12)}Role starts</span><span class="icm2-stop">${I('octagon-x', 12)}Stop</span></span>
+        </div>
+      </div></div>`;
+    },
     // Sales and Marketing cards (12/14, user: too plain or cut off): one card and one pin, from each tool's own page scenes
     // Reception 24/7 v2 (12/15, user: S&M cards look alike): one night after closing on a dark-to-dawn band, from the page's
     // "While you are closed" feed: a call answered, an urgent call paged to the owner, a WhatsApp booking, then the morning digest.
