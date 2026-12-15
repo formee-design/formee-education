@@ -2,7 +2,7 @@
 
 ## 0. 전체 제품 목록과 테스트 서버 (12/15)
 
-제품 43개를 사이트 산업별로 나눈 표. 단독 제품 24개가 먼저, AI CRM 에디션 19개가 뒤에 있음. "정리 섹션" 번호를 누르면 아래 2장의 해당 제품 정리로 이동.
+제품 43개를 사이트 산업별로 나눈 표. 단독 제품 24개가 먼저, AI CRM 에디션 19개가 뒤에 있음. "정리 섹션" 번호를 누르면 아래 2장의 해당 제품 정리로 이동. 업데이트 기록, 읽는 법, 실제 상태 표기는 맨 아래 5장.
 - 테스트 서버: 12/15 전달받은 링크 16개(제품 15개). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
 - SMS(2-30)는 Staff 포털과 Student 포털 링크 두 개
 - Pulse는 테스트 서버가 아니라 실제 운영 중인 서비스 주소
@@ -53,71 +53,6 @@
 | 41 | LegalCRM | Sales and Marketing | AI CRM 에디션 | 2-39 | - | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
 | 42 | Marine and Aquatic CRM | Sales and Marketing | AI CRM 에디션 | 2-40 | - | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
 | 43 | Sports CRM | Sales and Marketing (Sports 검토 노출) | AI CRM 에디션 | 2-41 | - | Starter Free · Pro $99 to $299/mo · Enterprise Custom |
-
-대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서 (11/28). Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
-
-12/04 보강: 허브의 17개 제품을 모두 다루도록 5개를 추가 (2-9, 2-10, 2-15, 2-23, 2-27).
-- HR Module (`HR Build`), Crew OS (`CrewOS Build`), Course Design (`Course guide` 폴더)
-- Marking & Grading Tool: 전용 폴더가 없어 `LMS Build` 안의 채점 기능(Part 3, Part 6)을 떼어 정리
-- Pulse: 대표님 폴더가 아니라 **우리 팀 제품**. 실제 서비스 가격 페이지(ai.formeeholdings.com/pricing) 기준
-- 새로 생긴 `Kids Build-scei.admin’s iMac (2)` 폴더는 Kids Build와 같은 파일의 동기화 사본 (2-21 참고)
-
-12/05 추가: 대표님이 12/04에 올린 새 폴더 `03. UI UX/Others_261204/`의 13개 폴더(제품 12개)를 2-5, 2-6, 2-8, 2-12, 2-13, 2-14, 2-16, 2-17, 2-24, 2-28, 2-29, 2-31로 추가. 전체 29개 제품
-- 새 13개 폴더는 **허브 data.js에 아직 하나도 없음** (1장 표의 "새로 추가 필요")
-- `Hospitalitypulse`와 `CRM_Hospitalitypulse 2`는 파일 182개 md5가 모두 같은 사본이라 한 섹션(2-14)으로 정리
-- 이름이 "~Pulse"인 CRM 폴더 7개(Build, Care, Edu, Estate, Hospitality, Retail, Kinder)는 같은 틀로 만든 업종별 AI CRM 시리즈. 우리 팀 제품 **Pulse(AI 소셜미디어)와 이름이 겹치고, 7개 모두 소셜 콘텐츠 기능까지 겹침** (3-2)
-- 이번부터 각 섹션에 **"디자인 시각 자료"** 제목을 새로 둠 (로고 시안, 스크린샷, 와이어프레임, 프론트엔드 코드 등. 모아 보기는 3-7)
-
-12/08 산업 배치 결정: 새 산업은 만들지 않음(허브 8개 유지). "~Pulse" CRM 7개는 모두 **Sales and Marketing의 "AI CRM" 에디션**으로 두고, 맞는 업종 페이지(Health, Education, Childcare, Real Estate)에 교차 노출. Iceman은 Security, Picker는 Sales and Marketing(임시). 이름은 대표님이 만든 그대로 씀
-
-12/08 CRM 폴더 반영: 대표님이 12/08에 올린 `03. UI UX/Others_CRM_261208/`의 CRM 폴더 12개를 반영. 전체 34개 제품
-- **기존 섹션 7개 업데이트**(각 섹션 맨 위 "12/08 업데이트" 단락, 12/05 내용은 이전 빌드 기록으로 남김): 2-5 BuildPulse(Construction), 2-6 CarePulse(Healthcare), 2-12 EduPulse(Education), 2-13 EstatePulse(Real Estate), 2-14 HospitalityPulse(Hospitality), 2-29 RetailPulse(Retail), 2-17 KinderPulse(Childcare)
-  - 이전 `Others_261204` CRM 폴더 8개의 파일은 전부 새 폴더(주로 `Archive/`)에 그대로 있음(md5 일치, docx 15개는 텍스트 동일, 풀린 코드는 zip과 동일)
-  - BuildPulse, CarePulse, HospitalityPulse, RetailPulse, 어린이집(KinderPulse)은 **코드를 새로 짬**. EstatePulse는 1.0 확장(v2), EduPulse는 코드 변경 없음
-  - 근거 문서(Concept, Architecture, Benchmark, Deck)가 거의 모든 폴더에 생겨 4장 34번 질문은 대부분 해결
-  - 어린이집 제품은 대표님 폴더·코드에서 "CarePulse"로 이름이 바뀌어 의료 CarePulse와 같아졌으나, **12/09 결정으로 문서·허브 표기는 KinderPulse로 둠**(2-17)
-- **새 섹션 5개 추가:** 2-20 Logistics CRM, 2-18 Kinetic Recreation Cloud(Recreation), 2-22 MarketPulse(Sales & Marketing), 2-34 Well-being & Fitness CRM(폴더 이름 "Harbour Fitness"는 데모 고객 이름), 2-11 Defence CRM
-- **가격:** 12개 중 11개 폴더에 가격 정보가 생김(대부분 제안가, 단위가 제각각). 12/07 출시 임시가 US$49/99/199와 대부분 다름 → 3-4 표, 4장 48번
-- **MarketPulse는 우리 Pulse와 이름·SNS 콘텐츠 기능이 정면으로 겹쳐 공개 보류 권장**(2-22, 3-2)
-- 12/05 기록 정정 1건: KinderPulse "kp.js 누락"은 기록 오류(2-17)
-- 3장(3-1 에디션 12개, 3-2 겹침, 3-3 slug·launchPricing 제안, 3-4 가격 표, 3-7 시각 자료), 4장 48~57번 추가
-
-12/09 추가: 회계·재무 CRM(Financial and Accounting CRM, 코드 이름 **Pulse Ledger**)을 2-35로 추가. 사용자가 대화에 올린 zip 2개(문서 11개, 코드 zip 14개) 기준. 전체 35개 제품
-- 섹션 번호를 바꾸지 않으려고 A→Z 순서 대신 맨 뒤(2-35)에 둠
-- 다른 CRM과 달리 영업 CRM이 아니라 **회계 소프트웨어 + 내장 CRM**(Xero, MYOB, AutoCount가 경쟁 상대). 가격 제안 회사당 월 A$33 / 75 / 99 / 459(RM69 / 159 / 269 / 949)
-
-12/09 추가 2: 농업 CRM **AgriCore CRM**(2-36)과 자동차 CRM **AutoPulse**(2-37) 추가. 사용자가 대화에 올린 zip 4개(AgriCore 문서 6개·코드 zip 6개, AutoPulse 문서 8개·코드 zip 8개) 기준. 전체 37개 제품
-- 2-35와 같은 이유로 맨 뒤(2-36, 2-37)에 둠. 둘 다 12/08 결정대로 AI CRM 에디션
-- 가격: AgriCore는 폴더 문서 제안가 조직당 월 A$89 / 299 / 1,190~. AutoPulse는 폴더에 금액이 없어 12/07 메일 출시 임시가 표기
-- 둘 다 화면 캡처·목업·로고 없음
-
-12/10 추가: IT 서비스 CRM **Tessera IT CRM**(2-38, Tessera는 working name) 추가. 사용자가 대화에 올린 zip 3개(문서 5개, 코드 zip 6개, Archive 문서 3개) 기준. 전체 38개 제품
-- 같은 이유로 맨 뒤(2-38)에 둠. 12/08 결정대로 AI CRM 에디션
-- 가격 문서가 두 벌(Concept·Deck 사용자당 월 $15 / 39 / 69 / 109 vs Price Benchmark $19 / 49 / 89 / 139). 사이트 표는 가격 전용 문서인 Price Benchmark 기준
-- 목업 PNG 18장 + 실제 웹 앱 캡처 10장 있음
-
-12/10 추가 2: 법률 **LegalCRM**(2-39), 해양·수산 **Marine and Aquatic CRM**(2-40), 스포츠 **Sports CRM**(2-41) 추가. 사용자가 대화에 올린 zip 3개(legal, marine_and_aquatic, sports) 기준. 전체 41개 제품
-- 같은 이유로 맨 뒤에 둠. 셋 다 12/08 결정대로 AI CRM 에디션. Sports CRM은 Sports 교차 노출 검토(Primeform과 크게 겹침)
-- 가격: LegalCRM·Marine and Aquatic CRM은 폴더에 금액이 없어 12/07 메일 출시 임시가. Sports CRM은 문서 제안가 Starter 무료(회원 150명) / Pro 월 $99~$299 / Enterprise 연간 계약
-- 셋 다 화면 캡처·목업·로고 없음
-
-12/10 추가 3: CRM이 아닌 단독 제품 **CloseBird**(2-42, AI 영업 에이전트)와 **PostHub**(2-43, SNS 게시 데스크톱 앱) 추가. 사용자가 대화에 올린 zip 2개 기준. 전체 43개 제품
-- 둘 다 Sales and Marketing의 단독 도구(AI CRM 에디션 목록 아님)
-- CloseBird는 Tessera IT CRM(2-38)이 재사용한다고 한 그 플랫폼. 코드에 해당 기능이 실제로 있음(단 sandbox)
-- PostHub는 우리 Pulse와 "여러 SNS에 한 번에 게시"가 겹침
-- 가격: 둘 다 폴더에 판매가 없음 → 가격 미정(Talk to Our Team)
-
-읽는 법
-- 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
-- 각 제품 폴더의 Archive/, Superseded/는 목록만 보고, 필요한 곳(가격 문서 등)만 확인함.
-- **가격 규칙 (12/04부터):** 제품마다 폴더 전체(문서, PDF, pptx, 코드 zip 안까지)에서 가격 정보를 따로 찾고, 각 섹션 "소구점 · 숫자 · 가격" 첫 줄에 "폴더 안 가격 정보: 있음 (어디, 얼마) / 없음"으로 적음. 경쟁사 가격, 부품·클라우드 비용, 샘플 데이터 금액은 판매 가격으로 치지 않음. 한눈에 보기는 3-4 표
-- "Primeform Build - Phases 1-9 (Shared)" 폴더는 Primeform/Code의 phase1~9와 **파일이 완전히 같음**(md5 확인). 내용은 Primeform 한 곳에 정리.
-- 사이트 카피 제안은 영어, 나머지는 한국어. 어떤 제품에도 "In design" 표기는 쓰지 않음.
-
-실제 상태 표기
-- 문서만: 코드 없음
-- 코드 있음: 코드는 있으나 핵심이 뼈대나 가짜 데이터
-- 코드 일부 동작: 테스트와 로컬에서 돌아가는 부분이 있고 문서가 테스트 통과를 주장. 단 **Pulse(실제 운영 중)를 뺀 나머지는 모두 실제 고객, 실제 배포, 실제 장비 검증이 0**
 
 ## 1. 전체 한눈에 보기
 
@@ -8671,3 +8606,74 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 ### 12/10 CloseBird, PostHub (CRM 아닌 단독 제품)
 67. **CloseBird:** 허브 판매 제품으로 올릴지, AI CRM 에디션들이 쓰는 내부 플랫폼으로 둘지. 올린다면 가격과 판매 방식(고객 서버 설치형 vs 호스팅). 이름 CloseBird 확정 여부(이름 충돌 검사 없음, 비교 대상 오픈소스 Sellbird와 비슷함)
 68. **PostHub:** 허브에 단독 제품으로 올릴지, Pulse의 데스크톱·아시아 플랫폼 확장으로 합칠지. 가격(문서 방향 "무료 코어 + Pro", 금액 없음), 무료 배포 여부. 바탕 앱 HomeReel도 허브 제품인지
+
+## 5. 문서 히스토리와 읽는 법
+
+업데이트 기록(날짜순), 이 문서를 읽는 법, 실제 상태 표기. 12/15에 문서 맨 위에서 이곳으로 옮김.
+
+### 업데이트 기록
+
+대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서 (11/28). Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
+
+12/04 보강: 허브의 17개 제품을 모두 다루도록 5개를 추가 (2-9, 2-10, 2-15, 2-23, 2-27).
+- HR Module (`HR Build`), Crew OS (`CrewOS Build`), Course Design (`Course guide` 폴더)
+- Marking & Grading Tool: 전용 폴더가 없어 `LMS Build` 안의 채점 기능(Part 3, Part 6)을 떼어 정리
+- Pulse: 대표님 폴더가 아니라 **우리 팀 제품**. 실제 서비스 가격 페이지(ai.formeeholdings.com/pricing) 기준
+- 새로 생긴 `Kids Build-scei.admin’s iMac (2)` 폴더는 Kids Build와 같은 파일의 동기화 사본 (2-21 참고)
+
+12/05 추가: 대표님이 12/04에 올린 새 폴더 `03. UI UX/Others_261204/`의 13개 폴더(제품 12개)를 2-5, 2-6, 2-8, 2-12, 2-13, 2-14, 2-16, 2-17, 2-24, 2-28, 2-29, 2-31로 추가. 전체 29개 제품
+- 새 13개 폴더는 **허브 data.js에 아직 하나도 없음** (1장 표의 "새로 추가 필요")
+- `Hospitalitypulse`와 `CRM_Hospitalitypulse 2`는 파일 182개 md5가 모두 같은 사본이라 한 섹션(2-14)으로 정리
+- 이름이 "~Pulse"인 CRM 폴더 7개(Build, Care, Edu, Estate, Hospitality, Retail, Kinder)는 같은 틀로 만든 업종별 AI CRM 시리즈. 우리 팀 제품 **Pulse(AI 소셜미디어)와 이름이 겹치고, 7개 모두 소셜 콘텐츠 기능까지 겹침** (3-2)
+- 이번부터 각 섹션에 **"디자인 시각 자료"** 제목을 새로 둠 (로고 시안, 스크린샷, 와이어프레임, 프론트엔드 코드 등. 모아 보기는 3-7)
+
+12/08 산업 배치 결정: 새 산업은 만들지 않음(허브 8개 유지). "~Pulse" CRM 7개는 모두 **Sales and Marketing의 "AI CRM" 에디션**으로 두고, 맞는 업종 페이지(Health, Education, Childcare, Real Estate)에 교차 노출. Iceman은 Security, Picker는 Sales and Marketing(임시). 이름은 대표님이 만든 그대로 씀
+
+12/08 CRM 폴더 반영: 대표님이 12/08에 올린 `03. UI UX/Others_CRM_261208/`의 CRM 폴더 12개를 반영. 전체 34개 제품
+- **기존 섹션 7개 업데이트**(각 섹션 맨 위 "12/08 업데이트" 단락, 12/05 내용은 이전 빌드 기록으로 남김): 2-5 BuildPulse(Construction), 2-6 CarePulse(Healthcare), 2-12 EduPulse(Education), 2-13 EstatePulse(Real Estate), 2-14 HospitalityPulse(Hospitality), 2-29 RetailPulse(Retail), 2-17 KinderPulse(Childcare)
+  - 이전 `Others_261204` CRM 폴더 8개의 파일은 전부 새 폴더(주로 `Archive/`)에 그대로 있음(md5 일치, docx 15개는 텍스트 동일, 풀린 코드는 zip과 동일)
+  - BuildPulse, CarePulse, HospitalityPulse, RetailPulse, 어린이집(KinderPulse)은 **코드를 새로 짬**. EstatePulse는 1.0 확장(v2), EduPulse는 코드 변경 없음
+  - 근거 문서(Concept, Architecture, Benchmark, Deck)가 거의 모든 폴더에 생겨 4장 34번 질문은 대부분 해결
+  - 어린이집 제품은 대표님 폴더·코드에서 "CarePulse"로 이름이 바뀌어 의료 CarePulse와 같아졌으나, **12/09 결정으로 문서·허브 표기는 KinderPulse로 둠**(2-17)
+- **새 섹션 5개 추가:** 2-20 Logistics CRM, 2-18 Kinetic Recreation Cloud(Recreation), 2-22 MarketPulse(Sales & Marketing), 2-34 Well-being & Fitness CRM(폴더 이름 "Harbour Fitness"는 데모 고객 이름), 2-11 Defence CRM
+- **가격:** 12개 중 11개 폴더에 가격 정보가 생김(대부분 제안가, 단위가 제각각). 12/07 출시 임시가 US$49/99/199와 대부분 다름 → 3-4 표, 4장 48번
+- **MarketPulse는 우리 Pulse와 이름·SNS 콘텐츠 기능이 정면으로 겹쳐 공개 보류 권장**(2-22, 3-2)
+- 12/05 기록 정정 1건: KinderPulse "kp.js 누락"은 기록 오류(2-17)
+- 3장(3-1 에디션 12개, 3-2 겹침, 3-3 slug·launchPricing 제안, 3-4 가격 표, 3-7 시각 자료), 4장 48~57번 추가
+
+12/09 추가: 회계·재무 CRM(Financial and Accounting CRM, 코드 이름 **Pulse Ledger**)을 2-35로 추가. 사용자가 대화에 올린 zip 2개(문서 11개, 코드 zip 14개) 기준. 전체 35개 제품
+- 섹션 번호를 바꾸지 않으려고 A→Z 순서 대신 맨 뒤(2-35)에 둠
+- 다른 CRM과 달리 영업 CRM이 아니라 **회계 소프트웨어 + 내장 CRM**(Xero, MYOB, AutoCount가 경쟁 상대). 가격 제안 회사당 월 A$33 / 75 / 99 / 459(RM69 / 159 / 269 / 949)
+
+12/09 추가 2: 농업 CRM **AgriCore CRM**(2-36)과 자동차 CRM **AutoPulse**(2-37) 추가. 사용자가 대화에 올린 zip 4개(AgriCore 문서 6개·코드 zip 6개, AutoPulse 문서 8개·코드 zip 8개) 기준. 전체 37개 제품
+- 2-35와 같은 이유로 맨 뒤(2-36, 2-37)에 둠. 둘 다 12/08 결정대로 AI CRM 에디션
+- 가격: AgriCore는 폴더 문서 제안가 조직당 월 A$89 / 299 / 1,190~. AutoPulse는 폴더에 금액이 없어 12/07 메일 출시 임시가 표기
+- 둘 다 화면 캡처·목업·로고 없음
+
+12/10 추가: IT 서비스 CRM **Tessera IT CRM**(2-38, Tessera는 working name) 추가. 사용자가 대화에 올린 zip 3개(문서 5개, 코드 zip 6개, Archive 문서 3개) 기준. 전체 38개 제품
+- 같은 이유로 맨 뒤(2-38)에 둠. 12/08 결정대로 AI CRM 에디션
+- 가격 문서가 두 벌(Concept·Deck 사용자당 월 $15 / 39 / 69 / 109 vs Price Benchmark $19 / 49 / 89 / 139). 사이트 표는 가격 전용 문서인 Price Benchmark 기준
+- 목업 PNG 18장 + 실제 웹 앱 캡처 10장 있음
+
+12/10 추가 2: 법률 **LegalCRM**(2-39), 해양·수산 **Marine and Aquatic CRM**(2-40), 스포츠 **Sports CRM**(2-41) 추가. 사용자가 대화에 올린 zip 3개(legal, marine_and_aquatic, sports) 기준. 전체 41개 제품
+- 같은 이유로 맨 뒤에 둠. 셋 다 12/08 결정대로 AI CRM 에디션. Sports CRM은 Sports 교차 노출 검토(Primeform과 크게 겹침)
+- 가격: LegalCRM·Marine and Aquatic CRM은 폴더에 금액이 없어 12/07 메일 출시 임시가. Sports CRM은 문서 제안가 Starter 무료(회원 150명) / Pro 월 $99~$299 / Enterprise 연간 계약
+- 셋 다 화면 캡처·목업·로고 없음
+
+12/10 추가 3: CRM이 아닌 단독 제품 **CloseBird**(2-42, AI 영업 에이전트)와 **PostHub**(2-43, SNS 게시 데스크톱 앱) 추가. 사용자가 대화에 올린 zip 2개 기준. 전체 43개 제품
+- 둘 다 Sales and Marketing의 단독 도구(AI CRM 에디션 목록 아님)
+- CloseBird는 Tessera IT CRM(2-38)이 재사용한다고 한 그 플랫폼. 코드에 해당 기능이 실제로 있음(단 sandbox)
+- PostHub는 우리 Pulse와 "여러 SNS에 한 번에 게시"가 겹침
+- 가격: 둘 다 폴더에 판매가 없음 → 가격 미정(Talk to Our Team)
+
+### 읽는 법
+- 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
+- 각 제품 폴더의 Archive/, Superseded/는 목록만 보고, 필요한 곳(가격 문서 등)만 확인함.
+- **가격 규칙 (12/04부터):** 제품마다 폴더 전체(문서, PDF, pptx, 코드 zip 안까지)에서 가격 정보를 따로 찾고, 각 섹션 "소구점 · 숫자 · 가격" 첫 줄에 "폴더 안 가격 정보: 있음 (어디, 얼마) / 없음"으로 적음. 경쟁사 가격, 부품·클라우드 비용, 샘플 데이터 금액은 판매 가격으로 치지 않음. 한눈에 보기는 3-4 표
+- "Primeform Build - Phases 1-9 (Shared)" 폴더는 Primeform/Code의 phase1~9와 **파일이 완전히 같음**(md5 확인). 내용은 Primeform 한 곳에 정리.
+- 사이트 카피 제안은 영어, 나머지는 한국어. 어떤 제품에도 "In design" 표기는 쓰지 않음.
+
+### 실제 상태 표기
+- 문서만: 코드 없음
+- 코드 있음: 코드는 있으나 핵심이 뼈대나 가짜 데이터
+- 코드 일부 동작: 테스트와 로컬에서 돌아가는 부분이 있고 문서가 테스트 통과를 주장. 단 **Pulse(실제 운영 중)를 뺀 나머지는 모두 실제 고객, 실제 배포, 실제 장비 검증이 0**
