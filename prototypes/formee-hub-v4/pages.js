@@ -268,10 +268,11 @@
   const v2Buy = (b, p) => `${v2BuyLines(b, p)}<a class="v2-row__more" href="${U.tool(p)}#pricing"><span>See plans</span>${ARROW}</a>`;
   // AI CRM row (12/15, user): pick an edition, its plan lines show with the same actions as on its edition page (Add to cart in place).
   // One list A to Z (user: no launch / own plans groups); every edition's lines are in the page, the select shows one.
-  const v2Crm = b => {
+  const v2Crm = (b, p) => {
     const eds = [...crmLaunch(), ...crmOwn()].sort((x, y) => x.name.localeCompare(y.name)), first = eds[0];
-    const pick = `<label class="ind-select v2-ed-pick"><span>Edition</span><select data-ed-pick>${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 20)}</label>`;
-    return `<div class="v2-ed">${pick}<a class="v2-row__more" href="${U.tool(first)}" data-ed-link><span>View edition</span>${ARROW}</a></div>${eds.map(e => v2BuyLines(b, e, ` data-ed="${e.slug}" data-ed-href="${U.tool(e)}"${e === first ? '' : ' hidden'}`)).join('')}`;
+    const pick = `<label class="ind-select v2-ed-pick"><span>Tool</span><select data-ed-pick>${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 20)}</label>`;
+    // 12/15 (user): View <tool> follows the select; View all opens the AI CRM page at its editions list
+    return `<div class="v2-ed">${pick}<div class="v2-ed__links"><a class="v2-row__more" href="${U.tool(first)}" data-ed-link><span>View ${first.name}</span>${ARROW}</a><a class="v2-row__more" href="${U.tool(p)}#editions"><span>View all</span>${ARROW}</a></div></div>${eds.map(e => v2BuyLines(b, e, ` data-ed="${e.slug}" data-ed-href="${U.tool(e)}"${e === first ? '' : ' hidden'}`)).join('')}`;
   };
   const v2Head = (id, name, tag, tagCls, from) => `
               <button class="v2-row__head" type="button" aria-expanded="false" aria-controls="${id}">
@@ -291,7 +292,7 @@
       body = `<p>${p.contactNote ? `${p.contactNote}. ` : ''}${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`;
     } else if (p.slug === 'ai-crm') {
       from = `${v2From(crmLaunch()[0].page.plans)}<small>on launch plans</small>`; // other editions start lower or higher (Sports CRM free, Tessera $23 a user), so not a plain From
-      body = v2Crm(b);
+      body = v2Crm(b, p);
     } else if (k === 'own') {
       from = v2From(p.page.plans);
       body = v2Buy(b, p);
@@ -1861,7 +1862,7 @@
   { const list = $('.v2-list'); if (list) {
     // AI CRM row: the edition select shows that edition's plan lines and points View edition at its page
     list.addEventListener('change', e => { const sl = e.target.closest('[data-ed-pick]'); if (!sl) return; const inner = sl.closest('.v2-row__inner');
-      $$('[data-ed]', inner).forEach(u => { u.hidden = u.dataset.ed !== sl.value; if (!u.hidden) $('[data-ed-link]', inner).href = u.dataset.edHref; }); });
+      $$('[data-ed]', inner).forEach(u => { u.hidden = u.dataset.ed !== sl.value; if (!u.hidden) { const a = $('[data-ed-link]', inner); a.href = u.dataset.edHref; $('span', a).textContent = `View ${sl.selectedOptions[0].text}`; } }); });
     list.addEventListener('click', e => { const h = e.target.closest('.v2-row__head'); if (!h) return; const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(open)); $('#' + h.getAttribute('aria-controls')).hidden = !open; });
     let kind = 'all', ind = '';
     const apply = () => {

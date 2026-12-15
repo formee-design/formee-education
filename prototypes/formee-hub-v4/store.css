@@ -10939,3 +10939,5 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .site-search__none { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-3xl) var(--spacing-xl); text-align: center; }
 .site-search__none b { font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
 .site-search__none p { margin-bottom: var(--spacing-sm); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-500); }
+/* AI CRM row (12/15, user): View <tool> and View all under the Tool select */
+.v2-ed__links { display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-2xl); }
