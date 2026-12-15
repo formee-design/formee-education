@@ -771,6 +771,8 @@
           </div>`).join('')}
         </div>`;
     };
+    // Product films (12/15, user): real films replace the 'coming soon' placeholder; files in assets/films/<slug>.mp4 + -poster.jpg
+    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', retailpulse: 'assets/films/retailpulse' };
     // Hero frame (2026-11-30): every tool shows a 'Product film coming soon' placeholder until real product films exist.
     // A dimmed dashboard sketch in the industry colour sits behind the badge. The old hero scene/shot data stays in data.js for later.
     const filmSoon = `
@@ -1416,7 +1418,7 @@
         </div>
         <div class="tp-frame tp-frame--light fade-in" data-ind="${cb.id}" style="${vars(cb)}">
           <div class="tp-frame__bar"><i></i><i></i><i></i><span>${pg.filmLabel || p.short}</span></div>
-          <div class="tp-frame__body tp-frame__body--film">${filmSoon}</div>
+          <div class="tp-frame__body tp-frame__body--film${FILMS[p.slug] ? ' tp-frame__body--video' : ''}">${FILMS[p.slug] ? `<video class="tp-film__video" src="${FILMS[p.slug]}.mp4" poster="${FILMS[p.slug]}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} product film"></video>` : filmSoon}</div>
         </div>
       </div>
     </section>
