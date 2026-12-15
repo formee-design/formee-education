@@ -915,3 +915,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 HospitalityPulse·RetailPulse 툴 페이지 히어로: "Product film coming soon" 자리를 사용자 제공 영상으로 교체(assets/films/<slug>.mp4 1920x1200 34초 + 첫 장면 poster.jpg, 자동 재생·소리 없음·반복). pages.js FILMS에 slug 추가하면 다른 툴도 같은 방식.
 - 2026-12-15 영상 히어로 수정(사용자): 창 모양 틀(맥북 같은 프레임) 없이 영상만, radius-2xl, 틀과 같은 폭(칼럼 90%, 오른쪽 정렬). .tp-filmvid.
 - 2026-12-15 사진 섹션(places) 칩을 Figma Formee / Photo Chip(416:45321)과 같게: 흰색 70% + 배경 블러 20 + popover 그림자, 13/20 Medium neutral-800(이전 흰색 불투명 14 SemiBold neutral-900), 아래 여백 18. Figma 사진 섹션 11개 툴(AgriCore, KinderPulse, Kinetic, Iceman, BuildPulse, RetailPulse, HospitalityPulse, EstatePulse, Sports CRM, Fitness CRM, Logistics) 모두 이 칩. 섹션 높이 884·그리드 1280x548·사진 750/518x268·radius 24는 원래 Figma와 같음.
+- 2026-12-15 영상 히어로 크게(사용자): 영상 있는 툴만 히어로 칸을 글 5 : 영상 7로(간격 5xl), 영상은 칸 폭 100%. 1920에서 547x342 → 719x449, 1440(zoom)에서 592x370. 제목 한 줄 유지. .tool-hero__grid--film.

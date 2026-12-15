@@ -1407,7 +1407,7 @@
     ${ORDER.map(k => SEC[k] || '').join('')}`;
     return `
     <section class="hero page-hero tool-hero">
-      <div class="container tool-hero__grid">
+      <div class="container tool-hero__grid${FILMS[p.slug] ? ' tool-hero__grid--film' : ''}">
         <div class="page-hero__inner">
           <nav class="crumbs fade-in" aria-label="Breadcrumb"><a href="${U.industries}">Industries</a><i>›</i><a href="${U.industry(b.id)}">${b.name}</a><i>›</i>${crmParent ? `<a href="${U.tool(crmParent)}">${crmParent.short}</a><i>›</i>` : ''}<span>${p.short}</span></nav>
           <h1 class="page-hero__title fade-in">${p.name}</h1>
