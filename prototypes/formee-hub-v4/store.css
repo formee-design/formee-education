@@ -1613,16 +1613,16 @@ body:not([data-hero]) .hero:not(.page-hero) .hero__glow--violet {
 /* decor icon sits a little further into the top-right corner */
 .tool-explore__art { right: -30px; top: -56px; }
 
-/* Selected industry (2026-11-26): row on neutral-100; icon box in the industry's pastel (halfway between its 100 and 200, so it still reads on neutral-100) with a deep icon in the same hue. Idle stays grey. */
+/* Industry icon colours (2026-12-15, user: Figma is the colour source): the badge bg and text pair per industry, as on the Figma All products tiles (660:60515 etc). Education keeps brand light/dark. Idle stays grey. */
 .tool-explore__ind.is-on { background: var(--color-neutral-100); }
-[data-ind="hr"] { --ic-bg: color-mix(in srgb, var(--color-scale-purple-100) 50%, var(--color-scale-purple-200)); --ic-fg: var(--color-scale-purple-400); }
-[data-ind="sales-marketing"] { --ic-bg: color-mix(in srgb, var(--color-scale-cyan-100) 50%, var(--color-scale-cyan-200)); --ic-fg: var(--color-scale-cyan-600); }
-[data-ind="security"] { --ic-bg: color-mix(in srgb, var(--color-scale-red-100) 50%, var(--color-scale-red-200)); --ic-fg: var(--color-scale-red-500); }
+[data-ind="hr"] { --ic-bg: var(--color-badge-purple-bg); --ic-fg: var(--color-badge-purple-text); }
+[data-ind="sales-marketing"] { --ic-bg: var(--color-badge-teal-bg); --ic-fg: var(--color-badge-teal-text); }
+[data-ind="security"] { --ic-bg: var(--color-badge-red-bg); --ic-fg: var(--color-badge-red-text); }
 [data-ind="education"] { --ic-bg: var(--color-brand-primary-light); --ic-fg: var(--color-brand-primary-dark); }
-[data-ind="health"] { --ic-bg: color-mix(in srgb, var(--color-scale-teal-100) 50%, var(--color-scale-teal-200)); --ic-fg: var(--color-scale-teal-600); }
-[data-ind="childcare"] { --ic-bg: color-mix(in srgb, var(--color-scale-yellow-100) 50%, var(--color-scale-yellow-200)); --ic-fg: var(--color-scale-yellow-600); }
-[data-ind="real-estate"] { --ic-bg: color-mix(in srgb, var(--color-scale-orange-100) 50%, var(--color-scale-orange-200)); --ic-fg: var(--color-scale-orange-500); }
-[data-ind="sports"] { --ic-bg: color-mix(in srgb, var(--color-scale-rose-100) 50%, var(--color-scale-rose-200)); --ic-fg: var(--color-scale-rose-500); }
+[data-ind="health"] { --ic-bg: var(--color-badge-green-bg); --ic-fg: var(--color-badge-green-text); }
+[data-ind="childcare"] { --ic-bg: var(--color-badge-yellow-bg); --ic-fg: var(--color-badge-yellow-text); }
+[data-ind="real-estate"] { --ic-bg: var(--color-badge-orange-bg); --ic-fg: var(--color-badge-orange-text); }
+[data-ind="sports"] { --ic-bg: var(--color-badge-pink-bg); --ic-fg: var(--color-badge-pink-text); }
 .tool-explore__ind.is-on .tool-explore__ind-icon { background: var(--ic-bg, var(--color-brand-primary-light)); color: var(--ic-fg, var(--color-brand-primary-dark)); }
 /* Safe AI panels (2026-11-26): soft same-tone blue mesh instead of a flat fill.
    Each card shifts where the light and the deeper blue sit, so the three read as one family but not identical. */
@@ -10776,10 +10776,9 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-group { margin-top: var(--spacing-3xl); }
 .v2-group[hidden], .v2-row[hidden] { display: none; }
 .v2-group__head { display: flex; align-items: center; gap: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: var(--border-width-1) solid var(--color-neutral-900); }
-.v2-group__head .ind-big__icon { width: var(--spacing-3xl); height: var(--spacing-3xl); }
 .v2-group__head h2 { margin: 0; font-size: var(--font-size-text-xl); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
 .v2-group__n { font-size: var(--font-size-text-md); color: var(--color-neutral-500); }
-.v2-group__more { display: inline-flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; font-size: var(--font-size-text-md); color: var(--color-neutral-700); }
+.v2-group__more { display: inline-flex; align-items: center; gap: var(--spacing-xs); margin-left: auto; font-size: var(--font-size-text-md); color: var(--color-neutral-500); }
 .v2-rows { margin: 0; padding: 0; list-style: none; }
 .v2-row { border-bottom: var(--border-width-1) solid var(--color-neutral-150); }
 .v2-row__head { display: grid; grid-template-columns: minmax(0, 1.3fr) 180px minmax(0, 1.4fr) 24px; align-items: center; gap: var(--spacing-xl); width: 100%; padding: var(--spacing-lg) var(--spacing-xs); border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
@@ -10852,6 +10851,22 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-row__inner--plans > .v2-lines li { display: contents; }
 .v2-row__inner--plans > .v2-lines b { text-align: left; }
 .v2-row__inner--plans > .btn { grid-column: 3 / 5; grid-row: 1; justify-self: end; margin-right: var(--spacing-xl); }
+/* Own plans (12/15, user): every plan line has its action at the right, See plans to the tool page sits under the tool name */
+.v2-row__inner--plans > .v2-lines--buy { justify-self: stretch; grid-template-columns: max-content max-content minmax(0, 1fr); align-items: center; gap: var(--spacing-sm) var(--spacing-lg); margin-right: var(--spacing-xl); }
+.v2-lines--buy .btn { justify-self: end; height: var(--spacing-4xl); padding: 0 var(--spacing-lg); font-size: var(--font-size-text-sm); }
+.v2-lines--buy .btn svg { width: 16px; height: 16px; }
+.v2-row__more { grid-column: 1; grid-row: 1; align-self: end; display: inline-flex; align-items: center; gap: var(--spacing-xs); padding-left: var(--spacing-xl); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); text-decoration: none; }
+.v2-row__more svg { width: 16px; height: 16px; transition: transform .3s var(--hub-ease); }
+.v2-row__more:hover { color: var(--color-brand-primary); }
+.v2-row__more:hover svg { transform: translateX(3px); }
+@media (max-width: 767px) {
+  .v2-row__inner--plans { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-lg); padding: var(--spacing-lg); }
+  .v2-row__inner--plans > .v2-lines--buy { margin-right: 0; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
+  .v2-row__inner--plans > .v2-lines--buy li { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: var(--spacing-2) var(--spacing-md); }
+  .v2-lines--buy li > span, .v2-lines--buy li > b { grid-column: 1; }
+  .v2-lines--buy .btn { grid-column: 2; grid-row: 1 / 3; }
+  .v2-row__more { padding-left: 0; }
+}
 
 /* Iceman card (12/15): work-zone photo, the five roles on it, the role-switch check card */
 .icm2 { position: relative; width: 372px; height: 188px; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-popover); }

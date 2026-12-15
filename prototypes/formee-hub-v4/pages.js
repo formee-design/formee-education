@@ -254,6 +254,17 @@
   const v2From = pl => { const it = pl.items.find(x => x.m != null); if (it) return `From ${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}<small>${it.unit || '/mo'}</small>`; const f = pl.items[0]; return `${/^[A-Z]*\$/.test(f.price) && pl.items.length > 1 ? 'From ' : ''}${f.price}${v2Unit(f)}`; }; // no From on Free, Custom or a share of the order (Picker)
   const v2Lines = list => `<ul class="v2-lines">${list.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>`;
   const v2Plan = it => it.m != null ? `${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}<small>${it.unit || '/mo'}</small>` : `${it.price}${v2Unit(it)}`;
+  // Own plans in the row (12/15, user: no trip to the tool page to buy): each plan line gets the same action as its card on the tool page,
+  // Add to cart with that plan (an add-on line puts its base plan in with one of the add-on), Talk to Our Team or Request a demo
+  const v2Act = (b, p, it) => {
+    const pl = p.page.plans, bi = S.BUY_ON && pl.buy && it.buy ? pl.buy.items.find(x => x.key === it.buy) : null;
+    const ad = !bi && S.BUY_ON && pl.buy && it.cta === 'addon' && it.addon ? pl.buy.items.find(x => (x.addons || []).some(a => a.key === it.addon)) : null;
+    return bi ? cartBtn(p.slug, `${p.name} (${bi.name})`, it.buy, false, bi.month != null ? 'month' : 'year')
+      : ad ? cartBtn(p.slug, `${p.name} (${ad.name} with ${it.name})`, ad.key, false, ad.month != null ? 'month' : 'year', it.addon)
+      : it.cta === 'contact' ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
+      : it.cta === 'demo' ? `<a class="btn btn--md btn--outline" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>` : '<span></span>';
+  };
+  const v2Buy = (b, p) => `<ul class="v2-lines v2-lines--buy">${p.page.plans.items.map(it => `<li><span>${it.name}</span><b>${v2Plan(it)}</b>${v2Act(b, p, it)}</li>`).join('')}</ul><a class="v2-row__more" href="${U.tool(p)}#pricing"><span>See plans</span>${ARROW}</a>`;
   const v2Head = (id, name, tag, tagCls, from) => `
               <button class="v2-row__head" type="button" aria-expanded="false" aria-controls="${id}">
                 <span class="v2-row__name">${name}</span>
@@ -279,7 +290,7 @@
             </div><a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`;
     } else if (k === 'own') {
       from = v2From(p.page.plans);
-      body = `${v2Lines(p.page.plans.items.map(it => [it.name, v2Plan(it)]))}<a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See plans</span></a>`;
+      body = v2Buy(b, p);
     } else {
       from = `From ${priceSpan(toolPrice(p, paid[0], 'm'), toolPrice(p, paid[0], 'a'))}<small>/mo</small>`;
       body = `${v2Lines(paid.map(t => [t.name, `${priceSpan(toolPrice(p, t, 'm'), toolPrice(p, t, 'a'))}<small>/mo</small>`]))}${S.BUY_ON ? cartBtn(p.slug, `${p.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', p.slug)}"><span>Start free trial</span></a>`}`;
@@ -287,16 +298,16 @@
     const name = `${p.name}${p.slug === 'ai-crm' ? `<small>${CRM_EDITIONS.length} editions</small>` : ''}`;
     return `
             <li class="v2-row" data-kind="${k === 'site' ? 'own' : k}">${v2Head(id, name, V2_KIND[k], k, from)}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines"') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   // One industry chosen (12/15, as on the old list since 12/14): its AI CRM editions (IND_EDITIONS) show under its tools; hidden on All industries
   const v2EdRow = (b, e) => {
     const id = `v2-${b.id}-ed-${e.slug}`;
-    const body = `${v2Lines(e.page.plans.items.map(it => [it.name, v2Plan(it)]))}<a class="btn btn--md btn--outline" href="${U.tool(e)}#pricing"><span>See plans</span></a>`;
+    const body = v2Buy(b, e);
     return `
             <li class="v2-row v2-row--ed" data-kind="own" hidden>${v2Head(id, `${e.name}<small>AI CRM edition</small>`, 'Own plans', 'own', v2From(e.page.plans))}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines"') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   const v2Bundle = b => {
@@ -306,7 +317,7 @@
     const body = `${v2Lines(paid.map(t => [t.name, `${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'))}<small>/mo</small> <s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'))}</s>`]))}${S.BUY_ON ? cartBtn(bd.id, `${bd.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>`}`;
     return `
             <li class="v2-row v2-row--bundle" data-kind="std">${v2Head(id, `${bd.name}<small>Every ${b.name} tool</small>`, `Save ${PRICING.bundleDiscount}%`, 'bundle', from)}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines"') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   const v2Page = () => {
@@ -319,7 +330,7 @@
         <div class="v2-filter r up" role="group" aria-label="How it is priced">${[['all', 'All'], ['std', 'Standard plans'], ['own', 'Own plans'], ['team', 'Talk to Our Team']].map(([k, t], i) => `<button class="v2-chip${i ? '' : ' is-on'}" type="button" data-kind="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
         <div class="v2-list">${indOrdered().map(b => `
           <section class="v2-group r up" data-ind="${b.id}">
-            <header class="v2-group__head"><span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 18)}</span><h2>${b.name}</h2><span class="v2-group__n">${live(b)} ${live(b) > 1 ? 'tools' : 'tool'}</span><a class="v2-group__more" href="${U.industry(b.id)}"><span>Overview</span>${ARROW}</a></header>
+            <header class="v2-group__head"><span class="ind-big__icon" data-ind="${b.id}">${S.I(b.icon, 20)}</span><h2>${b.name}</h2><span class="v2-group__n">${live(b)} ${live(b) > 1 ? 'tools' : 'tool'}</span><a class="v2-group__more" href="${U.industry(b.id)}"><span>Overview</span>${ARROW}</a></header>
             <ul class="v2-rows">${pricedFirst(b.products.filter(p => !p.status)).map(p => v2Row(b, p)).join('')}${b.products.some(p => p.slug === 'ai-crm') ? '' : indEditions(b).map(e => v2EdRow(b, e)).join('')}${v2Bundle(b)}</ul>
           </section>`).join('')}
         </div>`;
