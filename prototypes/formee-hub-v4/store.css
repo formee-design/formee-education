@@ -10802,11 +10802,6 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-row__inner > .v2-lines { flex: 0 1 420px; }
 .v2-row__inner > p { margin: 0; max-width: 640px; font-size: var(--font-size-text-md); color: var(--color-neutral-600); }
 .v2-row__inner > .btn { flex: none; }
-.v2-crm { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--spacing-3xl); }
-.v2-crm h4 { margin: 0 0 var(--spacing-md); font-size: var(--font-size-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
-.v2-crm h4 small { margin-left: var(--spacing-sm); font-weight: var(--font-weight-regular); color: var(--color-neutral-500); }
-.v2-crm__launch p { margin: var(--spacing-md) 0 0; font-size: var(--font-size-text-sm); color: var(--color-neutral-600); }
-.v2-crm__launch p a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-neutral-300); text-underline-offset: 3px; }
 /* Pricing v2 (12/15): one line for the Standard plans above the filter */
 .v2-std { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm) var(--spacing-xl); margin-top: var(--spacing-3xl); padding: var(--spacing-md) var(--spacing-xl); border-radius: var(--radius-lg); background: var(--color-neutral-25); border: var(--border-width-1) solid var(--color-neutral-150); }
 .v2-std__prices { display: inline-flex; align-items: baseline; gap: var(--spacing-sm); font-size: var(--font-size-text-md); color: var(--color-neutral-600); }
@@ -10863,13 +10858,22 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .v2-row__more svg { width: 16px; height: 16px; transition: transform .3s var(--hub-ease); }
 .v2-row__more:hover { color: var(--color-brand-primary); }
 .v2-row__more:hover svg { transform: translateX(3px); }
+/* AI CRM row (12/15, user): edition select and View edition under the name, the chosen edition's plan lines on the right */
+.v2-lines[hidden] { display: none; }
+.v2-ed { grid-column: 1; grid-row: 1; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--spacing-lg); padding-left: var(--spacing-xl); }
+.v2-ed .v2-row__more { align-self: flex-start; padding-left: 0; }
+.v2-ed-pick { gap: var(--spacing-md); }
+.v2-ed-pick select { height: var(--spacing-4xl); min-width: 260px; font-size: var(--font-size-text-sm); }
+.v2-ed-pick svg { right: var(--spacing-md); width: 16px; height: 16px; }
 @media (max-width: 767px) {
   .v2-row__inner--plans { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-lg); padding: var(--spacing-lg); }
-  .v2-row__inner--plans > .v2-lines--buy { margin-right: 0; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
+  .v2-row__inner--plans > .v2-lines--buy { flex: none; margin-right: 0; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-md); }
   .v2-row__inner--plans > .v2-lines--buy li { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: var(--spacing-2) var(--spacing-md); }
   .v2-lines--buy li > span, .v2-lines--buy li > b { grid-column: 1; }
   .v2-lines--buy .btn { grid-column: 2; grid-row: 1 / 3; }
   .v2-row__more { padding-left: 0; }
+  .v2-ed { padding-left: 0; }
+  .v2-ed-pick select { min-width: 0; }
 }
 
 /* Iceman card (12/15): work-zone photo, the five roles on it, the role-switch check card */

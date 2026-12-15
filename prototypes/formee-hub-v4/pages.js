@@ -264,7 +264,15 @@
       : it.cta === 'contact' ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
       : it.cta === 'demo' ? `<a class="btn btn--md btn--outline" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>` : '<span></span>';
   };
-  const v2Buy = (b, p) => `<ul class="v2-lines v2-lines--buy">${p.page.plans.items.map(it => `<li><span>${it.name}</span><b>${v2Plan(it)}</b>${v2Act(b, p, it)}</li>`).join('')}</ul><a class="v2-row__more" href="${U.tool(p)}#pricing"><span>See plans</span>${ARROW}</a>`;
+  const v2BuyLines = (b, p, attrs = '') => `<ul class="v2-lines v2-lines--buy"${attrs}>${p.page.plans.items.map(it => `<li><span>${it.name}</span><b>${v2Plan(it)}</b>${v2Act(b, p, it)}</li>`).join('')}</ul>`;
+  const v2Buy = (b, p) => `${v2BuyLines(b, p)}<a class="v2-row__more" href="${U.tool(p)}#pricing"><span>See plans</span>${ARROW}</a>`;
+  // AI CRM row (12/15, user): pick an edition, its plan lines show with the same actions as on its edition page (Add to cart in place).
+  // Launch plan editions first (A to Z), then editions with their own plans; every edition's lines are in the page, the select shows one.
+  const v2Crm = b => {
+    const groups = [['On launch plans', crmLaunch()], ['With their own plans', crmOwn()]], first = groups[0][1][0];
+    const pick = `<label class="ind-select v2-ed-pick"><span>Edition</span><select data-ed-pick>${groups.map(([g, list]) => `<optgroup label="${g}">${list.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</optgroup>`).join('')}</select>${S.I('chevron-down', 20)}</label>`;
+    return `<div class="v2-ed">${pick}<a class="v2-row__more" href="${U.tool(first)}" data-ed-link><span>View edition</span>${ARROW}</a></div>${groups.flatMap(([, list]) => list).map(e => v2BuyLines(b, e, ` data-ed="${e.slug}" data-ed-href="${U.tool(e)}"${e === first ? '' : ' hidden'}`)).join('')}`;
+  };
   const v2Head = (id, name, tag, tagCls, from) => `
               <button class="v2-row__head" type="button" aria-expanded="false" aria-controls="${id}">
                 <span class="v2-row__name">${name}</span>
@@ -282,12 +290,8 @@
       from = `<span class="v2-muted">${p.contactNote || 'Priced for your site'}</span>`;
       body = `<p>${p.contactNote ? `${p.contactNote}. ` : ''}${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}</p><a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`;
     } else if (p.slug === 'ai-crm') {
-      const launch = crmLaunch(), lp = launch[0].page.plans;
-      from = `${v2From(lp)}<small>on launch plans</small>`; // other editions start lower or higher (Sports CRM free, Tessera $23 a user), so not a plain From
-      body = `<div class="v2-crm">
-              <div class="v2-crm__launch"><h4>Launch plans<small>${launch.length} editions</small></h4>${v2Lines(lp.items.map(it => [it.name, v2Plan(it)]))}<p>${launch.map(e => `<a href="${U.tool(e)}">${e.name}</a>`).join(', ')}</p></div>
-              <div class="v2-crm__own"><h4>Editions with their own plans<small>${crmOwn().length} editions</small></h4><ul class="v2-lines">${crmOwn().map(e => `<li><a href="${U.tool(e)}#pricing">${e.name}</a><b>${v2From(e.page.plans)}</b></li>`).join('')}</ul></div>
-            </div><a class="btn btn--md btn--outline" href="${U.tool(p)}#pricing"><span>See editions</span></a>`;
+      from = `${v2From(crmLaunch()[0].page.plans)}<small>on launch plans</small>`; // other editions start lower or higher (Sports CRM free, Tessera $23 a user), so not a plain From
+      body = v2Crm(b);
     } else if (k === 'own') {
       from = v2From(p.page.plans);
       body = v2Buy(b, p);
@@ -298,7 +302,7 @@
     const name = `${p.name}${p.slug === 'ai-crm' ? `<small>${CRM_EDITIONS.length} editions</small>` : ''}`;
     return `
             <li class="v2-row" data-kind="${k === 'site' ? 'own' : k}">${v2Head(id, name, V2_KIND[k], k, from)}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${/^<(ul class="v2-lines|div class="v2-ed")/.test(body) ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   // One industry chosen (12/15, as on the old list since 12/14): its AI CRM editions (IND_EDITIONS) show under its tools; hidden on All industries
@@ -307,7 +311,7 @@
     const body = v2Buy(b, e);
     return `
             <li class="v2-row v2-row--ed" data-kind="own" hidden>${v2Head(id, `${e.name}<small>AI CRM edition</small>`, 'Own plans', 'own', v2From(e.page.plans))}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${/^<(ul class="v2-lines|div class="v2-ed")/.test(body) ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   const v2Bundle = b => {
@@ -317,7 +321,7 @@
     const body = `${v2Lines(paid.map(t => [t.name, `${priceSpan(bundlePrice(tools, t, 'm'), bundlePrice(tools, t, 'a'))}<small>/mo</small> <s>${priceSpan(sumPrice(tools, t, 'm'), sumPrice(tools, t, 'a'))}</s>`]))}${S.BUY_ON ? cartBtn(bd.id, `${bd.name} (Standard)`, 'standard', false) : `<a class="btn btn--md btn--outline" href="${U.cart('standard', bd.id)}"><span>Start free trial</span></a>`}`;
     return `
             <li class="v2-row v2-row--bundle" data-kind="std">${v2Head(id, `${bd.name}<small>Every ${b.name} tool</small>`, `Save ${PRICING.bundleDiscount}%`, 'bundle', from)}
-              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${body.startsWith('<ul class="v2-lines') ? ' v2-row__inner--plans' : ''}">${body}</div></div>
+              <div class="v2-row__body" id="${id}" hidden><div class="v2-row__inner${/^<(ul class="v2-lines|div class="v2-ed")/.test(body) ? ' v2-row__inner--plans' : ''}">${body}</div></div>
             </li>`;
   };
   const v2Page = () => {
@@ -1855,6 +1859,9 @@
   } }
   // Pricing v2 draft (12/15): open a row in place, filter by how it is priced, and the industry picker keeps only that industry
   { const list = $('.v2-list'); if (list) {
+    // AI CRM row: the edition select shows that edition's plan lines and points View edition at its page
+    list.addEventListener('change', e => { const sl = e.target.closest('[data-ed-pick]'); if (!sl) return; const inner = sl.closest('.v2-row__inner');
+      $$('[data-ed]', inner).forEach(u => { u.hidden = u.dataset.ed !== sl.value; if (!u.hidden) $('[data-ed-link]', inner).href = u.dataset.edHref; }); });
     list.addEventListener('click', e => { const h = e.target.closest('.v2-row__head'); if (!h) return; const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(open)); $('#' + h.getAttribute('aria-controls')).hidden = !open; });
     let kind = 'all', ind = '';
     const apply = () => {
