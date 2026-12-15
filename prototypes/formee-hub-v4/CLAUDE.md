@@ -901,3 +901,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 가격 v2를 정식 pricing.html로 전환(기존 목록은 pricing.html?v=1에 보존, ?industry= 링크 그대로 동작), 업종 하나 고르면 그 업종 AI CRM 에디션 행(IND_EDITIONS)이 툴 아래에 나오게(전체 보기에서는 숨김).
 - 2026-12-15 홈 툴 탐색 영역: 모든 패널 높이를 왼쪽 인더스트리 목록 높이에 고정(Sales and Marketing, AI CRM만 길어지던 문제). 넘치는 툴 목록은 패널 안에서 따로 스크롤(제목은 고정; About AI CRM 링크는 사용자 요청으로 삭제), 더 있을 때 목록 아래쪽을 흐리게(site.js has-more)
 - 2026-12-15 홈 툴 탐색 AI CRM 패널: 3열 작은 카드 → 다른 인더스트리와 같은 2열 카드, 아래에 업종명 대신 에디션 summary(3열 CSS 오버라이드 삭제)
+- 2026-12-15 장바구니 추가 메뉴: 구매 불가 AI CRM 에디션(Defence CRM, Sports CRM, Pulse Ledger) 문구 Request a demo → Talk to Our Team(다른 상담형 제품과 통일, 사용자). 에디션 상세 페이지 플랜 버튼은 그대로

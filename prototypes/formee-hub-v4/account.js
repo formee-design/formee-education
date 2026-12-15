@@ -295,7 +295,7 @@ window.FAccount = (() => {
   const pickGroups = () => S.IND_ORDER.map(id => BUSINESSES.find(b => b.id === id)).filter(Boolean).map(b => ({ b, items: [
     ...BUNDLES.filter(x => x.b === b).map(x => ({ kind: 'bundle', id: x.bd.id, ...x })),
     ...b.products.filter(p => !p.status).flatMap(p => p.slug === 'ai-crm' ? CRM_EDITIONS : [p]).map(p => ({ kind: 'tool', id: p.slug, p,
-      off: p.external ? `On the ${p.name} site` : TOOLS.concat(OWN).some(x => x.p === p) ? '' : p.parent === 'ai-crm' ? 'Request a demo' : 'Talk to Our Team' }))
+      off: p.external ? `On the ${p.name} site` : TOOLS.concat(OWN).some(x => x.p === p) ? '' : 'Talk to Our Team' })) // 12/15: editions too (was Request a demo)
   ] })).filter(g => g.items.length);
   const pickMenuHTML = picked => { const own = ownedIds(); return pickGroups().map(g => `
     <div class="buy-pick__group" role="presentation">${g.b.name}</div>
