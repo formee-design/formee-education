@@ -6,52 +6,53 @@
 - 테스트 서버: 12/15 전달받은 링크 16개(제품 15개). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
 - SMS(2-30)는 Staff 포털과 Student 포털 링크 두 개
 - Pulse는 테스트 서버가 아니라 실제 운영 중인 서비스 주소
+- 가격: 12/15 사이트(hub v4) 가격 그대로, 월 요금 기준(/yr는 연 요금). 연간 결제 할인(대부분 20%)과 HR·Education 번들 할인(25%)은 생략. 미정이거나 현장별 견적인 제품은 Talk to Our Team
 
-| # | 제품 | 사이트 산업 | 종류 | 정리 섹션 | 테스트 서버 |
-|---|---|---|---|---|---|
-| 1 | HR Module | HR | 단독 제품 | 2-15 | - |
-| 2 | Crew OS | HR | 단독 제품 | 2-10 | - |
-| 3 | BlueGen | Sales and Marketing | 단독 제품 | 2-4 | - |
-| 4 | Pulse | Sales and Marketing | 단독 제품 | 2-27 | 실제 서비스 [ai.formeeholdings.com](https://ai.formeeholdings.com) |
-| 5 | Picker | Sales and Marketing | 단독 제품 | 2-24 | - |
-| 6 | Reception 24/7 | Sales and Marketing | 단독 제품 | 2-28 | - |
-| 7 | SoloPilot | Sales and Marketing | 단독 제품 | 2-31 | - |
-| 8 | CloseBird | Sales and Marketing | 단독 제품 | 2-42 | - |
-| 9 | PostHub | Sales and Marketing | 단독 제품 | 2-43 | - |
-| 10 | BigBrother | Security | 단독 제품 | 2-3 | - |
-| 11 | Watchdog | Security | 단독 제품 | 2-33 | - |
-| 12 | Aegis | Security | 단독 제품 | 2-2 | - |
-| 13 | Iceman | Security | 단독 제품 | 2-16 | - |
-| 14 | LMS | Education | 단독 제품 | 2-19 | - |
-| 15 | SMS | Education | 단독 제품 | 2-30 | Staff [sms-staff-dev.formee.com](https://sms-staff-dev.formee.com) · Student [sms-student-dev.formee.com](https://sms-student-dev.formee.com) |
-| 16 | Lumina | Education | 단독 제품 | 2-21 | - |
-| 17 | Course Design | Education | 단독 제품 | 2-9 | - |
-| 18 | Marking & Grading Tool | Education | 단독 제품 | 2-23 | - |
-| 19 | AI Human Rights Stack | Health | 단독 제품 | 2-1 | - |
-| 20 | ClinicOS | Health | 단독 제품 | 2-8 | - |
-| 21 | Childcare Support Robot | Childcare | 단독 제품 | 2-7 | - |
-| 22 | Plotara | Real Estate | 단독 제품 | 2-25 | - |
-| 23 | Primeform | Sports | 단독 제품 | 2-26 | - |
-| 24 | Sportsman | Sports | 단독 제품 | 2-32 | - |
-| 25 | BuildPulse | Sales and Marketing | AI CRM 에디션 | 2-5 | [construction-dev.formee.com](https://construction-dev.formee.com) |
-| 26 | CarePulse | Sales and Marketing (Health 페이지에도 노출) | AI CRM 에디션 | 2-6 | [healthcare-dev.formee.com](https://healthcare-dev.formee.com) |
-| 27 | EduPulse CRM | Sales and Marketing (Education 페이지에도 노출) | AI CRM 에디션 | 2-12 | [education-dev.formee.com](https://education-dev.formee.com) |
-| 28 | EstatePulse | Sales and Marketing (Real Estate 페이지에도 노출) | AI CRM 에디션 | 2-13 | [realestate-dev.formee.com](https://realestate-dev.formee.com) |
-| 29 | HospitalityPulse | Sales and Marketing | AI CRM 에디션 | 2-14 | [hospitality-dev.formee.com](https://hospitality-dev.formee.com) |
-| 30 | RetailPulse | Sales and Marketing | AI CRM 에디션 | 2-29 | [retail-dev.formee.com/app](https://retail-dev.formee.com/app/) |
-| 31 | KinderPulse CRM | Sales and Marketing (Childcare 페이지에도 노출) | AI CRM 에디션 | 2-17 | [childcare-dev.formee.com/ui](https://childcare-dev.formee.com/ui/) |
-| 32 | Logistics CRM | Sales and Marketing | AI CRM 에디션 | 2-20 | [logistics.formee.com/app](https://logistics.formee.com/app/) |
-| 33 | Kinetic Recreation Cloud | Sales and Marketing (Sports 검토 노출) | AI CRM 에디션 | 2-18 | [recreation-dev.formee.com/signin](https://recreation-dev.formee.com/signin) |
-| 34 | MarketPulse | Sales and Marketing | AI CRM 에디션 | 2-22 | [salesandmarketing-dev.formee.com/app](https://salesandmarketing-dev.formee.com/app/) |
-| 35 | Well-being & Fitness CRM | Sales and Marketing (Sports 검토 노출) | AI CRM 에디션 | 2-34 | [wellbeing-dev.formee.com/login](https://wellbeing-dev.formee.com/login) |
-| 36 | Defence CRM | Sales and Marketing (Security 검토 노출) | AI CRM 에디션 | 2-11 | [defence.formee.com](https://defence.formee.com) |
-| 37 | Financial and Accounting CRM · Pulse Ledger | Sales and Marketing | AI CRM 에디션 | 2-35 | [accountingandfinance-dev.formee.com/login](https://accountingandfinance-dev.formee.com/login) |
-| 38 | AgriCore CRM | Sales and Marketing | AI CRM 에디션 | 2-36 | - |
-| 39 | AutoPulse | Sales and Marketing | AI CRM 에디션 | 2-37 | [automotive-dev.formee.com](https://automotive-dev.formee.com) |
-| 40 | Tessera IT CRM | Sales and Marketing | AI CRM 에디션 | 2-38 | - |
-| 41 | LegalCRM | Sales and Marketing | AI CRM 에디션 | 2-39 | - |
-| 42 | Marine and Aquatic CRM | Sales and Marketing | AI CRM 에디션 | 2-40 | - |
-| 43 | Sports CRM | Sales and Marketing (Sports 검토 노출) | AI CRM 에디션 | 2-41 | - |
+| # | 제품 | 사이트 산업 | 종류 | 정리 섹션 | 테스트 서버 | 가격 (사이트, 월) |
+|---|---|---|---|---|---|---|
+| 1 | HR Module | HR | 단독 제품 | 2-15 | - | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 2 | Crew OS | HR | 단독 제품 | 2-10 | - | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 3 | BlueGen | Sales and Marketing | 단독 제품 | 2-4 | - | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 4 | Pulse | Sales and Marketing | 단독 제품 | 2-27 | 실제 서비스 [ai.formeeholdings.com](https://ai.formeeholdings.com) | Basic $49/mo · Standard $129/mo · Premium $299/mo · Pulse 사이트 요금 |
+| 5 | Picker | Sales and Marketing | 단독 제품 | 2-24 | - | Shoppers 6% of the order · Suppliers 0 to 40% of each sale |
+| 6 | Reception 24/7 | Sales and Marketing | 단독 제품 | 2-28 | - | Starter $39/mo · Growth $129/mo · Pro $299/mo · Enterprise Custom |
+| 7 | SoloPilot | Sales and Marketing | 단독 제품 | 2-31 | - | Starter $97/mo · Pro $297/mo |
+| 8 | CloseBird | Sales and Marketing | 단독 제품 | 2-42 | - | Talk to Our Team (가격 미정) |
+| 9 | PostHub | Sales and Marketing | 단독 제품 | 2-43 | - | Talk to Our Team (가격 미정) |
+| 10 | BigBrother | Security | 단독 제품 | 2-3 | - | Talk to Our Team (현장별 견적) |
+| 11 | Watchdog | Security | 단독 제품 | 2-33 | - | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 12 | Aegis | Security | 단독 제품 | 2-2 | - | Talk to Our Team (현장별 견적) |
+| 13 | Iceman | Security | 단독 제품 | 2-16 | - | Talk to Our Team (현장별 견적) |
+| 14 | LMS | Education | 단독 제품 | 2-19 | - | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 15 | SMS | Education | 단독 제품 | 2-30 | Staff [sms-staff-dev.formee.com](https://sms-staff-dev.formee.com) · Student [sms-student-dev.formee.com](https://sms-student-dev.formee.com) | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 16 | Lumina | Education | 단독 제품 | 2-21 | - | Family $129/yr · Teacher Free · School $2,990/yr |
+| 17 | Course Design | Education | 단독 제품 | 2-9 | - | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 18 | Marking & Grading Tool | Education | 단독 제품 | 2-23 | - | Basic $29/mo · Standard $79/mo · Premium $199/mo |
+| 19 | AI Human Rights Stack | Health | 단독 제품 | 2-1 | - | Talk to Our Team (현장별 견적) |
+| 20 | ClinicOS | Health | 단독 제품 | 2-8 | - | Reception $499/location/mo · Practice +$149/clinician/mo · Growth +$199/location/mo · Network Custom |
+| 21 | Childcare Support Robot | Childcare | 단독 제품 | 2-7 | - | Talk to Our Team (현장별 견적) |
+| 22 | Plotara | Real Estate | 단독 제품 | 2-25 | - | Owners and buyers $15/mo · Agent Professional $149/seat/mo · Trades $500/yr |
+| 23 | Primeform | Sports | 단독 제품 | 2-26 | - | Grassroots $29/mo · Club $79/mo · Pro / Academy $199/mo · Elite / League $999/mo |
+| 24 | Sportsman | Sports | 단독 제품 | 2-32 | - | Talk to Our Team (현장별 견적) |
+| 25 | BuildPulse | Sales and Marketing | AI CRM 에디션 | 2-5 | [construction-dev.formee.com](https://construction-dev.formee.com) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 26 | CarePulse | Sales and Marketing (Health 페이지에도 노출) | AI CRM 에디션 | 2-6 | [healthcare-dev.formee.com](https://healthcare-dev.formee.com) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 27 | EduPulse CRM | Sales and Marketing (Education 페이지에도 노출) | AI CRM 에디션 | 2-12 | [education-dev.formee.com](https://education-dev.formee.com) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 28 | EstatePulse | Sales and Marketing (Real Estate 페이지에도 노출) | AI CRM 에디션 | 2-13 | [realestate-dev.formee.com](https://realestate-dev.formee.com) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 29 | HospitalityPulse | Sales and Marketing | AI CRM 에디션 | 2-14 | [hospitality-dev.formee.com](https://hospitality-dev.formee.com) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 30 | RetailPulse | Sales and Marketing | AI CRM 에디션 | 2-29 | [retail-dev.formee.com/app](https://retail-dev.formee.com/app/) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 31 | KinderPulse CRM | Sales and Marketing (Childcare 페이지에도 노출) | AI CRM 에디션 | 2-17 | [childcare-dev.formee.com/ui](https://childcare-dev.formee.com/ui/) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 32 | Logistics CRM | Sales and Marketing | AI CRM 에디션 | 2-20 | [logistics.formee.com/app](https://logistics.formee.com/app/) | Starter $95/user/mo · Professional $150/user/mo · Full $220/user/mo · Field users $20/user/mo |
+| 33 | Kinetic Recreation Cloud | Sales and Marketing (Sports 검토 노출) | AI CRM 에디션 | 2-18 | [recreation-dev.formee.com/signin](https://recreation-dev.formee.com/signin) | Starter $149/site/mo · Growth $349/site/mo · Enterprise From $699/site/mo |
+| 34 | MarketPulse | Sales and Marketing | AI CRM 에디션 | 2-22 | [salesandmarketing-dev.formee.com/app](https://salesandmarketing-dev.formee.com/app/) | Starter $286/company/mo · Growth $793/company/mo · Complete $1,828/company/mo · Enterprise A$36,000/yr |
+| 35 | Well-being & Fitness CRM | Sales and Marketing (Sports 검토 노출) | AI CRM 에디션 | 2-34 | [wellbeing-dev.formee.com/login](https://wellbeing-dev.formee.com/login) | Essentials $149/location/mo · Growth $329/location/mo · Pro $549/location/mo · Enterprise Custom |
+| 36 | Defence CRM | Sales and Marketing (Security 검토 노출) | AI CRM 에디션 | 2-11 | [defence.formee.com](https://defence.formee.com) | Core $110/user/mo · Professional $165/user/mo · Enterprise $225/user/mo |
+| 37 | Financial and Accounting CRM · Pulse Ledger | Sales and Marketing | AI CRM 에디션 | 2-35 | [accountingandfinance-dev.formee.com/login](https://accountingandfinance-dev.formee.com/login) | Starter $33/mo · Growth $75/mo · Practice $99/mo · Group $459/mo |
+| 38 | AgriCore CRM | Sales and Marketing | AI CRM 에디션 | 2-36 | - | Standard $89/org/mo · Pro $299/org/mo · Enterprise A$1,190/mo부터 |
+| 39 | AutoPulse | Sales and Marketing | AI CRM 에디션 | 2-37 | [automotive-dev.formee.com](https://automotive-dev.formee.com) | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 40 | Tessera IT CRM | Sales and Marketing | AI CRM 에디션 | 2-38 | - | Starter $23/user/mo · Growth $59/user/mo · Scale $107/user/mo · Enterprise From $139/user/mo |
+| 41 | LegalCRM | Sales and Marketing | AI CRM 에디션 | 2-39 | - | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 42 | Marine and Aquatic CRM | Sales and Marketing | AI CRM 에디션 | 2-40 | - | Starter $49/mo · Growth $99/mo · Scale $199/mo · Enterprise Custom |
+| 43 | Sports CRM | Sales and Marketing (Sports 검토 노출) | AI CRM 에디션 | 2-41 | - | Starter Free · Pro $99 to $299/mo · Enterprise Custom |
 
 대표님 폴더 `03. UI UX/Others/`의 제품 폴더 12개를 하나씩 읽고 정리한 문서 (11/28). Aged Care Build(AI Human Rights Stack)는 11/27 정리본(`aged-care-ai-human-rights-stack-summary.md`)을 그대로 쓰고, 표에만 넣음.
 

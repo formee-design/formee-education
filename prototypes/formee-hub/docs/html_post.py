@@ -344,7 +344,9 @@ SCREEN_LABEL = {'live': '실제 서비스 화면', 'shot': '화면 캡처 있음
 
 def _row1(name):
     key = lambda x: _txt(x).split(' (')[0].split(' · ')[0].strip()
-    for tr in re.findall(r'<tr><td>\d+</td>.*?</tr>', body, re.S):
+    # 12/15: only the chapter 1 table (chapter 0 also has numbered rows)
+    _c1 = body[body.find('id="1-'):]
+    for tr in re.findall(r'<tr><td>\d+</td>.*?</tr>', _c1, re.S):
         c = re.findall(r'<td>(.*?)</td>', tr, re.S)
         if len(c) >= 7 and (_txt(c[1]) == name or key(c[1]) == key(name)):
             return c
@@ -759,6 +761,11 @@ if _i >= 0:
     _t = body[_i:_j]
     _t = re.sub(r'<td>(2-\d+)</td>', lambda m: (lambda sid: '<td><a href="#%s">%s</a></td>' % (sid.group(1), m.group(1)) if sid else m.group(0))(re.search(r'<h3 id="(%s-[^"]*)"' % m.group(1), body)), _t)
     _t = _t.replace('<a href="https://', '<a target="_blank" rel="noopener" href="https://')
+    # 12/15: price column = last cell, one plan per line; type and section cells stay on one line
+    _t = _t.replace('<table>', '<table class="t0">', 1)
+    _t = re.sub(r'(<td>)([^<]*?)(</td></tr>)', lambda m: m.group(1) + m.group(2).replace(' · ', '<br>') + m.group(3), _t)
+    if 't0-css' not in body:
+        body = body.replace('</body>', '<style id="t0-css">table.t0 td:nth-child(4),table.t0 td:nth-child(5),table.t0 th:nth-child(5){white-space:nowrap}table.t0 td:last-child{min-width:220px}</style></body>', 1)
     body = body[:_i] + _t + body[_j:]
 
 open(p, 'w', encoding='utf-8').write(head + body)
