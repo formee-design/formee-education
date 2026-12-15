@@ -10953,3 +10953,16 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__list b { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
 .ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__list li > svg { color: var(--color-brand-primary); }
 .ind-tools:not(.ind-tools--one) .ind-tool--thumb .ind-tool__btns .btn--md { height: 46px; }
+
+/* 12/15: Plotara card graphic from Figma (Real Estate tools 46:72495): a 628 x 240 stage centred in the thumb. Property file
+   left 32, 257 wide, 84px photo, two facts; Sales history right of it at 302, 294 wide, no subtitle, no cost row; both
+   cards centred top to bottom. */
+.ind-tool__thumb .pl2 { left: 50%; right: auto; width: 628px; translate: -50% 0; }
+.ind-tool__thumb .pl2-file { left: 32px; top: 50%; bottom: auto; width: 257px; translate: 0 -50%; border-radius: var(--radius-lg); box-shadow: 0 4px 8px #0f17290d, 0 12px 20px #0f17291a; }
+.ind-tool__thumb .pl2-file__photo { flex: none; height: 84px; }
+.ind-tool__thumb .pl2-file .pl-file__facts li:nth-child(n+3) { display: none; }
+.ind-tool__thumb .pl2-chart { left: 302px; right: auto; top: 50%; width: 294px; translate: 0 -50%; gap: var(--spacing-2xl); padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); box-shadow: 0 4px 5px #0000001a; }
+.ind-tool__thumb .pl2-chart .ed-h small, .ind-tool__thumb .pl2-next { display: none; }
+.ind-tool__thumb .pl2-plot { margin: 0 var(--spacing-xs); }
+.ind-tool__thumb .pl2-axis { margin-top: calc(var(--spacing-sm) - var(--spacing-2xl)); }
+.ind-tool__thumb .pl2-band { top: 16px; height: 12px; box-shadow: inset 0 0 0 1px var(--c2); }
