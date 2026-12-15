@@ -913,3 +913,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 Figma Iceman 카드(822:70950): 스크린샷 이미지 대신 직접 그린 Tool Graphic variant "Tool=Iceman Card"(840:71859)로 교체. 사진(iceman-1.jpg) 위 역할 아이콘 줄 5개(STOP/SLOW 켜짐)와 역할 전환 체크 카드를 레이어로 그림, 색은 변수 연결. HTML 변경 없음.
 - 2026-12-15 Figma Security 카드 3개(BigBrother 67:41, Watchdog 67:42, Aegis 67:111)도 이미지 대신 직접 그린 Tool Graphic variant로 교체(Tool=BigBrother Card 844:72585, Tool=Watchdog Card 844:72557, Tool=Aegis Card 844:72622). HTML bbMini·wdMini·agMini 위치·크기 그대로, 색은 변수(산업색 c1/c2는 변수 없어 값 그대로), 카드 그림자 shadow/lg. icons 섹션에 icon / bell, icon / flag(Lucide) 추가. HTML 변경 없음.
 - 2026-12-15 HospitalityPulse·RetailPulse 툴 페이지 히어로: "Product film coming soon" 자리를 사용자 제공 영상으로 교체(assets/films/<slug>.mp4 1920x1200 34초 + 첫 장면 poster.jpg, 자동 재생·소리 없음·반복). pages.js FILMS에 slug 추가하면 다른 툴도 같은 방식.
+- 2026-12-15 영상 히어로 수정(사용자): 창 모양 틀(맥북 같은 프레임) 없이 영상만, radius-2xl, 틀과 같은 폭(칼럼 90%, 오른쪽 정렬). .tp-filmvid.

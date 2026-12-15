@@ -1416,10 +1416,11 @@
           ${!p.external ? demoActions(p, b) : (NOTIFY.includes(p.slug) || !p.status) ? notifyHTML(p) : `<div class="page-hero__actions fade-in">${p.status ? `<a class="btn btn--md btn--outline" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : isContact(p) ? `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>` : (p.external ? `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>` : `<a class="btn btn--md" href="${U.pricing}"><span>Start free</span></a>`)}</div>`}
           ${p.status ? `<div class="page-hero__tags fade-in">${tag(p)}</div>` : ''}
         </div>
+        ${FILMS[p.slug] ? `<video class="tp-filmvid fade-in" src="${FILMS[p.slug]}.mp4" poster="${FILMS[p.slug]}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} product film"></video>` : `
         <div class="tp-frame tp-frame--light fade-in" data-ind="${cb.id}" style="${vars(cb)}">
           <div class="tp-frame__bar"><i></i><i></i><i></i><span>${pg.filmLabel || p.short}</span></div>
-          <div class="tp-frame__body tp-frame__body--film${FILMS[p.slug] ? ' tp-frame__body--video' : ''}">${FILMS[p.slug] ? `<video class="tp-film__video" src="${FILMS[p.slug]}.mp4" poster="${FILMS[p.slug]}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} product film"></video>` : filmSoon}</div>
-        </div>
+          <div class="tp-frame__body tp-frame__body--film">${filmSoon}</div>
+        </div>`}
       </div>
     </section>
     ${ORDER.map(k => SEC[k] || '').join('')}

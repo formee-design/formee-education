@@ -10872,6 +10872,6 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 /* Pricing v2 (12/15, Figma 814:70829): the Standard plans panel on neutral-50 with a neutral-300 outline, column lines stay neutral-150 */
 .v2-std2 { background: var(--color-neutral-50); border-color: var(--color-neutral-300); }
 
-/* Product films (12/15): a real film fills the hero frame body (16:10, same as the films), no placeholder sketch or badge */
-.tp-frame__body--video { background: var(--color-neutral-0); }
-.tp-film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Product films (12/15, user: no window frame, just the film with rounded corners): same width and place as the frame (90% of the column, right) */
+.tool-hero__grid .tp-filmvid { display: block; width: 90%; height: auto; aspect-ratio: 16 / 10; justify-self: end; object-fit: cover; border-radius: var(--radius-2xl); background: var(--color-neutral-50); }
+@media (max-width: 767px) { .tool-hero__grid .tp-filmvid { width: 100%; } }
