@@ -521,11 +521,14 @@
   const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
     'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', closebird: 'cbMini', posthub: 'phbMini', 'pulse-ledger': 'pldMini', primeform: 'pfMini', sportsman: 'spMini',
     'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini', edupulse: 'epMini', kinderpulse: 'kpMini', carepulse: 'cpMini', clinicos: 'ciMini', estatepulse: 'esMini', 'sports-crm': 'scMini', 'fitness-crm': 'gyMini', kinetic: 'krMini', 'reception-24-7': 'rcMini', picker: 'pkMini', solopilot: 'soMini', 'ai-crm': 'crmMini', iceman: 'icMini' };
+  const ED_IN_ORDER = ['health'];
   const toolCards = (b, { noThumbs = false } = {}) => {
     // 12/14 (user: the strip was hard to see): IND_ED_STYLE 'card' puts the industry's AI CRM editions in the tool grid with an
     // "AI CRM edition" tag; 'strip' = the slim edition line under the grid (crmStrip)
     const eds = IND_ED_STYLE === 'card' ? indEditions(b) : [];
-    const list = b.products.concat(eds);
+    // 12/15 (user, Figma 46:72221): in Health the edition card sits in A to Z order among the tools (AI Human Rights Stack, CarePulse, ClinicOS);
+    // elsewhere edition cards follow the tools
+    const list = ED_IN_ORDER.includes(b.id) ? b.products.concat(eds).sort((x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base' })) : b.products.concat(eds);
     const n = list.length;
     const thumbs = !noThumbs && IND_THUMBS.includes(b.id);
     return `<div class="ind-tools ind-tools--${n === 1 ? 'one' : n === 2 ? 'two' : 'many'}">${list.map((p, i) => `
@@ -678,7 +681,18 @@
   // The Get notified email box (notifyHTML) is no longer shown; it stays below to bring back if needed.
   // Tool page hero (2026-12-07, user): Request a demo + See pricing for every tool, same pair as the home and industry pages.
   // Add to cart sits on the plan cards instead (a plan has to be chosen anyway).
-  const demoActions = (p, b) => `
+  // p.app (12/15, user, BuildPulse first): the product's own link, one Formee log in for every product. Such a tool leads with
+  // Request a demo, then Try (look around without a card) or Open once the account has it as the outline button.
+  // No See pricing here (12/15, user): the pricing section is just below.
+  // "#" until the real link comes in. Logged out, Try opens the log in / sign up modal (account.js appTry).
+  const appCta = p => { const FA = window.FAccount;
+    return FA && FA.owns(p.slug) ? `<a class="btn btn--md btn--outline" href="${p.app}" target="_blank" rel="noopener" data-app-try data-app="${p.app}" data-name="${p.short || p.name}"><span>Open ${p.short || p.name}</span>${S.I('arrow-up-right', 16)}</a>`
+      : `<button class="btn btn--md btn--outline" type="button" data-app-try data-app="${p.app}" data-name="${p.short || p.name}"><span>Try ${p.short || p.name}</span></button>`; };
+  const demoActions = (p, b) => p.app ? `
+          <div class="page-hero__actions fade-in">
+            <a class="btn btn--md" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>
+            ${appCta(p)}
+          </div>` : `
           <div class="page-hero__actions fade-in">
             <a class="btn btn--md" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>
             <a class="btn btn--md btn--outline" href="#pricing"><span>See pricing</span></a>
@@ -1751,6 +1765,7 @@
   }
   S.init({ active: { industries: 'industries', industry: 'industries', products: 'products', tool: 'products', pricing: 'pricing', about: 'about', contact: q.get('topic') === 'demo' ? '' : 'contact' }[page] });
   if (FA && FA[page]) FA.init(page);
+  if (FA && page === 'tool') FA.appTry();
   S.initToolExplore(); // Products page explorer (no-op elsewhere)
 
   /* ---------- Page behaviours ---------- */

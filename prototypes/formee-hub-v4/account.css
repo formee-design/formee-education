@@ -32,6 +32,10 @@
 .pw { position: relative; }
 .pw input { padding-right: calc(var(--spacing-5xl) + var(--spacing-lg)); }
 .pw__toggle { position: absolute; top: 50%; right: var(--spacing-sm); transform: translateY(-50%); padding: var(--spacing-xs) var(--spacing-sm); border: 0; border-radius: var(--radius-md); background: none; font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-semibold); color: var(--color-neutral-600); cursor: pointer; }
+/* 12/15: eye icon toggle like the Figma log in page (124:27449) */
+.pw__toggle { display: grid; place-items: center; padding: var(--spacing-xs); color: var(--color-neutral-700); }
+.pw__toggle svg { display: block; }
+.auth__row .auth__link { text-decoration: none; }
 .pw__toggle:hover { background: var(--color-neutral-100); color: var(--color-neutral-900); }
 .field__hint { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
 .auth__row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }

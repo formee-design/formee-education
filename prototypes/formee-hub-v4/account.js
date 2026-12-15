@@ -82,8 +82,14 @@ window.FAccount = (() => {
     return { ...it, id: i.id, name, plan: pl.key, planName: pl.name + (detail ? ` · ${detail}` : ''), plans: ps, period, price, cur, qty, qd, adds, fee: pl.fee, per: period === 'year' ? '/year' : '/month',
       full: it.kind === 'bundle' ? (period === 'year' ? pl.fullYear : pl.fullMonth) : null, trial: trialOf(it), region: !NO_REGION.includes(i.id) };
   }).filter(Boolean);
+  // Cart line order (12/15, user): the same order as the add menu: industries in the site order, bundle first, tools in the
+  // data.js order, then the AI CRM editions A to Z as their own group at the end. Summary, payment and confirmation follow.
+  const isEd = l => !!(l.p && l.p.parent === 'ai-crm');
+  const lineGroup = l => isEd(l) ? S.IND_ORDER.length : Math.max(0, S.IND_ORDER.indexOf(l.b.id));
+  const lineRank = l => l.kind === 'bundle' ? -1 : isEd(l) ? 0 : l.b.products.indexOf(l.p);
+  const ordered = ls => ls.slice().sort((x, y) => lineGroup(x) - lineGroup(y) || (isEd(x) && isEd(y) ? x.p.name.localeCompare(y.p.name, 'en', { sensitivity: 'base' }) : lineRank(x) - lineRank(y)));
   const totals = () => {
-    const ls = lines();
+    const ls = ordered(lines());
     const sum = f => { const m = {}; ls.filter(f).forEach(l => { m[l.cur] = +((m[l.cur] || 0) + l.price).toFixed(2); }); return m; };
     const month = sum(l => l.period === 'month'), year = sum(l => l.period === 'year');
     const today = sum(l => !l.trial);
@@ -126,7 +132,7 @@ window.FAccount = (() => {
     </ol>`;
   const pw = (id, label, extra = '') => `
     <div class="field"><label for="${id}">${label}</label>
-      <div class="pw"><input id="${id}" name="password" type="password" autocomplete="${id === 'su-pass' ? 'new-password' : 'current-password'}" placeholder="${id === 'su-pass' ? 'At least 10 characters' : 'Your password'}" required${id === 'su-pass' ? ' minlength="10"' : ''}><button class="pw__toggle" type="button" aria-label="Show password">Show</button></div>
+      <div class="pw"><input id="${id}" name="password" type="password" autocomplete="${id === 'su-pass' ? 'new-password' : 'current-password'}" placeholder="${id === 'su-pass' ? 'At least 10 characters' : 'Your password'}" required${id === 'su-pass' ? ' minlength="10"' : ''}><button class="pw__toggle" type="button" aria-label="Show password">${I('eye', 20)}</button></div>
       ${extra}
     </div>`;
   const next = q.get('next') === 'checkout' ? '&next=checkout' : '';
@@ -201,7 +207,7 @@ window.FAccount = (() => {
     <form class="auth__form" id="resetForm" novalidate>
       <h1>Forgot password</h1>
       <p class="auth__sub">Enter your email and we'll send you a reset link.</p>
-      <div class="field"><label for="rs-email">Email</label><input id="rs-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="rs-email">Email</label><input id="rs-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
       <p class="auth__error" role="alert" hidden>Enter the email you use for Formee.</p>
       <button class="btn btn--md auth__submit" type="submit"><span>Send reset link</span></button>
       <p class="auth__alt auth__alt--plain"><a href="login.html">Back to log in</a></p>
@@ -220,7 +226,7 @@ window.FAccount = (() => {
       <h1>Log in to Formee</h1>
       <p class="auth__sub">One account for every Formee tool.</p>
       ${ssoHTML('Continue')}
-      <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
       ${pw('li-pass', 'Password')}
       <div class="auth__row"><label class="check"><input type="checkbox" name="remember" checked><span class="check__box">${I('check', 14)}</span><span>Keep me logged in</span></label><a class="auth__link" href="login.html?step=reset">Forgot your password?</a></div>
       <p class="auth__error" role="alert" hidden>Enter your email and password.</p>
@@ -236,7 +242,7 @@ window.FAccount = (() => {
       <p class="auth__sub">One account for every Formee tool.</p>
       ${ssoHTML('Sign up')}
       <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
-      <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
       <div class="field"><label for="su-org">Organisation <span class="field__opt">optional</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
       ${pw('su-pass', 'Password', '<span class="field__hint">At least 10 characters.</span>')}
       <label class="check auth__terms"><input type="checkbox" name="terms" required><span class="check__box">${I('check', 14)}</span><span>I agree to the <a href="${S.URL.terms}" target="_blank" rel="noopener">Terms of use</a> and the <a href="${S.URL.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
@@ -259,24 +265,25 @@ window.FAccount = (() => {
   /* ---------- Log in modal at checkout (12/07) ----------
      Logged out + Continue to checkout opens Log in in a modal over the cart; "Create an account" swaps to sign-up in the same modal.
      Log in goes straight to Payment; sign-up shows the same 6-digit email code step as signup.html, then Payment. */
-  const authModalHTML = () => `
+  // t (12/15): the tool page Try button reuses this modal. Log in copy matches the Figma log in page (124:27449) everywhere: Log in to Formee, email@address.com, eye toggle
+  const authModalHTML = (t = {}) => `
     <dialog class="auth-modal" id="authModal" aria-labelledby="amTitle">
       <button class="auth-modal__close" type="button" aria-label="Close" data-am-close>${I('x', 20)}</button>
       <form class="auth__form" id="amLogin" novalidate>
-        <h2 id="amTitle">Log in to check out</h2>
+        <h2 id="amTitle">Log in to Formee</h2>
         <p class="auth__sub">One account for every Formee tool.</p>
-        <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+        <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
         ${pw('li-pass', 'Password')}
         <div class="auth__row"><label class="check"><input type="checkbox" name="remember" checked><span class="check__box">${I('check', 14)}</span><span>Keep me logged in</span></label><a class="auth__link" href="login.html?step=reset">Forgot your password?</a></div>
         <p class="auth__error" role="alert" hidden>Enter your email and password.</p>
-        <button class="btn btn--md auth__submit" type="submit"><span>Log in and continue</span></button>
+        <button class="btn btn--md auth__submit" type="submit"><span>${t.submit || 'Log in and continue'}</span></button>
         <p class="auth__alt">New to Formee?<a href="#" data-am-view="signup">Create an account</a></p>
       </form>
       <form class="auth__form" id="amSignup" novalidate hidden>
         <h2>Create your Formee account</h2>
         <p class="auth__sub">One account for every Formee tool.</p>
         <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
-        <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+        <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
         <div class="field"><label for="su-org">Organisation <span class="field__opt">optional</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
         ${pw('su-pass', 'Password', '<span class="field__hint">At least 10 characters.</span>')}
         <label class="check auth__terms"><input type="checkbox" name="terms" required><span class="check__box">${I('check', 14)}</span><span>I agree to the <a href="${S.URL.terms}" target="_blank" rel="noopener">Terms of use</a> and the <a href="${S.URL.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
@@ -284,7 +291,7 @@ window.FAccount = (() => {
         <button class="btn btn--md auth__submit" type="submit"><span>Create account</span></button>
         <p class="auth__alt">Already have an account?<a href="#" data-am-view="login">Log in</a></p>
       </form>
-      ${codeHTML('amCode', 'h2', 'Verify and continue to payment')}
+      ${codeHTML('amCode', 'h2', t.code || 'Verify and continue to payment')}
     </dialog>`;
 
   /* ---------- Cart ---------- */
@@ -369,7 +376,8 @@ window.FAccount = (() => {
     const own = ownedIds();
     const t = totals();
     if (!t.ls.length) return `<div class="buy-empty">${I('shopping-cart', 28)}<b>Your cart is empty</b><span>Add a tool or a bundle to see your price.</span></div>`;
-    const by = BUSINESSES.map(b => ({ b, ls: t.ls.filter(l => l.b === b) })).filter(g => g.ls.length);
+    // groups follow the line order above; AI CRM editions get their own heading (colours from their Sales and Marketing home)
+    const by = []; t.ls.forEach(l => { const name = isEd(l) ? 'AI CRM' : l.b.name, g = by.find(x => x.name === name); if (g) g.ls.push(l); else by.push({ name, b: l.b, ls: [l] }); });
     // Yearly saving per line (2026-12-07, user): shared plans 20%, Primeform and Plotara about two months free; shown on the
     // Yearly option and, when yearly is chosen, as "You save $X a year" under the line
     // Shared plans and bundles always say the published annual discount (20%), own-plan tools show their own (12/07)
@@ -384,7 +392,7 @@ window.FAccount = (() => {
             ${l.qd && l.qd.min > 1 ? `<small class="buy-item__min">Minimum ${l.qd.min} ${l.qd.many}.</small>` : ''}${l.qd && l.qd.extraPct ? `<small class="buy-item__min">Each extra ${l.qd.one} saves ${l.qd.extraPct}%.</small>` : ''}` : ''}`;
     };
     return by.map(g => `
-      <div class="buy-group"><h3>${g.b.name}</h3>${g.ls.map(l => `
+      <div class="buy-group"><h3>${g.name}</h3>${g.ls.map(l => `
         <div class="buy-item">
           ${appIcon(l.kind === 'bundle' ? l.tools[0].p : l.p, g.b, 20)}
           <span class="buy-item__text"><b>${l.name}${l.kind === 'bundle' ? `<span class="save-pill">Save ${PRICING.bundleDiscount}%</span>` : ''}</b>
@@ -586,8 +594,8 @@ window.FAccount = (() => {
     // 12/07 (user): one list of every tool; the ones you pay for or trial always sit on top with a status badge and Open
     const all = mine.map(x => ({ ...x, mine: true })).concat(inds.flatMap(b => b.products.filter(p => !p.status && !owned.has(p.slug)).map(p => ({ p, b }))));
     const viewBtn = p => `<a class="btn btn--md btn--outline acct-tool__open" href="${S.URL.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.external ? `<span>Try free</span>${I('arrow-up-right', 16)}` : `<span>View tool</span>${S.ARROW}`}</a>`;
-    const mineActs = x => x.pulse
-      ? `<a class="btn btn--md btn--outline acct-tool__open" href="${x.p.href}" target="_blank" rel="noopener"><span>Open</span>${I('arrow-up-right', 16)}</a>`
+    const mineActs = x => x.pulse || x.p.app
+      ? `<a class="btn btn--md btn--outline acct-tool__open" href="${x.pulse ? x.p.href : x.p.app}" target="_blank" rel="noopener"${x.pulse ? '' : ` data-app-open data-name="${x.p.name}"`}><span>Open</span>${I('arrow-up-right', 16)}</a>`
       : `<span class="btn btn--md btn--inactive acct-tool__open" aria-disabled="true" title="${x.p.name} opens here when it launches"><span>Opens at launch</span></span>`; // no app to open yet (12/07): Pulse keeps its real Open link // Open only (12/07): plans are managed in Subscriptions
     const exploreRow = (x, extra = '') => { const { p, b } = x; return `
           <div class="acct-tool acct-tool--explore${x.mine ? ' acct-tool--mine' : ''}"${extra} data-ind="${b.id}" data-href="${S.URL.tool(p)}"${p.external ? ' data-ext' : ''}>
@@ -674,7 +682,7 @@ window.FAccount = (() => {
         <form class="acct-form" id="passForm" novalidate>
           ${pw('pf-cur', 'Current password')}
           <div class="field"><label for="pf-new">New password</label>
-            <div class="pw"><input id="pf-new" name="newpass" type="password" autocomplete="new-password" placeholder="At least 10 characters" required minlength="10"><button class="pw__toggle" type="button" aria-label="Show password">Show</button></div>
+            <div class="pw"><input id="pf-new" name="newpass" type="password" autocomplete="new-password" placeholder="At least 10 characters" required minlength="10"><button class="pw__toggle" type="button" aria-label="Show password">${I('eye', 20)}</button></div>
             <span class="field__hint">At least 10 characters.</span></div>
           <p class="auth__error" role="alert" hidden>Enter your current password and a new one of at least 10 characters.</p>
           <div class="acct-form__foot"><button class="btn btn--md btn--outline" type="submit"><span>Update password</span></button></div>
@@ -764,7 +772,7 @@ window.FAccount = (() => {
   /* ---------- Behaviours ---------- */
   const initPw = () => $$('.pw__toggle').forEach(b => b.addEventListener('click', () => {
     const inp = b.previousElementSibling, show = inp.type === 'password';
-    inp.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    inp.type = show ? 'text' : 'password'; b.innerHTML = I(show ? 'eye-off' : 'eye', 20); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
   }));
   const validate = (form, err) => {
     const bad = [...form.querySelectorAll('input[required]')].filter(i => i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.minLength > 0 && i.value.length < i.minLength) || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
@@ -774,6 +782,47 @@ window.FAccount = (() => {
     return !bad.length;
   };
   let openAuth = () => {};
+  // Log in / Create account modal (cart first; 12/15 also the tool page Try button). go runs after log in or the email code.
+  const mountAuth = (t, go) => {
+    document.body.insertAdjacentHTML('beforeend', authModalHTML(t));
+    const dlg = $('#authModal');
+    const view = v => { $('#amLogin').hidden = v !== 'login'; $('#amSignup').hidden = v !== 'signup'; $('#amCode').hidden = true; const f = v === 'login' ? $('#amLogin') : $('#amSignup'); f.querySelector('input').focus(); };
+    openAuth = v => { dlg.showModal(); view(v || 'login'); };
+    $$('.pw__toggle', dlg).forEach(b => b.addEventListener('click', () => {
+      const inp = b.previousElementSibling, show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password'; b.innerHTML = I(show ? 'eye-off' : 'eye', 20); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); }));
+    dlg.addEventListener('click', e => {
+      if (e.target === dlg || e.target.closest('[data-am-close]')) return dlg.close(); // backdrop or X
+      const v = e.target.closest('[data-am-view]'); if (v) { e.preventDefault(); view(v.dataset.amView); }
+    });
+    $('#amLogin').addEventListener('submit', e => { const f = e.target; e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;
+      const email = f.email.value.trim(); const old = user();
+      save('formeeV4User', { name: old && old.email === email ? old.name : knownName(email), email }); go(); });
+    $('#amSignup').addEventListener('submit', e => { const f = e.target; e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;
+      save('formeeV4User', { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim() });
+      f.hidden = true; amCode(f.email.value.trim()); }); // same email code step as signup.html
+    const amCode = initCode($('#amCode'), () => view('signup'), go);
+    return amCode;
+  };
+  /* ---------- Product app links (12/15, user) ----------
+     One Formee log in opens every product. A tool with p.app shows Try (look around without a card, paid features
+     need a plan) or Open once the account has it. Logged out, Try opens the log in modal first (Create an account inside). */
+  const owns = slug => { const o = myOrder(); if (!o) return false;
+    return (o.items || []).some(i => i.id === slug || (BUNDLES.find(x => x.bd.id === i.id) || { tools: [] }).tools.some(x => x.p.slug === slug)); };
+  const openApp = (href, name) => { if (href && href !== '#') return void open(href, '_blank', 'noopener');
+    const t = $('#toast'); if (t) { t.textContent = `${name} opens in a new tab (real link to come)`; t.classList.add('is-on'); setTimeout(() => t.classList.remove('is-on'), 2400); } };
+  document.addEventListener('click', e => { const l = e.target.closest('[data-app-open]'); if (l && l.getAttribute('href') === '#') { e.preventDefault(); e.stopPropagation(); openApp('#', l.dataset.name); } }, true);
+  const appTry = () => {
+    const btn = $('[data-app-try]'); if (!btn) return;
+    const { app, name } = btn.dataset;
+    let mounted = false;
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      if (user()) return openApp(app, name);
+      if (!mounted) { mountAuth({ code: `Verify and try ${name}` }, () => { openApp(app, name); setTimeout(() => location.reload(), 600); }); mounted = true; }
+      openAuth('login'); // log in first (12/15, user); Create an account is one link away
+    });
+  };
   const init = page => {
     initPw();
     if (page === 'account') initAccount();
@@ -800,25 +849,8 @@ window.FAccount = (() => {
       if (q.get('step') === 'code') { f.hidden = true; showCode('sam@company.com'); } // handoff deep link: the code step
     }
     if (page === 'cart') {
-      document.body.insertAdjacentHTML('beforeend', authModalHTML());
-      const dlg = $('#authModal');
-      const view = v => { $('#amLogin').hidden = v !== 'login'; $('#amSignup').hidden = v !== 'signup'; $('#amCode').hidden = true; const f = v === 'login' ? $('#amLogin') : $('#amSignup'); f.querySelector('input').focus(); };
-      openAuth = v => { dlg.showModal(); view(v || 'login'); };
-      $$('.pw__toggle', dlg).forEach(b => b.addEventListener('click', () => {
-        const inp = b.previousElementSibling, show = inp.type === 'password';
-        inp.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); }));
-      dlg.addEventListener('click', e => {
-        if (e.target === dlg || e.target.closest('[data-am-close]')) return dlg.close(); // backdrop or X
-        const v = e.target.closest('[data-am-view]'); if (v) { e.preventDefault(); view(v.dataset.amView); }
-      });
       const go = () => { location.href = 'cart.html?step=payment'; };
-      $('#amLogin').addEventListener('submit', e => { const f = e.target; e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;
-        const email = f.email.value.trim(); const old = user();
-        save('formeeV4User', { name: old && old.email === email ? old.name : knownName(email), email }); go(); });
-      $('#amSignup').addEventListener('submit', e => { const f = e.target; e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;
-        save('formeeV4User', { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim() });
-        f.hidden = true; amCode(f.email.value.trim()); }); // same email code step as signup.html
-      const amCode = initCode($('#amCode'), () => view('signup'), () => { location.href = 'cart.html?step=payment'; });
+      const amCode = mountAuth({}, go);
       document.addEventListener('click', e => { const b = e.target.closest('[data-am-open]'); if (b) openAuth(b.dataset.amOpen); });
       // Handoff deep links: cart.html?auth=login | signup | code opens the modal at that view
       const au = q.get('auth');
@@ -881,5 +913,5 @@ window.FAccount = (() => {
     }
   };
 
-  return { login, signup, cart: cartPage, account, init };
+  return { login, signup, cart: cartPage, account, init, user, owns, appTry };
 })();

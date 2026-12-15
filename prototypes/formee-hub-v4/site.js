@@ -129,6 +129,7 @@ window.FSite = (() => {
           <a class="hub-nav__item${on('contact')}" href="${URL_.contact()}">Contact</a>
         </nav>
         <div class="hub-header__right store-actions">
+          <button class="store-search" type="button" id="searchBtn" aria-label="Search tools" aria-haspopup="dialog">${I('search', 20)}</button>
           ${USER ? `<div class="acct-menu" id="acctMenu">
             <button class="acct-menu__btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="acct-menu__avatar">${initial(USER)}</span><span class="acct-menu__name">${firstName(USER)}</span>${I('chevron-down', 16, 'acct-menu__chev')}</button>
             <div class="acct-menu__pop" role="menu">
@@ -512,6 +513,56 @@ window.FSite = (() => {
     });
   }
 
+  /* Tool search (12/15, user: "small version"). Products only: name, short name, one-line summary and industry, matched in the
+     browser from data.js, so no server or index is needed. Header icon, Cmd/Ctrl+K or "/" opens it; arrows + Enter pick a result.
+     Empty: the three lead products and the industries. No match: Talk to Our Team. */
+  function initSearch() {
+    const btn = $('#searchBtn'); if (!btn) return;
+    const sm = BUSINESSES.find(b => b.id === 'sales-marketing') || BUSINESSES[0];
+    const items = byOrder().flatMap(b => b.products.map(p => ({ p, b, g: b.name })))
+      .concat((window.FD.CRM_EDITIONS || []).filter(e => e.page).map(p => ({ p, b: sm, g: 'AI CRM' })));
+    items.forEach(x => { x.name = x.p.name.toLowerCase(); x.hay = [x.p.name, x.p.short, x.p.summary, x.p.ind, x.g, x.b.name].filter(Boolean).join(' ').toLowerCase(); });
+    const groups = byOrder().map(b => b.name).concat('AI CRM');
+    const LEAD = ['hr-module', 'pulse', 'bluegen'];
+    const row = x => `<li><a class="site-search__item" href="${URL_.tool(x.p)}"${x.p.external ? ' target="_blank" rel="noopener"' : ''}>
+        ${appIcon(x.p, x.b, 18)}<span class="site-search__txt"><b>${x.p.name}</b><small>${x.p.summary || ''}</small></span><span class="site-search__go">${x.p.external ? EXT : ARROW}</span></a></li>`;
+    document.body.insertAdjacentHTML('beforeend', `
+    <dialog class="site-search" id="siteSearch" aria-label="Search tools">
+      <div class="site-search__bar">${I('search', 20)}<input id="searchInput" type="search" placeholder="Search tools or industries" autocomplete="off" spellcheck="false" aria-controls="searchList"><kbd>Esc</kbd></div>
+      <div class="site-search__body" id="searchList"></div>
+    </dialog>`);
+    const dlg = $('#siteSearch'), inp = $('#searchInput'), list = $('#searchList');
+    let active = -1;
+    const links = () => $$('.site-search__item, .site-search__chip', list);
+    const mark = i => { const ls = links(); active = ls.length ? (i + ls.length) % ls.length : -1; ls.forEach((a, k) => a.classList.toggle('is-active', k === active)); if (active >= 0) ls[active].scrollIntoView({ block: 'nearest' }); };
+    const paint = () => {
+      const q = inp.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+      if (!words.length) {
+        list.innerHTML = `<p class="site-search__h">Popular</p><ul class="site-search__list">${LEAD.map(id => items.find(x => x.p.slug === id)).filter(Boolean).map(row).join('')}</ul>
+          <p class="site-search__h">Industries</p><div class="site-search__chips">${byOrder().map(b => `<a class="site-search__chip" href="${URL_.industry(b.id)}">${b.name}</a>`).join('')}</div>`;
+      } else {
+        const hits = items.filter(x => words.every(w => x.hay.includes(w)))
+          .map(x => ({ ...x, r: x.name.startsWith(q) ? 0 : x.name.includes(q) ? 1 : 2 }));
+        list.innerHTML = hits.length ? groups.map(g => { const gs = hits.filter(x => x.g === g).sort((a, b) => a.r - b.r); return gs.length ? `<p class="site-search__h">${g}</p><ul class="site-search__list">${gs.map(row).join('')}</ul>` : ''; }).join('')
+          : `<div class="site-search__none"><b>No tools match “${inp.value.trim().replace(/[<>&"]/g, '')}”</b><p>Tell us what you need and we will point you to the right tool.</p><a class="btn btn--md btn--outline" href="${URL_.contact()}"><span>Talk to Our Team</span></a></div>`;
+      }
+      mark(words.length ? 0 : -1);
+    };
+    const open = () => { if (dlg.open) return; inp.value = ''; paint(); dlg.showModal(); inp.focus(); };
+    btn.addEventListener('click', open);
+    inp.addEventListener('input', paint);
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark(active + (e.key === 'ArrowDown' ? 1 : -1)); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); links()[active].click(); }
+    });
+    list.addEventListener('mousemove', e => { const a = e.target.closest('.site-search__item, .site-search__chip'); if (a) mark(links().indexOf(a)); });
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener('keydown', e => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); open(); }
+    });
+  }
+
   function initToast() {
     const toast = $('#toast');
     let t;
@@ -533,6 +584,7 @@ window.FSite = (() => {
     document.body.insertAdjacentHTML('afterbegin', SYMBOL + headerHTML(active));
     document.body.insertAdjacentHTML('beforeend', footerHTML());
     initHeader();
+    initSearch();
     initAccountMenu();
     if (AUTH) initAuthSwitch();
     // Cart: count on the header icon, and Add to cart buttons anywhere on the page (toast with a View cart link)

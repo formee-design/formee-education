@@ -946,6 +946,7 @@ window.FD = (() => {
       },
       {
         "slug": "sms",
+        "app": "https://sms-staff-dev.formee.com",
         "rowScene": "edSms",
         "name": "Student Management System",
         "short": "SMS",
@@ -8337,6 +8338,7 @@ window.FD = (() => {
     {
       "slug": "marketpulse",
       "name": "MarketPulse",
+      "app": "https://salesandmarketing-dev.formee.com/app/",
       "short": "MarketPulse",
       "parent": "ai-crm",
       "ind": "Marketing and sales",
@@ -8586,6 +8588,7 @@ window.FD = (() => {
     {
       "slug": "hospitalitypulse",
       "name": "HospitalityPulse",
+      "app": "https://hospitality-dev.formee.com",
       "short": "HospitalityPulse",
       "rowScene": "hpRow",
       "scene": "hpRow",
@@ -9180,6 +9183,7 @@ window.FD = (() => {
     {
       "slug": "retailpulse",
       "name": "RetailPulse",
+      "app": "https://retail-dev.formee.com/app/",
       "short": "RetailPulse",
       "parent": "ai-crm",
       "ind": "Retail",
@@ -10199,6 +10203,7 @@ window.FD = (() => {
     {
       "slug": "edupulse",
       "name": "EduPulse CRM",
+      "app": "https://education-dev.formee.com",
       "short": "EduPulse CRM",
       "parent": "ai-crm",
       "ind": "Education",
@@ -10688,6 +10693,7 @@ window.FD = (() => {
     {
       "slug": "kinderpulse",
       "name": "KinderPulse CRM",
+      "app": "https://childcare-dev.formee.com/ui/",
       "short": "KinderPulse CRM",
       "parent": "ai-crm",
       "ind": "Childcare",
@@ -11327,6 +11333,7 @@ window.FD = (() => {
     {
       "slug": "estatepulse",
       "name": "EstatePulse",
+      "app": "https://realestate-dev.formee.com",
       "short": "EstatePulse",
       "parent": "ai-crm",
       "ind": "Real estate",
@@ -11851,6 +11858,7 @@ window.FD = (() => {
     {
       "slug": "buildpulse",
       "name": "BuildPulse",
+      "app": "https://construction-dev.formee.com",
       "short": "BuildPulse",
       "parent": "ai-crm",
       "ind": "Construction",
@@ -12417,6 +12425,7 @@ window.FD = (() => {
     {
       "slug": "logistics-crm",
       "name": "Logistics CRM",
+      "app": "https://logistics.formee.com/app/",
       "short": "Logistics CRM",
       "parent": "ai-crm",
       "ind": "Logistics",
@@ -12980,6 +12989,7 @@ window.FD = (() => {
     {
       "slug": "defence-crm",
       "name": "Defence CRM",
+      "app": "https://defence.formee.com",
       "short": "Defence CRM",
       "parent": "ai-crm",
       "ind": "Defence",
@@ -13377,6 +13387,7 @@ window.FD = (() => {
     {
       "slug": "kinetic",
       "name": "Kinetic Recreation Cloud",
+      "app": "https://recreation-dev.formee.com/signin",
       "short": "Kinetic Recreation Cloud",
       "parent": "ai-crm",
       "ind": "Recreation",
@@ -14050,6 +14061,7 @@ window.FD = (() => {
     {
       "slug": "fitness-crm",
       "name": "Well-being & Fitness CRM",
+      "app": "https://wellbeing-dev.formee.com/login",
       "short": "Well-being & Fitness CRM",
       "parent": "ai-crm",
       "ind": "Fitness",
@@ -14978,6 +14990,7 @@ window.FD = (() => {
     {
       "slug": "autopulse",
       "name": "AutoPulse",
+      "app": "https://automotive-dev.formee.com",
       "short": "AutoPulse",
       "parent": "ai-crm",
       "ind": "Automotive",
@@ -16875,6 +16888,7 @@ window.FD = (() => {
     {
       "slug": "pulse-ledger",
       "name": "Pulse Ledger",
+      "app": "https://accountingandfinance-dev.formee.com/login",
       "short": "Pulse Ledger",
       "parent": "ai-crm",
       "ind": "Accounting",
