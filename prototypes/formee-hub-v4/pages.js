@@ -267,11 +267,11 @@
   const v2BuyLines = (b, p, attrs = '') => `<ul class="v2-lines v2-lines--buy"${attrs}>${p.page.plans.items.map(it => `<li><span>${it.name}</span><b>${v2Plan(it)}</b>${v2Act(b, p, it)}</li>`).join('')}</ul>`;
   const v2Buy = (b, p) => `${v2BuyLines(b, p)}<a class="v2-row__more" href="${U.tool(p)}#pricing"><span>See plans</span>${ARROW}</a>`;
   // AI CRM row (12/15, user): pick an edition, its plan lines show with the same actions as on its edition page (Add to cart in place).
-  // Launch plan editions first (A to Z), then editions with their own plans; every edition's lines are in the page, the select shows one.
+  // One list A to Z (user: no launch / own plans groups); every edition's lines are in the page, the select shows one.
   const v2Crm = b => {
-    const groups = [['On launch plans', crmLaunch()], ['With their own plans', crmOwn()]], first = groups[0][1][0];
-    const pick = `<label class="ind-select v2-ed-pick"><span>Edition</span><select data-ed-pick>${groups.map(([g, list]) => `<optgroup label="${g}">${list.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</optgroup>`).join('')}</select>${S.I('chevron-down', 20)}</label>`;
-    return `<div class="v2-ed">${pick}<a class="v2-row__more" href="${U.tool(first)}" data-ed-link><span>View edition</span>${ARROW}</a></div>${groups.flatMap(([, list]) => list).map(e => v2BuyLines(b, e, ` data-ed="${e.slug}" data-ed-href="${U.tool(e)}"${e === first ? '' : ' hidden'}`)).join('')}`;
+    const eds = [...crmLaunch(), ...crmOwn()].sort((x, y) => x.name.localeCompare(y.name)), first = eds[0];
+    const pick = `<label class="ind-select v2-ed-pick"><span>Edition</span><select data-ed-pick>${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 20)}</label>`;
+    return `<div class="v2-ed">${pick}<a class="v2-row__more" href="${U.tool(first)}" data-ed-link><span>View edition</span>${ARROW}</a></div>${eds.map(e => v2BuyLines(b, e, ` data-ed="${e.slug}" data-ed-href="${U.tool(e)}"${e === first ? '' : ' hidden'}`)).join('')}`;
   };
   const v2Head = (id, name, tag, tagCls, from) => `
               <button class="v2-row__head" type="button" aria-expanded="false" aria-controls="${id}">
