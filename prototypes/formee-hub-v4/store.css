@@ -10875,3 +10875,6 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 /* Product films (12/15, user: no window frame, just the film with rounded corners): same width and place as the frame (90% of the column, right) */
 .tool-hero__grid .tp-filmvid { display: block; width: 90%; height: auto; aspect-ratio: 16 / 10; justify-self: end; object-fit: cover; border-radius: var(--radius-2xl); background: var(--color-neutral-50); }
 @media (max-width: 767px) { .tool-hero__grid .tp-filmvid { width: 100%; } }
+
+/* Places photo chip = Figma Formee / Photo Chip (416:45321, 12/15): white 70% glass with 20px background blur, popover shadow, Text/sm Medium neutral-800, 16 left / 18 bottom */
+.plc__item figcaption { bottom: calc(var(--spacing-lg) + var(--spacing-2)); background: color-mix(in srgb, var(--color-neutral-0) 70%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-800); }
