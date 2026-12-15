@@ -10869,3 +10869,5 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .icm2-foot > span { display: inline-flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-2) var(--spacing-sm); border-radius: var(--radius-full); font-size: var(--font-size-text-3xs); line-height: var(--line-height-text-3xs); font-weight: var(--font-weight-semibold); }
 .icm2-ok { background: var(--color-badge-green-bg); color: var(--color-badge-green-text); }
 .icm2-stop { background: var(--color-badge-red-text); color: var(--color-neutral-0); }
+/* Pricing v2 (12/15, Figma 814:70829): the Standard plans panel on neutral-50 with a neutral-300 outline, column lines stay neutral-150 */
+.v2-std2 { background: var(--color-neutral-50); border-color: var(--color-neutral-300); }
