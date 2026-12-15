@@ -5926,6 +5926,7 @@ window.FD = (() => {
                 "lead": "For leagues and elite programmes.",
                 "m": 999,
                 "a": 833,
+                "note": "Billed $9,990 a year on Annual.",
                 "cta": "contact",
                 "checks": [
                   "Everything in Pro",
@@ -6630,9 +6631,9 @@ window.FD = (() => {
             "foot": "Prices in US dollars per month, before tax, from the Pulse pricing page (ai.formeeholdings.com/pricing, checked 4 Dec 2026). Monthly credits do not roll over.",
             "items": [
               { "name": "Free Trial", "lead": "Try Pulse once, no plan needed.", "price": "$0", "unit": "one time", "note": "40 credits to try it.", "cta": "visit", "checks": ["40 credits, one time", "8s videos at 720p", "1 brand, 1 member"] },
-              { "name": "Basic", "lead": "For one brand posting every week.", "m": 49, "a": 42, "cta": "visit", "checks": ["200 credits a month", "8s videos at 720p", "1 brand, 1 member, 1 custom voice"] },
-              { "name": "Standard", "lead": "For teams with a few brands.", "m": 129, "a": 110, "rec": true, "cta": "visit", "checks": ["520 credits a month", "8s and 16s videos at 1080p", "3 brands, 3 members, 3 custom voices"] },
-              { "name": "Premium", "lead": "For agencies and many brands.", "m": 299, "a": 254, "cta": "visit", "checks": ["1,200 credits a month", "Videos up to 30s at 1080p", "10 brands, 5 members, 5 custom voices"] }
+              { "name": "Basic", "lead": "For one brand posting every week.", "m": 49, "a": 42, "note": "Billed $500 a year on Annual.", "cta": "visit", "checks": ["200 credits a month", "8s videos at 720p", "1 brand, 1 member, 1 custom voice"] },
+              { "name": "Standard", "lead": "For teams with a few brands.", "m": 129, "a": 110, "rec": true, "note": "Billed $1,316 a year on Annual.", "cta": "visit", "checks": ["520 credits a month", "8s and 16s videos at 1080p", "3 brands, 3 members, 3 custom voices"] },
+              { "name": "Premium", "lead": "For agencies and many brands.", "m": 299, "a": 254, "note": "Billed $3,050 a year on Annual.", "cta": "visit", "checks": ["1,200 credits a month", "Videos up to 30s at 1080p", "10 brands, 5 members, 5 custom voices"] }
             ]
           }
         },
@@ -13174,12 +13175,13 @@ window.FD = (() => {
         "plans": {
             "source": "Defence CRM Pricing Benchmark (Issue 1, 7 Dec 2026, s.6): per full user a month billed yearly Core US$110 / Professional US$165 / Enterprise US$225, Light user US$30, minimum 10 full users; Malaysia RM450 / 680 / 920, Light RM125; T2 isolation US$3,000 a month, T3/T4 by quote; implementation from US$30,000. 12/09: shown as Talk to Our Team (placement note: contact-only until defence sales eligibility and regulatory wording are legally reviewed); ammunition module left out of the page. 12/09 refine: kept as Talk to Our Team (summary: highest legal liability, contact-only recommended); folder US$ prices recorded here only. 12/10 (user): folder US$ prices shown on the page (tell the CEO they were put in from his document); buttons stay Talk to Our Team.",
             "sub": "Priced per full user, billed yearly, with a minimum of 10 users.",
-            "foot": "Prices in US dollars per full user a month, billed yearly, before tax. Light users $30 a month. Dedicated deployments and set-up are quoted with the Formee team.",
+            "foot": "Prices in US dollars per full user a month, billed yearly, before tax. Dedicated deployments and set-up are quoted with the Formee team.",
             "items": [
               {
                 "name": "Core",
                 "lead": "For capture and contracts teams.",
                 "price": "$110",
+                "note": "$1,320 a user a year.",
                 "cta": "contact",
                 "checks": [
                   "CRM, tenders and requirements matrix",
@@ -13192,6 +13194,7 @@ window.FD = (() => {
                 "name": "Professional",
                 "lead": "Adds export control and offsets.",
                 "price": "$165",
+                "note": "$1,980 a user a year.",
                 "cta": "contact",
                 "checks": [
                   "Restricted-party screening",
@@ -13205,11 +13208,24 @@ window.FD = (() => {
                 "name": "Enterprise",
                 "lead": "Adds sustainment and connections.",
                 "price": "$225",
+                "note": "$2,700 a user a year.",
                 "cta": "contact",
                 "checks": [
                   "Asset readiness and reliability",
                   "Offline technician app",
                   "Dedicated deployment options"
+                ],
+                "unit": "/user a month"
+              },
+              {
+                "name": "Light user",
+                "lead": "For people who read, approve and add field notes.",
+                "price": "$30",
+                "note": "$360 a user a year.",
+                "cta": "contact",
+                "checks": [
+                  "Read and approve",
+                  "Field notes"
                 ],
                 "unit": "/user a month"
               }
@@ -14960,9 +14976,12 @@ window.FD = (() => {
             {
               "name": "Enterprise",
               "lead": "25 users included.",
-              "price": "A$1,190",
-              "unit": "/month, starting price",
-              "note": "Quoted for your organisation.",
+              "pre": "From",
+              "m": 1190,
+              "a": 992,
+              "cur": "A$",
+              "unit": "/organisation a month",
+              "note": "Billed from A$11,900 a year on Annual. Quoted for your organisation.",
               "cta": "contact"
             }
           ],
@@ -15724,9 +15743,11 @@ window.FD = (() => {
             {
               "name": "Enterprise",
               "lead": "8 AI agents and 1,000 credits per user. From 25 users.",
-              "price": "From $139",
+              "pre": "From",
+              "m": 167,
+              "a": 139,
               "unit": "/user",
-              "note": "Billed yearly.",
+              "note": "Billed from $1,668 a user a year on Annual.",
               "cta": "contact"
             }
           ],
@@ -17116,6 +17137,7 @@ window.FD = (() => {
               "m": 33,
               "a": 28,
               "cur": "A$",
+              "note": "Billed A$330 a year on Annual.",
               "cta": "demo",
               "checks": ["1 user", "1 entity"]
             },
@@ -17125,6 +17147,7 @@ window.FD = (() => {
               "m": 75,
               "a": 63,
               "cur": "A$",
+              "note": "Billed A$750 a year on Annual.",
               "rec": true,
               "cta": "demo",
               "checks": ["3 users", "Payroll for 2 employees"]
@@ -17135,6 +17158,7 @@ window.FD = (() => {
               "m": 99,
               "a": 83,
               "cur": "A$",
+              "note": "Billed A$990 a year on Annual.",
               "cta": "demo",
               "checks": ["5 users", "Payroll for 5 employees"]
             },
@@ -17144,6 +17168,7 @@ window.FD = (() => {
               "m": 459,
               "a": 383,
               "cur": "A$",
+              "note": "Billed A$4,590 a year on Annual.",
               "cta": "demo",
               "checks": ["10 users", "3 entities", "Payroll for 25 employees", "Engage pack included"]
             }

@@ -515,7 +515,7 @@ window.FSite = (() => {
 
   /* Tool search (12/15, user: "small version"). Products only: name, short name, one-line summary and industry, matched in the
      browser from data.js, so no server or index is needed. Header icon, Cmd/Ctrl+K or "/" opens it; arrows + Enter pick a result.
-     Empty: the three lead products and the industries. No match: Talk to Our Team. */
+     Empty: the three lead products and the industries. No match: Talk to Our Team. Text only, no app icons (12/15, user). */
   function initSearch() {
     const btn = $('#searchBtn'); if (!btn) return;
     const sm = BUSINESSES.find(b => b.id === 'sales-marketing') || BUSINESSES[0];
@@ -525,7 +525,7 @@ window.FSite = (() => {
     const groups = byOrder().map(b => b.name).concat('AI CRM');
     const LEAD = ['hr-module', 'pulse', 'bluegen'];
     const row = x => `<li><a class="site-search__item" href="${URL_.tool(x.p)}"${x.p.external ? ' target="_blank" rel="noopener"' : ''}>
-        ${appIcon(x.p, x.b, 18)}<span class="site-search__txt"><b>${x.p.name}</b><small>${x.p.summary || ''}</small></span><span class="site-search__go">${x.p.external ? EXT : ARROW}</span></a></li>`;
+        <span class="site-search__txt"><b>${x.p.name}</b><small>${x.p.summary || ''}</small></span><span class="site-search__go">${x.p.external ? EXT : ARROW}</span></a></li>`;
     document.body.insertAdjacentHTML('beforeend', `
     <dialog class="site-search" id="siteSearch" aria-label="Search tools">
       <div class="site-search__bar">${I('search', 20)}<input id="searchInput" type="search" placeholder="Search tools or industries" autocomplete="off" spellcheck="false" aria-controls="searchList"><kbd>Esc</kbd></div>

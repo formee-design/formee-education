@@ -106,7 +106,8 @@
       : it.cta === 'demo' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>`
       : it.cta === 'contact' ? `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`
       : `<a class="btn btn--md${it.rec ? '' : ' btn--outline'}" href="${U.pricing}"><span>${it.ctaLabel || 'Start free trial'}</span></a>`;
-    const price = it => it.m != null ? `<b>${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
+    // it.pre (12/16): a word before a price that still follows the billing switch ("From" on Tessera and AgriCore Enterprise)
+    const price = it => it.m != null ? `<b>${it.pre ? `${it.pre} ` : ''}${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}</b><small>${it.unit || '/month'}</small>` : `<b>${it.price}</b>${it.unit ? `<small>${it.unit}</small>` : ''}`;
     // Own plans in the cart (2026-12-07): cards with a "buy" key get Add to cart with that plan (page.plans.buy, from the product's
     // documents). The trial line follows that tool's own trial (Plotara 30 days, Primeform 14, Lumina none: paid today).
     const buyOf = it => S.BUY_ON && pl.buy && it.buy ? pl.buy.items.find(x => x.key === it.buy) : null;
@@ -121,7 +122,7 @@
         ${pl.toggle ? `<div class="pr-controls r up"${pl.saveLabel ? ` data-save="${pl.saveLabel}"` : ''}></div>` : ''}
         <div class="pr-cards pr-cards--plans${pl.items.length === 4 ? ' pr-cards--4' : ''} r up">${pl.items.map(it => `
           <article class="pr-card${it.rec ? ' is-rec' : ''}">
-            <h3>${it.name}${it.rec ? '<span class="pr-card__badge">Popular</span>' : ''}</h3><p>${it.lead}</p>
+            <h3>${it.name}${it.rec ? '<span class="pr-card__badge">Recommended</span>' : ''}</h3><p>${it.lead}</p>
             <div class="pr-card__price">${price(it)}</div>
             ${buyOf(it) ? buyLine(it, buyOf(it)) : ''}
             ${it.note ? `<p class="pr-card__note">${it.note}</p>` : ''}
@@ -253,7 +254,7 @@
   const v2Unit = it => it.unit ? `<small>${it.unit[0] === '/' ? '' : ' '}${it.unit}</small>` : '';
   const v2From = pl => { const it = pl.items.find(x => x.m != null); if (it) return `From ${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}<small>${it.unit || '/mo'}</small>`; const f = pl.items[0]; return `${/^[A-Z]*\$/.test(f.price) && pl.items.length > 1 ? 'From ' : ''}${f.price}${v2Unit(f)}`; }; // no From on Free, Custom or a share of the order (Picker)
   const v2Lines = list => `<ul class="v2-lines">${list.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>`;
-  const v2Plan = it => it.m != null ? `${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}<small>${it.unit || '/mo'}</small>` : `${it.price}${v2Unit(it)}`;
+  const v2Plan = it => it.m != null ? `${it.pre ? `${it.pre} ` : ''}${priceSpan(it.m, it.a ?? it.m, it.cur || '$')}<small>${it.unit || '/mo'}</small>` : `${it.price}${v2Unit(it)}`;
   // Own plans in the row (12/15, user: no trip to the tool page to buy): each plan line gets the same action as its card on the tool page,
   // Add to cart with that plan (an add-on line puts its base plan in with one of the add-on), Talk to Our Team or Request a demo
   const v2Act = (b, p, it) => {
@@ -271,8 +272,8 @@
   const v2Crm = (b, p) => {
     const eds = [...crmLaunch(), ...crmOwn()].sort((x, y) => x.name.localeCompare(y.name)), first = eds[0];
     const pick = `<label class="ind-select v2-ed-pick"><span>Tool</span><select data-ed-pick>${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 20)}</label>`;
-    // 12/15 (user): View <tool> follows the select; View all opens the AI CRM page at its editions list
-    return `<div class="v2-ed">${pick}<div class="v2-ed__links"><a class="v2-row__more" href="${U.tool(first)}" data-ed-link><span>View ${first.name}</span>${ARROW}</a><a class="v2-row__more" href="${U.tool(p)}#editions"><span>View all</span>${ARROW}</a></div></div>${eds.map(e => v2BuyLines(b, e, ` data-ed="${e.slug}" data-ed-href="${U.tool(e)}"${e === first ? '' : ' hidden'}`)).join('')}`;
+    // 12/15 (user): View <tool> follows the select. 12/16 (user, Figma 940:188728): View all removed
+    return `<div class="v2-ed">${pick}<div class="v2-ed__links"><a class="v2-row__more" href="${U.tool(first)}" data-ed-link><span>View ${first.name}</span>${ARROW}</a></div></div>${eds.map(e => v2BuyLines(b, e, ` data-ed="${e.slug}" data-ed-href="${U.tool(e)}"${e === first ? '' : ' hidden'}`)).join('')}`;
   };
   const v2Head = (id, name, tag, tagCls, from) => `
               <button class="v2-row__head" type="button" aria-expanded="false" aria-controls="${id}">
@@ -419,7 +420,9 @@
   const indPriceList = b => {
     const tools = pricedFirst(b.products.filter(p => !p.status));
     const own = p => !p.external && p.page && p.page.plans;
-    const pane = p => p.external && p.page && p.page.plans ? blockInner(planTable(p, b)) : p.external ? noteCard(p, `${p.name} has its own plans and free trial on the ${p.name} site.`, `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`, [])
+    // AI CRM (12/16, user): the editions are priced per industry, so the pane points to the AI CRM pricing instead of a sales note
+    const crmPane = p => noteCard(p, `${CRM_EDITIONS.filter(e => e.page && e.page.plans).length} editions, each priced for its industry. Most start from $${PRICING.launchPricing.crm.plans[0][1]} a month.`, `<a class="btn btn--md" href="${U.tool(p)}#pricing"><span>See AI CRM pricing</span>${ARROW}</a>`, []);
+    const pane = p => p.slug === 'ai-crm' ? crmPane(p) : p.external && p.page && p.page.plans ? blockInner(planTable(p, b)) : p.external ? noteCard(p, `${p.name} has its own plans and free trial on the ${p.name} site.`, `<a class="btn btn--md" href="${p.href}" target="_blank" rel="noopener"><span>Visit ${p.name}</span>${EXT}</a>`, [])
       : isContact(p) ? noteCard(p, `${p.contactNote ? `${p.contactNote}. ` : ''}${(p.page && p.page.salesNote) || `${p.name} is set up for each site, so the Formee team prices it with you.`}`, `<a class="btn btn--md" href="${U.contact(b.id, p.name)}"><span>Talk to Our Team</span></a>`, p.contactNote ? ['Planned with the Formee team'] : ['Set up for your site', 'Priced with the Formee team'])
       : own(p) ? blockInner(planTable(p, b)) : blockInner(bundleTable(b, p));
     const bd = bundleFor(b.id);
