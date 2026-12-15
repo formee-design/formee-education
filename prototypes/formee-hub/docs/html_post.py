@@ -345,7 +345,7 @@ SCREEN_LABEL = {'live': '실제 서비스 화면', 'shot': '화면 캡처 있음
 def _row1(name):
     key = lambda x: _txt(x).split(' (')[0].split(' · ')[0].strip()
     # 12/15: only the chapter 1 table (chapter 0 also has numbered rows)
-    _c1 = body[body.find('id="1-'):]
+    _c1 = body[body.find('id="5-1-'):]
     for tr in re.findall(r'<tr><td>\d+</td>.*?</tr>', _c1, re.S):
         c = re.findall(r'<td>(.*?)</td>', tr, re.S)
         if len(c) >= 7 and (_txt(c[1]) == name or key(c[1]) == key(name)):
@@ -754,19 +754,53 @@ body = re.sub(r'<script>\(function\(\)\{\nvar q=.*?</script>', '', body, flags=r
 body = body.replace('<div class="pn"><div class="pt">제품 한눈에 보기', SEARCH + '<div class="pn"><div class="pt">제품 한눈에 보기', 1)
 body = body.replace('</body>', JS + '</body>', 1) if '</body>' in body else body + JS
 
-# 10) chapter 0 table (12/15): "정리 섹션" cells link to the product section, test server links open in a new tab
-_i = body.find('id="0-')
+# 10) chapter 1 table (12/15, merged with the test server / price table): product cell "Name (2-N)" -> name + link to the section,
+#     industry/kind column gets two filters (industry incl. cross-listed pages, kind), price column one plan per line, server links open in a new tab
+IND_ORDER = ['HR', 'Sales and Marketing', 'Security', 'Education', 'Health', 'Childcare', 'Real Estate', 'Sports']
+_i = body.find('id="1-전체-한눈에-보기"')
 if _i >= 0:
     _j = body.find('</table>', _i)
     _t = body[_i:_j]
-    _t = re.sub(r'<td>(2-\d+)</td>', lambda m: (lambda sid: '<td><a href="#%s">%s</a></td>' % (sid.group(1), m.group(1)) if sid else m.group(0))(re.search(r'<h3 id="(%s-[^"]*)"' % m.group(1), body)), _t)
+    def _prod(m):
+        name, sec = m.group(1), m.group(2)
+        sid = re.search(r'<h3 id="(%s-[^"]*)"' % sec, body)
+        link = '<a class="t1-sec" href="#%s">%s 정리 보기</a>' % (sid.group(1), sec) if sid else sec
+        return '<td><span class="t1-name">%s</span>%s</td>' % (name, link)
+    def _row(m):
+        tr = m.group(0)
+        c = re.findall(r'<td>(.*?)</td>', tr, re.S)
+        if len(c) < 3: return tr
+        tr = re.sub(r'<td>([^<]*?) \((2-\d+)\)</td>', _prod, tr, count=1)
+        parts = [x.strip() for x in c[2].split(' · ')]
+        ind, kind = parts[0], parts[1] if len(parts) > 1 else ''
+        crm = kind.startswith('AI CRM')
+        inds = ['AI CRM'] if crm else [ind]
+        tr = tr.replace('<td>' + c[2] + '</td>', '<td>%s<span class="t1-kind">%s%s</span></td>' % (ind, kind, ''.join('<br>' + q for q in parts[2:])), 1)
+        tr = re.sub(r'(<td>)([^<]*?)(</td></tr>)', lambda n: n.group(1) + n.group(2).replace(' · ', '<br>') + n.group(3), tr)
+        return tr.replace('<tr>', '<tr data-ind="%s" data-kind="%s">' % ('|'.join(inds), kind), 1)
+    _t = re.sub(r'<tr><td>\d+</td>.*?</tr>', _row, _t, flags=re.S)
+    F_OPTS = IND_ORDER[:2] + ['AI CRM'] + IND_ORDER[2:]
+    flt = ('<details class="t1-dd" id="t1-dd"><summary>필터: 전체</summary><div class="t1-pop">%s'
+           '<button type="button" id="t1-clr">전체 보기</button></div></details>') % ''.join(
+        '<label><input type="checkbox" value="%s"> %s</label>' % (x, x) for x in F_OPTS)
+    _t = _t.replace('<th>산업 · 종류</th>', '<th>산업 · 종류' + flt + '</th>', 1)
+    _t = _t.replace('<table>', '<table class="t1">', 1)
     _t = _t.replace('<a href="https://', '<a target="_blank" rel="noopener" href="https://')
-    # 12/15: price column = last cell, one plan per line; type and section cells stay on one line
-    _t = _t.replace('<table>', '<table class="t0">', 1)
-    _t = re.sub(r'(<td>)([^<]*?)(</td></tr>)', lambda m: m.group(1) + m.group(2).replace(' · ', '<br>') + m.group(3), _t)
-    if 't0-css' not in body:
-        body = body.replace('</body>', '<style id="t0-css">table.t0 td:nth-child(4),table.t0 td:nth-child(5),table.t0 th:nth-child(5){white-space:nowrap}table.t0 td:last-child{min-width:220px}</style></body>', 1)
-    body = body[:_i] + _t + body[_j:]
+    _t += '</table><p class="t1-n" id="t1-n"></p>'
+    body = body[:_i] + _t + body[_j + len('</table>'):]
+    if 't1-css' not in body:
+        body = body.replace('</body>', '<style id="t1-css">table.t1{font-size:13px}table.t1 th{white-space:nowrap}table.t1 th:nth-child(3){min-width:130px}table.t1 td:nth-child(4){min-width:190px}table.t1 td:nth-child(5){min-width:160px}table.t1 td:last-child{min-width:150px}'
+            '.t1-name{display:block;font-weight:600}.t1-sec{font-size:12px;white-space:nowrap}.t1-kind{display:block;font-size:12px;color:var(--mut,#6b7280);margin-top:2px}'
+            '.t1-dd{position:relative;margin-top:6px;font-weight:400}.t1-dd summary{list-style:none;cursor:pointer;font-size:12px;padding:3px 8px;border:1px solid #d1d5db;border-radius:6px;background:#fff;max-width:150px;overflow:hidden;text-overflow:ellipsis}.t1-dd summary::-webkit-details-marker{display:none}.t1-dd summary::after{content:" \\25BE"}.t1-dd.on summary{border-color:#6366f1;color:#4338ca}'
+            '.t1-pop{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:#fff;border:1px solid #d1d5db;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px;min-width:190px}.t1-pop label{display:flex;gap:6px;align-items:center;font-size:12px;padding:4px 6px;border-radius:4px;cursor:pointer}.t1-pop label:hover{background:#f3f4f6}.t1-pop button{margin-top:4px;width:100%;font:inherit;font-size:12px;padding:4px;border:1px solid #e5e7eb;border-radius:6px;background:#f9fafb;cursor:pointer}'
+            '.t1-n{font-size:13px;color:var(--mut,#6b7280);margin-top:6px}</style>'
+            '<script>(function(){var d=document.getElementById("t1-dd"),n=document.getElementById("t1-n");if(!d)return;var sm=d.querySelector("summary"),bx=[].slice.call(d.querySelectorAll("input"));'
+            'var rows=[].slice.call(document.querySelectorAll("table.t1 tbody tr"));function go(){var v=bx.filter(function(x){return x.checked}).map(function(x){return x.value}),c=0;'
+            'rows.forEach(function(r){var t=r.dataset.ind.split("|"),ok=!v.length||v.some(function(x){return t.indexOf(x)>=0});r.hidden=!ok;if(ok)c++});'
+            'var lb=v;sm.textContent=v.length?(v.length>2?"필터: "+v.length+"개 선택":"필터: "+lb.join(", ")):"필터: 전체";sm.title=lb.join(", ");d.classList.toggle("on",v.length>0);'
+            'n.textContent=v.length?("43개 중 "+c+"개"):""}'
+            'bx.forEach(function(x){x.onchange=go});document.getElementById("t1-clr").onclick=function(){bx.forEach(function(x){x.checked=false});go()};'
+            'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});go()})();</script></body>', 1)
 
 open(p, 'w', encoding='utf-8').write(head + body)
 print('post ok, sections', len(sec))
