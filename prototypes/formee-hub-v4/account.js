@@ -848,7 +848,10 @@ window.FAccount = (() => {
       const pick = $('#addPick'), pickBtn = $('#addSel'), pickMenu = $('.buy-pick__menu', pick);
       const pickLabel = () => { const names = picked.map(id => { const x = findItem(id); return x.kind === 'bundle' ? x.bd.name : x.p.name; });
         pickBtn.classList.toggle('has-value', !!names.length); pickBtn.firstElementChild.textContent = names.length ? names.join(', ') : 'Choose a tool or bundle'; };
-      const pickOpen = open => { pickMenu.hidden = !open; pickBtn.setAttribute('aria-expanded', open); if (open) pickMenu.innerHTML = pickMenuHTML(picked); };
+      // 12/15 (user): the menu stops at 440 and scrolls; the bottom edge fades while more is below
+      const pickMore = () => pickMenu.classList.toggle('has-more', pickMenu.scrollTop + pickMenu.clientHeight < pickMenu.scrollHeight - 2);
+      const pickOpen = open => { pickMenu.hidden = !open; pickBtn.setAttribute('aria-expanded', open); if (open) { pickMenu.innerHTML = pickMenuHTML(picked); pickMenu.scrollTop = 0; pickMore(); } };
+      pickMenu.addEventListener('scroll', pickMore, { passive: true });
       pickBtn.addEventListener('click', () => pickOpen(pickMenu.hidden));
       pickMenu.addEventListener('change', e => { const c = e.target; picked = c.checked ? picked.concat(c.value) : picked.filter(v => v !== c.value);
         c.closest('.buy-pick__item').classList.toggle('is-on', c.checked); pickLabel(); });

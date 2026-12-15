@@ -17142,9 +17142,12 @@ window.FD = (() => {
   // Tool order inside each industry (12/15, user): the main products first (HR Module; Pulse, then BlueGen), every other tool A to Z,
   // the AI CRM hub card last. Every list that reads b.products follows (industry pages, home explorer, menus, All products, cart,
   // pricing within its own rules).
+  // Education keeps its own order (12/15, user): SMS, LMS, Lumina, then Course Design and Marking last (its EduPulse edition card follows).
   const FEATURED = ['hr-module', 'pulse', 'bluegen'];
+  const FIXED = { education: ['sms', 'lms', 'lumina-for-kids', 'course-design', 'grading'] };
   const rank = p => { const i = FEATURED.indexOf(p.slug); return i >= 0 ? i : p.slug === 'ai-crm' ? FEATURED.length + 1 : FEATURED.length; };
-  BUSINESSES.forEach(b => b.products.sort((x, y) => rank(x) - rank(y) || x.name.localeCompare(y.name, 'en', { sensitivity: 'base' })));
+  BUSINESSES.forEach(b => { const fx = FIXED[b.id]; b.products.sort(fx ? (x, y) => fx.indexOf(x.slug) - fx.indexOf(y.slug)
+    : (x, y) => rank(x) - rank(y) || x.name.localeCompare(y.name, 'en', { sensitivity: 'base' })); });
   const findTool = slug => { for (const b of BUSINESSES) { const p = b.products.find(x => x.slug === slug); if (p) return [b, p]; }
     const ed = CRM_EDITIONS.find(x => x.slug === slug); if (ed) return [BUSINESSES.find(b => b.id === 'sales-marketing'), ed];
     return []; };

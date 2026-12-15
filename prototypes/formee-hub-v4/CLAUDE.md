@@ -904,3 +904,5 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15 장바구니 추가 메뉴: 구매 불가 AI CRM 에디션(Defence CRM, Sports CRM, Pulse Ledger) 문구 Request a demo → Talk to Our Team(다른 상담형 제품과 통일, 사용자). 에디션 상세 페이지 플랜 버튼은 그대로
 - 2026-12-15 장바구니 추가 메뉴: 그룹 안 제품은 data.js 순서(대표 제품 먼저, 나머지 알파벳순), 묶음은 맨 위 유지, AI CRM 에디션은 'AI CRM' 그룹으로 분리해 맨 뒤(Sports 다음, 홈 탐색·메뉴처럼)에 둠(Figma 792:139547과 같게)
 - 2026-12-15 업종 안 툴 순서 규칙(사용자): 대표 제품 먼저(HR: HR Module / Sales and Marketing: Pulse, BlueGen), 나머지는 알파벳순, AI CRM 카드는 맨 뒤. data.js 끝에서 BUSINESSES products 정렬(FEATURED), 업종 페이지·홈 탐색·메가 메뉴·All industries·All products·카트·가격(가격 있는 툴 먼저 규칙 안에서)이 모두 따름. 업종 설명 문장과 AI CRM 에디션 순서는 그대로
+- 2026-12-15 Education 툴 순서는 따로(사용자): SMS, LMS, Lumina for Kids, Course Design, Marking & Grading Tool, 그다음 EduPulse 에디션 카드(data.js FIXED.education)
+- 2026-12-15 장바구니 추가 메뉴: 높이 440에서 안쪽 스크롤, 더 있을 때 아래쪽 흐림(account.css, account.js pickMore). Figma는 원본 792:139547 옆에 440 버전 추가

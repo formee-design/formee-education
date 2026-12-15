@@ -91,6 +91,9 @@
 .buy-pick__menu { position: absolute; z-index: 20; top: calc(100% + var(--spacing-xs)); left: 0; right: 0; display: flex; flex-direction: column; gap: var(--spacing-2);
   padding: calc(var(--spacing-xs) + var(--spacing-2)); border-radius: var(--radius-md-lg); border: var(--border-width-1) solid var(--color-neutral-400); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); }
 .buy-pick__menu[hidden] { display: none; }
+/* 12/15 (user): long list scrolls inside a 440 high menu, bottom fades while more is below (a sticky white fade, so the menu border stays) */
+.buy-pick__menu { max-height: 440px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-neutral-300) transparent; }
+.buy-pick__menu.has-more::after { content: ''; position: sticky; bottom: calc(-1 * (var(--spacing-xs) + var(--spacing-2))); flex: none; height: var(--spacing-4xl); margin-top: calc(-1 * var(--spacing-4xl)); background: linear-gradient(to bottom, transparent, var(--color-neutral-0)); pointer-events: none; }
 /* The cards fade in (animation keeps a transform), so each one is its own layer: lift the card holding the open menu above the Data region card */
 .buy-card:has(.buy-pick__menu:not([hidden])) { position: relative; z-index: 20; }
 .buy-pick__group { padding: calc(var(--spacing-sm) - var(--spacing-1)) var(--spacing-sm); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-500); }
