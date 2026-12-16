@@ -21,12 +21,12 @@ body = re.sub(r'CEO(?! agent| 역할)', 'Zubair', body)
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
 sec = {n: sid for sid, n in ids}
 OVERVIEW = '1-전체-한눈에-보기'
-NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
+NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
 # (label, section number or None) · 'x' = shown here as a cross-listed AI CRM edition
 GROUPS = [
     ('HR', [('HR Module', 15), ('Crew OS', 10)]),
     ('Sales and Marketing', [('BlueGen', 4), ('Pulse', 27), ('SoloPilot', 31), ('Picker', 24),
-        ('CloseBird', 42), ('PostHub', 43),
+        ('CloseBird', 42), ('PostHub', 43), ('HomeReel', 45),
         ('#AI CRM 에디션', None),
         ('BuildPulse', 5), ('CarePulse', 6), ('EduPulse CRM', 12), ('EstatePulse', 13),
         ('HospitalityPulse', 14), ('RetailPulse', 29), ('KinderPulse CRM', 17),
@@ -84,7 +84,7 @@ body = re.sub(r'<h4 id="[^"]*">읽은 파일</h4>(.*?)(?=<h[2-4][ >])',
 
 # 7) product section layout (12/09 trial: 2-12 only). Summary card on top (from the chapter 1 table row), then the h4 blocks
 #    grouped into cards. The md stays as is; only the HTML is rearranged. Add section numbers to LAYOUT to roll it out.
-LAYOUT = {'2-%d' % i for i in range(1, 45)}   # batches 1~5 (2-1~2-33)
+LAYOUT = {'2-%d' % i for i in range(1, 46)}   # batches 1~5 (2-1~2-33)
 GORDER = [('understand', '제품 이해'), ('price', '가격'), ('facts', '사실 확인'), ('extra', '추가 메모'), ('site', '사이트 반영'), ('decide', '결정 필요')]
 GROUPS7 = [
     ('understand', '제품 이해', ['무엇인지', '누구를 위한 것인지', '핵심 특징', '주요 기능']),
@@ -152,6 +152,7 @@ SCREEN = {
     '2-41': ('code', 'Jinja2 서버 렌더 화면 약 20개, 화면 캡처·목업·로고 없음'),
     '2-42': ('shot', '실제 웹 앱 캡처 10장(docs/screenshots, 데모 워크스페이스 Pulse Labs)'),
     '2-44': ('both', '실제 앱 캡처 2장(User Manual) + 디자인 시안 2장(Concept Design), React 화면 코드'),
+    '2-45': ('code', 'Python 로컬 앱 화면 코드(GUI), 화면 캡처·목업 없음, 로고·SNS 그래픽만'),
     '2-43': ('code', 'Tauri 데스크톱 앱(HTML·JS 화면), 화면 캡처·목업 없음, 앱 아이콘만'),
 }
 # "화면 자료" strip (12/09): about 5 representative screens per product for look & feel, logos where there is no screen.
@@ -318,6 +319,7 @@ GALLERY = {
 
 # products with nothing to show: one muted line instead of the strip
 GALLERY_NONE = {
+    '2-45': '받은 zip에 화면 캡처, 목업 없음. 문서 그림 0장, 로고 5장과 SNS용 그래픽 5장뿐',
     '2-43': '받은 zip에 화면 캡처, 목업 없음. 문서 구성도 1장과 앱 아이콘뿐(logos 폴더 비어 있음)',
     '2-39': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음(logos 폴더 비어 있음). 화면은 웹 앱 코드를 실행해야 볼 수 있음',
     '2-40': '받은 zip에 화면 캡처, 목업, 로고 이미지 없음. Deck 안 아이콘과 도형으로 그린 UI 목업 1개뿐',

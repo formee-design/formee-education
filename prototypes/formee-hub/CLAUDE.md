@@ -683,3 +683,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-16: 테스트 서버 정정(사용자): bigbrother-dev(Staff·Member)는 Sports CRM 줄로, sports-dev는 Primeform 줄로. BigBrother는 다시 "-"
 - 2026-12-16: 테스트 서버 Lumina for Kids(lumina-dev.formee.com) 추가(사용자), 안내 줄 25개·제품 23개로
 - 2026-12-16: 테스트 서버 CloseBird(closebird-dev/app), Zira(zira-dev) 추가(사용자), 안내 줄 27개·제품 25개. HomeReel(home-reel-dev) 링크는 폴더 받은 뒤 제품 줄과 함께 추가 예정(안내 줄에만 적음)
+- 2026-12-16: HomeReel(2-45) 추가, Sales and Marketing 단독 제품(사용자 결정, 1장 표 9행, 뒤 번호 밀림). PostHub(2-43)의 바탕 앱(PostHub가 HomeReel을 넓힘). 가격 없음 → Talk to Our Team, 테스트 서버 home-reel-dev 1장 표에 넣음. html_post.py NEW·GROUPS·LAYOUT(1~45)·SCREEN·GALLERY_NONE 갱신. 테스트 서버는 있다고만 적음(사용자)
