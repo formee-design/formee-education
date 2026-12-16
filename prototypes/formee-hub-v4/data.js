@@ -19,6 +19,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "hr-module",
+        "app": "https://hr-dev.formee.com/signup",
         "rowScene": "hrJourney",
         "heroVisual": true,
         "prices": {
