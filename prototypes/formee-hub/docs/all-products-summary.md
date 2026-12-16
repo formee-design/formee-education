@@ -3,7 +3,7 @@
 ## 1. 전체 한눈에 보기
 
 제품 44개를 사이트 산업별로 나눈 표. 단독 제품 25개가 먼저(업종 공통인 Across Industries 2개는 그 끝), AI CRM 에디션 19개가 뒤에 있음. 제품 이름 아래 번호를 누르면 2장의 해당 제품 정리로 이동.
-- 테스트 서버: 12/15 전달받은 링크 17개(제품 16개, HR Module 링크는 나중에 따로 받음) + 12/16 8개(제품 7개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM, Lumina for Kids), 모두 25개(제품 23개). 12/16에 "Sports CRM (Primeform)"으로 받은 sports-dev는 Primeform, "Sports CRM (BigBrother)"로 받은 bigbrother-dev(Staff·Member)는 Sports CRM 서버(사용자 확인, 주소 이름에 bigbrother가 들어 있지만 BigBrother 제품 아님). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
+- 테스트 서버: 12/15 전달받은 링크 17개(제품 16개, HR Module 링크는 나중에 따로 받음) + 12/16 10개(제품 9개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM, Lumina for Kids, CloseBird, Zira), 모두 27개(제품 25개). 12/16에 HomeReel 링크(https://home-reel-dev.formee.com)도 받았지만 아직 이 표에 HomeReel 줄이 없어 폴더를 받으면 추가 예정. 12/16에 "Sports CRM (Primeform)"으로 받은 sports-dev는 Primeform, "Sports CRM (BigBrother)"로 받은 bigbrother-dev(Staff·Member)는 Sports CRM 서버(사용자 확인, 주소 이름에 bigbrother가 들어 있지만 BigBrother 제품 아님). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
 - 가격: 12/15 사이트(hub v4) 가격 그대로. 플랜마다 월 요금, 연간 결제가 있으면 괄호 안에 연간 월 환산과 연 합계(사이트에 있는 경우), 그 아래 할인·번들·추가 요금·최소 인원 등 사이트에 적힌 옵션. $는 미국 달러, A$는 호주 달러. 미정이거나 현장별 견적인 제품은 Talk to Our Team
 
 | # | 제품 | 산업 · 종류 | 한 줄로 | 실제 상태 | 테스트 서버 | 가격 (사이트) |
@@ -14,7 +14,7 @@
 | 4 | Pulse (2-27) | Sales and Marketing | 브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼 | 실제 운영 중 (자체 사이트에서 결제·로그인) | 실제 서비스 [ai.formeeholdings.com](https://ai.formeeholdings.com) | Free Trial $0 (40 credits, 1회) · Basic $49/mo (연간 $42/mo) · Standard $129/mo (연간 $110/mo) · Premium $299/mo (연간 $254/mo) · 연간 결제 15% 할인 · Pulse 사이트 요금 |
 | 5 | Picker (2-24) | Sales and Marketing | 타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인) | 코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0) | - | Shoppers 주문 금액의 6% (최소 3.00, 현지 통화) · Suppliers 판매액의 0 to 40% (공급사 계약별) |
 | 6 | SoloPilot (2-31) | Sales and Marketing | 1인 서비스 사업자의 콘텐츠 준비, 리드 응답·예약, 견적·계약금, 성과 학습을 AI 에이전트 56개가 하고 오너는 Slack에서 승인만 하는 영업·마케팅 시스템 | 코드 일부 동작 (테스트 41, 개수 정확, 13개는 Postgres 필요. 에이전트 실제 실행·외부 툴 연동·배포 0, 컨트롤 파일은 빈 템플릿) | - | Starter $97/mo (연간 $78/mo, $936/yr) · Pro $297/mo (연간 $238/mo, $2,856/yr) · 연간 결제 20% 할인 (잠정) |
-| 7 | CloseBird (2-42) | Sales and Marketing | 잠재 고객을 찾아 이메일·전화·WhatsApp·소셜로 대화하고 미팅 예약과 규칙 안 가격 협상까지 하는 AI 영업 에이전트 | 코드 일부 동작 (1.1까지 구현, 테스트 239개로 README와 일치, AI·채널 sandbox 기본, 실제 화면 캡처 10장, 배포·고객 0). 가격 없음 → Talk to Our Team | - | Talk to Our Team (가격 미정) |
+| 7 | CloseBird (2-42) | Sales and Marketing | 잠재 고객을 찾아 이메일·전화·WhatsApp·소셜로 대화하고 미팅 예약과 규칙 안 가격 협상까지 하는 AI 영업 에이전트 | 코드 일부 동작 (1.1까지 구현, 테스트 239개로 README와 일치, AI·채널 sandbox 기본, 실제 화면 캡처 10장, 배포·고객 0). 가격 없음 → Talk to Our Team | [closebird-dev.formee.com/app](https://closebird-dev.formee.com/app/) | Talk to Our Team (가격 미정) |
 | 8 | PostHub (2-43) | Sales and Marketing | 영상·이미지 1개를 편집하고 CJK 자막·플랫폼별 캡션을 붙여 승인 후 여러 SNS에 올리는 로컬 데스크톱 앱(Windows·macOS·Linux) | 코드 있음 (Tauri + Python, 모듈 8개 "Done", 테스트 166건 직접 셈, 공식 API 12개 연결 코드, 14개는 보조 게시, 게시 실적·서명 배포 없음). 가격 미정(문서 방향 "무료 코어 + Pro", 금액 없음) → Talk to Our Team | - | Talk to Our Team (가격 미정) |
 | 9 | BigBrother (2-3) | Security | 주유소·편의점 체인용 AI CCTV 안전·보안 플랫폼 | 코드 일부 동작 (로컬 데모, 감지 플러그인 17개) | - | Talk to Our Team (현장별 견적) |
 | 10 | Watchdog (2-33) | Security | 회사 안 AI 에이전트의 위험한 행동을 멈추고 사람이 승인·정지하게 하는 감독 플랫폼 | 코드 일부 동작 (테스트 개수 문서와 정확히 일치, 가장 정직한 폴더) | [watchdog-dev.formee.com](https://watchdog-dev.formee.com) | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 |
@@ -32,7 +32,7 @@
 | 22 | Primeform (2-26) | Sports | 유소년부터 시니어까지 선수 기록, 훈련 부하, 선발, 클럽 운영을 묶은 AI 스포츠 클럽 플랫폼 | 코드 일부 동작 (AI, 웨어러블, 소셜, 결제 전부 가짜) | [sports-dev.formee.com](https://sports-dev.formee.com/) | Grassroots $29/mo (연간 $24/mo, $290/yr) · Club $79/mo (연간 $66/mo, $790/yr) · Pro / Academy $199/mo (연간 $166/mo, $1,990/yr) · Elite / League $999/mo (연간 $833/mo) · 연간 결제 2개월 무료 |
 | 23 | Sportsman (2-32) | Sports | 지역 경기장에 설치하는 운영 시스템 (카메라, 필드 스테이션 6개, 사이드라인 휴머노이드, 의료 호출, 비디오 판정 자료) | 코드 일부 동작 (합성 데이터만, 로봇 연결부는 비어 있음) | - | Talk to Our Team (현장별 견적) |
 | 24 | Reception 24/7 (2-28) | Across Industries | 전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크 | 코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0) | - | Starter $39/mo (연간 $33/mo, $390/yr) · Growth $129/mo (연간 $108/mo, $1,290/yr) · Pro $299/mo (연간 $249/mo, $2,990/yr) · Enterprise Custom · 연간 결제 2개월 무료 · 추가 음성 분당 $0.18 / $0.12 / $0.10 (플랜별) |
-| 25 | Zira (2-44) | Across Industries | 음성 버튼 하나와 입력창 하나로 이메일·CRM·SNS 게시·리드 찾기·코딩을 AI 에이전트 12개가 처리하고, 로컬·무료 AI 모델부터 쓰는 업종 121개용 범용 AI 명령 센터 | 코드 일부 동작 (v2.0까지 구현, 테스트 함수 247개·CHANGELOG 295 통과, PC 설치형, 연동 일부만 실제 어댑터, 유료 AI 실호출 미검증, 결제 sandbox, 배포·고객 0) | - | 사이트에 없음 · 코드 가격 Starter RM0/mo · Pro RM99/mo · Business RM299/mo · Enterprise RM999/mo (회사당) · 가격 문서 3벌이 서로 다름(2-44 가격) |
+| 25 | Zira (2-44) | Across Industries | 음성 버튼 하나와 입력창 하나로 이메일·CRM·SNS 게시·리드 찾기·코딩을 AI 에이전트 12개가 처리하고, 로컬·무료 AI 모델부터 쓰는 업종 121개용 범용 AI 명령 센터 | 코드 일부 동작 (v2.0까지 구현, 테스트 함수 247개·CHANGELOG 295 통과, PC 설치형, 연동 일부만 실제 어댑터, 유료 AI 실호출 미검증, 결제 sandbox, 배포·고객 0) | [zira-dev.formee.com](https://zira-dev.formee.com) | 사이트에 없음 · 코드 가격 Starter RM0/mo · Pro RM99/mo · Business RM299/mo · Enterprise RM999/mo (회사당) · 가격 문서 3벌이 서로 다름(2-44 가격) |
 | 26 | BuildPulse (2-5) | Sales and Marketing · AI CRM 에디션 | 호주·말레이시아 빌더용 건설 CRM + 공사 관리(프로젝트, 견적, 현장, 안전, 품질, 장비), AI 에이전트 16개를 하나씩 켜는 구조. 12/08에 코드를 새로 짬(B0~B5.1) | 코드 일부 동작 (12/08: 테스트 172, React 웹 앱, Foundry·메일·WhatsApp·Xero 실제 어댑터 코드 있으나 기본 가짜, 배포·고객 0). 가격 제안 있음 A$299/749/1,690 | [construction-dev.formee.com](https://construction-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
 | 27 | CarePulse (2-6) | Sales and Marketing · AI CRM 에디션 · Health 페이지에도 노출 | 병원·GP·치과·allied health용 진료·수납 CRM(접수, 청구, 진료 기록, 케어 코디네이션, 분석), 기능 184개, AI 에이전트 5개 + 규칙 대체. 12/05에 새로 짬(CarePulse HC), **요양 빠짐** | 코드 일부 동작 (12/08: 테스트 318 계산 일치, 웹 앱 + 화면 캡처 13장, AI·메시지·청구 전부 샌드박스, DB 기본 SQLite, 배포 0). 가격: 11/28 문서 사이트당 A$299/699만 | [healthcare-dev.formee.com](https://healthcare-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
 | 28 | EduPulse CRM (2-12) | Sales and Marketing · AI CRM 에디션 · Education 페이지에도 노출 | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM. 12/08 코드 변경 없음, 관리자 매뉴얼·가격 벤치마크 추가 | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, 배포 0). 가격 제안 있음: 학생당 월 A$0.75~1.00 | [education-dev.formee.com](https://education-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
@@ -7974,7 +7974,7 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - 음성: 로컬 Whisper·TTS 서버 주소를 넣어야 동작, 없으면 sandbox
 - 결제: sandbox 어댑터만(로컬 결제 화면 + 서명된 웹훅). 플랜별 사용자 수 제한 없음(가격 보고서 "Two gaps to close before charging these prices")
 - v2.0 판단 계층: 평가 세트가 합성 20건뿐, 기준값은 "starting values until they are tuned on the real ~200 emails"(README Known gaps). 판단 기록·지식 베이스는 API만 있고 화면 없음
-- 배포·실제 고객: 0. 매뉴얼의 주소는 전부 `http://localhost:8000` 또는 `http://<PC 이름>:8000`(같은 PC나 사무실 네트워크 안에서만 열림). 인터넷 주소·테스트 서버 링크 없음
+- 배포·실제 고객: 0. 매뉴얼의 주소는 전부 `http://localhost:8000` 또는 `http://<PC 이름>:8000`(같은 PC나 사무실 네트워크 안에서만 열림). 인터넷 주소·테스트 서버 링크 없음(폴더 기준). 12/16 나중에 테스트 서버 zira-dev.formee.com을 따로 받음(1장 표, 열어 보지 않음)
 - **판정: 코드 일부 동작** (6단계 + v1.0.1 + v2.0이 구현돼 있고 실제 화면 캡처도 있지만, 일부 연동만 실제 어댑터, 유료 AI 실호출 미검증, 결제 sandbox, 배포·고객 0)
 
 #### 디자인 시각 자료
@@ -8820,9 +8820,9 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 - 같은 이유로 맨 뒤(2-44)에 둠. 업종 공통 제품이라 사이트 메뉴처럼 **Across Industries**에 둠(사용자 결정)
 - 같은 결정으로 **Reception 24/7**(2-28)을 Sales and Marketing에서 Across Industries로 옮김(1장 표, 3-4 가격, 5-1 기록 표, 왼쪽 목록, 산업 필터). 내용은 그대로
 - 가격: 폴더에 3벌(코드 RM 회사당, 가격 보고서 권장안 RM, Deck USD 좌석당). 1장 표에는 코드 가격을 적고 나머지는 2-44에
-- 디자인 시안 2장 + 실제 앱 캡처 2장 있음. 인터넷 주소·테스트 서버 링크 없음(매뉴얼 주소는 전부 localhost)
+- 디자인 시안 2장 + 실제 앱 캡처 2장 있음. 인터넷 주소·테스트 서버 링크 없음(매뉴얼 주소는 전부 localhost). 테스트 서버 zira-dev.formee.com은 같은 날 따로 받음
 
-12/16 추가 2: 1장 표 테스트 서버 링크 7개 추가(제품 6개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM Staff·Member). 사용자 확인으로 bigbrother-dev는 Sports CRM 서버(BigBrother 제품 아님), sports-dev는 Primeform. 같은 날 Lumina for Kids(lumina-dev) 1개 더 추가. 링크는 열어 보지 않음
+12/16 추가 2: 1장 표 테스트 서버 링크 7개 추가(제품 6개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM Staff·Member). 사용자 확인으로 bigbrother-dev는 Sports CRM 서버(BigBrother 제품 아님), sports-dev는 Primeform. 같은 날 Lumina for Kids(lumina-dev), CloseBird(closebird-dev), Zira(zira-dev) 추가. HomeReel(home-reel-dev)은 폴더를 받은 뒤 제품 줄과 함께 추가 예정. 링크는 열어 보지 않음
 
 ### 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
