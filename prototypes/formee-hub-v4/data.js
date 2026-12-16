@@ -8985,9 +8985,7 @@ window.FD = (() => {
                 "lead": "For hospitality groups.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -9472,9 +9470,7 @@ window.FD = (() => {
                 "lead": "For retail groups.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -9959,9 +9955,7 @@ window.FD = (() => {
                 "lead": "For hospitals and groups.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -10416,9 +10410,7 @@ window.FD = (() => {
                 "lead": "For larger institutions.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -11046,9 +11038,7 @@ window.FD = (() => {
                 "lead": "For groups of centres.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -11659,9 +11649,7 @@ window.FD = (() => {
                 "lead": "For multi-office and franchise groups.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -12190,9 +12178,7 @@ window.FD = (() => {
                 "lead": "For large building groups.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -13737,10 +13723,7 @@ window.FD = (() => {
               "price": "From $699",
               "unit": "/site a month",
               "cta": "contact",
-              "checks": [
-                "Multi-year terms for councils",
-                "Planned with the Formee team"
-              ]
+              "note": "Multi-year terms for councils. Planned with the Formee team."
             }
           ],
           "buy": {
@@ -14392,9 +14375,7 @@ window.FD = (() => {
               "lead": "For franchise groups.",
               "price": "Custom",
               "cta": "contact",
-              "checks": [
-                "Planned with the Formee team"
-              ]
+              "note": "Planned with the Formee team."
             }
           ],
           "buy": {
@@ -15383,9 +15364,7 @@ window.FD = (() => {
               "lead": "For dealer groups and importers.",
               "price": "Custom",
               "cta": "contact",
-              "checks": [
-                "Planned with the Formee team"
-              ]
+              "note": "Planned with the Formee team."
             }
           ],
           "buy": {
@@ -16187,9 +16166,7 @@ window.FD = (() => {
                 "lead": "For firm groups with several offices.",
                 "price": "Custom",
                 "cta": "contact",
-                "checks": [
-                  "Planned with the Formee team"
-                ]
+                "note": "Planned with the Formee team."
               }
             ],
             "buy": {
@@ -16554,9 +16531,7 @@ window.FD = (() => {
               "lead": "For groups with several sites.",
               "price": "Custom",
               "cta": "contact",
-              "checks": [
-                "Planned with the Formee team"
-              ]
+              "note": "Planned with the Formee team."
             }
           ],
           "buy": {
