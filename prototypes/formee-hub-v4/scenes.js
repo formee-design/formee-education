@@ -6410,15 +6410,15 @@ window.FS = (() => {
       const docs = [['IC', '******-10-5521', 1, 'mask'], ['Driving licence', 'Checked', 1], ['Payslips', '3 months', 1], ['Bank statement', 'Missing', 0], ['Booking form', 'Signed', 1]];
       return `
       <div class="lx vh vh-fin vh3-fin">
+        <div class="vh3-fin__stack"><span class="vh3-fin__sheet"></span><span class="vh3-fin__sheet"></span>
         <div class="vh-folder">
           <span class="vh-folder__tab"></span>
           <span class="vh3-fin__deal">${I('file-check', 14)}<b>Deal D-1182</b><small>Aisha Rahman</small></span>
           <ul>${docs.map(([t, d, ok, m]) => `<li class="${ok ? '' : 'is-miss'}">${I(ok ? 'circle-check' : 'circle-alert', 16)}<span>${t}</span><small class="${m ? 'is-mask' : ''}">${m ? I('eye-off', 12) : ''}${d}</small></li>`).join('')}</ul>
-        </div>
+        </div></div>
         <div class="vh3-fin__side">
           <span class="vh-ring" style="--p:80"><span><b>4 of 5</b><small>in the pack</small></span></span>
           <span class="vh3-fin__flag">${I('triangle-alert', 14)}Not ready for the bank</span>
-          <p class="vh-b vh-b--ai"><span class="vh-ai">${I('sparkles', 12)}Draft to Aisha</span>Could you send your bank statements for the last 3 months?</p>
         </div>
       </div>`;
     },

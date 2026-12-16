@@ -11169,3 +11169,26 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .vh3-svc { padding-block: var(--spacing-2xl) var(--spacing-4xl); gap: var(--spacing-lg); }
 .vh3-svc__day li.is-on small { color: color-mix(in srgb, var(--color-neutral-0) 80%, transparent); }
 .vh3-svc .vh3-svc__car path { stroke-width: inherit; }
+
+/* Finance pack v3.1 (12/16, user: the folder shape looked childish): a white document with two sheets stacked straight below it
+   (a pack of papers). Folder tab hidden. */
+.vh3-fin__stack { position: relative; flex: 0 0 54%; }
+.vh3-fin__sheet { position: absolute; inset: 0; border-radius: var(--radius-xl); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); }
+.vh3-fin__sheet:first-child { translate: 0 var(--spacing-lg); scale: .9; opacity: .55; }
+.vh3-fin__sheet:nth-child(2) { translate: 0 var(--spacing-sm); scale: .95; opacity: .8; }
+.vh3-fin .vh-folder { position: relative; padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); }
+.vh3-fin .vh-folder__tab { display: none; }
+.vh3-fin__deal { margin: 0 0 var(--spacing-sm); padding-bottom: var(--spacing-sm); border-bottom: var(--border-width-1) solid var(--color-neutral-150); }
+.vh3-fin .vh-folder ul { gap: 0; }
+.vh3-fin .vh-folder li { padding: var(--spacing-sm) var(--spacing-xs); border-radius: 0; background: transparent; border-top: var(--border-width-1) solid var(--color-neutral-100); }
+.vh3-fin .vh-folder li:first-child { border-top: 0; }
+.vh3-fin .vh-folder li.is-miss { border-radius: var(--radius-md); background: var(--color-badge-orange-bg); border-top-color: transparent; }
+.vh3-fin .vh-folder li.is-miss + li { border-top-color: transparent; }
+body[data-tool="autopulse"] .vh3-fin .vh-folder { background: var(--color-neutral-0); }
+.vh3-fin__sheet:first-child { translate: 0 var(--spacing-2xl); scale: .88; opacity: .5; }
+.vh3-fin__sheet:nth-child(2) { translate: 0 var(--spacing-md); scale: .94; opacity: .8; }
+/* 12/16 user: keep the folder shape, but white. Sheets off; tab back on; one drop shadow around tab and body so they read as one shape */
+.vh3-fin__sheet { display: none; }
+.vh3-fin__stack { margin-top: var(--spacing-lg); filter: drop-shadow(0 var(--spacing-xs) var(--spacing-lg) color-mix(in srgb, var(--color-neutral-900) 10%, transparent)); }
+body[data-tool="autopulse"] .vh3-fin .vh-folder { box-shadow: none; border-radius: 0 var(--radius-xl) var(--radius-xl) var(--radius-xl); }
+body[data-tool="autopulse"] .vh3-fin .vh-folder__tab { display: block; width: 38%; height: var(--spacing-lg); background: var(--color-neutral-0); border-radius: var(--radius-md) var(--radius-md) 0 0; }
