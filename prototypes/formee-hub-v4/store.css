@@ -11192,3 +11192,40 @@ body[data-tool="autopulse"] .vh3-fin .vh-folder { background: var(--color-neutra
 .vh3-fin__stack { margin-top: var(--spacing-lg); filter: drop-shadow(0 var(--spacing-xs) var(--spacing-lg) color-mix(in srgb, var(--color-neutral-900) 10%, transparent)); }
 body[data-tool="autopulse"] .vh3-fin .vh-folder { box-shadow: none; border-radius: 0 var(--radius-xl) var(--radius-xl) var(--radius-xl); }
 body[data-tool="autopulse"] .vh3-fin .vh-folder__tab { display: block; width: 38%; height: var(--spacing-lg); background: var(--color-neutral-0); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+
+/* Finance pack v3.2 (12/16, user: try the 4 of 5 another way): the bank on top, five document slots (one dashed and empty),
+   the count, and a locked Send to bank button. The ring markup is gone; .vh-ring rules stay for other pages. */
+.vh3-fin__side--slots { gap: var(--spacing-md); }
+.vh3-fin__bank { display: grid; place-items: center; width: var(--spacing-5xl); height: var(--spacing-5xl); border-radius: var(--radius-xl); background: var(--color-neutral-0); color: var(--color-neutral-700); box-shadow: var(--shadow-popover); }
+.vh3-fin__slots { display: flex; gap: var(--spacing-xs); margin: 0; padding: var(--spacing-md) 0 0; list-style: none; border-top: var(--border-width-1) dashed var(--color-neutral-300); }
+.vh3-fin__slots li { display: grid; place-items: center; width: var(--spacing-3xl); height: calc(var(--spacing-3xl) * 1.25); border-radius: var(--radius-md); background: var(--c2); color: var(--color-neutral-0); }
+.vh3-fin__slots li.is-miss { background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); box-shadow: inset 0 0 0 calc(var(--border-width-1) * 1.5) var(--color-badge-orange-text); }
+.vh3-fin__count { color: var(--color-neutral-600); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+.vh3-fin__count b { color: var(--color-neutral-900); }
+.vh3-fin__send { display: inline-flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-lg); border-radius: var(--radius-full); background: var(--color-neutral-150); color: var(--color-neutral-500); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-semibold); }
+
+/* Finance pack v3.3 (12/16, user: the floating bank did not read as connected): folder → dashed path with a "1 missing" lock on it
+   → the bank. The pack only goes once every document is in. */
+.vh3-fin { gap: 0; }
+.vh3-fin__path { flex: 1 1 0; min-width: var(--spacing-5xl); display: flex; align-items: center; }
+.vh3-fin__path i { flex: 1; height: 0; border-top: calc(var(--border-width-1) * 2) dashed var(--c2); }
+.vh3-fin__path i:last-child { border-top-color: var(--color-neutral-300); }
+.vh3-fin__gate { flex: none; display: inline-flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-2) var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-badge-orange-text); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); font-weight: var(--font-weight-semibold); white-space: nowrap; }
+.vh3-fin__to { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2); text-align: center; }
+.vh3-fin__to b { margin-top: var(--spacing-xs); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+.vh3-fin__to small { color: var(--color-neutral-500); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); }
+.vh3-fin__to .vh3-fin__send { margin-top: var(--spacing-sm); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); padding: var(--spacing-xs) var(--spacing-md); }
+.vh3-fin__to .vh3-fin__bank { width: var(--spacing-6xl); height: var(--spacing-6xl); color: var(--color-neutral-400); }
+.vh3-fin__stack { flex-basis: 50%; }
+.vh3-fin__path { padding-inline: var(--spacing-sm); }
+.vh3-fin__to { width: calc(var(--spacing-5xl) * 3); }
+/* 12/16 user: make the path an arrow so it reads as "sent to the bank" */
+.vh3-fin__path i:last-child { position: relative; margin-right: var(--spacing-xs); }
+.vh3-fin__path i:last-child::after { content: ""; position: absolute; right: calc(var(--border-width-1) * -1); top: calc(var(--border-width-1) * -1); width: var(--spacing-sm); height: var(--spacing-sm); border-top: calc(var(--border-width-1) * 2) solid var(--color-neutral-300); border-right: calc(var(--border-width-1) * 2) solid var(--color-neutral-300); transform: translateY(-50%) rotate(45deg); transform-origin: center; }
+.vh3-fin__to { width: auto; padding-inline: var(--spacing-sm); }
+.vh3-fin__path { padding-inline: var(--spacing-md) var(--spacing-lg); }
+.vh3-fin__path i:last-child { border-top-color: color-mix(in srgb, var(--c2) 45%, transparent); }
+.vh3-fin__path i:last-child::after { border-color: color-mix(in srgb, var(--c2) 45%, transparent); border-left-color: transparent; border-bottom-color: transparent; border-style: solid; border-width: calc(var(--border-width-1) * 2) calc(var(--border-width-1) * 2) 0 0; width: var(--spacing-md); height: var(--spacing-md); }
+.vh3-fin__to small { max-width: 9em; }
+.vh3-fin__path { padding-inline: var(--spacing-md) var(--spacing-sm); }
+.vh3-fin__to small { max-width: none; white-space: nowrap; }

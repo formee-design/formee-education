@@ -985,3 +985,6 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-16: AutoPulse Finance 파일 모양 다듬음(사용자: 폴더가 유치해 보임): 탭 달린 청록 폴더 → 흰 서류 한 장 + 아래로 겹친 종이 2장(.vh3-fin__stack/__sheet), 서류 줄은 구분선 목록, 누락만 주황 띠. autopulse 전용 폴더 색 규칙은 이 그림에서만 흰색으로 덮음.
 - 2026-12-16: AutoPulse Finance 폴더 모양 복구 + 흰색(사용자): 겹친 종이 숨김, 탭 다시 표시(흰색), 탭과 본체를 drop-shadow 하나로 묶어 한 모양으로. 서류 줄은 구분선 목록 유지.
 - 2026-12-16: AutoPulse Finance 그래픽에서 오른쪽 아래 "Draft to Aisha" 요청 초안 삭제(사용자). 링 + Not ready for the bank만.
+- 2026-12-16: AutoPulse Finance 오른쪽 4 of 5 표현 변경(사용자: 링 + Not ready 문구 애매): 위 은행 아이콘 → 점선 → 서류 칸 5개(4개 채움, 은행 명세서 칸만 주황 테두리) → "4 of 5 documents" → 잠긴 "Send to bank" 회색 버튼. Not ready for the bank 문구·링 삭제.
+- 2026-12-16: AutoPulse Finance v3.3(사용자: 떠 있는 은행이 폴더와 연관이 안 보임): 서류 칸·Send to bank 버튼 삭제, 폴더 → 점선 경로(중간 주황 "1 missing" 자물쇠) → 은행(The bank · Sent when all 5 are in). 폴더 폭 50%.
+- 2026-12-16: Finance 경로를 화살표로(사용자: 은행에 보낸다는 느낌): 점선 끝 화살촉, 자물쇠 뒤 구간은 업종색 45%. 은행 아래 문구 "When all 5 are in".

@@ -6416,9 +6416,11 @@ window.FS = (() => {
           <span class="vh3-fin__deal">${I('file-check', 14)}<b>Deal D-1182</b><small>Aisha Rahman</small></span>
           <ul>${docs.map(([t, d, ok, m]) => `<li class="${ok ? '' : 'is-miss'}">${I(ok ? 'circle-check' : 'circle-alert', 16)}<span>${t}</span><small class="${m ? 'is-mask' : ''}">${m ? I('eye-off', 12) : ''}${d}</small></li>`).join('')}</ul>
         </div></div>
-        <div class="vh3-fin__side">
-          <span class="vh-ring" style="--p:80"><span><b>4 of 5</b><small>in the pack</small></span></span>
-          <span class="vh3-fin__flag">${I('triangle-alert', 14)}Not ready for the bank</span>
+        <div class="vh3-fin__path" aria-hidden="true"><i></i><span class="vh3-fin__gate">${I('lock', 12)}1 missing</span><i></i></div>
+        <div class="vh3-fin__to">
+          <span class="vh3-fin__bank">${I('landmark', 22)}</span>
+          <b>The bank</b>
+          <small>When all 5 are in</small>
         </div>
       </div>`;
     },
