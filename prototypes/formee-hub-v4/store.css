@@ -6077,6 +6077,9 @@ body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-
 /* "$0 today" line at 13px like Figma (Text/sm SemiBold + Text/sm Regular, 12/09, user). The card description rules (.pr-card > p) were
    overriding it to 15/16px. */
 .pr-card > p.pr-card__today, .pr-cards--plans .pr-card > p.pr-card__today { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); }
+/* 12/16 (user, Figma Text/sm SemiBold brand/primary): the same description rules also turned "$0 today" grey (neutral-600); keep it blue, the rest neutral-500 */
+.pr-card > p.pr-card__today, .pr-cards--plans .pr-card > p.pr-card__today { color: var(--color-brand-primary); }
+.pr-card > p.pr-card__today span { color: var(--color-neutral-500); }
 
 /* ---------- Reception 24/7 graphics (v4, 12/09, scenes.js rc*) ---------- */
 .rc .ed-h + * { margin-top: var(--spacing-md); }
