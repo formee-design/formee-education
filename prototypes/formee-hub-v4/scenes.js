@@ -6433,10 +6433,6 @@ window.FS = (() => {
             <b>19,400 km</b><small>600 km to the 20,000 km service</small>
             <span class="vh3-svc__ends"><small>Last 10,000</small><small>Due 20,000</small></span>
           </div>
-          <div class="vh3-svc__msg">
-            <p class="vh-b vh-b--ai"><span class="vh-ai">${I('sparkles', 12)}Draft</span>Your service is nearly due. Would Tuesday at 9:00 suit?</p>
-            <span class="vh3-svc__send"><span class="vh3-svc__by">Sent by your team</span><span class="vh-send">${I('send', 12)}Send</span></span>
-          </div>
         </div>
         <div class="vh3-svc__day">
           <span class="vh3-svc__lbl">${I('wrench', 14)}Workshop · Tue</span>
