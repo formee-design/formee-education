@@ -6341,6 +6341,112 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    // One record v3 (12/16, user: v2 was the same card + card look as the next one): both teams above, their lines meet in one
+    // customer record that runs from enquiry to the next service along a single line (sales band, then service band)
+    vh3Record: () => {
+      const I = window.FI.icon;
+      const ev = [['message-circle', 'Enquiry', '2 Mar', 's'], ['key-round', 'Test drive', '5 Mar', 's'], ['car', 'Bought', '18 Mar', 's'], ['wrench', 'Service', '10,000 km', 'w'], ['calendar-check', 'Next', 'Due 20,000 km', 'n']];
+      return `
+      <div class="lx vh vh3-rec">
+        <div class="vh3-rec__teams">
+          <span class="vh3-team">${I('users', 16)}Sales team</span>
+          <span class="vh3-team">${I('wrench', 16)}Workshop</span>
+        </div>
+        <svg class="vh3-rec__wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0 C25 24 50 16 50 40"/><path d="M75 0 C75 24 50 16 50 40"/></svg>
+        <div class="vh3-rec__card">
+          <div class="vh3-rec__who"><span class="ui-avatar ui-avatar--rose">AR</span><span><b>Aisha Rahman</b><small>White SUV · one customer record</small></span><span class="vh3-rec__same">${I('circle-check', 14)}Same history</span></div>
+          <div class="vh3-rec__bands"><span class="is-s">Sales</span><span class="is-w">Service</span></div>
+          <ol class="vh3-rec__line">${ev.map(([ic, t, d, k]) => `<li class="is-${k}"><span class="vh3-rec__dot">${I(ic, 18)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
+    // Messages first v3: four channels on the left, their lines merge into one thread on a phone. The same customer's web form,
+    // missed call and chat sit in one thread, each tagged with where it came from, and the AI draft waits for the team to send it
+    vh3Chat: () => {
+      const I = window.FI.icon;
+      const ch = [['message-circle', 'Chat'], ['mail', 'Email'], ['phone-missed', 'Calls'], ['globe', 'Web form']];
+      return `
+      <div class="lx vh vh3-chat">
+        <ul class="vh3-chat__in">${ch.map(([ic, t]) => `<li>${I(ic, 16)}${t}</li>`).join('')}</ul>
+        <svg class="vh3-chat__wire" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">${[50, 150, 250, 350].map(y => `<path d="M0 ${y} C60 ${y} 40 200 100 200"/>`).join('')}</svg>
+        <div class="vh3-phone">
+          <div class="vh3-phone__h"><span class="ui-avatar ui-avatar--rose">AR</span><b>Aisha R.</b><small>1 thread</small></div>
+          <p class="vh3-ev">${I('globe', 12)}Web form · asked for a test drive</p>
+          <p class="vh3-ev">${I('phone-missed', 12)}Missed call · 9:12</p>
+          <p class="vh3-b vh3-b--in"><span>${I('message-circle', 12)}Chat</span>Is the white SUV still available?</p>
+          <p class="vh3-b vh3-b--ai"><span>${I('sparkles', 12)}AI draft</span>Yes, it is. Would Saturday at 10 suit a test drive?</p>
+          <span class="vh3-send">${I('send', 12)}Send</span>
+        </div>
+      </div>`;
+    },
+    // Approval limits v3 (12/16, user: keep the v1 scale, add detail, no cards): request types and the branch above, the scale
+    // with each role's limit, the RM2,400 discount landing in the manager's band, then the route it took and the log line below
+    vh3Limit: () => {
+      const I = window.FI.icon;
+      const types = ['Discount', 'Trade-in value', 'Price change', 'Refund'];
+      const seg = [['user', 'Sales', 'Up to RM1,000', ''], ['users', 'Manager', 'Up to RM3,000', 'is-on'], ['building-2', 'Head office', 'Above RM3,000', '']];
+      return `
+      <div class="lx vh vh-lim vh3-lim">
+        <div class="vh3-lim__top">
+          <span class="vh3-lim__types">${types.map((t, i) => `<span class="${i ? '' : 'is-on'}">${t}</span>`).join('')}</span>
+          <span class="vh3-lim__branch">${I('map-pin', 14)}Petaling Jaya</span>
+        </div>
+        <span class="vh-lim__tag" style="--x:62%">RM2,400 off · D-1182</span>
+        <div class="vh-lim__bar">${seg.map(([ic, t, l, c]) => `<span class="${c}">${I(ic, 16)}${t}<small>${l}</small></span>`).join('')}<i class="vh-lim__pin" style="--x:62%"></i></div>
+        <div class="vh-lim__ticks"><small style="--x:33.3%">RM1,000</small><small style="--x:66.6%">RM3,000</small></div>
+        <ol class="vh3-lim__route">
+          <li><span class="ui-avatar ui-avatar--rose">AH</span><span><b>Amir H.</b><small>Sales · asked</small></span></li>
+          <li class="vh3-lim__arr">${I('arrow-right', 14)}</li>
+          <li class="is-on"><span class="ui-avatar ui-avatar--blue">LW</span><span><b>Lim Wei</b><small>Manager · approved</small></span></li>
+          <li class="vh3-lim__arr">${I('arrow-right', 14)}</li>
+          <li class="is-log">${I('history', 14)}<span><b>Logged</b><small>10:42 on the deal</small></span></li>
+        </ol>
+      </div>`;
+    },
+    // Finance pack v3 (12/16, user: keep the v1 folder and ring, add the v2 detail): the deal on the folder tab, each document with
+    // its note (IC number masked, bank statement missing), the ring with what is left, and the request drafted for the customer
+    vh3Fin: () => {
+      const I = window.FI.icon;
+      const docs = [['IC', '******-10-5521', 1, 'mask'], ['Driving licence', 'Checked', 1], ['Payslips', '3 months', 1], ['Bank statement', 'Missing', 0], ['Booking form', 'Signed', 1]];
+      return `
+      <div class="lx vh vh-fin vh3-fin">
+        <div class="vh-folder">
+          <span class="vh-folder__tab"></span>
+          <span class="vh3-fin__deal">${I('file-check', 14)}<b>Deal D-1182</b><small>Aisha Rahman</small></span>
+          <ul>${docs.map(([t, d, ok, m]) => `<li class="${ok ? '' : 'is-miss'}">${I(ok ? 'circle-check' : 'circle-alert', 16)}<span>${t}</span><small class="${m ? 'is-mask' : ''}">${m ? I('eye-off', 12) : ''}${d}</small></li>`).join('')}</ul>
+        </div>
+        <div class="vh3-fin__side">
+          <span class="vh-ring" style="--p:80"><span><b>4 of 5</b><small>in the pack</small></span></span>
+          <span class="vh3-fin__flag">${I('triangle-alert', 14)}Not ready for the bank</span>
+          <p class="vh-b vh-b--ai"><span class="vh-ai">${I('sparkles', 12)}Draft to Aisha</span>Could you send your bank statements for the last 3 months?</p>
+        </div>
+      </div>`;
+    },
+    // Service v3 (12/16, user: keep the v1 gauge and draft, add the v2 detail): the car and its last service on the gauge,
+    // km left, the reminder draft with Send, and the workshop day below with the booked slot and its part held
+    vh3Svc: () => {
+      const I = window.FI.icon;
+      const day = [['8:00', 'Booked'], ['9:00', 'Aisha · SUV', 'on'], ['10:30', 'Booked'], ['11:00', 'Free', 'free'], ['2:00', 'Booked']];
+      return `
+      <div class="lx vh vh-svc vh3-svc">
+        <div class="vh3-svc__row">
+          <div class="vh-gauge">
+            <span class="vh3-svc__car">${I('car', 14)}Aisha's white SUV</span>
+            <svg viewBox="0 0 200 110" aria-hidden="true"><path class="vh-gauge__trk" d="M20 100 A80 80 0 0 1 180 100"/><path class="vh-gauge__val" d="M20 100 A80 80 0 0 1 175.2 72.6"/><circle class="vh-gauge__due" cx="178.8" cy="86.1" r="6"/></svg>
+            <b>19,400 km</b><small>600 km to the 20,000 km service</small>
+            <span class="vh3-svc__ends"><small>Last 10,000</small><small>Due 20,000</small></span>
+          </div>
+          <div class="vh3-svc__msg">
+            <p class="vh-b vh-b--ai"><span class="vh-ai">${I('sparkles', 12)}Draft</span>Your service is nearly due. Would Tuesday at 9:00 suit?</p>
+            <span class="vh3-svc__send"><span class="vh3-svc__by">Sent by your team</span><span class="vh-send">${I('send', 12)}Send</span></span>
+          </div>
+        </div>
+        <div class="vh3-svc__day">
+          <span class="vh3-svc__lbl">${I('wrench', 14)}Workshop · Tue</span>
+          <ol>${day.map(([t, w, k]) => `<li class="${k ? 'is-' + k : ''}"><small>${t}</small><span>${w}</span>${k === 'on' ? `<em>${I('package', 12)}Oil filter held</em>` : ''}</li>`).join('')}</ol>
+        </div>
+      </div>`;
+    },
     /* ---------- Tessera IT CRM (v4, 12/10): AI CRM edition, tx- prefix. One picture per feature, few words (user 12/10).
        Clients, times and amounts are invented examples. No accounting, RMM or messaging service shown as connected. ---------- */
     // Lead to invoice: one won deal branches into the agreement, the tickets and the monthly bill

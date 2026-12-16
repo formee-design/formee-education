@@ -15053,7 +15053,6 @@ window.FD = (() => {
         },
         "journey": {
           "type": "baton",
-          "look": "cards",
           "title": "Who signs off each step of a sale.",
           "text": "Agents draft. The people you choose approve.",
           "lanes": [
@@ -15104,7 +15103,7 @@ window.FD = (() => {
               "The whole history at a glance",
               "No copying between teams"
             ],
-            "visual": "scene:vh2Record",
+            "visual": "scene:vh3Record",
             "still": true
           },
           {
@@ -15115,7 +15114,7 @@ window.FD = (() => {
               "A reply drafted for each message",
               "Your team sends it"
             ],
-            "visual": "scene:vh2Chat",
+            "visual": "scene:vh3Chat",
             "still": true
           },
           {
@@ -15139,7 +15138,7 @@ window.FD = (() => {
               "The right person approves",
               "Every approval logged"
             ],
-            "visual": "scene:vh2Limit",
+            "visual": "scene:vh3Limit",
             "still": true
           },
           {
@@ -15150,7 +15149,7 @@ window.FD = (() => {
               "Missing documents shown",
               "ID numbers masked"
             ],
-            "visual": "scene:vh2Fin",
+            "visual": "scene:vh3Fin",
             "still": true
           },
           {
@@ -15161,7 +15160,7 @@ window.FD = (() => {
               "Reminders before the service is due",
               "Sent by your team"
             ],
-            "visual": "scene:vh2Svc",
+            "visual": "scene:vh3Svc",
             "still": true
           }
         ],
