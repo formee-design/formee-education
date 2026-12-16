@@ -677,3 +677,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15: all-products-summary 1장 표 HR Module 테스트 서버에 hr-dev.formee.com/signup 추가(사용자), 안내 줄 링크 17개·제품 16개로
 - 2026-12-16: all-products-summary 1장 표 산업·종류 칸에서 "단독 제품" 표기 전부 삭제(사용자, 24줄). html_post.py: 종류가 비면 회색 줄(t1-kind) 안 만듦
 - 2026-12-16: all-products-summary에 Zira(2-44) 추가(사용자가 올린 Zira zip, 읽기만). Across Industries 산업 새로 만들고 Reception 24/7을 Sales and Marketing에서 옮김(사용자 결정, 사이트 메뉴와 같게): 1장 표(44줄 번호 다시 매김)·필터, 왼쪽 목록, 3-1·3-2·3-4(가격 블록)·3-7, 4장 69번, 5-1 기록 표 45행, 업데이트 기록. 화면 자료 img/2-44 4장(시안 2 + 실제 앱 2). html_post.py: LAYOUT 2-44까지, 필터 "N개 중" 개수를 표 줄 수로, 사이트에 없는 제품은 가격 칩을 "코드 가격"으로
+- 2026-12-16: prototypes/formee-com/index.html Docs 목록에 all-products-summary.md 내려받기 링크 추가(사용자, html 링크 아래)
