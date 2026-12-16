@@ -675,3 +675,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-15: all-products-summary 1장 표 가격 칸을 "가격 (사이트)"로 바꾸고 사이트(hub v4 data.js)의 모든 가격 옵션을 넣음: 플랜별 월 요금 + 연간(월 환산, 연 합계는 사이트에 있을 때), 연간 할인·번들(HR, Education 25%)·추가 요금·최소 인원·계약 기간 할인. MarketPulse·AgriCore·Pulse Ledger의 $ 표기를 A$로 바로잡음. html_post.py: 표를 화면 오른쪽 끝까지 넓히고(t1-wrap, 좁으면 가로 스크롤) 칸 너비를 비율로 잡음(한 줄로 23%, 실제 상태 21%, 가격 27%), 칸 머리 경계를 끌어서 너비 조절, 더블클릭으로 원래대로
 - 2026-12-15: all-products-summary 사용자 요청으로 문구 삭제: 1장 안내 중 "폴더 이름·slug... 5장" 문장, SMS 링크 두 개·Pulse 실제 서비스 주소 항목, 2장 머리말 4문단(순서 설명, AI Human Rights Stack 이동, Others_261204 추가, 12/09 번호 변경표)
 - 2026-12-15: all-products-summary 1장 표 HR Module 테스트 서버에 hr-dev.formee.com/signup 추가(사용자), 안내 줄 링크 17개·제품 16개로
+- 2026-12-16: all-products-summary 1장 표 산업·종류 칸에서 "단독 제품" 표기 전부 삭제(사용자, 24줄). html_post.py: 종류가 비면 회색 줄(t1-kind) 안 만듦

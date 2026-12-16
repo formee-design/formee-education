@@ -775,7 +775,7 @@ if _i >= 0:
         ind, kind = parts[0], parts[1] if len(parts) > 1 else ''
         crm = kind.startswith('AI CRM')
         inds = ['AI CRM'] if crm else [ind]
-        tr = tr.replace('<td>' + c[2] + '</td>', '<td>%s<span class="t1-kind">%s%s</span></td>' % (ind, kind, ''.join('<br>' + q for q in parts[2:])), 1)
+        tr = tr.replace('<td>' + c[2] + '</td>', ('<td>%s<span class="t1-kind">%s%s</span></td>' % (ind, kind, ''.join('<br>' + q for q in parts[2:])) if kind or parts[2:] else '<td>%s</td>' % ind), 1)
         tr = re.sub(r'(<td>)([^<]*?)(</td></tr>)', lambda n: n.group(1) + n.group(2).replace(' · ', '<br>') + n.group(3), tr)
         return tr.replace('<tr>', '<tr data-ind="%s" data-kind="%s">' % ('|'.join(inds), kind), 1)
     _t = re.sub(r'<tr><td>\d+</td>.*?</tr>', _row, _t, flags=re.S)
