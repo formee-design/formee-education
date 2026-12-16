@@ -989,3 +989,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-16: AutoPulse Finance v3.3(사용자: 떠 있는 은행이 폴더와 연관이 안 보임): 서류 칸·Send to bank 버튼 삭제, 폴더 → 점선 경로(중간 주황 "1 missing" 자물쇠) → 은행(The bank · Sent when all 5 are in). 폴더 폭 50%.
 - 2026-12-16: Finance 경로를 화살표로(사용자: 은행에 보낸다는 느낌): 점선 끝 화살촉, 자물쇠 뒤 구간은 업종색 45%. 은행 아래 문구 "When all 5 are in".
 - 2026-12-16: AutoPulse Approval limits 위쪽 칩 2개(요청 종류 탭, Petaling Jaya 지점) 삭제(사용자).
+- 2026-12-16: AI CRM 페이지 가격(AI CRM pricing) 드롭다운 라벨 Edition → Tool, 목록 A-Z 순서(첫 선택도 A-Z 첫 항목)(사용자).

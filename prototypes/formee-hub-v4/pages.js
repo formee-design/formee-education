@@ -461,7 +461,7 @@
     return root.innerHTML;
   };
   const crmPriceList = (p, b) => {
-    const eds = CRM_EDITIONS.filter(e => e.page && e.page.plans);
+    const eds = CRM_EDITIONS.filter(e => e.page && e.page.plans).sort((x, y) => x.name.localeCompare(y.name)); // A to Z (user 12/16)
     const pane = e => edPricePane(e, b);
     return `
     <section class="section ind-pricing ind-pricing--pick tp-sec--band" id="pricing">
@@ -469,7 +469,7 @@
         <div class="ind-pr-head r up"><h2 class="tp-title">${p.name} pricing</h2><p class="tp-sub">Ten editions share the launch plans from $49 a month. The others have their own plans, in their own currency and unit.</p></div>
         <div class="pricing-controls pricing-controls--split ind-pr-controls r up">
           <span class="ind-pr-bill">${S.billingToggleHTML('billingPick')}</span>
-          <span class="ind-pr-pick"><label class="ind-select"><span>Edition</span><select id="indTool">${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></span>
+          <span class="ind-pr-pick"><label class="ind-select"><span>Tool</span><select id="indTool">${eds.map(e => `<option value="${e.slug}">${e.name}</option>`).join('')}</select>${S.I('chevron-down', 24)}</label></span>
         </div>
         ${eds.map((e, i) => `<div class="ind-pr-pane" data-tool="${e.slug}" data-save="${e.page.plans.saveLabel || ''}"${i ? ' hidden' : ''}>${pane(e)}</div>`).join('')}
       </div>
