@@ -6383,14 +6383,9 @@ window.FS = (() => {
     // with each role's limit, the RM2,400 discount landing in the manager's band, then the route it took and the log line below
     vh3Limit: () => {
       const I = window.FI.icon;
-      const types = ['Discount', 'Trade-in value', 'Price change', 'Refund'];
       const seg = [['user', 'Sales', 'Up to RM1,000', ''], ['users', 'Manager', 'Up to RM3,000', 'is-on'], ['building-2', 'Head office', 'Above RM3,000', '']];
       return `
       <div class="lx vh vh-lim vh3-lim">
-        <div class="vh3-lim__top">
-          <span class="vh3-lim__types">${types.map((t, i) => `<span class="${i ? '' : 'is-on'}">${t}</span>`).join('')}</span>
-          <span class="vh3-lim__branch">${I('map-pin', 14)}Petaling Jaya</span>
-        </div>
         <span class="vh-lim__tag" style="--x:62%">RM2,400 off · D-1182</span>
         <div class="vh-lim__bar">${seg.map(([ic, t, l, c]) => `<span class="${c}">${I(ic, 16)}${t}<small>${l}</small></span>`).join('')}<i class="vh-lim__pin" style="--x:62%"></i></div>
         <div class="vh-lim__ticks"><small style="--x:33.3%">RM1,000</small><small style="--x:66.6%">RM3,000</small></div>
