@@ -1744,6 +1744,11 @@
       const h = Math.max(0, ...els.map(el => el.offsetHeight));
       if (els.length > 1) els.forEach(el => { el.style.minHeight = h + 'px'; });
     });
+    // Buttons on one line (12/16, user, Figma Tessera row): a card with a note or a trial line no longer sits its button lower
+    const btns = $$(':scope > .pr-card > .btn', row);
+    btns.forEach(b => { b.style.marginTop = ''; });
+    const top = Math.max(0, ...btns.map(b => b.offsetTop));
+    btns.forEach(b => { if (top > b.offsetTop) b.style.marginTop = (top - b.offsetTop) + 'px'; });
   });
   alignLeads(); addEventListener('resize', () => alignLeads()); document.fonts && document.fonts.ready.then(() => alignLeads());
   // Launch updates form on tool pages

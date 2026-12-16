@@ -6631,9 +6631,9 @@ window.FD = (() => {
             "foot": "Prices in US dollars per month, before tax, from the Pulse pricing page (ai.formeeholdings.com/pricing, checked 4 Dec 2026). Monthly credits do not roll over.",
             "items": [
               { "name": "Free Trial", "lead": "Try Pulse once, no plan needed.", "price": "$0", "unit": "one time", "note": "40 credits to try it.", "cta": "visit", "checks": ["40 credits, one time", "8s videos at 720p", "1 brand, 1 member"] },
-              { "name": "Basic", "lead": "For one brand posting every week.", "m": 49, "a": 42, "note": "Billed $500 a year on Annual.", "cta": "visit", "checks": ["200 credits a month", "8s videos at 720p", "1 brand, 1 member, 1 custom voice"] },
-              { "name": "Standard", "lead": "For teams with a few brands.", "m": 129, "a": 110, "rec": true, "note": "Billed $1,316 a year on Annual.", "cta": "visit", "checks": ["520 credits a month", "8s and 16s videos at 1080p", "3 brands, 3 members, 3 custom voices"] },
-              { "name": "Premium", "lead": "For agencies and many brands.", "m": 299, "a": 254, "note": "Billed $3,050 a year on Annual.", "cta": "visit", "checks": ["1,200 credits a month", "Videos up to 30s at 1080p", "10 brands, 5 members, 5 custom voices"] }
+              { "name": "Basic", "lead": "For one brand posting every week.", "m": 49, "a": 42, "cta": "visit", "checks": ["200 credits a month", "8s videos at 720p", "1 brand, 1 member, 1 custom voice"] },
+              { "name": "Standard", "lead": "For teams with a few brands.", "m": 129, "a": 110, "rec": true, "cta": "visit", "checks": ["520 credits a month", "8s and 16s videos at 1080p", "3 brands, 3 members, 3 custom voices"] },
+              { "name": "Premium", "lead": "For agencies and many brands.", "m": 299, "a": 254, "cta": "visit", "checks": ["1,200 credits a month", "Videos up to 30s at 1080p", "10 brands, 5 members, 5 custom voices"] }
             ]
           }
         },
@@ -8070,7 +8070,7 @@ window.FD = (() => {
             ],
             [
               "How is AI CRM priced?",
-              "Ten editions (AutoPulse, BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, KinderPulse CRM, LegalCRM, Marine and Aquatic CRM and RetailPulse) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. AutoPulse, LegalCRM and Marine and Aquatic CRM use them for now, without Scale. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM, Defence CRM, Tessera IT CRM and Sports CRM have their own plans, shown on their pages."
+              "Ten editions (AutoPulse, BuildPulse, CarePulse, EduPulse CRM, EstatePulse, HospitalityPulse, KinderPulse CRM, LegalCRM, Marine and Aquatic CRM and RetailPulse) share the launch plans: $49, $99 or $199 a month, 20% off with annual billing. MarketPulse, Logistics CRM, Kinetic, Well-being & Fitness CRM, AgriCore CRM, Defence CRM, Tessera IT CRM and Sports CRM have their own plans, shown on their pages."
             ],
             [
               "How can I try an edition?",
