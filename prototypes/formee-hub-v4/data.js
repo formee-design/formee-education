@@ -11884,17 +11884,17 @@ window.FD = (() => {
             {
               "chip": "On site",
               "brief": "A residential building site with timber wall frames going up on a concrete slab, two carpenters at work, clear morning sky",
-              "src": ""
+              "src": "assets/crm/buildpulse-1.jpg"
             },
             {
               "chip": "Site walk",
               "brief": "A site supervisor in a hi-vis vest and hard hat walking past a framed house, checking a phone",
-              "src": ""
+              "src": "assets/crm/buildpulse-2.jpg"
             },
             {
               "chip": "Handover",
               "brief": "A finished new single-storey home at handover, a builder walking through the front door with the owners",
-              "src": ""
+              "src": "assets/crm/buildpulse-3.jpg"
             }
           ]
         },
