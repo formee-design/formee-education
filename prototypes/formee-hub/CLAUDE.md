@@ -681,3 +681,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-16: prototypes/formee-com/index.html Docs의 md 내려받기 링크 다시 뺌(사용자: html 하나만 남김)
 - 2026-12-16: all-products-summary 1장 표 테스트 서버 링크 7개 추가(사용자): BigBrother Staff·Member, Watchdog, AgriCore, LegalCRM, Marine and Aquatic, Sports CRM. "Sports CRM (Primeform)"·"Sports CRM (BigBrother)" 이름은 주소 이름대로 배치, 안내 줄 24개·제품 22개로
 - 2026-12-16: 테스트 서버 정정(사용자): bigbrother-dev(Staff·Member)는 Sports CRM 줄로, sports-dev는 Primeform 줄로. BigBrother는 다시 "-"
+- 2026-12-16: 테스트 서버 Lumina for Kids(lumina-dev.formee.com) 추가(사용자), 안내 줄 25개·제품 23개로

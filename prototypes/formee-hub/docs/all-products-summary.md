@@ -3,7 +3,7 @@
 ## 1. 전체 한눈에 보기
 
 제품 44개를 사이트 산업별로 나눈 표. 단독 제품 25개가 먼저(업종 공통인 Across Industries 2개는 그 끝), AI CRM 에디션 19개가 뒤에 있음. 제품 이름 아래 번호를 누르면 2장의 해당 제품 정리로 이동.
-- 테스트 서버: 12/15 전달받은 링크 17개(제품 16개, HR Module 링크는 나중에 따로 받음) + 12/16 7개(제품 6개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM), 모두 24개(제품 22개). 12/16에 "Sports CRM (Primeform)"으로 받은 sports-dev는 Primeform, "Sports CRM (BigBrother)"로 받은 bigbrother-dev(Staff·Member)는 Sports CRM 서버(사용자 확인, 주소 이름에 bigbrother가 들어 있지만 BigBrother 제품 아님). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
+- 테스트 서버: 12/15 전달받은 링크 17개(제품 16개, HR Module 링크는 나중에 따로 받음) + 12/16 8개(제품 7개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM, Lumina for Kids), 모두 25개(제품 23개). 12/16에 "Sports CRM (Primeform)"으로 받은 sports-dev는 Primeform, "Sports CRM (BigBrother)"로 받은 bigbrother-dev(Staff·Member)는 Sports CRM 서버(사용자 확인, 주소 이름에 bigbrother가 들어 있지만 BigBrother 제품 아님). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
 - 가격: 12/15 사이트(hub v4) 가격 그대로. 플랜마다 월 요금, 연간 결제가 있으면 괄호 안에 연간 월 환산과 연 합계(사이트에 있는 경우), 그 아래 할인·번들·추가 요금·최소 인원 등 사이트에 적힌 옵션. $는 미국 달러, A$는 호주 달러. 미정이거나 현장별 견적인 제품은 Talk to Our Team
 
 | # | 제품 | 산업 · 종류 | 한 줄로 | 실제 상태 | 테스트 서버 | 가격 (사이트) |
@@ -22,7 +22,7 @@
 | 12 | Iceman (2-16) | Security | 도로공사·건설 현장에서 신호수(STOP/SLOW), 콘 설치, 자재 운반, 결빙 제거, 현장 차량 운전 5가지 역할을 바꿔 가며 하는 휴머노이드 + 클라우드 관제 플랫폼 (스키장 정설 플러그인은 장기) | 코드 일부 동작 (테스트 Python 239 + 콘솔 14, 전체 개수 주장 없음. 로봇·센서·안전 펌웨어·배포 0, 전부 시뮬레이션. 풀린 폴더는 중간본, 최신은 phase-10-sim.zip) | - | Talk to Our Team (현장별 견적) |
 | 13 | LMS (2-19) | Education | 호주 고등교육기관용 학습관리시스템 (AI 채점, 과목 초안, 학업 위험 학생, AI 튜터) | 코드 일부 동작 | - | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 · Education 번들(LMS, SMS, Course Design, Marking & Grading) 25% 할인 |
 | 14 | SMS (2-30) | Education | 호주 고등교육기관용 학생관리시스템 (문의, 입학, 시간표, 출석, 수납) | 코드 일부 동작 (이메일, 정부 보고 TCSI는 stub) | Staff [sms-staff-dev.formee.com](https://sms-staff-dev.formee.com) · Student [sms-student-dev.formee.com](https://sms-student-dev.formee.com) | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 · Education 번들(LMS, SMS, Course Design, Marking & Grading) 25% 할인 |
-| 15 | Lumina (2-21) | Education | Prep부터 Year 12까지 아이용 AI 학습 앱 (AI 튜터, 책 읽기, 교사 도구) | 코드 일부 동작 (AI·결제 시뮬레이션, 과목 레슨 미구현) | - | Family $129/yr (자녀 1명 Student $59/yr) · Teacher Free (Teacher Pro $79/yr) · School $2,990/yr (교사 10명, 더 큰 플랜은 문의) · 연 단위 결제만 |
+| 15 | Lumina (2-21) | Education | Prep부터 Year 12까지 아이용 AI 학습 앱 (AI 튜터, 책 읽기, 교사 도구) | 코드 일부 동작 (AI·결제 시뮬레이션, 과목 레슨 미구현) | [lumina-dev.formee.com](https://lumina-dev.formee.com) | Family $129/yr (자녀 1명 Student $59/yr) · Teacher Free (Teacher Pro $79/yr) · School $2,990/yr (교사 10명, 더 큰 플랜은 문의) · 연 단위 결제만 |
 | 16 | Course Design (2-9) | Education | 새 과정을 사업 제안서부터 인가 매핑, 과목, 수업 자료까지 AI 초안 + 사람 검토로 만드는 4단계 커리큘럼 설계 도구 | 단일 HTML React 프로토타입. 백엔드·저장·연동 없음, AI 3곳만 Claude 아티팩트 안에서 실제 호출, 나머지 스캔·벤치마크·내보내기·승인은 목업 | - | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 · Education 번들(LMS, SMS, Course Design, Marking & Grading) 25% 할인 |
 | 17 | Marking & Grading Tool (2-23) | Education | 루브릭 기준별로 AI가 점수와 피드백 초안을 쓰고 채점자가 수락·수정·거절, 코디네이터가 공개하는 채점 보조 기능 | 코드 일부 동작 (LMS 안에서만, 채점 흐름 실코드 + 테스트, AI는 가짜 모델로만 테스트, 실제 제출물 UAT 0) | - | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 · Education 번들(LMS, SMS, Course Design, Marking & Grading) 25% 할인 |
 | 18 | AI Human Rights Stack (2-1) | Health | 동의, 사생활, 사람의 최종 결정을 매번 먼저 검사하는 요양원·병원·치과용 AI 플랫폼 | 코드 일부 동작 (테스트 461, 낙상 감지는 규칙 기반, 편향 데이터는 가짜) | - | Talk to Our Team (현장별 견적) |
@@ -8822,7 +8822,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 - 가격: 폴더에 3벌(코드 RM 회사당, 가격 보고서 권장안 RM, Deck USD 좌석당). 1장 표에는 코드 가격을 적고 나머지는 2-44에
 - 디자인 시안 2장 + 실제 앱 캡처 2장 있음. 인터넷 주소·테스트 서버 링크 없음(매뉴얼 주소는 전부 localhost)
 
-12/16 추가 2: 1장 표 테스트 서버 링크 7개 추가(제품 6개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM Staff·Member). 사용자 확인으로 bigbrother-dev는 Sports CRM 서버(BigBrother 제품 아님), sports-dev는 Primeform. 링크는 열어 보지 않음
+12/16 추가 2: 1장 표 테스트 서버 링크 7개 추가(제품 6개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM Staff·Member). 사용자 확인으로 bigbrother-dev는 Sports CRM 서버(BigBrother 제품 아님), sports-dev는 Primeform. 같은 날 Lumina for Kids(lumina-dev) 1개 더 추가. 링크는 열어 보지 않음
 
 ### 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.
