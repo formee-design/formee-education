@@ -11361,17 +11361,17 @@ window.FD = (() => {
             {
               "chip": "Open home",
               "brief": "A Saturday open home in a bright living room, an agent talking with a couple, a few visitors looking around",
-              "src": ""
+              "src": "assets/crm/estatepulse-1.jpg"
             },
             {
               "chip": "For sale",
               "brief": "The front of a modern suburban family home in afternoon light, neat garden, no sign text visible",
-              "src": ""
+              "src": "assets/crm/estatepulse-2.jpg"
             },
             {
               "chip": "Rentals",
               "brief": "A property manager doing a routine inspection in a tidy apartment kitchen, holding a tablet, taking a photo",
-              "src": ""
+              "src": "assets/crm/estatepulse-3.jpg"
             }
           ]
         },
@@ -12449,17 +12449,17 @@ window.FD = (() => {
             {
               "chip": "Warehouse",
               "brief": "A wide warehouse aisle with pallet racking, a forklift moving a pallet, cool daylight from high windows",
-              "src": ""
+              "src": "assets/crm/logistics-crm-1.jpg"
             },
             {
               "chip": "At the port",
               "brief": "Stacked shipping containers at a port at dusk, a gantry crane in the background, no company names visible",
-              "src": ""
+              "src": "assets/crm/logistics-crm-2.jpg"
             },
             {
               "chip": "On the road",
               "brief": "A truck being loaded at a loading dock, a worker guiding pallets in with a pallet jack",
-              "src": ""
+              "src": "assets/crm/logistics-crm-3.jpg"
             }
           ]
         },
@@ -14753,17 +14753,17 @@ window.FD = (() => {
             {
               "chip": "In the paddock",
               "brief": "A farmer standing in a green paddock at golden hour, checking a phone, cattle grazing in the background",
-              "src": ""
+              "src": "assets/crm/agricore-1.jpg"
             },
             {
               "chip": "In the yards",
               "brief": "Cattle moving through timber stock yards, a worker in a wide-brim hat guiding them, dust in the light",
-              "src": ""
+              "src": "assets/crm/agricore-2.jpg"
             },
             {
               "chip": "At the shed",
               "brief": "A produce packing shed with crates being loaded onto a small truck, two workers, open roller door",
-              "src": ""
+              "src": "assets/crm/agricore-3.jpg"
             }
           ]
         },
