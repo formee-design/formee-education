@@ -805,7 +805,7 @@
         </div>`;
     };
     // Product films (12/15, user): real films replace the 'coming soon' placeholder; files in assets/films/<slug>.mp4 + -poster.jpg
-    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', retailpulse: 'assets/films/retailpulse' };
+    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic' };
     // Hero frame (2026-11-30): every tool shows a 'Product film coming soon' placeholder until real product films exist.
     // A dimmed dashboard sketch in the industry colour sits behind the badge. The old hero scene/shot data stays in data.js for later.
     const filmSoon = `

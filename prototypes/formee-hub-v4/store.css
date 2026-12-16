@@ -10902,7 +10902,8 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 /* Places photo chip = Figma Formee / Photo Chip (416:45321, 12/15): white 70% glass with 20px background blur, popover shadow, Text/sm Medium neutral-800, 16 left / 18 bottom */
 .plc__item figcaption { bottom: calc(var(--spacing-lg) + var(--spacing-2)); background: color-mix(in srgb, var(--color-neutral-0) 70%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-medium); color: var(--color-neutral-800); }
 /* Product film heroes bigger (12/15, user: as big as the layout allows): text 5 / film 7 of the container, film fills its column */
-.tool-hero__grid--film { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--spacing-5xl); }
+/* 12/16 (user, Figma 999:246418): text column 512 (was 5/7 = 513), film 720 at full width; 512 : 720 keeps the ratio when narrower */
+.tool-hero__grid--film { grid-template-columns: minmax(0, 512fr) minmax(0, 720fr); gap: var(--spacing-5xl); }
 .tool-hero__grid--film .tp-filmvid { width: 100%; }
 @media (max-width: 767px) { .tool-hero__grid--film { grid-template-columns: 1fr; gap: var(--spacing-3xl); } }
 /* Health card (12/15, Figma Tool=AI Human Rights Stack Card): only the Wattle House plan, centred, 295 wide from the top */
