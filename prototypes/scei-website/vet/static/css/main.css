@@ -608,6 +608,21 @@ h4.block-h { font-size: 16px; line-height: 24px; }
 .test-table td { font: 400 14px/20px var(--font-body); color: var(--text-soft); }
 .test-table td span, .test-table td strong { display: block; }
 .test-table td strong { margin-top: 4px; font-weight: 600; color: var(--text); }
+/* EAP: English level table and pathway diagrams (Entry Requirements, Pathways) */
+.level-table thead th { background: var(--bg-tint); font: 700 12px/16px var(--font-body); }
+.level-table thead th:first-child { border-top-left-radius: var(--radius-sm); }
+.level-table thead th:last-child { border-top-right-radius: var(--radius-sm); }
+.level-table td { font: 400 14px/20px var(--font-body); }
+.level-table td:first-child { font-weight: 600; }
+/* Column widths match Figma (806:21888): 740 table, 8px side padding so no word breaks */
+.level-table { table-layout: fixed; }
+.level-table th, .level-table td { padding: 12px 8px; }
+.level-table th:nth-child(1) { width: 130px; } .level-table th:nth-child(2), .level-table th:nth-child(3), .level-table th:nth-child(4) { width: 96px; }
+.level-table th:nth-child(5) { width: 116px; } .level-table th:nth-child(6) { width: 110px; } .level-table th:nth-child(7) { width: 94px; }
+.pathway-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pathway-links a { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font: 700 16px/24px var(--font-body); text-decoration: none; }
+.pathway-links a:hover { border-color: var(--primary); }
+.pathway-links img { width: 100%; height: auto; border-radius: 4px; }
 .intake-table th { width: 188px; font: 600 14px/24px var(--font-body); color: var(--text-soft); }
 .intake-table td span { display: block; }
 .intake-table td span + span { margin-top: 4px; }
@@ -743,6 +758,15 @@ h4.block-h { font-size: 16px; line-height: 24px; }
   .test-table, .test-table tbody, .test-table tr, .test-table th, .test-table td { display: block; width: auto !important; }
   .test-table { border: 0; }
   .test-table thead { display: none; }
+  .level-table thead { display: none; }
+  .level-table, .level-table tbody, .level-table tr, .level-table td { display: block; }
+  .level-table { border: 0; background: none; }
+  .level-table tbody { display: flex; flex-direction: column; gap: 12px; }
+  .level-table tr { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+  .level-table td::before { content: attr(data-label); display: block; margin-bottom: 4px; font: 700 13px/18px var(--font-body); color: var(--text-soft); }
+  .level-table { table-layout: auto; }
+  .level-table td { padding: 12px 14px; }
+  .pathway-links { grid-template-columns: 1fr; }
   .test-table tbody { display: flex; flex-direction: column; gap: 12px; }
   .test-table tr { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
   .test-table td::before { content: attr(data-label); display: block; margin-bottom: 4px; font: 700 13px/18px var(--font-body); color: var(--text); }
