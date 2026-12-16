@@ -6227,6 +6227,120 @@ window.FS = (() => {
         <p class="vh-b vh-b--ai vh-svc__msg"><span class="vh-ai">${I('sparkles', 12)}Draft</span>Your service is nearly due. Book Tuesday?</p>
       </div>`;
     },
+    /* ---------- AutoPulse feature pictures v2 (12/16, user: the v1 pictures above looked too simple next to other tools).
+       BuildPulse card style (bd- classes): one working list plus one or two side cards. v1 (vhRecord, vhChat, vhLimit, vhFin, vhSvc)
+       stays above for rollback. Customers, plates, deals and amounts are invented examples. No bank, JPJ or messaging app shown. ---------- */
+    // One record: a customer's timeline from enquiry to service, tagged by team, and both teams reading the same history
+    vh2Record: () => {
+      const I = window.FI.icon;
+      const ev = [['message-circle', 'Enquiry', 'White SUV · 2 Mar', 'Sales', 'blue'], ['key-round', 'Test drive', 'Sat 10:00 · 5 Mar', 'Sales', 'blue'], ['car', 'Bought', 'Handed over 18 Mar', 'Sales', 'blue'], ['wrench', 'First service', '10,000 km · 2 Sep', 'Workshop', 'neutral'], ['calendar-check', 'Next service', 'Due at 20,000 km', 'Workshop', 'orange']];
+      return `
+      <div class="lx bd bd-f vh2">
+        <div class="ed-card vh2-rec">
+          <div class="ed-h"><span class="ui-avatar ui-avatar--rose">AR</span><span><b>Aisha Rahman</b><small>Customer since March</small></span></div>
+          <ol class="vh2-tl">${ev.map(([ic, t, d, team, k], i) => `<li class="${i === ev.length - 1 ? 'is-next' : ''}"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${t}</b><small>${d}</small></span><span class="ui-chip ui-chip--${k}">${team}</span></li>`).join('')}</ol>
+        </div>
+        <div class="bd-col">
+          <div class="ed-card">
+            <div class="ed-h">${I('users', 16)}<span><b>Same history for</b></span></div>
+            <div class="bd-chk">${I('circle-check', 14)}<span>Sales team</span></div>
+            <div class="bd-chk">${I('circle-check', 14)}<span>Workshop</span></div>
+          </div>
+          <div class="ed-card vh2-car">${I('car', 16)}<span><b>White SUV</b><small>Bought here · 9,800 km since</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Messages first: chat, email, missed calls and web forms in one inbox, and the open thread with a drafted reply the team sends
+    vh2Chat: () => {
+      const I = window.FI.icon;
+      const inbox = [['message-circle', 'Aisha R.', 'White SUV still there?', 'Drafted', 'blue'], ['mail', 'Daniel Tan', 'Trade-in for my hatchback', 'Drafted', 'blue'], ['phone-missed', 'Farid Ismail', 'Missed call · 9:12', 'Call back', 'orange'], ['globe', 'Mei Ling', 'Web form · Test drive', 'Booked', 'green']];
+      return `
+      <div class="lx bd bd-f vh2">
+        <div class="ed-card bd-inbox">
+          <div class="ed-h">${I('inbox', 16)}<span><b>All messages</b></span><span class="ui-chip ui-chip--neutral">4 new</span></div>
+          ${inbox.map(([ic, who, t, st, k]) => `<div class="bd-row"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${who}</b><small>${t}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+        </div>
+        <div class="ed-card bd-thread">
+          <div class="ed-h">${I('message-circle', 16)}<span><b>Aisha R.</b></span></div>
+          <p class="bd-say">Is the white SUV still available?</p>
+          <div class="bd-draft">
+            <small>${I('sparkles', 12)}AI draft</small>
+            <p>Yes, it is. Would you like a test drive this Saturday?</p>
+            <div class="bd-slots"><span class="bd-slot is-on"><b>1</b><span>Sat 10:00 am</span></span><span class="bd-slot"><b>2</b><span>Sat 2:00 pm</span></span></div>
+          </div>
+          <div class="bd-foot"><span class="rc-btn">${I('pencil', 12)}Edit</span><span class="rc-btn rc-btn--dark">${I('send', 12)}Send</span></div>
+        </div>
+      </div>`;
+    },
+    // Approval limits: a limits table by role for one branch, and a discount over the sales limit waiting for the manager, then logged
+    vh2Limit: () => {
+      const I = window.FI.icon;
+      const roles = ['Sales', 'Manager', 'Head office'];
+      const rows = [['Discount', ['RM1,000', 'RM3,000', 'Above']], ['Trade-in value', ['', 'RM2,000', 'Above']], ['Price change', ['', 'RM1,500', 'Above']], ['Refund', ['', '', 'Any']]];
+      return `
+      <div class="lx bd bd-f vh2">
+        <div class="ed-card vh2-lim">
+          <div class="ed-h">${I('user-check', 16)}<span><b>Approval limits</b><small>Petaling Jaya branch</small></span></div>
+          <div class="vh2-lim__grid"><span></span>${roles.map(r => `<b>${r}</b>`).join('')}
+            ${rows.map(([t, v]) => `<span>${t}</span>${v.map(x => x ? `<i>${x}</i>` : '<i class="is-no">-</i>').join('')}`).join('')}
+          </div>
+        </div>
+        <div class="bd-col">
+          <div class="ed-card bd-appr">
+            <div class="ed-h">${I('receipt', 16)}<span><b>RM2,400 discount</b><small>Over the RM1,000 sales limit</small></span></div>
+            <div class="bd-to"><span class="ui-avatar ui-avatar--blue">LW</span><span><b>Lim Wei</b><small>Branch manager</small></span></div>
+            <span class="bd-btns"><span class="rc-btn">Decline</span><span class="rc-btn rc-btn--dark">${I('check', 12)}Approve</span></span>
+          </div>
+          <div class="ed-card vh2-log">${I('history', 16)}<span><b>Approved by Lim Wei</b><small>Logged on deal D-1182 · 10:42</small></span></div>
+        </div>
+      </div>`;
+    },
+    // Finance pack: the documents for one hire-purchase application, the ID number masked, one document missing, and a request drafted
+    vh2Fin: () => {
+      const I = window.FI.icon;
+      const docs = [['id-card', 'IC', '******-10-5521', 1], ['id-card', 'Driving licence', 'Checked', 1], ['file-text', 'Payslips', '3 months', 1], ['landmark', 'Bank statement', 'Missing', 0], ['file-check', 'Booking form', 'Signed', 1]];
+      return `
+      <div class="lx bd bd-f vh2">
+        <div class="ed-card vh2-pack">
+          <div class="ed-h">${I('file-check', 16)}<span><b>Finance pack</b><small>Deal D-1182 · Aisha Rahman</small></span><span class="ui-chip ui-chip--orange">4 of 5</span></div>
+          <span class="bd-bar vh2-pack__bar"><i></i></span>
+          ${docs.map(([ic, t, d, ok]) => `<div class="bd-row${ok ? '' : ' is-miss'}"><span class="bd-ico">${I(ic, 14)}</span><span class="bd-row__t"><b>${t}</b><small>${d}</small></span>${I(ok ? 'circle-check' : 'circle-alert', 16)}</div>`).join('')}
+        </div>
+        <div class="bd-col">
+          <div class="ed-card bd-flag">${I('triangle-alert', 16)}<span><b>Not ready for the bank</b><small>1 document missing</small></span></div>
+          <div class="ed-card bd-req">
+            <small>${I('sparkles', 12)}AI draft</small>
+            <p>Could you send your bank statements for the last 3 months?</p>
+            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('send', 12)}Send</span></span>
+          </div>
+          <div class="ed-card vh2-mask">${I('eye-off', 16)}<span><b>ID numbers masked</b></span></div>
+        </div>
+      </div>`;
+    },
+    // Service: today's workshop bookings with jobs and parts, and a car nearing its next service with the reminder drafted for the team
+    vh2Svc: () => {
+      const I = window.FI.icon;
+      const jobs = [['9:00', 'Toyota sedan', 'Service 40,000 km', 'In bay', 'blue'], ['10:30', 'Honda hatchback', 'Brake pads', 'Parts in', 'green'], ['11:00', 'Proton SUV', 'Aircon check', 'Waiting', 'orange'], ['2:00', 'Perodua MPV', 'Service 20,000 km', 'Booked', 'neutral']];
+      return `
+      <div class="lx bd bd-f vh2">
+        <div class="ed-card vh2-shop">
+          <div class="ed-h">${I('wrench', 16)}<span><b>Workshop today</b><small>Tue 12 Mar · 4 bookings</small></span></div>
+          ${jobs.map(([t, car, job, st, k]) => `<div class="bd-row"><span class="bd-num">${t}</span><span class="bd-row__t"><b>${car}</b><small>${job}</small></span><span class="ui-chip ui-chip--${k}">${st}</span></div>`).join('')}
+        </div>
+        <div class="bd-col">
+          <div class="ed-card vh2-due">
+            <div class="ed-h">${I('gauge', 16)}<span><b>Aisha's SUV</b><small>19,400 km</small></span></div>
+            <span class="bd-bar"><i></i></span>
+            <small class="vh2-due__k">600 km to go · due at 20,000 km</small>
+          </div>
+          <div class="ed-card bd-req">
+            <small>${I('sparkles', 12)}AI draft</small>
+            <p>Your service is nearly due. Would Tuesday at 9:00 suit?</p>
+            <span class="bd-btns"><span class="rc-btn rc-btn--dark">${I('send', 12)}Send</span></span>
+          </div>
+        </div>
+      </div>`;
+    },
     /* ---------- Tessera IT CRM (v4, 12/10): AI CRM edition, tx- prefix. One picture per feature, few words (user 12/10).
        Clients, times and amounts are invented examples. No accounting, RMM or messaging service shown as connected. ---------- */
     // Lead to invoice: one won deal branches into the agreement, the tickets and the monthly bill

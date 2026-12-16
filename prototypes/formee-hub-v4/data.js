@@ -15053,6 +15053,7 @@ window.FD = (() => {
         },
         "journey": {
           "type": "baton",
+          "look": "cards",
           "title": "Who signs off each step of a sale.",
           "text": "Agents draft. The people you choose approve.",
           "lanes": [
@@ -15064,6 +15065,7 @@ window.FD = (() => {
               "t": "Enquiry",
               "icon": "message-square",
               "draft": "A reply to every message",
+              "prev": [["languages", "In the customer's language"], ["user", "Customer record made"]],
               "who": "Sales executive",
               "ok": "Test drive offered"
             },
@@ -15071,6 +15073,7 @@ window.FD = (() => {
               "t": "Deal",
               "icon": "handshake",
               "draft": "Price and trade-in offer",
+              "prev": [["receipt", "Price inside your rules"], ["car", "Trade-in value checked"]],
               "who": "Branch manager",
               "ok": "Discount inside your limit"
             },
@@ -15078,6 +15081,7 @@ window.FD = (() => {
               "t": "Finance",
               "icon": "landmark",
               "draft": "The pack for the bank",
+              "prev": [["file-check", "Paperwork pack built"], ["eye-off", "Customer details masked"]],
               "who": "Finance officer",
               "ok": "Every document in"
             },
@@ -15085,6 +15089,7 @@ window.FD = (() => {
               "t": "Handover",
               "icon": "key-round",
               "draft": "Transfer papers",
+              "prev": [["key-round", "The car, papers and keys"], ["wrench", "First service date suggested"]],
               "who": "Sales manager",
               "ok": "First service booked"
             }
@@ -15099,7 +15104,7 @@ window.FD = (() => {
               "The whole history at a glance",
               "No copying between teams"
             ],
-            "visual": "scene:vhRecord",
+            "visual": "scene:vh2Record",
             "still": true
           },
           {
@@ -15110,7 +15115,7 @@ window.FD = (() => {
               "A reply drafted for each message",
               "Your team sends it"
             ],
-            "visual": "scene:vhChat",
+            "visual": "scene:vh2Chat",
             "still": true
           },
           {
@@ -15134,7 +15139,7 @@ window.FD = (() => {
               "The right person approves",
               "Every approval logged"
             ],
-            "visual": "scene:vhLimit",
+            "visual": "scene:vh2Limit",
             "still": true
           },
           {
@@ -15145,7 +15150,7 @@ window.FD = (() => {
               "Missing documents shown",
               "ID numbers masked"
             ],
-            "visual": "scene:vhFin",
+            "visual": "scene:vh2Fin",
             "still": true
           },
           {
@@ -15156,7 +15161,7 @@ window.FD = (() => {
               "Reminders before the service is due",
               "Sent by your team"
             ],
-            "visual": "scene:vhSvc",
+            "visual": "scene:vh2Svc",
             "still": true
           }
         ],

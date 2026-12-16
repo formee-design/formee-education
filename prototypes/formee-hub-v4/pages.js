@@ -931,6 +931,28 @@
           <span class="bat__lane bat__lane--bot">${S.I('user-check', 16)}${j.lanes[1]}</span>
           ${j.steps.map((st, i) => `<div class="bat__ok" style="grid-column:${i + 2}"><span class="bat__who"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('')}</i>${st.who}</span><span class="bat__check">${S.I('circle-check', 16)}${st.ok}</span></div>`).join('')}
         </div>`;
+    // baton v2 (AutoPulse 12/16, user: graphic looked thin next to other tools): one column per step with the industry gradient
+    // icon, the agent's draft as a small card with a preview (st.prev: [[icon, text]]), an arrow down, then who approves it.
+    // Used when j.look === 'cards'; LegalCRM keeps the two-lane baton above.
+    const ini = w => w.split(' ').map(x => x[0].toUpperCase()).join('').slice(0, 2);
+    const baton2 = j => `
+        <ol class="bt2 r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
+          <li class="bt2__col">
+            <div class="bt2__head"><span class="bt2__ico">${S.I(st.icon, 22)}</span><span class="bt2__num">Step ${i + 1}</span></div>
+            <h3>${st.t}</h3>
+            <div class="bt2__draft">
+              <span class="bt2__tag">${S.I('sparkles', 14)}${j.lanes[0]}</span>
+              <b>${st.draft}</b>
+              ${st.prev ? `<ul class="bt2__prev">${st.prev.map(([ic, t]) => `<li>${S.I(ic, 14)}<span>${t}</span></li>`).join('')}</ul>` : ''}
+            </div>
+            <span class="bt2__down" aria-hidden="true">${S.I('arrow-down', 14)}</span>
+            <div class="bt2__ok">
+              <span class="bt2__who"><i>${ini(st.who)}</i><span><small>${j.lanes[1]}</small><b>${st.who}</b></span></span>
+              <span class="bt2__check">${S.I('circle-check', 16)}${st.ok}</span>
+            </div>
+            ${i < j.steps.length - 1 ? `<span class="bt2__next" aria-hidden="true">${S.I('arrow-right', 16)}</span>` : ''}
+          </li>`).join('')}
+        </ol>`;
     // rail (Defence 12/13): big numbered step heads joined by a line, then a card with the AI draft, one line and who signs off
     const signoffRail = j => `
         <ol class="signoff signoff--rail r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
@@ -1275,7 +1297,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
-        ${pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? baton(pg.journey) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
+        ${pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? (pg.journey.look === 'cards' ? baton2(pg.journey) : baton(pg.journey)) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         <ol class="tp-flow r up${pg.journey.steps.some(x => x[2]) ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
           <li style="--i:${i}">${ic ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `

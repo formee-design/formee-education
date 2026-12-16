@@ -10997,3 +10997,57 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .ind-tool__thumb .esm-card__h, .ind-tool__thumb .esm-card li { gap: 6px; }
 .ind-tool__thumb .esm-card__held { padding: var(--spacing-xs) 10px; }
 .ind-tool__thumb .esm-pin { gap: 6px; padding: 6px 10px; }
+
+/* Baton v2 (AutoPulse 12/16): one column per step. Gradient icon, the agent's draft as a card with a short preview,
+   an arrow down, then who approves it. LegalCRM keeps .bat. */
+.bt2 { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--spacing-2xl); margin: var(--spacing-4xl) 0 0; padding: 0; list-style: none; }
+.bt2__col { position: relative; display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-2xl); border-radius: var(--radius-3xl); background: var(--color-neutral-50); }
+.bt2__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-xs); }
+.bt2__ico { display: grid; place-items: center; width: var(--spacing-5xl); height: var(--spacing-5xl); border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--color-neutral-0); box-shadow: 0 var(--spacing-sm) var(--spacing-xl) color-mix(in srgb, var(--c2) 28%, transparent); }
+.bt2__num { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--color-neutral-500); }
+.bt2__col h3 { font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.bt2__draft { display: flex; flex-direction: column; gap: var(--spacing-sm); padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); }
+.bt2__tag { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-2) var(--spacing-sm); border-radius: var(--radius-full); background: color-mix(in srgb, var(--c1) 16%, var(--color-neutral-0)); color: color-mix(in srgb, var(--c2) 70%, var(--color-neutral-900)); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); font-weight: var(--font-weight-semibold); }
+.bt2__draft > b { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.bt2__prev { display: flex; flex-direction: column; gap: var(--spacing-xs); margin: 0; padding: var(--spacing-sm) 0 0; list-style: none; border-top: var(--border-width-1) dashed var(--color-neutral-200); }
+.bt2__prev li { display: flex; align-items: center; gap: var(--spacing-sm); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-600); }
+.bt2__prev svg { flex: none; color: var(--color-neutral-400); }
+.bt2__down { align-self: center; display: grid; place-items: center; width: var(--spacing-2xl); height: var(--spacing-2xl); border-radius: var(--radius-full); background: var(--color-neutral-0); color: var(--color-neutral-500); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+.bt2__ok { display: flex; flex-direction: column; gap: var(--spacing-md); padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+.bt2__who { display: flex; align-items: center; gap: var(--spacing-sm); }
+.bt2__who > i { flex: none; display: grid; place-items: center; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); background: var(--color-neutral-900); color: var(--color-neutral-0); font-style: normal; font-size: var(--font-size-text-xs); font-weight: var(--font-weight-semibold); }
+.bt2__who small { display: block; font-size: var(--font-size-text-xs); line-height: var(--line-height-text-xs); color: var(--color-neutral-500); }
+.bt2__who b { display: block; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.bt2__check { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-badge-green-bg); color: var(--color-badge-green-text); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); font-weight: var(--font-weight-medium); }
+.bt2__next { position: absolute; z-index: 1; top: calc(var(--spacing-2xl) + var(--spacing-5xl) / 2); right: calc(var(--spacing-2xl) / -2); display: grid; place-items: center; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); background: var(--color-neutral-0); color: var(--color-neutral-500); box-shadow: 0 0 0 calc(var(--border-width-1) * 4) var(--color-neutral-0), var(--shadow-popover); transform: translate(50%, -50%); }
+@media (max-width: 767px) { .bt2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bt2__next { display: none; } }
+
+/* AutoPulse feature pictures v2 (12/16): BuildPulse card style (.bd), a few AutoPulse-only parts */
+.vh2 .ed-h small { display: block; color: var(--color-neutral-500); }
+.vh2 .ed-h .ui-avatar { width: var(--spacing-2xl); height: var(--spacing-2xl); font-size: var(--font-size-text-3xs); }
+.vh2-rec, .vh2-lim, .vh2-pack, .vh2-shop { flex: 0 0 56%; min-width: 0; }
+.vh2-tl { position: relative; display: flex; flex-direction: column; margin: var(--spacing-sm) 0 0; padding: 0; list-style: none; }
+.vh2-tl::before { content: ""; position: absolute; left: calc(var(--spacing-2xl) / 2); top: var(--spacing-lg); bottom: var(--spacing-lg); width: var(--border-width-1); background: var(--color-neutral-200); }
+.vh2-tl li { position: relative; display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-xs) 0; }
+.vh2-tl li .ui-chip { flex: none; }
+.vh2-tl li.is-next .bd-ico { background: var(--color-neutral-0); color: var(--color-badge-orange-text); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-badge-orange-text); }
+.vh2-car, .vh2-log, .vh2-mask { display: flex; align-items: center; gap: var(--spacing-sm); }
+.vh2-car > svg, .vh2-mask > svg { flex: none; color: var(--c2); }
+.vh2-car small, .vh2-log small { display: block; color: var(--color-neutral-500); }
+.vh2-log > svg { flex: none; color: var(--color-badge-green-text); }
+.vh2-lim__grid { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; column-gap: var(--spacing-sm); }
+.vh2-lim__grid > * { padding: var(--spacing-xs) 0; border-top: var(--border-width-1) solid var(--color-neutral-150); white-space: nowrap; }
+.vh2-lim__grid > b { border-top: 0; font-size: var(--font-size-text-2xs); line-height: var(--line-height-text-2xs); color: var(--color-neutral-600); }
+.vh2-lim__grid > span { color: var(--color-neutral-700); }
+.vh2-lim__grid > i { font-style: normal; font-variant-numeric: tabular-nums; font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+.vh2-lim__grid > i.is-no { font-weight: var(--font-weight-regular); color: var(--color-neutral-300); }
+.vh2-lim__grid > i:nth-child(4n+3):not(.is-no) { color: var(--c2); }
+.vh2 .bd-to small { display: block; color: var(--color-neutral-500); }
+.vh2-pack__bar i { width: 80%; background: var(--color-badge-orange-text); }
+.vh2-pack .bd-row > svg { flex: none; color: var(--color-badge-green-text); }
+.vh2-pack .bd-row.is-miss { margin-inline: calc(var(--spacing-xs) * -1); padding-inline: var(--spacing-xs); border-radius: var(--radius-md); background: var(--bd-gold); }
+.vh2-pack .bd-row.is-miss > svg, .vh2-pack .bd-row.is-miss small { color: var(--color-badge-orange-text); }
+.vh2-pack .bd-row:first-of-type small { font-family: var(--font-family-mono); }
+.vh2-due .bd-bar i { width: 92%; background: var(--color-badge-orange-text); }
+.vh2-due__k { display: block; color: var(--color-badge-orange-text); font-weight: var(--font-weight-medium); }
+.vh2 .bd-flag small { display: block; }
