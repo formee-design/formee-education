@@ -21,11 +21,11 @@ body = re.sub(r'CEO(?! agent| 역할)', 'Zubair', body)
 ids = re.findall(r'<h3 id="(2-(\d+)-[^"]*)"', body)
 sec = {n: sid for sid, n in ids}
 OVERVIEW = '1-전체-한눈에-보기'
-NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
+NEW = {5, 6, 8, 11, 12, 13, 14, 16, 17, 18, 20, 22, 24, 28, 29, 31, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44}   # added 12/05 and 12/08 (old 2-17~2-33), numbers after the 12/09 A-Z renumber
 # (label, section number or None) · 'x' = shown here as a cross-listed AI CRM edition
 GROUPS = [
     ('HR', [('HR Module', 15), ('Crew OS', 10)]),
-    ('Sales and Marketing', [('BlueGen', 4), ('Pulse', 27), ('Reception 24/7', 28), ('SoloPilot', 31), ('Picker', 24),
+    ('Sales and Marketing', [('BlueGen', 4), ('Pulse', 27), ('SoloPilot', 31), ('Picker', 24),
         ('CloseBird', 42), ('PostHub', 43),
         ('#AI CRM 에디션', None),
         ('BuildPulse', 5), ('CarePulse', 6), ('EduPulse CRM', 12), ('EstatePulse', 13),
@@ -41,6 +41,7 @@ GROUPS = [
     ('Childcare', [('Childcare Humanoid Robotics', 7), ('KinderPulse CRM', '17x')]),
     ('Real Estate', [('Plotara', 25), ('EstatePulse', '13x')]),
     ('Sports', [('Primeform', 26), ('Sportsman', 32), ('Kinetic Recreation Cloud', '18x'), ('Well-being &amp; Fitness CRM', '34x'), ('Sports CRM', '41x')]),
+    ('Across Industries', [('Reception 24/7', 28), ('Zira', 44)]),
 ]
 # total = unique products: skip section headers ('#...') and cross-listed editions ('Nx')
 TOTAL = sum(1 for _, items in GROUPS for nm, n in items if not nm.startswith('#') and not isinstance(n, str))
@@ -56,7 +57,7 @@ for g, items in GROUPS:
         tag = '<span class="xl">AI CRM</span>' if cross else ('<span class="nw">new</span>' if num in NEW else '')
         out.append('<a class="pi%s" href="#%s">%s%s</a>' % (' xc' if cross else '', href, name, tag))
     out.append('</details>')
-out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. AI CRM 에디션 12개(+ 12/09 회계·농업·자동차, 12/10 IT·법률·해양·스포츠 CRM)는 Sales and Marketing 소속. "AI CRM" 표시는 업종 페이지에도 보여줄 에디션(Sports, Security는 교차 노출 검토)</div>')
+out.append('<div class="ps">12/08: 새 산업 없이 8개 산업 유지. AI CRM 에디션 12개(+ 12/09 회계·농업·자동차, 12/10 IT·법률·해양·스포츠 CRM)는 Sales and Marketing 소속. "AI CRM" 표시는 업종 페이지에도 보여줄 에디션(Sports, Security는 교차 노출 검토). 12/16: Reception 24/7과 Zira는 사이트 메뉴처럼 Across Industries(업종 공통)</div>')
 out.append('<div class="pt pt2">문서 목차</div></div>')
 panel = ''.join(out)
 body = re.sub(r'<div class="pn">.*?<div class="pt pt2">문서 목차</div></div>', '', body, flags=re.S)
@@ -83,7 +84,7 @@ body = re.sub(r'<h4 id="[^"]*">읽은 파일</h4>(.*?)(?=<h[2-4][ >])',
 
 # 7) product section layout (12/09 trial: 2-12 only). Summary card on top (from the chapter 1 table row), then the h4 blocks
 #    grouped into cards. The md stays as is; only the HTML is rearranged. Add section numbers to LAYOUT to roll it out.
-LAYOUT = {'2-%d' % i for i in range(1, 44)}   # batches 1~5 (2-1~2-33)
+LAYOUT = {'2-%d' % i for i in range(1, 45)}   # batches 1~5 (2-1~2-33)
 GORDER = [('understand', '제품 이해'), ('price', '가격'), ('facts', '사실 확인'), ('extra', '추가 메모'), ('site', '사이트 반영'), ('decide', '결정 필요')]
 GROUPS7 = [
     ('understand', '제품 이해', ['무엇인지', '누구를 위한 것인지', '핵심 특징', '주요 기능']),
@@ -150,6 +151,7 @@ SCREEN = {
     '2-40': ('code', '빌드 없는 HTML·JS 한 페이지 웹 앱, 화면 캡처·목업·로고 없음'),
     '2-41': ('code', 'Jinja2 서버 렌더 화면 약 20개, 화면 캡처·목업·로고 없음'),
     '2-42': ('shot', '실제 웹 앱 캡처 10장(docs/screenshots, 데모 워크스페이스 Pulse Labs)'),
+    '2-44': ('both', '실제 앱 캡처 2장(User Manual) + 디자인 시안 2장(Concept Design), React 화면 코드'),
     '2-43': ('code', 'Tauri 데스크톱 앱(HTML·JS 화면), 화면 캡처·목업 없음, 앱 아이콘만'),
 }
 # "화면 자료" strip (12/09): about 5 representative screens per product for look & feel, logos where there is no screen.
@@ -295,6 +297,10 @@ GALLERY = {
         ('1.jpg', 'What needs me? · 승인 대기와 답장'), ('2.jpg', 'Calls · AI 통화 기록과 한도 안 할인'),
         ('3.jpg', 'Negotiation rules · 비공개 가격 기준'), ('4.jpg', 'Inbox · 사람별 대화 하나'),
         ('5.jpg', '다크 테마 · 아랍어 오른쪽→왼쪽 화면'),
+    ]),
+    '2-44': ('12/16 받은 Zira zip › 02_Zira_Concept_Design.docx 시안 2장 + Zira AI v1.0 - User Manual.docx 실제 앱 캡처 2장 (데모 사용자 aisha, 예시 데이터)', [
+        ('1.jpg', '디자인 시안 · 메인 화면 (Concept Design)'), ('2.jpg', '디자인 시안 · 관리자 Tenants (Concept Design)'),
+        ('3.jpg', '실제 앱 · 메인 화면과 이메일 승인 카드 (User Manual)'), ('4.jpg', '실제 앱 · 업종 고르기 (User Manual)'),
     ]),
     '2-34': ('Well-being & Fitness (Harbour Fitness)/Concept and Design Document v2 (with mockups).docx (목업 22장 중 5장, 데모 스튜디오 Harbour Fitness)', [
         ('1.jpg', 'Home dashboard (Mockup 3)'), ('2.jpg', 'Weekly timetable (Mockup 10)'),
@@ -557,7 +563,9 @@ def _layout(m):
         k, ev = SCREEN[num]
         chips.append('<span class="ch sc sc-%s" title="%s">화면: %s</span>' % (k, ev.replace('"', "'"), SCREEN_LABEL[k]))
     if folder: chips.append('<span class="ch">폴더 가격 %s</span>' % folder.split(' (')[0])
-    if monthly: chips.append('<span class="ch">사이트 %s%s</span>' % (' · '.join(monthly), ' …' if len(re.findall(r'<tr>', pr)) > 4 else ''))
+    if monthly and '사이트(hub v4)에는 아직' in _txt(pr):   # 12/16 Zira: not on the site yet, show the code price only
+        chips.append('<span class="ch">코드 가격 %s</span>' % monthly[0])
+    elif monthly: chips.append('<span class="ch">사이트 %s%s</span>' % (' · '.join(monthly), ' …' if len(re.findall(r'<tr>', pr)) > 4 else ''))
     kf = []
     if row:
         kf.append('<div class="kf"><div class="kf-l">대상</div><div>%s</div></div>' % row[4])
@@ -756,7 +764,7 @@ body = body.replace('</body>', JS + '</body>', 1) if '</body>' in body else body
 
 # 10) chapter 1 table (12/15, merged with the test server / price table): product cell "Name (2-N)" -> name + link to the section,
 #     industry/kind column gets two filters (industry incl. cross-listed pages, kind), price column one plan per line, server links open in a new tab
-IND_ORDER = ['HR', 'Sales and Marketing', 'Security', 'Education', 'Health', 'Childcare', 'Real Estate', 'Sports']
+IND_ORDER = ['HR', 'Sales and Marketing', 'Security', 'Education', 'Health', 'Childcare', 'Real Estate', 'Sports', 'Across Industries']
 _i = body.find('id="1-전체-한눈에-보기"')
 if _i >= 0:
     _j = body.find('</table>', _i)
@@ -798,7 +806,7 @@ if _i >= 0:
             'var rows=[].slice.call(document.querySelectorAll("table.t1 tbody tr"));function go(){var v=bx.filter(function(x){return x.checked}).map(function(x){return x.value}),c=0;'
             'rows.forEach(function(r){var t=r.dataset.ind.split("|"),ok=!v.length||v.some(function(x){return t.indexOf(x)>=0});r.hidden=!ok;if(ok)c++});'
             'var lb=v;sm.textContent=v.length?(v.length>2?"필터: "+v.length+"개 선택":"필터: "+lb.join(", ")):"필터: 전체";sm.title=lb.join(", ");d.classList.toggle("on",v.length>0);'
-            'n.textContent=v.length?("43개 중 "+c+"개"):""}'
+            'n.textContent=v.length?(rows.length+"개 중 "+c+"개"):""}'
             'bx.forEach(function(x){x.onchange=go});document.getElementById("t1-clr").onclick=function(){bx.forEach(function(x){x.checked=false});go()};'
             'document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});go();'
             'var tb=document.querySelector("table.t1"),wr=document.getElementById("t1-wrap"),th=[].slice.call(tb.querySelectorAll("thead th")),R=[0,10,10,23,21,9,27],def=[];'
