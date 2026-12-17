@@ -8251,6 +8251,305 @@ window.FD = (() => {
         "pricingSource": "No PostHub price in the folder or the 12/07 CEO email (summary 2-43: Concept 'not yet decided', Deck 'Free core plus optional Pro; no figure set yet', Benchmark proposes no figure, Manual 'not yet decided'). The code has no pricing, licence or payment code (code rule: 'Nothing you do in PostHub costs money'). Benchmark and Deck prices are competitors', not ours. Consult-type, CEO to confirm, 12/10."
       },
       {
+        "slug": "homereel",
+        "name": "HomeReel",
+        "short": "HomeReel",
+        "app": "https://home-reel-dev.formee.com",
+        "rowScene": "hrlMini",
+        "scene": "hrlMini",
+        "pricing": "contact",
+        "contactNote": "Pricing coming soon",
+        "summary": "Turn phone clips into one captioned video on your own computer.",
+        "desc": "HomeReel joins clips from different phones and cameras into one video, cuts pauses, adds English, Chinese and Malay subtitles, and exports every shape. You approve each version before it is posted to YouTube, Instagram, Facebook Pages or LinkedIn.",
+        "highlights": [
+          [
+            "Clips joined into one video",
+            "Clips from different phones and cameras are matched and joined, with a check at every join.",
+            "film"
+          ],
+          [
+            "Subtitles in four scripts",
+            "English, Simplified and Traditional Chinese, and Malay, as files or burned in.",
+            "languages"
+          ],
+          [
+            "Nothing posts without you",
+            "Each version waits for your approval before it goes out.",
+            "shield-check"
+          ]
+        ],
+        "page": {
+          "order": [
+            "statement",
+            "features",
+            "principles",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "salesNote": "HomeReel runs on your own computer with your own platform connections, so the Formee team plans it with you.",
+          "statement": {
+            "type": "reel",
+            "title": "Many clips in. One video out.",
+            "text": "Clips from your phone are joined, checked at every join and captioned, on your own computer. Nothing posts until you approve it.",
+            "clips": [
+              [
+                "IMG_4821.MOV",
+                "0:42"
+              ],
+              [
+                "IMG_4822.MOV",
+                "1:05"
+              ],
+              [
+                "IMG_4825.MOV",
+                "0:38"
+              ],
+              [
+                "IMG_4830.MOV",
+                "0:51"
+              ]
+            ],
+            "plan": {
+              "title": "Edit plan",
+              "sub": "Brand story reel · 6 s · 4 clips joined",
+              "rows": [
+                [
+                  "0:00",
+                  "On the stoop",
+                  "IMG_4821 · 1.4 s",
+                  "assets/tools/homereel-clip-1.jpg"
+                ],
+                [
+                  "0:01",
+                  "The queue outside",
+                  "IMG_4822 · 1.6 s",
+                  "assets/tools/homereel-clip-2.jpg"
+                ],
+                [
+                  "0:03",
+                  "Cutting the denim",
+                  "IMG_4825 · 1.5 s",
+                  "assets/tools/homereel-clip-3.jpg"
+                ],
+                [
+                  "0:04",
+                  "Times Square",
+                  "IMG_4830 · 1.5 s",
+                  "assets/tools/homereel-clip-4.jpg"
+                ]
+              ],
+              "check": "join checked"
+            },
+            "video": [
+              "assets/tools/homereel-video-en.jpg",
+              "Reels · 9:16 · 1080×1920"
+            ],
+            "langs": [
+              "English",
+              "Chinese (Simplified)",
+              "Chinese (Traditional)",
+              "Malay"
+            ],
+            "gate": "You approve",
+            "gateSub": "Then it posts"
+          },
+          "features": [
+            {
+              "title": "Clips in from any phone",
+              "text": "Scan the code with your phone's camera, enter the PIN shown on your computer and send clips over the same Wi-Fi. Sideways, HDR and HEVC clips are fixed as they arrive.",
+              "points": [
+                "QR upload with a one-time PIN",
+                "USB, SD card and shared folders too",
+                "Rotation and colour fixed on arrival"
+              ],
+              "visual": "scene:hrlImport",
+              "still": true
+            },
+            {
+              "title": "Edit by saying what you want",
+              "text": "Pick a template, say or type the edit and choose the format. HomeReel listens to the clips, plans the edit and puts the video together on your computer.",
+              "points": [
+                "Pauses and filler words cut",
+                "Your logo, intro and outro",
+                "Music lowered under speech"
+              ],
+              "visual": "scene:hrlSay",
+              "still": true
+            },
+            {
+              "title": "Subtitles and every shape",
+              "text": "Add subtitles in English, Simplified or Traditional Chinese and Malay, and export each shape your platforms need.",
+              "points": [
+                "Subtitle files or burned in",
+                "9:16, 1:1, 4:5 and 16:9",
+                "Up to 4K"
+              ],
+              "visual": "scene:hrlShapes",
+              "still": true
+            },
+            {
+              "title": "Approved, then posted",
+              "text": "Each version waits for your approval. Approved posts go to YouTube, Instagram, Facebook Pages and LinkedIn, now or at a time you pick.",
+              "points": [
+                "An edit after approval needs approving again",
+                "A calendar of what is scheduled",
+                "Files ready for X and TikTok to upload yourself"
+              ],
+              "visual": "scene:hrlPost",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "locks",
+            "title": "Rules HomeReel keeps.",
+            "items": [
+              [
+                "shield-check",
+                "Nothing posts without you.",
+                "Approval belongs to one file, caption and account. Change any of them and it waits for you again."
+              ],
+              [
+                "monitor",
+                "Your footage stays on your computer.",
+                "Videos, subtitles and settings are kept on your machine. Only AI requests and the posts you approve go out."
+              ],
+              [
+                "film",
+                "Only your own clips.",
+                "HomeReel works with footage you shot or own, and never downloads other people's posts."
+              ]
+            ],
+            "panel": {
+              "title": "Publish settings",
+              "sub": "Brand story reel · Instagram Reels, Facebook Page",
+              "signIcon": "shield-check",
+              "signLabel": "Approve",
+              "rows": [
+                [
+                  "Approval before posting",
+                  "Asked again after any change",
+                  "sign",
+                  1
+                ],
+                [
+                  "Footage on this computer",
+                  "No HomeReel servers or account",
+                  "lock",
+                  2
+                ],
+                [
+                  "Only your own clips",
+                  "No downloads of other people's posts",
+                  "lock",
+                  3
+                ]
+              ]
+            }
+          },
+          "extra": {
+            "type": "teams",
+            "title": "Built for people who film on their phones.",
+            "text": "From one shop owner to a marketing team.",
+            "items": [
+              [
+                "store",
+                "Small businesses",
+                "Product clips turned into reels with subtitles in three languages.",
+                [
+                  [
+                    "film",
+                    "Brand story reel",
+                    "6 s"
+                  ],
+                  [
+                    "captions",
+                    "Captions",
+                    "Malay"
+                  ],
+                  [
+                    "calendar",
+                    "Instagram Reels",
+                    "Fri 6 pm"
+                  ]
+                ]
+              ],
+              [
+                "mic",
+                "Creators and podcasters",
+                "Long recordings cut into short clips, without uploading the footage anywhere.",
+                [
+                  [
+                    "mic",
+                    "Episode recording",
+                    "48 min"
+                  ],
+                  [
+                    "scissors",
+                    "Pauses cut",
+                    "3 clips"
+                  ],
+                  [
+                    "monitor",
+                    "Kept on this computer",
+                    "Local"
+                  ]
+                ]
+              ],
+              [
+                "users",
+                "Marketing teams",
+                "Your brand kit and templates on every video the team makes.",
+                [
+                  [
+                    "palette",
+                    "Brand kit",
+                    "Logo · intro · outro"
+                  ],
+                  [
+                    "layout-grid",
+                    "Short for every platform",
+                    "Template"
+                  ],
+                  [
+                    "ratio",
+                    "Four shapes",
+                    "9:16 to 16:9"
+                  ]
+                ]
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "Where does HomeReel run?",
+              "On your own computer, on Windows, macOS or Linux. Your videos, subtitles and settings stay on that computer."
+            ],
+            [
+              "Which platforms can it post to?",
+              "YouTube, Instagram, Facebook Pages and LinkedIn, after you approve each post. For X and TikTok it prepares the file for you to upload."
+            ],
+            [
+              "Which subtitle languages does it support?",
+              "English, Simplified Chinese, Traditional Chinese and Malay, as subtitle files or burned into the video."
+            ],
+            [
+              "Which AI does it use?",
+              "Free AI services with your own free keys first, and AI on your computer when they are not available. Free tiers are set by each provider and can change."
+            ],
+            [
+              "How is HomeReel different from PostHub and Pulse?",
+              "HomeReel joins and edits many clips into one video. PostHub takes one finished video and prepares it for many platforms. Pulse creates social content with AI in the cloud."
+            ],
+            [
+              "How can I try HomeReel?",
+              "Use Try HomeReel on this page, or request a demo and the Formee team will walk you through it."
+            ]
+          ]
+        },
+        "pricingSource": "No HomeReel price in the folder (summary 2-45: documents say 'zero cost' and 'no subscriptions' for the user's AI costs only; no sale price or plans). Talk to Our Team until Zubair decides whether it is sold or given away, and whether PostHub replaces it."
+      },
+      {
         "slug": "ai-crm",
         "name": "AI CRM",
         "short": "AI CRM",

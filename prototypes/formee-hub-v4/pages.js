@@ -527,7 +527,7 @@
   // Figma 46:72391): Childcare and Plotara. The others use the small drawings below.
   const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara', 'ai-human-rights-stack']; // + Health 12/07 (user: too simple)
   const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
-    'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', closebird: 'cbMini', posthub: 'phbMini', 'pulse-ledger': 'pldMini', primeform: 'pfMini', sportsman: 'spMini',
+    'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', closebird: 'cbMini', posthub: 'phbMini', homereel: 'hrlMini', 'pulse-ledger': 'pldMini', primeform: 'pfMini', sportsman: 'spMini',
     'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini', edupulse: 'epMini', kinderpulse: 'kpMini', carepulse: 'cpMini', clinicos: 'ciMini', estatepulse: 'esMini', 'sports-crm': 'scMini', 'fitness-crm': 'gyMini', kinetic: 'krMini', 'reception-24-7': 'rcMini', zira: 'zrMini', picker: 'pkMini', solopilot: 'soMini', 'ai-crm': 'crmMini', iceman: 'icMini' };
   const ED_IN_ORDER = ['health'];
   const toolCards = (b, { noThumbs = false } = {}) => {
@@ -805,7 +805,7 @@
         </div>`;
     };
     // Product films (12/15, user): real films replace the 'coming soon' placeholder; files in assets/films/<slug>.mp4 + -poster.jpg
-    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', zira: 'assets/films/zira', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic' };
+    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', zira: 'assets/films/zira', homereel: 'assets/films/homereel', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic' };
     // Hero frame (2026-11-30): every tool shows a 'Product film coming soon' placeholder until real product films exist.
     // A dimmed dashboard sketch in the industry colour sits behind the badge. The old hero scene/shot data stays in data.js for later.
     const filmSoon = `
@@ -1240,6 +1240,32 @@
       </div>
     </div>
   </section>`;
+    // reel (HomeReel, 12/17): the clips from the phone, the edit plan with a check at every join, the finished video with its caption languages, then approval.
+    // st.clips: [[file, length]]; st.plan: {title, sub, rows: [[time, title, sub, img]], check}; st.video: [img, sub]; st.langs; st.gate, st.gateSub
+    const reelSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--reel" style="${vars(cb)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="hrt r up">
+        <div class="hrt__clips">
+          <span class="hrt__label">Your clips</span>
+          ${st.clips.map(([f, l]) => `<span class="hrt__clip"><i>${S.I('check', 12)}</i><b>${f}</b><small>${S.I('smartphone', 12)}from phone</small><em>${l}</em></span>`).join('')}
+        </div>
+        ${S.I('arrow-right', 18)}
+        <div class="hrt__plan">
+          <div class="hrt__head">${S.I('film', 16)}<span><b>${st.plan.title}</b><small>${st.plan.sub}</small></span></div>
+          ${st.plan.rows.map(([t, n, sub, img]) => `<div class="hrt__row"><em>${t}</em><img src="${img}" alt="" loading="lazy"><span><b>${n}</b><small>${sub}</small></span><i>${S.I('check', 12)}${st.plan.check}</i></div>`).join('')}
+        </div>
+        ${S.I('arrow-right', 18)}
+        <div class="hrt__end">
+          <div class="hrt__video"><img src="${st.video[0]}" alt="" loading="lazy"><small>${st.video[1]}</small></div>
+          <span class="hrt__langs">${st.langs.map((l, i) => `<em class="${i ? '' : 'is-on'}">${l}</em>`).join('')}</span>
+          <span class="hrt__gate">${S.I('shield-check', 16)}<b>${st.gate}</b><small>${st.gateSub}</small></span>
+        </div>
+      </div>
+    </div>
+  </section>`;
     // hub (AgriCore, 12/10): one spoken note becomes one record, and the places that record updates fan out from it.
     // st.say: [icon, quote]; st.center: [icon, title, sub]; st.outs: [[icon, title, value]]; st.foot: small line under the picture
     // mosaic (Tessera, 12/10): one client record in the middle, the modules around it as tiles (tessera = a mosaic tile).
@@ -1448,7 +1474,7 @@
         </ul>`}
       </div>
     </section>` : '',
-      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'route' ? routeSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement && pg.statement.type === 'desk' ? deskSec(pg.statement, b) : pg.statement ? `
+      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'route' ? routeSec(pg.statement, b) : pg.statement && pg.statement.type === 'reel' ? reelSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement && pg.statement.type === 'desk' ? deskSec(pg.statement, b) : pg.statement ? `
     <section class="tp-sec tp-statement" style="${vars(cb)}">
       <div class="container">
         <h2 class="tp-statement__title r up">${pg.statement.title}</h2>

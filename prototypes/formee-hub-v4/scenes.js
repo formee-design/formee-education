@@ -6622,6 +6622,92 @@ window.FS = (() => {
         <span class="zrm__gate">${I('shield-check', 14)}Waiting for your approval</span>
       </div></div>`;
     },
+    /* ---------- HomeReel (v4, 12/17): Sales and Marketing, hrl- prefix. From the demo video: Make a video (Add from phone, Your clips),
+       What should HomeReel make?, Edit plan and Your video with caption languages, Publish with approval. Images cut from the demo video. */
+    // Clips in from any phone: the QR and PIN on the computer, the clips arriving in Your clips
+    hrlImport: () => {
+      const I = window.FI.icon;
+      const qr = [1,1,1,0,1,0,1,1,1, 1,0,1,0,0,1,1,0,1, 1,1,1,0,1,0,1,1,1, 0,0,0,1,1,0,0,0,0, 1,0,1,1,0,1,1,1,0, 0,1,0,0,1,1,0,1,1, 1,1,1,0,0,1,0,0,1, 1,0,1,0,1,0,1,1,0, 1,1,1,0,1,1,0,1,1];
+      const clips = [['IMG_4821.MOV', '0:42', ''], ['IMG_4822.MOV', '1:05', ''], ['IMG_4825.MOV', '0:38', 'Sideways · fixed'], ['IMG_4830.MOV', '0:51', 'Arriving']];
+      return `
+      <div class="lx hrl hrl-f">
+        <div class="hrl-win hrl-qr">
+          <b class="hrl-h">Add from phone</b>
+          <small>Scan the code with your phone’s camera, then enter the PIN shown here.</small>
+          <span class="hrl-qr__code">${qr.map(v => `<i class="${v ? 'is-on' : ''}"></i>`).join('')}</span>
+          <span class="hrl-qr__pin"><small>PIN</small><b>381 204</b></span>
+        </div>
+        <div class="hrl-win hrl-clips">
+          <b class="hrl-h">Your clips</b>
+          ${clips.map(([f, l, s], i) => `<span class="hrl-clip${s === 'Arriving' ? ' is-new' : ''}"><img src="assets/tools/homereel-clip-${i + 1}.jpg" alt=""><span><b>${f}</b><small>${I('smartphone', 12)}from phone</small></span>${s ? `<em class="${s === 'Arriving' ? 'is-busy' : ''}">${s}</em>` : ''}<u>${l}</u></span>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Edit by saying what you want: the request form with the instruction, then the four steps it runs
+    hrlSay: () => {
+      const I = window.FI.icon;
+      const steps = [['Listening to the clips', 'Done', 'ok'], ['Planning the edit', 'Done', 'ok'], ['Putting the video together', '95%', 'run'], ['Saving the video', 'Waiting', '']];
+      return `
+      <div class="lx hrl hrl-f">
+        <div class="hrl-win hrl-ask">
+          <b class="hrl-h">What should HomeReel make?</b>
+          <span class="hrl-fld"><small>Start from a template</small><span>Short for every platform${I('chevron-down', 12)}</span></span>
+          <span class="hrl-fld is-say"><small>Instruction</small><span>${I('mic', 14)}Brand story reel, 6 seconds. Malay captions.</span></span>
+          <span class="hrl-fld"><small>Format</small><span>Reels / Shorts / TikTok file: 9:16, 1080×1920${I('chevron-down', 12)}</span></span>
+          <span class="hrl-go">Make my video</span>
+        </div>
+        <ol class="hrl-steps">${steps.map(([t, v, k]) => `<li class="${k ? 'is-' + k : ''}"><i>${k === 'ok' ? I('check', 12) : ''}</i><span>${t}</span><em>${v}</em></li>`).join('')}</ol>
+      </div>`;
+    },
+    // Subtitles and every shape: the finished video with a Malay caption, the four caption languages and the four shapes
+    hrlShapes: () => {
+      const I = window.FI.icon;
+      const langs = [['English', 0], ['Chinese (Simplified)', 0], ['Chinese (Traditional)', 0], ['Malay', 1]];
+      const shapes = [['9:16', 18, 32, 1], ['1:1', 26, 26, 0], ['4:5', 24, 30, 0], ['16:9', 36, 20, 0]];
+      return `
+      <div class="lx hrl hrl-f">
+        <div class="hrl-phone"><img src="assets/tools/homereel-video-ms.jpg" alt=""></div>
+        <div class="hrl-out">
+          <span class="hrl-cap">Caption language</span>
+          <span class="hrl-langs">${langs.map(([t, on]) => `<em class="${on ? 'is-on' : ''}">${t}</em>`).join('')}</span>
+          <span class="hrl-cap">Shapes</span>
+          <span class="hrl-shapes">${shapes.map(([t, w, h, on]) => `<em class="${on ? 'is-on' : ''}"><i style="width:${w}px;height:${h}px"></i>${t}</em>`).join('')}</span>
+          <span class="hrl-files">${I('captions', 12)}Subtitle file or burned in</span>
+        </div>
+      </div>`;
+    },
+    // Approved, then posted: the Publish card after Approve, and the calendar line under it
+    hrlPost: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx hrl hrl-f">
+        <div class="hrl-win hrl-pub">
+          <div class="hrl-pub__head">${I('send', 16)}<span><b class="hrl-h">Publish</b><small>Nothing is posted until you approve it.</small></span><em class="ui-chip ui-chip--green">Scheduled</em></div>
+          <div class="hrl-pub__body">
+            <span class="hrl-pub__thumb"><img src="assets/tools/homereel-post.jpg" alt="">${I('play', 16)}</span>
+            <span class="hrl-pub__info">
+              <b>Brand story reel</b>
+              <span class="hrl-pub__to"><em>Instagram Reels</em><em>Facebook Page</em></span>
+              <span class="hrl-pub__when">${I('calendar', 12)}Goes out <b>Fri 19 Dec, 6:00 pm</b></span>
+              <span class="hrl-pub__cap"><small>Caption</small>Dibuat di New York. Jumpa di kedai kami!</span>
+            </span>
+          </div>
+          <div class="hrl-pub__foot"><span class="ed-btns"><i>Reject</i><i class="is-ok">${I('check', 12)}Approved</i></span><small>${I('shield-check', 12)}Your footage stays on your computer.</small></div>
+          <span class="hrl-pub__cal">${I('calendar', 12)}Added to your calendar<u>Download calendar (.ics)</u></span>
+        </div>
+      </div>`;
+    },
+    // Industry card: four clips joined into one video, waiting for approval
+    hrlMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="hrm">
+        <span class="hrm__clips">${[1, 2, 3, 4].map(i => `<img src="assets/tools/homereel-clip-${i}.jpg" alt="">`).join('')}</span>
+        ${I('arrow-right', 16)}
+        <span class="hrm__video"><img src="assets/tools/homereel-video-en.jpg" alt=""></span>
+        <span class="hrm__gate">${I('shield-check', 14)}You approve</span>
+      </div></div>`;
+    },
     /* ---------- Tessera IT CRM (v4, 12/10): AI CRM edition, tx- prefix. One picture per feature, few words (user 12/10).
        Clients, times and amounts are invented examples. No accounting, RMM or messaging service shown as connected. ---------- */
     // Lead to invoice: one won deal branches into the agreement, the tickets and the monthly bill
