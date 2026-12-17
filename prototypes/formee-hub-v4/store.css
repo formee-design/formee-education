@@ -11651,3 +11651,17 @@ body[data-tool="zira"] .tp-row--flip .tp-row__stage { background: linear-gradien
 .hra-team__shape { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--spacing-2); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-neutral-900) 80%, var(--c2)); }
 .hra-team__shape i { position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 3px; background: var(--c2); }
 .hra-team__shape small { font-size: var(--font-size-text-3xs); font-weight: var(--font-weight-semibold); color: var(--color-neutral-0); }
+/* HomeReel graphics follow the Figma frame 1069:461991 (12/17): accent = brand primary, Passed checks in the accent, quieter borders and times */
+body[data-tool="homereel"] :is(.hrt, .hrl-f, .hjn, .hst, .minis) { --c2: var(--color-brand-primary) !important; }
+body[data-tool="homereel"] :is(.hrl-steps, .hrl-ask) { --hr-tint: var(--color-brand-primary-light); }
+body[data-tool="homereel"] .hrl-fld.is-say > span { background: var(--color-brand-primary-light); }
+body[data-tool="homereel"] .hra-pod__clips em { background: var(--color-brand-primary-dark); }
+body[data-tool="homereel"] .hrt__clips, body[data-tool="homereel"] .hrt__plan, body[data-tool="homereel"] .hrt__langs em { border-color: var(--color-neutral-300); }
+body[data-tool="homereel"] .hrt__langs em.is-on { border-color: var(--color-neutral-500); background: var(--color-neutral-500); }
+body[data-tool="homereel"] .hrt__row em { color: var(--color-neutral-700); }
+body[data-tool="homereel"] .hrt__head > svg { background: var(--color-badge-teal-bg); color: var(--color-badge-teal-text); }
+body[data-tool="homereel"] .hrl-clip small { color: var(--color-neutral-500); }
+body[data-tool="homereel"] .hrl-langs em, body[data-tool="homereel"] .hrl-shapes i { box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); }
+body[data-tool="homereel"] .hrl-shapes em.is-on i { box-shadow: inset 0 0 0 1.5px var(--c2); }
+body[data-tool="homereel"] .hjn__card em svg, body[data-tool="homereel"] .hjn__card em u { color: var(--c2); }
+body[data-tool="homereel"] .hst__out:first-child .hst__card, body[data-tool="homereel"] .hst__out.is-no .hst__card { border-color: var(--color-neutral-300); }

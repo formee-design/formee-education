@@ -8345,7 +8345,7 @@ window.FD = (() => {
             },
             "video": [
               "assets/tools/homereel-video-en.jpg",
-              "Reels · 9:16 · 1080×1920"
+              ""
             ],
             "langs": [
               "English",

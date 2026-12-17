@@ -1259,7 +1259,7 @@
         </div>
         ${S.I('arrow-right', 18)}
         <div class="hrt__end">
-          <div class="hrt__video"><img src="${st.video[0]}" alt="" loading="lazy"><small>${st.video[1]}</small></div>
+          <div class="hrt__video"><img src="${st.video[0]}" alt="" loading="lazy">${st.video[1] ? `<small>${st.video[1]}</small>` : ''}</div>
           <span class="hrt__langs">${st.langs.map((l, i) => `<em class="${i ? '' : 'is-on'}">${l}</em>`).join('')}</span>
           <span class="hrt__gate">${S.I('shield-check', 16)}<b>${st.gate}</b><small>${st.gateSub}</small></span>
         </div>
