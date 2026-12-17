@@ -820,5 +820,11 @@ if _i >= 0:
             'g.addEventListener("pointermove",mv);g.addEventListener("pointerup",up)});'
             'g.addEventListener("dblclick",function(){h.style.width=def[i]+"px";tot()});g.addEventListener("click",function(e){e.stopPropagation()})})})();</script></body>', 1)
 
-open(p, 'w', encoding='utf-8').write(head + body)
+# 11) EN / KO switch at the top right (12/16). The English page is built from this one by i18n/build_en.py.
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n'))
+from switch import add_switch
+page = add_switch(head + body, 'ko')
+
+open(p, 'w', encoding='utf-8').write(page)
 print('post ok, sections', len(sec))
