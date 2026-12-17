@@ -1,15 +1,15 @@
-# Formee hub 전체 제품 정리 (최종 업데이트 2026-12-16)
+# Formee hub 전체 제품 정리 (최종 업데이트 2026-12-17)
 
 ## 1. 전체 한눈에 보기
 
 제품 45개를 사이트 산업별로 나눈 표. 단독 제품 26개가 먼저(업종 공통인 Across Industries 2개는 그 끝), AI CRM 에디션 19개가 뒤에 있음. 제품 이름 아래 번호를 누르면 2장의 해당 제품 정리로 이동.
-- 테스트 서버: 12/15 전달받은 링크 17개(제품 16개, HR Module 링크는 나중에 따로 받음) + 12/16 10개(제품 9개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM, Lumina for Kids, CloseBird, Zira) + 12/16 HomeReel 1개(폴더와 함께 추가), 모두 28개(제품 26개). 12/16에 "Sports CRM (Primeform)"으로 받은 sports-dev는 Primeform, "Sports CRM (BigBrother)"로 받은 bigbrother-dev(Staff·Member)는 Sports CRM 서버(사용자 확인, 주소 이름에 bigbrother가 들어 있지만 BigBrother 제품 아님). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
+- 테스트 서버: 12/15 전달받은 링크 17개(제품 16개, HR Module 링크는 나중에 따로 받음) + 12/16 10개(제품 9개: Watchdog, Primeform, AgriCore CRM, LegalCRM, Marine and Aquatic CRM, Sports CRM, Lumina for Kids, CloseBird, Zira) + 12/16 HomeReel 1개(폴더와 함께 추가) + 12/17 Crew OS 1개, 모두 29개(제품 27개). 12/16에 "Sports CRM (Primeform)"으로 받은 sports-dev는 Primeform, "Sports CRM (BigBrother)"로 받은 bigbrother-dev(Staff·Member)는 Sports CRM 서버(사용자 확인, 주소 이름에 bigbrother가 들어 있지만 BigBrother 제품 아님). 링크가 없는 제품은 "-". 링크는 여기서 열어 보지 않았음(접속 여부 확인 안 함)
 - 가격: 12/15 사이트(hub v4) 가격 그대로. 플랜마다 월 요금, 연간 결제가 있으면 괄호 안에 연간 월 환산과 연 합계(사이트에 있는 경우), 그 아래 할인·번들·추가 요금·최소 인원 등 사이트에 적힌 옵션. $는 미국 달러, A$는 호주 달러. 미정이거나 현장별 견적인 제품은 Talk to Our Team
 
 | # | 제품 | 산업 · 종류 | 한 줄로 | 실제 상태 | 테스트 서버 | 가격 (사이트) |
 |---|---|---|---|---|---|---|
 | 1 | HR Module (2-15) | HR | SCEI·SCEI-HE·Formee Express 사내 HR 포털을 다시 만든 빌드 (채용 + AI 스크리닝, 휴가·결재 6종, 직원 기록, 근무표·출퇴근, HR 문서, 교원 비율) | 코드 일부 동작 (테스트 110 + E2E 31, 문서와 정확히 일치. AI는 규칙 기반, LinkedIn은 가짜 클라이언트로 꺼 둠, 실제 DB 대조·배포 0) | [hr-dev.formee.com/signup](https://hr-dev.formee.com/signup) | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 · HR 번들(HR Module + Crew OS) 25% 할인 |
-| 2 | Crew OS (2-10) | HR | 회사를 말로 설명하면 AI 역할 팀(CEO agent, 회계, HR, 리셉션 등)을 설계·훈련해 반복 백오피스 업무를 맡기고 예외만 사람에게 올리는 플랫폼 | 코드 일부 동작 (테스트 58, 개수 정확. AI 모델·연동·UI 전부 없음 또는 mock, 평가 점수는 placeholder 위 결과) | - | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 · HR 번들(HR Module + Crew OS) 25% 할인 |
+| 2 | Crew OS (2-10) | HR | 회사를 말로 설명하면 AI 역할 팀(CEO agent, 회계, HR, 리셉션 등)을 설계·훈련해 반복 백오피스 업무를 맡기고 예외만 사람에게 올리는 플랫폼 | 코드 일부 동작 (테스트 58, 개수 정확. AI 모델·연동·UI 전부 없음 또는 mock, 평가 점수는 placeholder 위 결과) | [crewos-dev.formee.com](https://crewos-dev.formee.com) | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 · HR 번들(HR Module + Crew OS) 25% 할인 |
 | 3 | BlueGen (2-4) | Sales and Marketing | 구매하거나 CRM에서 뽑은 잠재고객 명단을 정리해 고객사별로 나눠 주고, 사람이 승인한 메시지만 보내는 리드 운영 도구 | 코드 일부 동작 (AI와 발송은 전부 mock) | - | Basic $29/mo (연간 $23/mo) · Standard $79/mo (연간 $63/mo) · Premium $199/mo (연간 $159/mo) · Enterprise: Talk to Our Team · 연간 결제 20% 할인 |
 | 4 | Pulse (2-27) | Sales and Marketing | 브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼 | 실제 운영 중 (자체 사이트에서 결제·로그인) | 실제 서비스 [ai.formeeholdings.com](https://ai.formeeholdings.com) | Free Trial $0 (40 credits, 1회) · Basic $49/mo (연간 $42/mo) · Standard $129/mo (연간 $110/mo) · Premium $299/mo (연간 $254/mo) · 연간 결제 15% 할인 · Pulse 사이트 요금 |
 | 5 | Picker (2-24) | Sales and Marketing | 타이핑·사진·손글씨·음성으로 여러 도매업체 상품을 한 장바구니에 주문하는 소비자 마켓플레이스 (판매 금지 6개 카테고리, 미성년자 결제마다 보호자 승인) | 코드 일부 동작 (테스트 210, 개수 정확. 결제·AI·택배·서명 전부 mock, 도매업체·고객·배포 0) | - | Shoppers 주문 금액의 6% (최소 3.00, 현지 통화) · Suppliers 판매액의 0 to 40% (공급사 계약별) |
@@ -8947,6 +8947,8 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 - Sales and Marketing 단독 제품(사용자 결정). 1장 표는 PostHub 다음(9행)에 넣고 뒤 번호를 하나씩 밀었음
 - PostHub(2-43)의 바탕 앱: HomeReel 문서 12-02, PostHub 문서 12-03, PostHub 코드의 무료 AI 계층은 HomeReel에서 복사. 그래서 PostHub가 HomeReel을 넓힌 쪽. 둘 다 제품으로 둘지는 CEO 확인(4장 70)
 - 가격: 폴더에 없음 → Talk to Our Team. 테스트 서버 home-reel-dev를 1장 표에 넣음(열어 보지 않음)
+
+12/17 추가: 1장 표 Crew OS(2-10) 줄에 테스트 서버 링크 crewos-dev.formee.com 추가(사용자). 모두 29개(제품 27개). 링크는 열어 보지 않음
 
 ### 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.

@@ -685,3 +685,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-16: 테스트 서버 CloseBird(closebird-dev/app), Zira(zira-dev) 추가(사용자), 안내 줄 27개·제품 25개. HomeReel(home-reel-dev) 링크는 폴더 받은 뒤 제품 줄과 함께 추가 예정(안내 줄에만 적음)
 - 2026-12-16: HomeReel(2-45) 추가, Sales and Marketing 단독 제품(사용자 결정, 1장 표 9행, 뒤 번호 밀림). PostHub(2-43)의 바탕 앱(PostHub가 HomeReel을 넓힘). 가격 없음 → Talk to Our Team, 테스트 서버 home-reel-dev 1장 표에 넣음. html_post.py NEW·GROUPS·LAYOUT(1~45)·SCREEN·GALLERY_NONE 갱신. 테스트 서버는 있다고만 적음(사용자)
 - 2026-12-17: all-products-summary 영문판 all-products-summary.en.html 추가, 두 페이지 우측 상단에 EN | KO 전환(보던 제목 위치 유지). 방식: 완성된 KO html을 문장 단위로 번역(i18n/en.json 사전), 구조·id·스크립트는 KO와 같음. KO 수정 뒤 갱신 순서: md2html → html_post.py(KO에 전환 버튼 자동) → python3 -I i18n/extract.py(새 문장 todo.json) → 번역을 en.json에 넣기 → python3 -I i18n/build_en.py. 자세한 건 docs/i18n/README.md
+- 2026-12-17: 테스트 서버 Crew OS(crewos-dev.formee.com) 추가(사용자), 안내 줄 29개·제품 27개. 한국어 md·html과 영문판(en.json 3조각 추가, build_en.py) 함께 갱신
