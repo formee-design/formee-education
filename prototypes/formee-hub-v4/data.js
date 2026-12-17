@@ -6661,6 +6661,296 @@ window.FD = (() => {
         ]
       },
       {
+        "slug": "zira",
+        "name": "Zira",
+        "short": "Zira",
+        "app": "https://zira-dev.formee.com",
+        "rowScene": "zrMini",
+        "scene": "zrMini",
+        "summary": "Say it or type it. Zira picks the right AI agent and the lowest-cost model for the job.",
+        "desc": "Zira is one voice button and one text box for writing, email, CRM updates, social posts and lead lists. Pick your industry to load ready-made prompts and forms, see the cost before each job runs, and approve anything before it is sent.",
+        "highlights": [
+          [
+            "Cost shown before it runs",
+            "Each job shows its estimated cost and where it will run before you press Run.",
+            "receipt"
+          ],
+          [
+            "Ready for your industry",
+            "Choose from 121 industry packs with prompts, forms and checklists.",
+            "layout-grid"
+          ],
+          [
+            "You approve what goes out",
+            "Emails, messages and posts wait for a person to approve them.",
+            "shield-check"
+          ]
+        ],
+        "page": {
+          "order": [
+            "statement",
+            "features",
+            "principles",
+            "extra",
+            "pricing",
+            "faq"
+          ],
+          "statement": {
+            "type": "route",
+            "title": "One request. The cheapest model that can do it well.",
+            "text": "Say or type what you need. Zira picks the agent, tries the free options first and shows the cost before anything runs.",
+            "say": "Email the parents about Friday's open day, in English and Malay.",
+            "agent": ["mail", "Email agent"],
+            "tiers": [
+              ["monitor", "AI on your computer", "Free", true],
+              ["cloud", "Free cloud AI", "Free", false],
+              ["key-round", "Your own AI key", "Your provider's price", false],
+              ["sparkles", "Zira's paid models", "Shown before it runs", false]
+            ],
+            "cost": "Free · on this computer",
+            "gate": "You approve",
+            "gateSub": "Nothing is sent before this",
+            "out": "Sent to 42 parents"
+          },
+          "features": [
+            {
+              "title": "Ready for your industry",
+              "text": "Pick your industry when you start. Zira loads its starter prompts, forms, checklists and words, so the first request already fits your work.",
+              "points": [
+                "121 industry packs, plus general business",
+                "Starter prompts and forms for each one",
+                "Switch packs as the business grows"
+              ],
+              "visual": "scene:zrPacks",
+              "still": true
+            },
+            {
+              "title": "The cost, before it runs",
+              "text": "Every job shows where it will run and what it will cost. Free and local models come first, and a limit per job asks you before it is passed.",
+              "points": [
+                "Free and local models tried first",
+                "A cost limit for every job",
+                "Use your own AI key if you prefer"
+              ],
+              "visual": "scene:zrCost",
+              "still": true
+            },
+            {
+              "title": "You approve what goes out",
+              "text": "Emails, WhatsApp messages, posts and price offers wait in one queue. A safety check reads each one before it reaches you.",
+              "points": [
+                "Personal details checked in every draft",
+                "Approve, edit or reject in one place",
+                "Admins choose what may send on its own"
+              ],
+              "visual": "scene:zrQueue",
+              "still": true
+            },
+            {
+              "title": "Only the tools you use",
+              "text": "Turn features on or off for your company. What is switched off disappears from the screen, so each team sees only what it needs.",
+              "points": [
+                "More than 60 features to switch on or off",
+                "Email, CRM, social and build tools",
+                "Colours and logo for your brand"
+              ],
+              "visual": "scene:zrSwitch",
+              "still": true
+            }
+          ],
+          "principles": {
+            "type": "rules",
+            "title": "Rules Zira keeps.",
+            "items": [
+              [
+                "shield-check",
+                "A person approves what goes out.",
+                "Emails, messages, posts and offers wait for approval. Anything past your limits goes to an admin."
+              ],
+              [
+                "eye-off",
+                "Personal details are removed first.",
+                "ID numbers, card numbers and keys are taken out before a request goes to a cloud model."
+              ],
+              [
+                "lock",
+                "Sensitive work stays with careful providers.",
+                "For health, childcare, aged care, disability, legal and finance, only providers that do not train on your data are used."
+              ]
+            ]
+          },
+          "extra": {
+            "type": "roles",
+            "title": "Built for small teams and the agencies that serve them.",
+            "text": "One app for the work that is spread across many tools today.",
+            "items": [
+              [
+                "building-2",
+                "Small businesses",
+                "Email, follow-ups, posts and lead lists from one box, in the words of your industry."
+              ],
+              [
+                "briefcase",
+                "Agencies",
+                "Run a workspace for each client under your own brand, with its own colours and logo."
+              ],
+              [
+                "baby",
+                "Care and education services",
+                "Industry packs with checklists, and careful providers on by default."
+              ]
+            ]
+          },
+          "faq": [
+            [
+              "What can I ask Zira to do?",
+              "Write and send emails, draft WhatsApp messages and social posts, update your CRM, find leads and prepare documents. You say or type the request, and Zira picks the agent for it."
+            ],
+            [
+              "How is the cost worked out?",
+              "Zira tries AI on your computer and free cloud AI first, then your own AI key, then its paid models. The estimated cost is shown before each job runs, and a limit per job asks you before it is passed."
+            ],
+            [
+              "Does Zira send anything on its own?",
+              "Not by default. Emails, messages, posts and offers wait for a person to approve them. An admin can let some tools send on their own, but anything past your limits still goes to an admin."
+            ],
+            [
+              "Can I use my own AI key?",
+              "Yes. Add a key from your own AI provider and Zira uses it before its paid models. Keys are stored encrypted."
+            ],
+            [
+              "How is Zira different from AI CRM and CloseBird?",
+              "AI CRM is a CRM with an edition for each industry, and CloseBird is a sales agent. Zira is one place to ask for everyday work across email, messages, posts, CRM updates and lead lists, for any industry."
+            ],
+            [
+              "How can I try Zira?",
+              "Use Try Zira on this page, or request a demo and the Formee team will walk you through it."
+            ]
+          ],
+          "plans": {
+            "source": "Zira folder (summary 2-44, shared 12/16): three price sets. Pricing Benchmark Report (build zira-ai_v1.0-phase6, 10 Dec 2026, recommended): per company a month Starter RM0 / Pro RM149 (10 users) / Business RM449 (25 users), extra user RM15, Agency RM1,290 (10 client workspaces, extra RM79), Enterprise from RM3,000 (dedicated install for regulated industries). Code app/integrations/payments.py: RM0 / RM99 / RM299 / RM999 per company, no user limits, sandbox payments only. Stakeholder Deck slide 9: Free $0 / Pro $19 / Business $49 per seat, Agency $499 + $5 per tenant, Enterprise custom. 12/17 (user): the pricing report used, as before when a pricing-only document and the code differed (Well-being & Fitness, BuildPulse, Tessera). RM kept (Malaysia first). No annual price in the documents. Zubair to confirm.",
+            "sub": "One price per company a month, with users included.",
+            "foot": "Prices in Malaysian ringgit per company a month, before tax. Indicative prices from the product documents, to be confirmed.",
+            "items": [
+              {
+                "name": "Starter",
+                "lead": "To try Zira at no cost.",
+                "price": "RM0",
+                "unit": "/company a month",
+                "cta": "demo",
+                "checks": [
+                  "AI on your computer first",
+                  "Industry packs included"
+                ],
+                "buy": "starter"
+              },
+              {
+                "name": "Pro",
+                "lead": "For a small team.",
+                "price": "RM149",
+                "unit": "/company a month",
+                "rec": true,
+                "cta": "demo",
+                "checks": [
+                  "10 users included",
+                  "Extra users RM15 a month"
+                ],
+                "buy": "pro"
+              },
+              {
+                "name": "Business",
+                "lead": "For a growing company.",
+                "price": "RM449",
+                "unit": "/company a month",
+                "cta": "demo",
+                "checks": [
+                  "25 users included",
+                  "Extra users RM15 a month"
+                ],
+                "buy": "business"
+              },
+              {
+                "name": "Agency",
+                "lead": "For agencies serving clients.",
+                "price": "RM1,290",
+                "unit": "/month",
+                "cta": "demo",
+                "checks": [
+                  "10 client workspaces",
+                  "Extra workspaces RM79 a month"
+                ],
+                "buy": "agency"
+              },
+              {
+                "name": "Enterprise",
+                "lead": "For regulated industries.",
+                "price": "RM3,000",
+                "unit": "/month, starting price",
+                "cta": "contact",
+                "checks": [
+                  "A dedicated installation",
+                  "Planned with the Formee team"
+                ]
+              }
+            ],
+            "buy": {
+              "trialDays": 0,
+              "cur": "RM",
+              "items": [
+                {
+                  "key": "starter",
+                  "name": "Starter",
+                  "month": 0
+                },
+                {
+                  "key": "pro",
+                  "name": "Pro",
+                  "month": 149,
+                  "addons": [
+                    {
+                      "key": "users",
+                      "name": "Extra users",
+                      "one": "extra user",
+                      "many": "extra users",
+                      "month": 15
+                    }
+                  ]
+                },
+                {
+                  "key": "business",
+                  "name": "Business",
+                  "month": 449,
+                  "addons": [
+                    {
+                      "key": "users",
+                      "name": "Extra users",
+                      "one": "extra user",
+                      "many": "extra users",
+                      "month": 15
+                    }
+                  ]
+                },
+                {
+                  "key": "agency",
+                  "name": "Agency",
+                  "month": 1290,
+                  "addons": [
+                    {
+                      "key": "workspaces",
+                      "name": "Extra workspaces",
+                      "one": "extra workspace",
+                      "many": "extra workspaces",
+                      "month": 79
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "pricingSource": "Pricing Benchmark Report recommended prices (summary 2-44), see page.plans.source. Sold in the cart in ringgit, monthly only, no trial."
+      },
+      {
         "slug": "reception-24-7",
         "name": "Reception 24/7",
         "short": "Reception 24/7",

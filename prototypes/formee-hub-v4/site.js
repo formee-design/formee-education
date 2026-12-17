@@ -107,7 +107,7 @@ window.FSite = (() => {
   const LOGO_FOOT = '<img class="hub-logo__img" src="assets/logo-formee.png" alt="Formee" width="110" height="28">';
 
   // Products for every industry (2026-12-09): kept out of the eight industry blocks, shown as one "Across industries" row in both mega menus
-  const ACROSS = ['ai-crm', 'reception-24-7']; // 12/10: Pulse Ledger moved into the AI CRM editions
+  const ACROSS = ['ai-crm', 'reception-24-7', 'zira']; // 12/17: Zira (summary 2-44) added // 12/10: Pulse Ledger moved into the AI CRM editions
   const acrossTools = () => ACROSS.map(s => BUSINESSES.flatMap(b => b.products).find(p => p.slug === s)).filter(Boolean);
   const acrossHTML = () => `
           <div class="mega-across mega-col" style="--i:8">
@@ -646,7 +646,7 @@ window.FSite = (() => {
     'childcare-humanoid-robotics': 'bot',
     'aged-care-platform': 'hand-heart', 'ai-human-rights-stack': 'scale',
     plotara: 'building-2', primeform: 'activity',
-    bluegen: 'list-checks', pulse: 'megaphone', 'reception-24-7': 'headset', picker: 'shopping-cart', solopilot: 'send', closebird: 'bird', posthub: 'clapperboard', 'pulse-ledger': 'book-open-check', clinicos: 'stethoscope', iceman: 'traffic-cone', 'ai-crm': 'layers'
+    bluegen: 'list-checks', pulse: 'megaphone', 'reception-24-7': 'headset', picker: 'shopping-cart', solopilot: 'send', closebird: 'bird', posthub: 'clapperboard', 'pulse-ledger': 'book-open-check', clinicos: 'stethoscope', iceman: 'traffic-cone', 'ai-crm': 'layers', zira: 'audio-lines'
   };
   const appIcon = (p, b, size = 24, cls = '') => `<span class="app-icon${cls ? ' ' + cls : ''}" style="--c1:${b.c1};--c2:${b.c2}">${I(TOOL_ICON[p.slug] || (p.parent && p.icon) || b.icon, size)}</span>`;
   const IND_ORDER = ['hr', 'sales-marketing', 'security', 'education', 'health', 'childcare', 'real-estate', 'sports'];

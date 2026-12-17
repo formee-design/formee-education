@@ -993,3 +993,4 @@ formeeeducation.com을 Formee 허브로 바꾸는 랜딩 시안. 여러 사업�
 - 2026-12-16: AutoPulse Service 그래픽 오른쪽 Draft 말풍선 + Send 영역 삭제, 계기판 카드 가운데 정렬(사용자).
 - 2026-12-16 formee-com 인덱스 Site에 'Formee.com v2'(formee-hub-v4/v4.html)를 기존 Formee.com 위에 추가(사용자).
 - 2026-12-16 formee-com 인덱스: Open this 배지는 v2에만, 기존 Formee.com은 화살표(사용자).
+- 2026-12-17: Zira 추가(요약 2-44, 사용자: v2에 추가). data.js sales-marketing에 툴 페이지(statement 새 타입 route: 요청 → 비용 사다리(내 컴퓨터 AI → 무료 클라우드 → 내 키 → 유료) → 승인, 기능 4개 그래픽 zrPacks·zrCost·zrQueue·zrSwitch, 규칙 3개, 역할, FAQ 6개), 메뉴 Across industries(site.js ACROSS), 아이콘 audio-lines, 산업 카드 zrMini, Try Zira(zira-dev.formee.com). 가격은 가격 보고서 권장안(사용자 12/17: 이전 가격 전용 문서 우선 관례) RM 회사당 월 Starter 0 / Pro 149(10명) / Business 449(25명), 추가 사용자 RM15, Agency 1,290(워크스페이스 10, 추가 RM79), Enterprise RM3,000부터(문의). 장바구니 RM으로 구매 가능, 월간만, 체험 없음. 코드·Deck 가격은 plans.source에 기록. icons.js code 추가.

@@ -6440,6 +6440,92 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    /* ---------- Zira (v4, 12/17): Across industries, zr- prefix. Summary 2-44: one voice button and one box, industry packs,
+       cost shown before a job runs (free and local first), approval queue with a safety check, feature switches. */
+    // Industry packs: search finds the pack, the pack shows what it loads (starter prompts, a form, a checklist)
+    zrPacks: () => {
+      const I = window.FI.icon;
+      const hits = [['baby', 'Childcare', '12 prompts · 6 forms', 1], ['school', 'Tuition centres', '9 prompts · 4 forms', 0], ['heart-pulse', 'Aged care', '11 prompts · 7 forms', 0]];
+      const prompts = ['Write this week’s parent newsletter', 'Remind parents about fees due Friday', 'Reply to a new enrolment enquiry'];
+      return `
+      <div class="lx zr zr-f">
+        <div class="ed-card zr-pk">
+          <span class="zr-search">${I('search', 14)}<b>tadika</b><small>3 packs</small></span>
+          ${hits.map(([ic, t, s, on]) => `<div class="zr-pk__row${on ? ' is-on' : ''}"><i>${I(ic, 14)}</i><span><b>${t}</b><small>${s}</small></span>${on ? I('circle-check', 14) : ''}</div>`).join('')}
+        </div>
+        <div class="ed-card zr-load">
+          <div class="ed-h">${I('baby', 16)}<span><b>Childcare pack</b><small>Loaded for Little Stars</small></span></div>
+          <span class="zr-cap">Starter prompts</span>
+          ${prompts.map(t => `<span class="zr-prompt">${I('sparkles', 12)}${t}</span>`).join('')}
+          <div class="zr-load__more"><span>${I('file-text', 12)}Enrolment form</span><span>${I('clipboard-list', 12)}Daily checklist</span></div>
+        </div>
+      </div>`;
+    },
+    // The cost before it runs: the job card with its estimate, and the ladder it was routed down; a second job over its limit asks first
+    zrCost: () => {
+      const I = window.FI.icon;
+      const tiers = [['monitor', 'On this computer', 'Free', 1], ['cloud', 'Free cloud AI', 'Free', 0], ['key-round', 'Your own key', 'Your price', 0], ['sparkles', 'Zira paid models', 'Paid', 0]];
+      return `
+      <div class="lx zr zr-f zr-f--col">
+        <div class="ed-card zr-job">
+          <div class="zr-job__q">${I('mic', 14)}<b>“Summarise last month’s enquiries”</b></div>
+          <div class="zr-job__est"><span class="zr-chip is-ok">${I('monitor', 12)}Free · on this computer</span><span class="zr-run">Run</span></div>
+          <ol class="zr-tiers">${tiers.map(([ic, t, v, on]) => `<li class="${on ? 'is-on' : ''}">${I(ic, 12)}<span>${t}</span><small>${v}</small></li>`).join('')}</ol>
+        </div>
+        <div class="ed-card zr-over">
+          ${I('triangle-alert', 16)}<span><b>Over your limit for one job</b><small>Translate 40 pages · RM0.80 on a paid model</small></span>
+          <span class="ed-btns"><i>Cancel</i><i class="is-dark">Approve</i></span>
+        </div>
+      </div>`;
+    },
+    // Approval queue: drafts from different agents, each with its safety check, one open with Approve / Edit
+    zrQueue: () => {
+      const I = window.FI.icon;
+      const rows = [['message-circle', 'WhatsApp to Mrs Tan', 'Fee reminder', 'Checked'], ['megaphone', 'Post for Friday', 'Open day photo and caption', 'Checked'], ['handshake', 'Offer to Bright Kids', '12% off, past your limit', 'Admin']];
+      return `
+      <div class="lx zr zr-f">
+        <div class="ed-card zr-q">
+          <div class="ed-h">${I('inbox', 16)}<span><b>Waiting for you</b><small>4 drafts</small></span></div>
+          <div class="zr-q__open">
+            <span class="zr-q__to">${I('mail', 14)}<b>Email to 42 parents</b><span class="ui-chip ui-chip--green">${I('shield-check', 12)}Checked</span></span>
+            <p>Dear parents, our open day is this Friday from 9 am. Please bring…</p>
+            <span class="zr-q__note">${I('eye-off', 12)}1 phone number removed before the AI saw it</span>
+            <span class="ed-btns"><i>Edit</i><i class="is-dark">Approve and send</i></span>
+          </div>
+          ${rows.map(([ic, t, s, c]) => `<div class="zr-q__row">${I(ic, 14)}<span><b>${t}</b><small>${s}</small></span><em class="${c === 'Admin' ? 'is-warn' : ''}">${c === 'Admin' ? 'For an admin' : c}</em></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Feature switches: groups with switches, and the screen that follows them (switched-off tools are not shown)
+    zrSwitch: () => {
+      const I = window.FI.icon;
+      const groups = [['mail', 'Email', 1], ['database', 'CRM updates', 1], ['megaphone', 'Social posts', 1], ['search', 'Lead lists', 0], ['code', 'Build and deploy', 0]];
+      return `
+      <div class="lx zr zr-f">
+        <div class="ed-card zr-sw">
+          <div class="ed-h">${I('toggle-right', 16)}<span><b>Features</b><small>For Little Stars</small></span></div>
+          ${groups.map(([ic, t, on]) => `<div class="rc-vis__row${on ? '' : ' is-off'}">${I(ic, 14)}<span>${t}</span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></div>`).join('')}
+        </div>
+        ${I('arrow-right', 18)}
+        <div class="ed-card zr-app">
+          <span class="zr-app__brand"><i></i><b>Little Stars</b></span>
+          <span class="zr-app__mic">${I('mic', 20)}</span>
+          <span class="zr-app__box">Ask Zira…</span>
+          <span class="zr-app__tools">${groups.filter(g => g[2]).map(([ic, t]) => `<em>${I(ic, 12)}${t}</em>`).join('')}</span>
+        </div>
+      </div>`;
+    },
+    // Industry card: the voice button, the request, the cost chip and the approval
+    zrMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="zrm">
+        <span class="zrm__mic">${I('mic', 20)}</span>
+        <span class="zrm__q">“Email the parents about Friday’s open day”</span>
+        <span class="zrm__row"><span class="zr-chip is-ok">${I('monitor', 12)}Free · on this computer</span><span class="zr-chip">${I('mail', 12)}Email agent</span></span>
+        <span class="zrm__gate">${I('shield-check', 14)}Waiting for your approval</span>
+      </div></div>`;
+    },
     /* ---------- Tessera IT CRM (v4, 12/10): AI CRM edition, tx- prefix. One picture per feature, few words (user 12/10).
        Clients, times and amounts are invented examples. No accounting, RMM or messaging service shown as connected. ---------- */
     // Lead to invoice: one won deal branches into the agreement, the tickets and the monthly bill

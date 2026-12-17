@@ -528,7 +528,7 @@
   const IND_THUMB_ROW = ['childcare-humanoid-robotics', 'plotara', 'ai-human-rights-stack']; // + Health 12/07 (user: too simple)
   const IND_THUMB = { lms: 'edLmsMini', sms: 'edSmsMini', 'lumina-for-kids': 'edLuminaMini', 'course-design': 'edCourseMini', grading: 'edGradeMini', 'hr-module': 'hrModuleMini', 'crew-os': 'crewOsMini',
     'security-watchdog': 'wdMini', bigbrother: 'bbMini', aegis: 'agMini', bluegen: 'bgMini', pulse: 'pulseMini', closebird: 'cbMini', posthub: 'phbMini', 'pulse-ledger': 'pldMini', primeform: 'pfMini', sportsman: 'spMini',
-    'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini', edupulse: 'epMini', kinderpulse: 'kpMini', carepulse: 'cpMini', clinicos: 'ciMini', estatepulse: 'esMini', 'sports-crm': 'scMini', 'fitness-crm': 'gyMini', kinetic: 'krMini', 'reception-24-7': 'rcMini', picker: 'pkMini', solopilot: 'soMini', 'ai-crm': 'crmMini', iceman: 'icMini' };
+    'ai-human-rights-stack': 'hrsMini', 'childcare-humanoid-robotics': 'ccMini', plotara: 'plMini', edupulse: 'epMini', kinderpulse: 'kpMini', carepulse: 'cpMini', clinicos: 'ciMini', estatepulse: 'esMini', 'sports-crm': 'scMini', 'fitness-crm': 'gyMini', kinetic: 'krMini', 'reception-24-7': 'rcMini', zira: 'zrMini', picker: 'pkMini', solopilot: 'soMini', 'ai-crm': 'crmMini', iceman: 'icMini' };
   const ED_IN_ORDER = ['health'];
   const toolCards = (b, { noThumbs = false } = {}) => {
     // 12/14 (user: the strip was hard to see): IND_ED_STYLE 'card' puts the industry's AI CRM editions in the tool grid with an
@@ -1213,6 +1213,33 @@
       </div>
     </div>
   </section>`;
+    // route (Zira, 12/17): one spoken request, the agent it goes to, the cost ladder (free and local first) with the tier
+    // that was picked, then the approval gate before anything is sent. st.tiers: [icon, title, price, picked]
+    const routeSec = (st, b) => `
+  <section class="tp-sec tp-statement tp-statement--route" style="${vars(cb)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="zrt r up">
+        <div class="zrt__ask">
+          <span class="zrt__mic">${S.I('mic', 22)}</span>
+          <p>“${st.say}”</p>
+          <span class="zrt__agent">${S.I(st.agent[0], 14)}${st.agent[1]}</span>
+        </div>
+        ${S.I('arrow-right', 18)}
+        <div class="zrt__ladder">
+          <span class="zrt__label">Where it runs, cheapest first</span>
+          <ol>${st.tiers.map(([ic, t, v, on], i) => `<li class="${on ? 'is-on' : ''}"><small>${i + 1}</small>${S.I(ic, 16)}<b>${t}</b><em>${v}</em>${on ? S.I('circle-check', 16) : ''}</li>`).join('')}</ol>
+          <span class="zrt__cost">${S.I('receipt', 14)}${st.cost}</span>
+        </div>
+        ${S.I('arrow-right', 18)}
+        <div class="zrt__end">
+          <span class="zrt__gate">${S.I('shield-check', 20)}<b>${st.gate}</b><small>${st.gateSub}</small></span>
+          <span class="zrt__out">${S.I('send', 14)}${st.out}</span>
+        </div>
+      </div>
+    </div>
+  </section>`;
     // hub (AgriCore, 12/10): one spoken note becomes one record, and the places that record updates fan out from it.
     // st.say: [icon, quote]; st.center: [icon, title, sub]; st.outs: [[icon, title, value]]; st.foot: small line under the picture
     // mosaic (Tessera, 12/10): one client record in the middle, the modules around it as tiles (tessera = a mosaic tile).
@@ -1421,7 +1448,7 @@
         </ul>`}
       </div>
     </section>` : '',
-      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement && pg.statement.type === 'desk' ? deskSec(pg.statement, b) : pg.statement ? `
+      statement: pg.statement && pg.statement.type === 'core' ? coreSec(pg.statement, b) : pg.statement && pg.statement.type === 'relay' ? relaySec(pg.statement, b) : pg.statement && pg.statement.type === 'local' ? localSec(pg.statement, b) : pg.statement && pg.statement.type === 'route' ? routeSec(pg.statement, b) : pg.statement && pg.statement.type === 'hub' ? hubSec(pg.statement, b) : pg.statement && pg.statement.type === 'twin' ? twinSec(pg.statement, b) : pg.statement && pg.statement.type === 'mosaic' ? mosaicSec(pg.statement, b) : pg.statement && pg.statement.type === 'preset' ? presetSec(pg.statement, b) : pg.statement && pg.statement.type === 'desk' ? deskSec(pg.statement, b) : pg.statement ? `
     <section class="tp-sec tp-statement" style="${vars(cb)}">
       <div class="container">
         <h2 class="tp-statement__title r up">${pg.statement.title}</h2>
