@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formee Hub demo films</title>
+<style>
+  :root{
+    --ink:#0F1729; --ink2:#475569; --ink3:#94A3B8; --line:#E3E8F2; --bg:#F8FAFF; --card:#fff;
+    --done:#0F766E; --done-bg:#E6F4F1; --acc:#B45309; --acc-bg:#FEF3E2; --none:#64748B; --none-bg:#EEF1F6; --later:#7C3AED; --later-bg:#F1ECFE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;font-size:14px;line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:48px 32px 80px}
+  header h1{font-size:28px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+  header p{margin:0;color:var(--ink2)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 36px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .stat .k{color:var(--ink2);font-size:13px}
+  .stat .v{font-size:32px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+  .stat .v small{font-size:14px;color:var(--ink3);font-weight:500;margin-left:4px}
+  .bar{grid-column:1/-1;display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+  .bar i{display:block}
+  h2{font-size:18px;margin:40px 0 4px;font-weight:700;display:flex;align-items:center;gap:8px}
+  h2 .n{font-size:13px;font-weight:600;color:var(--ink2);background:var(--none-bg);border-radius:99px;padding:1px 9px}
+  .sub{color:var(--ink2);margin:0 0 14px}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th{font-size:12px;font-weight:600;color:var(--ink2);text-align:left;padding:10px 14px;background:#FBFCFE;border-bottom:1px solid var(--line)}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.num{color:var(--ink3);width:40px;font-variant-numeric:tabular-nums}
+  td.p{font-weight:600;white-space:nowrap}
+  td.ind{color:var(--ink2);white-space:nowrap}
+  td.file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--ink2)}
+  td.meta{color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  td.note{color:var(--ink2)}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  a:hover{border-color:var(--ink)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;white-space:nowrap}
+  .t-done{color:var(--done);background:var(--done-bg)}
+  .t-acc{color:var(--acc);background:var(--acc-bg)}
+  .t-none{color:var(--none);background:var(--none-bg)}
+  .t-later{color:var(--later);background:var(--later-bg)}
+  .host{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  footer{margin-top:40px;color:var(--ink3);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .player{position:relative;aspect-ratio:16/10;background:#0F1729}
+  .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F8FAFF}
+  .player .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:13px}
+  .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+  .info .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .info .name{font-weight:600;font-size:15px}
+  .info .ind{color:var(--ink2);font-size:12.5px;white-space:nowrap}
+  .info .file{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--ink2)}
+  .info .note{color:var(--ink2);font-size:12.5px}
+  .info .num{color:var(--ink3);font-weight:500;margin-right:6px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .lang{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px;flex-shrink:0}
+  .lang button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);padding:5px 12px;border-radius:6px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  h3{font-size:15px;margin:24px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 data-i="title"></h1>
+      <p data-i="source"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ko">한국어</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <h2><span data-i="doneH"></span> <span class="n" id="n-done"></span></h2>
+  <p class="sub" data-i="doneSub"></p>
+  <div class="grid" id="g-done"></div>
+
+  <h2><span data-i="todoH"></span> <span class="n" id="n-todo"></span></h2>
+  <p class="sub" data-i="todoSub"></p>
+
+  <h3><span data-i="accH"></span> <span class="tag t-acc" id="n-acc"></span></h3>
+  <table id="t-acc"><thead><tr><th>#</th><th data-i="cProduct"></th><th data-i="cArea"></th><th data-i="cStatus"></th></tr></thead><tbody></tbody></table>
+
+  <h3><span data-i="noneH"></span> <span class="tag t-none" id="n-none"></span></h3>
+  <table id="t-none"><thead><tr><th>#</th><th data-i="cProduct"></th><th data-i="cArea"></th><th data-i="cStatus"></th></tr></thead><tbody></tbody></table>
+
+  <h2><span data-i="laterH"></span> <span class="n" id="n-later"></span></h2>
+  <p class="sub" data-i="laterSub"></p>
+  <table id="t-later"><thead><tr><th>#</th><th data-i="cProduct"></th><th data-i="cArea"></th><th data-i="cNote"></th></tr></thead><tbody></tbody></table>
+
+  <footer data-i="foot"></footer>
+</div>
+
+<script>
+const T={
+ en:{title:"Formee Hub demo films",source:"Based on 01_Tracker.xlsx and the SharePoint 02_Films folders · 17 December 2026",
+  sDone:"Done",sAcc:"Ready once we have logins",sNone:"No app found",sLater:"Later",
+  doneH:"Finished films",doneSub:"Each film plays here from its final folder on SharePoint. You need to be signed in to the company SharePoint in this browser. Click a product name to open its film folder.",
+  todoH:"Films still to make",todoSub:"Grouped by what is blocking them. Apps were opened and checked on 17 December.",
+  accH:"App is live, login details needed",noneH:"No app address found",laterH:"Later",laterSub:"Only planning documents, no screens yet, so the tracker marks them Later.",
+  cProduct:"Product",cArea:"Area",cHost:"App address",cStatus:"Status",cNote:"Note",
+  noFile:"No video file",base:"Default version",planning:"Planning documents only",
+  foot:"Pulse (19) is the demo film from the Pulse landing page folder, not the Formee Hub folder. AutoPulse has two films: v01 (default) and v02 (option 2)."},
+ ko:{title:"Formee Hub 데모 영상 현황",source:"01_Tracker.xlsx와 SharePoint 02_Films 폴더 기준 · 2026년 12월 17일",
+  sDone:"완성",sAcc:"계정만 있으면 바로",sNone:"앱 주소 못 찾음",sLater:"나중에",
+  doneH:"완성된 영상",doneSub:"SharePoint final 폴더의 mp4를 바로 재생해요. 회사 SharePoint에 로그인된 브라우저에서 보여요. 제품 이름을 누르면 영상 폴더가 열려요.",
+  todoH:"해야 할 영상",todoSub:"막힌 이유별로 묶었어요. 앱은 12/17에 직접 열어서 확인했어요.",
+  accH:"앱은 있고 계정만 필요",noneH:"앱 주소를 못 찾음",laterH:"나중에",laterSub:"화면 없이 기획 문서만 있어서 트래커에서 Later로 둔 것.",
+  cProduct:"제품",cArea:"분야",cHost:"앱 주소",cStatus:"상태",cNote:"메모",
+  noFile:"영상 파일 없음",base:"기본 버전",planning:"기획 문서만 있음",
+  foot:"Pulse(19번)는 Formee Hub 폴더가 아니라 Pulse 랜딩 자료 폴더의 데모 영상이에요. AutoPulse는 v01(기본)과 v02(옵션2) 두 개가 있어요."}
+};
+const SP="https://formeeholdingscom.sharepoint.com/sites/FORMEEDESIGNTEAM/Shared Documents/Forms/AllItems.aspx?id=/sites/FORMEEDESIGNTEAM/Shared Documents/FORMEE DESIGN TEAM/03. UI UX/Formee Hub (Demo video)/02_Films/";
+const PULSE="https://formeeholdingscom.sharepoint.com/sites/FORMEEDESIGNTEAM/Shared Documents/Forms/AllItems.aspx?id=/sites/FORMEEDESIGNTEAM/Shared Documents/FORMEE DESIGN TEAM/03. UI UX/Pulse (AI Social Media)/Landing page/00 Content Source/Video Source/Demo video";
+const N=(en,ko)=>({en,ko});
+const done=[
+ [1,"HR Module","HR","01_HR/hr-module",[["hr-module_v01.mp4",3062848,"16 Dec"]],null],
+ [3,"Learning Management System","Education","02_Education/lms",[["lms_v01.mp4",6266481,"17 Dec"]],null],
+ [4,"Student Management System","Education","02_Education/sms",[["sms_v01.mp4",2840210,"16 Dec"]],null],
+ [5,"Lumina for Kids","Education","02_Education/lumina-for-kids",[["lumina_v01.mp4",3587627,"16 Dec"]],N("Nunito instead of Fredoka","Fredoka 대신 Nunito")],
+ [19,"Pulse","Sales & Marketing","__PULSE__",[["pulse_demo_v2_Final.mp4",3557462,"20 Nov"]],N("Pulse landing page demo film, kept in the Pulse landing folder","Pulse 랜딩 데모 영상. Pulse 랜딩 자료 폴더에 있음")],
+ [23,"CloseBird","Sales & Marketing","08_Sales and Marketing/closebird",[["closebird_v01.mp4",6345803,"17 Dec"]],null],
+ [25,"Zira","Sales & Marketing","Others/zira",[["zira_v01.mp4",4957244,"17 Dec"]],N("The film is in 02_Films/Others/zira","영상은 02_Films/Others/zira에 있음")],
+ [26,"Home Reel","Sales & Marketing","08_Sales and Marketing/home reel",[["homereel_v01.mp4",6519938,"17 Dec"]],null],
+ [28,"AutoPulse","AI CRM","09_AI CRM/autopulse",[["autopulse_v01.mp4",2742214,"15 Dec"],["autopulse_v02.mp4",6520522,"17 Dec"]],N("v02 is option 2: opens on the real app cropped, with camera moves","v02는 옵션2(첫 장면 실제 화면 크롭+카메라)")],
+ [29,"BuildPulse","AI CRM","09_AI CRM/buildpulse",[["buildpulse_v01.mp4",3631856,"15 Dec"]],N("Includes site photos","현장 사진 포함")],
+ [30,"CarePulse","AI CRM","09_AI CRM/carepulse",[["carepulse_v01.mp4",2908266,"15 Dec"]],null],
+ [31,"Defence CRM","AI CRM","09_AI CRM/defence-crm",[["defencecrm_v01.mp4",3173238,"15 Dec"]],null],
+ [32,"EduPulse CRM","AI CRM","09_AI CRM/edupulse",[["edupulse_v01.mp4",2654233,"15 Dec"]],null],
+ [33,"EstatePulse","AI CRM","09_AI CRM/estatepulse",[["estatepulse_v01.mp4",2763852,"15 Dec"]],null],
+ [34,"HospitalityPulse","AI CRM","09_AI CRM/hospitalitypulse",[["hospitalitypulse_v01.mp4",6702812,"14 Dec"]],N("First sample, kept in its original style","첫 샘플, 예전 방식 유지")],
+ [35,"KinderPulse CRM","AI CRM","09_AI CRM/kinderpulse",[["kinderpulse_v01.mp4",3049921,"15 Dec"]],null],
+ [36,"Kinetic Recreation Cloud","AI CRM","09_AI CRM/kinetic",[["kinetic_v01.mp4",3021726,"15 Dec"]],null],
+ [38,"Logistics CRM","AI CRM","09_AI CRM/logistics-crm",[["logistics-crm_v01.mp4",2854474,"16 Dec"]],null],
+ [40,"MarketPulse","AI CRM","09_AI CRM/marketpulse",[["marketpulse_v01.mp4",6910104,"17 Dec"]],null],
+ [41,"Pulse Ledger","AI CRM","09_AI CRM/pulse-ledger",[["pulse-ledger_v01.mp4",3087780,"16 Dec"]],null],
+ [42,"RetailPulse","AI CRM","09_AI CRM/retailpulse",[["retailpulse_v01.mp4",2737411,"15 Dec"]],N("Reference film for look A","A안 기준 예시")],
+ [45,"Well-being & Fitness CRM","AI CRM","09_AI CRM/fitness-crm",[["fitness_v01.mp4",3005232,"15 Dec"]],null],
+ ["–",N("AI CRM overview","AI CRM 개요"),"AI CRM","09_AI CRM/ai-crm-overview",[["ai-crm-overview_v01.mp4",4791277,"16 Dec"]],N("Cut from the finished CRM films","완성된 CRM 영상을 잘라 묶음")],
+];
+const acc=[
+ [37,"LegalCRM","AI CRM","",N("Sign-in page checked. No login details.","로그인 화면 확인, 계정 없음")],
+ [9,"Watchdog","Security","",N("Sign-in page checked. No login details.","로그인 화면 확인, 계정 없음")],
+ [10,"Aegis","Security","",N("Sign-in page checked. No login details.","로그인 화면 확인, 계정 없음")],
+ [43,"Sports CRM","AI CRM","",N("Test server listed in the tracker. No staff or member login details.","트래커상 테스트 서버. 직원·회원 로그인 모두 계정 없음")],
+ [16,"Primeform","Sports","",N("Server is up. No login details.","서버는 열림, 계정 없음")],
+ [39,"Marine and Aquatic CRM","AI CRM","",N("Server is up. No login details.","서버는 열림, 계정 없음")],
+ [18,"BlueGen","Sales & Marketing","",N("Server asks for a login (401).","서버가 로그인 요구(401)")],
+ [24,"PostHub","Sales & Marketing","",N("Server redirects. No login details.","서버가 다른 페이지로 넘김, 계정 없음")],
+];
+const SRCONLY=N("No address found. Source folder only.","주소 못 찾음, 소스 폴더만 있음");
+const none=[
+ [27,"AgriCore CRM","AI CRM",N("Test server had no app yet (15 Dec).","테스트 서버에 앱 없음(12/15)")],
+ [44,"Tessera IT CRM","AI CRM",N("Test server is empty.","테스트 서버 비어 있음")],
+ [6,"Course Design","Education",N("Only one file in the source. Screens to be checked.","소스에 파일 하나뿐, 화면 확인 필요")],
+ [7,"Marking & Grading Tool","Education",N("No source folder.","소스 폴더 없음")],
+ [8,"BigBrother","Security",N("No test server of its own. The BigBrother server is used by Sports CRM.","전용 테스트 서버 없음. BigBrother 서버는 Sports CRM용")],
+ [11,"Iceman","Security",N("No test server found.","테스트 서버 없음")],
+ [12,"Childcare Humanoid Robotics","Childcare",SRCONLY],
+ [13,"AI Human Rights Stack","Health",SRCONLY],
+ [15,"Plotara","Real Estate",SRCONLY],
+ [20,"Reception 24/7","Sales & Marketing",SRCONLY],
+ [21,"Picker","Sales & Marketing",SRCONLY],
+];
+const later=[[2,"Crew OS","HR"],[14,"ClinicOS","Health"],[17,"Sportsman","Sports"],[22,"SoloPilot","Sales & Marketing"]];
+const IDS={"pulse_demo_v2_Final.mp4":"21daf363-7bef-4e3b-959e-0bccdbff4004","hr-module_v01.mp4": "b2c12eca-7724-4e2d-8fa7-b58f82ff557c", "homereel_v01.mp4": "a4551cf9-d7fc-468b-ae5b-579f155267d6", "closebird_v01.mp4": "60647e67-9105-4771-a398-025b973fdd40", "defencecrm_v01.mp4": "0739a59a-60f0-4e64-b39c-7032fd7e8977", "ai-crm-overview_v01.mp4": "1f9908e8-da88-4045-87b2-45b641523a16", "buildpulse_v01.mp4": "01240441-c14a-45fb-a4a3-0088027d32af", "hospitalitypulse_v01.mp4": "0f2bebd6-3430-48fc-9590-42f70263c498", "retailpulse_v01.mp4": "301a6108-2785-4df4-8fbe-874a8b56f7cc", "carepulse_v01.mp4": "cc76d751-4ebc-4ae7-9b15-d8dd6c568090", "pulse-ledger_v01.mp4": "cc3f45c1-1fd6-42c6-ae1e-068ef87105ef", "estatepulse_v01.mp4": "021704d3-492b-4339-b849-123e028c2b28", "marketpulse_v01.mp4": "3d6e8385-f1e3-4f93-a0a9-bae1e0f5a2e9", "kinderpulse_v01.mp4": "4466015a-633d-4032-bc18-5ef064b860cd", "autopulse_v01.mp4": "11436b27-7e3d-4035-bf14-044881907b19", "autopulse_v02.mp4": "0e6de9ec-0863-48c8-a966-5d2b7f4eefd2", "logistics-crm_v01.mp4": "4a827d5c-2827-4783-8a33-d371bcb3cd07", "fitness_v01.mp4": "c940f13f-fa03-4e43-873c-cde5eab97c34", "edupulse_v01.mp4": "8f45f473-5153-40bd-94b1-06c713ca7fca", "kinetic_v01.mp4": "f70ac72d-126b-4dcf-be2f-b98fb6a0a4e4", "zira_v01.mp4": "d25f24d3-0a40-47e7-9030-088acbff94ba", "lumina_v01.mp4": "e1c0d3c1-99c4-4509-b982-fcc2b37dbd6d", "sms_v01.mp4": "1ceaec58-bc59-4499-868f-9ae7e8053d0c", "lms_v01.mp4": "60fd44d6-8d39-4a6c-8cd5-071de7555aaf"};
+
+const SRC=id=>"https://formeeholdingscom.sharepoint.com/sites/FORMEEDESIGNTEAM/_layouts/15/download.aspx?UniqueId="+id;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const mb=b=>(b/1048576).toFixed(1)+" MB";
+const kd=d=>{const [day,m]=d.split(" ");return ({Nov:11,Dec:12})[m]+"/"+day};
+const link=(name,path)=>{const url=path==="__PULSE__"?PULSE:path?SP+path:null;return url?`<a href="${encodeURI(url)}" target="_blank" rel="noopener">${esc(name)}</a>`:esc(name)};
+
+// Build the film cards once so the videos are not reloaded on a language switch.
+const cards=[];
+done.forEach(([n,p,ind,path,files,note],di)=>{
+  files.forEach(([f,size,d],i)=>{
+    cards.push(`<div class="card"><div class="player"><video src="${SRC(IDS[f])}#t=1.5" controls preload="metadata" playsinline title="${esc(f)}"></video></div><div class="info"><div class="top"><span class="name"><span class="num">${n}</span><span data-p="${di}"></span></span><span class="ind">${esc(ind)}</span></div><div class="file">${esc(f)} · ${mb(size)} · <span data-d="${d}"></span></div><div class="note" data-n="${di}:${files.length>1&&i===0?"base":"note"}"></div></div></div>`);
+  });
+});
+document.getElementById("g-done").innerHTML=cards.join("");
+
+function render(lang){
+  const t=T[lang], L=x=>x&&typeof x==="object"?x[lang]:x;
+  document.documentElement.lang=lang;
+  document.title=t.title;
+  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t[el.dataset.i]);
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  document.querySelectorAll("[data-p]").forEach(el=>{const r=done[+el.dataset.p];el.innerHTML=link(L(r[1]),r[3])});
+  document.querySelectorAll("[data-d]").forEach(el=>el.textContent=lang==="ko"?kd(el.dataset.d):el.dataset.d);
+  document.querySelectorAll("[data-n]").forEach(el=>{const [i,k]=el.dataset.n.split(":");const v=k==="base"?t.base:L(done[+i][5]);el.textContent=v||"";el.style.display=v?"":"none"});
+  document.querySelector("#t-acc tbody").innerHTML=acc.map(([n,p,ind,h,s])=>`<tr><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${esc(L(s))}</td></tr>`).join("");
+  document.querySelector("#t-none tbody").innerHTML=none.map(([n,p,ind,s])=>`<tr><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${esc(L(s))}</td></tr>`).join("");
+  document.querySelector("#t-later tbody").innerHTML=later.map(([n,p,ind])=>`<tr><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${t.planning}</td></tr>`).join("");
+  const A=acc.length,No=none.length,La=later.length,Tot=done.length+A+No+La;
+  document.getElementById("n-done").textContent=done.length;
+  document.getElementById("n-todo").textContent=A+No;
+  document.getElementById("n-acc").textContent=A;
+  document.getElementById("n-none").textContent=No;
+  document.getElementById("n-later").textContent=La;
+  const pc=x=>(x/Tot*100)+"%";
+  document.getElementById("stats").innerHTML=`
+   <div class="stat"><div class="k">${t.sDone}</div><div class="v" style="color:var(--done)">${done.length}<small>/ ${Tot}</small></div></div>
+   <div class="stat"><div class="k">${t.sAcc}</div><div class="v" style="color:var(--acc)">${A}</div></div>
+   <div class="stat"><div class="k">${t.sNone}</div><div class="v" style="color:var(--none)">${No}</div></div>
+   <div class="stat"><div class="k">${t.sLater}</div><div class="v" style="color:var(--later)">${La}</div></div>
+   <div class="bar"><i style="width:${pc(done.length)};background:var(--done)"></i><i style="width:${pc(A)};background:#F59E0B"></i><i style="width:${pc(No)};background:#CBD5E1"></i><i style="width:${pc(La)};background:#A78BFA"></i></div>`;
+  try{localStorage.setItem("fh-lang",lang)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.lang)));
+let start="en";try{start=localStorage.getItem("fh-lang")||"en"}catch(e){}
+render(start);
+</script>
+</body>
+</html>
