@@ -6666,6 +6666,7 @@ window.FD = (() => {
         "short": "Zira",
         "app": "https://zira-dev.formee.com",
         "archived": [
+          {"date": "2026-12-17", "reason": "User 12/17: avoid two sections with the same three-column text structure. Principles moved to type locks (numbered rules + Admin panel), extra moved to type teams (small screen per audience). Old values kept here.", "page.principles.type": "rules", "page.extra": {"type": "roles", "title": "Built for small teams and the agencies that serve them.", "text": "One app for the work that is spread across many tools today.", "items": [["building-2", "Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry."], ["briefcase", "Agencies", "Run a workspace for each client under your own brand, with its own colours and logo."], ["baby", "Care and education services", "Industry packs with checklists, and careful providers on by default."]]}},
           {"date": "2026-12-17", "reason": "Zira graphics v2 from the app screenshots (user 12/17). Old values kept here; old scenes kept in scenes.js as zrPacksV1, zrCostV1, zrQueueV1, zrSwitchV1, zrMiniV1.", "page.statement": {"say": "Email the parents about Friday's open day, in English and Malay.", "tiers": [["monitor", "AI on your computer", "Free", true], ["cloud", "Free cloud AI", "Free", false], ["key-round", "Your own AI key", "Your provider's price", false], ["sparkles", "Zira's paid models", "Shown before it runs", false]], "cost": "Free · on this computer", "gate": "You approve", "out": "Sent to 42 parents"}, "page.features.points": ["121 industry packs, plus general business", "Switch packs as the business grows", "Admins choose what may send on its own", "Colours and logo for your brand"]}
         ],
         "rowScene": "zrMini",
@@ -6762,46 +6763,33 @@ window.FD = (() => {
             }
           ],
           "principles": {
-            "type": "rules",
+            "type": "locks",
             "title": "Rules Zira keeps.",
             "items": [
-              [
-                "shield-check",
-                "A person approves what goes out.",
-                "Emails, messages, posts and offers wait for approval. Anything past your limits goes to an admin."
-              ],
-              [
-                "eye-off",
-                "Personal details are removed first.",
-                "ID numbers, card numbers and keys are taken out before a request goes to a cloud model."
-              ],
-              [
-                "lock",
-                "Sensitive work stays with careful providers.",
-                "For health, childcare, aged care, disability, legal and finance, only providers that do not train on your data are used."
+              ["shield-check", "A person approves what goes out.", "Emails, messages, posts and offers wait for approval. Anything past your limits goes to an admin."],
+              ["eye-off", "Personal details are removed first.", "ID numbers, card numbers and keys are taken out before a request goes to a cloud model."],
+              ["lock", "Sensitive work stays with careful providers.", "For health, childcare, aged care, disability, legal and finance, only providers that do not train on your data are used."]
+            ],
+            "panel": {
+              "title": "Admin · Features",
+              "sub": "Little Stars · Childcare",
+              "signIcon": "shield-check",
+              "signLabel": "Approve & send",
+              "rows": [
+                ["Approval before sending", "Email, WhatsApp, posts and offers", "sign", 1],
+                ["Agent safety reviewer", "Reads every request before a cloud model", "lock", 2],
+                ["No training providers only", "On for childcare", "lock", 3]
               ]
-            ]
+            }
           },
           "extra": {
-            "type": "roles",
+            "type": "teams",
             "title": "Built for small teams and the agencies that serve them.",
             "text": "One app for the work that is spread across many tools today.",
             "items": [
-              [
-                "building-2",
-                "Small businesses",
-                "Email, follow-ups, posts and lead lists from one box, in the words of your industry."
-              ],
-              [
-                "briefcase",
-                "Agencies",
-                "Run a workspace for each client under your own brand, with its own colours and logo."
-              ],
-              [
-                "baby",
-                "Care and education services",
-                "Industry packs with checklists, and careful providers on by default."
-              ]
+              ["building-2", "Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry.", [["mail", "Reply to today's enquiries", "Free"], ["message-circle", "Sarah Lim · waitlist spot", "Sent"], ["megaphone", "Messy play day post", "Fri 6 pm"]]],
+              ["briefcase", "Agencies", "Run a workspace for each client under your own brand, with its own colours and logo.", [["palette", "Little Stars", "Coral sky"], ["palette", "Bright Smile Dental", "Ocean calm"], ["palette", "Green Leaf Tuition", "Sage linen"]]],
+              ["baby", "Care and education services", "Industry packs with checklists, and careful providers on by default.", [["baby", "Childcare pack", "6 templates"], ["file-text", "Form: Incident report", "Ready"], ["lock", "No training providers", "On"]]]
             ]
           },
           "faq": [
