@@ -6666,6 +6666,7 @@ window.FD = (() => {
         "short": "Zira",
         "app": "https://zira-dev.formee.com",
         "archived": [
+          {"date": "2026-12-17", "reason": "User 12/17: the Today lists read as grey text. Audiences moved to picture cards (type minis). Old teams version kept here.", "page.extra": {"type": "teams", "title": "Built for small teams and the agencies that serve them.", "text": "One app for the work that is spread across many tools today.", "items": [["building-2", "Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry.", [["mail", "Reply to today's enquiries", "Free"], ["message-circle", "Sarah Lim · waitlist spot", "Sent"], ["megaphone", "Messy play day post", "Fri 6 pm"]]], ["briefcase", "Agencies", "Run a workspace for each client under your own brand, with its own colours and logo.", [["palette", "Little Stars", "Coral sky"], ["palette", "Bright Smile Dental", "Ocean calm"], ["palette", "Green Leaf Tuition", "Sage linen"]]], ["baby", "Care and education services", "Industry packs with checklists, and careful providers on by default.", [["baby", "Childcare pack", "6 templates"], ["file-text", "Form: Incident report", "Ready"], ["lock", "No training providers", "On"]]]]}},
           {"date": "2026-12-17", "reason": "User 12/17: avoid two sections with the same three-column text structure. Principles moved to type locks (numbered rules + Admin panel), extra moved to type teams (small screen per audience). Old values kept here.", "page.principles.type": "rules", "page.extra": {"type": "roles", "title": "Built for small teams and the agencies that serve them.", "text": "One app for the work that is spread across many tools today.", "items": [["building-2", "Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry."], ["briefcase", "Agencies", "Run a workspace for each client under your own brand, with its own colours and logo."], ["baby", "Care and education services", "Industry packs with checklists, and careful providers on by default."]]}},
           {"date": "2026-12-17", "reason": "Zira graphics v2 from the app screenshots (user 12/17). Old values kept here; old scenes kept in scenes.js as zrPacksV1, zrCostV1, zrQueueV1, zrSwitchV1, zrMiniV1.", "page.statement": {"say": "Email the parents about Friday's open day, in English and Malay.", "tiers": [["monitor", "AI on your computer", "Free", true], ["cloud", "Free cloud AI", "Free", false], ["key-round", "Your own AI key", "Your provider's price", false], ["sparkles", "Zira's paid models", "Shown before it runs", false]], "cost": "Free · on this computer", "gate": "You approve", "out": "Sent to 42 parents"}, "page.features.points": ["121 industry packs, plus general business", "Switch packs as the business grows", "Admins choose what may send on its own", "Colours and logo for your brand"]}
         ],
@@ -6783,13 +6784,13 @@ window.FD = (() => {
             }
           },
           "extra": {
-            "type": "teams",
+            "type": "minis",
             "title": "Built for small teams and the agencies that serve them.",
             "text": "One app for the work that is spread across many tools today.",
             "items": [
-              ["building-2", "Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry.", [["mail", "Reply to today's enquiries", "Free"], ["message-circle", "Sarah Lim · waitlist spot", "Sent"], ["megaphone", "Messy play day post", "Fri 6 pm"]]],
-              ["briefcase", "Agencies", "Run a workspace for each client under your own brand, with its own colours and logo.", [["palette", "Little Stars", "Coral sky"], ["palette", "Bright Smile Dental", "Ocean calm"], ["palette", "Green Leaf Tuition", "Sage linen"]]],
-              ["baby", "Care and education services", "Industry packs with checklists, and careful providers on by default.", [["baby", "Childcare pack", "6 templates"], ["file-text", "Form: Incident report", "Ready"], ["lock", "No training providers", "On"]]]
+              ["Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry.", "zrAudSmb"],
+              ["Agencies", "Run a workspace for each client under your own brand, with its own colours and logo.", "zrAudAgency"],
+              ["Care and education services", "Industry packs with checklists, and careful providers on by default.", "zrAudCare"]
             ]
           },
           "faq": [
@@ -8282,6 +8283,7 @@ window.FD = (() => {
           "order": [
             "statement",
             "features",
+            "journey",
             "principles",
             "extra",
             "pricing",
@@ -8401,7 +8403,7 @@ window.FD = (() => {
             }
           ],
           "principles": {
-            "type": "locks",
+            "type": "stays",
             "title": "Rules HomeReel keeps.",
             "items": [
               [
@@ -8420,103 +8422,76 @@ window.FD = (() => {
                 "HomeReel works with footage you shot or own, and never downloads other people's posts."
               ]
             ],
-            "panel": {
-              "title": "Publish settings",
-              "sub": "Brand story reel · Instagram Reels, Facebook Page",
-              "signIcon": "shield-check",
-              "signLabel": "Approve",
-              "rows": [
+            "box": {
+              "n": 2,
+              "title": "This computer",
+              "items": [
                 [
-                  "Approval before posting",
-                  "Asked again after any change",
-                  "sign",
-                  1
+                  "film",
+                  "Videos"
                 ],
                 [
-                  "Footage on this computer",
-                  "No HomeReel servers or account",
-                  "lock",
-                  2
+                  "captions",
+                  "Subtitles"
                 ],
                 [
-                  "Only your own clips",
-                  "No downloads of other people's posts",
-                  "lock",
-                  3
+                  "palette",
+                  "Brand kit"
+                ],
+                [
+                  "sliders-horizontal",
+                  "Settings"
+                ]
+              ],
+              "lock": "No HomeReel servers or account"
+            },
+            "outs": [
+              [
+                0,
+                "message-square",
+                "Text to the AI you connect",
+                "Your own free keys, or AI on this computer",
+                null
+              ],
+              [
+                1,
+                "send",
+                "Posts you approve",
+                "Asked again after any change",
+                [
+                  "YouTube",
+                  "Instagram",
+                  "Facebook Pages",
+                  "LinkedIn"
                 ]
               ]
-            }
+            ],
+            "no": [
+              3,
+              "download",
+              "Other people's posts",
+              "Never downloaded"
+            ]
           },
           "extra": {
-            "type": "teams",
+            "type": "minis",
             "title": "Built for people who film on their phones.",
             "text": "From one shop owner to a marketing team.",
             "items": [
               [
-                "store",
                 "Small businesses",
                 "Product clips turned into reels with subtitles in three languages.",
-                [
-                  [
-                    "film",
-                    "Brand story reel",
-                    "6 s"
-                  ],
-                  [
-                    "captions",
-                    "Captions",
-                    "Malay"
-                  ],
-                  [
-                    "calendar",
-                    "Instagram Reels",
-                    "Fri 6 pm"
-                  ]
-                ]
+                "hrlAudShop"
               ],
               [
-                "mic",
                 "Creators and podcasters",
                 "Long recordings cut into short clips, without uploading the footage anywhere.",
-                [
-                  [
-                    "mic",
-                    "Episode recording",
-                    "48 min"
-                  ],
-                  [
-                    "scissors",
-                    "Pauses cut",
-                    "3 clips"
-                  ],
-                  [
-                    "monitor",
-                    "Kept on this computer",
-                    "Local"
-                  ]
-                ]
+                "hrlAudPod"
               ],
               [
-                "users",
                 "Marketing teams",
                 "Your brand kit and templates on every video the team makes.",
-                [
-                  [
-                    "palette",
-                    "Brand kit",
-                    "Logo · intro · outro"
-                  ],
-                  [
-                    "layout-grid",
-                    "Short for every platform",
-                    "Template"
-                  ],
-                  [
-                    "ratio",
-                    "Four shapes",
-                    "9:16 to 16:9"
-                  ]
-                ]
+                "hrlAudTeam"
               ]
             ]
           },
@@ -8545,9 +8520,179 @@ window.FD = (() => {
               "How can I try HomeReel?",
               "Use Try HomeReel on this page, or request a demo and the Formee team will walk you through it."
             ]
-          ]
+          ],
+          "journey": {
+            "type": "joins",
+            "title": "Five checks at every join.",
+            "text": "Clips from different phones, sizes and frame rates become one video. Every join is checked before you see it.",
+            "clips": [
+              [
+                "assets/tools/homereel-clip-1.jpg",
+                "On the stoop",
+                "Phone A · 9:16"
+              ],
+              [
+                "assets/tools/homereel-clip-2.jpg",
+                "The queue outside",
+                "Phone B · sideways, fixed"
+              ],
+              [
+                "assets/tools/homereel-clip-3.jpg",
+                "Cutting the denim",
+                "Camera · 4K"
+              ],
+              [
+                "assets/tools/homereel-clip-4.jpg",
+                "Times Square",
+                "Phone A · HDR, fixed"
+              ]
+            ],
+            "open": 2,
+            "checks": [
+              "Length",
+              "Sound",
+              "Black frames",
+              "Freezes",
+              "Sync"
+            ],
+            "foot": "A join that fails a check is made again before the video is saved."
+          }
         },
-        "pricingSource": "No HomeReel price in the folder (summary 2-45: documents say 'zero cost' and 'no subscriptions' for the user's AI costs only; no sale price or plans). Talk to Our Team until Zubair decides whether it is sold or given away, and whether PostHub replaces it."
+        "pricingSource": "No HomeReel price in the folder (summary 2-45: documents say 'zero cost' and 'no subscriptions' for the user's AI costs only; no sale price or plans). Talk to Our Team until Zubair decides whether it is sold or given away, and whether PostHub replaces it.",
+        "archived": [
+          {
+            "date": "2026-12-17",
+            "reason": "User 12/17: page read like the other tools. Added journey 'joins' (five checks at every join), principles moved to type 'stays' (what stays on the computer and what leaves), audiences moved to picture cards (minis). Old values kept here.",
+            "page.order": [
+              "statement",
+              "features",
+              "principles",
+              "extra",
+              "pricing",
+              "faq"
+            ],
+            "page.principles": {
+              "type": "locks",
+              "title": "Rules HomeReel keeps.",
+              "items": [
+                [
+                  "shield-check",
+                  "Nothing posts without you.",
+                  "Approval belongs to one file, caption and account. Change any of them and it waits for you again."
+                ],
+                [
+                  "monitor",
+                  "Your footage stays on your computer.",
+                  "Videos, subtitles and settings are kept on your machine. Only AI requests and the posts you approve go out."
+                ],
+                [
+                  "film",
+                  "Only your own clips.",
+                  "HomeReel works with footage you shot or own, and never downloads other people's posts."
+                ]
+              ],
+              "panel": {
+                "title": "Publish settings",
+                "sub": "Brand story reel · Instagram Reels, Facebook Page",
+                "signIcon": "shield-check",
+                "signLabel": "Approve",
+                "rows": [
+                  [
+                    "Approval before posting",
+                    "Asked again after any change",
+                    "sign",
+                    1
+                  ],
+                  [
+                    "Footage on this computer",
+                    "No HomeReel servers or account",
+                    "lock",
+                    2
+                  ],
+                  [
+                    "Only your own clips",
+                    "No downloads of other people's posts",
+                    "lock",
+                    3
+                  ]
+                ]
+              }
+            },
+            "page.extra": {
+              "type": "teams",
+              "title": "Built for people who film on their phones.",
+              "text": "From one shop owner to a marketing team.",
+              "items": [
+                [
+                  "store",
+                  "Small businesses",
+                  "Product clips turned into reels with subtitles in three languages.",
+                  [
+                    [
+                      "film",
+                      "Brand story reel",
+                      "6 s"
+                    ],
+                    [
+                      "captions",
+                      "Captions",
+                      "Malay"
+                    ],
+                    [
+                      "calendar",
+                      "Instagram Reels",
+                      "Fri 6 pm"
+                    ]
+                  ]
+                ],
+                [
+                  "mic",
+                  "Creators and podcasters",
+                  "Long recordings cut into short clips, without uploading the footage anywhere.",
+                  [
+                    [
+                      "mic",
+                      "Episode recording",
+                      "48 min"
+                    ],
+                    [
+                      "scissors",
+                      "Pauses cut",
+                      "3 clips"
+                    ],
+                    [
+                      "monitor",
+                      "Kept on this computer",
+                      "Local"
+                    ]
+                  ]
+                ],
+                [
+                  "users",
+                  "Marketing teams",
+                  "Your brand kit and templates on every video the team makes.",
+                  [
+                    [
+                      "palette",
+                      "Brand kit",
+                      "Logo · intro · outro"
+                    ],
+                    [
+                      "layout-grid",
+                      "Short for every platform",
+                      "Template"
+                    ],
+                    [
+                      "ratio",
+                      "Four shapes",
+                      "9:16 to 16:9"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
       },
       {
         "slug": "ai-crm",

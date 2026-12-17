@@ -1266,6 +1266,31 @@
       </div>
     </div>
   </section>`;
+    // joins (HomeReel, 12/17): the clips as one strip with a marker at each join; one join opened to show its checks.
+    // j.clips: [[img, label, sub]]; j.open: index of the opened join; j.checks: [text]; j.foot
+    const joins = j => `
+        <div class="hjn r up" style="${vars(cb)}">
+          <div class="hjn__strip">${j.clips.map(([img, l, sub], i) => `${i ? `<span class="hjn__join${i === j.open ? ' is-open' : ''}"><i>${S.I('check', 12)}</i></span>` : ''}<span class="hjn__clip"><img src="${img}" alt="" loading="lazy"><b>${l}</b><small>${sub}</small></span>`).join('')}</div>
+          <div class="hjn__card"><span class="hjn__card-h"><i>${S.I('check', 12)}</i><b>Join ${j.open}</b><small>${j.clips[j.open - 1][1]} → ${j.clips[j.open][1]}</small></span>
+            ${j.checks.map(c => `<em>${S.I('circle-check', 16)}${c}<u>Passed</u></em>`).join('')}
+            ${j.foot ? `<p class="hjn__foot">${S.I('refresh-cw', 14)}${j.foot}</p>` : ''}
+          </div>
+        </div>`;
+    // stays (HomeReel, 12/17): the numbered rules beside a picture of the computer: what stays inside, the only two things that leave, and what never comes in.
+    // pr.box: {title, items: [[icon, label]], n}; pr.outs: [[n, icon, label, sub, tags]]; pr.no: [n, icon, label, sub]
+    const stays = pr => `
+        <div class="hst r up" style="${vars(cb)}">
+          <ol class="lk__rules">${pr.items.map(([ic, t, d], i) => `<li><span class="lk__n">${i + 1}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
+          <div class="hst__map">
+            <div class="hst__box"><span class="hst__title"><span class="lk__n lk__n--sm">${pr.box.n}</span>${S.I('monitor', 16)}${pr.box.title}</span>
+              <span class="hst__items">${pr.box.items.map(([ic, t]) => `<em>${S.I(ic, 14)}${t}</em>`).join('')}</span>
+              <span class="hst__lock">${S.I('lock', 12)}${pr.box.lock}</span>
+            </div>
+            <div class="hst__outs">${pr.outs.map(([n, ic, t, sub, tags]) => `<div class="hst__out">${S.I('arrow-right', 16)}<span class="hst__card">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : ''}<span><b>${S.I(ic, 14)}${t}</b><small>${sub}</small>${tags ? `<span class="hst__tags">${tags.map(x => `<em>${x}</em>`).join('')}</span>` : ''}</span></span></div>`).join('')}
+              <div class="hst__out is-no">${S.I('x', 16)}<span class="hst__card"><span class="lk__n lk__n--sm">${pr.no[0]}</span><span><b>${S.I(pr.no[1], 14)}${pr.no[2]}</b><small>${pr.no[3]}</small></span></span></div>
+            </div>
+          </div>
+        </div>`;
     // hub (AgriCore, 12/10): one spoken note becomes one record, and the places that record updates fan out from it.
     // st.say: [icon, quote]; st.center: [icon, title, sub]; st.outs: [[icon, title, value]]; st.foot: small line under the picture
     // mosaic (Tessera, 12/10): one client record in the middle, the modules around it as tiles (tessera = a mosaic tile).
@@ -1350,7 +1375,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
-        ${pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? (pg.journey.look === 'cards' ? baton2(pg.journey) : baton(pg.journey)) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
+        ${pg.journey.type === 'joins' ? joins(pg.journey) : pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? (pg.journey.look === 'cards' ? baton2(pg.journey) : baton(pg.journey)) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         <ol class="tp-flow r up${pg.journey.steps.some(x => x[2]) ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
           <li style="--i:${i}">${ic ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
@@ -1399,7 +1424,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.extra.title}</h2>
         ${pg.extra.text ? `<p class="tp-sub r up">${pg.extra.text}</p>` : ''}
-        ${pg.extra.type === 'presets' ? presets(pg.extra) : pg.extra.type === 'teams' ? teams(pg.extra) : pg.extra.type === 'views' ? `
+        ${pg.extra.type === 'presets' ? presets(pg.extra) : pg.extra.type === 'teams' ? teams(pg.extra) : pg.extra.type === 'minis' ? minis(pg.extra) /* 12/17 Zira: picture cards for the audiences */ : pg.extra.type === 'views' ? `
         <div class="tp-views">${pg.extra.items.map(([t, d, sc, chip], i) => `
           <article class="tp-view r up" style="--rd:${i * .06}s">
             ${SCENES[sc] ? `<div class="tp-view__stage" style="${vars(cb)}"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc]()}</div></div>` : `<div class="tp-view__stage tp-view__stage--photo">${ph(sc, 'ph-visual--photo')}${chip ? `<span class="tp-view__chip">${chip}</span>` : ''}</div>`}
@@ -1487,7 +1512,7 @@
       <div class="container">
         <h2 class="tp-title r up">${pg.principles.title}</h2>
         ${pg.principles.text ? `<p class="tp-sub r up">${pg.principles.text}</p>` : ''}
-        ${pg.principles.type === 'locks' ? locks(pg.principles) : pg.principles.type === 'chat' ? chatRules(pg.principles) : pg.principles.type === 'rules' ? `<ol class="rules r up">${pg.principles.items.map(([ic, t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>` : `<div class="tp-cards tp-cards--3">${pg.principles.items.map(([ic, t, d], i) => `
+        ${pg.principles.type === 'stays' ? stays(pg.principles) : pg.principles.type === 'locks' ? locks(pg.principles) : pg.principles.type === 'chat' ? chatRules(pg.principles) : pg.principles.type === 'rules' ? `<ol class="rules r up">${pg.principles.items.map(([ic, t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>` : `<div class="tp-cards tp-cards--3">${pg.principles.items.map(([ic, t, d], i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h2>${t}</h2><p>${d}</p></article>`).join('')}
         </div>`}
       </div>

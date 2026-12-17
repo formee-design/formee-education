@@ -6525,6 +6525,34 @@ window.FS = (() => {
         </div>
       </div>`;
     },
+    // Zira audiences (12/17, user: the Today lists read as grey text). One picture each: one box to many channels, a workspace per client brand, careful defaults.
+    zrAudSmb: () => {
+      const I = window.FI.icon;
+      const outs = [['mail', 'Email', 'is-a'], ['message-circle', 'WhatsApp', 'is-b'], ['megaphone', 'Post', 'is-c'], ['database', 'CRM', 'is-d']];
+      return `
+      <div class="lx zr zra zra-smb">
+        <span class="zra-smb__box"><i>${I('mic', 16)}</i><b>“Reply to today’s enquiries”</b></span>
+        ${outs.map(([ic, t, k]) => `<span class="zra-smb__out ${k}">${I(ic, 14)}${t}</span>`).join('')}
+        <svg class="zra-smb__lines" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M150 100 L52 40 M150 100 L248 40 M150 100 L52 160 M150 100 L248 160"/></svg>
+      </div>`;
+    },
+    zrAudAgency: () => {
+      const I = window.FI.icon;
+      const ws = [['is-blue', 'Bright Smile Dental'], ['is-green', 'Green Leaf Tuition'], ['is-coral', 'Little Stars']];
+      return `
+      <div class="lx zr zra zra-ag">
+        ${ws.map(([c, t], i) => `<div class="zra-ag__win ${c}" style="--i:${i}"><span class="zra-ag__bar"><i></i><b>${t}</b></span><span class="zra-ag__mic">${I('mic', 14)}</span><span class="zra-ag__box"></span></div>`).join('')}
+      </div>`;
+    },
+    zrAudCare: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx zr zra zra-care">
+        <span class="zra-care__shield">${I('shield-check', 28)}</span>
+        <span class="zra-care__pack">${I('baby', 14)}<b>Childcare pack</b></span>
+        <span class="zra-care__chips"><em>${I('lock', 12)}No-training providers: on</em><em class="is-off">${I('eye-off', 12)}Child photos: blocked</em></span>
+      </div>`;
+    },
     // Industry card: the voice button, the request, the free estimate and the approval
     zrMini: () => {
       const I = window.FI.icon;
@@ -6695,6 +6723,35 @@ window.FS = (() => {
           <div class="hrl-pub__foot"><span class="ed-btns"><i>Reject</i><i class="is-ok">${I('check', 12)}Approved</i></span><small>${I('shield-check', 12)}Your footage stays on your computer.</small></div>
           <span class="hrl-pub__cal">${I('calendar', 12)}Added to your calendar<u>Download calendar (.ics)</u></span>
         </div>
+      </div>`;
+    },
+    // HomeReel audiences (12/17): one picture each. A reel with three caption languages, a long recording cut into short clips, one brand kit on every shape.
+    hrlAudShop: () => {
+      const langs = [['EN', 'Made in New York.'], ['中文', '纽约制造。'], ['BM', 'Dibuat di New York.', 1]];
+      return `
+      <div class="lx hrl hra hra-shop">
+        <span class="hra-shop__phone"><img src="assets/tools/homereel-video-ms.jpg" alt=""></span>
+        <span class="hra-shop__langs">${langs.map(([k, t, on]) => `<em class="${on ? 'is-on' : ''}"><b>${k}</b>${t}</em>`).join('')}</span>
+      </div>`;
+    },
+    hrlAudPod: () => {
+      const I = window.FI.icon;
+      const bars = [6,10,14,8,4,2,2,9,16,20,12,7,3,2,2,5,11,18,15,9,4,2,2,8,13,17,10,6,3,2,7,12];
+      const keep = [[7, 12], [16, 21], [23, 28]];
+      const on = i => keep.some(([a, b]) => i >= a && i <= b);
+      return `
+      <div class="lx hrl hra hra-pod">
+        <span class="hra-pod__rec">${I('mic', 12)}Episode recording<small>48 min</small></span>
+        <span class="hra-pod__wave">${bars.map((h, i) => `<i class="${on(i) ? 'is-on' : (h <= 2 ? 'is-cut' : '')}" style="height:${h * 2}px"></i>`).join('')}</span>
+        <span class="hra-pod__clips">${[1, 2, 3].map(n => `<em>${I('play', 10)}Clip ${n}</em>`).join('')}</span>
+      </div>`;
+    },
+    hrlAudTeam: () => {
+      const shapes = [['9:16', 44, 78], ['1:1', 64, 64], ['16:9', 96, 54]];
+      return `
+      <div class="lx hrl hra hra-team">
+        <span class="hra-team__kit"><i></i><b>Aa</b><em>Intro</em><em>Outro</em></span>
+        <span class="hra-team__shapes">${shapes.map(([t, w, h]) => `<span class="hra-team__shape" style="width:${w}px;height:${h}px"><i></i><small>${t}</small></span>`).join('')}</span>
       </div>`;
     },
     // Industry card: four clips joined into one video, waiting for approval
