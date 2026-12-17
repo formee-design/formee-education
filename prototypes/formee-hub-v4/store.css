@@ -11428,6 +11428,6 @@ body[data-page="tool"] .crumbs span.crumbs__group { color: var(--color-neutral-5
 body[data-tool="zira"] [style*="--c1"] { --c1: var(--color-scale-red-200) !important; --c2: color-mix(in srgb, var(--color-scale-red-300) 60%, var(--color-scale-orange-400)) !important; }
 body[data-tool="zira"] .zr, body[data-tool="zira"] .zrt { --zr-tint: color-mix(in srgb, var(--color-scale-red-200) 30%, var(--color-neutral-0)); }
 body[data-tool="zira"] .lk__row:not(.is-off):not(.is-lock) .lk__sw { background: var(--c2); }
-/* Zira (12/17, user): coral stays on the graphics, the feature backgrounds go grey instead of pink */
-body[data-tool="zira"] .tp-row__stage { background: linear-gradient(160deg, var(--color-neutral-50) 30%, var(--color-neutral-200) 100%); }
-body[data-tool="zira"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, var(--color-neutral-200) 100%); }
+/* Zira (12/17, user): coral stays on the graphics; the feature backgrounds use the same pink as the other Sales and Marketing tools (rose-300 at 22%) */
+body[data-tool="zira"] .tp-row__stage { background: linear-gradient(160deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--color-scale-rose-300) 22%, var(--color-neutral-100)) 100%); }
+body[data-tool="zira"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--color-scale-rose-300) 22%, var(--color-neutral-100)) 100%); }
