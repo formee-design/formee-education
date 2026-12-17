@@ -6665,6 +6665,9 @@ window.FD = (() => {
         "name": "Zira",
         "short": "Zira",
         "app": "https://zira-dev.formee.com",
+        "archived": [
+          {"date": "2026-12-17", "reason": "Zira graphics v2 from the app screenshots (user 12/17). Old values kept here; old scenes kept in scenes.js as zrPacksV1, zrCostV1, zrQueueV1, zrSwitchV1, zrMiniV1.", "page.statement": {"say": "Email the parents about Friday's open day, in English and Malay.", "tiers": [["monitor", "AI on your computer", "Free", true], ["cloud", "Free cloud AI", "Free", false], ["key-round", "Your own AI key", "Your provider's price", false], ["sparkles", "Zira's paid models", "Shown before it runs", false]], "cost": "Free · on this computer", "gate": "You approve", "out": "Sent to 42 parents"}, "page.features.points": ["121 industry packs, plus general business", "Switch packs as the business grows", "Admins choose what may send on its own", "Colours and logo for your brand"]}
+        ],
         "rowScene": "zrMini",
         "scene": "zrMini",
         "summary": "Say it or type it. Zira picks the right AI agent and the lowest-cost model for the job.",
@@ -6699,27 +6702,27 @@ window.FD = (() => {
             "type": "route",
             "title": "One request. The cheapest model that can do it well.",
             "text": "Say or type what you need. Zira picks the agent, tries the free options first and shows the cost before anything runs.",
-            "say": "Email the parents about Friday's open day, in English and Malay.",
+            "say": "Reply to today's enquiries and offer a visit.",
             "agent": ["mail", "Email agent"],
             "tiers": [
-              ["monitor", "AI on your computer", "Free", true],
-              ["cloud", "Free cloud AI", "Free", false],
-              ["key-round", "Your own AI key", "Your provider's price", false],
-              ["sparkles", "Zira's paid models", "Shown before it runs", false]
+              ["monitor", "Ollama · this PC", "Free", true],
+              ["monitor", "LM Studio · this PC", "Free", false],
+              ["key-round", "Your provider keys", "Your provider's price", false],
+              ["sparkles", "Paid fallback", "Asks over $0.10 a job", false]
             ],
-            "cost": "Free · on this computer",
-            "gate": "You approve",
+            "cost": "Estimate: Free · ~36s",
+            "gate": "Approve & send",
             "gateSub": "Nothing is sent before this",
-            "out": "Sent to 42 parents"
+            "out": "3 sent, 1 scheduled"
           },
           "features": [
             {
               "title": "Ready for your industry",
               "text": "Pick your industry when you start. Zira loads its starter prompts, forms, checklists and words, so the first request already fits your work.",
               "points": [
-                "121 industry packs, plus general business",
+                "121 industries, plus General Business",
                 "Starter prompts and forms for each one",
-                "Switch packs as the business grows"
+                "Pick up to 3 industries"
               ],
               "visual": "scene:zrPacks",
               "still": true
@@ -6741,7 +6744,7 @@ window.FD = (() => {
               "points": [
                 "Personal details checked in every draft",
                 "Approve, edit or reject in one place",
-                "Admins choose what may send on its own"
+                "Offers over the limit go to an admin"
               ],
               "visual": "scene:zrQueue",
               "still": true
@@ -6752,7 +6755,7 @@ window.FD = (() => {
               "points": [
                 "More than 60 features to switch on or off",
                 "Email, CRM, social and build tools",
-                "Colours and logo for your brand"
+                "Colour themes for your brand"
               ],
               "visual": "scene:zrSwitch",
               "still": true

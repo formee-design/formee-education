@@ -805,7 +805,7 @@
         </div>`;
     };
     // Product films (12/15, user): real films replace the 'coming soon' placeholder; files in assets/films/<slug>.mp4 + -poster.jpg
-    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic' };
+    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', zira: 'assets/films/zira', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic' };
     // Hero frame (2026-11-30): every tool shows a 'Product film coming soon' placeholder until real product films exist.
     // A dimmed dashboard sketch in the industry colour sits behind the badge. The old hero scene/shot data stays in data.js for later.
     const filmSoon = `
@@ -1491,7 +1491,7 @@
     <section class="hero page-hero tool-hero">
       <div class="container tool-hero__grid${FILMS[p.slug] ? ' tool-hero__grid--film' : ''}">
         <div class="page-hero__inner">
-          <nav class="crumbs fade-in" aria-label="Breadcrumb"><a href="${U.industries}">Industries</a><i>›</i><a href="${U.industry(b.id)}">${b.name}</a><i>›</i>${crmParent ? `<a href="${U.tool(crmParent)}">${crmParent.short}</a><i>›</i>` : ''}<span>${p.short}</span></nav>
+          <nav class="crumbs fade-in" aria-label="Breadcrumb"><a href="${U.industries}">Industries</a><i>›</i>${S.ACROSS.includes(p.slug) ? `<span class="crumbs__group">Across industries</span>` : `<a href="${U.industry(b.id)}">${b.name}</a>`}<i>›</i>${crmParent ? `<a href="${U.tool(crmParent)}">${crmParent.short}</a><i>›</i>` : ''}<span>${p.short}</span></nav>
           <h1 class="page-hero__title fade-in">${p.name}</h1>
           <p class="page-hero__sub fade-in">${p.desc}</p>
           ${pg.builtWith ? `<p class="tp-built fade-in">${S.I('building-2', 16)}<span>${pg.builtWith}</span></p>` : ''}

@@ -739,6 +739,6 @@ window.FSite = (() => {
   }
 
 
-  return { zoom: () => ZOOM, AUTH, USER, BUY_ON, TRIAL_ON, buyable, addToCart, addCartBtn, cartCount, initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
+  return { ACROSS, zoom: () => ZOOM, AUTH, USER, BUY_ON, TRIAL_ON, buyable, addToCart, addCartBtn, cartCount, initToolExplore, TOOL_ICON, appIcon, IND_ORDER, trustArtHTML, init, initBilling, URL: URL_, ARROW, EXT, tag, vars, pad, clamp, reduce, finePointer, money, $, $$,
     ctaBand, pageHero, heroActions, contactFormHTML, faqHTML, tiersHTML, billingToggleHTML, trustHTML, I };
 })();

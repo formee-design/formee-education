@@ -6440,10 +6440,106 @@ window.FS = (() => {
         </div>
       </div>`;
     },
-    /* ---------- Zira (v4, 12/17): Across industries, zr- prefix. Summary 2-44: one voice button and one box, industry packs,
+    /* ---------- Zira v2 (12/17, user sent app screenshots): the real screens redrawn in the site style, zr2- classes.
+       Words and examples come from the app (Pick your industry, Approval queue, Admin Features / Routing & keys / Branding). */
+    // Industry packs: one window, the picker on the left (search "tadika") and the templates it loads on the right
+    zrPacks: () => {
+      const I = window.FI.icon;
+      const filters = [['All', 0], ['Care & Health', 1], ['Education', 0]];
+      const hits = [['baby', 'Childcare', '6 templates · 5 agents', 1], ['building-2', 'General Business', '4 templates · 5 agents', 0]];
+      const tpl = ['Draft this month’s parent newsletter in English and Malay', 'Write an incident report from my notes', 'Reply to enquiries and offer a centre tour'];
+      return `
+      <div class="lx zr zr2">
+        <div class="zr2-win zr2-pk">
+          <div class="zr2-pk__pick">
+            <small class="zr2-step">Step 2 of 6 · up to 3</small>
+            <b class="zr2-h">Pick your industry</b>
+            <span class="zr2-search">${I('search', 14)}<b>tadika</b></span>
+            <span class="zr2-filters">${filters.map(([t, on]) => `<em class="${on ? 'is-on' : ''}">${t}</em>`).join('')}</span>
+            <div class="zr2-tiles">${hits.map(([ic, t, s, on]) => `<span class="zr2-tile${on ? ' is-on' : ''}"><i>${I(ic, 16)}</i><b>${t}</b><small>${s}</small>${on ? I('circle-check', 14) : ''}</span>`).join('')}</div>
+          </div>
+          <div class="zr2-pk__tpl">
+            <span class="zr2-cap">Industry templates</span>
+            <b class="zr2-pk__name">${I('baby', 14)}Childcare</b>
+            ${tpl.map(t => `<span class="zr2-line">${t}</span>`).join('')}
+            <span class="zr2-forms"><em>${I('file-text', 12)}Form: Incident report</em><em>${I('file-text', 12)}Form: Enrolment form</em></span>
+          </div>
+        </div>
+      </div>`;
+    },
+    // The cost before it runs: the command box with its free estimate, and a long job measured against the per-job cap
+    zrCost: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx zr zr2 zr2--col">
+        <div class="zr2-cmd">
+          <span class="zr2-cmd__box"><b>Reply to today’s enquiries and offer a visit</b><i>${I('send', 14)}</i></span>
+          <span class="zr2-est">${I('monitor', 12)}Estimate: Free · via Ollama (on this PC) · ~36s</span>
+        </div>
+        <div class="zr2-win zr2-cap">
+          <b class="zr2-h">Write a 6-page grant application</b>
+          <div class="zr2-meter">
+            <span class="zr2-meter__row is-off"><small>Free-first · local model</small><em>Too long for this job</em></span>
+            <span class="zr2-meter__row"><small>Best paid model</small><span class="zr2-bar"><i style="width:80%"></i><u style="left:33.3%"></u></span><em class="is-warn">Estimated $0.24</em></span>
+            <span class="zr2-meter__axis"><small style="left:33.3%">Your cap $0.10 per job</small></span>
+          </div>
+          <span class="ed-btns"><i>Keep it free</i><i class="is-dark">Approve overage</i></span>
+        </div>
+      </div>`;
+    },
+    // Approval queue: the app's table (tool, to, message, status), one email open with Approve & send
+    zrQueue: () => {
+      const I = window.FI.icon;
+      const rows = [
+        ['mail', 'Ravi Kumar', 'Fees attached, visit on Friday?', 'sent · 9:12 am', 'green'],
+        ['message-circle', 'Sarah Lim', 'Waitlist spot, can you visit Mon?', 'sent · 9:12 am', 'green'],
+        ['megaphone', 'Facebook Page', 'This week at Little Stars: messy play day', 'scheduled · Fri 6 pm', 'blue'],
+        ['handshake', 'Aisha (admin only)', '10% off term fees, over the limit', 'needs admin', 'red']];
+      return `
+      <div class="lx zr zr2 zr2--col">
+        <div class="zr2-win zr2-q">
+          <div class="zr2-q__head"><b class="zr2-h">Approval queue</b><small>3 sent · 1 scheduled · 1 waiting for an admin</small></div>
+          <div class="zr2-q__open">
+            <span class="zr2-q__to">${I('mail', 14)}<b>Mei Ling Tan</b><small>meiling.tan@example.com</small></span>
+            <p><b>Your enquiry: a visit this week</b>Thank you for reaching out. Would Thu 10:00 or Sat 11:00 suit you?</p>
+            <span class="ed-btns"><i>Skip</i><i class="is-dark">Approve &amp; send</i></span>
+          </div>
+          ${rows.map(([ic, to, m, st, c]) => `<div class="zr2-q__row">${I(ic, 14)}<b>${to}</b><span>${m}</span><em class="ui-chip ui-chip--${c}">${st}</em></div>`).join('')}
+        </div>
+      </div>`;
+    },
+    // Admin: tabs, feature switches in groups (Agents, Routing), and the brand themes
+    zrSwitch: () => {
+      const I = window.FI.icon;
+      const tabs = [['Users', 0], ['Features', 1], ['Routing & keys', 0], ['Branding', 0]];
+      const groups = [
+        ['Agents', [['agent email', 1], ['agent whatsapp', 1], ['agent social publisher', 1], ['agent lead gen', 0]]],
+        ['Routing', [['free first', 1], ['local models', 1], ['no training providers only', 1], ['per job cap', 1]]]];
+      const themes = [['purple', 'lavender mint'], ['blue', 'ocean calm'], ['green', 'sage linen'], ['red', 'coral sky', 1], ['dark', 'graphite gold']];
+      return `
+      <div class="lx zr zr2">
+        <div class="zr2-win zr2-ad">
+          <div class="zr2-ad__top"><b class="zr2-h">Admin · Little Stars</b><span class="zr2-tabs">${tabs.map(([t, on]) => `<em class="${on ? 'is-on' : ''}">${t}</em>`).join('')}</span></div>
+          <div class="zr2-ad__groups">${groups.map(([g, items]) => `<div class="zr2-grp"><span class="zr2-cap">${g}</span>${items.map(([t, on]) => `<span class="zr2-tg${on ? '' : ' is-off'}"><span>${t}</span><i class="rc-tgl${on ? ' is-on' : ''}"><i></i></i></span>`).join('')}</div>`).join('')}</div>
+          <div class="zr2-ad__brand"><span class="zr2-cap">${I('palette', 12)}Branding</span><span class="zr2-themes">${themes.map(([c, t, on]) => `<em class="${on ? 'is-on' : ''}"><i class="is-${c}"></i>${t}</em>`).join('')}</span></div>
+        </div>
+      </div>`;
+    },
+    // Industry card: the voice button, the request, the free estimate and the approval
+    zrMini: () => {
+      const I = window.FI.icon;
+      return `
+      <div class="lx ed edm"><div class="zrm">
+        <span class="zrm__mic">${I('mic', 20)}</span>
+        <span class="zrm__q">“Reply to today’s enquiries and offer a visit”</span>
+        <span class="zrm__row"><span class="zr-chip is-ok">${I('monitor', 12)}Free · on this PC</span><span class="zr-chip">${I('mail', 12)}Email agent</span></span>
+        <span class="zrm__gate">${I('shield-check', 14)}Approve &amp; send</span>
+      </div></div>`;
+    },
+    /* ---------- Zira v1 (archived 12/17, replaced by the app-based v2 below): Across industries, zr- prefix. Summary 2-44: one voice button and one box, industry packs,
        cost shown before a job runs (free and local first), approval queue with a safety check, feature switches. */
     // Industry packs: search finds the pack, the pack shows what it loads (starter prompts, a form, a checklist)
-    zrPacks: () => {
+    zrPacksV1: () => {
       const I = window.FI.icon;
       const hits = [['baby', 'Childcare', '12 prompts · 6 forms', 1], ['school', 'Tuition centres', '9 prompts · 4 forms', 0], ['heart-pulse', 'Aged care', '11 prompts · 7 forms', 0]];
       const prompts = ['Write this week’s parent newsletter', 'Remind parents about fees due Friday', 'Reply to a new enrolment enquiry'];
@@ -6462,7 +6558,7 @@ window.FS = (() => {
       </div>`;
     },
     // The cost before it runs: the job card with its estimate, and the ladder it was routed down; a second job over its limit asks first
-    zrCost: () => {
+    zrCostV1: () => {
       const I = window.FI.icon;
       const tiers = [['monitor', 'On this computer', 'Free', 1], ['cloud', 'Free cloud AI', 'Free', 0], ['key-round', 'Your own key', 'Your price', 0], ['sparkles', 'Zira paid models', 'Paid', 0]];
       return `
@@ -6479,7 +6575,7 @@ window.FS = (() => {
       </div>`;
     },
     // Approval queue: drafts from different agents, each with its safety check, one open with Approve / Edit
-    zrQueue: () => {
+    zrQueueV1: () => {
       const I = window.FI.icon;
       const rows = [['message-circle', 'WhatsApp to Mrs Tan', 'Fee reminder', 'Checked'], ['megaphone', 'Post for Friday', 'Open day photo and caption', 'Checked'], ['handshake', 'Offer to Bright Kids', '12% off, past your limit', 'Admin']];
       return `
@@ -6497,7 +6593,7 @@ window.FS = (() => {
       </div>`;
     },
     // Feature switches: groups with switches, and the screen that follows them (switched-off tools are not shown)
-    zrSwitch: () => {
+    zrSwitchV1: () => {
       const I = window.FI.icon;
       const groups = [['mail', 'Email', 1], ['database', 'CRM updates', 1], ['megaphone', 'Social posts', 1], ['search', 'Lead lists', 0], ['code', 'Build and deploy', 0]];
       return `
@@ -6516,7 +6612,7 @@ window.FS = (() => {
       </div>`;
     },
     // Industry card: the voice button, the request, the cost chip and the approval
-    zrMini: () => {
+    zrMiniV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="zrm">
