@@ -125,6 +125,9 @@ const done=[
  [4,"Student Management System","Education","02_Education/sms",[["sms_v01.mp4",2840210,"16 Dec"]],null],
  [5,"Lumina for Kids","Education","02_Education/lumina-for-kids",[["lumina_v01.mp4",3587627,"16 Dec"]],N("Nunito instead of Fredoka","Fredoka 대신 Nunito")],
  [2,"Crew OS","HR","01_HR/crew-os",[["crewos_v01.mp4",5342759,"18 Dec"]],N("Option 2 in scene 1. Shows Workforce, Create workforce and Workspace members, the parts that are live. Agents, Org Chart, Training, Industries and Reports are still Planned in the app.","1장면은 옵션2. 앱에서 실제로 되는 Workforce·Create workforce·Workspace members만 보여줌. Agents·Org Chart·Training·Industries·Reports는 아직 앱에서 Planned")],
+ [10,"Aegis","Security","03_Security/aegis",[["aegis_v01.mp4",4898354,"18 Dec"]],null],
+ [24,"PostHub","Sales & Marketing","08_Sales and Marketing/posthub",[["posthub_v01.mp4",6026351,"17 Dec"]],null],
+ [13,"AI Human Rights Stack","Health","05_Health/ai-human-rights-stack",[["ai-human-rights-stack_v01.mp4",4709053,"17 Dec"]],null],
  [16,"Primeform","Sports","07_Sports/primeform",[["primeform_v01.mp4",2589759,"17 Dec"]],N("Needs a remake. The test club is empty, so this version shows only Sport Packs, youth training caps and plans. Remake with club data once a demo club is ready.","다시 만들어야 함. 테스트 클럽이 비어 있어 이번 버전은 스포츠 팩·유소년 훈련 한도·요금제만 보여줌. 데모 클럽 데이터가 생기면 다시 만들 것")],
  [19,"Pulse","Sales & Marketing","__PULSE__",[["pulse_demo_v2_Final.mp4",3557462,"20 Nov"]],N("Pulse landing page demo film, kept in the Pulse landing folder","Pulse 랜딩 데모 영상. Pulse 랜딩 자료 폴더에 있음")],
  [23,"CloseBird","Sales & Marketing","08_Sales and Marketing/closebird",[["closebird_v01.mp4",6345803,"17 Dec"]],null],
@@ -152,9 +155,7 @@ const done=[
 const acc=[
  [37,"LegalCRM","AI CRM","",N("Sign-in page checked. No login details.","로그인 화면 확인, 계정 없음")],
  [9,"Watchdog","Security","",N("Sign-in page checked. No login details.","로그인 화면 확인, 계정 없음")],
- [10,"Aegis","Security","",N("Sign-in page checked. No login details.","로그인 화면 확인, 계정 없음")],
  [18,"BlueGen","Sales & Marketing","",N("Server asks for a login (401).","서버가 로그인 요구(401)")],
- [24,"PostHub","Sales & Marketing","",N("Server redirects. No login details.","서버가 다른 페이지로 넘김, 계정 없음")],
 ];
 const SRCONLY=N("No address found. Source folder only.","주소 못 찾음, 소스 폴더만 있음");
 const none=[
@@ -164,13 +165,12 @@ const none=[
  [8,"BigBrother","Security",N("No test server of its own. The BigBrother server is used by Sports CRM.","전용 테스트 서버 없음. BigBrother 서버는 Sports CRM용")],
  [11,"Iceman","Security",N("No test server found.","테스트 서버 없음")],
  [12,"Childcare Humanoid Robotics","Childcare",SRCONLY],
- [13,"AI Human Rights Stack","Health",SRCONLY],
  [15,"Plotara","Real Estate",SRCONLY],
  [20,"Reception 24/7","Sales & Marketing",SRCONLY],
  [21,"Picker","Sales & Marketing",SRCONLY],
 ];
 const later=[[14,"ClinicOS","Health"],[17,"Sportsman","Sports"],[22,"SoloPilot","Sales & Marketing"]];
-const IDS={"crewos_v01.mp4":"4e574ead-fbbb-4d0a-9aa6-8323d09d3189","primeform_v01.mp4":"0d45135e-0c47-4507-b1e6-a76336dd557c","sports-crm_v01.mp4":"56afee22-cd60-45e6-90e9-d75a929ca009","agricore_v01.mp4":"531fb8d5-2453-4f69-9071-24472f6a40a5","marine-crm_v01.mp4":"ccace3d8-3fea-49f6-bee5-c0376b34519f","pulse_demo_v2_Final.mp4":"21daf363-7bef-4e3b-959e-0bccdbff4004","hr-module_v01.mp4": "b2c12eca-7724-4e2d-8fa7-b58f82ff557c", "homereel_v01.mp4": "a4551cf9-d7fc-468b-ae5b-579f155267d6", "closebird_v01.mp4": "60647e67-9105-4771-a398-025b973fdd40", "defencecrm_v01.mp4": "0739a59a-60f0-4e64-b39c-7032fd7e8977", "ai-crm-overview_v01.mp4": "1f9908e8-da88-4045-87b2-45b641523a16", "buildpulse_v01.mp4": "01240441-c14a-45fb-a4a3-0088027d32af", "hospitalitypulse_v01.mp4": "0f2bebd6-3430-48fc-9590-42f70263c498", "retailpulse_v01.mp4": "301a6108-2785-4df4-8fbe-874a8b56f7cc", "carepulse_v01.mp4": "cc76d751-4ebc-4ae7-9b15-d8dd6c568090", "pulse-ledger_v01.mp4": "cc3f45c1-1fd6-42c6-ae1e-068ef87105ef", "estatepulse_v01.mp4": "021704d3-492b-4339-b849-123e028c2b28", "marketpulse_v01.mp4": "3d6e8385-f1e3-4f93-a0a9-bae1e0f5a2e9", "kinderpulse_v01.mp4": "4466015a-633d-4032-bc18-5ef064b860cd", "autopulse_v01.mp4": "11436b27-7e3d-4035-bf14-044881907b19", "autopulse_v02.mp4": "6c773044-0561-47e9-aef2-0350e5291c97", "logistics-crm_v01.mp4": "4a827d5c-2827-4783-8a33-d371bcb3cd07", "fitness_v01.mp4": "c940f13f-fa03-4e43-873c-cde5eab97c34", "edupulse_v01.mp4": "8f45f473-5153-40bd-94b1-06c713ca7fca", "kinetic_v01.mp4": "f70ac72d-126b-4dcf-be2f-b98fb6a0a4e4", "zira_v01.mp4": "d25f24d3-0a40-47e7-9030-088acbff94ba", "lumina_v01.mp4": "e1c0d3c1-99c4-4509-b982-fcc2b37dbd6d", "sms_v01.mp4": "1ceaec58-bc59-4499-868f-9ae7e8053d0c", "lms_v01.mp4": "60fd44d6-8d39-4a6c-8cd5-071de7555aaf"};
+const IDS={"aegis_v01.mp4":"14023009-eeb1-4247-b1f5-82f343a41ee8","posthub_v01.mp4":"a0fb1950-facb-4ca7-9f71-bd7be34a23a8","ai-human-rights-stack_v01.mp4":"fca94212-f89a-4f08-8421-5e8c09239e74","crewos_v01.mp4":"4e574ead-fbbb-4d0a-9aa6-8323d09d3189","primeform_v01.mp4":"0d45135e-0c47-4507-b1e6-a76336dd557c","sports-crm_v01.mp4":"56afee22-cd60-45e6-90e9-d75a929ca009","agricore_v01.mp4":"531fb8d5-2453-4f69-9071-24472f6a40a5","marine-crm_v01.mp4":"ccace3d8-3fea-49f6-bee5-c0376b34519f","pulse_demo_v2_Final.mp4":"21daf363-7bef-4e3b-959e-0bccdbff4004","hr-module_v01.mp4": "b2c12eca-7724-4e2d-8fa7-b58f82ff557c", "homereel_v01.mp4": "a4551cf9-d7fc-468b-ae5b-579f155267d6", "closebird_v01.mp4": "60647e67-9105-4771-a398-025b973fdd40", "defencecrm_v01.mp4": "0739a59a-60f0-4e64-b39c-7032fd7e8977", "ai-crm-overview_v01.mp4": "1f9908e8-da88-4045-87b2-45b641523a16", "buildpulse_v01.mp4": "01240441-c14a-45fb-a4a3-0088027d32af", "hospitalitypulse_v01.mp4": "0f2bebd6-3430-48fc-9590-42f70263c498", "retailpulse_v01.mp4": "301a6108-2785-4df4-8fbe-874a8b56f7cc", "carepulse_v01.mp4": "cc76d751-4ebc-4ae7-9b15-d8dd6c568090", "pulse-ledger_v01.mp4": "cc3f45c1-1fd6-42c6-ae1e-068ef87105ef", "estatepulse_v01.mp4": "021704d3-492b-4339-b849-123e028c2b28", "marketpulse_v01.mp4": "3d6e8385-f1e3-4f93-a0a9-bae1e0f5a2e9", "kinderpulse_v01.mp4": "4466015a-633d-4032-bc18-5ef064b860cd", "autopulse_v01.mp4": "11436b27-7e3d-4035-bf14-044881907b19", "autopulse_v02.mp4": "6c773044-0561-47e9-aef2-0350e5291c97", "logistics-crm_v01.mp4": "4a827d5c-2827-4783-8a33-d371bcb3cd07", "fitness_v01.mp4": "c940f13f-fa03-4e43-873c-cde5eab97c34", "edupulse_v01.mp4": "8f45f473-5153-40bd-94b1-06c713ca7fca", "kinetic_v01.mp4": "f70ac72d-126b-4dcf-be2f-b98fb6a0a4e4", "zira_v01.mp4": "d25f24d3-0a40-47e7-9030-088acbff94ba", "lumina_v01.mp4": "e1c0d3c1-99c4-4509-b982-fcc2b37dbd6d", "sms_v01.mp4": "1ceaec58-bc59-4499-868f-9ae7e8053d0c", "lms_v01.mp4": "60fd44d6-8d39-4a6c-8cd5-071de7555aaf"};
 
 const SRC=id=>"https://formeeholdingscom.sharepoint.com/sites/FORMEEDESIGNTEAM/_layouts/15/download.aspx?UniqueId="+id;
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
