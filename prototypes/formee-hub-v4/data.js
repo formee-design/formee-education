@@ -6368,6 +6368,7 @@ window.FD = (() => {
   },
   {
     "id": "sales-marketing",
+    "priceOrder": ["pulse", "bluegen", "closebird", "homereel", "picker", "posthub", "reception-24-7", "solopilot", "zira", "ai-crm"],
     "banner": "assets/industries/sales-marketing-banner.jpg",
     "icon": "trending-up",
     "name": "Sales and Marketing",

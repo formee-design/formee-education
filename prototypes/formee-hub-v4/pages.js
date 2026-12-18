@@ -418,7 +418,9 @@
           <a class="ind-pr-ed ind-crm__ed" href="${U.tool(e)}"><span class="ind-pr-ed__ic">${S.I(e.icon, 18)}</span><span class="ind-pr-ed__txt"><b>${e.name}</b><span>${e.summary}</span></span><span class="link-arrow ind-pr-ed__go">View edition ${ARROW}</span></a>`).join('')}
         </div>` : ''; };
   const indPriceList = b => {
-    const tools = pricedFirst(b.products.filter(p => !p.status));
+    // 12/18 (user): an industry can fix the dropdown order (b.priceOrder, from the Figma sort menu); otherwise priced tools first
+    const byOrder = list => list.slice().sort((x, y) => { const o = b.priceOrder, i = o.indexOf(x.slug), j = o.indexOf(y.slug); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); });
+    const tools = b.priceOrder ? byOrder(b.products.filter(p => !p.status)) : pricedFirst(b.products.filter(p => !p.status));
     const own = p => !p.external && p.page && p.page.plans;
     // AI CRM (12/16, user): the editions are priced per industry, so the pane points to the AI CRM pricing instead of a sales note
     const crmPane = p => noteCard(p, `${CRM_EDITIONS.filter(e => e.page && e.page.plans).length} editions, each priced for its industry. Most start from $${PRICING.launchPricing.crm.plans[0][1]} a month.`, `<a class="btn btn--md" href="${U.tool(p)}#pricing"><span>See AI CRM pricing</span>${ARROW}</a>`, []);
