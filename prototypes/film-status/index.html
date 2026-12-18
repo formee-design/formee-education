@@ -60,6 +60,18 @@
   .lang button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);padding:5px 12px;border-radius:6px;cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
   h3{font-size:15px;margin:24px 0 8px}
+  .search{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 12px;margin:20px 0 -8px;display:flex;align-items:center;gap:12px}
+  .search .box{position:relative;flex:1}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none}
+  .search input{width:100%;font:inherit;font-size:15px;color:var(--ink);padding:11px 38px 11px 42px;border:1px solid var(--line);border-radius:10px;background:var(--card);outline:none}
+  .search input:focus{border-color:var(--ink)}
+  .search input::placeholder{color:var(--ink3)}
+  .search input::-webkit-search-cancel-button{display:none}
+  .search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink3);font-size:18px;line-height:1;width:26px;height:26px;border-radius:6px;cursor:pointer;display:none}
+  .search .clear:hover{background:var(--none-bg);color:var(--ink)}
+  .search .count{color:var(--ink2);font-size:13px;white-space:nowrap;min-width:90px;text-align:right}
+  .noresult{display:none;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--ink2);margin-top:24px}
+  .hide{display:none!important}
 </style>
 </head>
 <body>
@@ -76,6 +88,16 @@
   </header>
 
   <section class="stats" id="stats"></section>
+
+  <div class="search">
+    <div class="box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+      <button type="button" class="clear" id="q-clear" aria-label="Clear">&times;</button>
+    </div>
+    <span class="count" id="q-count"></span>
+  </div>
+  <p class="noresult" id="q-none"></p>
 
   <h2><span data-i="doneH"></span> <span class="n" id="n-done"></span></h2>
   <p class="sub" data-i="doneSub"></p>
@@ -106,6 +128,7 @@ const T={
   accH:"App is live, login details needed",noneH:"No app address found",laterH:"Built, not yet deployed",laterSub:"The build team has finished these apps, but they are not on a test server yet. Marked Later in the tracker.",
   cProduct:"Product",cArea:"Area",cHost:"App address",cStatus:"Status",cNote:"Note",
   noFile:"No video file",base:"Default version",planning:"Not on a test server yet",
+  qPh:"Search a product name, for example Crew OS",qCount:"{n} found",qNone:"No product matches \u201c{q}\u201d.",
   foot:"Pulse (19) is the demo film from the Pulse landing page folder, not the Formee Hub folder. AutoPulse has two films: v01 (default) and v02 (option 2)."},
  ko:{title:"Formee Hub 데모 영상 현황",source:"01_Tracker.xlsx와 SharePoint 02_Films 폴더 기준 · 2026년 12월 18일",
   sDone:"완성",sAcc:"계정만 있으면 바로",sNone:"앱 주소 못 찾음",sLater:"나중에",
@@ -114,6 +137,7 @@ const T={
   accH:"앱은 있고 계정만 필요",noneH:"앱 주소를 못 찾음",laterH:"개발 완료, 배포 전",laterSub:"빌드팀이 개발은 끝냈지만 아직 테스트 서버에 없음. 트래커에는 Later로 표시됨.",
   cProduct:"제품",cArea:"분야",cHost:"앱 주소",cStatus:"상태",cNote:"메모",
   noFile:"영상 파일 없음",base:"기본 버전",planning:"아직 테스트 서버에 없음",
+  qPh:"제품 이름 검색 (예: Crew OS)",qCount:"{n}개 찾음",qNone:"\u201c{q}\u201d와 맞는 제품이 없어요.",
   foot:"Pulse(19번)는 Formee Hub 폴더가 아니라 Pulse 랜딩 자료 폴더의 데모 영상이에요. AutoPulse는 v01(기본)과 v02(옵션2) 두 개가 있어요."}
 };
 const SP="https://formeeholdingscom.sharepoint.com/sites/FORMEEDESIGNTEAM/Shared Documents/Forms/AllItems.aspx?id=/sites/FORMEEDESIGNTEAM/Shared Documents/FORMEE DESIGN TEAM/03. UI UX/Formee Hub (Demo video)/02_Films/";
@@ -173,6 +197,7 @@ const later=[[14,"ClinicOS","Health"],[17,"Sportsman","Sports"],[22,"SoloPilot",
 const IDS={"aegis_v01.mp4":"14023009-eeb1-4247-b1f5-82f343a41ee8","posthub_v01.mp4":"a0fb1950-facb-4ca7-9f71-bd7be34a23a8","ai-human-rights-stack_v01.mp4":"fca94212-f89a-4f08-8421-5e8c09239e74","crewos_v01.mp4":"4e574ead-fbbb-4d0a-9aa6-8323d09d3189","primeform_v01.mp4":"0d45135e-0c47-4507-b1e6-a76336dd557c","sports-crm_v01.mp4":"56afee22-cd60-45e6-90e9-d75a929ca009","agricore_v01.mp4":"531fb8d5-2453-4f69-9071-24472f6a40a5","marine-crm_v01.mp4":"ccace3d8-3fea-49f6-bee5-c0376b34519f","pulse_demo_v2_Final.mp4":"21daf363-7bef-4e3b-959e-0bccdbff4004","hr-module_v01.mp4": "b2c12eca-7724-4e2d-8fa7-b58f82ff557c", "homereel_v01.mp4": "a4551cf9-d7fc-468b-ae5b-579f155267d6", "closebird_v01.mp4": "60647e67-9105-4771-a398-025b973fdd40", "defencecrm_v01.mp4": "0739a59a-60f0-4e64-b39c-7032fd7e8977", "ai-crm-overview_v01.mp4": "1f9908e8-da88-4045-87b2-45b641523a16", "buildpulse_v01.mp4": "01240441-c14a-45fb-a4a3-0088027d32af", "hospitalitypulse_v01.mp4": "0f2bebd6-3430-48fc-9590-42f70263c498", "retailpulse_v01.mp4": "301a6108-2785-4df4-8fbe-874a8b56f7cc", "carepulse_v01.mp4": "cc76d751-4ebc-4ae7-9b15-d8dd6c568090", "pulse-ledger_v01.mp4": "cc3f45c1-1fd6-42c6-ae1e-068ef87105ef", "estatepulse_v01.mp4": "021704d3-492b-4339-b849-123e028c2b28", "marketpulse_v01.mp4": "3d6e8385-f1e3-4f93-a0a9-bae1e0f5a2e9", "kinderpulse_v01.mp4": "4466015a-633d-4032-bc18-5ef064b860cd", "autopulse_v01.mp4": "11436b27-7e3d-4035-bf14-044881907b19", "autopulse_v02.mp4": "6c773044-0561-47e9-aef2-0350e5291c97", "logistics-crm_v01.mp4": "4a827d5c-2827-4783-8a33-d371bcb3cd07", "fitness_v01.mp4": "c940f13f-fa03-4e43-873c-cde5eab97c34", "edupulse_v01.mp4": "8f45f473-5153-40bd-94b1-06c713ca7fca", "kinetic_v01.mp4": "f70ac72d-126b-4dcf-be2f-b98fb6a0a4e4", "zira_v01.mp4": "d25f24d3-0a40-47e7-9030-088acbff94ba", "lumina_v01.mp4": "e1c0d3c1-99c4-4509-b982-fcc2b37dbd6d", "sms_v01.mp4": "1ceaec58-bc59-4499-868f-9ae7e8053d0c", "lms_v01.mp4": "60fd44d6-8d39-4a6c-8cd5-071de7555aaf"};
 
 const SRC=id=>"https://formeeholdingscom.sharepoint.com/sites/FORMEEDESIGNTEAM/_layouts/15/download.aspx?UniqueId="+id;
+const qk=(...a)=>a.map(x=>x&&typeof x==="object"?x.en+" "+x.ko:x).join(" ").toLowerCase();
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const mb=b=>(b/1048576).toFixed(1)+" MB";
 const kd=d=>{const [day,m]=d.split(" ");return ({Nov:11,Dec:12})[m]+"/"+day};
@@ -182,7 +207,7 @@ const link=(name,path)=>{const url=path==="__PULSE__"?PULSE:path?SP+path:null;re
 const cards=[];
 done.forEach(([n,p,ind,path,files,note],di)=>{
   files.forEach(([f,size,d],i)=>{
-    cards.push(`<div class="card"><div class="player"><video src="${SRC(IDS[f])}#t=1.5" controls preload="metadata" playsinline title="${esc(f)}"></video></div><div class="info"><div class="top"><span class="name"><span class="num">${n}</span><span data-p="${di}"></span></span><span class="ind">${esc(ind)}</span></div><div class="file">${esc(f)} · ${mb(size)} · <span data-d="${d}"></span></div><div class="note" data-n="${di}:${files.length>1&&i===0?"base":"note"}"></div></div></div>`);
+    cards.push(`<div class="card" data-q="${esc(qk(n,p,ind,f))}"><div class="player"><video src="${SRC(IDS[f])}#t=1.5" controls preload="metadata" playsinline title="${esc(f)}"></video></div><div class="info"><div class="top"><span class="name"><span class="num">${n}</span><span data-p="${di}"></span></span><span class="ind">${esc(ind)}</span></div><div class="file">${esc(f)} · ${mb(size)} · <span data-d="${d}"></span></div><div class="note" data-n="${di}:${files.length>1&&i===0?"base":"note"}"></div></div></div>`);
   });
 });
 document.getElementById("g-done").innerHTML=cards.join("");
@@ -196,9 +221,9 @@ function render(lang){
   document.querySelectorAll("[data-p]").forEach(el=>{const r=done[+el.dataset.p];el.innerHTML=link(L(r[1]),r[3])});
   document.querySelectorAll("[data-d]").forEach(el=>el.textContent=lang==="ko"?kd(el.dataset.d):el.dataset.d);
   document.querySelectorAll("[data-n]").forEach(el=>{const [i,k]=el.dataset.n.split(":");const v=k==="base"?t.base:L(done[+i][5]);el.textContent=v||"";el.style.display=v?"":"none"});
-  document.querySelector("#t-acc tbody").innerHTML=acc.map(([n,p,ind,h,s])=>`<tr><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${esc(L(s))}</td></tr>`).join("");
-  document.querySelector("#t-none tbody").innerHTML=none.map(([n,p,ind,s])=>`<tr><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${esc(L(s))}</td></tr>`).join("");
-  document.querySelector("#t-later tbody").innerHTML=later.map(([n,p,ind])=>`<tr><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${t.planning}</td></tr>`).join("");
+  document.querySelector("#t-acc tbody").innerHTML=acc.map(([n,p,ind,h,s])=>`<tr data-q="${esc(qk(n,p,ind))}"><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${esc(L(s))}</td></tr>`).join("");
+  document.querySelector("#t-none tbody").innerHTML=none.map(([n,p,ind,s])=>`<tr data-q="${esc(qk(n,p,ind))}"><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${esc(L(s))}</td></tr>`).join("");
+  document.querySelector("#t-later tbody").innerHTML=later.map(([n,p,ind])=>`<tr data-q="${esc(qk(n,p,ind))}"><td class="num">${n}</td><td class="p">${esc(p)}</td><td class="ind">${esc(ind)}</td><td class="note">${t.planning}</td></tr>`).join("");
   const A=acc.length,No=none.length,La=later.length,Tot=done.length+A+No+La;
   document.getElementById("n-done").textContent=done.length;
   document.getElementById("n-todo").textContent=A+No;
@@ -212,8 +237,37 @@ function render(lang){
    <div class="stat"><div class="k">${t.sNone}</div><div class="v" style="color:var(--none)">${No}</div></div>
    <div class="stat"><div class="k">${t.sLater}</div><div class="v" style="color:var(--later)">${La}</div></div>
    <div class="bar"><i style="width:${pc(done.length)};background:var(--done)"></i><i style="width:${pc(A)};background:#F59E0B"></i><i style="width:${pc(No)};background:#CBD5E1"></i><i style="width:${pc(La)};background:#A78BFA"></i></div>`;
+  document.getElementById("q").placeholder=t.qPh;
+  CUR=lang; filter();
   try{localStorage.setItem("fh-lang",lang)}catch(e){}
 }
+let CUR="en";
+const norm=s=>s.toLowerCase().replace(/[\s\-_.&\/()]/g,"");
+function filter(){
+  const raw=document.getElementById("q").value.trim(), q=norm(raw), t=T[CUR], on=q.length>0;
+  const hit=el=>!on||norm(el.dataset.q).includes(q);
+  let total=0;
+  const block=(items,els)=>{let k=0;items.forEach(el=>{const h=hit(el);el.classList.toggle("hide",!h);if(h)k++});els.forEach(e=>e&&e.classList.toggle("hide",on&&k===0));total+=k;return k};
+  const g=document.getElementById("g-done");
+  block([...g.children],[g,g.previousElementSibling,g.previousElementSibling.previousElementSibling]);
+  const seen=new Set([...g.children].filter(c=>!c.classList.contains("hide")).map(c=>c.querySelector(".num").textContent));
+  total-=[...g.children].filter(c=>!c.classList.contains("hide")).length-seen.size;
+  const ta=document.getElementById("t-acc"), tn=document.getElementById("t-none"), tl=document.getElementById("t-later");
+  const a=block([...ta.tBodies[0].rows],[ta,ta.previousElementSibling]);
+  const b=block([...tn.tBodies[0].rows],[tn,tn.previousElementSibling]);
+  const todoSub=ta.previousElementSibling.previousElementSibling;
+  [todoSub,todoSub.previousElementSibling].forEach(e=>e.classList.toggle("hide",on&&a+b===0));
+  block([...tl.tBodies[0].rows],[tl,tl.previousElementSibling,tl.previousElementSibling.previousElementSibling]);
+  document.getElementById("q-count").textContent=on?t.qCount.replace("{n}",total):"";
+  document.getElementById("q-clear").style.display=on?"block":"none";
+  const nr=document.getElementById("q-none");
+  nr.textContent=t.qNone.replace("{q}",raw);
+  nr.style.display=on&&total===0?"block":"none";
+}
+document.getElementById("q").addEventListener("input",filter);
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";filter()}});
+document.getElementById("q-clear").addEventListener("click",()=>{const i=document.getElementById("q");i.value="";filter();i.focus()});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();document.getElementById("q").focus()}});
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.lang)));
 let start="en";try{start=localStorage.getItem("fh-lang")||"en"}catch(e){}
 render(start);
