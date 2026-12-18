@@ -6373,7 +6373,7 @@ window.FD = (() => {
     "name": "Sales and Marketing",
     "headline": "AI tools for Sales and Marketing.",
     "tagline": "Lead data and on-brand social content.",
-    "desc": "BlueGen for lead data, Pulse for social content, PostHub for video posts, Reception 24/7 for calls, Picker for one-cart shopping, SoloPilot for solo businesses and CloseBird for sales.",
+    "desc": "BlueGen for leads, Pulse for social posts, CloseBird for sales, HomeReel and PostHub for video, Reception 24/7 for calls, Picker for shopping, SoloPilot for solo owners and Zira for daily work.",
     "comingSoon": false,
     "products": [
       {
@@ -6666,13 +6666,14 @@ window.FD = (() => {
         "short": "Zira",
         "app": "https://zira-dev.formee.com",
         "archived": [
+          {"date": "2026-12-18", "reason": "User 12/18: summary shortened so the Zira card is two lines like the other tool cards.", "summary": "Say it or type it. Zira picks the right AI agent and the lowest-cost model for the job."},
           {"date": "2026-12-17", "reason": "User 12/17: the Today lists read as grey text. Audiences moved to picture cards (type minis). Old teams version kept here.", "page.extra": {"type": "teams", "title": "Built for small teams and the agencies that serve them.", "text": "One app for the work that is spread across many tools today.", "items": [["building-2", "Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry.", [["mail", "Reply to today's enquiries", "Free"], ["message-circle", "Sarah Lim · waitlist spot", "Sent"], ["megaphone", "Messy play day post", "Fri 6 pm"]]], ["briefcase", "Agencies", "Run a workspace for each client under your own brand, with its own colours and logo.", [["palette", "Little Stars", "Coral sky"], ["palette", "Bright Smile Dental", "Ocean calm"], ["palette", "Green Leaf Tuition", "Sage linen"]]], ["baby", "Care and education services", "Industry packs with checklists, and careful providers on by default.", [["baby", "Childcare pack", "6 templates"], ["file-text", "Form: Incident report", "Ready"], ["lock", "No training providers", "On"]]]]}},
           {"date": "2026-12-17", "reason": "User 12/17: avoid two sections with the same three-column text structure. Principles moved to type locks (numbered rules + Admin panel), extra moved to type teams (small screen per audience). Old values kept here.", "page.principles.type": "rules", "page.extra": {"type": "roles", "title": "Built for small teams and the agencies that serve them.", "text": "One app for the work that is spread across many tools today.", "items": [["building-2", "Small businesses", "Email, follow-ups, posts and lead lists from one box, in the words of your industry."], ["briefcase", "Agencies", "Run a workspace for each client under your own brand, with its own colours and logo."], ["baby", "Care and education services", "Industry packs with checklists, and careful providers on by default."]]}},
           {"date": "2026-12-17", "reason": "Zira graphics v2 from the app screenshots (user 12/17). Old values kept here; old scenes kept in scenes.js as zrPacksV1, zrCostV1, zrQueueV1, zrSwitchV1, zrMiniV1.", "page.statement": {"say": "Email the parents about Friday's open day, in English and Malay.", "tiers": [["monitor", "AI on your computer", "Free", true], ["cloud", "Free cloud AI", "Free", false], ["key-round", "Your own AI key", "Your provider's price", false], ["sparkles", "Zira's paid models", "Shown before it runs", false]], "cost": "Free · on this computer", "gate": "You approve", "out": "Sent to 42 parents"}, "page.features.points": ["121 industry packs, plus general business", "Switch packs as the business grows", "Admins choose what may send on its own", "Colours and logo for your brand"]}
         ],
         "rowScene": "zrMini",
         "scene": "zrMini",
-        "summary": "Say it or type it. Zira picks the right AI agent and the lowest-cost model for the job.",
+        "summary": "Say it or type it. Zira picks the agent and the lowest-cost model.",
         "desc": "Zira is one voice button and one text box for writing, email, CRM updates, social posts and lead lists. Pick your industry to load ready-made prompts and forms, see the cost before each job runs, and approve anything before it is sent.",
         "highlights": [
           [
@@ -7856,6 +7857,7 @@ window.FD = (() => {
         "slug": "closebird",
         "name": "CloseBird",
         "short": "CloseBird",
+        "app": "https://closebird-dev.formee.com/app/",
         "rowScene": "cbThread",
         "scene": "cbGate",
         "pricing": "contact",
@@ -7891,7 +7893,7 @@ window.FD = (() => {
           "salesNote": "CloseBird is set up for your company with your channels, rules and price limits, so the Formee team plans and prices it with you.",
           "statement": {
             "type": "relay",
-            "title": "An AI sales agent that works inside your rules.",
+            "title": "An AI sales agent<br>that works inside your rules.",
             "text": "CloseBird does the work between a new prospect and a booked meeting. Code, not the AI model, decides what can be sent.",
             "from": "New prospect",
             "to": "Meeting booked",
@@ -8053,6 +8055,7 @@ window.FD = (() => {
         "slug": "posthub",
         "name": "PostHub",
         "short": "PostHub",
+        "app": "https://posthub-dev.formee.com",
         "rowScene": "phbFan",
         "scene": "phbApprove",
         "pricing": "contact",
@@ -8826,6 +8829,7 @@ window.FD = (() => {
     "c1": "var(--color-scale-cyan-300)",
     "c2": "var(--color-scale-blue-400)",
     "archived": [
+    { "date": "2026-12-18", "reason": "HomeReel (2-45) and Zira (2-44) added; desc names them, other phrases shortened to stay within 3 lines at 1440 in the home explorer (user).", "desc": "BlueGen for lead data, Pulse for social content, PostHub for video posts, Reception 24/7 for calls, Picker for one-cart shopping, SoloPilot for solo businesses and CloseBird for sales." },
     { "date": "2026-12-10", "reason": "PostHub (2-43) added as a standalone tool; desc names it, and the other phrases are shortened to stay within 3 lines at 1440 in the home explorer.", "desc": "BlueGen for lead data, Pulse for social content, Reception 24/7 for calls and messages, Picker for one-cart shopping, SoloPilot for one-person businesses and CloseBird as an AI sales agent." },
     { "date": "2026-12-10", "reason": "CloseBird (2-42) added as a standalone tool; desc names it and 'and outreach' after BlueGen dropped to stay within 3 lines at 1440.", "desc": "BlueGen for lead data and outreach, Pulse for social content, Reception 24/7 for calls and messages, Picker for one-cart shopping and SoloPilot for one-person businesses." },
     { "date": "2026-12-10", "reason": "Shortened to 3 lines for the home explorer panel; AI CRM moved to its own row there (user).", "desc": "Lead data checking and approved outreach with BlueGen, on-brand social content with Pulse, an AI front desk with Reception 24/7, one-cart shopping with Picker, a sales and marketing team for one-person businesses with SoloPilot, and AI CRM editions for each industry." },

@@ -805,7 +805,7 @@
         </div>`;
     };
     // Product films (12/15, user): real films replace the 'coming soon' placeholder; files in assets/films/<slug>.mp4 + -poster.jpg
-    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', zira: 'assets/films/zira', homereel: 'assets/films/homereel', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic' };
+    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', zira: 'assets/films/zira', closebird: 'assets/films/closebird', posthub: 'assets/films/posthub', homereel: 'assets/films/homereel', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic' };
     // Hero frame (2026-11-30): every tool shows a 'Product film coming soon' placeholder until real product films exist.
     // A dimmed dashboard sketch in the industry colour sits behind the badge. The old hero scene/shot data stays in data.js for later.
     const filmSoon = `
@@ -1172,7 +1172,26 @@
     // relay (CloseBird): the stages from a new prospect to a booked meeting on one line, a rail of rules in code under every
     // stage that sends something, and the two places a person decides. local (PostHub): the edge of your computer, what
     // happens inside it, and the only two things that leave.
-    const relaySec = (st, b) => `
+    // relay v2 (12/18, user: match Figma 1096:519894): lane labels You / Agent / Code, the flags in their own lane with an
+    // arrow down, stages as white cards (icon circle, number, title) with chevrons between, a line from New prospect to
+    // Meeting booked. v1 kept as relaySecV1.
+    const relaySec = (st, b) => { const L = st.lanes || ['You', 'Agent', 'Code']; return `
+  <section class="tp-sec tp-statement tp-statement--relay" style="${vars(cb)}">
+    <div class="container">
+      <h2 class="tp-statement__title r up">${st.title}</h2>
+      ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
+      <div class="rly2 r up" style="--n:${st.stages.length}">
+        <div class="rly2__ends"><span>${S.I('user-check', 14)}${st.from}</span><i aria-hidden="true"></i>${S.I('arrow-right', 16)}<span class="is-end">${S.I('calendar-check', 14)}${st.to}</span></div>
+        <div class="rly2__lane"><b class="rly2__lab">${L[0]}</b><ol class="rly2__grid" aria-hidden="true">${st.stages.map(([, , flag]) => `<li>${flag ? `<span class="rly2__flag">${S.I('user-check', 13)}${flag}</span>${S.I('arrow-down', 16)}` : ''}</li>`).join('')}</ol></div>
+        <div class="rly2__lane"><b class="rly2__lab">${L[1]}</b><ol class="rly2__grid rly2__steps">${st.stages.map(([ic, t], i) => `<li>
+          <span class="rly2__top"><span class="rly2__node">${S.I(ic, 20)}</span><small>${String(i + 1).padStart(2, '0')}</small></span>
+          <b>${t}</b>${i < st.stages.length - 1 ? S.I('chevron-right', 16) : ''}
+        </li>`).join('')}</ol></div>
+        <div class="rly2__lane"><b class="rly2__lab">${L[2]}</b><div class="rly2__rail"><span>${S.I('shield-check', 16)}<b>${st.rail}</b></span><span>${st.checks.map(c => `<em>${c}</em>`).join('')}</span></div></div>
+      </div>
+    </div>
+  </section>`; };
+    const relaySecV1 = (st, b) => `
   <section class="tp-sec tp-statement tp-statement--relay" style="${vars(cb)}">
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
@@ -1376,8 +1395,8 @@
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
         ${pg.journey.type === 'joins' ? joins(pg.journey) : pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? (pg.journey.look === 'cards' ? baton2(pg.journey) : baton(pg.journey)) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
-        <ol class="tp-flow r up${pg.journey.steps.some(x => x[2]) ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
-          <li style="--i:${i}">${ic ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
+        <ol class="tp-flow r up${pg.journey.steps.some(x => x[2] && x[2].length) ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
+          <li style="--i:${i}">${ic && ic.length ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
         <div class="tp-inside">${pg.journey.steps.map(([t, d], i) => `
           <article class="tp-inside__card r up" style="--rd:${i * .06}s"><h3>${t}</h3><p>${d}</p></article>`).join('')}

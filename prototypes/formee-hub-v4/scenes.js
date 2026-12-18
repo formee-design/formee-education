@@ -6553,8 +6553,31 @@ window.FS = (() => {
         <span class="zra-care__chips"><em>${I('lock', 12)}No-training providers: on</em><em class="is-off">${I('eye-off', 12)}Child photos: blocked</em></span>
       </div>`;
     },
-    // Industry card: the voice button, the request, the free estimate and the approval
+    // Industry card v3 (12/18, matched to the user's edit of Figma Tool=Zira 1110:104547: chip 'Free model first', arrow, plain button): the request bubble over a card where Zira picks
+    // the agent (free model first, on this PC), then the draft reply with its cost and Approve & send. v2 kept as zrMiniV2.
     zrMini: () => {
+      const I = window.FI.icon;
+      const ag = [['mail', 'Email agent', 1], ['users', 'CRM agent', 0], ['file-text', 'Docs agent', 0]];
+      return `
+      <div class="lx ed edm"><div class="zr3">
+        <div class="zr3__col">
+          <span class="zr3__ask"><i>${I('mic', 14)}</i>“Reply to today’s enquiries and offer a visit”</span>
+          <span class="zr3__card">
+            <b class="zr3__h">${I('sparkles', 14)}Zira picks the agent</b>
+            ${ag.map(([ic, t, on]) => `<span class="zr3__ag${on ? ' is-on' : ''}">${I(ic, 13)}<span>${t}</span>${on ? I('check', 12) : ''}</span>`).join('')}
+            <span class="zr3__free">${I('monitor', 13)}Free model first</span>
+          </span>
+        </div>
+        <span class="zr3__arrow">${I('arrow-right', 14)}</span>
+        <span class="zr3__card zr3__draft">
+          <b class="zr3__h">${I('mail', 14)}Draft reply</b>
+          <span class="zr3__lines"><i></i><i></i><i></i></span>
+          <span class="zr3__cost"><span>Cost</span><b>Free</b></span>
+          <span class="zr3__go">Approve &amp; send</span>
+        </span>
+      </div></div>`;
+    },
+    zrMiniV2: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="zrm">
@@ -6754,8 +6777,29 @@ window.FS = (() => {
         <span class="hra-team__shapes">${shapes.map(([t, w, h]) => `<span class="hra-team__shape" style="width:${w}px;height:${h}px"><i></i><small>${t}</small></span>`).join('')}</span>
       </div>`;
     },
-    // Industry card: four clips joined into one video, waiting for approval
+    // Industry card v2 (12/18, user: show how the four clips become one video; Figma Tool=HomeReel 1110:104495):
+    // the clips with their lengths feed an edit plan (pieces joined, each join checked, captions), then the 9:16 video. v1 kept as hrlMiniV1.
     hrlMini: () => {
+      const I = window.FI.icon;
+      const durs = ['0:42', '1:05', '0:38', '0:51'];
+      const ws = [32, 37, 34, 34];
+      return `
+      <div class="lx ed edm"><div class="hrm2">
+        <div class="hrm2__col">
+          <span class="hrm2__clips">${durs.map((d, i) => `<span class="hrm2__clip"><img src="assets/tools/homereel-clip-${i + 1}.jpg" alt=""><small>${d}</small></span>`).join('')}</span>
+          <span class="hrm2__into" aria-hidden="true">${durs.map(() => '<i></i>').join('')}</span>
+          <span class="hrm2__plan">
+            <b class="hrm2__h">${I('film', 13)}<span>Edit plan</span><small>4 clips · 6 s</small></b>
+            <span class="hrm2__track">${ws.map((w, i) => `<img src="assets/tools/homereel-clip-${i + 1}.jpg" alt="" style="width:${w}px">${i < 3 ? `<i>${I('check', 8)}</i>` : ''}`).join('')}</span>
+            <span class="hrm2__cap"><b>Aa</b>Made in New York.</span>
+          </span>
+        </div>
+        <span class="hrm2__arrow">${I('arrow-right', 14)}</span>
+        <span class="hrm2__video"><img src="assets/tools/homereel-video-en.jpg" alt=""><small>9:16</small></span>
+      </div></div>`;
+    },
+    // Industry card v1 (12/17, archived 12/18): four clips joined into one video, waiting for approval
+    hrlMiniV1: () => {
       const I = window.FI.icon;
       return `
       <div class="lx ed edm"><div class="hrm">
