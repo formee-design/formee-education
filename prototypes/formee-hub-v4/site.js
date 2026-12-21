@@ -178,8 +178,26 @@ window.FSite = (() => {
 
       <div class="mobile-menu" id="mobileMenu">
         <div class="container">
-          <a class="mobile-menu__page" href="${URL_.industries}">Industries</a>
-          <a class="mobile-menu__page" href="${URL_.products}">Products</a>
+          <details class="mobile-menu__acc">
+            <summary class="mobile-menu__page">Industries ${CHEV}</summary>
+            <div class="mobile-menu__panel">${byOrder().map(b => `
+              <a class="mobile-menu__row" href="${URL_.industry(b.id)}"><b>${b.name}</b><small>${b.tagline}</small></a>`).join('')}
+              <span class="mobile-menu__cat">Across industries</span>${acrossTools().map(p => `
+              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}</b>${p.editions ? `<small>${p.editions} editions</small>` : ''}</a>`).join('')}
+              <a class="link-arrow mobile-menu__all" href="${URL_.industries}">All eight industries ${ARROW}</a>
+              <span class="mobile-menu__note">Not sure where to start? <a href="${URL_.contact()}">Contact us</a></span>
+            </div>
+          </details>
+          <details class="mobile-menu__acc">
+            <summary class="mobile-menu__page">Products ${CHEV}</summary>
+            <div class="mobile-menu__panel">${byOrder().map(b => `
+              <span class="mobile-menu__cat">${b.name}</span>${b.products.filter(p => !ACROSS.includes(p.slug)).map(p => `
+              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}${tag(p)}</b>${p.editions ? `<small>${p.editions} editions</small>` : ''}</a>`).join('')}`).join('')}
+              <span class="mobile-menu__cat">Across industries</span>${acrossTools().map(p => `
+              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}</b>${p.editions ? `<small>${p.editions} editions</small>` : ''}</a>`).join('')}
+              <a class="link-arrow mobile-menu__all" href="${URL_.products}">All ${TOOLS} tools ${ARROW}</a>
+            </div>
+          </details>
           <a class="mobile-menu__page" href="${URL_.pricing}">Pricing</a>
           <a class="mobile-menu__page" href="${URL_.contact()}">Contact</a>
           ${USER ? `<a class="mobile-menu__page" href="${URL_.account()}">Account</a>` : AUTH ? `<a class="mobile-menu__page" href="${URL_.login}">Log in</a>` : ''}

@@ -717,10 +717,9 @@ window.FAccount = (() => {
         <div class="acct__grid">
           <nav class="acct-nav fade-in" aria-label="Account">${acctNav.map(([k, l, ic]) => `<a href="#${k}" data-tab="${k}">${I(ic, 18)}<span>${l}</span>${k === 'billing' && d.st === 'failed' ? '<i class="acct-nav__dot" aria-label="Needs attention"></i>' : ''}</a>`).join('')}</nav>
           <div class="acct__main fade-in">
-            <div class="acct-pane" data-pane="tools">${toolsHTML(d)}</div>
-            <div class="acct-pane" data-pane="subscriptions" hidden>${subsHTML(d)}</div>
-            <div class="acct-pane" data-pane="billing" hidden>${billingHTML(d)}</div>
-            <div class="acct-pane" data-pane="profile" hidden>${profileHTML()}</div>
+            ${/* Mobile (12/22): the tab row becomes an accordion. Each pane gets a heading row (hidden on desktop) */ ''}
+            ${acctNav.map(([k, l, ic]) => `<a class="acct-acc" href="#${k}" data-acc="${k}">${I(ic, 18)}<span>${l}</span>${k === 'billing' && d.st === 'failed' ? '<i class="acct-nav__dot" aria-label="Needs attention"></i>' : ''}${I('chevron-down', 20, 'acct-acc__chev')}</a>
+            <div class="acct-pane" data-pane="${k}"${k === 'tools' ? '' : ' hidden'}>${k === 'tools' ? toolsHTML(d) : k === 'subscriptions' ? subsHTML(d) : k === 'billing' ? billingHTML(d) : profileHTML()}</div>`).join('')}
             ${/* Prototype note removed from the account page (2026-12-04, user): "Stripe is not connected yet. Buttons that change your plan, card or invoices will open the Stripe customer portal." */ ''}
           </div>
         </div>
@@ -749,9 +748,11 @@ window.FAccount = (() => {
     const show = () => {
       const k = (location.hash || '#tools').slice(1), key = acctNav.some(x => x[0] === k) ? k : 'tools';
       tabs.forEach(t => t.toggleAttribute('aria-current', t.dataset.tab === key));
+      $$('.acct-acc').forEach(a => a.setAttribute('aria-expanded', String(a.dataset.acc === key)));
       $$('.acct-pane').forEach(p => { p.hidden = p.dataset.pane !== key; });
     };
-    addEventListener('hashchange', () => { show(); scrollTo({ top: 0 }); });
+    const mobile = () => matchMedia('(max-width: 767px)').matches;
+    addEventListener('hashchange', () => { show(); const a = $('.acct-acc[aria-expanded="true"]'); if (mobile() && a) a.scrollIntoView({ block: 'start' }); else scrollTo({ top: 0 }); });
     show();
     const pf = $('#profileForm');
     pf.addEventListener('submit', e => { e.preventDefault(); if (!validate(pf, $('.auth__error', pf))) return;

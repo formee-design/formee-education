@@ -1,0 +1,201 @@
+/* =====================================================================
+   Formee hub v4 · mobile (375 to 767). Loaded last on every page.
+   Rules (Yejin, 2026-12-22): text 14px or larger, side padding 20,
+   40 to 48 between sections, 16 to 20 inside a block, header 64,
+   buttons and inputs at least 48 tall. Copy is the same as desktop
+   and wraps; nothing is shortened. Tokens only.
+   Patterns: mega menu -> full-screen menu, tab rows that don't fit ->
+   accordion, sidebar filters -> bottom sheet, card grids -> one column,
+   main actions on detail pages -> fixed bottom bar.
+   ===================================================================== */
+/* PC text sizes kept for illustrations that are scaled down whole on mobile (12/22) */
+html {
+  --pc-font-size-text-sm: var(--font-size-text-sm); --pc-line-height-text-sm: var(--line-height-text-sm);
+  --pc-font-size-text-xs: var(--font-size-text-xs); --pc-line-height-text-xs: var(--line-height-text-xs);
+  --pc-font-size-text-2xs: var(--font-size-text-2xs); --pc-line-height-text-2xs: var(--line-height-text-2xs);
+  --pc-font-size-text-3xs: var(--font-size-text-3xs); --pc-line-height-text-3xs: var(--line-height-text-3xs);
+  --pc-font-size-mono-md: var(--font-size-mono-md); --pc-line-height-mono-md: var(--line-height-mono-md);
+  --pc-font-size-mono-sm: var(--font-size-mono-sm); --pc-line-height-mono-sm: var(--line-height-mono-sm);
+  --pc-font-size-mono-xs: var(--font-size-mono-xs); --pc-line-height-mono-xs: var(--line-height-mono-xs);
+  --pc-font-size-logo-sm: var(--font-size-logo-sm); --pc-line-height-logo-sm: var(--line-height-logo-sm);
+  --pc-font-size-overline-xs: var(--font-size-overline-xs); --pc-line-height-overline-xs: var(--line-height-overline-xs);
+  --pc-font-size-badge-md: var(--font-size-badge-md);
+  --pc-font-size-badge-sm: var(--font-size-badge-sm);
+  --pc-font-size-badge-xs: var(--font-size-badge-xs);
+}
+
+/* Desktop: the account accordion heads only exist on mobile */
+.acct-acc { display: none; }
+.m-actbar { display: none; }
+
+@media (max-width: 767px) {
+  /* ---------- Base sizes ---------- */
+  :root {
+    --hub-nav-h: var(--spacing-7xl);         /* header 64 */
+    --hub-gutter: var(--spacing-xl);         /* side padding 20 */
+    --hub-section-space: var(--spacing-5xl); /* between sections 48 */
+    --m-tap: var(--spacing-5xl);             /* buttons and inputs 48 */
+  }
+  /* No text under 14 on mobile: every smaller text token points at 14.
+     Set on body, not :root, so html keeps the PC values in --pc-* for the scaled illustrations below. */
+  body {
+    --font-size-text-sm: var(--font-size-text-md);  --line-height-text-sm: var(--line-height-text-md);
+    --font-size-text-xs: var(--font-size-text-md);  --line-height-text-xs: var(--line-height-text-md);
+    --font-size-text-2xs: var(--font-size-text-md); --line-height-text-2xs: var(--line-height-text-md);
+    --font-size-text-3xs: var(--font-size-text-md); --line-height-text-3xs: var(--line-height-text-md);
+    --font-size-badge-md: var(--font-size-text-md); --font-size-badge-sm: var(--font-size-text-md); --font-size-badge-xs: var(--font-size-text-md);
+    --font-size-mono-md: var(--font-size-mono-lg);  --line-height-mono-md: var(--line-height-mono-lg);
+    --font-size-mono-sm: var(--font-size-mono-lg);  --line-height-mono-sm: var(--line-height-mono-lg);
+    --font-size-mono-xs: var(--font-size-mono-lg);  --line-height-mono-xs: var(--line-height-mono-lg);
+    --font-size-logo-sm: var(--font-size-logo-md);  --line-height-logo-sm: var(--line-height-logo-md);
+    --font-size-overline-xs: var(--font-size-text-md); --line-height-overline-xs: var(--line-height-text-md);
+  }
+  .btn, .btn--md, .btn--lg, .btn--sm { min-height: var(--m-tap); height: auto; white-space: normal; text-align: center; }
+  button, [role="tab"] { min-height: var(--m-tap); }
+  .hero-switch button { min-height: 0; } /* prototype-only state chip, not part of the site */
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { min-height: var(--m-tap); font-size: var(--font-size-text-xl); }
+
+  /* ---------- Header: logo, search, cart, menu ---------- */
+  .hub-header__inner { gap: var(--spacing-lg); height: var(--hub-nav-h); }
+  .hub-nav { display: none; }
+  .hub-header .store-login, .hub-header .store-start { display: none; }
+  .hub-header__right.store-actions { gap: 0; }
+  .store-search, .store-cart, .hub-burger { display: flex; align-items: center; justify-content: center; width: var(--m-tap); height: var(--m-tap); }
+  .acct-menu__btn { min-width: var(--m-tap); height: var(--m-tap); justify-content: center; }
+  .acct-menu__name, .acct-menu__chev { display: none; }
+
+  /* ---------- Full-screen menu (replaces the mega menus) ---------- */
+  .mega-menu, .mega-scrim { display: none; }
+  .mobile-menu { padding: 0 0 var(--spacing-5xl); }
+  .mobile-menu__page { display: flex; align-items: center; justify-content: space-between; min-height: var(--m-tap); padding: var(--spacing-lg) 0; font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  .mobile-menu__acc > summary { list-style: none; cursor: pointer; }
+  .mobile-menu__acc > summary::-webkit-details-marker { display: none; }
+  .mobile-menu__acc > summary svg { transition: transform .25s var(--hub-ease); }
+  .mobile-menu__acc[open] > summary svg { transform: rotate(180deg); }
+  .mobile-menu__acc[open] > summary { border-bottom: 0; }
+  .mobile-menu__panel { display: flex; flex-direction: column; padding-bottom: var(--spacing-lg); border-bottom: var(--border-width-1) solid var(--color-neutral-200); }
+  .mobile-menu__cat { padding-top: var(--spacing-lg); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); color: var(--color-neutral-500); }
+  .mobile-menu__row { display: flex; flex-direction: column; justify-content: center; min-height: var(--m-tap); color: var(--color-neutral-900); }
+  .mobile-menu__row b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-medium); }
+  .mobile-menu__row small, .mobile-menu__note { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-500); }
+  .mobile-menu__row .tag { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+  .mobile-menu__all { min-height: var(--m-tap); margin-top: var(--spacing-lg); font-size: var(--font-size-text-xl); }
+  .mobile-menu__note a { color: var(--color-neutral-900); text-decoration: underline; }
+  .mobile-menu .container > .btn { width: 100%; margin-top: var(--spacing-xl); }
+
+  /* ---------- Home ---------- */
+  .gs-split { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
+  .gs-row, .gs-row:not(.x) { grid-template-columns: auto minmax(0, 1fr); gap: var(--spacing-lg); padding: var(--spacing-xl) 0; }
+  .gs-row .btn { grid-column: 1 / -1; white-space: normal; }
+  .price-sum { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); }
+  .price-sum__card { padding: var(--spacing-xl); }
+
+  /* ---------- Industry pages: tool cards in one column ---------- */
+  body .ind-tools, body .ind-tools.ind-tools--two, body .ind-tools.ind-tools--many { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); margin-top: var(--spacing-4xl); }
+  /* Other industries: the carousel becomes a one-column list */
+  body .ind-carousel { flex-direction: column; gap: var(--spacing-xl); overflow: visible; scroll-snap-type: none; margin-inline: 0; padding: 0; }
+  body .ind-slide, body[data-page="industry"] .ind-slide { flex: 0 0 auto; width: 100%; aspect-ratio: auto; }
+  body[data-page="industry"] .ind-slide__photo, .ind-slide__photo { height: auto; aspect-ratio: 4 / 3; }
+  .ind-carousel__nav { display: none; }
+
+  /* ---------- Cart line: icon | name, options, trial | remove; price under the text ---------- */
+  .buy-item { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--spacing-lg); row-gap: var(--spacing-lg); }
+  .buy-item > :first-child { grid-column: 1; grid-row: 1; }
+  .buy-item__text { grid-column: 2; grid-row: 1; }
+  .buy-item__text > b { padding-right: var(--m-tap); }
+  .buy-item__price { grid-column: 2; grid-row: 2; }
+  .buy-item__rm { position: absolute; top: var(--spacing-lg); right: 0; width: var(--m-tap); height: var(--m-tap); }
+  .buy-item__text small { white-space: normal; overflow: visible; text-overflow: clip; }
+  .buy-item__opts { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
+  .buy-item__opts .buy-item__save, .buy-item__opts .buy-item__fixed { align-self: flex-start; }
+  .buy-item__sel { width: 100%; }
+
+  /* ---------- Account: tab row becomes an accordion ---------- */
+  .acct__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .acct-nav { display: none; }
+  .acct-acc { display: flex; align-items: center; gap: var(--spacing-lg); min-height: var(--m-tap); padding: var(--spacing-lg) 0; border-bottom: var(--border-width-1) solid var(--color-neutral-200); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+  .acct-acc svg { color: var(--color-neutral-500); }
+  .acct-acc .acct-acc__chev { margin-left: auto; transition: transform .25s var(--hub-ease); }
+  .acct-acc[aria-expanded="true"] .acct-acc__chev { transform: rotate(180deg); }
+  .acct-acc[aria-expanded="true"] { border-bottom: 0; }
+  .acct-pane { padding-bottom: var(--spacing-xl); }
+  .acct-plan__box { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); padding: var(--spacing-xl); }
+  .acct-plan__foot { flex-direction: column; align-items: stretch; }
+  .acct-pane[data-pane="profile"] .acct-form { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); }
+
+  /* ---------- Tool detail pages: main actions in a fixed bottom bar ---------- */
+  .m-actbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; gap: var(--spacing-lg); padding: var(--spacing-lg) var(--hub-gutter); background: var(--color-neutral-0); border-top: var(--border-width-1) solid var(--color-neutral-200); }
+  .m-actbar > .btn { flex: 1 1 0; min-width: 0; }
+  body.has-actbar { padding-bottom: calc(var(--m-tap) + var(--spacing-lg) * 2); }
+  body.has-actbar .page-hero__actions { display: none; }
+  body.has-actbar .hero-switch { bottom: calc(var(--m-tap) + var(--spacing-lg) * 3); }
+
+  /* ---------- Pricing ---------- */
+  .pricing-controls, .pricing-controls--split { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
+  .pricing-controls--split .ind-select, .ind-select { margin-left: 0; flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
+  .ind-select select { width: 100%; }
+  .v2-std2 { grid-template-columns: minmax(0, 1fr); }
+  .v2-std2__head, .v2-std2__plan { padding: var(--spacing-xl); }
+  .v2-std2__plan { border-left: 0; border-top: var(--border-width-1) solid var(--color-neutral-150); }
+  .v2-row__head { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--spacing-lg); row-gap: 0; padding: var(--spacing-lg) 0; }
+  .v2-row__head > .v2-row__name { grid-column: 1; grid-row: 1; }
+  .v2-row__head > .v2-tag { grid-column: 1; grid-row: 2; }
+  .v2-row__head > .v2-row__from { grid-column: 1; grid-row: 3; }
+  .v2-row__head > .v2-row__chev { grid-column: 2; grid-row: 1 / 4; }
+  .v2-row__name small { display: block; margin-left: 0; }
+  .v2-row__inner { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); margin: 0 0 var(--spacing-lg); padding: var(--spacing-xl); }
+  .v2-row__inner--plans { padding: var(--spacing-xl); gap: var(--spacing-lg); }
+  .v2-row__inner--plans > .v2-lines--buy { gap: var(--spacing-lg); }
+  .v2-row__inner--plans > .v2-lines--buy li { gap: 0 var(--spacing-lg); }
+  .v2-lines--buy .btn { height: auto; }
+
+  /* ---------- Blocks with a button beside the text: button goes under it ---------- */
+  .pr-note-card { flex-direction: column; align-items: stretch; gap: var(--spacing-xl); padding: var(--spacing-xl); }
+  .pr-note-card .pr-card__checks { flex-direction: column; gap: var(--spacing-lg); }
+  body[data-page="tool"] .tp-more-head { flex-direction: column; align-items: stretch; gap: var(--spacing-xl); }
+  .plan-foot { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); padding: var(--spacing-xl); }
+  .plan-foot__inc ul { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); }
+  .plan-foot__ent { padding-left: 0; padding-top: var(--spacing-xl); border-left: 0; border-top: var(--border-width-1) solid var(--color-neutral-200); }
+  .plan-foot__ent .btn { align-self: stretch; }
+
+  /* ---------- Shared: closing call to action and footer ---------- */
+  .cta-band__btns { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
+  .footer__grid, .footer__grid--store { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
+
+  /* ---------- Text set in em (small = 0.8333em) stays at 14 ---------- */
+  .buy-summary__lines li b small { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+
+  /* Account tool rows: the button goes under the text */
+  .acct-tool { flex-wrap: wrap; }
+  .acct-tool > .buy-item__text { flex: 1 1 0; min-width: 0; }
+  .acct-tool > .btn { flex: 1 0 100%; }
+  .acct-sub { grid-template-columns: minmax(0, 1fr); row-gap: var(--spacing-lg); }
+  .acct-subs { grid-template-columns: minmax(0, 1fr); }
+  .acct-sub .buy-item__price, .acct-sub .acct-sub__acts { justify-self: start; }
+
+  /* Billing: card row wraps, its button goes under it; card heads wrap their link under the title */
+  .acct-card { flex-wrap: wrap; }
+  .acct-card > .btn { flex: 1 0 100%; }
+  .buy-card__head { flex-wrap: wrap; }
+  .buy-card__head > .btn { flex: 1 0 100%; }
+
+  /* About: two-column split becomes one column */
+  .about-split { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4xl); }
+  .offer-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding: var(--spacing-xl) 0; }
+  .offer-row:hover { padding-left: 0; }
+  .offer-row__num { grid-column: 1 / -1; }
+  .offer-row__name { grid-column: 1; }
+  .offer-row__tools { grid-column: 1; }
+  .offer-row > .arrow, .offer-row > svg:last-child { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+
+  /* ---------- Tool illustrations on mobile (user 12/22: keep the PC picture, only smaller) ----------
+     The scene is drawn at its PC size (stage 612 wide, 16:11, scene inset 8% 6%) and scaled down as one picture.
+     The empty space around the cards is cropped (user 12/22): pages.js measures the cards, scales them to the
+     stage width minus 20 each side, and sets the stage height to fit (--fit, --fit-x, --fit-y, --fit-h).
+     Pieces that bleed off the PC stage still bleed off here. Pages so far: HR Module, Crew OS.
+     Inside them the PC text sizes come back (--pc-*), so the picture is the PC one.
+     Text inside illustrations may go under 14 (user 12/22: it reads as picture, not text). */
+  .tp-row__stage.m-fit .scene { --font-size-text-sm: var(--pc-font-size-text-sm); --line-height-text-sm: var(--pc-line-height-text-sm); --font-size-text-xs: var(--pc-font-size-text-xs); --line-height-text-xs: var(--pc-line-height-text-xs); --font-size-text-2xs: var(--pc-font-size-text-2xs); --line-height-text-2xs: var(--pc-line-height-text-2xs); --font-size-text-3xs: var(--pc-font-size-text-3xs); --line-height-text-3xs: var(--pc-line-height-text-3xs); --font-size-mono-md: var(--pc-font-size-mono-md); --line-height-mono-md: var(--pc-line-height-mono-md); --font-size-mono-sm: var(--pc-font-size-mono-sm); --line-height-mono-sm: var(--pc-line-height-mono-sm); --font-size-mono-xs: var(--pc-font-size-mono-xs); --line-height-mono-xs: var(--pc-line-height-mono-xs); --font-size-logo-sm: var(--pc-font-size-logo-sm); --line-height-logo-sm: var(--pc-line-height-logo-sm); --font-size-overline-xs: var(--pc-font-size-overline-xs); --line-height-overline-xs: var(--pc-line-height-overline-xs); --font-size-badge-md: var(--pc-font-size-badge-md); --font-size-badge-sm: var(--pc-font-size-badge-sm); --font-size-badge-xs: var(--pc-font-size-badge-xs); }
+  .tp-row__stage.m-fit { aspect-ratio: auto; height: var(--fit-h, auto); }
+  .tp-row__stage.m-fit .scene { inset: auto; left: 0; top: 0; width: calc(612px * .88); height: calc(612px * 11 / 16 * .84); transform: translate(var(--fit-x, 0), var(--fit-y, 0)) scale(var(--fit, 1)); transform-origin: 0 0; }
+}

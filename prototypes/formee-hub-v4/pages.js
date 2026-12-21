@@ -1397,8 +1397,8 @@
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
         ${pg.journey.type === 'joins' ? joins(pg.journey) : pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? (pg.journey.look === 'cards' ? baton2(pg.journey) : baton(pg.journey)) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
-        <ol class="tp-flow r up${pg.journey.steps.some(x => x[2] && x[2].length) ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
-          <li style="--i:${i}">${ic && ic.length ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
+        ${/* Step icon only when the third item is an icon name (ClinicOS). HR Module and others keep product-menu names there (an array), which drew an empty tile (fixed 12/22). */ ''}<ol class="tp-flow r up${pg.journey.steps.some(x => typeof x[2] === 'string') ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
+          <li style="--i:${i}">${typeof ic === 'string' ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
         <div class="tp-inside">${pg.journey.steps.map(([t, d], i) => `
           <article class="tp-inside__card r up" style="--rd:${i * .06}s"><h3>${t}</h3><p>${d}</p></article>`).join('')}
@@ -2026,4 +2026,59 @@
     $$('.tool-chip', plf).forEach(x => { x.classList.toggle('is-on', x === f); x.setAttribute('aria-pressed', String(x === f)); });
     $$('.pl-group').forEach(g => { g.hidden = f.dataset.f !== 'all' && g.dataset.ind !== f.dataset.f; if (!g.hidden) g.classList.add('in'); });
   });
+
+  // Mobile (12/22, user rules): on a tool detail page the hero's main actions also sit in a bar fixed to the bottom of the
+  // screen. Same buttons and copy as the hero (cloned); the bar is hidden on desktop by mobile.css.
+  if (page === 'tool') {
+    const acts = $('.page-hero__actions');
+    if (acts) {
+      const bar = document.createElement('div');
+      bar.className = 'm-actbar';
+      bar.innerHTML = acts.innerHTML;
+      document.body.appendChild(bar);
+      document.body.classList.add('has-actbar');
+    }
+  }
+
+  // Mobile (12/22, user): tool page illustrations keep their PC layout and are scaled down as one picture
+  // (mobile.css .m-fit). The empty space around the cards is cropped: the cards' box (clamped to the PC stage,
+  // so pieces that bleed off at PC still bleed off) is scaled to the stage width minus 20 a side, and the stage
+  // takes that height. PC stage: 612 x 420.75, scene inset 8% 6%. Only the pages listed here, one industry at a time.
+  const FIT_TOOLS = ['hr-module', 'crew-os'];
+  if (page === 'tool' && FIT_TOOLS.includes(document.body.dataset.tool)) {
+    const mq = matchMedia('(max-width: 767px)');
+    const stages = $$('.tp-row__stage');
+    const PAD = 20, SW = 612, SH = 612 * 11 / 16, SX = SW * .06, SY = SH * .08;
+    const drawn = el => { const c = getComputedStyle(el);
+      return !el.children.length || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || parseFloat(c.borderTopWidth) > 0; };
+    const fitOne = st => {
+      const sc = $('.scene', st); if (!sc) return;
+      const s0 = parseFloat(st.style.getPropertyValue('--fit')) || 1, R = sc.getBoundingClientRect();
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      sc.querySelectorAll('*').forEach(el => {
+        const r = el.getBoundingClientRect(); if (!r.width || !r.height || !drawn(el)) return;
+        x1 = Math.min(x1, (r.left - R.left) / s0); y1 = Math.min(y1, (r.top - R.top) / s0);
+        x2 = Math.max(x2, (r.right - R.left) / s0); y2 = Math.max(y2, (r.bottom - R.top) / s0);
+      });
+      if (!isFinite(x1)) return;
+      x1 = Math.max(x1, -SX); y1 = Math.max(y1, -SY); x2 = Math.min(x2, SW - SX); y2 = Math.min(y2, SH - SY);
+      const k = (st.clientWidth - PAD * 2) / (x2 - x1);
+      st.style.setProperty('--fit', k);
+      st.style.setProperty('--fit-x', (PAD - x1 * k) + 'px');
+      st.style.setProperty('--fit-y', (PAD - y1 * k) + 'px');
+      st.style.setProperty('--fit-h', ((y2 - y1) * k + PAD * 2) + 'px');
+    };
+    let lastW = 0;
+    const fit = () => {
+      const w = innerWidth; if (w === lastW) return; lastW = w;
+      stages.forEach(st => {
+        st.classList.toggle('m-fit', mq.matches);
+        if (mq.matches) fitOne(st); else ['--fit', '--fit-x', '--fit-y', '--fit-h'].forEach(v => st.style.removeProperty(v));
+      });
+    };
+    fit();
+    // Cards fade in (about 1s); measure again once they have settled
+    setTimeout(() => { lastW = 0; fit(); }, 1500);
+    addEventListener('resize', fit);
+  }
 })();
