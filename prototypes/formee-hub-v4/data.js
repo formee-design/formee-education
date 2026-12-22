@@ -4433,6 +4433,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "ai-human-rights-stack",
+        "app": "https://aihr-dev.203-129-28-124.sslip.io/app/login",
         "rowScene": "hsRights",
         "name": "AI Human Rights Stack",
         "short": "Human Rights Stack",
@@ -5565,6 +5566,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "primeform",
+        "app": "https://sports-dev.formee.com/",
         "rowScene": "pfRow",
         "name": "Primeform",
         "short": "Primeform",
@@ -6386,6 +6388,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "bluegen",
+        "app": "https://bluegen-dev.formee.com",
         "rowScene": "bgFlow",
         "heroVisual": true,
         "name": "BlueGen",
