@@ -16143,6 +16143,8 @@ window.FD = (() => {
     },
     {
       "slug": "tessera",
+      "app": "https://itcrm-dev.203-129-28-124.sslip.io/app/",
+      "appName": "Tessera",
       "name": "Tessera IT CRM",
       "short": "IT services",
       "parent": "ai-crm",
