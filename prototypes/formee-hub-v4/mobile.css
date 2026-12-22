@@ -79,7 +79,21 @@ html {
   .mobile-menu__row b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-medium); }
   .mobile-menu__row small, .mobile-menu__note { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-500); }
   .mobile-menu__row .tag { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
-  .mobile-menu__all { min-height: var(--m-tap); margin-top: var(--spacing-lg); font-size: var(--font-size-text-xl); }
+  /* 12/23 user: lines only between groups. The eight industries carry the PC menu's
+     icon, on a 40 tile (48 on PC), 8 above and below each row. */
+  .mobile-menu__row--icon { flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--spacing-lg); padding: var(--spacing-sm) 0; }
+  .mobile-menu__row--icon .mega-row__icon { width: var(--spacing-4xl); height: var(--spacing-4xl); }
+  /* "19 editions": the PC menu's blue chip beside the name (12/23 user); 8 from the name via the row gap */
+  .mobile-menu__row .mega-sub { margin-left: 0; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-badge-blue-text); }
+  .mobile-menu__text { display: flex; flex-direction: column; min-width: 0; }
+  .mobile-menu__row + .mobile-menu__cat { margin-top: var(--spacing-lg); border-top: var(--border-width-1) solid var(--color-neutral-200); }
+  .mobile-menu__text small, .mobile-menu__cat, .mobile-menu__note { color: var(--color-neutral-600); }
+  .mobile-menu__note { margin-top: var(--spacing-lg); }
+  /* the page no longer shows through behind the header while the menu is open */
+  .is-mobile-open .hub-header { background: var(--color-neutral-0); }
+  .is-mobile-open .hub-header::before { box-shadow: none; }
+  /* "All ..." closes the list as one grey bar, arrow at the right end; the whole bar is the link (12/23 user, after decagon.ai) */
+  .mobile-menu__all { display: flex; align-self: stretch; align-items: center; justify-content: space-between; min-height: var(--spacing-6xl); margin-top: var(--spacing-lg); padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-100); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
   .mobile-menu__note a { color: var(--color-neutral-900); text-decoration: underline; }
   .mobile-menu .container > .btn { width: 100%; margin-top: var(--spacing-xl); }
 
@@ -294,13 +308,69 @@ html {
   body[data-page="home"] .faq-q button { padding: var(--spacing-xl) 0; gap: var(--spacing-lg); font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
   body[data-page="home"] .faq-a p { padding-bottom: var(--spacing-xl); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
   /* Closing banner: 20 at the sides so the text and buttons get the width */
-  body[data-page="home"] .cta-band__box { padding: var(--spacing-4xl) var(--spacing-xl); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .cta-band__box { padding: var(--spacing-4xl) var(--spacing-xl); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .cta-band__box p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
   /* Footer: Industries on the left, Explore and Company stacked on the right */
-  body[data-page="home"] .footer__grid--store { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: var(--spacing-3xl) var(--spacing-xl); }
-  body[data-page="home"] .footer__brand, body[data-page="home"] .footer__bottom { grid-column: 1 / -1; }
-  body[data-page="home"] .footer__brand + .footer__col { grid-column: 1; grid-row: 2 / 4; }
-  body[data-page="home"] .footer__brand ~ .footer__col:not(.footer__brand + .footer__col) { grid-column: 2; }
-  body[data-page="home"] .footer__col a, body[data-page="home"] .footer__bottom small { color: var(--color-neutral-700); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__grid--store { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: var(--spacing-3xl) var(--spacing-xl); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__brand, body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__bottom { grid-column: 1 / -1; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__brand + .footer__col { grid-column: 1; grid-row: 2 / 4; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__brand ~ .footer__col:not(.footer__brand + .footer__col) { grid-column: 2; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__col a, body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__bottom small { color: var(--color-neutral-700); }
+
+  /* 12/23 user: chips closer to the text above (40 -> 20) */
+  body[data-page="home"] main #toolsExplore .section-head { margin-bottom: var(--spacing-xl); }
+  /* 12/23 user: Safe AI and Pricing heads left aligned on phones; the Pricing note and button follow. PC stays centred. */
+  body[data-page="home"] main :is(#trust, #pricing) .section-head--center { text-align: left; }
+  body[data-page="home"] main #pricing .price-sum__foot { align-items: flex-start; text-align: left; }
+
+  /* ---------- Industries page: same rules as the home (12/23, user) ---------- */
+  body:is([data-page="industries"], [data-page="products"]) .page-hero { padding-top: calc(var(--hub-nav-h) + var(--spacing-6xl)); }
+  body:is([data-page="industries"], [data-page="products"]) .page-hero__title { margin-top: 0; font-size: var(--hub-font-size-d4); line-height: 1.05; } /* 64 -> 44, same as the home hero */
+  body:is([data-page="industries"], [data-page="products"]) .page-hero__sub { margin-top: var(--spacing-xl); }
+  body[data-page="industries"] .page-hero { padding-bottom: var(--spacing-4xl); } /* no chips here: 40 to the cards */
+  body[data-page="industries"] .inds-sec { padding-bottom: 0; } /* one 56 gap before the closing banner */
+  body:is([data-page="industries"], [data-page="products"]) .cta-band { padding: var(--spacing-6xl) 0; }
+  body[data-page="industries"] .ind-big-grid { gap: var(--spacing-lg); }
+  body[data-page="industries"] .ind-big__body { padding: var(--spacing-xl); }
+  body[data-page="industries"] .ind-big__name { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); }
+  body[data-page="industries"] .ind-big__tools { margin: var(--spacing-lg) 0; padding-top: 0; }
+  /* tools: a light line between rows, 12 above and below (like the menu); the arrow shows without hover */
+  body[data-page="industries"] .ind-big__tool { margin: 0; padding: var(--spacing-md) 0; }
+  body[data-page="industries"] .ind-big__tools li + li { border-top: var(--border-width-1) solid var(--color-neutral-150); }
+  body[data-page="industries"] .ind-big__tool .ind-big__tool-go { opacity: 1; transform: none; color: var(--color-neutral-500); }
+  body[data-page="industries"] .ind-big__more { align-self: stretch; justify-content: center; min-height: var(--m-tap); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+
+  /* Long tool lists: first 4, then "Show all N tools" */
+  .ind-big__tools:not(.is-open) .is-extra { display: none; }
+  button.ind-big__all:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: var(--spacing-xs); min-height: var(--m-tap); margin: calc(var(--spacing-lg) * -1) 0 var(--spacing-sm); padding: 0; border: 0; border-top: var(--border-width-1) solid var(--color-neutral-150); background: none; color: var(--color-neutral-900); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); }
+
+  /* ---------- All tools page (12/23, user): same rules as the home and Industries ---------- */
+  body[data-page="products"] .page-hero { padding-bottom: var(--spacing-3xl); } /* 32 + 8 in the chip strip = 40 to the chips; under them 8 + 24 = 32 (12/23 user: 20 felt tight) */
+  body[data-page="products"] .pl-sec { padding-bottom: 0; }
+  /* Filter chips: one row that slides, pinned under the header */
+  body[data-page="products"] .pl-filter { position: sticky; top: var(--hub-nav-h); z-index: 20; flex-wrap: nowrap; justify-content: flex-start; margin: 0 calc(var(--hub-gutter) * -1) var(--spacing-2xl); padding: var(--spacing-sm) var(--hub-gutter); overflow-x: auto; scrollbar-width: none; background: var(--color-neutral-0); }
+  body[data-page="products"] .pl-filter::-webkit-scrollbar { display: none; }
+  body[data-page="products"] .pl-filter.is-stuck { box-shadow: 0 calc(var(--spacing-3xl) * -1) 0 var(--color-neutral-0), 0 calc(var(--hub-nav-h) * -1) 0 var(--color-neutral-0); }
+  body[data-page="products"] .pl-filter .tool-chip { flex: none; white-space: nowrap; }
+  /* Groups: 40 + line + 40 between the ones showing */
+  body[data-page="products"] .pl-group { gap: var(--spacing-sm); padding: 0; border-top: 0; }
+  body[data-page="products"] .pl-group:not([hidden]) ~ .pl-group:not([hidden]) { margin-top: var(--spacing-4xl); padding-top: var(--spacing-4xl); border-top: var(--border-width-1) solid var(--color-neutral-200); }
+  body[data-page="products"] .pl-group__head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--spacing-md); }
+  body[data-page="products"] .pl-group__name { margin-top: 0; font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); font-weight: var(--font-weight-medium); }
+  body[data-page="products"] .pl-group__desc, body[data-page="products"] .pl-group__more { grid-column: 1 / -1; }
+  body[data-page="products"] .pl-group__desc { margin-top: var(--spacing-md); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); text-wrap: pretty; }
+  body[data-page="products"] .pl-group__more { justify-self: start; min-height: var(--m-tap); margin-top: 0; }
+  /* Tool cards: icon, text, arrow in a row, like the home's Every tool cards. "View tool" stays for screen readers. */
+  body[data-page="products"] .pl-group__tools { gap: var(--spacing-lg); }
+  body[data-page="products"] .pl-group .tool-card { display: grid; grid-template-columns: var(--spacing-5xl) minmax(0, 1fr) var(--spacing-lg); align-items: center; gap: 0 var(--spacing-lg); min-height: 0; padding: var(--spacing-lg) var(--spacing-xl); border-radius: var(--radius-2xl); }
+  body[data-page="products"] .tool-card__top { display: contents; }
+  body[data-page="products"] .tool-card__top > :first-child { grid-column: 1; grid-row: 1 / 5; }
+  body[data-page="products"] .tool-card__ind, body[data-page="products"] .tool-card__name, body[data-page="products"] .tool-card__desc { grid-column: 2; }
+  body[data-page="products"] .tool-card__ind { text-align: left; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
+  body[data-page="products"] .tool-card__desc { text-wrap: pretty; }
+  body[data-page="products"] .pl-group .tool-card:not(.pl-soon) .tool-card__go { grid-column: 3; grid-row: 1 / 5; margin: 0; padding: 0; gap: 0; font-size: 0; line-height: 0; color: var(--color-neutral-500); }
+  body[data-page="products"] .pl-soon .tool-card__go { grid-column: 2; margin: 0; padding-top: var(--spacing-sm); }
+  body[data-page="products"] .pl-soon .tool-card__name, body[data-page="products"] .pl-soon .tool-card__desc, body[data-page="products"] .pl-soon .tool-card__go { grid-column: 2 / -1; }
 
   /* ---------- Tool illustrations on mobile (user 12/22: keep the PC picture, only smaller) ----------
      The scene is drawn at its PC size (stage 612 wide, 16:11, scene inset 8% 6%) and scaled down as one picture.
@@ -316,3 +386,5 @@ html {
 
 /* PC: phone-only line breaks are off */
 .m-br { display: none; }
+/* PC: "Show all N tools" is phone only */
+.ind-big__all { display: none; }

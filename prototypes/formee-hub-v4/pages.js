@@ -484,6 +484,9 @@
   // Industries page photo crops, as set in Figma (Industries grid 1168:236, 2026-11-26): vertical position of the 5:2 window.
   // Figma CROP offset ty (share of image height) -> object-position y = ty / (1 - 0.5787), 0.5787 = visible share of a 612x423 photo at 5:2.
   const IND_PHOTO_Y = { hr: 0, 'sales-marketing': 10.7, security: 32.5, education: 27.8, health: 12.1, childcare: 50, 'real-estate': 38.2, sports: 50 };
+  // Phones only (12/23, user): a card with more than `over` tools
+  // shows the first `show`, then "Show all N tools". PC shows every tool.
+  const IND_FOLD = { over: 6, show: 4 };
   R.industries = () => {
     // Refined 2026-11-26 to match the home page: no breadcrumb (top-level page, the nav already says where you are),
     // industry photos from the home tiles, each industry's tools listed with their app icons, pastel industry chip.
@@ -501,12 +504,13 @@
                 <h2 class="ind-big__name"><a href="${U.industry(b.id)}">${b.name}</a></h2>
               </div>
               <p class="ind-big__desc">${b.desc}</p>
-              <ul class="ind-big__tools">${b.products.map(p => `
-                <li><a class="ind-big__tool" href="${U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>
+              <ul class="ind-big__tools">${b.products.map((p, n) => `
+                <li${b.products.length > IND_FOLD.over && n >= IND_FOLD.show ? ' class="is-extra"' : ''}><a class="ind-big__tool" href="${U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>
                   <span class="ind-big__tool-text"><b>${p.name}${tag(p)}</b><small>${p.summary}</small></span>
                   <span class="ind-big__tool-go${p.external ? ' is-ext' : ''}">${p.external ? EXT : ARROW}</span>
                 </a></li>`).join('')}
-              </ul>
+              </ul>${b.products.length > IND_FOLD.over ? `
+              <button class="ind-big__all" type="button">Show all ${b.products.length} tools ${S.I('chevron-down', 18)}</button>` : ''}
               <a class="ind-big__more" href="${U.industry(b.id)}">Explore ${b.name}</a>
             </div>
           </article>`).join('')}
@@ -647,7 +651,7 @@
       tagline: 'One AI-first CRM core, with an edition for each industry.', products: eds, href: U.tool(crmTool), more: 'About AI CRM' }));
     const attrs = p => `href="${U.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}`;
     return `
-    ${S.pageHero({ title: 'Every tool, by industry.', sub: `${TOOLS} AI tools, grouped by the industry they are built for. Pick your industry, or open any tool to see how it works.` })}
+    ${S.pageHero({ title: 'Every tool, <br class="m-br">by industry.', sub: `${TOOLS} AI tools, grouped by the industry they are built for. Pick your industry, or open any tool to see how it works.` })}
     <section class="pl-sec">
       <div class="container">
         <div class="tool-filter pl-filter r up" id="plFilter" role="toolbar" aria-label="Filter by industry">
@@ -1903,6 +1907,12 @@
   S.initToolExplore(); // Products page explorer (no-op elsewhere)
 
   /* ---------- Page behaviours ---------- */
+  // Industries page on phones: open a folded tool list
+  $$('.ind-big__all').forEach(bt => bt.addEventListener('click', () => {
+    const ul = bt.previousElementSibling;
+    ul.classList.add('is-open'); bt.hidden = true;
+    const first = ul.querySelector('.is-extra a'); if (first) first.focus({ preventScroll: true });
+  }));
   S.initBilling($('#billingTool') || $('#billingPage'));
   // Industry pages: one billing toggle for the bundle table
   const indSlot = $('#billingSlotInd');
@@ -2025,7 +2035,16 @@
     if (!f) return;
     $$('.tool-chip', plf).forEach(x => { x.classList.toggle('is-on', x === f); x.setAttribute('aria-pressed', String(x === f)); });
     $$('.pl-group').forEach(g => { g.hidden = f.dataset.f !== 'all' && g.dataset.ind !== f.dataset.f; if (!g.hidden) g.classList.add('in'); });
+    // Phones: the chips are one sliding row pinned under the header, so bring the chip and the top of the list into view
+    if (getComputedStyle(plf).position === 'sticky') {
+      plf.scrollTo({ left: f.offsetLeft - parseFloat(getComputedStyle(plf).paddingLeft), behavior: S.reduce ? 'auto' : 'smooth' });
+      if (plf.classList.contains('is-stuck')) scrollTo({ top: plf.parentElement.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(plf).top), behavior: 'instant' });
+    }
   });
+  if (plf) {
+    const stuck = () => { const c = getComputedStyle(plf); plf.classList.toggle('is-stuck', c.position === 'sticky' && plf.getBoundingClientRect().top <= parseFloat(c.top) + 1); };
+    addEventListener('scroll', stuck, { passive: true }); addEventListener('resize', stuck); stuck();
+  }
 
   // Mobile (12/22, user rules): on a tool detail page the hero's main actions also sit in a bar fixed to the bottom of the
   // screen. Same buttons and copy as the hero (cloned); the bar is hidden on desktop by mobile.css.

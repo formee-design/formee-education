@@ -181,9 +181,9 @@ window.FSite = (() => {
           <details class="mobile-menu__acc">
             <summary class="mobile-menu__page">Industries ${CHEV}</summary>
             <div class="mobile-menu__panel">${byOrder().map(b => `
-              <a class="mobile-menu__row" href="${URL_.industry(b.id)}"><b>${b.name}</b><small>${b.tagline}</small></a>`).join('')}
+              <a class="mobile-menu__row mobile-menu__row--icon" href="${URL_.industry(b.id)}"><span class="mega-row__icon">${I(b.icon, 20)}</span><span class="mobile-menu__text"><b>${b.name}</b><small>${b.tagline}</small></span></a>`).join('')}
               <span class="mobile-menu__cat">Across industries</span>${acrossTools().map(p => `
-              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}</b>${p.editions ? `<small>${p.editions} editions</small>` : ''}</a>`).join('')}
+              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}${p.editions ? `<small class="mega-sub">${p.editions} editions</small>` : ''}</b></a>`).join('')}
               <a class="link-arrow mobile-menu__all" href="${URL_.industries}">All eight industries ${ARROW}</a>
               <span class="mobile-menu__note">Not sure where to start? <a href="${URL_.contact()}">Contact us</a></span>
             </div>
@@ -192,9 +192,9 @@ window.FSite = (() => {
             <summary class="mobile-menu__page">Products ${CHEV}</summary>
             <div class="mobile-menu__panel">${byOrder().map(b => `
               <span class="mobile-menu__cat">${b.name}</span>${b.products.filter(p => !ACROSS.includes(p.slug)).map(p => `
-              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}${tag(p)}</b>${p.editions ? `<small>${p.editions} editions</small>` : ''}</a>`).join('')}`).join('')}
+              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}${tag(p)}${p.editions ? `<small class="mega-sub">${p.editions} editions</small>` : ''}</b></a>`).join('')}`).join('')}
               <span class="mobile-menu__cat">Across industries</span>${acrossTools().map(p => `
-              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}</b>${p.editions ? `<small>${p.editions} editions</small>` : ''}</a>`).join('')}
+              <a class="mobile-menu__row" href="${URL_.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}><b>${p.name}${p.editions ? `<small class="mega-sub">${p.editions} editions</small>` : ''}</b></a>`).join('')}
               <a class="link-arrow mobile-menu__all" href="${URL_.products}">All ${TOOLS} tools ${ARROW}</a>
             </div>
           </details>
