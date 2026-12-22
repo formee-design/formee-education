@@ -10911,6 +10911,12 @@ body[data-tool="posthub"] .phb-step svg { color: var(--color-badge-teal-text); }
 .tool-hero__grid--film { grid-template-columns: minmax(0, 512fr) minmax(0, 720fr); gap: var(--spacing-5xl); }
 .tool-hero__grid--film .tp-filmvid { width: 100%; }
 @media (max-width: 767px) { .tool-hero__grid--film { grid-template-columns: 1fr; gap: var(--spacing-3xl); } }
+/* 12/23 (user, Figma Well-being & Fitness 1096:521909): pages with a film: title to text 20 (was 24), buttons 12 apart (was 8), film 720 x 405 = 16:9 (was 16:10). Desktop only */
+@media (min-width: 768px) {
+  body[data-page="tool"] .tool-hero__grid--film .page-hero__sub { margin-top: var(--spacing-xl); }
+  body[data-page="tool"] .tool-hero__grid--film .page-hero__actions { gap: var(--spacing-md); }
+  .tool-hero__grid--film .tp-filmvid { aspect-ratio: 16 / 9; }
+}
 /* Health card (12/15, Figma Tool=AI Human Rights Stack Card): only the Wattle House plan, centred, 295 wide from the top */
 .ind-tool__thumb--row .hs .hs-check, .ind-tool__thumb--row .hs .hs-site { display: none; }
 .ind-tool__thumb--row .hs .hs-plan { left: 50%; top: var(--spacing-2xl); width: 295px; translate: -50% 0; }
