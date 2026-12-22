@@ -219,6 +219,7 @@ window.FD = (() => {
       },
       {
         "slug": "crew-os",
+        "app": "https://crewos-dev.formee.com",
         "archived": [
           {"date": "2026-12-02", "reason": "Crew OS page upgrade (tool-page recipe): new orgchart journey, cr* visuals, feed AI section and a template table. Old page values kept here.", "page.journey": {"type": "flow", "title": "From one description to a working team.", "steps": [["Describe your business", "Tell Crew OS what you do and how you work, in your own words.", []], ["Design the team", "Crew OS proposes roles, responsibilities and an org chart for you to edit.", []], ["Train", "Agents learn your procedures and documents, then pass a role check.", []], ["Practice week", "Each agent works through test cases before it touches real work.", []], ["Go live step by step", "Agents start by suggesting, and take on more as they prove themselves.", []]]}, "page.features.visuals": ["scene:crewDesign", "scene:crewTrain", "scene:crewControl", "scene:crewSummary"], "page.ai": {"title": "Work your AI team takes on.", "items": [["headset", "Reception", "Answers enquiries and books tours and appointments."], ["calculator", "Accounts", "Matches payments and follows up overdue invoices."], ["users", "HR", "Fills relief shifts and keeps staff records up to date."], ["layers", "A CEO agent", "Hands work between agents and sends you a summary every day."]]}, "page.extra": {"title": "Ready for your industry.", "text": "Start from a template for your industry, then shape it to the way you work.", "items": [["baby", "Childcare", "Enrolments, room ratios and family messages, with anything about child safety sent to a person.", "Photo: childcare centre", "assets/industries/childcare.jpg"], ["heart-pulse", "Aged care", "Rosters, family updates and daily records, with care decisions kept with your staff.", "Photo: aged care", "assets/industries/health.jpg"], ["graduation-cap", "Colleges", "Enquiries, enrolments and timetables handled day to day, with lecturers kept in the loop.", "Photo: college", "assets/industries/education.jpg"]]}}
         ],
@@ -463,6 +464,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "lms",
+        "app": "https://lms-dev.formee.com",
         "rowScene": "edLms",
         "name": "Learning Management System",
         "short": "LMS",
@@ -1348,6 +1350,7 @@ window.FD = (() => {
       },
       {
         "slug": "lumina-for-kids",
+        "app": "https://lumina-dev.formee.com",
         "rowScene": "edLumina",
         "name": "Lumina for Kids",
         "short": "Lumina for Kids",
@@ -2114,6 +2117,7 @@ window.FD = (() => {
     "products": [
       {
         "slug": "bigbrother",
+        "app": "https://bigbrother-dev.203-129-28-124.sslip.io",
         "rowScene": "bbSite",
         "heroVisual": true,
         "name": "BigBrother",
@@ -2693,6 +2697,7 @@ window.FD = (() => {
       },
       {
         "slug": "security-watchdog",
+        "app": "https://watchdog-dev.formee.com",
         "rowScene": "wdGateRow",
         "heroVisual": true,
         "name": "Watchdog",
@@ -3223,6 +3228,7 @@ window.FD = (() => {
       },
       {
         "slug": "aegis",
+        "app": "https://aegis-dev.formee.com",
         "rowScene": "agPatrol",
         "name": "Aegis",
         "short": "Aegis",
@@ -3487,6 +3493,7 @@ window.FD = (() => {
       },
       {
         "slug": "iceman",
+        "app": "https://iceman-dev.203-129-28-124.sslip.io",
         "name": "Iceman",
         "short": "Iceman",
         "rowScene": "icRow",
@@ -10380,6 +10387,7 @@ window.FD = (() => {
     },
     {
       "slug": "carepulse",
+      "app": "https://healthcare-dev.formee.com",
       "name": "CarePulse",
       "short": "CarePulse",
       "parent": "ai-crm",
