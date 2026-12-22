@@ -1336,19 +1336,19 @@ const RICH = {
    Refund is only possible when every credit of the purchase is unused (Abeer 11/26). No time limit. */
 const PURCHASES = {
   'formee-express-demo':[
-    {id:'PU-10511', date:'Nov 24, 2026', pack:'Pro pack', by:'demo@reelforge.app', paid:49, credits:1000, used:0, status:'paid'},
-    {id:'PU-10437', date:'Nov 10, 2026', pack:'Starter pack', by:'norimi.muto@formeeholdings.com', paid:19, credits:400, used:88, status:'paid'},
-    {id:'PU-10390', date:'Oct 28, 2026', pack:'Pro pack', by:'demo@reelforge.app', paid:49, credits:1000, used:0, status:'refunded'},
-    {id:'PU-10215', date:'Oct 2, 2026', pack:'Starter pack', by:'demo@reelforge.app', paid:19, credits:400, used:400, status:'paid'},
-    {id:'PU-10102', date:'Sep 14, 2026', pack:'Starter pack', by:'norimi.muto@formeeholdings.com', paid:19, credits:400, used:400, status:'paid'},
+    {id:'PU-10511', date:'Nov 24, 2026', pack:'100 credits × 10', by:'demo@reelforge.app', paid:300, credits:1000, used:0, status:'paid'},
+    {id:'PU-10437', date:'Nov 10, 2026', pack:'100 credits × 4', by:'norimi.muto@formeeholdings.com', paid:120, credits:400, used:88, status:'paid'},
+    {id:'PU-10390', date:'Oct 28, 2026', pack:'100 credits × 10', by:'demo@reelforge.app', paid:300, credits:1000, used:0, status:'refunded'},
+    {id:'PU-10215', date:'Oct 2, 2026', pack:'100 credits × 4', by:'demo@reelforge.app', paid:120, credits:400, used:400, status:'paid'},
+    {id:'PU-10102', date:'Sep 14, 2026', pack:'100 credits × 4', by:'norimi.muto@formeeholdings.com', paid:120, credits:400, used:400, status:'paid'},
   ],
   'formee-express-abeer':[
-    {id:'PU-10476', date:'Nov 20, 2026', pack:'Starter pack', by:'abeer.ahmed@formeeholdings.com', paid:19, credits:400, used:0, status:'paid'},
-    {id:'PU-10288', date:'Oct 12, 2026', pack:'Pro pack', by:'abeer.ahmed@formeeholdings.com', paid:49, credits:1000, used:640, status:'paid'},
+    {id:'PU-10476', date:'Nov 20, 2026', pack:'100 credits × 4', by:'abeer.ahmed@formeeholdings.com', paid:120, credits:400, used:0, status:'paid'},
+    {id:'PU-10288', date:'Oct 12, 2026', pack:'100 credits × 10', by:'abeer.ahmed@formeeholdings.com', paid:300, credits:1000, used:640, status:'paid'},
   ],
-  'moodys':[ {id:'PU-10498', date:'Nov 23, 2026', pack:'Starter pack', by:'abeer.t@moodys.com', paid:19, credits:400, used:0, status:'failed'} ],
-  'norimi':[ {id:'PU-10344', date:'Oct 19, 2026', pack:'Starter pack', by:'norimi.muto@formeeholdings.com', paid:19, credits:400, used:0, status:'refunded'} ],
-  'tiktok':[ {id:'PU-10297', date:'Oct 12, 2026', pack:'Team pack', by:'pulse-test@tiktok.com', paid:99, credits:2500, used:0, status:'refunded'} ],
+  'moodys':[ {id:'PU-10498', date:'Nov 23, 2026', pack:'100 credits × 4', by:'abeer.t@moodys.com', paid:120, credits:400, used:0, status:'failed'} ],
+  'norimi':[ {id:'PU-10344', date:'Oct 19, 2026', pack:'100 credits × 4', by:'norimi.muto@formeeholdings.com', paid:120, credits:400, used:0, status:'refunded'} ],
+  'tiktok':[ {id:'PU-10297', date:'Oct 12, 2026', pack:'100 credits × 25', by:'pulse-test@tiktok.com', paid:750, credits:2500, used:0, status:'refunded'} ],
 };
 const REFUNDS = [
   {acc:'moodys', pu:'PU-10498', reason:'Duplicate purchase', by:'Supreet Singh', at:'Nov 25, 2026 · 4:40 PM', status:'failed', err:'Payment provider declined the refund. Credits were given back.'},
@@ -1644,7 +1644,7 @@ function renderRefunds(){
       <div class="sa-c col rf-account"><span class="sa-nm">${esc(a.name)}</span><span class="sa-mute">${esc(a.email)}</span></div>
       <div class="sa-c rf-pu sa-mono">#${r.pu}</div>
       <div class="sa-c num rf-amt">${usd(p.paid)}</div>
-      <div class="sa-c num rf-cr">${fmt(p.credits)}</div>
+      <div class="sa-c num rf-cr">${fmt(p.credits)}${r.status === 'failed' ? ' returned' : ''}</div>
       <div class="sa-c rf-reason" style="padding-left:24px"><span class="sa-ellipsis">${esc(r.reason)}</span></div>
       <div class="sa-c rf-by">${esc(r.by)}</div>
       <div class="sa-c rf-status">${chipOf(RF_CHIP[r.status], r.err || '')}</div>
