@@ -1,4 +1,4 @@
-# Formee hub 전체 제품 정리 (최종 업데이트 2026-12-17)
+# Formee hub 전체 제품 정리 (최종 업데이트 2026-12-22)
 
 ## 1. 전체 한눈에 보기
 
@@ -33,10 +33,10 @@
 | 23 | Primeform (2-26) | Sports | 유소년부터 시니어까지 선수 기록, 훈련 부하, 선발, 클럽 운영을 묶은 AI 스포츠 클럽 플랫폼 | 코드 일부 동작 (AI, 웨어러블, 소셜, 결제 전부 가짜) | [sports-dev.formee.com](https://sports-dev.formee.com/) | Grassroots $29/mo (연간 $24/mo, $290/yr) · Club $79/mo (연간 $66/mo, $790/yr) · Pro / Academy $199/mo (연간 $166/mo, $1,990/yr) · Elite / League $999/mo (연간 $833/mo) · 연간 결제 2개월 무료 |
 | 24 | Sportsman (2-32) | Sports | 지역 경기장에 설치하는 운영 시스템 (카메라, 필드 스테이션 6개, 사이드라인 휴머노이드, 의료 호출, 비디오 판정 자료) | 코드 일부 동작 (합성 데이터만, 로봇 연결부는 비어 있음) | - | Talk to Our Team (현장별 견적) |
 | 25 | Reception 24/7 (2-28) | Across Industries | 전화·WhatsApp·이메일·웹 채팅·소셜 댓글을 AI 3개(Calling, Communication, Lead Generation)가 24시간 받아 예약·메시지·리드 후속까지 하는 사람 없는 AI 프런트 데스크 | 코드 일부 동작 (테스트 158 함수/162 수집, README는 ~170. 핵심 로직 실코드, 전화·메신저·결제·AI는 전부 시뮬레이션, 배포·고객 0) | - | Starter $39/mo (연간 $33/mo, $390/yr) · Growth $129/mo (연간 $108/mo, $1,290/yr) · Pro $299/mo (연간 $249/mo, $2,990/yr) · Enterprise Custom · 연간 결제 2개월 무료 · 추가 음성 분당 $0.18 / $0.12 / $0.10 (플랜별) |
-| 26 | Zira (2-44) | Across Industries | 음성 버튼 하나와 입력창 하나로 이메일·CRM·SNS 게시·리드 찾기·코딩을 AI 에이전트 12개가 처리하고, 로컬·무료 AI 모델부터 쓰는 업종 121개용 범용 AI 명령 센터 | 코드 일부 동작 (v2.0까지 구현, 테스트 함수 247개·CHANGELOG 295 통과, PC 설치형, 연동 일부만 실제 어댑터, 유료 AI 실호출 미검증, 결제 sandbox, 배포·고객 0) | [zira-dev.formee.com](https://zira-dev.formee.com) | 사이트에 없음 · 코드 가격 Starter RM0/mo · Pro RM99/mo · Business RM299/mo · Enterprise RM999/mo (회사당) · 가격 문서 3벌이 서로 다름(2-44 가격) |
+| 26 | Zira (2-44) | Across Industries | 음성 버튼 하나와 입력창 하나로 이메일·CRM·SNS 게시·리드 찾기·코딩을 AI 에이전트 12개가 처리하고, 무료 AI 모델부터 쓰는 라우팅·API 키 보관·토큰 비용 대시보드·업종별 Role Pack을 갖춘 업종 121개용 범용 AI 명령 센터 | 코드 일부 동작 (v3.2까지 구현, 테스트 함수 335개·CHANGELOG 393 통과, AI 제공사·Key Vault·SSO·MCP는 모의 환경에서만, 연동 일부만 실제 어댑터, 결제 sandbox, 고객 0) | [zira-dev.formee.com](https://zira-dev.formee.com) | 사이트에 없음 · 코드 가격 Starter RM0/mo · Pro RM99/mo · Business RM299/mo · Enterprise RM999/mo (회사당) · 가격 문서 3벌이 서로 다름(2-44 가격) |
 | 27 | BuildPulse (2-5) | Sales and Marketing · AI CRM 에디션 | 호주·말레이시아 빌더용 건설 CRM + 공사 관리(프로젝트, 견적, 현장, 안전, 품질, 장비), AI 에이전트 16개를 하나씩 켜는 구조. 12/08에 코드를 새로 짬(B0~B5.1) | 코드 일부 동작 (12/08: 테스트 172, React 웹 앱, Foundry·메일·WhatsApp·Xero 실제 어댑터 코드 있으나 기본 가짜, 배포·고객 0). 가격 제안 있음 A$299/749/1,690 | [construction-dev.formee.com](https://construction-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
 | 28 | CarePulse (2-6) | Sales and Marketing · AI CRM 에디션 · Health 페이지에도 노출 | 병원·GP·치과·allied health용 진료·수납 CRM(접수, 청구, 진료 기록, 케어 코디네이션, 분석), 기능 184개, AI 에이전트 5개 + 규칙 대체. 12/05에 새로 짬(CarePulse HC), **요양 빠짐** | 코드 일부 동작 (12/08: 테스트 318 계산 일치, 웹 앱 + 화면 캡처 13장, AI·메시지·청구 전부 샌드박스, DB 기본 SQLite, 배포 0). 가격: 11/28 문서 사이트당 A$299/699만 | [healthcare-dev.formee.com](https://healthcare-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
-| 29 | EduPulse CRM (2-12) | Sales and Marketing · AI CRM 에디션 · Education 페이지에도 노출 | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM. 12/08 코드 변경 없음, 관리자 매뉴얼·가격 벤치마크 추가 | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, 배포 0). 가격 제안 있음: 학생당 월 A$0.75~1.00 | [education-dev.formee.com](https://education-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
+| 29 | EduPulse CRM (2-12) | Sales and Marketing · AI CRM 에디션 · Education 페이지에도 노출 | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM. 12/08 코드 변경 없음, 관리자 매뉴얼·가격 벤치마크 추가. 12/22 새 디자인(Frosted Arc + Nunito) 확정, 기능·테스트 변경 없음 | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, 배포 0). 가격 제안 있음: 학생당 월 A$0.75~1.00 | [education-dev.formee.com](https://education-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
 | 30 | EstatePulse (2-13) | Sales and Marketing · AI CRM 에디션 · Real Estate 페이지에도 노출 | 호주 중개사무소용 AI CRM. 12/08 v2: 1.0(기능 176)을 확장해 227개, AI 에이전트 5개, 기능마다 AI/자동화 전환, 웹·모바일 앱 | 코드 일부 동작 (12/08: 테스트 백엔드 170·웹 15·모바일 10 일치, WhatsApp·Twilio·Graph 실제 어댑터 코드 있으나 기본 standin, 출시 전 계약 13개 필요, 배포 0). 가격: 1.0 문서 사용자당 A$99/249/399 | [realestate-dev.formee.com](https://realestate-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
 | 31 | HospitalityPulse (2-14) | Sales and Marketing · AI CRM 에디션 | 숙박·관광 CRM. 12/08 v1.4.0: 새로 짠 코드로 호텔 운영 화면(예약, 객실, 요금, 야간 감사) + 투숙객 포털 + 예약 위젯, 기능 스위치 227개 | 코드 일부 동작 (12/08: 테스트 백엔드 106·프론트 27 일치, 화면 캡처 56장, Mews·Rezdy·Stripe 어댑터 실연결 시험 0, OTA·PMS 계약 0, 배포 0). 가격 문서는 전부 TBC | [hospitality-dev.formee.com](https://hospitality-dev.formee.com) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
 | 32 | RetailPulse (2-29) | Sales and Marketing · AI CRM 에디션 | 12/08 2.0: 매장 POS·클라이언텔링 중심 리테일 CRM(고객 360, 재고·주문·반품, 로열티, 캠페인, 상담), 기능 스위치 120개, 세 번째 코드베이스 | 코드 일부 동작 (12/08: 테스트 190 직접 셈·문서 주장 없음, 웹 화면, 운영·보안·파일럿 문서, 파일럿 매장은 가상, AI 기본 꺼짐, 메시지 기록만). 가격 없음 | [retail-dev.formee.com/app](https://retail-dev.formee.com/app/) | Starter $49/mo (연간 $39/mo, $468/yr) · Growth $99/mo (연간 $79/mo, $948/yr) · Scale $199/mo (연간 $159/mo, $1,908/yr) · Enterprise Custom · 연간 결제 20% 할인 |
@@ -2278,6 +2278,33 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 
 ### 2-12. EduPulse CRM (CRM_EduPulse)
 
+#### 12/22 업데이트 (Frosted Arc + Nunito 디자인 확정)
+- 받은 것 2개(사용자가 대화에 올림, 12/22)
+  - `EduPulse_CRM_Phase0-4_Frosted_Arc_Nunito.zip`: 12/04 `with_frontend` 코드에 새 디자인을 입힌 버전. 파일 200개(이전 189개 + Nunito·Geist·Geist Mono 폰트 woff2 8개, OFL 라이선스 2개, `fonts.css`)
+  - `EduPulse-CRM-Final-Frosted-Arc-Nunito.html`: 디자인 확정용 HTML 시안 1개(폰트 내장, 외부 요청 없음). 실제 앱이 아니라 화면 위에 "Preview · sample data"라고 표시됨
+- **바뀐 것은 디자인뿐.** 백엔드 파이썬 103개·약 11,200줄, 테스트 함수 80개(직접 셈) 그대로. 라우트·메뉴 10개와 화면별 상태(Working / First version / Portals 안내 카드)도 README에 같게 적힘. "Not deployed and not pushed anywhere" 그대로
+- 프론트 코드: tsx/ts 약 1,610줄 → 약 1,970줄(`schema.d.ts` 제외), CSS 320줄 → 566줄(`app.css` 469, `tokens.css` 87, `fonts.css` 10). 예전 토큰 이름은 새 값으로 다시 연결해서 컴포넌트는 거의 그대로(README)
+- **새 디자인 "Frosted Arc + Nunito (Light Eucalyptus Sage)"**: README에 "approved 22 December 2026"
+  - 배경: 연한 유칼립투스 `#F3F8F4` + 은은한 빛 번짐(민트·아쿠아·잎색). 사이드바와 카드는 반투명 유리(흰색 62% + 블러)
+  - 글자: 따뜻한 차콜 `#33302C`. 현재 메뉴 숲 초록 `#3F7A5C`, 주요 버튼 `#2E6B4E`. 버튼과 칩은 둥근 알약 모양
+  - **색 의미가 바뀜:** 사람 검토 대기·급한 것 = 아쿠아 `#14B8B0`(이전 wattle gold 노랑), EduPulse AI = 전기 파랑 `#3B6CF6`(이전 eucalyptus 초록)
+  - 폰트: 제목 Nunito, 본문 Geist, 숫자 Geist Mono. 앱 안에 포함(이전 Atkinson Hyperlegible)
+  - 파이프라인 단계 색: 연한 세이지에서 숲 초록까지 6단계(`#C3D9C8` ~ `#2E6B4E`)
+  - WCAG 2.2 AA. 데스크톱 1024 이상, 태블릿 768~1023(서랍 메뉴), 폰 767 이하(서랍, 하단 바, 표는 카드로 쌓임) (README)
+  - 로고: 앱 왼쪽 위 = 세이지에서 숲 초록으로 가는 그라디언트 둥근 사각 + 반짝임 아이콘 + "EduPulse CRM"(HTML 시안은 "E" 글자). 로고 시안 20장 중 확정안은 여전히 없음
+- **HTML 시안 화면**
+  - Dashboard: 인사 + KPI 링 5개 + 단계 막대 + 학생 표 + 학생 상세 + AI 카드 + 상담사 업무량 + Held for review 3건
+  - Pipeline(6단계 칸반), Students(전체 목록, 필터, 페이지), Applications(보류 배너 + 상태 탭), Enrolments(약정 도넛 + 캠퍼스별 + 주요 일정), Agents(유학원 6곳 카드 + 전환율 막대)
+  - Ask EduPulse AI 패널, 학생 상세 서랍, "Design tokens · dev handoff" 창(색, 타이포, 반경, 유리 효과, CSS/JSON 복사)
+  - 데이터는 전부 가상(Maya Roberts, Aisha Rahman, 1,284 문의, 16.7% 전환율, 유학원 6곳 등). 1440 화면에서 열어 봄(콘솔 에러 0, 외부 요청 0)
+- **HTML 시안과 실제 앱이 다른 점**
+  - 메뉴: 시안 = Dashboard, Pipeline, Students, Applications, Enrolments / Agents, Counsellors, Communications / Ask EduPulse AI, Reports, Settings. 앱 = Home, Lead pipeline, Contacts, Communications, Agents, Audience studio, Journeys, Applications and documents, Portals, Settings. 시안의 Students·Enrolments·Counsellors·Reports는 앱 라우트에 없고, 앱의 Audience studio·Journeys·Portals는 시안에 없음
+  - "Agents"의 뜻이 다름: 시안 = **유학원(모집 파트너)** 화면, 앱 = **AI 에이전트** 보드
+  - 파이프라인 단계: 시안 = Enquiry, Applied, Offer, Accepted, CoE / visa, Enrolled(입학까지), 앱 = New, Contacted, Engaged, Qualified, Handed off(리드 단계)
+  - 시안의 Counsellors, Communications, Reports, Settings는 흐리게 표시된 메뉴(시안에 화면 없음)
+- **zip 안 스크린샷 8장은 12/03 촬영본 그대로(예전 남색·노랑 디자인).** 새 디자인이 입혀진 실제 앱 캡처는 없음
+- 가격, 테스트 수, 기능 범위는 바뀌지 않음. 판정 그대로 **코드 일부 동작**
+
 #### 12/08 업데이트 (Others_CRM_261208)
 - 새 폴더: `Others_CRM_261208/Education (EduPulse)/` (파일 60개). 최신 묶음 폴더 이름은 `Latest Build - 12-04-2026`
 - **코드·화면은 바뀌지 않음.** 최신 코드 zip 2개(`with_frontend`, `with_Install_Guide`)와 로고 시안 20장 모두 이전 폴더와 md5 일치. 그래서 코드 실제 상태, 테스트 80개, 화면 캡처 8장, 판정("코드 일부 동작")은 12/05 내용 그대로
@@ -2409,6 +2436,7 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 - 판정: **코드 일부 동작** (테스트 80개, 개수 문서와 일치. DB·RLS·발송 정책·승인·입학 흐름은 실제 로직, 프론트도 실제 API에 연결. 그러나 AI는 규칙 기반 가짜가 기본, 외부 채널·결제·서명·음성은 샌드박스/mock, 새 에이전트 5개와 포털 화면은 없음. 실제 고객·배포 검증 0)
 
 #### 디자인 시각 자료
+- **12/22: 새 디자인(Frosted Arc + Nunito) 확정.** 아래 스크린샷 설명과 디자인 토큰은 **12/03 예전 디자인 기준**(남색 메뉴, 노란 보류 카드). 새 디자인 화면은 HTML 시안 1개뿐(화면 6개 + AI 패널 + 학생 서랍 + 토큰 창, 위 12/22 업데이트)
 - **12/08: 변경 없음.** 로고 20장, 코드 zip 안 스크린샷 8장 모두 이전과 md5 일치. 새 문서(매뉴얼, 가격 벤치마크 PDF)에도 화면 시안 없음
 - **있음: 앱 스크린샷 8장 + 로고 시안 20장 + 실행하면 볼 수 있는 React 화면 코드 + 디자인 토큰.** Figma 링크, 영상, 문서 속 이미지는 없음
 - 스크린샷 `unz/CRM_EduPulse/code/EduPulse_CRM_Phase0-4_with_frontend/EduPulse_CRM_Phase0-4/frontend/screenshots/` (1440px 데스크톱 7장 + 폰 1장, 데모 테넌트 "SCEI (demo) AU", 번호가 01·03·05·06·08·09·16·21이라 중간 캡처는 빠짐)
@@ -2439,7 +2467,7 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
   - 앱 실제 로고는 이 시안들 중 어느 것도 아님(앱 왼쪽 위 = 초록 정사각 + 반짝임 아이콘 + 흰 "EduPulse"). 최종안 미정
 - 프론트엔드 코드 (실행하면 볼 수 있는 화면) `frontend/src/`
   - 라우트: `/login`, `/`(Home), `/pipeline`, `/contacts`, `/contacts/:id`, `/inbox`, `/inbox/:convId`, `/agents`, `/audiences`, `/journeys`, `/applications`, `/portals`, `/settings` + 승인 사이드 패널, 전역 검색(`/` 키)
-  - 디자인 시스템(`styles/tokens.css`): ink navy `#14213D`(메뉴·제목), eucalyptus `#2F6F5E`(AI 전용), wattle gold `#E3B23C`(사람 검토 대기 전용), paper `#F7F5F0` 배경, danger `#B3261E`, 포커스 `#2B59C3`. 폰트 Atkinson Hyperlegible(@fontsource 자체 호스팅). 28/20/16/14/13px 글자 단계, radius 10, 메뉴 248px, 터치 44px, WCAG 2.2 AA 대비값을 Interface Spec에 표로 기재. 컴포넌트는 자체 제작(Shell, ApprovalsPanel, Icon, ui.tsx의 배지·스위치·점수 막대·빈/로딩/오류 상태)
+  - (12/03 예전) 디자인 시스템(`styles/tokens.css`): ink navy `#14213D`(메뉴·제목), eucalyptus `#2F6F5E`(AI 전용), wattle gold `#E3B23C`(사람 검토 대기 전용), paper `#F7F5F0` 배경, danger `#B3261E`, 포커스 `#2B59C3`. 폰트 Atkinson Hyperlegible(@fontsource 자체 호스팅). 28/20/16/14/13px 글자 단계, radius 10, 메뉴 248px, 터치 44px, WCAG 2.2 AA 대비값을 Interface Spec에 표로 기재. 컴포넌트는 자체 제작(Shell, ApprovalsPanel, Icon, ui.tsx의 배지·스위치·점수 막대·빈/로딩/오류 상태)
 - 설계 문서 속 화면 정의: Interface Spec(1) 3~6장(메뉴 10개, 모듈별 레이아웃, UX 흐름 6개: 리드 유입, 학생 기록, 승인 답장, 에이전트 켜기, 협상, AI 통화)
 
 #### 근거 없거나 문서끼리 안 맞는 부분
@@ -2502,7 +2530,7 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
 - journey (flow): Enquiry captured → First reply and questions → Handed to a counsellor → Application and documents → Offer approved and deposit paid
 - features
   1. One student record · "From the first enquiry to enrolment, everything about a student sits in one place." · Pipeline from New to Handed off · Consent recorded per channel · Notes, tasks and timeline · 시각: 파이프라인 보드
-  2. A unified inbox · "WhatsApp, email, SMS, Messenger, Instagram and web chat in one thread per student." · AI drafts shown inline · Edit and approve in place · WhatsApp window shown before you send · 시각: 노란 보류 카드
+  2. A unified inbox · "WhatsApp, email, SMS, Messenger, Instagram and web chat in one thread per student." · AI drafts shown inline · Edit and approve in place · WhatsApp window shown before you send · 시각: 보류 카드(12/22 새 디자인에서는 아쿠아)
   3. Audience studio · "Describe the students you want, and EduPulse builds the segment from consented data." · Under-18s and opted-out contacts left out · Campaigns created paused · Ad spend always approved · 시각: 해석 칩 + 인원
   4. An AI team on one board · "Agents that qualify, follow up and draft replies, each switched on by you." · Off, Approval-only, Automatic · Approval-only when first switched on · Every action logged · 시각: 에이전트 카드
   5. Applications and agents · "Applications, documents and offers, with a portal for education agents." · Offers issued only after approval · Document checklist · Agent commissions tracked · 시각: 지원서 상태 목록
@@ -2511,10 +2539,11 @@ Security 산업 페이지에 세 번째 툴로 추가 (bigbrother, security-watc
   - Q: Does the AI talk to students on its own? A: Only as far as you allow. Each agent starts by preparing work for a person to approve, and fees, visas, offers and bulk sends always come to your team.
   - Q: Which channels does EduPulse cover? A: Lead forms from Facebook, Instagram, Google, TikTok and LinkedIn, plus conversations on WhatsApp, email, SMS, Messenger, Instagram and web chat.
   - Q: Does it replace our student management system? A: No. EduPulse handles recruitment up to enrolment and is designed to connect to your student management system.
-- 빼야 할 주장: 새 에이전트 5개(Email, WhatsApp, Negotiation, Calling/voice, Lead generation)를 있는 기능처럼 쓰기, "AI calls students", X/Twitter·LinkedIn·TikTok 메시징, 학생·유학원 포털 화면(API만 있음), "first response under 2 minutes"·30%·20% 같은 목표치를 성과처럼, "every feature starts off"(아직 아님), 경쟁사보다 낫다는 비교(벤치마크 평가는 잠정), 법 준수 단정(ESOS, PRISMS 문구는 placeholder)
+- 빼야 할 주장: 새 에이전트 5개(Email, WhatsApp, Negotiation, Calling/voice, Lead generation)를 있는 기능처럼 쓰기, "AI calls students", X/Twitter·LinkedIn·TikTok 메시징, 학생·유학원 포털 화면(API만 있음), "first response under 2 minutes"·30%·20% 같은 목표치를 성과처럼, "every feature starts off"(아직 아님), 경쟁사보다 낫다는 비교(벤치마크 평가는 잠정), 법 준수 단정(ESOS, PRISMS 문구는 placeholder), (12/22) HTML 시안의 숫자(1,284 문의, 16.7% 전환율, 유학원 6곳 등)를 실적처럼, 시안에만 있는 Students·Enrolments·Reports 화면을 있는 기능처럼
 - 필요 아이콘: inbox, search, shield-check, users, file-check 등 기존 icons.js 범위. 로고는 미정이라 앱 아이콘만
 
 #### CEO에게 확인할 것
+- (12/22) 디자인: HTML 시안의 메뉴(Students, Enrolments, Counsellors, Reports, 유학원 Agents)와 실제 앱 메뉴(Contacts, Audience studio, Journeys, Portals, AI Agents) 중 어느 쪽이 최종인지. 새 디자인이 입혀진 실제 앱 캡처를 받을 수 있는지
 - (12/08) 가격: Price Benchmark의 학생당 과금(A$0.75~1.00, 최저 A$149/사이트)을 EduPulse 가격으로 쓸지, 12/07 출시 임시가 US$49 / 99 / 199 고정 월액을 쓸지. 코드 플랜 이름(Starter/Growth/Enterprise)과 어떻게 맞출지
 - (12/08) 출시 상태: 팀 공지 이메일은 "BUILT, Ready for Azure"인데 매뉴얼상 부분 구현 18개·미구현 에이전트 5개·배포 0. 허브에 "available"로 올릴지, 파일럿(SCEI)으로 표기할지
 - 이름: EduPulse는 가칭. 우리 Pulse(AI 소셜미디어)와 이름·기능(콘텐츠 에이전트)이 겹치는데 공개 이름을 무엇으로 할지, 로고 시안 20장 중 결정된 것이 있는지
@@ -7897,115 +7926,121 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 ### 2-44. Zira (Zira)
 
 #### 읽은 파일
-- 경로: 사용자가 12/16 대화에 올린 `Zira-20261216T034702Z-1-001.zip`(`Zira/docs` 6개, `Zira/code` docx 3개 + 코드 zip 9개, `Zira/logos` jpg 5장). 대표님 공유 폴더 위치는 확인 안 함. 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
-- 문서(docs)
-  - `02_Zira_Concept_Design`(md·docx 같은 내용, "Version 1.0 · 10 December 2026"): 제품 비전, 화면 흐름, 디자인 토큰, 업종 121개, 기능 스위치, 에이전트 12개
-  - `03_Zira_System_Architecture`(md·docx, 같은 날짜, "Backend: Python 3.12 + FastAPI"): 클라우드 4개 리전 구조, 모델 라우터, 멀티테넌시
-  - `04_Zira_Stakeholder_Deck.pptx`(12장, "Launch, 10 December 2026")
-  - `Zira_Master_Benchmark.md`("Prepared for Azeezur Rahaman (Zubair) ... 10 Dec 2026"): 경쟁 AI 제품 15개와 비교, 설계 결정 모음
-- code 폴더 docx 3개: `Zira AI v1.0 - User Manual`, `Administrator Manual`(본문 "Known limitations in v1.0.1"), `Pricing Benchmark Report`("build zira-ai_v1.0-phase6", 10 December 2026)
-- 코드 zip 9개(누적, 파일 수 `unzip -l`): `zira-ai_v1.0-phase1`(41) → `phase2`(56) → `phase3`(72) → `phase4`(83) → `phase5`(96) → `phase6`(126) → `zira-ai_v1.0.1`(126) → **`Zira Final.zip`(최종, 파일 183개, README "Zira AI v2.0.0")**
-- 최종본 판단: `Zira Final`은 v1.0.1 파일을 하나도 빼지 않고 57개를 더한 상위 버전(`pyproject.toml` version "2.0.0", CHANGELOG "2.0.0 ... (2026-12-12)"). zip 안 시각은 v1.0.1 12-10, Final 12-10 ~ 12-12(시간대 표시 없음)
-- 정독: Concept 전체, Architecture 전체, Deck 12장 전체, Benchmark 1~4.6장과 7장, Pricing Benchmark 1~3장, 매뉴얼 두 개 목차와 그림, 최종 README·CHANGELOG 전체, 가격 코드, 테스트 수
+- **최신(12/22):** 사용자가 12/22 대화에 올린 `zira-ai.zip`(코드 폴더 `zira-ai` 하나, 파일 581개, zip 안 시각 12-20). `pyproject.toml` version "3.2.0", README "Zira AI v3.2.0", CHANGELOG 최신 항목 "3.2.0 ... (2026-12-20)". 읽기만 함(실행, 설치, 빌드, 테스트 안 함)
+  - 정독: README 전체, CHANGELOG 3.0~3.2 전체, `REQUIREMENTS_CHECKLIST.md` 전체(대표님 요구사항 20개 + 이메일 5개와 대조한 표), `docs/IMPLEMENTATION_PLAN.md`, `docs/PILOT_PLAN.md`, 가격 코드, 화면 메뉴 코드, 테스트 수, 디자인 이미지 15장
+  - 목록·일부만: `docs/VAULT_AND_CASCADE.md`, `ROLE_PACKS.md`, `MCP_TOOLS.md`, `FINE_TUNING.md`, `WINDOWS_INSTALL.md`, `eval/reports/cascade_eval_report.md`(111KB, 예시별 표)
+  - 이번 zip에는 **기획 문서가 없음**: Concept Design, System Architecture, Stakeholder Deck, Master Benchmark, 매뉴얼 2개, Pricing Benchmark Report, 로고는 12/16 zip에만 있음. 아래에서 이 문서들을 인용한 내용은 12/16 기준(v1.0 문서)
+- **이전(12/16):** `Zira-20261216T034702Z-1-001.zip`(`Zira/docs` 6개, `Zira/code` docx 3개 + 코드 zip 9개 phase1 ~ `Zira Final`(v2.0.0, 12/12), `Zira/logos` jpg 5장). 이번 v3.2는 CHANGELOG 스스로 "an in-place rebuild of Zira Final (v2.0.0)"이라고 적어 v2.0 위에 쌓은 상위 버전
+- 버전 흐름: v1.0(12/10, 6단계) → v1.0.1 → v2.0(12/12, 판단 계층) → **v3.0 · v3.1 · v3.2(모두 12/20)**
 
 #### 무엇인지
-- **업종을 고르고 쓰는 범용 AI 명령 센터(멀티테넌트).** 화면은 음성 버튼 하나와 입력창 하나. 말하거나 입력한 일을 AI 에이전트가 처리(글쓰기, 이메일, CRM 갱신, SNS 게시, 리드 찾기, 코딩·배포). 문서 한 줄: "Say it or type it. Zira does it, on the cheapest model that can do it well."
-- 핵심 차별점(문서 주장)
-  - **무료 우선 라우팅:** 로컬 모델(Ollama, LM Studio) → 무료 클라우드 API → 고객 본인 키(BYO) → Zira 유료 풀 순서로 씀. 작업 전에 예상 비용 칩("Free · via Ollama (on this PC)") 표시
-  - **본인 키 연결:** 어떤 AI 제공사든 고객 키를 넣을 수 있음(암호화 보관)
-  - **업종 템플릿 121개 + General Business:** 업종마다 시작 문장, 에이전트 설정, 양식, CRM 필드 매핑, 용어집, 컴플라이언스 안내
-  - **기능 스위치:** 테넌트마다 60개 넘는 기능을 켜고 끔. 꺼진 기능은 화면에서 숨김
-- **AI CRM 에디션이 아님.** 특정 업종 전용이 아니라 업종 121개 중에서 골라 쓰는 플랫폼. 사이트 메뉴의 "Across Industries"에 둠(12/16 사용자 결정)
-- v2.0(12/12)에서 **판단 계층** 추가: 싼 모델이 초안을 쓰고, 다른 계열 모델이 검토하고, 중요한 결정은 3번 중 다수결, 필요할 때만 상위 모델로 올림. 상위 모델(README 표기 "Claude Fable 5.2")은 법률·돈·외부 발송 작업에만 쓰도록 코드로 막음
-- 용어: BYO key = 고객이 자기 AI 제공사 키를 넣는 것, 테넌트 = Zira를 쓰는 회사 하나, RLS = DB가 행 단위로 테넌트 데이터를 막는 기능
+- **업종을 고르고 쓰는 범용 AI 명령 센터(멀티테넌트, 화이트라벨).** 음성 버튼과 입력창으로 일을 시키면 AI 에이전트 12개가 처리(이메일, WhatsApp, SNS 게시, 리드 찾기, 협상, 코딩·배포 등). 보내는 일은 사람이 승인. v1~v2의 이 뼈대는 그대로 유지
+- **v3에서 성격이 넓어짐:** "AI를 싸게 쓰는 명령 센터"에 더해, 회사가 쓰는 **여러 AI 제공사의 키·비용·라우팅을 관리하는 관리 콘솔** 성격이 커짐. 화면 첫 페이지도 명령창이 아니라 **토큰 사용량 대시보드**로 바뀜
+- v3에서 더해진 것(CHANGELOG)
+  - **3.0:** API Key Vault(키를 Azure Key Vault에 보관, 키 추가 팝업), 무료 우선 **Cascade 라우팅**(작업 종류·크기·개인정보 여부로 모델 고르기, 플레이북 예시 100개로 규칙 작성), 작업 전 비용 예측·작업당 지출 상한, **Role Packs** 2개
+  - **3.1:** AI 제공사 20개 프리셋 + OpenAI 호환 주소 직접 추가, 크레딧 소진·키 거부·장애 때 다음 제공사로 자동 전환, 전부 실패하면 대기열에 넣고 재시도(1·2·5·15·30·60분), 토큰 사용량 대시보드(승인된 목업대로), 사용 기록(CSV), 예산·알림 센터, Dry run(보내지 않고 미리 돌려 보기), SSO(OIDC·SAML)·MFA, 워크스페이스·프로젝트, 새 디자인(사이드바 + 상단 바, 다크 모드)
+  - **3.2:** **MCP 서버**를 에이전트 도구로 사용. 다른 관리자가 2차 승인, 도구별 켜기, 승인 뒤 도구 정의가 바뀌면 막힘, 쓰기 도구는 승인 대기열, 모든 호출 감사 기록
+- **Role Pack:** 업종별 역할 묶음. 역할마다 보고 라인, 쓰는 시스템, 매일·주기 업무, AI 단계, 쓸 모델 등급, 권한, "Zira must NEVER" 목록(사람 승인 단계로 강제), 승인자, KPI. 지금 2개
+  - `EDU-VET-HE-v1`: 교육(VET/RTO·고등교육) 14개 역할
+  - `AI-TOOLS-v1`: AI 도구 설계·코딩 회사 16개 역할
+  - 기본은 "Draft-only pilot"(초안만), 소유자(Director)가 서명해야 워크플로를 켤 수 있음
+- **AI CRM 에디션이 아님.** 사이트 메뉴의 "Across Industries"에 둠(12/16 사용자 결정)
+- 용어: BYO key = 고객이 자기 AI 제공사 키를 넣는 것, 테넌트 = Zira를 쓰는 회사 하나, RLS = DB가 행 단위로 테넌트 데이터를 막는 기능, MCP = AI가 외부 도구를 부르는 표준 연결 방식, SSO = 회사 계정(Microsoft Entra 등)으로 로그인
 
 #### 누구를 위한 것인지
-- Concept 페르소나 5명: 어린이집 원장(KL, 3개 센터), 에이전시 대표(시드니, 고객사 40곳을 화이트라벨로 운영), 영업 리드(싱가포르, HubSpot), NDIS 제공기관 운영 담당, 개발자
-- Deck 시장: 동남아·호주뉴질랜드 중소기업(EN/MS/ZH), 에이전시·리셀러(화이트라벨), 규제 업종(어린이집, 요양, NDIS, RTO)
-- 언어(Concept): EN / MS / ZH / TA / ID / TH / VI / JA / KO / ES / FR / DE / AR 13개
-- 실제 고객·파일럿: 없음(Deck은 "Launch tonight and onboard the first 50 tenants"를 목표로만 적음)
+- 12/16 문서(Concept·Deck) 기준: 동남아·호주뉴질랜드 중소기업, 화이트라벨 에이전시·리셀러, 규제 업종(어린이집, 요양, NDIS, RTO). 페르소나 5명(어린이집 원장, 에이전시 대표, 영업 리드, NDIS 운영 담당, 개발자)
+- **v3.2 코드·계획 기준으로는 그룹 내부 사용 쪽으로 기울어짐:** Role Pack 2개가 교육(VET/RTO·HE)과 AI 도구 회사이고, `PILOT_PLAN.md`의 파일럿 테넌트가 **SCEI / SCEI-HE**(교육 Pack: Director, 입학, 재무, 학생 지원, 컴플라이언스)와 **Formee AI**(AI 도구 Pack: CTO, 프롬프트 엔지니어, 고객 성공), 사용자 8명
+- 실제 고객·파일럿: 없음. 파일럿은 계획만(성공 기준 "테넌트 간 데이터 노출 0", "승인 없이 실행된 작업 0", "수정 없이 승인된 초안 70% 이상" 등)
 
 #### 핵심 특징
-- **사람 승인 기본값:** 이메일, WhatsApp, SNS 게시, 협상 제안은 사람이 승인해야 나감. 테넌트 관리자가 도구별로 자동 승인을 켤 수 있지만, 협상 기준 초과와 판단 계층이 넘긴 건은 관리자만 승인
-- **안전 검토(Safety Reviewer):** 나가는 모든 글과 행동을 검사(개인정보, 유해 내용, 규제 업종 주장, 아동 이미지). 클라우드 모델로 보내기 전 신분증 번호·카드·비밀키 제거
-- **학습 금지 제공사만 쓰기:** 의료·어린이집·요양·장애·법률·금융 업종은 기본으로 켜짐
-- **작업당 지출 상한:** 기본 $0.10. 넘으면 "approve overage" 승인 요청
-- **로컬 우선 설치:** 코드는 Windows PC 한 대에 설치해 쓰는 방식이 기본(Docker Desktop 또는 설치 스크립트). 클라우드·멀티 리전은 나중 옵션(`ZIRA_DEPLOYMENT_MODE=cloud`)
-- **화이트라벨:** 에이전시가 고객사(하위 테넌트)를 만들고 로고·색·도메인을 바꿔 판매. 색 구성 5개(기본 Lavender Mint #7C5CFC)
+- **사람 승인 기본값:** 이메일, WhatsApp, SNS 게시, 협상 제안은 사람이 승인해야 나감. Role Pack의 금지 항목과 MCP 쓰기 도구도 같은 승인 대기열을 씀. 다른 사람이 승인해야 하는 건(작성자 본인 승인 불가)도 있음
+- **무료 우선 라우팅 + 자동 전환:** 로컬 모델 → 무료 클라우드 → 고객 본인 키 → 유료 풀 순서. 제공사가 실패하면 다음으로 넘어가고, 다 실패하면 대기열 재시도. 작업 전에 예상 비용 표시, 작업당 상한 기본 $0.10(넘으면 승인 요청)
+- **비용 관리 화면:** 토큰 사용량 대시보드(총 토큰, 비용, 요청 수, 남은 예산, 기간별 그래프, 제공사별 도넛, 테넌트×모델 표), 호출 하나하나의 사용 기록, 월 예산과 50·80·90·100% 알림, 키 만료 알림(30·14·7·1일)
+- **안전 검토(Safety Reviewer), 학습 금지 제공사만 쓰기(규제 업종 기본), 테넌트 격리(Postgres RLS)**는 v2.0과 같음
+- **설치 방식:** README는 여전히 "Local-first: Windows PC 한 대". 단 v3.1부터 "로컬 개발이 아니면 Azure Key Vault 없이는 시작하지 않음", 구현 계획은 Azure(시드니) 스테이징 배포가 1주차
+- **화이트라벨:** 에이전시 → 테넌트 → 워크스페이스 → 프로젝트. 색 구성 5개(Lavender Mint, Ocean Calm, Sage Linen, Coral Sky, Graphite Gold)
 
 #### 주요 기능
-- 에이전트 12개: Intake, Routing, Lead Generation, Email, WhatsApp, Negotiation, Voice, Coding, Social Publisher, Memory, Safety Reviewer, Industry Template. Benchmark는 이 중 Lead generation·Email·WhatsApp·Negotiation·Voice 5개를 "Zubair가 지정한 에이전트"로 표시
-- 기능 스위치 9개 그룹: Platform, Build, Teams, Cost, Social(17개), Email(8개), CRM(11개), Agents, Routing
-- 코드 단계(README, 모두 "Done"): 1 기반(인증, 테넌트, 스위치, 요청 한도, 감사 기록) → 2 모델 라우터(로컬 우선, 쿼터, 키 보관) → 3 에이전트·승인·안전 검토·기억 → 4 연동(OAuth, 이메일·CRM·SNS·WhatsApp, 동기화, 웹훅) → 5 업종 121개, 브랜딩, 내보내기(MD·HTML·DOCX·PDF), 빌드·배포·되돌리기, 음성 → 6 React 화면, Docker Compose, Windows 설치, Postgres RLS, CI → 7(v2.0) 판단 계층, 새 유료 모델 풀, 캐시, Arq 작업자, 검색(BM25 + 벡터), 평가 도구
-- v1.0.1 추가: 관리자 Users·Contacts(CSV 가져오기)·API keys 탭, Facebook Page 토큰, WhatsApp 승인 템플릿 지정
-- 이메일로 명령하기: 정해진 주소로 메일을 보내면 명령으로 실행하고 결과를 메일로 회신
-- 화면(React, 매뉴얼 기준): 로그인·첫 설정, 온보딩(언어, 다크 모드, 업종 검색), 메인 화면(음성 버튼, 명령창, 예상 비용 칩, 결과, 승인 카드, 내보내기), 승인 대기열, 관리자(기능, 업종, 라우팅·키, 연동, 한도, 브랜딩, 감사 CSV, 에이전시 테넌트, 무료·유료 도넛)
+- 에이전트 12개: Intake, Routing, Lead Generation, Email, WhatsApp, Negotiation, Voice, Coding, Social Publisher, Memory, Safety Reviewer, Industry Template(v1부터 같음)
+- 화면(v3.2 코드 `web/src/App.jsx` 사이드바)
+  - 위: Dashboard(토큰 사용량 대시보드), Token Usage, API Key Vault, Cascade Routing, Role Packs, Tenants, Settings
+  - WORKSPACE: Command Centre(음성·명령창, 업종 템플릿, 기능 스위치), Approvals, Notifications
+  - Settings 탭: Budget & alerts, Security(SSO·MFA), MCP servers, People, Contacts(CSV), Usage report, Features, Industries, Routing & keys, Integrations, API keys, Usage limits, Branding, Activity log
+  - Cascade Routing 안: 요청 시험, Dry run, 비용·토큰, $10 가이드, 라우팅 표, 학습 예시
+  - Role Packs 안: Roles, Try a request, Reviews, Triggers, Evaluation, Setup
+- 연동: README "Live connectors"는 v2.0과 같음(Gmail, Microsoft 365 메일, IMAP/SMTP, HubSpot 연락처, WhatsApp Cloud API, Facebook Page, Telegram). 나머지 CRM·SNS는 sandbox
+- 업종 121개 + General Business, 기능 스위치(README "60+", 테스트 서버 Features 탭은 89개), 언어 선택 13개(번역은 안 됨, README Known gaps "UI text is English")
+- 이메일로 명령하기, 내보내기(MD·HTML·DOCX·PDF), 빌드·배포·되돌리기, 음성(로컬 Whisper·TTS 주소 필요)은 v1~v2 그대로
 
 #### 가격 한눈에 보기
-- **폴더 안 가격:** 있음, 3벌이 서로 다름(아래). 사이트(hub v4)에는 아직 Zira 없음
-- 문서 표에는 코드 가격(지금 결제 화면에 들어 있는 값)을 먼저 적음. 3벌 중 무엇을 쓸지는 Zubair 확인
+- **폴더 안 가격:** 있음. v3.2 코드 가격은 v2.0과 **같음**(`app/integrations/payments.py` `PLAN_PRICES_MYR`). 이번 zip에 새 가격 문서는 없음. 12/16 문서 2벌(가격 보고서, Deck)과 합쳐 여전히 3벌. 사이트(hub v4)에는 아직 Zira 없음
+- 문서 표에는 코드 가격을 먼저 적음. 3벌 중 무엇을 쓸지는 Zubair 확인
 
 | 출처 | 플랜 | 가격 | 단위 | 메모 |
 |---|---|---|---|---|
-| **코드** (`app/integrations/payments.py`) | Starter / Pro / Business / Enterprise | RM0 / RM99 / RM299 / RM999 | 회사(테넌트)당 월 | 사용자 수 제한 없음. 결제는 sandbox만(실제 Stripe·FPX 없음) |
-| **Pricing Benchmark Report 권장안** | Starter / Pro / Business | RM0 / RM149 / RM449 | 회사당 월 | Pro 10명, Business 25명, 추가 사용자 RM15 |
+| **코드** (`app/integrations/payments.py`, v3.2도 같음) | Starter / Pro / Business / Enterprise | RM0 / RM99 / RM299 / RM999 | 회사(테넌트)당 월 | 사용자 수 제한 없음. 결제는 sandbox만(실제 Stripe·Billplz·FPX 없음) |
+| **Pricing Benchmark Report 권장안** (12/16 zip) | Starter / Pro / Business | RM0 / RM149 / RM449 | 회사당 월 | Pro 10명, Business 25명, 추가 사용자 RM15 |
 | | Agency | RM1,290 | 월 | 고객 워크스페이스 10개 포함, 추가 1개 RM79 |
 | | Enterprise | RM3,000부터 | 월 | 규제 업종용 전용 설치, 지원 조건 |
-| **Deck 9장 "Proposed pricing"** | Free / Pro / Business | $0 / $19 / $49 | Pro·Business는 좌석당 월 | Free 1좌석·업종 팩 3개 |
+| **Deck 9장 "Proposed pricing"** (12/16 zip) | Free / Pro / Business | $0 / $19 / $49 | Pro·Business는 좌석당 월 | Free 1좌석·업종 팩 3개 |
 | | Agency | $499 + 테넌트당 $5 | 월 | 화이트라벨, 맞춤 도메인 |
 | | Enterprise | Custom | - | 무료 쿼터를 넘는 유료 토큰은 제공사 원가 + 20%, 본인 키 사용은 마진 없음 |
 
+- v3에 새로 생긴 금액은 **판매가가 아님:** 작업당 지출 상한 $0.10, 파일럿 예산 예시(테넌트당 월 US$50, 지출 알림 US$25), "$10 Token Output Guide"(AI 모델 요금표 데이터), 대시보드 예시 금액($12,432.71 등 목업 숫자)
+
 #### 소구점 · 숫자 · 가격
-- **폴더 안 가격 정보:** 있음(위 3벌). 코드 RM 회사당 정액, 가격 보고서 RM 권장안, Deck USD 좌석당. 단위(회사당 vs 좌석당)와 통화가 다름
-- 가격 보고서의 비교 예시(10명, AI 대화 월 1,000건): 경쟁 CRM·AI 에이전트는 월 약 RM1,600~8,100, Zira Business는 RM299. 경쟁사 가격은 보고서 스스로 "confirm on each vendor's site before quoting"이라고 적음
-- 숫자 소구점(문서 주장): 업종 121개, 에이전트 12개, SNS 17개·이메일 8개·CRM 11개 연동, 기능 스위치 60개 이상, 언어 13개, 무료 토큰 목록 249개(Benchmark), "45 of 63 benchmarked capabilities have no full equivalent among 14 leading assistants"(Deck), 90일 목표 "무료로 처리한 토큰 70% 이상"(Concept)
-- Deck 스스로 "Zira scores 100% by design; the dimensions are its feature list"라고 적음(비교 항목이 Zira 기능 목록이라 100%)
+- **폴더 안 가격 정보:** 있음(위 3벌). 이번 zip은 코드 가격만, 문서 2벌은 12/16 zip
+- 숫자 소구점(문서 주장): 업종 121개, 에이전트 12개, Role Pack 2개·역할 30개, AI 제공사 프리셋 20개, 라우팅 예시 200개(100 + 60 + 보류 40), 연동(SNS 17·이메일 8·CRM 11, 12/16 Concept), 언어 13개
+- **평가 숫자는 제품 성과가 아님:** "A 100/100", "E 277/277", "F 200/200", "G 155/155" 등은 전부 sandbox 어댑터로 돌린 결과. CHANGELOG 스스로 "A is in-sample"(규칙을 만든 예시로 시험), 보류 40개도 "by Claude, so not fully independent", 끝까지 실행한 테스트도 "not the quality of live answers"라고 적음
+- 12/16 문서의 "45 of 63", 경쟁 대비 "100%"(비교 항목이 Zira 기능 목록), 무료 토큰 비율 70%(목표)는 그대로 쓰면 안 됨
 
 #### 규정/컴플라이언스 주장
-- 언급: 말레이시아 PDPA, 호주 Privacy Act, GDPR(Architecture 13장), NDIS·어린이집·의료 개인정보(업종 팩 안내), WCAG 2.1 AA 색 대비(Concept 4장, 수치 계산표 있음)
-- 인증: SOC 2 Type I은 "targeted after launch"(Architecture), Deck 로드맵 Q3 2027. 현재 인증 주장 없음
-- 무료 API 약관: Architecture 4.5장이 "여러 계정으로 무료 쿼터를 늘리지 않음", 무료 등급은 고객 본인 키 사용을 권장
-- 법률 검토 표시나 법률 의견은 문서에 없음
+- 12/16 문서: 말레이시아 PDPA, 호주 Privacy Act, GDPR 언급, SOC 2 Type I은 "targeted after launch"(목표). 현재 인증 주장 없음
+- v3.2: 교육 Role Pack의 "Global Education Guardrail"(규제 기관 제출, 입학 허가·CoE, 성적 변경, 결제, 외부 발송은 AI가 하지 않음, Privacy Act). RTO/CRICOS 코드 입력란. 이것은 **기능 설계**이고 인증·준수 주장이 아님
+- 법률 검토 표시나 법률 의견은 없음
 
 #### 코드 실제 상태
-- 스택: Python FastAPI + SQLite(로컬 기본) 또는 PostgreSQL 16 + RLS(Docker Compose), Redis·Arq(선택), React + Vite 화면(빌드본 `app/ui_dist` 포함), Ollama 로컬 모델. GitHub Actions CI 설정 있음(결과 기록 없음). Python 앱 약 10,500줄 + 테스트 약 4,100줄
-- **테스트(직접 셈): 테스트 함수 247개(파일 39개, conftest·helper 포함), parametrize 10곳.** CHANGELOG "pytest -q: 295 passed, 1 skipped ... on SQLite", "296 passed on PostgreSQL 16". parametrize로 늘어나는 수를 더하면 이 정도가 되는 규모(정확한 확장 수는 따로 세지 않음). 직접 실행 안 함
-- **AI:** 기본은 로컬 모델(Ollama, LM Studio, vLLM, llama.cpp). 유료 풀 모델 이름·가격은 README 표(Qwen4, DeepSeek V4.1 Flash·V4 Pro, Gemini 4 Neon, Claude Fable 5.2). CHANGELOG 스스로 "Not verified here: live calls to OpenRouter, Gemini and Anthropic (no keys in the build environment)"
-- **연동:** README "Live connectors"는 Gmail, Microsoft 365 메일, IMAP/SMTP, HubSpot 연락처, WhatsApp Cloud API, Facebook Page 게시, Telegram. 나머지(Salesforce, Pipedrive, Zoho, Dynamics, X, LinkedIn, TikTok, Pinterest 등)는 "runs on the sandbox connector until its live adapter is written". `ZIRA_SANDBOX_ADAPTERS=true`면 전부 sandbox. 실제 연결 기록 없음
-- 음성: 로컬 Whisper·TTS 서버 주소를 넣어야 동작, 없으면 sandbox
-- 결제: sandbox 어댑터만(로컬 결제 화면 + 서명된 웹훅). 플랜별 사용자 수 제한 없음(가격 보고서 "Two gaps to close before charging these prices")
-- v2.0 판단 계층: 평가 세트가 합성 20건뿐, 기준값은 "starting values until they are tuned on the real ~200 emails"(README Known gaps). 판단 기록·지식 베이스는 API만 있고 화면 없음
-- 배포·실제 고객: 0. 매뉴얼의 주소는 전부 `http://localhost:8000` 또는 `http://<PC 이름>:8000`(같은 PC나 사무실 네트워크 안에서만 열림). 인터넷 주소·테스트 서버 링크 없음(폴더 기준). 12/16 나중에 테스트 서버 zira-dev.formee.com을 따로 받음(1장 표, 열어 보지 않음)
-- **판정: 코드 일부 동작** (6단계 + v1.0.1 + v2.0이 구현돼 있고 실제 화면 캡처도 있지만, 일부 연동만 실제 어댑터, 유료 AI 실호출 미검증, 결제 sandbox, 배포·고객 0)
+- 스택: Python 3.12 FastAPI + SQLite(로컬) 또는 PostgreSQL 16 + RLS, Redis·Arq(선택), React + Vite(빌드본 `app/ui_dist` 포함), Ollama 등 로컬 모델, Azure Key Vault(REST). GitHub Actions CI 설정 있음(평가 단계 포함, 실행 기록은 없음)
+- 규모(직접 셈): Python 앱 약 16,400줄, 테스트 약 5,600줄, **테스트 함수 335개**(tests 폴더 파일 47개). v2.0(247개, 앱 약 10,500줄)에서 늘어남
+- 테스트(CHANGELOG 주장, 직접 실행 안 함): 3.2.0 "pytest SQLite 393 passed, 4 skipped", "PostgreSQL 16 with RLS 396 passed", "Vitest 15 passed". 함수 335개에 parametrize 확장을 더하면 나올 수 있는 규모
+- **AI 제공사:** 전부 시뮬레이션. 체크리스트 Part 7 "No real API key was called while building", 첫 실제 호출은 파일럿 1주차. Azure Key Vault도 모의 REST로만 테스트. DeepSeek direct·Azure OpenAI·이미지·3D 가격은 `assumption: true`
+- **SSO:** 모의 IdP로만 테스트("Test it with your Microsoft Entra / Google Workspace tenant before the pilot")
+- **MCP:** Zira 자체 데모 서버로만 시험. "not yet with a third-party MCP server". stdio, MCP OAuth, resources·prompts·sampling 미지원
+- 연동: v2.0과 같음(일부만 실제 어댑터, 나머지 sandbox), 실제 연결 기록 없음
+- 결제: sandbox만. 음성은 앱 안 음성만, 전화·SIP 없음
+- 멀티 리전(SG, 시드니, EU, US)과 맞춤 도메인 TLS는 "deployment steps, not part of the zip"
+- 배포·실제 고객: 0(zip 기준). 다만 테스트 서버 zira-dev.formee.com이 실제로 떠 있음(12/22 팀 화면 점검에서 확인, 아래 "안 맞는 부분")
+- **판정: 코드 일부 동작** (v3.2까지 구현, 화면과 테스트가 있고 테스트 서버도 있지만, AI 제공사·Key Vault·SSO·MCP는 모의 환경에서만, 결제 sandbox, 실제 고객 0)
 
 #### 디자인 시각 자료
-- **Concept Design 디자인 시안 2장**(1280×720, "approved mockups"): 메인 화면(가운데 음성 버튼, 왼쪽 업종 템플릿, 오른쪽 기능 스위치, "Routed via free API"), 관리자 Tenants 화면(테넌트 표 + 오른쪽 기능 패널, 무료·유료 도넛). 보라 + 민트, 흰 배경
-- **User Manual 실제 앱 캡처 2장**(1440×900): 업종 고르기(검색 "tadika" → Childcare), 메인 화면(Sage Linen 초록 색 구성, 예상 비용 "Free · via Ollama (on this PC)", 이메일 승인 카드). 데모 사용자 "aisha", 데모 센터 "Little Stars"
-- 시안과 실제 화면은 모양이 다름(시안은 보라·민트·카드형, 실제는 더 단순한 화면에 테넌트별 색 구성)
-- **로고 5종**(`logos`, 파일 이름 기준): Icon, Wordmark, Lockup, VoiceWave Icon, Stacked. 최종안 표시 없음
-- Deck은 글·도형만(그림 0장)
+- **12/22 zip(`docs/design/`)**
+  - **승인된 대시보드 목업 1장**(`Zira_Token_Usage_Dashboard_Mockup.jpg`, 1280×720): "Zira · Token Usage Dashboard", 흰 배경 + 초록 강조, 왼쪽 사이드바(Dashboard, Token Usage, API Key Vault, Cascade Routing, Role Packs, Tenants, Settings), KPI 카드 4개, 기간별 선 그래프, 제공사 도넛, 테넌트×모델 표, "How Tokens Work" 패널. 예시 데이터(가상 회사 Acme Corp 등)
+  - **실제 빌드 캡처 14장**(1440×1000, 일부 세로로 김): dashboard, dashboard_example, usage, vault, cascade, dryrun, rolepacks, tenants, settings, notifications, bell, mcp_settings, mcp_approvals, mcp_edit. 목업과 거의 같은 모양으로 구현됨(사이드바에 WORKSPACE 줄 추가)
+- **12/16 zip:** Concept 디자인 시안 2장(1280×720, 보라·민트, 메인 화면·관리자 Tenants), User Manual 앱 캡처 2장(1440×900, Sage Linen 초록), 로고 5종(최종안 표시 없음). v3 화면과 모양이 많이 다름(v3.1에서 디자인 시스템을 새로 만듦)
+- 사이트 이미지로는 v3 빌드 캡처가 가장 최신. 단 예시 숫자·가상 회사 이름이 들어 있어 그대로 쓰면 실제 사용 실적처럼 보일 수 있음
 
 #### 근거 없거나 문서끼리 안 맞는 부분
-- **버전:** 문서·매뉴얼·가격 보고서는 v1.0(또는 v1.0.1), 최종 코드는 v2.0.0. v2.0 판단 계층은 문서에 없음
-- **설치 방식:** Architecture는 클라우드 4개 리전(싱가포르·시드니·EU·미국) + Kubernetes, 코드와 매뉴얼은 "Local-first: Zira installs and runs entirely on one Windows PC"
-- **가격 3벌:** 코드 RM99/299/999(회사당) vs 가격 보고서 권장 RM149/449 + Agency RM1,290 vs Deck $19/$49 좌석당 + Agency $499. Concept의 예시 칩은 RM, 예상 비용 상한 "Max/job RM0.50" vs 코드 $0.10
-- **경쟁 수:** Benchmark 15개 vs Deck "14 leading assistants"
-- **"shipped" 여부:** Benchmark "Zira is a design, not a shipped product" vs Deck "Launch tonight" vs 코드 7단계 "Done"
-- 무료 API 목록 일부: Architecture·Deck은 GitHub Models를 무료 제공사로 적었는데, Benchmark는 "GitHub Models (retired 30 Jul 2026)"
-- Deck "Launch tonight and onboard the first 50 tenants", "Sign 5 agency partners": 목표만, 근거 기록 없음
+- **테스트 서버가 zip보다 앞서 있음:** 12/22 팀이 zira-dev에서 본 사이드바는 "Usage & costs", "AI routing", "WhatsApp", "Builds", "What Zira remembers"가 있고 주소도 `/dashboard`, `/usage` 형식. v3.2 zip 코드는 "Token Usage", "Cascade Routing", WhatsApp·Builds·Memory 메뉴 없음, 주소는 `#/usage` 형식. 서버에 올라간 빌드가 zip보다 새 버전(또는 다른 빌드)으로 보임. 최신본 위치 확인 필요
+- **설치 방식:** README "Local-first, Windows PC 한 대" vs v3.1 "Azure Key Vault 없이는 시작 안 함(로컬 개발 제외)", 구현 계획 "Azure 시드니 스테이징", 12/16 Architecture "클라우드 4개 리전". v2.0 때보다 더 엇갈림
+- **가격 3벌:** 코드 RM99/299/999(회사당) vs 가격 보고서 RM149/449 + Agency RM1,290 vs Deck $19/$49 좌석당 + Agency $499. 이번 zip도 해결 안 됨
+- **대상 고객:** 12/16 문서는 외부 중소기업·에이전시 판매, v3.2 Role Pack·파일럿은 SCEI·Formee AI 내부 사용
+- **완성도 표현:** 체크리스트 요구 8번 "100% complete against every requirement"는 스스로 ◐(일부)로 표시. Part 7 한계(모의 호출, 배포는 zip 밖)를 함께 봐야 함
+- 기획 문서(Concept, Architecture, 매뉴얼)는 v1.0 기준 그대로라 v2·v3 기능(판단 계층, Vault, Role Packs, 대시보드, MCP)이 문서에 없음
+- 체크리스트가 산출물 이름을 "`New Build.zip`"으로 적었는데 받은 파일 이름은 `zira-ai.zip`(내용 차이는 확인 못 함)
 
 #### 업종
-- **Across Industries**(사이트 메뉴의 업종 공통 줄, Reception 24/7과 같은 자리). 12/16 사용자 결정
-- 업종 121개 팩 안에 허브 8개 산업이 모두 들어 있어 어느 한 산업 페이지에 넣기 어려움. 기능만 보면 Sales and Marketing(리드, 이메일, SNS)과 가깝지만 코딩·배포·협상까지 있어 마케팅 도구로만 보이게 하면 좁음
+- **Across Industries**(사이트 메뉴의 업종 공통 줄, Reception 24/7과 같은 자리). 12/16 사용자 결정 유지
+- v3.2 Role Pack이 교육(VET/RTO·HE)과 AI 도구 회사라 Education과도 닿지만, 업종 121개 팩은 그대로라 한 산업에 넣기 어려움
 
 #### 겹침
-- **CloseBird(2-42):** Lead generation·Email·WhatsApp·Negotiation·Voice 에이전트, 사람 승인, 협상 상한이 같은 구성. Zira는 이것을 업종 121개와 무료 우선 라우팅 위에 올린 범용판에 가까움
-- **AI CRM 에디션:** 에디션들의 에이전트 뼈대(리드, 이메일, WhatsApp, 협상, 음성, 승인함)와 같은 이야기. Zira도 CRM 11개 동기화를 내세움
-- **Crew OS(2-10):** "말로 시키면 AI가 백오피스 일을 처리하고 예외만 사람에게"가 겹침
-- **Reception 24/7(2-28):** WhatsApp·이메일 응대, 음성 에이전트가 겹침. 같은 Across Industries 줄에 나란히 놓이면 차이를 설명해야 함
+- **CloseBird(2-42):** Lead generation·Email·WhatsApp·Negotiation·Voice 에이전트, 사람 승인, 협상 상한이 같은 구성. Zira가 이것을 업종 121개와 무료 우선 라우팅 위에 올린 범용판에 가까움
+- **AI CRM 에디션:** 에디션들의 에이전트 뼈대(리드, 이메일, WhatsApp, 협상, 음성, 승인함)와 같은 이야기
+- **Crew OS(2-10):** "역할별 AI 팀에게 백오피스 일을 맡기고 예외만 사람에게"가 v3 Role Pack(역할별 업무·금지 항목·승인자)과 더 크게 겹치게 됨
+- **HR Module(2-15)·LMS·SMS:** 교육 Role Pack과 파일럿 테넌트가 SCEI·SCEI-HE(HR Module과 같은 고객 그룹). 입학·학생 지원·컴플라이언스 역할이 SMS·LMS 영역과 닿음
+- **Reception 24/7(2-28):** WhatsApp·이메일 응대, 음성 에이전트가 겹침. 같은 Across Industries 줄
 - **Pulse(2-27)·PostHub(2-43):** SNS 게시(Social Publisher)가 겹침
 - **BlueGen(2-4):** 리드 찾기와 승인 후 발송이 겹침
-- **Watchdog(2-33):** Zira 안 Safety Reviewer·감사 기록이 "AI 행동 감독"과 일부 겹침(Watchdog은 다른 회사 AI 에이전트를 감독하는 별도 제품)
+- **Watchdog(2-33):** Safety Reviewer·감사 기록·MCP 호출 승인과 기록이 "AI 행동 감독"과 겹침
 
 #### 사이트 배치안
 - **권장:** Across Industries 줄(AI CRM, Reception 24/7 옆). 허브에 **새로 추가 필요**
@@ -8013,21 +8048,27 @@ part1~6은 **빌드 단계(build stage)** 이자 기능 묶음. 누적이라 제
 - name: Zira
 - short-name chip: AI command centre
 - summary: Say it or type it. Zira picks the right AI agent and the lowest-cost model for the job.
-- desc: Zira is one voice button and one text box for writing, email, CRM updates, social posts and lead lists. Pick your industry to load ready-made prompts and forms, see the cost before each job runs, and approve anything before it is sent.
+- desc: Zira is one voice button and one text box for writing, email, CRM updates, social posts and lead lists. Pick your industry to load ready-made prompts, see the cost before each job runs, and track tokens and spend by provider on one dashboard. Anything that goes out waits for a person to approve it.
 - highlights
   - [Cost shown before it runs, "Each job shows its estimated cost and model before you press Run.", receipt]
-  - [Ready for your industry, "Choose from 121 industry packs with prompts, forms and checklists.", layout-grid]
+  - [See where tokens go, "Track tokens, cost and budget by provider and by client on one dashboard.", chart-pie]
   - [You approve what goes out, "Emails, messages and posts wait for a person to approve them.", shield-check]
-- 쓰면 안 되는 주장: "Launch"·"50 tenants"·에이전시 파트너(목표만), 경쟁 대비 "100%"·"45 of 63"(비교 항목이 Zira 기능 목록), SOC 2(목표), PDPA·Privacy Act·GDPR "준수", Salesforce·LinkedIn·TikTok 등이 연결돼 운영 중인 것처럼(sandbox), 무료 토큰 비율 70%(목표), 클라우드 4개 리전에서 운영 중인 것처럼(코드는 PC 설치형), 특정 AI 모델 이름
+- 쓰면 안 되는 주장
+  - 평가 결과 숫자("100/100", "277/277", "never fails" 등). sandbox 결과이고 일부는 in-sample
+  - AI 제공사 20개·Azure Key Vault·SSO·MCP가 실제로 연결돼 운영 중인 것처럼(모두 모의 환경에서만 시험)
+  - SCEI·Formee AI를 고객이나 파일럿 사례처럼(계획만)
+  - "Launch"·"50 tenants"·에이전시 파트너(목표만), 경쟁 대비 "100%"·"45 of 63", SOC 2(목표), PDPA·Privacy Act·GDPR "준수", 무료 토큰 비율 70%(목표), 클라우드 4개 리전 운영, Salesforce·LinkedIn·TikTok 연결 운영(sandbox), 특정 AI 모델 이름
 
 #### CEO에게 확인할 것
 - 가격 3벌(코드 RM 회사당, 가격 보고서 권장 RM, Deck USD 좌석당) 중 무엇을 쓸지, 사이트 통화(RM vs USD)
-- 판매 방식: 고객 PC 설치형(지금 코드) vs 호스팅(Architecture). 대표님이 보여준 화면이 PC에서 띄운 앱인지, 인터넷 주소가 있는지
-- 최종 버전이 v2.0(12/12)이 맞는지, 매뉴얼·가격 보고서를 v2.0 기준으로 다시 낼지
-- CloseBird·AI CRM 에디션과의 관계(같은 에이전트 구성을 따로 파는지, Zira가 공통 기반인지), 원본 폴더 위치
+- 대상: 외부 판매 제품인지, SCEI·Formee AI 내부용(Role Pack 파일럿)이 먼저인지
+- 판매 방식: 고객 PC 설치형(README) vs Azure 호스팅(v3.1·구현 계획)
+- 최신본: zira-dev 테스트 서버에 올라간 빌드(WhatsApp·Builds·Memory 메뉴가 있음)가 v3.2 zip보다 새것인지, 그 코드는 어디 있는지
+- CloseBird·AI CRM 에디션·Crew OS와의 관계(Zira가 공통 기반인지 별도 판매인지)
+- 원본 폴더 위치
 
 #### 가장 큰 리스크
-- 범용 AI 플랫폼이라 기능 범위가 매우 넓고(에이전트 12개, 연동 36개, 업종 121개) 다른 Formee 제품 여러 개와 겹치는데, 가격 3벌이 서로 다르고 설치 방식(PC 설치형 vs 클라우드)도 문서와 코드가 달라 사이트에 올릴 때 무엇을 약속하는지 정하기 어려움
+- 범용 AI 명령 센터에 v3에서 AI 비용 관리 콘솔·역할별 업무 자동화(Role Pack)·MCP까지 더해져 범위가 더 넓어졌고, Crew OS·CloseBird·Reception 24/7·AI CRM 에디션과 겹침이 커짐. 그런데 가격 3벌, 설치 방식, 대상 고객(외부 판매 vs 그룹 내부)이 정해지지 않았고, 핵심 연결(AI 제공사, Key Vault, SSO, MCP)이 모두 모의 환경에서만 시험돼 사이트에서 무엇을 약속할지 정하기 어려움. 테스트 서버와 zip 버전이 달라 "어느 것이 최종인지"도 먼저 정해야 함
 
 ### 2-45. HomeReel (HomeReel)
 
@@ -8361,7 +8402,7 @@ No bundle. (12/16 사용자 결정으로 Reception 24/7을 Sales and Marketing�
 | **Zira** | Starter | RM0 | - | - | - | 코드 가격, 회사(테넌트)당 월, 연간 결제 없음 |
 |  | Pro | RM99 | - | - |  |  |
 |  | Business | RM299 | - | - |  |  |
-|  | Enterprise | RM999 | - | - |  | 가격 보고서 권장안(RM149 / 449 / Agency 1,290 / Enterprise 3,000~)과 Deck 안($19 / 49 좌석당, Agency $499)이 따로 있음 → Zubair 확인 |
+|  | Enterprise | RM999 | - | - |  | 12/22 v3.2 코드도 같음. 가격 보고서 권장안(RM149 / 449 / Agency 1,290 / Enterprise 3,000~)과 Deck 안($19 / 49 좌석당, Agency $499)이 따로 있음 → Zubair 확인 |
 
 폴더 가격: Reception 24/7 있음 · Zira 있음(3벌)
 
@@ -8629,7 +8670,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | Sports CRM (12/10) | 있음 (indicative, Concept·Deck 같음) | Concept 10장·Deck 10장: Starter 무료(회원 150명) / Pro 월 $99~$299 / Enterprise 연간 계약 | Starter 무료라 $49와 다름, Pro 하한 $99는 Growth $99와 같음, Enterprise 금액 없음 |
 | CloseBird (12/10) | 없음 (판매가·요금제 없음) | Price Benchmarking Clause의 Pro A$1,000은 고객 가격표 예시(데모), 판매가 아님 | Deck 참고가(Instantly $47, Apollo $49, Respond.io $79~279, 11x 연 $36k)는 경쟁사 가격 |
 | PostHub (12/10) | 없음 (방향만) | Concept "pricing is not yet decided", Deck 11장 "Free core plus optional Pro; no figure set yet" | 코드에 결제 없음("costs nothing" 규칙). Pulse $49 / 129 / 299와 충돌 가능 |
-| Zira (12/16) | 있음, 3벌 (코드 + 문서 2개) | 코드 `payments.py`: 회사당 월 RM0 / 99 / 299 / 999. Pricing Benchmark Report 권장: RM0 / 149(10명) / 449(25명) + 사용자 RM15, Agency RM1,290(워크스페이스 10개) + RM79, Enterprise RM3,000~. Deck 9장: Free $0 / Pro $19 / Business $49 좌석당 월, Agency $499 + 테넌트당 $5, 유료 토큰 원가 + 20% | CRM이 아님. 출시 임시가와 비교 대상 아님. 통화(RM vs USD)와 단위(회사당 vs 좌석당)가 문서마다 다름 |
+| Zira (12/16, 12/22 갱신) | 있음, 3벌 (코드 + 문서 2개) | 코드 `payments.py`: 회사당 월 RM0 / 99 / 299 / 999(12/22 v3.2도 같음). Pricing Benchmark Report 권장: RM0 / 149(10명) / 449(25명) + 사용자 RM15, Agency RM1,290(워크스페이스 10개) + RM79, Enterprise RM3,000~. Deck 9장: Free $0 / Pro $19 / Business $49 좌석당 월, Agency $499 + 테넌트당 $5, 유료 토큰 원가 + 20% | CRM이 아님. 출시 임시가와 비교 대상 아님. 통화(RM vs USD)와 단위(회사당 vs 좌석당)가 문서마다 다름 |
 | HomeReel (12/16) | 없음 (판매가·요금제 없음) | 문서는 "zero cost", "no subscriptions". Benchmarking "Monthly cost of the default setup: $0"(사용자 쪽 AI 비용), 유료 AI 제공사 요금 안내만 | CRM이 아님. 출시 임시가와 비교 대상 아님 |
 
   - **(12/09 결정)** 피그마에 없는 새 CRM은 위 폴더 가격(B)으로 문서에 기록(3-4-0 표). 아래 문장은 12/08 판단 기록
@@ -8668,7 +8709,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 
 | 제품 (폴더) | 자료와 종류 | 위치 |
 |---|---|---|
-| EduPulse CRM (CRM_EduPulse) | **있음**: (가장 많음) 실제 앱 스크린샷 8장(데스크톱 7 + 폰 1), 로고 시안 20장(A~J 10장 + 이전 시안 10장, 최종안 없음, 앱 속 로고와 다름), React 19 화면 13개 라우트·디자인 토큰(ink navy, eucalyptus, wattle gold, Atkinson Hyperlegible) | `CRM_EduPulse/code/` zip 안 `frontend/screenshots/`, `frontend/src/`, `CRM_EduPulse/logos/` |
+| EduPulse CRM (CRM_EduPulse) | **있음**: (가장 많음) 실제 앱 스크린샷 8장(데스크톱 7 + 폰 1), 로고 시안 20장(A~J 10장 + 이전 시안 10장, 최종안 없음, 앱 속 로고와 다름), React 19 화면 13개 라우트·디자인 토큰(ink navy, eucalyptus, wattle gold, Atkinson Hyperlegible). **12/22:** 새 디자인(Frosted Arc + Nunito) HTML 시안 1개(화면 6개 + AI 패널 + 토큰 창), 스크린샷 8장은 예전 디자인 | `CRM_EduPulse/code/` zip 안 `frontend/screenshots/`, `frontend/src/`, `CRM_EduPulse/logos/` |
 | Reception 24/7 (Reception 24:7) | **있음**: 로고 시안 9장(남색·청록 위주, "Reception247"/"Reception 24/7" 표기 섞임, `code/reception/logos/` 4장은 같은 파일), Concept Design 와이어프레임 5장(Home, Conversations, Agent Studio, Channels, Feature visibility, 화면 표기는 "Concierge"), 덱·아키텍처 다이어그램, 사장용 웹 앱 11화면(바닐라 JS, 남색 #1E2557 + 마리골드 #F2B544, 실행하면 볼 수 있음). 와이어프레임·코드 UI·로고 색이 세 벌 다 다름 | `Reception 24:7/logos/`, `docs/` docx·pptx 안 그림, `code/concierge-full.zip` 안 `src/concierge/web/` |
 | ClinicOS | **있음**: 로고 시안 PNG 5장(남색·청록·연두, 십자가 + 심전도 + C 모양), 문서 그림 2장(리셉션 6단계 흐름도, 아키텍처 층 구조도). 프론트엔드 없음 | `ClinicOS/Logos/`, `Docs/` docx·pptx 안 그림 |
 | SoloPilot | **있음**: 로고 시안 PNG 5장(종이비행기, V자 그라데이션, 주황 굵은 글자, 궤도 원, 나침반 별: 방향 제각각), docx 그림 2장(오너 3번 터치 흐름도, 3루프 아키텍처), Remotion 숏폼 영상 tsx 1개, Slack 승인 카드 레이아웃. 웹 화면 없음, 덱에 이미지 없음 | `SoloPilot/Logo/`, `Docs/`, 코드 zip 안 `render/src/ShortVideo.tsx` |
@@ -8710,7 +8751,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | Sports CRM (12/10) | **목업·캡처·로고 없음.** 구조도 2장(2316×1002, 2787×781), Deck 아이콘 20장(256×256), 테스트 샘플 jpg 3장(200×200 초록 사각형) | 03 Architecture docx, 04 Deck pptx, 코드 `media/` |
 | CloseBird (12/10) | **실제 웹 앱 캡처 10장**(1440×900, 데모 워크스페이스 "Pulse Labs", 흰 배경 + 파랑, 다크·아랍어 RTL 포함). 문서 그림 0장, 로고 없음 | `closebird-v1.1-final.zip` › `closebird/docs/screenshots/` |
 | PostHub (12/10) | **화면 캡처·목업 없음.** Architecture 구성도 1장(3511×1508), Deck 작은 아이콘 11개, 앱 아이콘(1024×1024, 남색·청록·흰 P·주황 점) | `docs/PostHub System Architecture.docx`, Deck 5·6장, 코드 `packaging/icon.png` (`logos/` 빈 폴더) |
-| Zira (12/16) | **디자인 시안 2장**(Concept Design, 1280×720, 메인 화면·관리자 Tenants, 보라·민트) + **실제 앱 캡처 2장**(User Manual, 1440×900, 업종 고르기·메인 화면, Sage Linen 초록) + 로고 5종(최종안 표시 없음). Deck 그림 0장 | `docs/02_Zira_Concept_Design.docx`, `code/Zira AI v1.0 - User Manual.docx`, `logos/` |
+| Zira (12/16, 12/22 갱신) | **12/22 v3.2: 승인된 토큰 사용량 대시보드 목업 1장**(1280×720, 흰 배경 + 초록) + **실제 빌드 캡처 14장**(1440×1000, 대시보드·Vault·Cascade·Role Packs·Tenants·Settings·알림·MCP, 목업과 거의 같은 모양). 12/16: 디자인 시안 2장(Concept, 보라·민트) + 앱 캡처 2장(User Manual, Sage Linen 초록) + 로고 5종(최종안 표시 없음) | 12/22 `zira-ai/docs/design/`, 12/16 `docs/02_Zira_Concept_Design.docx`, `code/Zira AI v1.0 - User Manual.docx`, `logos/` |
 | HomeReel (12/16) | **화면 캡처·목업 없음.** 문서 그림 0장. 로고 5장(집 + 필름 릴, 분홍→보라, 최종안 표시 없음) + SNS용 그래픽 5장(커버 2400×800, 정사각 3장, 세로 1080×1920) | `Logos/` |
 
 - 12/04 폴더에서 "없음"이던 BuildPulse, CarePulse, EstatePulse, HospitalityPulse가 12/08에는 모두 목업이나 실제 화면 캡처를 가짐
@@ -8767,7 +8808,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 34. 근거 문서: 여러 폴더 README가 근거로 드는 System Architecture, Concept, Benchmarking, Stakeholder Deck 문서가 ~Pulse 폴더와 Iceman 폴더에는 없음. 받을 수 있는지
 35. BuildPulse: 화면 없는 API 백엔드인데 UI 계획과 공개 시점, 요금제 4단계 금액, 코드 안 EstatePulse·EduPulse·CarePulse 팩과 각 폴더 제품의 관계
 36. CarePulse: Health 배치와 ClinicOS·Reception 24/7과의 구분, 의료 광고·개인정보 법률 검토와 트리아지 파트너 일정
-37. EduPulse CRM: 이 폴더 앱과 BuildPulse 안 "EduPulse pack" 중 정본, 허브 SMS와 역할 경계(지원서·입학 제안·결제), SCEI 파일럿용인지 외부 판매용인지, 로고 최종안
+37. EduPulse CRM: 이 폴더 앱과 BuildPulse 안 "EduPulse pack" 중 정본, 허브 SMS와 역할 경계(지원서·입학 제안·결제), SCEI 파일럿용인지 외부 판매용인지, 로고 최종안, (12/22) HTML 디자인 시안 메뉴와 실제 앱 메뉴 중 최종, 새 디자인 실제 앱 캡처
 38. EstatePulse: Plotara와 한 쌍(구매자 쪽 + 중개사무소 쪽)으로 보여도 되는지, 중개인 요금 기준, Phase4_Complete_v2가 최종본인지
 39. HospitalityPulse: 두 폴더가 완전히 같은데 최신본이 따로 있는지, 파일럿 목록의 실존 회사 이름(Hoshino Resorts 등)을 데모에 써도 되는지
 40. RetailPulse: "Pulse family" 이름 공개 여부, 요금제 금액과 근거 문서(Concept 14장), 파일럿 3곳(말레이시아·호주·미국)이 실제 고객인지
@@ -8812,8 +8853,8 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 67. **CloseBird:** 허브 판매 제품으로 올릴지, AI CRM 에디션들이 쓰는 내부 플랫폼으로 둘지. 올린다면 가격과 판매 방식(고객 서버 설치형 vs 호스팅). 이름 CloseBird 확정 여부(이름 충돌 검사 없음, 비교 대상 오픈소스 Sellbird와 비슷함)
 68. **PostHub:** 허브에 단독 제품으로 올릴지, Pulse의 데스크톱·아시아 플랫폼 확장으로 합칠지. 가격(문서 방향 "무료 코어 + Pro", 금액 없음), 무료 배포 여부. 바탕 앱 HomeReel도 허브 제품인지
 
-### 12/16 Zira (Across Industries)
-69. **Zira:** 가격 3벌(코드 RM 회사당 99 / 299 / 999, 가격 보고서 권장 RM149 / 449 / Agency 1,290, Deck USD 좌석당 $19 / $49 / Agency $499) 중 무엇을 쓸지. 판매 방식(PC 설치형 vs 호스팅), 대표님이 보여준 화면의 주소(인터넷 주소가 있는지), 최종 버전 v2.0 확인, CloseBird·AI CRM 에디션과의 관계(공통 기반인지 별도 판매인지)
+### 12/16 Zira (Across Industries, 12/22 갱신)
+69. **Zira:** 가격 3벌(코드 RM 회사당 99 / 299 / 999, 가격 보고서 권장 RM149 / 449 / Agency 1,290, Deck USD 좌석당 $19 / $49 / Agency $499) 중 무엇을 쓸지. 판매 방식(PC 설치형 vs 호스팅), 대표님이 보여준 화면의 주소(인터넷 주소가 있는지), 최종 버전 확인(12/22 받은 v3.2 zip보다 zira-dev 테스트 서버가 새 빌드로 보임), 외부 판매인지 SCEI·Formee AI 내부용(Role Pack 파일럿)이 먼저인지, CloseBird·Crew OS·AI CRM 에디션과의 관계(공통 기반인지 별도 판매인지)
 
 ### 12/16 HomeReel (Sales and Marketing)
 70. **HomeReel:** PostHub와의 관계(HomeReel을 따로 팔지, PostHub가 대체하는지, 하나로 합칠지). 가격 또는 무료 배포인지. 로고 최종안, 원본 폴더 위치
@@ -8848,7 +8889,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | 18 | Pulse (AI Social Media, 우리 제품) | Sales and Marketing · `pulse` (외부 링크) | 브랜드에 맞는 SNS 이미지·캐러셀·영상을 AI로 만들고 게시까지 하는 콘텐츠 플랫폼 | 브랜드, 마케팅 담당자, 여러 브랜드 운영 팀 | 실제 운영 중 (자체 사이트에서 결제·로그인) | 허브 공통 플랜과 같은 이름, 다른 가격 (연간 15% vs 20%) |
 | 19 | BuildPulse (12/08 `Construction (BuildPulse)`, 이전 CRM_BuildPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 호주·말레이시아 빌더용 건설 CRM + 공사 관리(프로젝트, 견적, 현장, 안전, 품질, 장비), AI 에이전트 16개를 하나씩 켜는 구조. 12/08에 코드를 새로 짬(B0~B5.1) | 주거·상업 빌더, 전문 시공업체 (호주, 말레이시아) | 코드 일부 동작 (12/08: 테스트 172, React 웹 앱, Foundry·메일·WhatsApp·Xero 실제 어댑터 코드 있으나 기본 가짜, 배포·고객 0). 가격 제안 있음 A$299/749/1,690 | 목업·웹 앱·가격표까지 있어 완성품처럼 보이지만 실연결 0. Concept는 2027~2028 로드맵인데 코드는 전부 완료라고 함. 문서 가격이 출시 임시가의 약 4배. "~Pulse" 이름 겹침 |
 | 20 | CarePulse · 의료 (12/08 `Healthcare (CarePulse)`, 이전 CRM_CarePulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Health) · **새로 추가 필요** | 병원·GP·치과·allied health용 진료·수납 CRM(접수, 청구, 진료 기록, 케어 코디네이션, 분석), 기능 184개, AI 에이전트 5개 + 규칙 대체. 12/05에 새로 짬(CarePulse HC), **요양 빠짐** | 병원, GP·클리닉, 치과, allied health (호주 + HIPAA·GDPR 팩) | 코드 일부 동작 (12/08: 테스트 318 계산 일치, 웹 앱 + 화면 캡처 13장, AI·메시지·청구 전부 샌드박스, DB 기본 SQLite, 배포 0). 가격: 11/28 문서 사이트당 A$299/699만 | 같은 이름으로 대상·시장·가격이 다른 두 빌드. 어린이집 제품의 폴더·코드 이름도 "CarePulse"(문서 표기는 12/09부터 KinderPulse, 25행) |
-| 21 | EduPulse CRM (12/08 `Education (EduPulse)`, 이전 CRM_EduPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Education) · **새로 추가 필요** | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM. 12/08 코드 변경 없음, 관리자 매뉴얼·가격 벤치마크 추가 | 칼리지·대학 입학·마케팅팀, 상담사 (+ 학생·유학원 포털). 파일럿 SCEI | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, 배포 0). 가격 제안 있음: 학생당 월 A$0.75~1.00 | 허브 SMS와 업무 중복, "Pulse" 이름 충돌, 팀 공지 메일 "BUILT, Ready for Azure"와 실제 상태 차이 |
+| 21 | EduPulse CRM (12/08 `Education (EduPulse)`, 이전 CRM_EduPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Education) · **새로 추가 필요** | 소셜·WhatsApp 문의를 학생 한 명 기록으로 모으고 AI 에이전트가 응대, 학비·입학 제안·대량 발송은 사람이 승인하는 학생모집 CRM. 12/08 코드 변경 없음, 관리자 매뉴얼·가격 벤치마크 추가. 12/22 새 디자인(Frosted Arc + Nunito) 확정, 기능·테스트 변경 없음 | 칼리지·대학 입학·마케팅팀, 상담사 (+ 학생·유학원 포털). 파일럿 SCEI | 코드 일부 동작 (테스트 80, 문서와 일치. AI 기본 규칙 기반 가짜, 채널·결제·음성 샌드박스, 새 에이전트 5개·포털 화면 없음, 배포 0). 가격 제안 있음: 학생당 월 A$0.75~1.00 | 허브 SMS와 업무 중복, "Pulse" 이름 충돌, 팀 공지 메일 "BUILT, Ready for Azure"와 실제 상태 차이 |
 | 22 | EstatePulse (12/08 `Real Estate (EstatePulse)`, 이전 CRM_EstatePulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정, 교차 노출: Real Estate) · **새로 추가 필요** | 호주 중개사무소용 AI CRM. 12/08 v2: 1.0(기능 176)을 확장해 227개, AI 에이전트 5개, 기능마다 AI/자동화 전환, 웹·모바일 앱 | 호주 부동산 중개사무소(주거, 임대 관리, 상업, 분양) | 코드 일부 동작 (12/08: 테스트 백엔드 170·웹 15·모바일 10 일치, WhatsApp·Twilio·Graph 실제 어댑터 코드 있으나 기본 standin, 출시 전 계약 13개 필요, 배포 0). 가격: 1.0 문서 사용자당 A$99/249/399 | 가장 완성도 높아 보이지만 포털·전화·신분 확인·신탁 감사 계약 0. 신탁·AML 법적 위험. 이름·소셜 기능이 Pulse와 겹침 |
 | 23 | HospitalityPulse (12/08 `Hospitality (HospitalityPulse)`, 이전 두 폴더는 동일 사본) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 숙박·관광 CRM. 12/08 v1.4.0: 새로 짠 코드로 호텔 운영 화면(예약, 객실, 요금, 야간 감사) + 투숙객 포털 + 예약 위젯, 기능 스위치 227개 | 호텔·리조트, 레스토랑, 이벤트 장소, 투어 운영자 (데모 말레이시아) | 코드 일부 동작 (12/08: 테스트 백엔드 106·프론트 27 일치, 화면 캡처 56장, Mews·Rezdy·Stripe 어댑터 실연결 시험 0, OTA·PMS 계약 0, 배포 0). 가격 문서는 전부 TBC | v1.2(UI 없음)와 v1.4.0 두 코드 공존. 핵심 OTA 연동 없음, 가격 미정 |
 | 24 | RetailPulse (12/08 `Retail (RetailPulse_`, 이전 CRM_RetailPulse) | Sales and Marketing · AI CRM 에디션 (12/08 결정) · **새로 추가 필요** | 12/08 2.0: 매장 POS·클라이언텔링 중심 리테일 CRM(고객 360, 재고·주문·반품, 로열티, 캠페인, 상담), 기능 스위치 120개, 세 번째 코드베이스 | 매장 + 온라인 몰 운영 소매점 (데모·파일럿 말레이시아) | 코드 일부 동작 (12/08: 테스트 190 직접 셈·문서 주장 없음, 웹 화면, 운영·보안·파일럿 문서, 파일럿 매장은 가상, AI 기본 꺼짐, 메시지 기록만). 가격 없음 | 코드가 세 번 바뀌며 범위 축소(183 → 120). 로고(분홍·보라)와 목업 로고(파랑) 다름. 가격 없음 |
@@ -8872,7 +8913,7 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 | 42 | Sports CRM (12/10 대화로 받은 zip) | Sales and Marketing · AI CRM 에디션 (12/08 결정, Sports 교차 노출 검토) · **새로 추가 필요** | 스포츠 클럽·아카데미·리그·경기장용 멀티테넌트 AI CRM: 회원·가입, 팀·일정, 경기장 대관, 청구와 리드·견적·스폰서십·계약을 한 기록에, AI 기능 14개·에이전트 9개, 모든 발송은 승인함 | 풀뿌리 클럽, 아카데미, 리그·협회, 경기장, 프로팀 영업팀 | 코드 일부 동작 (테스트 167개 통과 기록과 직접 센 수 일치, AI 기본 규칙 모드, 발송 sandbox, SQLite, 97개 중 12개 planned, 고객 0). 문서 제안가 Starter 무료(150명) / Pro $99~$299 / Enterprise 연간 계약 | Sports의 Primeform과 클럽 운영·고객·가격이 정면으로 겹쳐 같은 고객에게 두 제품이 경쟁함 |
 | 43 | CloseBird (12/10 대화로 받은 zip) | Sales and Marketing · 단독 제품 (AI CRM 에디션 아님) · **새로 추가 필요** | 잠재 고객을 찾아 이메일·전화·WhatsApp·소셜로 대화하고 미팅 예약과 규칙 안 가격 협상까지 하는 AI 영업 에이전트 | B2B 영업팀·에이전시·지역 서비스 사업·1인 사업자(호주·말레이시아 중심) | 코드 일부 동작 (1.1까지 구현, 테스트 239개로 README와 일치, AI·채널 sandbox 기본, 실제 화면 캡처 10장, 배포·고객 0). 가격 없음 → Talk to Our Team | sandbox 상태인데 Tessera 등 다른 제품이 이미 "구현된 플랫폼"으로 재사용을 전제함 |
 | 44 | PostHub (12/10 대화로 받은 zip) | Sales and Marketing · 단독 제품 · **새로 추가 필요** | 영상·이미지 1개를 편집하고 CJK 자막·플랫폼별 캡션을 붙여 승인 후 여러 SNS에 올리는 로컬 데스크톱 앱(Windows·macOS·Linux) | 서양·아시아 플랫폼에 같이 올리는 크리에이터, 아시아 소상공인 | 코드 있음 (Tauri + Python, 모듈 8개 "Done", 테스트 166건 직접 셈, 공식 API 12개 연결 코드, 14개는 보조 게시, 게시 실적·서명 배포 없음). 가격 미정(문서 방향 "무료 코어 + Pro", 금액 없음) → Talk to Our Team | Pulse와 "여러 SNS 한 번에 게시"가 겹치는데 가격 미정·무료 규칙이라 유료 Pulse와 충돌할 수 있음 |
-| 45 | Zira (12/16 대화로 받은 zip) | Across Industries (12/16 결정) · 단독 제품 (AI CRM 에디션 아님) · **새로 추가 필요** | 음성 버튼 하나와 입력창 하나로 이메일·CRM·SNS 게시·리드 찾기·코딩을 AI 에이전트 12개가 처리하고, 로컬·무료 AI 모델부터 쓰는 업종 121개용 범용 AI 명령 센터 | 중소기업(동남아·호주), 화이트라벨 에이전시, 규제 업종(어린이집, 요양, NDIS, RTO) | 코드 일부 동작 (v2.0까지 구현, 테스트 함수 247개·CHANGELOG 295 통과, PC 설치형, 연동 일부만 실제 어댑터, 유료 AI 실호출 미검증, 결제 sandbox, 배포·고객 0) | 기능 범위가 넓고 CloseBird·AI CRM·Reception 24/7 등과 겹치는데, 가격 3벌과 설치 방식(PC 설치형 vs 클라우드)이 문서·코드마다 다름 |
+| 45 | Zira (12/16 대화로 받은 zip, 12/22 v3.2로 갱신) | Across Industries (12/16 결정) · 단독 제품 (AI CRM 에디션 아님) · **새로 추가 필요** | 음성 버튼 하나와 입력창 하나로 이메일·CRM·SNS 게시·리드 찾기·코딩을 AI 에이전트 12개가 처리하고, 무료 AI 모델부터 쓰는 라우팅·API 키 보관·토큰 비용 대시보드·업종별 Role Pack을 갖춘 업종 121개용 범용 AI 명령 센터 | 중소기업(동남아·호주), 화이트라벨 에이전시, 규제 업종(어린이집, 요양, NDIS, RTO). v3.2 파일럿 계획은 SCEI·Formee AI 내부 | 코드 일부 동작 (v3.2까지 구현, 테스트 함수 335개·CHANGELOG 393 통과, AI 제공사·Key Vault·SSO·MCP는 모의 환경에서만, 연동 일부만 실제 어댑터, 결제 sandbox, 고객 0) | 기능 범위가 넓고 CloseBird·Crew OS·AI CRM·Reception 24/7 등과 겹치는데, 가격 3벌·설치 방식·대상 고객(외부 판매 vs 내부)이 정해지지 않았고 테스트 서버와 zip 버전이 다름 |
 | 46 | HomeReel (12/16 대화로 받은 zip) | Sales and Marketing (12/16 결정) · 단독 제품 · **새로 추가 필요** | 폰·카메라 클립 여러 개를 내 컴퓨터에서 한 편으로 잇고 말로 편집해 3개 언어 자막을 달고 승인 후 SNS에 올리는 로컬 데스크톱 앱 | 소상공인, 1인 크리에이터, 마케팅팀·에이전시, 교육자(말레이시아·싱가포르 중심) | 코드 일부 동작 (S11까지 구현, 테스트 함수 685개·README 873 통과, 기능 25개 중 17개 완료, 게시는 가짜 플랫폼으로만 테스트, 서명된 설치 파일·고객 0) | PostHub의 바탕 앱이라 기반·게시 방식이 같아 차이를 알기 어려움 |
 
 ### 공통으로 보이는 것
@@ -8951,6 +8992,21 @@ No bundle. Primeform annual = monthly × 10 (2 months free). (Recreation CRM, We
 12/17 추가: 1장 표 Crew OS(2-10) 줄에 테스트 서버 링크 crewos-dev.formee.com 추가(사용자). 모두 29개(제품 27개). 링크는 열어 보지 않음
 
 12/17 추가 2: 1장 표 테스트 서버 링크 3개 추가(사용자): AI Human Rights Stack(2-1) 대시보드 aihr-dev…sslip.io/app/login, PostHub(2-43) posthub-dev.formee.com, Aegis(2-2) 원격 관제 콘솔 aegis-dev.formee.com. 모두 32개(제품 30개). 링크는 열어 보지 않음
+
+12/22 업데이트: **Zira**(2-44)를 v3.2.0 기준으로 다시 씀. 사용자가 대화에 올린 `zira-ai.zip`(코드 폴더 하나, 파일 581개, 12/20) 기준. 제품 수는 그대로 45개
+- v2.0(12/12) 위에 v3.0·3.1·3.2(모두 12/20)가 쌓임: API Key Vault, 무료 우선 Cascade 라우팅, 토큰 사용량 대시보드·사용 기록·예산 알림, 제공사 자동 전환, SSO·MFA, Role Packs(교육 14개·AI 도구 회사 16개 역할), MCP 서버 도구
+- 테스트 함수 247개 → 335개(직접 셈), CHANGELOG 393 통과. AI 제공사·Key Vault·SSO·MCP는 모의 환경에서만 시험(체크리스트 Part 7). 평가 숫자는 sandbox 결과라 사이트 숫자로 쓰지 않음
+- 가격: 코드 가격 그대로(RM0 / 99 / 299 / 999), 새 가격 문서 없음 → 3벌 그대로
+- 이번 zip에는 기획 문서·매뉴얼·로고가 없음. 해당 인용은 12/16 zip 기준으로 표시
+- 새로 알게 된 것: 파일럿 계획 테넌트가 SCEI·SCEI-HE·Formee AI(내부), zira-dev 테스트 서버 메뉴(WhatsApp, Builds, What Zira remembers)가 zip 코드에 없어 서버가 더 새 빌드로 보임
+- 같이 고친 곳: 1장 표 26행, 3-4 가격 표 메모, 3장 가격 출처 표, 시각 자료 표, 4장 69번, 5-1 표 45행
+
+
+12/22 업데이트 2: **EduPulse CRM**(2-12) 섹션 맨 위에 "12/22 업데이트" 추가. 사용자가 대화에 올린 `EduPulse_CRM_Phase0-4_Frosted_Arc_Nunito.zip`(파일 200개)과 `EduPulse-CRM-Final-Frosted-Arc-Nunito.html` 기준
+- 바뀐 것은 디자인뿐: "Frosted Arc + Nunito" 확정(12/22). 연한 유칼립투스 배경, 유리 카드, 숲 초록 버튼, 검토 대기 = 아쿠아(이전 노랑), AI = 전기 파랑(이전 초록), Nunito·Geist·Geist Mono
+- 백엔드·테스트 80개·메뉴·화면 상태·가격 그대로, 판정 그대로 코드 일부 동작
+- HTML 시안은 가상 데이터 미리보기이고 메뉴가 실제 앱과 다름(Students, Enrolments, 유학원 Agents 등). zip 스크린샷 8장은 예전 디자인
+- 같이 고친 곳: 1장 표 29행, 5-1 표 21행, 2-12 디자인 시각 자료·사이트 배치안·CEO 확인, 시각 자료 표, 4장 37번
 
 ### 읽는 법
 - 문서(docx, PDF, pptx)는 전부 텍스트로 읽고, 코드 zip은 각각 따로 풀어서 **읽기만** 함 (실행, 설치, 빌드, 테스트 안 함). 그래서 "테스트 통과"는 전부 문서의 주장이고, 테스트 개수는 코드에서 직접 세어 비교함.

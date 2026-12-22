@@ -95,7 +95,7 @@ GROUPS7 = [
 ]
 HALF_KEYS = ('누구를 위한', '핵심 특징', '규정', '업종', '겹침', '중복', '이름', '브랜딩', '차이')
 def _group(t, multi_risk=False):
-    if t.startswith('12/0'): return 'pre'
+    if re.match(r'12/[0-3]\d', t): return 'pre'   # dated update blocks (12/08 ~ 12/22)
     if t == '가장 큰 리스크': return 'decide' if multi_risk else 'risk'
     if any(k in t for k in ('무엇인지', '누구를', '핵심 특징', '주요 기능')): return 'understand'
     if '가격' in t or '소구점' in t: return 'price'
@@ -128,7 +128,7 @@ SCREEN = {
     '2-27': ('live', '실제 운영 중인 서비스 화면(ai.formeeholdings.com)'),
     '2-5': ('both', '목업 PNG 8장 + React 웹 앱(B5.1)'),
     '2-6': ('shot', '실제 웹 앱 화면 캡처 13장 + 목업 6화면 × 4벌'),
-    '2-12': ('shot', '앱 스크린샷 8장 + React 화면 코드'),
+    '2-12': ('both', '새 디자인 HTML 시안(12/22, 화면 6개) + React 화면 코드. 앱 스크린샷 8장은 예전 디자인'),
     '2-13': ('both', 'v2 목업 8화면(HTML·PNG) + 웹·모바일 코드'),
     '2-14': ('shot', '실제 웹 앱 화면 캡처 56장(v1.4.0)'),
     '2-29': ('both', '2.0 목업 PNG 5장 + 웹 화면 코드(HTML·JS)'),
@@ -151,7 +151,7 @@ SCREEN = {
     '2-40': ('code', '빌드 없는 HTML·JS 한 페이지 웹 앱, 화면 캡처·목업·로고 없음'),
     '2-41': ('code', 'Jinja2 서버 렌더 화면 약 20개, 화면 캡처·목업·로고 없음'),
     '2-42': ('shot', '실제 웹 앱 캡처 10장(docs/screenshots, 데모 워크스페이스 Pulse Labs)'),
-    '2-44': ('both', '실제 앱 캡처 2장(User Manual) + 디자인 시안 2장(Concept Design), React 화면 코드'),
+    '2-44': ('both', 'v3.2 빌드 캡처 14장 + 토큰 대시보드 목업 1장(docs/design), React 화면 코드'),
     '2-45': ('code', 'Python 로컬 앱 화면 코드(GUI), 화면 캡처·목업 없음, 로고·SNS 그래픽만'),
     '2-43': ('code', 'Tauri 데스크톱 앱(HTML·JS 화면), 화면 캡처·목업 없음, 앱 아이콘만'),
 }
@@ -170,9 +170,9 @@ GALLERY = {
         ('1.jpg', 'Dashboard'), ('2.jpg', 'Patient 360'), ('3.jpg', 'Schedule'),
         ('4.jpg', 'Intake'), ('5.jpg', 'AI agents'),
     ]),
-    '2-12': ('Education (EduPulse)/EduPulse_CRM_Phase0-4_with_frontend.zip › frontend/screenshots (앱 캡처)', [
-        ('1.jpg', 'Home (01)'), ('2.jpg', 'Pipeline (05)'), ('3.jpg', 'Inbox, 승인 대기 (06)'),
-        ('4.jpg', '학생 레코드 (08)'), ('5.jpg', 'Agents (16)'),
+    '2-12': ('12/22 받은 EduPulse-CRM-Final-Frosted-Arc-Nunito.html (새 디자인 시안, 가상 데이터)', [
+        ('1.jpg', 'Dashboard'), ('2.jpg', 'Pipeline'), ('3.jpg', 'Applications, 보류 배너'),
+        ('4.jpg', 'Agents (유학원)'), ('5.jpg', 'Ask EduPulse AI 패널'),
     ]),
     '2-13': ('Real Estate (EstatePulse)/latest build/docs/latest (v2 목업 8장 중 5장)', [
         ('1.jpg', 'Today'), ('2.jpg', 'Lead board'), ('3.jpg', 'Inbox'),
@@ -299,9 +299,10 @@ GALLERY = {
         ('3.jpg', 'Negotiation rules · 비공개 가격 기준'), ('4.jpg', 'Inbox · 사람별 대화 하나'),
         ('5.jpg', '다크 테마 · 아랍어 오른쪽→왼쪽 화면'),
     ]),
-    '2-44': ('12/16 받은 Zira zip › 02_Zira_Concept_Design.docx 시안 2장 + Zira AI v1.0 - User Manual.docx 실제 앱 캡처 2장 (데모 사용자 aisha, 예시 데이터)', [
-        ('1.jpg', '디자인 시안 · 메인 화면 (Concept Design)'), ('2.jpg', '디자인 시안 · 관리자 Tenants (Concept Design)'),
-        ('3.jpg', '실제 앱 · 메인 화면과 이메일 승인 카드 (User Manual)'), ('4.jpg', '실제 앱 · 업종 고르기 (User Manual)'),
+    '2-44': ('12/22 받은 zira-ai.zip (v3.2.0) › docs/design 목업 1장 + 실제 빌드 캡처 14장 중 4장 (예시 데이터)', [
+        ('1.jpg', '디자인 목업 · 토큰 사용량 대시보드'), ('2.jpg', '실제 앱 · Dashboard (예시 데이터)'),
+        ('3.jpg', '실제 앱 · API Key Vault'), ('4.jpg', '실제 앱 · Cascade Routing'),
+        ('5.jpg', '실제 앱 · Role Packs'),
     ]),
     '2-34': ('Well-being & Fitness (Harbour Fitness)/Concept and Design Document v2 (with mockups).docx (목업 22장 중 5장, 데모 스튜디오 Harbour Fitness)', [
         ('1.jpg', 'Home dashboard (Mockup 3)'), ('2.jpg', 'Weekly timetable (Mockup 10)'),
