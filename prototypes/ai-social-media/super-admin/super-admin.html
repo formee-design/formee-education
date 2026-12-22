@@ -317,6 +317,7 @@ button{font:inherit;}
 .sa-mono{font-variant-numeric:tabular-nums;}
 .text-btn--24:disabled{color:var(--color-neutral-400); border-color:var(--color-neutral-300); cursor:not-allowed; background:var(--color-neutral-0);}
 .sa-tip{display:inline-flex;}
+.sa-noted{text-decoration:underline dotted;text-underline-offset:3px;}
 /* refund modal */
 .sa-dlg.sa-dlg--form{overflow:visible;}
 .sa-rf-body{display:flex; flex-direction:column; gap:var(--spacing-xl);}
@@ -1352,9 +1353,9 @@ const PURCHASES = {
 };
 const REFUNDS = [
   {acc:'moodys', pu:'PU-10498', reason:'Duplicate purchase', by:'Supreet Singh', at:'Nov 25, 2026 · 4:40 PM', status:'failed', err:'Payment provider declined the refund. Credits were given back.'},
-  {acc:'formee-express-demo', pu:'PU-10390', reason:'Not happy with the results', by:'Supreet Singh', at:'Oct 30, 2026 · 11:05 AM', status:'completed'},
+  {acc:'formee-express-demo', pu:'PU-10390', reason:'Not happy with the results', notes:'Customer wanted a different video style. Offered a walkthrough, still asked for a refund.', by:'Supreet Singh', at:'Oct 30, 2026 · 11:05 AM', status:'completed'},
   {acc:'norimi', pu:'PU-10344', reason:'Technical issue', by:'Supreet Singh', at:'Oct 21, 2026 · 9:30 AM', status:'completed'},
-  {acc:'tiktok', pu:'PU-10297', reason:'Other', by:'Supreet Singh', at:'Oct 14, 2026 · 3:18 PM', status:'completed'},
+  {acc:'tiktok', pu:'PU-10297', reason:'Other', notes:'Test account. Credits were bought for a demo and never used.', by:'Supreet Singh', at:'Oct 14, 2026 · 3:18 PM', status:'completed'},
 ];
 const REASONS = ['Purchased by mistake', 'Duplicate purchase', 'Not happy with the results', 'Technical issue', 'Other'];
 const purchase = (acc, id) => (PURCHASES[acc] || []).find(p => p.id === id);
@@ -1480,9 +1481,12 @@ function renderDashboard(){
 }
 
 /* ---------------- Accounts ---------------- */
+/* Search also finds an account by the email or user ID of anyone in it (Abeer 11/26). Sample user IDs are made from the email. */
+const userId = email => { let h = 7; for (const c of email) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 'usr_' + h.toString(16).padStart(8, '0'); };
+const memberKeys = a => [...new Set([a.email, ...(PURCHASES[a.id] || []).map(p => p.by)])].map(e => e + ' ' + userId(e)).join(' ');
 function accountRows(){
   const q = S.q.trim().toLowerCase();
-  return sorted('accounts', ACCOUNTS.filter(a => (S.filter === 'all' || a.status === S.filter) && (!q || (a.name + ' ' + a.owner + ' ' + a.email).toLowerCase().includes(q))));
+  return sorted('accounts', ACCOUNTS.filter(a => (S.filter === 'all' || a.status === S.filter) && (!q || (a.name + ' ' + a.owner + ' ' + a.email + ' ' + memberKeys(a)).toLowerCase().includes(q))));
 }
 function renderAccounts(){
   const t = totals(), rows = accountRows();
@@ -1499,10 +1503,10 @@ function renderAccounts(){
         : `<button type="button" class="text-btn text-btn--24" onclick="ask('reinstate','${a.id}')">Reinstate</button>`}</div>
     </div>`;
   return head('Accounts', 'Every customer account on the platform. Suspending an account blocks all users from signing in without deleting any data.') +
-    `<div class="sa-bar">${seg([['all', 'All', t.accounts], ['active', 'Active', t.active], ['suspended', 'Suspended', t.suspended]], S.filter, 'filter')}${search('Search by account, owner or email', S.q, 'accQ')}</div>
+    `<div class="sa-bar">${seg([['all', 'All', t.accounts], ['active', 'Active', t.active], ['suspended', 'Suspended', t.suspended]], S.filter, 'filter')}${search('Search by account, email or user ID', S.q, 'accQ')}</div>
     <div class="sa-card">
       <div class="sa-tr head"><div class="sa-c ac-account">${sortHead('accounts', 'account', 'Account')}</div><div class="sa-c ac-owner">Owner</div><div class="sa-c num ac-n">${sortHead('accounts', 'brands', 'Brands')}</div><div class="sa-c num ac-role">${sortHead('accounts', 'admins', 'Admins')}</div><div class="sa-c num ac-role">${sortHead('accounts', 'ba', 'Brand Admins')}</div><div class="sa-c num ac-role">${sortHead('accounts', 'users', 'Users')}</div><div class="sa-c num ac-gen">${sortHead('accounts', 'gens', 'Generations')}</div><div class="sa-c num ac-spend">${sortHead('accounts', 'spend', 'Spend MTD')}</div><div class="sa-c ac-status">${sortHead('accounts', 'status', 'Status')}</div><div class="sa-c ac-act"></div></div>
-      ${rows.length ? page(rows, 'accounts').map(tr).join('') : noResults(S.q ? `No accounts match “${esc(S.q.trim())}”` : 'No accounts here', S.q ? 'Try a different account name, owner or email.' : 'Nothing matches this filter yet.', S.q ? 'accQ' : '')}
+      ${rows.length ? page(rows, 'accounts').map(tr).join('') : noResults(S.q ? `No accounts match “${esc(S.q.trim())}”` : 'No accounts here', S.q ? 'Try a different account name, email or user ID.' : 'Nothing matches this filter yet.', S.q ? 'accQ' : '')}
       ${rows.length ? tableFoot(rows.length, 'accounts', `${rows.length} of ${t.accounts} accounts`) : ''}
     </div>`;
 }
@@ -1645,7 +1649,7 @@ function renderRefunds(){
       <div class="sa-c rf-pu sa-mono">#${r.pu}</div>
       <div class="sa-c num rf-amt">${usd(p.paid)}</div>
       <div class="sa-c num rf-cr">${fmt(p.credits)}${r.status === 'failed' ? ' returned' : ''}</div>
-      <div class="sa-c rf-reason" style="padding-left:24px"><span class="sa-ellipsis">${esc(r.reason)}</span></div>
+      <div class="sa-c rf-reason" style="padding-left:24px"><span class="sa-ellipsis${r.notes ? ' sa-noted' : ''}"${r.notes ? ` title="${esc(r.notes)}"` : ''}>${esc(r.reason)}</span></div>
       <div class="sa-c rf-by">${esc(r.by)}</div>
       <div class="sa-c rf-status">${chipOf(RF_CHIP[r.status], r.err || '')}</div>
       <div class="sa-c rf-at sa-mute">${r.at}</div>
@@ -1686,9 +1690,10 @@ function rfPick(e, r){
 /* Pending → completed after a moment, to show the provider round trip. Credits come off as soon as it's requested. */
 function doRefund(){
   if (!S.rf || !S.rf.reason) return;
-  const { acc, pu, reason } = S.rf, p = purchase(acc, pu);
+  const { acc, pu, reason } = S.rf, p = purchase(acc, pu), notes = $('#rfNotes').value.trim();
+  if (!p || p.used || !(p.status === 'paid' || p.status === 'failed')) return;   /* pending or refunded purchases can't be refunded again */
   p.status = 'pending';
-  REFUNDS.unshift({ acc, pu, reason, by:S.name, at:'Nov 26, 2026 · 10:12 AM', status:'pending' });
+  REFUNDS.unshift({ acc, pu, reason, notes, by:S.name, at:'Nov 26, 2026 · 10:12 AM', status:'pending' });
   closeLayer(); render(); toast(`Refund requested for #${pu}`);
   settle(pu);
 }
