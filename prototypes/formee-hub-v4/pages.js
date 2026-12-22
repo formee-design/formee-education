@@ -699,9 +699,9 @@
   // Request a demo, then Try (look around without a card) or Open once the account has it as the outline button.
   // No See pricing here (12/15, user): the pricing section is just below.
   // "#" until the real link comes in. Logged out, Try opens the log in / sign up modal (account.js appTry).
-  const appCta = p => { const FA = window.FAccount;
-    return FA && FA.owns(p.slug) ? `<a class="btn btn--md btn--outline" href="${p.app}" target="_blank" rel="noopener" data-app-try data-app="${p.app}" data-name="${p.short || p.name}"><span>Open ${p.short || p.name}</span>${S.I('arrow-up-right', 16)}</a>`
-      : `<button class="btn btn--md btn--outline" type="button" data-app-try data-app="${p.app}" data-name="${p.short || p.name}"><span>Try ${p.short || p.name}</span></button>`; };
+  const appCta = p => { const FA = window.FAccount, nm = p.appName || p.short || p.name; // appName: when the short name alone reads wrong after Try (LegalCRM, short Legal)
+    return FA && FA.owns(p.slug) ? `<a class="btn btn--md btn--outline" href="${p.app}" target="_blank" rel="noopener" data-app-try data-app="${p.app}" data-name="${nm}"><span>Open ${nm}</span>${S.I('arrow-up-right', 16)}</a>`
+      : `<button class="btn btn--md btn--outline" type="button" data-app-try data-app="${p.app}" data-name="${nm}"><span>Try ${nm}</span></button>`; };
   const demoActions = (p, b) => p.app ? `
           <div class="page-hero__actions fade-in">
             <a class="btn btn--md" href="${U.demo(b.id, p.name)}"><span>Request a demo</span></a>
@@ -811,7 +811,7 @@
         </div>`;
     };
     // Product films (12/15, user): real films replace the 'coming soon' placeholder; files in assets/films/<slug>.mp4 + -poster.jpg
-    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', zira: 'assets/films/zira', closebird: 'assets/films/closebird', posthub: 'assets/films/posthub', homereel: 'assets/films/homereel', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic', 'hr-module': 'assets/films/hr-module', 'crew-os': 'assets/films/crew-os', lms: 'assets/films/lms', sms: 'assets/films/sms', 'lumina-for-kids': 'assets/films/lumina-for-kids', aegis: 'assets/films/aegis', bigbrother: 'assets/films/bigbrother', iceman: 'assets/films/iceman', 'security-watchdog': 'assets/films/security-watchdog', 'ai-human-rights-stack': 'assets/films/ai-human-rights-stack', primeform: 'assets/films/primeform', bluegen: 'assets/films/bluegen' };
+    const FILMS = { hospitalitypulse: 'assets/films/hospitalitypulse', zira: 'assets/films/zira', closebird: 'assets/films/closebird', posthub: 'assets/films/posthub', homereel: 'assets/films/homereel', retailpulse: 'assets/films/retailpulse', autopulse: 'assets/films/autopulse', buildpulse: 'assets/films/buildpulse', carepulse: 'assets/films/carepulse', 'defence-crm': 'assets/films/defence-crm', edupulse: 'assets/films/edupulse', estatepulse: 'assets/films/estatepulse', kinderpulse: 'assets/films/kinderpulse', kinetic: 'assets/films/kinetic', 'hr-module': 'assets/films/hr-module', 'crew-os': 'assets/films/crew-os', lms: 'assets/films/lms', sms: 'assets/films/sms', 'lumina-for-kids': 'assets/films/lumina-for-kids', aegis: 'assets/films/aegis', bigbrother: 'assets/films/bigbrother', iceman: 'assets/films/iceman', 'security-watchdog': 'assets/films/security-watchdog', 'ai-human-rights-stack': 'assets/films/ai-human-rights-stack', primeform: 'assets/films/primeform', bluegen: 'assets/films/bluegen', agricore: 'assets/films/agricore', legalcrm: 'assets/films/legalcrm', 'logistics-crm': 'assets/films/logistics-crm', 'marine-crm': 'assets/films/marine-crm', marketpulse: 'assets/films/marketpulse', 'pulse-ledger': 'assets/films/pulse-ledger', 'sports-crm': 'assets/films/sports-crm' };
     // Hero frame (2026-11-30): every tool shows a 'Product film coming soon' placeholder until real product films exist.
     // A dimmed dashboard sketch in the industry colour sits behind the badge. The old hero scene/shot data stays in data.js for later.
     const filmSoon = `

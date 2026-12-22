@@ -15455,6 +15455,7 @@ window.FD = (() => {
     },
     {
       "slug": "agricore",
+      "app": "https://agriculture-dev.formee.com/",
       "name": "AgriCore CRM",
       "short": "AgriCore",
       "parent": "ai-crm",
@@ -16520,6 +16521,8 @@ window.FD = (() => {
     },
     {
       "slug": "legalcrm",
+      "app": "https://legal-dev.formee.com",
+      "appName": "LegalCRM",
       "name": "LegalCRM",
       "short": "Legal",
       "parent": "ai-crm",
@@ -16965,6 +16968,7 @@ window.FD = (() => {
     },
     {
       "slug": "marine-crm",
+      "app": "https://marineandaquatic-dev.formee.com/",
       "name": "Marine and Aquatic CRM",
       "short": "Marine CRM",
       "parent": "ai-crm",
@@ -17309,6 +17313,7 @@ window.FD = (() => {
     },
     {
       "slug": "sports-crm",
+      "app": "https://bigbrother-dev.formee.com/login",
       "name": "Sports CRM",
       "short": "Sports CRM",
       "parent": "ai-crm",
