@@ -1456,9 +1456,9 @@
           <div class="hand__row hand__row--head"><span>${pg.extra.cols[0]}</span><span>${S.I('sparkles', 14)}${pg.extra.cols[1]}</span><span>${S.I('circle-check', 14)}${pg.extra.cols[2]}</span></div>${pg.extra.items.map(([t, ai, ok]) => `
           <div class="hand__row">
             <h3 class="hand__team">${t}</h3>
-            <p class="hand__draft"><span class="hand__tag">${S.I('sparkles', 12)}AI draft</span>${ai}</p>
+            <p class="hand__draft"><span class="hand__tag">${S.I('sparkles', 12)}${pg.extra.cols[1]}</span>${ai}</p>
             <span class="hand__arrow" aria-hidden="true">${S.I('arrow-right', 18)}</span>
-            <p class="hand__ok"><span class="hand__tag">${S.I('check', 12)}Signed off</span>${ok}</p>
+            <p class="hand__ok"><span class="hand__tag">${S.I('check', 12)}${pg.extra.cols[2]}</span>${ok}</p>
           </div>`).join('')}
         </div>` : pg.extra.type === 'roles' ? `<div class="tp-roles">${pg.extra.items.map(([ic, t, d], i) => `
           <article class="tp-role r up" style="--rd:${(i % 3) * .06}s"><span class="tp-role__ico">${S.I(ic, 22)}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}

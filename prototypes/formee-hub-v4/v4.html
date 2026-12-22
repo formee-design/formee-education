@@ -18,7 +18,7 @@
   Formee store v3, home page. Yesterday's hub (v2-hub.html) merged with the CEO's site (by Zubair/formee-ai-site 2).
   Header, footer and the closing call to action come from site.js; data from data.js; tool illustrations from scenes.js.
 -->
-<body>
+<body data-page="home">
   <!-- Hero (2026-12-02): B · Ripple is the main hero, the only one shown. The A · Orbit hero and the version switcher are off
        (hero-orbit-plus.js is not loaded; ?hero and the saved formeeHero choice are ignored). B sets data-hero="d" before store.js runs.
        Hero chips stay hidden (#heroOrbit is display: none under data-hero="d"). From now on, hero updates go to B only.
@@ -156,7 +156,7 @@
       <div class="container">
         <div class="section-head section-head--center">
           <!-- "Pricing" eyebrow off like Figma 223:69665 (Show eyebrow = false, 12/08) -->
-          <h2 class="r up" style="--rd:.06s">Simple pricing, per tool.</h2>
+          <h2 class="r up" style="--rd:.06s">Simple pricing,<br class="m-br"> per tool.</h2>
           <p class="r up" style="--rd:.12s">Pay per tool, save with an industry bundle or annual billing.</p>
         </div>
         <!-- Pricing summary (2026-12-03): the pricing page is now a price list by industry, so the home shows three facts instead of tier cards.

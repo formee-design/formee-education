@@ -1,5 +1,5 @@
 /* =====================================================================
-   Formee hub v4 · mobile (375 to 767). Loaded last on every page.
+   Formee hub v4 · mobile (designed and checked at 390, works from 375 to 767). Loaded last on every page.
    Rules (Yejin, 2026-12-22): text 14px or larger, side padding 20,
    40 to 48 between sections, 16 to 20 inside a block, header 64,
    buttons and inputs at least 48 tall. Copy is the same as desktop
@@ -60,7 +60,7 @@ html {
   .hub-nav { display: none; }
   .hub-header .store-login, .hub-header .store-start { display: none; }
   .hub-header__right.store-actions { gap: 0; }
-  .store-search, .store-cart, .hub-burger { display: flex; align-items: center; justify-content: center; width: var(--m-tap); height: var(--m-tap); }
+  .store-search, .store-cart, .hub-burger { display: flex; align-items: center; justify-content: center; width: var(--spacing-4xl); height: var(--m-tap); margin: 0; } /* 12/23 user: 40 wide x 48 tall, icons 16 apart; PC margins (4, 12) removed so gaps are even */
   .acct-menu__btn { min-width: var(--m-tap); height: var(--m-tap); justify-content: center; }
   .acct-menu__name, .acct-menu__chev { display: none; }
 
@@ -188,6 +188,120 @@ html {
   .offer-row__tools { grid-column: 1; }
   .offer-row > .arrow, .offer-row > svg:last-child { grid-column: 2; grid-row: 2 / 4; align-self: center; }
 
+  /* Semester timeline (LMS): a later PC rule (.sem__row 340px 1fr) squeezed the weeks to 0 wide on phones.
+     Back to the original phone layout from store.css: label 220 + weeks 640, the timeline scrolls sideways. */
+  .sem__row { grid-template-columns: 220px 640px; }
+
+  /* ---------- Home: sections 56 top and bottom (12/23, user) ----------
+     Each section after the hero gets spacing-6xl (56) above and below its content, colour sections included,
+     in place of the PC-sized 128 to 224. #faq is named to beat .gs-sec + .pricing + .faq (256 on PC). */
+  body[data-page="home"] main > section:not(.hero), body[data-page="home"] main > #faq { margin-top: 0; padding-top: var(--spacing-6xl); padding-bottom: var(--spacing-6xl); }
+
+  /* ---------- Home: Why Formee cards (12/23, user: smaller icon, closer text, smaller box) ----------
+     Icon on the left (32), title and line on the right, 20 inside, 16 between icon and text. */
+  .problem-card { display: grid; grid-template-columns: var(--spacing-3xl) minmax(0, 1fr); column-gap: var(--spacing-lg); align-items: start; padding: var(--spacing-xl); border-radius: var(--radius-2xl); }
+  .problem-card__icon { grid-row: span 2; }
+  .problem-card__icon .lc { width: var(--spacing-3xl); height: var(--spacing-3xl); }
+  .problem-card h3 { margin-top: 0; font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
+  .problem-card p { grid-column: 2; margin-top: var(--spacing-xs); }
+
+  /* ---------- Home: industry photo cards as rows (12/23, user) ----------
+     Photo on the left (96 square), name, line and tool count on the right; 16 inside and between.
+     8 rows are about as tall as 3 of the PC-style cards. 96 = spacing-5xl x 2 (no single token). */
+  .ind-tile--photo { display: grid; grid-template-columns: calc(var(--spacing-5xl) * 2) minmax(0, 1fr); align-items: center; gap: var(--spacing-lg); padding: var(--spacing-lg); }
+  .ind-tile--photo .ind-tile__photo { width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius-xl); overflow: hidden; }
+  .ind-tile--photo .ind-tile__photo::after { display: none; }
+  .ind-tile__body { padding: 0; }
+  .ind-tile--photo .ind-tile__name { font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
+  .ind-tile--photo .ind-tile__foot { align-items: center; padding-top: var(--spacing-xs); }
+  .ind-tile--photo .ind-tile__go { width: auto; height: auto; background: none; opacity: 1; transform: none; color: var(--color-neutral-500); } /* 12/23 user: arrow easier to see */
+
+  /* ---------- Home: Safe AI by design pictures (12/23, user: a little flatter) ----------
+     411 / 320 on PC; 3 / 2 on phones. The drawing inside stays the same size and centred. */
+  /* Why Formee: cards -> divider -> "Formee brings it together." was 96 + 200 + 64 = 360; on phones 40 + 96 + 40 (12/23 user).
+     The divider still draws down as you scroll. */
+  .together__line { margin-top: var(--spacing-4xl); height: calc(var(--spacing-5xl) * 2); }
+  .together { margin-top: var(--spacing-4xl); }
+  .trust-art__panel { aspect-ratio: 3 / 2; }
+  .trust-art > h3 { margin-top: var(--spacing-md); } /* 24 -> 12 so the title reads as the picture's caption (12/23 user) */
+
+  /* ---------- Line breaks only on phones (<br class="m-br">); hidden on PC below ---------- */
+  br.m-br { display: inline; }
+
+  /* ---------- Every tool, by industry (home and Products): chips (12/23, user) ----------
+     The Industries cards above are already a vertical list, so here the industries are one row of slim chips
+     that scrolls sideways to the screen edge. The panel below shows
+     the chosen industry. PC keeps the pinned list + panel. */
+  .tool-explore { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+  .tool-explore__nav { flex-direction: row; gap: var(--spacing-sm); overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--hub-gutter) * -1); padding: 0 var(--hub-gutter); scroll-padding: 0 var(--hub-gutter); }
+  .tool-explore__nav::-webkit-scrollbar { display: none; }
+  .tool-explore__nav { align-items: center; }
+  .tool-explore__ind--crm { margin: 0; }
+  .tool-explore__ind--crm::before { display: none; }
+  .tool-explore__ind { flex: none; gap: var(--spacing-sm); min-height: var(--m-tap); padding: 0 var(--spacing-lg); border: var(--border-width-1) solid var(--color-neutral-200); border-radius: var(--radius-full); background: var(--color-neutral-0); box-shadow: none; }
+  .tool-explore__ind-icon, .tool-explore__ind.is-on .tool-explore__ind-icon { width: auto; height: auto; background: none; color: inherit; } /* 12/23 user: icon same colour as the chip text */
+  .tool-explore__ind-name { flex: none; white-space: nowrap; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+  .tool-explore__ind-count { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+  .tool-explore__ind.is-on { border-color: var(--color-neutral-900); background: var(--color-neutral-900); color: var(--color-neutral-0); }
+  .tool-explore__ind.is-on .tool-explore__ind-icon { color: var(--color-neutral-0); }
+  .tool-explore__ind.is-on .tool-explore__ind-count { color: var(--color-neutral-300); }
+  /* 12/23 user: no box around the panel; its colour band runs edge to edge, tool cards stay white boxes */
+  .tool-explore__panel { margin: 0 calc(var(--hub-gutter) * -1); padding: var(--spacing-4xl) var(--hub-gutter); border: 0; border-radius: 0; }
+  body[data-page="home"] .tool-explore__panel { padding-top: var(--spacing-6xl); padding-bottom: var(--spacing-6xl); } /* home: 56 like the other sections (12/23 user) */
+  /* the colour band meets the next section with no white strip in between */
+  body[data-page="home"] main > #toolsExplore { padding-bottom: 0; }
+  /* home section heads (12/23 user, after comparing with decagon.ai): title stays 36 for emphasis; the line under it
+     is smaller (18/28 -> 16/24) and sits close to it (20 -> 8) so title + line read as one group; 40 to the content below. */
+  body[data-page="home"] main .section-head { margin-bottom: var(--spacing-4xl); }
+  body[data-page="home"] main .section-head > h2 + p { margin-top: var(--spacing-sm); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  body[data-page="home"] main .gs-split { row-gap: var(--spacing-3xl); }
+  body[data-page="home"] main .gs-split__head .section-head + .btn { margin-top: 0; }
+  body[data-page="home"] main #pricing .price-sum { margin-top: 0; }
+  /* Safe AI under it (12/23 user): white only on the left at the seam; the rose glow starts lower (top padding x 2).
+     The right side keeps its tint right up to the top. */
+  body[data-page="home"] main > #trust {
+    background:
+      radial-gradient(70% calc(var(--spacing-6xl) * 2) at 0% 0%, var(--color-neutral-0) 0%, transparent 100%),
+      radial-gradient(50% 55% at 0% calc(var(--spacing-6xl) * 2), color-mix(in srgb, var(--color-scale-rose-100) 35%, transparent) 0%, transparent 100%),
+      linear-gradient(150deg, var(--color-neutral-50) 0%, var(--color-neutral-50) 45%, color-mix(in srgb, var(--color-neutral-50) 70%, var(--color-scale-purple-100)) 100%);
+  }
+
+  /* ---------- Home: readability pass (12/23, user: whole home, text, spacing, layout) ----------
+     Three text levels: hero 44, section titles 36, everything inside a section 22 or less. Small grey text is one
+     or two steps darker (neutral/500 on white is about 3:1, 600 about 5:1). Copy and order are unchanged. */
+  body[data-page="home"] .hero__sub { font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
+  body[data-page="home"] main .eyebrow { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
+  body[data-page="home"] main .eyebrow + h2 { margin-top: var(--spacing-sm); }
+  /* Why Formee: the statement was 40, bigger than the section titles, and ran to 6 lines */
+  body[data-page="home"] #why .statement, body[data-page="home"] .together b { font-size: var(--hub-font-size-d3); line-height: 1.15; }
+  body[data-page="home"] .together { gap: var(--spacing-sm); }
+  /* no single word left alone on the last line */
+  body[data-page="home"] #why .statement, body[data-page="home"] .together span, body[data-page="home"] main .section-head > p, body[data-page="home"] .problem-card p, body[data-page="home"] .trust-art p { text-wrap: balance; }
+  body[data-page="home"] .ind-tile__tag, body[data-page="home"] .ind-tile__count { color: var(--color-neutral-600); }
+  /* Every tool: the panel title sits under the section title, not beside it */
+  body[data-page="home"] .tool-explore__head h3 { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); }
+  body[data-page="home"] .tool-explore__head p { margin-top: var(--spacing-sm); }
+  body[data-page="home"] .tool-explore__list { margin-top: var(--spacing-xl); }
+  /* Get started: same number column in every row, number level with the title */
+  body[data-page="home"] .gs-row, body[data-page="home"] .gs-row:not(.x) { grid-template-columns: var(--spacing-3xl) minmax(0, 1fr); align-items: start; }
+  body[data-page="home"] .gs-row__num { color: var(--color-neutral-500); font-size: var(--font-size-display-xs); line-height: var(--line-height-display-xs); }
+  /* Pricing: the figure stays 40, the lines around it move closer */
+  body[data-page="home"] .price-sum__card { gap: var(--spacing-xs); }
+  body[data-page="home"] .price-sum__big { margin-top: 0; }
+  body[data-page="home"] .price-sum__big small { color: var(--color-neutral-600); }
+  /* FAQ: more questions per screen, the answer close to its question */
+  body[data-page="home"] .faq__list { margin-top: var(--spacing-4xl); }
+  body[data-page="home"] .faq-q button { padding: var(--spacing-xl) 0; gap: var(--spacing-lg); font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
+  body[data-page="home"] .faq-a p { padding-bottom: var(--spacing-xl); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  /* Closing banner: 20 at the sides so the text and buttons get the width */
+  body[data-page="home"] .cta-band__box { padding: var(--spacing-4xl) var(--spacing-xl); }
+  /* Footer: Industries on the left, Explore and Company stacked on the right */
+  body[data-page="home"] .footer__grid--store { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: var(--spacing-3xl) var(--spacing-xl); }
+  body[data-page="home"] .footer__brand, body[data-page="home"] .footer__bottom { grid-column: 1 / -1; }
+  body[data-page="home"] .footer__brand + .footer__col { grid-column: 1; grid-row: 2 / 4; }
+  body[data-page="home"] .footer__brand ~ .footer__col:not(.footer__brand + .footer__col) { grid-column: 2; }
+  body[data-page="home"] .footer__col a, body[data-page="home"] .footer__bottom small { color: var(--color-neutral-700); }
+
   /* ---------- Tool illustrations on mobile (user 12/22: keep the PC picture, only smaller) ----------
      The scene is drawn at its PC size (stage 612 wide, 16:11, scene inset 8% 6%) and scaled down as one picture.
      The empty space around the cards is cropped (user 12/22): pages.js measures the cards, scales them to the
@@ -199,3 +313,6 @@ html {
   .tp-row__stage.m-fit { aspect-ratio: auto; height: var(--fit-h, auto); }
   .tp-row__stage.m-fit .scene { inset: auto; left: 0; top: 0; width: calc(612px * .88); height: calc(612px * 11 / 16 * .84); transform: translate(var(--fit-x, 0), var(--fit-y, 0)) scale(var(--fit, 1)); transform-origin: 0 0; }
 }
+
+/* PC: phone-only line breaks are off */
+.m-br { display: none; }

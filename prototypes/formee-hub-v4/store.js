@@ -400,7 +400,8 @@
     if (w.startsWith('*')) accent = true;
     const cls = accent ? 'w w--accent' : 'w';
     if (/\*[.,]?$/.test(w)) accent = false;
-    return `<span class="${cls}">${w.replace(/\*/g, '')}</span>`;
+    // Phones: a new line after each phrase (.m-br is off on PC)
+    return `<span class="${cls}">${w.replace(/\*/g, '')}</span>${/[.,]$/.test(w) ? '<br class="m-br">' : ''}`;
   }).join(' ');
 
   /* ---------- Shared chrome ---------- */

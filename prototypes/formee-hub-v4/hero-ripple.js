@@ -55,7 +55,7 @@
   const SPOT_R = 90;       // hover spotlight radius (px, gaussian sigma)
   const SPOT_GAIN = .2;    // how much the squares under the cursor swell and brighten (barely there: a quarter of the first try, 2026-11-27)
 
-  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, calm = 0, r0 = 0, navB = 86, raf = 0, visible = true, cols = 0, rowsN = 0, twA, twP, twS;
+  let mobile = false, sig0 = SIG0, sigMin = 8, ampK = 1, grow = GROW, W = 0, H = 0, dpr = 1, cx = 0, cy = 0, calm = 0, r0 = 0, navB = 86, raf = 0, visible = true, cols = 0, rowsN = 0, twA, twP, twS;
   const rings = [];
   const spot = { x: 0, y: 0, tx: 0, ty: 0, a: 0, on: false }; // follows the cursor with a little lag, fades in and out
   let tStart = performance.now(), nextDrop = 0;
@@ -74,6 +74,12 @@
     r0 = (Math.max(R - L, B - T) / 2 / z + 32) * .8; // 80% of a circle that fully clears the copy
     navB = (document.querySelector('.hub-header') || { offsetHeight: 86 }).offsetHeight; // keep the nav labels clean
     calm = r0; // quiet zone behind the copy
+    // Phones (12/23, user: rings were invisible). The copy fills the width, so the start circle above already reached the
+    // screen edge and the rings faded out at once. Start them on a smaller circle and let them fade towards the far corner.
+    mobile = W < 768;
+    if (mobile) { r0 = W * .3; calm = r0 * .9; }
+    // Phones: same spacing, speed and timing as PC, but the rings are thinner (half width) and lighter (about 55%)
+    sig0 = mobile ? SIG0 / 2 : SIG0; sigMin = mobile ? 4 : 8; ampK = mobile ? .55 : 1; grow = mobile ? GROW * .5 : GROW;
     // Sparkles: a random tenth of the grid squares, each with its own phase and tempo
     cols = Math.ceil(W / GAP); rowsN = Math.ceil(H / GAP);
     const n = cols * rowsN;
@@ -93,10 +99,10 @@
       const age = t - g.born; if (age < 0) continue;
       const trav = age * SPEED, r = g.start + trav;
       // swells in gently at its start circle; fades to almost nothing as it nears the left and right edges
-      const edge = Math.max(g.x, W - g.x), e = Math.min(1, Math.max(0, (r - edge * .78) / (edge * .24)));
-      const a = g.amp * Math.exp(-trav / DECAY) * Math.min(1, age / 1.2) * (1 - e * e * (3 - 2 * e));
+      const edge = mobile ? Math.hypot(Math.max(g.x, W - g.x), Math.max(g.y, H - g.y)) : Math.max(g.x, W - g.x), e = Math.min(1, Math.max(0, (r - edge * .78) / (edge * .24)));
+      const a = ampK * g.amp * Math.exp(-trav / DECAY) * Math.min(1, age / 1.2) * (1 - e * e * (3 - 2 * e));
       if (a < .02 && age > 1.2) continue;
-      live.push({ x: g.x, y: g.y, r, a, s: 8 + (SIG0 - 8) * Math.exp(-trav / 300) }); // thick band at the start circle, thinning clearly as it spreads (2026-11-27: min 8px, half width halves about every 210px)
+      live.push({ x: g.x, y: g.y, r, a, s: sigMin + (sig0 - sigMin) * Math.exp(-trav / 300) }); // thick band at the start circle, thinning clearly as it spreads (2026-11-27: min 8px, half width halves about every 210px)
     }
     for (let i = rings.length - 1; i >= 0; i--) { const age = t - rings[i].born; if (rings[i].start + age * SPEED > Math.hypot(W, H) + 200) rings.splice(i, 1); }
 
@@ -144,7 +150,7 @@
         let a = .07 * (.4 + .6 * m) * nv + hgt * 1.05 + Math.max(shade, 0) * .55 - Math.max(-shade, 0) * .15 + tw * TW_GAIN;
         if (a < .03) continue;
         a = Math.min(1, a);
-        const sz = SQ + hgt * GROW + Math.max(shade, 0) * .3 + tw * .6;
+        const sz = SQ + hgt * grow + Math.max(shade, 0) * .3 + tw * .6;
         const len = Math.hypot(ox, oy) || 1;
         const px = x + ox / len * push * PUSH * k, py = y + oy / len * push * PUSH * k;
         // highlights go white; otherwise colour follows the horizontal position

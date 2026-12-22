@@ -749,8 +749,10 @@ window.FSite = (() => {
     new MutationObserver(moreAll).observe($('#toolExplore'), { subtree: true, attributeFilter: ['hidden'] });
     addEventListener('resize', moreAll);
     moreAll();
+    // Phones (12/23, user): no pinning, the industries are a row of chips; the tapped chip scrolls into view
+    const toggle = i => { show(i); inds[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
     inds.forEach((b, i) => b.addEventListener('click', () => {
-      if (!pinned()) return show(i);
+      if (!pinned()) return toggle(i);
       const y = scroller.getBoundingClientRect().top + scrollY + span() * (i + .5) / N;
       scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     }));
