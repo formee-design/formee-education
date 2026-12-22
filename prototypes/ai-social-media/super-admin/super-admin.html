@@ -1611,13 +1611,13 @@ function renderPurchases(a){
   if (!list.length) return `<div class="empty-state-panel"><div class="empty-state empty-state--section"><span class="empty-state__glyph"><img src="${IC}nav-billing.svg" alt=""></span><div class="empty-state__text"><p class="empty-state__title">No credit purchases yet.</p><p class="empty-state__body">Purchases show up here once this account buys credits.</p></div></div></div>`;
   const bal = list.reduce((s, p) => s + remaining(p), 0), bought = list.reduce((s, p) => s + p.credits, 0), paid = list.reduce((s, p) => s + p.paid, 0);
   const refunded = list.filter(p => p.status === 'refunded').reduce((s, p) => s + p.paid, 0), pending = list.filter(p => p.status === 'pending').reduce((s, p) => s + p.paid, 0);
-  const ok = list.filter(p => p.status === 'paid' && p.used === 0).length;
+  const open = p => p.status === 'paid' || p.status === 'failed';
+  const ok = list.filter(p => open(p) && p.used === 0).length;
   const stat = (icon, v, l, c) => `<div class="stats-summary__stat"><div class="stats-summary__icon"><img src="${IC}${icon}" alt=""></div><div class="stats-summary__text"><p class="stats-summary__value">${v}</p><p class="stats-summary__label">${l}</p><p class="stats-summary__caption">${c}</p></div></div>`;
   const paidCap = [refunded ? usd(refunded) + ' refunded' : '', pending ? usd(pending) + ' pending' : ''].filter(Boolean).join(' · ') || 'Lifetime';
   const action = p => {
-    if (p.status === 'paid' && p.used === 0) return `<button type="button" class="text-btn text-btn--24" onclick="refundAsk('${a.id}','${p.id}')">Refund</button>`;
-    if (p.status === 'paid') return `<span class="sa-tip" title="Credits already used. A purchase can only be refunded while all of its credits are unused."><button type="button" class="text-btn text-btn--24" disabled>Refund</button></span>`;
-    if (p.status === 'failed') return `<button type="button" class="text-btn text-btn--24" onclick="retryRefund('${p.id}')">Retry</button>`;
+    if (open(p) && p.used === 0) return `<button type="button" class="text-btn text-btn--24" onclick="refundAsk('${a.id}','${p.id}')">Refund</button>`;
+    if (open(p)) return `<span class="sa-tip" title="Credits already used. A purchase can only be refunded while all of its credits are unused."><button type="button" class="text-btn text-btn--24" disabled>Refund</button></span>`;
     return '';
   };
   const rf = p => REFUNDS.find(r => r.pu === p.id);
@@ -1649,7 +1649,7 @@ function renderRefunds(){
       <div class="sa-c rf-by">${esc(r.by)}</div>
       <div class="sa-c rf-status">${chipOf(RF_CHIP[r.status], r.err || '')}</div>
       <div class="sa-c rf-at sa-mute">${r.at}</div>
-      <div class="sa-c end rf-act">${r.status === 'failed' ? `<button type="button" class="text-btn text-btn--24" onclick="retryRefund('${r.pu}')">Retry</button>` : ''}</div>
+      <div class="sa-c end rf-act"></div>
     </div>`; };
   return head('Refunds', 'Every credit refund across all accounts. Newest first. Start a refund from an account’s Purchases tab.') +
     `<div class="sa-bar">${seg([['all', 'All', REFUNDS.length], ['pending', 'Pending', n('pending')], ['completed', 'Completed', n('completed')], ['failed', 'Failed', n('failed')]], S.rfilter, 'rfilter')}${search('Search by account, email or purchase ID', S.rq, 'rfQ')}</div>
@@ -1691,11 +1691,6 @@ function doRefund(){
   REFUNDS.unshift({ acc, pu, reason, by:S.name, at:'Nov 26, 2026 · 10:12 AM', status:'pending' });
   closeLayer(); render(); toast(`Refund requested for #${pu}`);
   settle(pu);
-}
-function retryRefund(pu){
-  const r = REFUNDS.find(x => x.pu === pu), p = purchase(r.acc, pu);
-  r.status = 'pending'; r.err = null; r.at = 'Nov 26, 2026 · 10:12 AM'; p.status = 'pending';
-  render(); toast(`Retrying refund for #${pu}`); settle(pu);
 }
 function settle(pu){
   setTimeout(() => { const r = REFUNDS.find(x => x.pu === pu), p = purchase(r.acc, pu); if (r.status !== 'pending') return; r.status = 'completed'; p.status = 'refunded'; render(); toast(`Refund completed for #${pu}`); }, 4000);
