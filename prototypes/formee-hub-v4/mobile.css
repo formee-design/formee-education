@@ -811,6 +811,10 @@ html {
   /* AI CRM: the points, then the product screen as one picture; the shared core as a plain list */
   body[data-mtool] .crm-basics .cbt-head .tp-statement__title { font-size: var(--hub-font-size-d3); line-height: 1.05; }
   body[data-mtool] .crm-basics .cbt-head .tp-sub { margin-top: var(--spacing-sm); }
+  /* 12/23 user: AI CRM main page follows the industry pages: 4:3 banner with 16 corners, section title on the left above its list */
+  body[data-tool="ai-crm"] .page-hero .ind-hero-photo { margin-top: var(--spacing-4xl); aspect-ratio: 4 / 3; border-radius: var(--radius-2xl); }
+  body[data-tool="ai-crm"] .page-hero .ind-hero-photo img { object-position: 9% 30%; }
+  body[data-tool="ai-crm"] .crm-basics .cbt-head, body[data-tool="ai-crm"] .crm-basics .cbt-head :is(.tp-statement__title, .tp-sub) { margin-inline: 0; text-align: left; }
   body[data-mtool] .crm-basics .cbt { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-3xl); margin-top: var(--spacing-2xl); padding-block: 0; padding-inline: var(--hub-gutter); }
   body[data-mtool] .cbt-leg { display: grid; gap: var(--spacing-xl); }
   body[data-mtool] .cbt-leg li { gap: var(--spacing-md); padding: 0; background: none; }
