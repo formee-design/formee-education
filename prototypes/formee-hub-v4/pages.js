@@ -546,7 +546,7 @@
     const n = list.length;
     const thumbs = !noThumbs && IND_THUMBS.includes(b.id);
     return `<div class="ind-tools ind-tools--${n === 1 ? 'one' : n === 2 ? 'two' : 'many'}">${list.map((p, i) => `
-          <article class="ind-tool${thumbs ? ' ind-tool--thumb' : ''} r up" data-ind="${b.id}" style="${vars(b)};--rd:${(i % 3) * .06}s">
+          <article class="ind-tool${thumbs ? ' ind-tool--thumb' : ''}${n > IND_FOLD.over && i >= IND_FOLD.show ? ' is-extra' : ''} r up" data-ind="${b.id}" style="${vars(b)};--rd:${(i % 3) * .06}s">
             ${!thumbs ? '' : IND_THUMB_ROW.includes(p.slug) && p.rowScene ? `<div class="ind-tool__thumb ind-tool__thumb--row" aria-hidden="true"><div class="scene is-active scene--still scene--free">${SCENES[p.rowScene]()}</div></div>`
               : IND_THUMB[p.slug] ? `<div class="ind-tool__thumb" aria-hidden="true">${SCENES[IND_THUMB[p.slug]]()}</div>`
               : p.rowScene ? `<div class="ind-tool__thumb" aria-hidden="true"><div class="ind-tool__stage"><div class="scene is-active scene--still scene--free">${SCENES[p.rowScene]()}</div></div></div>` : ''}
@@ -557,7 +557,8 @@
             <ul class="ind-tool__list">${p.highlights.map(([t]) => `<li>${S.I('check', 16)}<b>${t}</b></li>`).join('')}</ul>
             <div class="ind-tool__btns">${p.external || p.status ? toolBtns(b, p) : `<a class="btn btn--md btn--outline" href="${U.tool(p)}"><span>View ${p.short}</span>${ARROW}</a>`}</div>
           </article>`).join('')}
-        </div>`;
+        </div>${n > IND_FOLD.over ? `
+        <button class="ind-tools__all" type="button">Show all ${n} tools ${S.I('chevron-down', 18)}</button>` : ''}`;
   };
   const toolRowsLegacy = b => `
         <div class="tool-rows">${b.products.map((p, i) => `
@@ -576,6 +577,7 @@
   R.industry = () => {
     const b = BUSINESSES.find(x => x.id === q.get('id')) || BUSINESSES[0];
     document.title = `AI tools for ${b.name} · Formee`;
+    document.body.dataset.industry = b.id; // lets the CSS style one industry on its own
     const n = b.products.length;
     // Prototype only (2026-12-04, for design review): Education and HR compare three tool-list designs with a chip at the bottom right.
     // ?v=rows = original big rows, ?v=icons = cards with icons only (like Security and the other industries), ?v=thumbs (default) = cards with drawings.
@@ -1908,6 +1910,10 @@
 
   /* ---------- Page behaviours ---------- */
   // Industries page on phones: open a folded tool list
+  $$('.ind-tools__all').forEach(bt => bt.addEventListener('click', () => {
+    bt.previousElementSibling.classList.add('is-open'); bt.hidden = true;
+    dispatchEvent(new Event('resize')); // the drawings of the new cards get their scale
+  }));
   $$('.ind-big__all').forEach(bt => bt.addEventListener('click', () => {
     const ul = bt.previousElementSibling;
     ul.classList.add('is-open'); bt.hidden = true;
@@ -2063,6 +2069,17 @@
   // (mobile.css .m-fit). The empty space around the cards is cropped: the cards' box (clamped to the PC stage,
   // so pieces that bleed off at PC still bleed off) is scaled to the stage width minus 20 a side, and the stage
   // takes that height. PC stage: 612 x 420.75, scene inset 8% 6%. Only the pages listed here, one industry at a time.
+  // Industry page tool cards (12/23, user): the drawings are made for the PC card, so on phones each keeps a PC-like width
+  // and is scaled down as one picture (mobile.css: zoom var(--k)). Two-column cards are wider on PC than three-column ones.
+  if (page === 'industry') {
+    const mq = matchMedia('(max-width: 767px)');
+    // Photo scenes fill the whole PC card (629 in two columns); the drawn ones sit in the middle, so they can be a little larger.
+    const fitThumbs = () => $$('.ind-tool--thumb').forEach(c => {
+      const w = c.closest('.ind-tools--many') ? 412 : $('.ind-tool__thumb .scene, .ind-tool__thumb img', c) ? 629 : 520;
+      if (mq.matches) c.style.setProperty('--k', (c.clientWidth / w).toFixed(4)); else c.style.removeProperty('--k');
+    });
+    fitThumbs(); addEventListener('resize', fitThumbs);
+  }
   const FIT_TOOLS = ['hr-module', 'crew-os'];
   if (page === 'tool' && FIT_TOOLS.includes(document.body.dataset.tool)) {
     const mq = matchMedia('(max-width: 767px)');

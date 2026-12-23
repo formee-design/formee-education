@@ -31,6 +31,12 @@
 - 12/23 메뉴: 산업 8개는 아이콘 + 설명, "All ..."은 목록 맨 끝 회색 박스(높이 56), AI CRM 옆 "19 editions" 파란 칩.
 - 12/23 Industries: 툴이 6개보다 많은 카드는 4개만 보이고 "Show all N tools"(모바일 전용 문구). 산업 이동 칩은 넣었다가 뺌(칩은 골라 보기에만 사용).
 - 12/23 All tools: 칩은 가로 한 줄 + 헤더 아래 고정, 툴 카드는 홈과 같은 가로형. 히어로 설명에서 칩까지 40, 칩에서 목록까지 32.
+- 라운드: 카드 안 사진 12, 카드와 배너 사진과 그림 박스 16, 마지막 배너 24. 높이가 아니라 크기 단계로 정함.
+- 12/23 Industries 카드 간격 32 + 옅은 그림자.
+- 12/23 산업 페이지 8개 공통(HR에서 확정 후 적용): 배너 4:3, 툴 카드는 그림 + 이름 + 설명 + 화살표(카드 전체가 링크, 체크 목록은 제품 페이지에만), 툴 7개 이상이면 4개만 보이고 "Show all N tools", 가격 아래 문구와 버튼 가운데, 다른 산업은 정사각형 사진 위에 이름을 올린 가로 스크롤 카드.
+- 산업 페이지 가격 카드는 값만 바꿈(여백 20, 간격 16, 글자 16, 번들 이름 18). Figma Bundle Pricing Card(46:78873)에 Device=Mobile 변형을 나중에 추가할 예정이라 구조는 유지.
+- 12/23 FAQ(홈, Pricing, 제품 페이지): 질문 16/24, 답변 16/24 neutral-600, 제목 36 가운데, 모바일은 모두 닫힌 상태로 시작(PC는 첫 번째 열림, site.js faqHTML).
+- 확인 필요: 모바일에서 옆으로 넘치는 제품 페이지 14개(agricore, autopulse, buildpulse, carepulse, closebird, homereel, hospitalitypulse, legalcrm, marine-crm, posthub, pulse-ledger, sports-crm, zira, defence-crm).
 - 남은 일: AI CRM 19개 접을지 여부, 다른 페이지 섹션 여백, HR Module과 Crew OS 외 툴 그림, CloseBird / PostHub / AI CRM 도식.
 
 # Formee Hub 작업 메모

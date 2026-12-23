@@ -299,9 +299,11 @@ window.FSite = (() => {
       <p>${d}</p>
     </article>`).join('');
 
+  // Phones (12/23, user): every answer starts closed; PC keeps the first one open
+  const faqFirst = matchMedia('(max-width: 767px)').matches ? -1 : 0;
   const faqHTML = list => list.map(([q, a], i) => `
-    <div class="faq-q${i === 0 ? ' open' : ''}">
-      <button type="button" aria-expanded="${i === 0}"><span>${q}</span>${I('chevron-down', 24, 'faq-q__chev')}</button>
+    <div class="faq-q${i === faqFirst ? ' open' : ''}">
+      <button type="button" aria-expanded="${i === faqFirst}"><span>${q}</span>${I('chevron-down', 24, 'faq-q__chev')}</button>
       <div class="faq-a"><div><p>${a.replace('{tools}', TOOLS)}</p></div></div>
     </div>`).join('');
 

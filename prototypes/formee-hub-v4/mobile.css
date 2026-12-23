@@ -148,6 +148,7 @@ html {
   .pricing-controls, .pricing-controls--split { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
   .pricing-controls--split .ind-select, .ind-select { margin-left: 0; flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
   .ind-select select { width: 100%; }
+  .ind-select svg { top: auto; bottom: var(--spacing-md); } /* the label sits above, so the arrow lines up with the box */
   .v2-std2 { grid-template-columns: minmax(0, 1fr); }
   .v2-std2__head, .v2-std2__plan { padding: var(--spacing-xl); }
   .v2-std2__plan { border-left: 0; border-top: var(--border-width-1) solid var(--color-neutral-150); }
@@ -303,19 +304,23 @@ html {
   body[data-page="home"] .price-sum__card { gap: var(--spacing-xs); }
   body[data-page="home"] .price-sum__big { margin-top: 0; }
   body[data-page="home"] .price-sum__big small { color: var(--color-neutral-600); }
-  /* FAQ: more questions per screen, the answer close to its question */
+  /* FAQ, every page (12/23, user): questions 16, answers neutral-600, all closed at first (site.js faqHTML) */
   body[data-page="home"] .faq__list { margin-top: var(--spacing-4xl); }
-  body[data-page="home"] .faq-q button { padding: var(--spacing-xl) 0; gap: var(--spacing-lg); font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
-  body[data-page="home"] .faq-a p { padding-bottom: var(--spacing-xl); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  body:is([data-page="pricing"], [data-page="tool"]) .faq .faq__grid { gap: 0; }
+  body:is([data-page="pricing"], [data-page="tool"]) .faq .faq__head { text-align: center; }
+  body:is([data-page="pricing"], [data-page="tool"]) .faq .faq__head h2 { font-size: var(--hub-font-size-d3); line-height: 1.06; text-wrap: balance; }
+  body:is([data-page="pricing"], [data-page="tool"]) .faq .faq__list { margin-top: var(--spacing-4xl); }
+  body:is([data-page="home"], [data-page="pricing"], [data-page="tool"]) .faq-q button { padding: var(--spacing-xl) 0; gap: var(--spacing-lg); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  body:is([data-page="home"], [data-page="pricing"], [data-page="tool"]) .faq-a p { padding-bottom: var(--spacing-xl); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-600); }
   /* Closing banner: 20 at the sides so the text and buttons get the width */
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .cta-band__box { padding: var(--spacing-4xl) var(--spacing-xl); }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .cta-band__box p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .cta-band__box { padding: var(--spacing-4xl) var(--spacing-xl); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .cta-band__box p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
   /* Footer: Industries on the left, Explore and Company stacked on the right */
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__grid--store { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: var(--spacing-3xl) var(--spacing-xl); }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__brand, body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__bottom { grid-column: 1 / -1; }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__brand + .footer__col { grid-column: 1; grid-row: 2 / 4; }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__brand ~ .footer__col:not(.footer__brand + .footer__col) { grid-column: 2; }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__col a, body:is([data-page="home"], [data-page="industries"], [data-page="products"]) .footer__bottom small { color: var(--color-neutral-700); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .footer__grid--store { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: var(--spacing-3xl) var(--spacing-xl); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .footer__brand, body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .footer__bottom { grid-column: 1 / -1; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .footer__brand + .footer__col { grid-column: 1; grid-row: 2 / 4; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .footer__brand ~ .footer__col:not(.footer__brand + .footer__col) { grid-column: 2; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .footer__col a, body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="industry"]) .footer__bottom small { color: var(--color-neutral-700); }
 
   /* 12/23 user: chips closer to the text above (40 -> 20) */
   body[data-page="home"] main #toolsExplore .section-head { margin-bottom: var(--spacing-xl); }
@@ -329,8 +334,10 @@ html {
   body:is([data-page="industries"], [data-page="products"]) .page-hero__sub { margin-top: var(--spacing-xl); }
   body[data-page="industries"] .page-hero { padding-bottom: var(--spacing-4xl); } /* no chips here: 40 to the cards */
   body[data-page="industries"] .inds-sec { padding-bottom: 0; } /* one 56 gap before the closing banner */
-  body:is([data-page="industries"], [data-page="products"]) .cta-band { padding: var(--spacing-6xl) 0; }
-  body[data-page="industries"] .ind-big-grid { gap: var(--spacing-lg); }
+  body:is([data-page="industries"], [data-page="products"], [data-page="industry"]) .cta-band { padding: var(--spacing-6xl) 0; }
+  body[data-page="industries"] .ind-big-grid { gap: var(--spacing-3xl); } /* 12/23 user: 16 -> 32, cards with a light shadow */
+  body[data-page="industries"] .ind-big { box-shadow: var(--shadow-md); }
+  body[data-page="industries"] .ind-big :is(.ind-big__desc, .ind-big__tool-text small) { text-wrap: pretty; }
   body[data-page="industries"] .ind-big__body { padding: var(--spacing-xl); }
   body[data-page="industries"] .ind-big__name { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); }
   body[data-page="industries"] .ind-big__tools { margin: var(--spacing-lg) 0; padding-top: 0; }
@@ -372,6 +379,103 @@ html {
   body[data-page="products"] .pl-soon .tool-card__go { grid-column: 2; margin: 0; padding-top: var(--spacing-sm); }
   body[data-page="products"] .pl-soon .tool-card__name, body[data-page="products"] .pl-soon .tool-card__desc, body[data-page="products"] .pl-soon .tool-card__go { grid-column: 2 / -1; }
 
+  /* ---------- One industry page (12/23, user): HR first, same rules for all eight ---------- */
+  body[data-page="industry"] .page-hero { padding-top: calc(var(--hub-nav-h) + var(--spacing-6xl)); padding-bottom: 0; }
+  body[data-page="industry"] .page-hero__title { margin-top: var(--spacing-lg); font-size: var(--hub-font-size-d4); line-height: 1.05; }
+  body[data-page="industry"] .page-hero__sub { margin-top: var(--spacing-xl); text-wrap: pretty; }
+  body[data-page="industry"] .page-hero__actions { margin-top: var(--spacing-3xl); }
+  body[data-page="industry"] .ind-hero-photo { margin-top: var(--spacing-4xl); aspect-ratio: 4 / 3; border-radius: var(--radius-xl); } /* 12/23 user: bigger photo, smaller corners */
+  /* The wide PC photos lose their sides here: keep the people in view */
+  body[data-page="industry"] .ind-hero-photo img[src*="hr-banner"] { object-position: 25% 30%; }
+  body[data-page="industry"] .ind-hero-photo img[src*="sales-marketing-banner"] { object-position: 8% 30%; }
+  body[data-page="industry"] .crumbs a { color: var(--color-neutral-600); }
+  body[data-page="industry"] .page-hero + .section { padding: var(--spacing-6xl) 0; }
+  body[data-page="industry"] .page-hero + .section .section-head { margin-bottom: 0; }
+  body[data-page="industry"] .page-hero + .section .section-head p { margin-top: var(--spacing-sm); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); text-wrap: pretty; }
+  /* Tool cards: the drawing keeps its PC layout and is scaled as one picture (--k from pages.js) */
+  body[data-page="industry"] .ind-tools.ind-tools { gap: var(--spacing-lg); }
+  body[data-page="industry"] .ind-tools .ind-tool.ind-tool--thumb { padding: 0 var(--spacing-xl) var(--spacing-xl); border-radius: var(--radius-xl); }
+  body[data-page="industry"] .ind-tools.ind-tools .ind-tool--thumb .ind-tool__thumb { zoom: var(--k, 1); margin: 0 calc(var(--spacing-xl) * -1 / var(--k, 1)) calc(var(--spacing-xl) / var(--k, 1)); }
+  body[data-page="industry"] .ind-tool__name { font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
+  body[data-page="industry"] .ind-tool__sum { text-wrap: pretty; }
+  body[data-page="industry"] .ind-tool__list { margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); }
+  body[data-page="industry"] .ind-tool__btns { padding-top: var(--spacing-xl); }
+  body[data-page="industry"] .ind-tool__btns .btn { width: 100%; height: auto; min-height: var(--m-tap); padding-block: var(--spacing-sm); justify-content: center; text-align: center; }
+  /* Corners by size step (12/23, user): photo inside a card 12, cards and panels 16, closing banner 24 */
+  body[data-page="home"] :is(.price-sum__card, .trust-art__panel), body[data-page="industries"] .ind-big { border-radius: var(--radius-2xl); }
+  body[data-page="industry"][data-industry] .ind-hero-photo, body[data-page="industry"][data-industry] .ind-tools .ind-tool.ind-tool--thumb, body[data-page="industry"][data-industry] .ind-slide, body[data-page="industry"][data-industry] .pr-cards--plans .pr-card { border-radius: var(--radius-2xl); }
+  body[data-page="industry"][data-industry] .ind-slide .ind-slide__photo { border-radius: var(--radius-xl); }
+  /* Every industry page (12/23, user): worked out on HR first, then used on all eight */
+  body[data-industry] .ind-tools.ind-tools:is(.ind-tools--one, .ind-tools--two, .ind-tools--many) { margin-top: var(--spacing-2xl); }
+  /* Tool card = drawing, name, line and an arrow; the whole card is the link. The check list lives on the tool page. */
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool.ind-tool--thumb { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--spacing-lg); }
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool .ind-tool__thumb { grid-column: 1 / -1; }
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool__list { display: none; }
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool__btns { margin: 0; padding: 0; }
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool__btns .btn { position: static; width: auto; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; color: var(--color-neutral-500); }
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool__btns .btn svg { width: 20px; height: 20px; margin: 0; }
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool__btns .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: none; opacity: 1; }
+  /* "AI CRM edition" goes under the name when both do not fit, so the name keeps the full width */
+  body[data-page="industry"][data-industry] .ind-tools .ind-tool__name { flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-sm); } body[data-page="industry"][data-industry] .ind-tools .ind-tool__name:has(.tag--crm) + .ind-tool__sum { margin-top: var(--spacing-sm); }
+  /* More than 6 tools (Sales and Marketing): first 4, then "Show all N tools", like the Industries page */
+  .ind-tools:not(.is-open) > .ind-tool.is-extra { display: none !important; }
+  button.ind-tools__all:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: var(--spacing-xs); width: 100%; min-height: var(--m-tap); margin-top: var(--spacing-lg); padding: 0 var(--spacing-lg); border: 0; border-radius: var(--radius-xl); background: var(--color-neutral-0); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); color: var(--color-neutral-900); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-medium); }
+  /* Pricing */
+  body[data-page="industry"] .ind-pricing.ind-pricing { margin-top: 0; padding: var(--spacing-6xl) 0; }
+  body[data-page="industry"] .ind-pr-head .tp-sub { margin-top: var(--spacing-sm); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); text-wrap: pretty; }
+  body[data-page="industry"] .ind-pr-controls { margin-top: var(--spacing-xl); }
+  body[data-page="industry"] .ind-pr-bill[style*="hidden"] { display: none; } /* no billing choice for this tool: no empty row */
+  body[data-page="industry"] .ind-select { gap: var(--spacing-sm); }
+  body[data-page="industry"] .ind-select select { font-size: var(--font-size-text-xl); }
+  body[data-page="industry"] .ind-pr-pane.ind-pr-pane { margin-top: var(--spacing-2xl); }
+  body[data-page="industry"] .pr-cards { gap: var(--spacing-lg); }
+  body[data-page="industry"] .pr-cards--plans .pr-card { gap: var(--spacing-lg); padding: var(--spacing-xl); }
+  body[data-page="industry"] .pr-cards.pr-cards--plans .pr-card.pr-card > h3 + p { min-height: 0 !important; margin-top: calc(var(--spacing-sm) * -1); }
+  body[data-page="industry"] .pr-card__price small, body[data-page="industry"] .pr-card > p.pr-card__today span { color: var(--color-neutral-600); }
+  body[data-page="industry"] .ind-pricing .pr-foot { align-items: flex-start; gap: var(--spacing-lg); margin-top: var(--spacing-3xl); text-align: left; color: var(--color-neutral-600); }
+  body[data-page="industry"] .ind-pricing .pr-foot .btn { height: var(--m-tap); font-size: var(--font-size-text-xl); }
+  /* Plan cards (12/23, user): only values change, same parts and order as the PC card, so Figma's
+     Bundle Pricing Card (ZwCJ 46:78873) needs just a Device=Mobile variant: padding 20, gap 16, texts 16, bundle name 18, checks gap 8, $0 line 14 */
+  body[data-page="industry"][data-industry] .pr-cards--plans .pr-card > p:not(.pr-card__today), body[data-page="industry"][data-industry] .pr-cards--plans .pr-card .pr-card__price small, body[data-page="industry"][data-industry] .pr-cards--plans .pr-card .pr-card__lines li > :is(span, b), body[data-page="industry"][data-industry] .pr-cards--plans .pr-card .pr-card__checks li, body[data-page="industry"][data-industry] .pr-cards--plans .pr-card .pr-card__bundle > :is(span, small, b) { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  /* pages.js lines the parts up across a PC row (inline heights and button margins); stacked cards do not need it */
+  body[data-page="industry"][data-industry] .pr-cards--plans .pr-card > :not(.btn) { min-height: 0 !important; }
+  body[data-page="industry"][data-industry] .pr-cards--plans .pr-card > .btn { margin-top: 0 !important; }
+  body[data-page="industry"][data-industry] .pr-cards--plans .pr-card .pr-card__label b { font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
+  body[data-page="industry"][data-industry] .pr-cards--plans .pr-card .pr-card__checks { gap: var(--spacing-sm); }
+  body[data-page="industry"][data-industry] .pr-cards--plans .pr-card .pr-card__checks svg { color: var(--color-brand-primary); }
+  body[data-page="industry"][data-industry] .pr-cards--plans .pr-card.is-rec { box-shadow: inset 0 0 0 1.5px var(--color-brand-primary), 0 12px 32px color-mix(in srgb, var(--color-brand-primary) 10%, transparent); }
+  /* Other industries: rows with a small photo, like the home's industry list */
+  body[data-page="industry"] .ind-pricing + .ind-other, body[data-page="industry"] .ind-other { padding: var(--spacing-6xl) 0 0; }
+  body[data-page="industry"] .ind-carousel__head .tp-title { font-size: var(--hub-font-size-d3); line-height: 1.06; }
+  body[data-page="industry"] .ind-carousel { gap: var(--spacing-lg); margin-top: var(--spacing-4xl); margin-bottom: 0; }
+  body[data-page="industry"] .cta-band__box h2 { text-wrap: balance; }
+  body[data-page="industry"] .ind-slide { display: grid; grid-template-columns: calc(var(--spacing-5xl) * 2) minmax(0, 1fr); align-items: center; gap: var(--spacing-lg); padding: var(--spacing-lg); }
+  body[data-page="industry"] .ind-slide .ind-slide__photo { height: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-xl); }
+  body[data-page="industry"] .ind-slide, body[data-page="industry"] .pr-cards--plans .pr-card { border-radius: var(--radius-xl); } /* same corners as the tool cards */
+  body[data-page="industry"] .ind-slide .ind-slide__photo { border-radius: var(--radius-lg); }
+  body[data-page="industry"] .ind-slide__body { gap: var(--spacing-xs); padding: 0; }
+  body[data-page="industry"] .ind-slide__icon { display: none; }
+  body[data-page="industry"] .ind-slide__head b { font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); }
+  body[data-page="industry"] .ind-slide__body small { text-wrap: pretty; }
+
+  /* "Talk to our team" card: same corners and checks as the plan cards */
+  body[data-page="industry"][data-industry] .pr-note-card { border-radius: var(--radius-2xl); }
+  body[data-page="industry"][data-industry] .pr-note-card .pr-card__checks { gap: var(--spacing-sm); }
+  body[data-page="industry"][data-industry] .pr-note-card .pr-card__checks svg { color: var(--color-brand-primary); }
+  /* 12/23, user: price note and its button centred */
+  body[data-page="industry"][data-industry] .pr-foot { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  body[data-page="industry"][data-industry] .pr-foot > span { text-wrap: balance; }
+  /* 12/23, user: other industries slide sideways instead of a long list, the next one peeks in.
+     One piece per card: square photo, dark fade at the bottom, the name in white on it (no icon, no line). */
+  body[data-page="industry"][data-industry] .ind-carousel { flex-direction: row; gap: var(--spacing-lg); margin-top: var(--spacing-2xl); margin-inline: calc(var(--spacing-xl) * -1); padding: 0 var(--spacing-xl); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--spacing-xl); }
+  body[data-page="industry"][data-industry] .ind-slide { position: relative; display: block; flex: 0 0 76%; width: auto; padding: 0; outline: 0; overflow: hidden; scroll-snap-align: start; }
+  body[data-page="industry"][data-industry] .ind-slide:hover { box-shadow: none; } /* the row cuts the hover shadow off */
+  body[data-page="industry"][data-industry] .ind-slide .ind-slide__photo { aspect-ratio: 1 / 1; border-radius: 0; }
+  body[data-page="industry"][data-industry] .ind-slide__photo::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, color-mix(in srgb, var(--color-neutral-900) 85%, transparent), color-mix(in srgb, var(--color-neutral-900) 55%, transparent) 40%, transparent); pointer-events: none; }
+  body[data-page="industry"][data-industry] .ind-slide__body { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--spacing-lg); }
+  body[data-page="industry"][data-industry] .ind-slide__body small, body[data-page="industry"][data-industry] .ind-slide__icon { display: none; }
+  body[data-page="industry"][data-industry] .ind-slide__head b { color: var(--color-neutral-0); font-size: var(--font-size-text-2xl); line-height: var(--line-height-text-2xl); font-weight: var(--font-weight-medium); }
+
   /* ---------- Tool illustrations on mobile (user 12/22: keep the PC picture, only smaller) ----------
      The scene is drawn at its PC size (stage 612 wide, 16:11, scene inset 8% 6%) and scaled down as one picture.
      The empty space around the cards is cropped (user 12/22): pages.js measures the cards, scales them to the
@@ -379,7 +483,7 @@ html {
      Pieces that bleed off the PC stage still bleed off here. Pages so far: HR Module, Crew OS.
      Inside them the PC text sizes come back (--pc-*), so the picture is the PC one.
      Text inside illustrations may go under 14 (user 12/22: it reads as picture, not text). */
-  .tp-row__stage.m-fit .scene { --font-size-text-sm: var(--pc-font-size-text-sm); --line-height-text-sm: var(--pc-line-height-text-sm); --font-size-text-xs: var(--pc-font-size-text-xs); --line-height-text-xs: var(--pc-line-height-text-xs); --font-size-text-2xs: var(--pc-font-size-text-2xs); --line-height-text-2xs: var(--pc-line-height-text-2xs); --font-size-text-3xs: var(--pc-font-size-text-3xs); --line-height-text-3xs: var(--pc-line-height-text-3xs); --font-size-mono-md: var(--pc-font-size-mono-md); --line-height-mono-md: var(--pc-line-height-mono-md); --font-size-mono-sm: var(--pc-font-size-mono-sm); --line-height-mono-sm: var(--pc-line-height-mono-sm); --font-size-mono-xs: var(--pc-font-size-mono-xs); --line-height-mono-xs: var(--pc-line-height-mono-xs); --font-size-logo-sm: var(--pc-font-size-logo-sm); --line-height-logo-sm: var(--pc-line-height-logo-sm); --font-size-overline-xs: var(--pc-font-size-overline-xs); --line-height-overline-xs: var(--pc-line-height-overline-xs); --font-size-badge-md: var(--pc-font-size-badge-md); --font-size-badge-sm: var(--pc-font-size-badge-sm); --font-size-badge-xs: var(--pc-font-size-badge-xs); }
+  .tp-row__stage.m-fit .scene, body[data-page="industry"] .ind-tool__thumb { --font-size-text-sm: var(--pc-font-size-text-sm); --line-height-text-sm: var(--pc-line-height-text-sm); --font-size-text-xs: var(--pc-font-size-text-xs); --line-height-text-xs: var(--pc-line-height-text-xs); --font-size-text-2xs: var(--pc-font-size-text-2xs); --line-height-text-2xs: var(--pc-line-height-text-2xs); --font-size-text-3xs: var(--pc-font-size-text-3xs); --line-height-text-3xs: var(--pc-line-height-text-3xs); --font-size-mono-md: var(--pc-font-size-mono-md); --line-height-mono-md: var(--pc-line-height-mono-md); --font-size-mono-sm: var(--pc-font-size-mono-sm); --line-height-mono-sm: var(--pc-line-height-mono-sm); --font-size-mono-xs: var(--pc-font-size-mono-xs); --line-height-mono-xs: var(--pc-line-height-mono-xs); --font-size-logo-sm: var(--pc-font-size-logo-sm); --line-height-logo-sm: var(--pc-line-height-logo-sm); --font-size-overline-xs: var(--pc-font-size-overline-xs); --line-height-overline-xs: var(--pc-line-height-overline-xs); --font-size-badge-md: var(--pc-font-size-badge-md); --font-size-badge-sm: var(--pc-font-size-badge-sm); --font-size-badge-xs: var(--pc-font-size-badge-xs); }
   .tp-row__stage.m-fit { aspect-ratio: auto; height: var(--fit-h, auto); }
   .tp-row__stage.m-fit .scene { inset: auto; left: 0; top: 0; width: calc(612px * .88); height: calc(612px * 11 / 16 * .84); transform: translate(var(--fit-x, 0), var(--fit-y, 0)) scale(var(--fit, 1)); transform-origin: 0 0; }
 }
@@ -387,4 +491,4 @@ html {
 /* PC: phone-only line breaks are off */
 .m-br { display: none; }
 /* PC: "Show all N tools" is phone only */
-.ind-big__all { display: none; }
+.ind-big__all, .ind-tools__all { display: none; }
