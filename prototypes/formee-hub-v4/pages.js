@@ -486,6 +486,13 @@
   const IND_PHOTO_Y = { hr: 0, 'sales-marketing': 10.7, security: 32.5, education: 27.8, health: 12.1, childcare: 50, 'real-estate': 38.2, sports: 50 };
   // Phones only (12/23, user): a card with more than `over` tools
   // shows the first `show`, then "Show all N tools". PC shows every tool.
+  // Tool pages with the finished phone layout (12/23, user: HR first, then industry by industry)
+  const M_TOOLS = ['hr-module', 'crew-os', 'sms', 'lms', 'lumina-for-kids', 'course-design', 'grading',
+    'aegis', 'bigbrother', 'iceman', 'security-watchdog', 'childcare-humanoid-robotics', 'ai-human-rights-stack', 'clinicos', 'plotara',
+    'primeform', 'sportsman', 'bluegen', 'picker', 'reception-24-7', 'solopilot',
+    'closebird', 'homereel', 'posthub', 'zira', 'ai-crm',
+    'marketpulse', 'hospitalitypulse', 'retailpulse', 'carepulse', 'edupulse', 'kinderpulse', 'estatepulse', 'buildpulse', 'logistics-crm', 'defence-crm',
+    'kinetic', 'fitness-crm', 'agricore', 'autopulse', 'tessera', 'legalcrm', 'marine-crm', 'sports-crm', 'pulse-ledger'];
   const IND_FOLD = { over: 6, show: 4 };
   R.industries = () => {
     // Refined 2026-11-26 to match the home page: no breadcrumb (top-level page, the nav already says where you are),
@@ -774,6 +781,7 @@
     let [b, p] = findTool(q.get('id'));
     if (!p) [b, p] = [BUSINESSES[0], BUSINESSES[0].products[0]];
     document.title = `${p.name} · Formee`;
+    if (M_TOOLS.includes(p.slug)) document.body.dataset.mtool = ''; // phone layout done for this tool (mobile.css)
     document.body.dataset.tool = p.slug; // per-tool CSS hooks (12/09: 17px text on the new tool pages)
     const pg = p.page || {};
     const bd = bundleFor(b.id);
@@ -801,6 +809,7 @@
     // steps: { t, d, who, bars: [[firstCol, lastCol, label?]], live: true for a bar that runs all semester }
     const semester = j => {
       const n = j.cols.length;
+      const wk = c => /^\d+$/.test(c) ? `Week ${c}` : c, weeks = (a, z) => a === z ? wk(j.cols[a]) : /^\d+$/.test(j.cols[a]) && /^\d+$/.test(j.cols[z]) ? `Weeks ${j.cols[a]} to ${j.cols[z]}` : `${wk(j.cols[a])} to ${wk(j.cols[z]).toLowerCase()}`; // phones: mobile.css shows data-t
       return `
         <div class="sem r up" style="--tpl:minmax(0, 1.8fr) repeat(${n - 2}, minmax(0, 1fr)) minmax(0, 1.8fr);${vars(cb)}">
           <div class="sem__row sem__row--head"><span></span><div class="sem__track">${j.cols.map((c, i) => `<span class="sem__col${j.teach && i >= j.teach[0] && i <= j.teach[1] ? ' is-teach' : ' is-edge'}">${c}</span>`).join('')}</div></div>
@@ -808,7 +817,7 @@
           ${j.steps.map(st => `
           <div class="sem__row">
             <div class="sem__label"><h3>${st.t}</h3><p>${st.d}</p><span class="sem__who">${S.I('users', 14)}${st.who}</span></div>
-            <div class="sem__track">${j.cols.map((_, i) => `<i class="sem__grid${i === 0 || i === n - 1 ? ' is-edge' : ''}" style="grid-column:${i + 1}"></i>`).join('')}${st.bars.map(([a, z, l]) => `<span class="sem__bar${st.live ? ' sem__bar--live' : ''}" style="grid-column:${a + 1} / ${z + 2}">${l ? `<span>${l}</span>` : ''}</span>`).join('')}</div>
+            <div class="sem__track">${j.cols.map((_, i) => `<i class="sem__grid${i === 0 || i === n - 1 ? ' is-edge' : ''}" style="grid-column:${i + 1}"></i>`).join('')}${st.bars.map(([a, z, l]) => `<span class="sem__bar${st.live ? ' sem__bar--live' : ''}" data-t="${weeks(a, z)}" style="grid-column:${a + 1} / ${z + 2}">${l ? `<span>${l}</span>` : ''}</span>`).join('')}</div>
           </div>`).join('')}
         </div>`;
     };
@@ -923,9 +932,9 @@
         <div class="gates r up" style="--n:${j.cols.length};${vars(cb)}">
           <div class="gates__head"><span>${j.askLabel || 'AI wants to'}</span>${j.cols.map(([ic, t]) => `<span>${S.I(ic, 16)}${t}</span>`).join('')}<span>Result</span></div>
           ${j.cases.map(c => `<div class="gates__case gates__case--${c.out[0]}">
-            <div class="gates__ask">${S.I('sparkles', 16)}<span><b>${c.ask}</b><small>${c.sub}</small></span></div>
-            ${c.checks.map(([st, t]) => `<div class="gates__chk is-${st}">${st === 'ok' ? S.I('circle-check', 18) : st === 'no' ? S.I('circle-x', 18) : '<i></i>'}<span>${t}</span></div>`).join('')}
-            <div class="gates__out">${S.I(c.out[0] === 'ok' ? 'arrow-right' : 'octagon-x', 18)}<span><b>${c.out[1]}</b><small>${c.out[2]}</small></span></div>
+            <div class="gates__ask" data-l="${j.askLabel || 'AI wants to'}">${S.I('sparkles', 16)}<span><b>${c.ask}</b><small>${c.sub}</small></span></div>
+            ${c.checks.map(([st, t], ci) => `<div class="gates__chk is-${st}" data-l="${j.cols[ci][1]}">${st === 'ok' ? S.I('circle-check', 18) : st === 'no' ? S.I('circle-x', 18) : '<i></i>'}<span>${t}</span></div>`).join('')}
+            <div class="gates__out" data-l="Result">${S.I(c.out[0] === 'ok' ? 'arrow-right' : 'octagon-x', 18)}<span><b>${c.out[1]}</b><small>${c.out[2]}</small></span></div>
           </div>`).join('')}
           ${j.foot ? `<p class="gates__foot">${S.I('file-check', 16)}${j.foot}</p>` : ''}
         </div>`;
@@ -934,10 +943,10 @@
     const baton = j => `
         <div class="bat r up" style="--n:${j.steps.length}">
           <span class="bat__lane bat__lane--top">${S.I('sparkles', 16)}${j.lanes[0]}</span>
-          ${j.steps.map((st, i) => `<div class="bat__stage" style="grid-column:${i + 2}"><span class="bat__ico">${S.I(st.icon, 20)}</span><b>${st.t}</b></div>`).join('')}
-          ${j.steps.map((st, i) => `<div class="bat__draft" style="grid-column:${i + 2}">${S.I('pen-line', 14)}<span>${st.draft}</span></div>`).join('')}
+          ${j.steps.map((st, i) => `<div class="bat__stage" style="grid-column:${i + 2};--i:${i}"><span class="bat__ico">${S.I(st.icon, 20)}</span><b>${st.t}</b></div>`).join('')}
+          ${j.steps.map((st, i) => `<div class="bat__draft" data-l="${j.lanes[0]}" style="grid-column:${i + 2};--i:${i}">${S.I('pen-line', 14)}<span>${st.draft}</span></div>`).join('')}
           <span class="bat__lane bat__lane--bot">${S.I('user-check', 16)}${j.lanes[1]}</span>
-          ${j.steps.map((st, i) => `<div class="bat__ok" style="grid-column:${i + 2}"><span class="bat__who"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('')}</i>${st.who}</span><span class="bat__check">${S.I('circle-check', 16)}${st.ok}</span></div>`).join('')}
+          ${j.steps.map((st, i) => `<div class="bat__ok" data-l="${j.lanes[1]}" style="grid-column:${i + 2};--i:${i}"><span class="bat__who"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('')}</i>${st.who}</span><span class="bat__check">${S.I('circle-check', 16)}${st.ok}</span></div>`).join('')}
         </div>`;
     // baton v2 (AutoPulse 12/16, user: graphic looked thin next to other tools): one column per step with the industry gradient
     // icon, the agent's draft as a small card with a preview (st.prev: [[icon, text]]), an arrow down, then who approves it.
@@ -977,13 +986,14 @@
         </ol>`;
     // Day timeline (AI section type 'day', Childcare robotics): one day on a shared clock. tracks: { name, sub, icon, items: [[from, to, label, sub, kind]] }, notes: [[icon, title, text]]
     const day = a => {
+      const clock = x => { const h = Math.round(x * 2) / 2, m = h % 1 * 60, H = Math.floor(h); return `${H > 12 ? H - 12 : H}${m ? ':' + String(m).padStart(2, '0') : ''} ${H >= 12 ? 'pm' : 'am'}`; }; // phones: mobile.css shows data-t; to the half hour, since bar ends are only drawn positions
       const span = a.end - a.start; const pos = h => `${((h - a.start) / span * 100).toFixed(2)}%`;
       const hrs = []; for (let h = a.start; h <= a.end; h += 2) hrs.push(h);
       return `
         <div class="day r up" style="${vars(cb)}">
           <div class="day__hours"><i></i><div>${hrs.map(h => `<span style="left:${pos(h)}">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</span>`).join('')}</div></div>
           ${a.tracks.map(t => `<div class="day__track"><div class="day__name"><span class="day__ico">${S.I(t.icon, 18)}</span><span><b>${t.name}</b><small>${t.sub}</small></span></div>
-            <div class="day__lane">${t.items.map(([f, to, l, sub, k]) => `<span class="day__item is-${k}" style="left:${pos(f)};width:calc(${pos(to)} - ${pos(f)} - 4px)">${l}${sub ? `<small>${sub}</small>` : ''}</span>`).join('')}</div></div>`).join('')}
+            <div class="day__lane">${t.items.map(([f, to, l, sub, k]) => `<span class="day__item is-${k}" data-t="${clock(f)} to ${clock(to)}" style="left:${pos(f)};width:calc(${pos(to)} - ${pos(f)} - 4px)">${l}${sub ? `<small>${sub}</small>` : ''}</span>`).join('')}</div></div>`).join('')}
         </div>
         ${a.notes ? `<div class="day__notes r up" style="--n:${a.notes.length}">${a.notes.map(([ic, t, d]) => `<p class="day__note">${S.I(ic, 18)}<span><b>${t}</b>${d}</span></p>`).join('')}</div>` : ''}`;
     };
@@ -1047,18 +1057,22 @@
     // A dashed line marks the end of the period. j.days: [labels]; j.months: [[label, first column]]; j.periodEnd: last column of
     // the period; j.steps: [{ t, d, icon, from, to, bar, ai, who: [initials, role, action] }] (columns from 1)
     const close = j => {
+      // Phones: the steps are a list, so each bar carries its dates (data-t) and "Period ends" is a line between the steps (--i)
+      const mon = k => j.months.filter(m => m[1] <= k).pop()[0], day = k => `${j.days[k - 1]} ${mon(k)}`;
+      const when = st => st.from === st.to ? day(st.from) : mon(st.from) === mon(st.to) ? `${j.days[st.from - 1]} to ${day(st.to)}` : `${day(st.from)} to ${day(st.to)}`;
+      const endAt = j.steps.filter(st => st.from <= j.periodEnd).length;
       const n = j.days.length, c = k => k + 1; // grid column of day k (column 1 is the step name)
       return `
         <div class="cls r up" style="--d:${n};${vars(cb)}">
           ${j.months.map(([m, at], i) => `<span class="cls__month" style="grid-column:${c(at)} / ${i < j.months.length - 1 ? c(j.months[i + 1][1]) : c(n) + 1}">${m}</span>`).join('')}
           ${j.days.map((d, i) => `<span class="cls__day" style="grid-column:${c(i + 1)}">${d}</span>`).join('')}
           <span class="cls__whohead">Who approves</span>
-          <span class="cls__end" style="grid-column:${c(j.periodEnd + 1)};grid-row:1 / ${j.steps.length + 3}"><small>${j.endLabel || 'Period ends'}</small></span>
+          <span class="cls__end" style="--i:${endAt - .5};grid-column:${c(j.periodEnd + 1)};grid-row:1 / ${j.steps.length + 3}"><small>${j.endLabel || 'Period ends'}</small></span>
           ${j.steps.map((st, i) => { const r = i + 3, one = st.to === st.from; return `
-          <div class="cls__step" style="grid-row:${r}"><span class="cls__ico">${S.I(st.icon, 18)}</span><span><b>${st.t}</b><small>${st.d}</small></span></div>
+          <div class="cls__step${i === endAt ? ' is-after' : ''}" style="--i:${i};grid-row:${r}"><span class="cls__ico">${S.I(st.icon, 18)}</span><span><b>${st.t}</b><small>${st.d}</small></span></div>
           <span class="cls__lane" style="grid-row:${r};grid-column:2 / ${c(n) + 1}"></span>
-          <span class="cls__bar ${st.ai ? 'is-ai' : st.who ? 'is-person' : 'is-auto'}${one ? ' is-one' : ''}" style="grid-row:${r};grid-column:${c(st.from)} / ${c(st.to) + 1}">${st.ai ? S.I('sparkles', 14) : st.who ? S.I(st.icon, 14) : ''}${!one && st.bar ? `<span>${st.bar}</span>` : ''}</span>
-          <div class="cls__who" style="grid-row:${r}">${st.who ? `<span class="ui-avatar ui-avatar--${st.who[3] || 'amber'}">${st.who[0]}</span><span><b>${st.who[1]}</b><small>${st.who[2]}</small></span>` : '<small>Automatic</small>'}</div>`; }).join('')}
+          <span class="cls__bar ${st.ai ? 'is-ai' : st.who ? 'is-person' : 'is-auto'}${one ? ' is-one' : ''}" data-t="${when(st)}" style="--i:${i};grid-row:${r};grid-column:${c(st.from)} / ${c(st.to) + 1}">${st.ai ? S.I('sparkles', 14) : st.who ? S.I(st.icon, 14) : ''}${!one && st.bar ? `<span>${st.bar}</span>` : ''}</span>
+          <div class="cls__who" style="--i:${i};grid-row:${r}">${st.who ? `<span class="ui-avatar ui-avatar--${st.who[3] || 'amber'}">${st.who[0]}</span><span><b>${st.who[1]}</b><small>${st.who[2]}</small></span>` : '<small>Automatic</small>'}</div>`; }).join('')}
         </div>`;
     };
     // Season (Sports CRM, 12/10): one club season on a month ruler. Each phase is a bar on the ruler with a numbered card below it;
@@ -1071,7 +1085,7 @@
           <div class="ssn__track">
             ${j.months.map((m, i) => `<span class="ssn__month" style="grid-column:${i + 1}">${m}</span>`).join('')}
             ${j.phases.map((ph, i) => `<span class="ssn__phase${ph.to === ph.from ? ' ssn__phase--short' : ''}" style="${span(ph.from, ph.to)}" title="${ph.t}"><b>${i + 1}</b>${ph.to > ph.from ? ph.t : ''}</span>`).join('')}
-            ${j.runs ? `<span class="ssn__label">All season</span>${j.runs.map(([ic, t, f, to], i) => `<span class="ssn__run" style="${span(f, to)};grid-row:${4 + i}">${S.I(ic, 16)}${t}</span>`).join('')}` : ''}
+            ${j.runs ? `<span class="ssn__label">All season</span>${j.runs.map(([ic, t, f, to], i) => `<span class="ssn__run" data-t="${j.months[f - 1]} to ${j.months[to - 1]}" style="${span(f, to)};grid-row:${4 + i}">${S.I(ic, 16)}${t}</span>`).join('')}` : ''}
           </div>
           <ol class="ssn__cards" style="--n:${j.phases.length}">${j.phases.map((ph, i) => `
             <li class="ssn__card">
@@ -1191,7 +1205,7 @@
       <div class="rly2 r up" style="--n:${st.stages.length}">
         <div class="rly2__ends"><span>${S.I('user-check', 14)}${st.from}</span><i aria-hidden="true"></i>${S.I('arrow-right', 16)}<span class="is-end">${S.I('calendar-check', 14)}${st.to}</span></div>
         <div class="rly2__lane"><b class="rly2__lab">${L[0]}</b><ol class="rly2__grid" aria-hidden="true">${st.stages.map(([, , flag]) => `<li>${flag ? `<span class="rly2__flag">${S.I('user-check', 13)}${flag}</span>${S.I('arrow-down', 16)}` : ''}</li>`).join('')}</ol></div>
-        <div class="rly2__lane"><b class="rly2__lab">${L[1]}</b><ol class="rly2__grid rly2__steps">${st.stages.map(([ic, t], i) => `<li>
+        <div class="rly2__lane"><b class="rly2__lab">${L[1]}</b><ol class="rly2__grid rly2__steps">${st.stages.map(([ic, t], i) => `<li>${st.stages[i][2] ? `<span class="m-only rly2__you"><small>${L[0]}</small><span class="rly2__flag">${S.I('user-check', 13)}${st.stages[i][2]}</span></span>` : ''}
           <span class="rly2__top"><span class="rly2__node">${S.I(ic, 20)}</span><small>${String(i + 1).padStart(2, '0')}</small></span>
           <b>${t}</b>${i < st.stages.length - 1 ? S.I('chevron-right', 16) : ''}
         </li>`).join('')}</ol></div>
@@ -2052,6 +2066,28 @@
     addEventListener('scroll', stuck, { passive: true }); addEventListener('resize', stuck); stuck();
   }
 
+  // Pricing page, phones (12/23): the chips are one sliding row pinned under the header, like All tools
+  const vf = $('.v2-filter');
+  if (vf) {
+    const sticky = () => getComputedStyle(vf).position === 'sticky', top = () => parseFloat(getComputedStyle(vf).top);
+    vf.addEventListener('click', e => {
+      const c = e.target.closest('.v2-chip'); if (!c || !sticky()) return;
+      vf.scrollTo({ left: c.offsetLeft - parseFloat(getComputedStyle(vf).paddingLeft), behavior: S.reduce ? 'auto' : 'smooth' });
+      if (vf.classList.contains('is-stuck')) scrollTo({ top: $('.v2-list').getBoundingClientRect().top + scrollY - top() - vf.offsetHeight - 24, behavior: 'instant' });
+    });
+    const stuck = () => vf.classList.toggle('is-stuck', sticky() && vf.getBoundingClientRect().top <= top() + 1);
+    addEventListener('scroll', stuck, { passive: true }); addEventListener('resize', stuck); stuck();
+  }
+
+  // Contact page, phones (12/23): the form comes first, email and phone numbers under it; PC keeps them in the left column
+  if (page === 'contact') {
+    const mq = matchMedia('(max-width: 767px)'), info = $('.contact-info'), form = $('#contactForm');
+    const place = () => mq.matches ? form.after(info) : $('.contact-split__intro').append(info);
+    place(); mq.addEventListener('change', place);
+    // Once sent, the short thank-you takes the form's place: bring it into view
+    form.addEventListener('submit', () => setTimeout(() => { if (mq.matches && form.classList.contains('is-sent')) form.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 0));
+  }
+
   // Mobile (12/22, user rules): on a tool detail page the hero's main actions also sit in a bar fixed to the bottom of the
   // screen. Same buttons and copy as the hero (cloned); the bar is hidden on desktop by mobile.css.
   if (page === 'tool') {
@@ -2080,15 +2116,29 @@
     });
     fitThumbs(); addEventListener('resize', fitThumbs);
   }
-  const FIT_TOOLS = ['hr-module', 'crew-os'];
-  if (page === 'tool' && FIT_TOOLS.includes(document.body.dataset.tool)) {
+  if (page === 'tool' && 'mtool' in document.body.dataset) {
+    // Phones: section titles do not break inside a hyphenated word (mobile.css .m-nb)
+    $$('.tp-title, .tp-statement__title').forEach(h => [...h.childNodes].filter(n => n.nodeType === 3 && /\w-\w/.test(n.data)).forEach(n => {
+      const t = document.createElement('span'); t.innerHTML = n.data.replace(/&/g, '&amp;').replace(/[\w’']+(?:-[\w’']+)+[.,]?/g, '<span class="m-nb">$&</span>'); n.replaceWith(...t.childNodes); }));
     const mq = matchMedia('(max-width: 767px)');
+    // AI CRM product screen: drawn at its PC width (674) and scaled as one picture (mobile.css: zoom var(--k))
+    const win = $('.cbt-fig');
+    const fitWin = () => { if (mq.matches) win.style.setProperty('--k', (win.clientWidth / 674).toFixed(4)); else win.style.removeProperty('--k'); };
+    if (win) { fitWin(); addEventListener('resize', fitWin); }
     const stages = $$('.tp-row__stage');
-    const PAD = 20, SW = 612, SH = 612 * 11 / 16, SX = SW * .06, SY = SH * .08;
+    const PAD = 20, SW = 612, SH = 612 * 11 / 16;
     const drawn = el => { const c = getComputedStyle(el);
       return !el.children.length || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || parseFloat(c.borderTopWidth) > 0; };
     const fitOne = st => {
       const sc = $('.scene', st); if (!sc) return;
+      // A scene--free scene fills the PC stage; the others sit 6% / 8% inside it
+      const free = sc.classList.contains('scene--free'), SX = free ? 0 : SW * .06, SY = free ? 0 : SH * .08;
+      // A photo behind the cards is part of the picture: scale the whole stage, crop nothing
+      if ($('.tp-row__photo, .ph-visual--photo', st)) {
+        const k = st.clientWidth / SW;
+        [['--fit', k], ['--fit-x', SX * k + 'px'], ['--fit-y', SY * k + 'px'], ['--fit-h', SH * k + 'px']].forEach(([n, v]) => st.style.setProperty(n, v));
+        return;
+      }
       const s0 = parseFloat(st.style.getPropertyValue('--fit')) || 1, R = sc.getBoundingClientRect();
       let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
       sc.querySelectorAll('*').forEach(el => {

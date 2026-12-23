@@ -37,6 +37,8 @@
 - 산업 페이지 가격 카드는 값만 바꿈(여백 20, 간격 16, 글자 16, 번들 이름 18). Figma Bundle Pricing Card(46:78873)에 Device=Mobile 변형을 나중에 추가할 예정이라 구조는 유지.
 - 12/23 FAQ(홈, Pricing, 제품 페이지): 질문 16/24, 답변 16/24 neutral-600, 제목 36 가운데, 모바일은 모두 닫힌 상태로 시작(PC는 첫 번째 열림, site.js faqHTML).
 - 12/23 제품 페이지 기준은 HR Module(mobile.css "Tool pages"): 섹션 56, 제목 36, 제목/설명에서 콘텐츠까지 24(홈과 FAQ는 40), 기능은 제목+설명 → 그림(20) → 체크 14(16), 5단계는 구분선 목록, AI 카드는 아이콘 24 왼쪽 + 여백 16, 사진 카드는 아이콘 48 유지, 가격은 산업 페이지 값, "More for ..." 제목 22 + 작은 카드.
+- 12/23 제품 페이지 45개 모두 적용: pages.js M_TOOLS에 있는 제품만 body[data-mtool]로 새 모바일 규칙을 받음. 새 제품을 만들면 M_TOOLS에 추가하고 고유 섹션을 390과 375에서 확인할 것. 일정표, 점검 표, 월 마감, 시즌 표는 모바일에서 목록으로 바뀌고 시간과 항목 이름은 data-t / data-l에서 나옴. 사진이 배경인 그림(tp-row__photo)은 자르지 않고 통째로 줄임. .m-only는 모바일에서만 보이는 요소.
+- 12/23 Pricing, Cart, Contact 모바일 적용(mobile.css 'Pricing, Cart, Contact' 블록, 767 이하만, PC 그대로): Pricing은 기본 요금제를 이름 왼쪽/가격 오른쪽 한 줄씩, 필터 칩은 한 줄로 밀고 헤더 아래 고정(pages.js .v2-filter is-stuck). Cart는 카드 여백 20/라운드 16, 담은 툴은 이름 아래에 선택 칸을 카드 폭으로, 완료 화면은 구분선 목록. Contact는 폼을 회색 전체 폭 배경에 먼저, 이메일과 전화번호는 그 아래(pages.js가 .contact-info를 옮김, PC는 왼쪽 칸 그대로), 보낸 뒤에는 완료 문구가 폼 자리를 대신함. 로그인과 계정 페이지는 아직 안 맞춤.
 - 확인 필요: 모바일에서 옆으로 넘치는 제품 페이지 14개(agricore, autopulse, buildpulse, carepulse, closebird, homereel, hospitalitypulse, legalcrm, marine-crm, posthub, pulse-ledger, sports-crm, zira, defence-crm).
 - 남은 일: AI CRM 19개 접을지 여부, 다른 페이지 섹션 여백, HR Module과 Crew OS 외 툴 그림, CloseBird / PostHub / AI CRM 도식.
 
