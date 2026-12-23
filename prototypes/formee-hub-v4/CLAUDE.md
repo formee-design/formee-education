@@ -36,6 +36,7 @@
 - 12/23 산업 페이지 8개 공통(HR에서 확정 후 적용): 배너 4:3, 툴 카드는 그림 + 이름 + 설명 + 화살표(카드 전체가 링크, 체크 목록은 제품 페이지에만), 툴 7개 이상이면 4개만 보이고 "Show all N tools", 가격 아래 문구와 버튼 가운데, 다른 산업은 정사각형 사진 위에 이름을 올린 가로 스크롤 카드.
 - 산업 페이지 가격 카드는 값만 바꿈(여백 20, 간격 16, 글자 16, 번들 이름 18). Figma Bundle Pricing Card(46:78873)에 Device=Mobile 변형을 나중에 추가할 예정이라 구조는 유지.
 - 12/23 FAQ(홈, Pricing, 제품 페이지): 질문 16/24, 답변 16/24 neutral-600, 제목 36 가운데, 모바일은 모두 닫힌 상태로 시작(PC는 첫 번째 열림, site.js faqHTML).
+- 12/23 제품 페이지 기준은 HR Module(mobile.css "Tool pages"): 섹션 56, 제목 36, 제목/설명에서 콘텐츠까지 24(홈과 FAQ는 40), 기능은 제목+설명 → 그림(20) → 체크 14(16), 5단계는 구분선 목록, AI 카드는 아이콘 24 왼쪽 + 여백 16, 사진 카드는 아이콘 48 유지, 가격은 산업 페이지 값, "More for ..." 제목 22 + 작은 카드.
 - 확인 필요: 모바일에서 옆으로 넘치는 제품 페이지 14개(agricore, autopulse, buildpulse, carepulse, closebird, homereel, hospitalitypulse, legalcrm, marine-crm, posthub, pulse-ledger, sports-crm, zira, defence-crm).
 - 남은 일: AI CRM 19개 접을지 여부, 다른 페이지 섹션 여백, HR Module과 Crew OS 외 툴 그림, CloseBird / PostHub / AI CRM 도식.
 
