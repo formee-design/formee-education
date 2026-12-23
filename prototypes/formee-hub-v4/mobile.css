@@ -316,11 +316,11 @@ html {
   body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .cta-band__box { padding: var(--spacing-4xl) var(--spacing-xl); }
   body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .cta-band__box p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
   /* Footer: Industries on the left, Explore and Company stacked on the right */
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .footer__grid--store { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: var(--spacing-3xl) var(--spacing-xl); }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .footer__brand, body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .footer__bottom { grid-column: 1 / -1; }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .footer__brand + .footer__col { grid-column: 1; grid-row: 2 / 4; }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .footer__brand ~ .footer__col:not(.footer__brand + .footer__col) { grid-column: 2; }
-  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .footer__col a, body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="industry"], [data-mtool]) .footer__bottom small { color: var(--color-neutral-700); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="login"], [data-page="signup"], [data-page="account"], [data-page="industry"], [data-mtool]) .footer__grid--store { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr auto; gap: var(--spacing-3xl) var(--spacing-xl); }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="login"], [data-page="signup"], [data-page="account"], [data-page="industry"], [data-mtool]) .footer__brand, body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="login"], [data-page="signup"], [data-page="account"], [data-page="industry"], [data-mtool]) .footer__bottom { grid-column: 1 / -1; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="login"], [data-page="signup"], [data-page="account"], [data-page="industry"], [data-mtool]) .footer__brand + .footer__col { grid-column: 1; grid-row: 2 / 4; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="login"], [data-page="signup"], [data-page="account"], [data-page="industry"], [data-mtool]) .footer__brand ~ .footer__col:not(.footer__brand + .footer__col) { grid-column: 2; }
+  body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="login"], [data-page="signup"], [data-page="account"], [data-page="industry"], [data-mtool]) .footer__col a, body:is([data-page="home"], [data-page="industries"], [data-page="products"], [data-page="pricing"], [data-page="cart"], [data-page="contact"], [data-page="login"], [data-page="signup"], [data-page="account"], [data-page="industry"], [data-mtool]) .footer__bottom small { color: var(--color-neutral-700); }
 
   /* 12/23 user: chips closer to the text above (40 -> 20) */
   body[data-page="home"] main #toolsExplore .section-head { margin-bottom: var(--spacing-xl); }
@@ -655,6 +655,11 @@ html {
   body[data-mtool] .tp-cards { gap: var(--spacing-lg); }
   body[data-mtool] .tp-card { padding: var(--spacing-xl); border-radius: var(--radius-2xl); }
   body[data-mtool] .tp-card p { margin-top: var(--spacing-xs); }
+  body .m-actbar .btn { padding-left: var(--spacing-sm); padding-right: var(--spacing-sm); }
+  body .m-actbar .btn:first-child { white-space: nowrap; } /* Request a demo on one line at 375; a long tool name may wrap */
+  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card { padding: var(--spacing-xl); }
+  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card .tool-row__ico { width: var(--spacing-2xl); height: var(--spacing-2xl); }
+  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card svg { stroke-width: 1.5; }
   body[data-mtool] .tp-views { gap: var(--spacing-3xl); }
   body[data-mtool] .tp-view__stage { border-radius: var(--radius-2xl); }
   body[data-mtool] .tp-view h3 { margin-top: var(--spacing-lg); }
@@ -1057,12 +1062,103 @@ html {
   body[data-page="cart"] .buy-done__rows div:last-child { border-bottom: var(--border-width-1) solid var(--color-neutral-150); }
   body[data-page="cart"] .buy-done__rows dd { text-align: left; }
   body[data-page="cart"] .buy-done__btns { flex-direction: column; align-self: stretch; margin-top: 0; }
-  body[data-page="cart"] .auth-modal { width: calc(100% - var(--hub-gutter) * 2); padding: var(--spacing-2xl) var(--spacing-xl); }
+  .auth-modal { width: calc(100% - var(--hub-gutter) * 2); padding: var(--spacing-2xl) var(--spacing-xl); }
 
-  body[data-page="cart"] .auth-modal .auth__row { flex-wrap: wrap; gap: var(--spacing-sm) var(--spacing-md); }
-  body[data-page="cart"] .auth-modal .auth__row > * { white-space: nowrap; }
+  .auth-modal .auth__row { flex-wrap: wrap; gap: var(--spacing-sm) var(--spacing-md); }
+  .auth-modal .auth__row > * { white-space: nowrap; }
   body[data-page="cart"] .buy-stripe__steps { gap: var(--spacing-lg); }
   body[data-page="cart"] .buy-stripe__steps li { text-wrap: pretty; }
+
+  /* Log in, Create account, email code, Forgot password */
+  .auth { min-height: 100svh; padding: calc(var(--hub-nav-h) + var(--spacing-2xl)) 0 var(--spacing-6xl); }
+  .auth__card { padding: var(--spacing-2xl) var(--spacing-xl); border-radius: var(--radius-2xl); }
+  .auth__card .auth__row { flex-wrap: wrap; gap: 0 var(--spacing-md); }
+  .auth__card .auth__row > * { white-space: nowrap; }
+  :is(.auth__card, .auth-modal .auth__row) .auth__link { display: inline-flex; align-items: center; min-height: var(--m-tap); }
+  .auth__sub { text-wrap: pretty; }
+  :is(.auth, .auth-modal, .acct) .field__hint, .auth-code__resend:disabled, .auth__recap li small, .auth__recap li span small { color: var(--color-neutral-600); }
+  .auth__grid { gap: var(--spacing-lg); }
+  .auth__recap { padding: var(--spacing-xl); border-radius: var(--radius-2xl); }
+  .auth .buy-steps { flex-wrap: nowrap; justify-content: space-between; gap: var(--spacing-sm); width: 100%; margin-bottom: var(--spacing-2xl); }
+  .auth .buy-steps li { color: var(--color-neutral-600); }
+  .auth .buy-steps li.is-on { color: var(--color-neutral-900); }
+  .auth .buy-steps__link { min-height: var(--m-tap); margin: calc(var(--spacing-md) * -1) 0; }
+  .auth__recap li small { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+  .auth__recap-edit { display: inline-flex; align-items: center; min-height: var(--m-tap); margin: var(--spacing-xs) 0 calc(var(--spacing-md) * -1); }
+
+  /* Account: four rows that open and close (all closed at first, account.js); cards inside hold plain lists, no box in a box */
+  body[data-page="account"] .buy { min-height: 0; padding: calc(var(--hub-nav-h) + var(--spacing-4xl)) 0 var(--spacing-6xl); }
+  body[data-page="account"] .acct__head { flex-wrap: nowrap; gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl); }
+  body[data-page="account"] :is(.acct__who h1, .buy-card--center h1) { font-size: var(--hub-font-size-d3); line-height: 1.06; text-wrap: balance; }
+  body[data-page="account"] .acct__who p { margin-top: var(--spacing-xs); overflow-wrap: anywhere; }
+  body[data-page="account"] .acct__main { gap: 0; }
+  body[data-page="account"] .acct-acc { scroll-margin-top: calc(var(--hub-nav-h) + var(--spacing-sm)); }
+  body[data-page="account"] .acct-acc:first-child { border-top: var(--border-width-1) solid var(--color-neutral-200); }
+  body[data-page="account"] .acct-acc .acct-nav__dot { margin-left: calc(var(--spacing-sm) * -1); }
+  body[data-page="account"] .acct-pane { gap: var(--spacing-lg); padding-bottom: var(--spacing-3xl); }
+  body[data-page="account"] .acct-pane:not([hidden]) + .acct-acc { border-top: var(--border-width-1) solid var(--color-neutral-200); }
+  body[data-page="account"] .buy-card { padding: var(--spacing-xl); border-radius: var(--radius-2xl); }
+  body[data-page="account"] .buy-card--center { padding: var(--spacing-4xl) var(--spacing-xl); }
+  body[data-page="account"] .buy-card--center > p { text-wrap: balance; }
+  body[data-page="account"] .buy-done__btns { flex-direction: column; align-self: stretch; margin-top: 0; }
+  body[data-page="account"] .buy-card__head { margin-bottom: var(--spacing-lg); }
+  body[data-page="account"] .buy-card__head .acct-link { display: inline-flex; align-items: center; min-height: var(--m-tap); margin: calc(var(--spacing-md) * -1) 0; }
+  body[data-page="account"] :is(.buy-card__meta, .buy-card__foot, .acct-group__label, .acct-facts dt, .acct-plan__rows dt, .acct-plan__price span, .acct-card__text small, .acct-plan__cancel, .buy-empty, .acct-form input[readonly]) { color: var(--color-neutral-600); }
+  body[data-page="account"] .acct-card.is-bad .acct-card__text small { color: var(--color-error-text); }
+  body[data-page="account"] .acct-form input { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  /* Notices: icon and text, the button under them at full width */
+  body[data-page="account"] .acct-banner { flex-wrap: wrap; align-items: flex-start; gap: var(--spacing-lg) var(--spacing-md); padding: var(--spacing-lg); }
+  body[data-page="account"] .acct-banner > span { flex: 1 1 0; min-width: 0; text-wrap: pretty; }
+  body[data-page="account"] .acct-banner > .btn { flex: 1 0 100%; }
+  /* Tools: chips are one sliding row, a tool row is one tap with the arrow at the right */
+  body[data-page="account"] .acct-filter { flex-wrap: nowrap; margin: 0 calc(var(--spacing-xl) * -1) var(--spacing-lg); padding: 0 var(--spacing-xl); overflow-x: auto; scrollbar-width: none; }
+  body[data-page="account"] .acct-filter::-webkit-scrollbar { display: none; }
+  body[data-page="account"] .acct-filter .tool-chip { flex: none; white-space: nowrap; }
+  body[data-page="account"] .acct-filter .tool-chip:not(.is-on) span { color: var(--color-neutral-600); }
+  body[data-page="account"] .acct-tool { gap: var(--spacing-md); padding: var(--spacing-md) 0; }
+  body[data-page="account"] .acct-tool .buy-item__text b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs) var(--spacing-sm); }
+  body[data-page="account"] .acct-tool .acct-badge { margin-left: 0; }
+  body[data-page="account"] .acct-tool .buy-item__text small { white-space: normal; }
+  /* Your tools and Pulse: name and status over the full width, the button beside the line under them */
+  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-xs) var(--spacing-md); }
+  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext])[hidden] { display: none; }
+  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) > .buy-item__text { display: contents; }
+  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) > .buy-item__text b { grid-column: 1 / -1; }
+  body[data-page="account"] .acct-tool--mine > .btn--inactive { grid-column: 1 / -1; margin-top: var(--spacing-sm); }
+  body[data-page="account"] .acct-tool > .btn:not(.btn--inactive) { flex: none; }
+  body[data-page="account"] .acct-tool:not(.acct-tool--mine, [data-ext]) > .acct-tool__open { width: var(--m-tap); padding: 0; justify-content: flex-end; border-color: transparent; background: none; box-shadow: none; color: var(--color-neutral-500); }
+  /* "View tool" stays for screen readers */
+  body[data-page="account"] .acct-tool:not(.acct-tool--mine, [data-ext]) > .acct-tool__open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body[data-page="account"] .acct-tool:not(.acct-tool--mine, [data-ext]) > .acct-tool__open svg { margin: 0; }
+  /* Subscriptions: name, plan and price, dates, then Change plan */
+  body[data-page="account"] .acct-plan { display: flex; flex-direction: column; }
+  body[data-page="account"] .acct-plan .buy-card__head { display: contents; }
+  body[data-page="account"] .acct-plan .buy-card__head h2 { flex-wrap: wrap; }
+  body[data-page="account"] .acct-plan .buy-card__head > .btn { order: 3; flex: none; margin-top: var(--spacing-xl); }
+  body[data-page="account"] .acct-plan__box { gap: var(--spacing-md); margin-top: var(--spacing-md); padding: 0; border-radius: 0; background: none; }
+  body[data-page="account"] .acct-plan__price { flex-direction: row; align-items: baseline; justify-content: space-between; }
+  body[data-page="account"] .acct-plan__price strong { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); }
+  body[data-page="account"] .acct-plan__rows { padding-top: var(--spacing-md); border-top: var(--border-width-1) solid var(--color-neutral-150); }
+  body[data-page="account"] .acct-plan__rows dd { text-wrap: balance; }
+  body[data-page="account"] .acct-plan__foot { padding: 0; }
+  body[data-page="account"] .acct-plan__cancel { display: inline-flex; align-items: center; min-height: var(--m-tap); }
+  /* Billing: the card and the details are one list; an invoice is two lines (name and amount, date and status) */
+  body[data-page="account"] .acct-card { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  body[data-page="account"] .acct-facts { gap: 0; margin-top: var(--spacing-xl); padding: 0; border-radius: 0; background: none; }
+  body[data-page="account"] .acct-facts div { padding: var(--spacing-md) 0; border-top: var(--border-width-1) solid var(--color-neutral-150); }
+  body[data-page="account"] .acct-facts div:last-child { padding-bottom: 0; }
+  body[data-page="account"] .acct-table__row:not(.acct-table__row--head) { grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-xs) var(--spacing-lg); }
+  body[data-page="account"] .acct-table__row > span:nth-child(1) { grid-area: 2 / 1; color: var(--color-neutral-600); }
+  body[data-page="account"] .acct-table__row > span:nth-child(2) { grid-area: 1 / 1; order: 0; font-weight: var(--font-weight-medium); }
+  body[data-page="account"] .acct-table__row > span:nth-child(3) { grid-area: 1 / 2; text-align: right; }
+  body[data-page="account"] .acct-table__row > span:nth-child(4) { grid-area: 2 / 2; text-align: right; }
+  body[data-page="account"] .acct-table__row--head + .acct-table__row { padding-top: 0; border-top: 0; }
+  body[data-page="account"] .acct-foot { align-items: flex-start; }
+  body[data-page="account"] .acct-foot svg { margin-top: var(--spacing-xs); }
+  body[data-page="account"] .buy-empty { margin-top: 0; padding: var(--spacing-sm) 0; border: 0; text-wrap: balance; }
+  /* Profile */
+  body[data-page="account"] .acct-form .acct-form__foot { padding-top: 0; border-top: 0; }
+  body[data-page="account"] :is(.acct-form__foot > .btn, .acct-out > .btn) { flex: 1 0 100%; }
 
   /* Contact: the form comes before the phone list (pages.js moves it) on a full-width grey band, so it is not a box */
   body[data-page="contact"] .contact-hero.page-hero { padding: calc(var(--hub-nav-h) + var(--spacing-6xl)) 0 var(--spacing-6xl); }

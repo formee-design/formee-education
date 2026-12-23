@@ -11673,8 +11673,11 @@ body[data-tool="homereel"] .hjn__card em svg, body[data-tool="homereel"] .hjn__c
 body[data-tool="homereel"] .hst__out:first-child .hst__card, body[data-tool="homereel"] .hst__out.is-no .hst__card { border-color: var(--color-neutral-300); }
 
 /* BlueGen (12/18, user): match Figma 258:120599. Principle cards cyan-300 at 20% with teal icons; AI cards teal icons, small cards light cyan */
-body[data-tool="bluegen"] .tp-cards .tp-card { background: color-mix(in srgb, var(--color-scale-cyan-300) 20%, transparent); }
-body[data-tool="bluegen"] .tp-cards .tp-card svg { color: var(--color-badge-teal-text); }
+/* 12/23 (user, Figma 258:120675): three cards, 36px icons without the grey tile, padding 36/40. Teal = Figma badge/teal/text #0a6c77, on this page only */
+body[data-tool="bluegen"] { --color-badge-teal-text: #0a6c77; }
+body[data-tool="bluegen"] .tp-cards .tp-card { padding: calc(var(--spacing-3xl) + var(--spacing-xs)) var(--spacing-4xl); background: color-mix(in srgb, var(--color-scale-cyan-300) 20%, transparent); }
+body[data-tool="bluegen"] .tp-cards .tp-card .tool-row__ico { width: calc(var(--spacing-3xl) + var(--spacing-xs)); height: calc(var(--spacing-3xl) + var(--spacing-xs)); margin-bottom: var(--spacing-md); border-radius: 0; background: none; color: var(--color-badge-teal-text); }
+body[data-tool="bluegen"] .tp-cards .tp-card svg { width: 100%; height: 100%; color: var(--color-badge-teal-text); stroke-width: 1.33; } /* 2px at 36 */
 body[data-page="tool"][data-tool="bluegen"] .tp-sec--band .tp-type__ico { color: var(--color-badge-teal-text); }
 body[data-page="tool"][data-tool="bluegen"] .tp-sec--band .tp-type:not(.is-wide) { background: color-mix(in srgb, var(--color-scale-cyan-300) 25%, var(--color-neutral-0)); }
 

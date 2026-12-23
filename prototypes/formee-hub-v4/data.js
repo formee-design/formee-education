@@ -6582,6 +6582,11 @@ window.FD = (() => {
                 "shield-check",
                 "No message without approval",
                 "A second person approves every message, and opt-outs are checked again at send time."
+              ],
+              [
+                "lock",
+                "No sensitive targeting",
+                "Audiences are never built from health, cultural background or social media likes."
               ]
             ]
           }

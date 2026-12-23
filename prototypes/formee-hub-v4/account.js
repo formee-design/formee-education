@@ -739,20 +739,23 @@ window.FAccount = (() => {
       $$('.acct-group', pane).forEach(g => { g.hidden = !$$('.acct-tool--explore', g).some(r => !r.hidden); }); // no label over an empty group
     };
     if (pane) pane.addEventListener('click', e => {
-      const c = e.target.closest('.acct-filter .tool-chip'); if (c) { filter = c.dataset.f; applyFilter(); return; }
+      const c = e.target.closest('.acct-filter .tool-chip'); if (c) { filter = c.dataset.f; applyFilter(); const row = c.parentElement; if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: c.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft), behavior: 'smooth' }); return; }
       if (e.target.closest('a, button')) return;
       const r = e.target.closest('.acct-tool--explore'); if (!r) return;
       if (r.hasAttribute('data-ext')) open(r.dataset.href, '_blank', 'noopener'); else location.href = r.dataset.href;
     });
     const tabs = $$('.acct-nav [data-tab]');
+    const mq = matchMedia('(max-width: 767px)'), mobile = () => mq.matches;
     const show = () => {
-      const k = (location.hash || '#tools').slice(1), key = acctNav.some(x => x[0] === k) ? k : 'tools';
+      const k = location.hash.slice(1), key = acctNav.some(x => x[0] === k) ? k : mobile() ? '' : 'tools'; // phones: every row starts closed (12/23)
       tabs.forEach(t => t.toggleAttribute('aria-current', t.dataset.tab === key));
       $$('.acct-acc').forEach(a => a.setAttribute('aria-expanded', String(a.dataset.acc === key)));
       $$('.acct-pane').forEach(p => { p.hidden = p.dataset.pane !== key; });
     };
-    const mobile = () => matchMedia('(max-width: 767px)').matches;
-    addEventListener('hashchange', () => { show(); const a = $('.acct-acc[aria-expanded="true"]'); if (mobile() && a) a.scrollIntoView({ block: 'start' }); else scrollTo({ top: 0 }); });
+    addEventListener('hashchange', () => { show(); const a = $('.acct-acc[aria-expanded="true"]'); if (mobile() && a) a.scrollIntoView({ block: 'start' }); else if (!mobile()) scrollTo({ top: 0 }); });
+    // Phones: a second tap on the open row closes it, so the long tool list does not push the other rows away
+    $$('.acct-acc').forEach(x => x.addEventListener('click', e => { if (x.getAttribute('aria-expanded') !== 'true') return; e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); show(); }));
+    mq.addEventListener('change', show);
     show();
     const pf = $('#profileForm');
     pf.addEventListener('submit', e => { e.preventDefault(); if (!validate(pf, $('.auth__error', pf))) return;
