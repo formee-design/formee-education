@@ -1466,9 +1466,9 @@
         <h2 class="tp-title r up">${pg.extra.title}</h2>
         ${pg.extra.text ? `<p class="tp-sub r up">${pg.extra.text}</p>` : ''}
         ${pg.extra.type === 'presets' ? presets(pg.extra) : pg.extra.type === 'teams' ? teams(pg.extra) : pg.extra.type === 'minis' ? minis(pg.extra) /* 12/17 Zira: picture cards for the audiences */ : pg.extra.type === 'views' ? `
-        <div class="tp-views">${pg.extra.items.map(([t, d, sc, chip], i) => `
+        <div class="tp-views">${pg.extra.items.map(([t, d, sc, chip, img], i) => `
           <article class="tp-view r up" style="--rd:${i * .06}s">
-            ${SCENES[sc] ? `<div class="tp-view__stage" style="${vars(cb)}"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc]()}</div></div>` : `<div class="tp-view__stage tp-view__stage--photo">${ph(sc, 'ph-visual--photo')}${chip ? `<span class="tp-view__chip">${chip}</span>` : ''}</div>`}
+            ${SCENES[sc] ? `<div class="tp-view__stage" style="${vars(cb)}"><div class="scene is-active scene--still scene--free" aria-hidden="true">${SCENES[sc]()}</div></div>` : `<div class="tp-view__stage tp-view__stage--photo">${img ? `<img src="${img}" alt="${sc.replace(/^Photo: /, '')}" loading="lazy" width="1024" height="853">` : ph(sc, 'ph-visual--photo')}${chip ? `<span class="tp-view__chip">${chip}</span>` : ''}</div>`}
             <h3>${t}</h3><p>${d}</p>
           </article>`).join('')}
         </div>` : pg.extra.type === 'handoff' ? `

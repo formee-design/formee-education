@@ -649,6 +649,12 @@ html {
 
   /* Places, rules, plain cards, views, roles */
   body[data-mtool] .plc__item { border-radius: var(--radius-2xl); }
+  /* 12/23 user: no tall narrow photos. First photo wide on top, the other two side by side; names stay on one line */
+  body[data-mtool] .plc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  body[data-mtool] .plc__item { aspect-ratio: 1; }
+  body[data-mtool] .plc__item--lead { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  body[data-mtool] .plc__item figcaption { left: var(--spacing-sm); bottom: var(--spacing-sm); padding-inline: var(--spacing-sm); white-space: nowrap; }
+  body[data-mtool] .plc__item--lead figcaption { left: var(--spacing-md); bottom: var(--spacing-md); }
   body[data-mtool] .rules { gap: var(--spacing-xl); }
   body[data-mtool] .rules li { padding-top: var(--spacing-lg); }
   body[data-mtool] .rules p { margin-top: var(--spacing-xs); }
@@ -657,9 +663,11 @@ html {
   body[data-mtool] .tp-card p { margin-top: var(--spacing-xs); }
   body .m-actbar .btn { padding-left: var(--spacing-sm); padding-right: var(--spacing-sm); }
   body .m-actbar .btn:first-child { white-space: nowrap; } /* Request a demo on one line at 375; a long tool name may wrap */
-  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card { padding: var(--spacing-xl); }
-  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card .tool-row__ico { width: var(--spacing-2xl); height: var(--spacing-2xl); }
-  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card svg { stroke-width: 1.5; }
+  /* 12/23 user: lower cards. Icon left of the title, as in the AI cards */
+  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card { display: grid; grid-template-columns: var(--spacing-2xl) minmax(0, 1fr); column-gap: var(--spacing-md); padding: var(--spacing-lg); }
+  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card .tool-row__ico { grid-row: 1; width: var(--spacing-2xl); height: var(--line-height-text-2xl); margin: 0; }
+  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card :is(h2, p) { grid-column: 2; }
+  body[data-mtool][data-tool="bluegen"] .tp-cards .tp-card svg { width: var(--spacing-2xl); height: var(--spacing-2xl); stroke-width: 1.5; }
   body[data-mtool] .tp-views { gap: var(--spacing-3xl); }
   body[data-mtool] .tp-view__stage { border-radius: var(--radius-2xl); }
   body[data-mtool] .tp-view h3 { margin-top: var(--spacing-lg); }

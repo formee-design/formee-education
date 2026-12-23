@@ -1299,19 +1299,22 @@ window.FD = (() => {
                 "Admissions teams",
                 "Work agent and direct leads from first contact to accepted offer.",
                 "Photo: admissions officer with an applicant",
-                "Offer sent · Arjun Patel"
+                "Offer sent · Arjun Patel",
+                "assets/tools/sms-photo-1.jpg"
               ],
               [
                 "Teaching staff",
                 "See your timetable and mark attendance for each class.",
                 "Photo: lecturer in a classroom",
-                "ICT101 · attendance marked"
+                "ICT101 · attendance marked",
+                "assets/tools/sms-photo-2.jpg"
               ],
               [
                 "Students",
                 "Check classes, attendance, fees and requests in their own portal.",
                 "Photo: student with a laptop on campus",
-                "Next class · Thu 13:00"
+                "Next class · Thu 13:00",
+                "assets/tools/sms-photo-3.jpg"
               ]
             ]
           },
@@ -1694,19 +1697,22 @@ window.FD = (() => {
                 "house",
                 "Families",
                 "One plan for several children, with each child’s settings in one place.",
-                "Photo: parent and child with a tablet"
+                "Photo: parent and children with a tablet",
+                "assets/tools/lumina-photo-1.jpg"
               ],
               [
                 "school",
                 "Schools",
                 "Classroom sign-in without emails or passwords for students.",
-                "Photo: primary classroom"
+                "Photo: school building",
+                "assets/tools/lumina-photo-2.jpg"
               ],
               [
                 "graduation-cap",
                 "Teachers",
                 "Assign a book or a question and see who finished it.",
-                "Photo: teacher with a tablet"
+                "Photo: teacher with a tablet",
+                "assets/tools/lumina-photo-3.jpg"
               ]
             ]
           },
@@ -2853,19 +2859,22 @@ window.FD = (() => {
                 "shield-check",
                 "IT and security leads",
                 "See every AI agent in one place, and stop any of them fast.",
-                "Photo: IT lead at a dashboard"
+                "Photo: IT lead at a dashboard",
+                "assets/tools/watchdog-photo-1.jpg"
               ],
               [
                 "coins",
                 "Finance and HR owners",
                 "Payments, bank details and payroll changes wait for your approval.",
-                "Photo: finance manager approving on a phone"
+                "Photo: phone with an approval request on a desk",
+                "assets/tools/watchdog-photo-2.jpg"
               ],
               [
                 "network",
                 "IT service providers",
                 "Set up oversight for each client from an industry template.",
-                "Photo: service desk team"
+                "Photo: service desk team",
+                "assets/tools/watchdog-photo-3.jpg"
               ]
             ]
           },
@@ -3377,20 +3386,22 @@ window.FD = (() => {
                 "school",
                 "Campuses",
                 "Cover libraries, lobbies and car parks after hours.",
-                "Photo: campus lobby at night",
-                "assets/industries/education.jpg"
+                "Photo: patrol robot in a campus library",
+                "assets/tools/aegis-photo-1.jpg"
               ],
               [
                 "clipboard-check",
                 "Exam centres",
                 "Give invigilators an extra set of eyes in large halls.",
-                "Photo: exam hall"
+                "Photo: exam hall",
+                "assets/tools/aegis-photo-2.jpg"
               ],
               [
                 "building-2",
                 "Offices and towers",
                 "Welcome visitors and patrol floors after hours.",
-                "Photo: office lobby"
+                "Photo: robot greeting a visitor in an office lobby",
+                "assets/tools/aegis-photo-3.jpg"
               ]
             ]
           },
@@ -4252,19 +4263,21 @@ window.FD = (() => {
                 "Centre owners",
                 "Try a managed robot service without becoming a robotics expert.",
                 "Photo: centre owner at the door",
-                "assets/industries/childcare.jpg"
+                "assets/tools/childcare-robotics-photo-1.jpg"
               ],
               [
                 "graduation-cap",
                 "Educational leaders",
                 "Shape the task list and keep teaching decisions with your team.",
-                "Photo: educators planning"
+                "Photo: weekly plan on a table",
+                "assets/tools/childcare-robotics-photo-2.jpg"
               ],
               [
                 "users",
                 "Staff representatives",
                 "Be part of the walk-through and the trial review.",
-                "Photo: staff meeting"
+                "Photo: staff meeting",
+                "assets/tools/childcare-robotics-photo-3.jpg"
               ]
             ]
           },
@@ -4770,20 +4783,22 @@ window.FD = (() => {
                 "house",
                 "Aged care",
                 "Ongoing consent with substitute decision-makers, family views, and larger text and easy-read notices by default.",
-                "Photo: aged care lounge",
-                "assets/industries/health.jpg"
+                "Photo: carer with a resident in an aged care lounge",
+                "assets/tools/ahrs-photo-1.jpg"
               ],
               [
                 "building-2",
                 "Hospitals",
                 "Consent per episode of care, clinical suggestions always reviewed by a clinician, and microphones off by default.",
-                "Photo: hospital ward"
+                "Photo: hospital ward",
+                "assets/tools/ahrs-photo-2.jpg"
               ],
               [
                 "heart-pulse",
                 "Dental clinics",
                 "Consent per course of treatment, with cameras and microphones off by default.",
-                "Photo: dental clinic"
+                "Photo: dental clinic",
+                "assets/tools/ahrs-photo-3.jpg"
               ]
             ]
           },
@@ -5438,20 +5453,22 @@ window.FD = (() => {
                 "users",
                 "Agents and agencies",
                 "Buyer and seller leads, branded reports and one inbox for calls and email.",
-                "Photo: agent with clients",
-                "assets/industries/real-estate.jpg"
+                "Photo: agent with a client",
+                "assets/tools/plotara-photo-1.jpg"
               ],
               [
                 "pencil-ruler",
                 "Trades and professionals",
                 "Quote requests that come with the floor area, age and plans.",
-                "Photo: builder reading plans"
+                "Photo: builder reading plans",
+                "assets/tools/plotara-photo-2.jpg"
               ],
               [
                 "building-2",
                 "Banks and insurers",
                 "Pre-filled applications and quote requests through a partner portal.",
-                "Photo: bank appointment"
+                "Photo: loan papers and house keys on a desk",
+                "assets/tools/plotara-photo-3.jpg"
               ]
             ]
           },
@@ -5843,20 +5860,22 @@ window.FD = (() => {
                 "users",
                 "Parents and guardians",
                 "One view of your child’s schedule, load and consents across every team.",
-                "Photo: parent checking a phone at training"
+                "Photo: parent checking a phone at training",
+                "assets/tools/primeform-photo-1.jpg"
               ],
               [
                 "trophy",
                 "Leagues",
                 "Combined views across affiliated academies, while each academy keeps its own data.",
-                "Photo: league staff at a dashboard",
-                "assets/industries/sports.jpg"
+                "Photo: sports grounds from above at dusk",
+                "assets/tools/primeform-photo-2.jpg"
               ],
               [
                 "heart-pulse",
                 "Medical and performance staff",
                 "Injury records, return-to-play steps and availability in one secure place.",
-                "Photo: physio on the sideline"
+                "Photo: physio on the sideline",
+                "assets/tools/primeform-photo-3.jpg"
               ]
             ]
           },
@@ -6213,20 +6232,22 @@ window.FD = (() => {
                 "map-pin",
                 "Venue operators",
                 "One console for zones, stations and every sport on site.",
-                "Photo: community ground at dusk",
-                "assets/industries/sports.jpg"
+                "Photo: community ground at dusk with a camera station",
+                "assets/tools/sportsman-photo-1.jpg"
               ],
               [
                 "school",
                 "Schools and junior academies",
                 "Patient, safeguarded coaching support for large groups.",
-                "Photo: children at passing practice"
+                "Photo: children at passing practice",
+                "assets/tools/sportsman-photo-2.jpg"
               ],
               [
                 "scale",
                 "Leagues and officials",
                 "Consistent review evidence for community competitions.",
-                "Photo: official with a tablet"
+                "Photo: official with a tablet",
+                "assets/tools/sportsman-photo-3.jpg"
               ]
             ]
           },
@@ -6520,22 +6541,22 @@ window.FD = (() => {
                 "baby",
                 "Childcare",
                 "Reach families near your centre by area and children's ages.",
-                "Photo: childcare centre",
-                "assets/industries/childcare.jpg"
+                "Photo: parent and child with an educator",
+                "assets/tools/bluegen-photo-1.jpg"
               ],
               [
                 "heart-pulse",
                 "Aged care and health",
                 "Reach families and referrers in the regions you serve.",
-                "Photo: aged care",
-                "assets/industries/health.jpg"
+                "Photo: health worker with a tablet",
+                "assets/tools/bluegen-photo-2.jpg"
               ],
               [
                 "graduation-cap",
                 "Colleges and education",
                 "Reach prospective students by course interest and area.",
-                "Photo: college",
-                "assets/industries/education.jpg"
+                "Photo: college building",
+                "assets/tools/bluegen-photo-3.jpg"
               ]
             ]
           },
