@@ -1323,7 +1323,7 @@ window.FS = (() => {
       const I = window.FI.icon;
       const tasks = [['Replies', 1], ['Bookings', 2], ['Reminders', 3]];
       const lv = ['Draft', 'Approve', 'Act'];
-      const q = [['tag', '8% discount', 'Limit 5%', 'AR', 'blue', ''], ['shield', 'Cover $60,000', 'Limit $25,000', 'DT', 'mint', ''], ['file-check', 'Customs entry', 'Licensed agent', 'MS', 'amber', '']];
+      const q = [['tag', '8% discount', 'Limit 5%', 'AR', 'blue', ''], ['shield-check', 'Cover $60,000', 'Limit $25,000', 'DT', 'mint', ''], ['file-check', 'Customs entry', 'Licensed agent', 'MS', 'amber', '']];
       return `
       <div class="lx lo lo-f">
         <div class="ed-card lo-lv">
@@ -1613,7 +1613,7 @@ window.FS = (() => {
       return `
       <div class="lx df">
         <div class="ed-card df-scr">
-          <div class="ed-h">${I('shield', 16)}<span><b>New account · Orion Marine Systems</b><small>Screened when it was saved</small></span><span class="ui-chip ui-chip--orange">Possible match</span></div>
+          <div class="ed-h">${I('shield-check', 16)}<span><b>New account · Orion Marine Systems</b><small>Screened when it was saved</small></span><span class="ui-chip ui-chip--orange">Possible match</span></div>
           <div class="df-hit"><span><small>Saved as</small><b>Orion Marine Systems Ltd</b></span><span>${I('arrow-left-right', 14)}</span><span><small>Restricted list entry</small><b>Orion Maritime Systems</b></span></div>
           <div class="df-hold">${I('lock', 14)}<span><b>Quotes and shipments held</b><small>Until the compliance officer reviews the match</small></span><span class="rc-btn rc-btn--dark">Review</span></div>
         </div>
@@ -1644,7 +1644,7 @@ window.FS = (() => {
       return `
       <div class="lx df">
         <div class="ed-card df-list">
-          <div class="df-band">${I('shield', 12)}Commercial in confidence · records above your clearance are not shown</div>
+          <div class="df-band">${I('shield-check', 12)}Commercial in confidence · records above your clearance are not shown</div>
           <div class="ed-h"><span><b>Opportunities</b><small>Filtered by clearance, nationality and programme</small></span></div>
           ${rows.map(([t, pg]) => `<div class="ci-con__row"><span class="ci-con__txt"><b>${t}</b><small>${pg}</small></span><span class="ui-chip">Open</span></div>`).join('')}
           <div class="df-hidden">${I('eye-off', 14)}2 records hidden: outside your programmes</div>
@@ -1657,7 +1657,7 @@ window.FS = (() => {
       return `
       <div class="lx df">
         <div class="ed-card df-list df-list--row">
-          <div class="df-band">${I('shield', 12)}Records above your clearance are not shown</div>
+          <div class="df-band">${I('shield-check', 12)}Records above your clearance are not shown</div>
           <div class="ci-con__row"><span class="ci-con__txt"><b>Coastal radar upgrade</b><small>Programme A</small></span><span class="ui-chip ui-chip--green">Screened</span></div>
           <div class="df-hidden">${I('eye-off', 14)}2 records hidden</div>
         </div>
@@ -1770,7 +1770,7 @@ window.FS = (() => {
       const all = [['Simulator support', 'Larkspur', 1], ['Spares framework', 'Larkspur', 1], ['Training centre fit-out', 'Corrib', 0], ['Workshop tooling', 'Corrib', 0]];
       const view = (ini, av, who, sub, rows, hidden) => `
         <div class="ed-card dn-view">
-          <div class="dn-band">${I('shield', 11)}Commercial in confidence</div>
+          <div class="dn-band">${I('shield-check', 11)}Commercial in confidence</div>
           <div class="dn-user"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="dn-t"><b>${who}</b><small>${sub}</small></span></div>
           ${rows.map(([t, p]) => `<div class="dn-row"><span class="dn-t"><b>${t}</b><small>Programme ${p}</small></span><span class="ui-chip">Open</span></div>`).join('')}
           ${hidden ? `<div class="dn-hid">${I('eye-off', 12)}${hidden} records not shown</div>` : ''}

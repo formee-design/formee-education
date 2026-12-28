@@ -492,7 +492,7 @@
     'primeform', 'sportsman', 'bluegen', 'picker', 'reception-24-7', 'solopilot',
     'closebird', 'homereel', 'posthub', 'zira', 'ai-crm',
     'marketpulse', 'hospitalitypulse', 'retailpulse', 'carepulse', 'edupulse', 'kinderpulse', 'estatepulse', 'buildpulse', 'logistics-crm', 'defence-crm',
-    'kinetic', 'fitness-crm', 'agricore', 'autopulse', 'tessera', 'legalcrm', 'marine-crm', 'sports-crm', 'pulse-ledger'];
+    'kinetic', 'fitness-crm', 'agricore', 'autopulse', 'tessera', 'legalcrm', 'marine-crm', 'sports-crm', 'pulse-ledger', 'pulse'];
   const IND_FOLD = { over: 6, show: 4 };
   R.industries = () => {
     // Refined 2026-11-26 to match the home page: no breadcrumb (top-level page, the nav already says where you are),
@@ -771,6 +771,13 @@
   ];
   const edGroup = slug => (ED_GROUPS.find(g => g[1].includes(slug)) || ['Other'])[0];
 
+  // One edition as a row: icon, name, who it is for. fold = waits behind "Show all"
+  const edItem = (e, fold) => `<li data-g="${edGroup(e.slug)}"${fold ? ' data-fold hidden' : ''}><a class="ed-row" href="${e.page ? U.tool(e) : U.demo('sales-marketing', e.name)}">
+            <span class="ed-row__ico">${S.I(e.icon, 24)}</span>
+            <span class="ed-row__txt"><b>${e.name}</b><small>${ED_DESC ? e.ind : (ED_FOR[e.slug] || e.ind)}</small>${ED_DESC ? `<span>${e.summary}</span>` : ''}</span>
+            <span class="ed-row__go" aria-hidden="true">${ARROW}</span>
+          </a></li>`;
+
   R.tool = () => {
     /* Tool page template (2026-11-26). Every tool page follows the same frame; content comes from p.page in data.js.
        Sections, in order (each only if the tool has content for it):
@@ -793,6 +800,9 @@
     const lookOf = slug => BUSINESSES.find(x => x.id === EDITION_LOOK[slug]) || b;
     const cb = crmParent ? lookOf(p.slug) : b;
     const others = crmParent ? CRM_EDITIONS.filter(x => x !== p && x.page).sort((x, y) => x.name.localeCompare(y.name)) : b.products.filter(x => x !== p); // 12/10: editions in A to Z order
+    // Phones (12/29, user: pages too long): over 6 tools shows 4, editions of the same kind first. PC shows every one.
+    const near = crmParent ? [...others].sort((x, y) => (edGroup(y.slug) === edGroup(p.slug)) - (edGroup(x.slug) === edGroup(p.slug))) : others;
+    const shown = others.length > IND_FOLD.over ? near.slice(0, crmParent ? 6 : IND_FOLD.show) : others;
     const ph = (label, cls = '') => `<div class="ph-visual ${cls}" role="img" aria-label="${label} (placeholder)">${S.I('image', 20)}<span>${label}</span></div>`;
     const iconItems = items => items.map(([ic, t, d], i) => `
           <article class="tp-item r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
@@ -811,7 +821,7 @@
       const n = j.cols.length;
       const wk = c => /^\d+$/.test(c) ? `Week ${c}` : c, weeks = (a, z) => a === z ? wk(j.cols[a]) : /^\d+$/.test(j.cols[a]) && /^\d+$/.test(j.cols[z]) ? `Weeks ${j.cols[a]} to ${j.cols[z]}` : `${wk(j.cols[a])} to ${wk(j.cols[z]).toLowerCase()}`; // phones: mobile.css shows data-t
       return `
-        <div class="sem r up" style="--tpl:minmax(0, 1.8fr) repeat(${n - 2}, minmax(0, 1fr)) minmax(0, 1.8fr);${vars(cb)}">
+        <div class="sem r up m-hide" style="--tpl:minmax(0, 1.8fr) repeat(${n - 2}, minmax(0, 1fr)) minmax(0, 1.8fr);${vars(cb)}">
           <div class="sem__row sem__row--head"><span></span><div class="sem__track">${j.cols.map((c, i) => `<span class="sem__col${j.teach && i >= j.teach[0] && i <= j.teach[1] ? ' is-teach' : ' is-edge'}">${c}</span>`).join('')}</div></div>
           ${j.teach ? `<div class="sem__row sem__row--band"><span></span><div class="sem__track"><span class="sem__band" style="grid-column:${j.teach[0] + 1} / ${j.teach[1] + 2}">Teaching weeks</span></div></div>` : ''}
           ${j.steps.map(st => `
@@ -834,7 +844,7 @@
     // One record (SMS, 2026-11-30 v2): a single student record whose sections are filled stage by stage, each by its own team.
     // j.base = record title, j.sub = record subtitle; steps: { t, d, who, fields: [[label, value], ...] }
     const record = j => `
-        <div class="rec r up" style="--n:${j.steps.length};${vars(cb)}">
+        <div class="rec r up m-hide" style="--n:${j.steps.length};${vars(cb)}">
           <div class="rec__top"><b>${j.base}</b>${j.sub ? `<small>${j.sub}</small>` : ''}</div>
           <ol class="rec__cols">${j.steps.map(st => `
             <li class="rec__col">
@@ -853,7 +863,7 @@
         </div>`;
     // Two lanes (Lumina, 2026-11-30): who does each step. lanes: [[name, sub, icon]]; steps: { t, d, lane }
     const lanes = j => `
-        <div class="lanes r up" style="--n:${j.steps.length};${vars(cb)}">${j.lanes.map(([nm, sub, ic], li) => `
+        <div class="lanes r up m-hide" style="--n:${j.steps.length};${vars(cb)}">${j.lanes.map(([nm, sub, ic], li) => `
           <div class="lanes__row lanes__row--${li}">
             <div class="lanes__name"><span class="lanes__ico">${S.I(ic, 20)}</span><span><b>${nm}</b><small>${sub}</small></span></div>
             <div class="lanes__track">${j.steps.map((st, i) => st.lane === li ? `
@@ -877,14 +887,26 @@
         </div>`;
     // Zones (BigBrother, 2026-11-30): where each step happens, with what crosses between zones written on the arrow.
     // zones: [{ t, sub, icon, steps: [[t, d]] }], links: [label between zone 1 and 2, label between 2 and 3]
+    // Phones (12/29, Picker, BigBrother): the three places on one line, with what passes between them. j.split: the last line splits in three (one order per supplier).
+    // Tap a place to read its steps in the card below.
+    const zonesRoute = j => `
+        <div class="mrt m-only r up" style="${vars(cb)};--at:0;--names:${j.zones.some(z => z.t.length > 9) ? 2 : 1}">
+          <div class="mrt__line">${j.zones.map((z, i) => `${i ? `
+            <span class="mrt__link"><small>${j.links[i - 1]}</small><svg viewBox="0 0 96 24" preserveAspectRatio="none" aria-hidden="true"><path d="${j.split && i === j.zones.length - 1 ? 'M4 12H92M4 12H40C56 12 52 3 68 3H92M40 12C56 12 52 21 68 21H92' : 'M4 12H92'}"/></svg></span>` : ''}
+            <button class="${i ? '' : 'is-on'}" type="button" data-stop="${i}" aria-pressed="${!i}"><i>${S.I(z.icon, 22)}</i><span>${z.t}</span></button>`).join('')}
+          </div>
+          <div class="mrt__card">${j.zones.map((z, i) => `
+            <div class="${i ? '' : 'is-on'}" data-steps="${i}"><p>${z.sub}</p><dl>${z.steps.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>`).join('')}
+          </div>
+        </div>`;
     const zones = j => `
-        <div class="zones r up" style="${vars(cb)}">${j.zones.map((z, i) => `
+        <div class="zones${j.phone === 'route' ? ' m-hide' : ''} r up" style="${vars(cb)}">${j.zones.map((z, i) => `
           ${i ? `<div class="zones__link"><span>${S.I('arrow-right', 18)}</span><small>${j.links[i - 1]}</small></div>` : ''}
           <div class="zones__zone zones__zone--${i}">
             <div class="zones__head"><span class="zones__ico">${S.I(z.icon, 20)}</span><span><b>${z.t}</b><small>${z.sub}</small></span></div>
             <ol class="zones__steps">${z.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
           </div>`).join('')}
-        </div>`;
+        </div>${j.phone === 'route' ? zonesRoute(j) : ''}`;
     // 12/10 (CarePulse): rules beside a site settings panel; the rows the rules lock carry the rule number. panel.rows: [label, sub, 'on' | 'off' | 'sign' | 'lock', rule number or 0]
     const locks = pr => `
         <div class="lk r up" style="${vars(cb)}">
@@ -941,7 +963,7 @@
     // Sign-off steps (Childcare robotics, 2026-12-01): each rollout step is a short checklist, with who signs it off. steps: { t, d, checks: [], who }
     // baton (AutoPulse, 12/10): one sale, two lanes. Agents draft each step (dashed), a named person approves it (solid). One short line each.
     const baton = j => `
-        <div class="bat r up" style="--n:${j.steps.length}">
+        <div class="bat r up m-hide" style="--n:${j.steps.length}">
           <span class="bat__lane bat__lane--top">${S.I('sparkles', 16)}${j.lanes[0]}</span>
           ${j.steps.map((st, i) => `<div class="bat__stage" style="grid-column:${i + 2};--i:${i}"><span class="bat__ico">${S.I(st.icon, 20)}</span><b>${st.t}</b></div>`).join('')}
           ${j.steps.map((st, i) => `<div class="bat__draft" data-l="${j.lanes[0]}" style="grid-column:${i + 2};--i:${i}">${S.I('pen-line', 14)}<span>${st.draft}</span></div>`).join('')}
@@ -953,7 +975,7 @@
     // Used when j.look === 'cards'; LegalCRM keeps the two-lane baton above.
     const ini = w => w.split(' ').map(x => x[0].toUpperCase()).join('').slice(0, 2);
     const baton2 = j => `
-        <ol class="bt2 r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
+        <ol class="bt2 r up m-hide" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
           <li class="bt2__col">
             <div class="bt2__head"><span class="bt2__ico">${S.I(st.icon, 22)}</span><span class="bt2__num">Step ${i + 1}</span></div>
             <h3>${st.t}</h3>
@@ -979,7 +1001,7 @@
               <span class="signoff__who signoff__who--rail"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('').slice(0, 2)}</i><span><b>${st.who}</b> signs off</span>${S.I('circle-check', 16)}</span></div></li>`).join('')}
         </ol>`;
     const signoff = j => j.rail ? signoffRail(j) : `
-        <ol class="signoff r up" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
+        <ol class="signoff r up m-hide" style="--n:${j.steps.length};${vars(cb)}">${j.steps.map((st, i) => `
           <li class="signoff__step${st.mini ? ' has-art' : ''}">${st.mini && SCENES[st.mini] ? `<div class="signoff__art" aria-hidden="true">${SCENES[st.mini]()}</div>` : ''}<span class="signoff__num">Step ${i + 1}</span><h3>${st.t}</h3><p>${st.d}</p>
             <ul class="signoff__list">${st.checks.map(c => `<li>${S.I('circle-check', 16)}${c}</li>`).join('')}</ul>
             ${st.mini ? `<span class="signoff__who signoff__who--sig"><i>${st.who.split(' ').map(w => w[0].toUpperCase()).join('').slice(0, 2)}</i><span><small>Signed off by</small><b>${st.who}</b></span><em>${S.I('check', 12)}Signed</em></span>` : `<span class="signoff__who">Signed off by <b>${st.who}</b></span>`}</li>`).join('')}
@@ -1018,7 +1040,7 @@
     // Modes (Watchdog, 2026-11-30): set-up, then shadow mode, then enforce mode, with the switch between the two drawn on the track.
     // segments: [{ t, sub, tone: 'base' | 'shadow' | 'live', steps: [[t, d]] }], switchAt: index of the segment the switch sits before, switchLabel
     const modes = j => `
-        <div class="modes r up" style="${vars(cb)}">${j.segments.map((sg, i) => `
+        <div class="modes r up m-hide" style="${vars(cb)}">${j.segments.map((sg, i) => `
           ${i === j.switchAt ? `<div class="modes__switch"><span class="modes__toggle"><i></i></span><small>${j.switchLabel}</small></div>` : ''}
           <div class="modes__seg modes__seg--${sg.tone}" style="--k:${sg.steps.length}">
             <div class="modes__band"><b>${sg.t}</b><small>${sg.sub}</small></div>
@@ -1063,7 +1085,7 @@
       const endAt = j.steps.filter(st => st.from <= j.periodEnd).length;
       const n = j.days.length, c = k => k + 1; // grid column of day k (column 1 is the step name)
       return `
-        <div class="cls r up" style="--d:${n};${vars(cb)}">
+        <div class="cls r up m-hide" style="--d:${n};${vars(cb)}">
           ${j.months.map(([m, at], i) => `<span class="cls__month" style="grid-column:${c(at)} / ${i < j.months.length - 1 ? c(j.months[i + 1][1]) : c(n) + 1}">${m}</span>`).join('')}
           ${j.days.map((d, i) => `<span class="cls__day" style="grid-column:${c(i + 1)}">${d}</span>`).join('')}
           <span class="cls__whohead">Who approves</span>
@@ -1309,20 +1331,33 @@
   </section>`;
     // joins (HomeReel, 12/17): the clips as one strip with a marker at each join; one join opened to show its checks.
     // j.clips: [[img, label, sub]]; j.open: index of the opened join; j.checks: [text]; j.foot
+    // Phone card: a small line icon for each check
+    const JOIN_ICON = { 'Length': 'timer', 'Sound': 'volume-2', 'Black frames': 'film', 'Freezes': 'snowflake', 'Sync': 'captions' };
     const joins = j => `
-        <div class="hjn r up" style="${vars(cb)}">
+        <div class="hjn m-hide r up" style="${vars(cb)}">
           <div class="hjn__strip">${j.clips.map(([img, l, sub], i) => `${i ? `<span class="hjn__join${i === j.open ? ' is-open' : ''}"><i>${S.I('check', 12)}</i></span>` : ''}<span class="hjn__clip"><img src="${img}" alt="" loading="lazy"><b>${l}</b><small>${sub}</small></span>`).join('')}</div>
           <div class="hjn__card"><span class="hjn__card-h"><i>${S.I('check', 12)}</i><b>Join ${j.open}</b><small>${j.clips[j.open - 1][1]} → ${j.clips[j.open][1]}</small></span>
             ${j.checks.map(c => `<em>${S.I('circle-check', 16)}${c}<u>Passed</u></em>`).join('')}
             ${j.foot ? `<p class="hjn__foot">${S.I('refresh-cw', 14)}${j.foot}</p>` : ''}
           </div>
+        </div>
+        <div class="mjn m-only r up" style="--at:${j.open}">
+          <div class="mjn__strip">${j.clips.map(([img], i) => `<img class="${i === j.open || i === j.open - 1 ? 'is-on' : ''}" src="${img}" alt="" loading="lazy">`).join('')}${j.clips.slice(1).map((c, i) => `<button class="${i + 1 === j.open ? 'is-on' : ''}" type="button" style="--n:${i + 1}" data-join="${i + 1}" aria-pressed="${i + 1 === j.open}" aria-label="Join ${i + 1}: ${j.clips[i][1]} to ${c[1]}"><i>${S.I('check', 14)}</i></button>`).join('')}</div>
+          <div class="mjn__card">${j.clips.slice(1).map((c, i) => `
+            <div class="mjn__pair" data-pair="${i + 1}"${i + 1 === j.open ? '' : ' hidden'}>
+              <p class="mjn__head"><b>Join ${i + 1}</b><span>${S.I('circle-check', 16)}Passed</span></p>
+              <p class="mjn__clips">${j.clips[i][1]}${S.I('arrow-right', 14)}${c[1]}</p>
+            </div>`).join('')}
+            <ul class="mjn__checks">${j.checks.map(c => `<li>${S.I(JOIN_ICON[c] || 'check', 20)}${c}</li>`).join('')}</ul>
+          </div>
+          ${j.foot ? `<p class="mjn__foot">${S.I('refresh-cw', 16)}<span>${j.foot}</span></p>` : ''}
         </div>`;
     // stays (HomeReel, 12/17): the numbered rules beside a picture of the computer: what stays inside, the only two things that leave, and what never comes in.
     // pr.box: {title, items: [[icon, label]], n}; pr.outs: [[n, icon, label, sub, tags]]; pr.no: [n, icon, label, sub]
     const stays = pr => `
         <div class="hst r up" style="${vars(cb)}">
           <ol class="lk__rules">${pr.items.map(([ic, t, d], i) => `<li><span class="lk__n">${i + 1}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
-          <div class="hst__map">
+          <div class="hst__map m-hide">
             <div class="hst__box"><span class="hst__title"><span class="lk__n lk__n--sm">${pr.box.n}</span>${S.I('monitor', 16)}${pr.box.title}</span>
               <span class="hst__items">${pr.box.items.map(([ic, t]) => `<em>${S.I(ic, 14)}${t}</em>`).join('')}</span>
               <span class="hst__lock">${S.I('lock', 12)}${pr.box.lock}</span>
@@ -1330,6 +1365,16 @@
             <div class="hst__outs">${pr.outs.map(([n, ic, t, sub, tags]) => `<div class="hst__out">${S.I('arrow-right', 16)}<span class="hst__card">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : ''}<span><b>${S.I(ic, 14)}${t}</b><small>${sub}</small>${tags ? `<span class="hst__tags">${tags.map(x => `<em>${x}</em>`).join('')}</span>` : ''}</span></span></div>`).join('')}
               <div class="hst__out is-no">${S.I('x', 16)}<span class="hst__card"><span class="lk__n lk__n--sm">${pr.no[0]}</span><span><b>${S.I(pr.no[1], 14)}${pr.no[2]}</b><small>${pr.no[3]}</small></span></span></div>
             </div>
+          </div>
+          <div class="mst m-only">
+            <div class="mst__no">${S.I(pr.no[1], 18)}<p><b>${pr.no[2]}</b><small>${pr.no[3]}</small></p></div>
+            <div class="mst__stop"><i>${S.I('x', 14)}</i></div>
+            <div class="mst__pc">
+              <p class="mst__name">${S.I('monitor', 18)}${pr.box.title}</p>
+              <ul>${pr.box.items.map(([ic, t]) => `<li><i>${S.I(ic, 20)}</i>${t}</li>`).join('')}</ul>
+              <p class="mst__lock">${S.I('lock', 16)}${pr.box.lock}</p>
+            </div>
+            <ul class="mst__outs">${pr.outs.map(([n, ic, t, sub, tags]) => `<li><i>${S.I(ic, 18)}</i><div><b>${t}</b><small>${sub}</small>${tags ? `<span>${tags.map(x => `<em>${x}</em>`).join('')}</span>` : ''}</div></li>`).join('')}</ul>
           </div>
         </div>`;
     // hub (AgriCore, 12/10): one spoken note becomes one record, and the places that record updates fan out from it.
@@ -1355,7 +1400,8 @@
     <div class="container">
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
-      <div class="dsk r up">
+      ${mDesk(st)}
+      <div class="dsk r up m-hide">
         <div class="dsk__matter">${S.I(st.matter[0], 18)}<b>${st.matter[1]}</b><small>${st.matter[2]}</small></div>
         <ul class="dsk__row">${st.desks.map(d => `
           <li class="dsk__card"><div class="dsk__who"><span class="ui-avatar ui-avatar--${d.av}">${d.ini}</span><span><b>${d.who}</b><small>${d.role}</small></span><em class="dsk__lang">${d.lang}</em></div>
@@ -1410,12 +1456,127 @@
       ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
     </div>
   </section>`;
+    // Phones (12/29, user): PC pictures that are too wide get their own phone picture; PC keeps its own (.m-hide on phones).
+    // Each keeps the one thing its title promises: who signs (mflow), the dates (mclose), when in the term (mterm), what is on
+    // the record (mrec), whose turn it is (mturn), what each person sees (mdesk). Words come from the same data as PC.
+    const mBox = (cls, html) => `<div class="m-only ${cls} r up" style="${vars(cb)}">${html}</div>`;
+    const mIni = w => w.split(' ').filter(x => /^[a-z]/i.test(x)).map(x => x[0].toUpperCase()).join('').slice(0, 2);
+    const mAv = ['amber', 'blue', 'mint', 'rose', 'teal'];
+    // steps on one line, each closed by the person who signs it
+    const mFlow = steps => mBox('mflow', `<ol>${steps.map((x, i) => `
+          <li><span class="mflow__node">${x.ic ? S.I(x.ic, 20) : i + 1}</span>
+            <div><b>${x.t}</b><p><span>${x.d}</span></p>
+              <div class="mflow__sign"><span class="ui-avatar ui-avatar--${mAv[i % 5]}">${mIni(x.who)}</span><span><b>${x.who}</b><small>${x.ok}</small></span>${S.I('circle-check', 20)}</div></div></li>`).join('')}</ol>`);
+    const mClose = j => {
+      const mon = k => j.months.filter(m => m[1] <= k).pop()[0].slice(0, 3), end = j.steps.filter(st => st.from <= j.periodEnd).length;
+      return mBox('mclose', `<ol>${j.steps.map((st, i) => `${i === end ? `<li class="mclose__end"><span>${j.endLabel || 'Period ends'}</span></li>` : ''}
+          <li><span class="mclose__day ${st.ai ? 'is-ai' : st.who ? 'is-person' : ''}"><b>${j.days[st.from - 1]}</b><small>${mon(st.from)}</small></span>
+            <div><b>${st.t}</b>${st.to > st.from ? `<em>to ${j.days[st.to - 1]} ${mon(st.to)}</em>` : ''}
+              <span class="mclose__who">${st.who ? `<span class="ui-avatar ui-avatar--${st.who[3] || 'amber'}">${st.who[0]}</span><span>${st.who[1]} ${st.who[2]}</span>` : `<span>${st.d}</span>`}</span></div></li>`).join('')}</ol>`);
+    };
+    const mWhen = (j, a, z) => { // "Weeks 4 to 5", "Joins to week 4", "Trial onwards", "After week 13"
+      const num = c => /^\d+$/.test(c), rng = c => c.match(/^Weeks (\d+) to (\d+)$/), A = j.cols[a], Z = j.cols[z], prev = j.cols[z - 1];
+      const from = num(A) ? `Week ${A}` : rng(A) ? `Week ${rng(A)[1]}` : A;
+      if (a === 0 && z === j.cols.length - 1) return 'The whole way';
+      if (a === z) return A === 'After' && num(prev) ? `After week ${prev}` : from;
+      if (Z === 'After' || /^From /.test(Z)) return `${from} onwards`;
+      return num(A) && num(Z) ? `Weeks ${A} to ${Z}` : `${from} to ${num(Z) ? `week ${Z}` : rng(Z) ? `week ${rng(Z)[2]}` : Z.toLowerCase()}`;
+    };
+    // LMS (12/29, user): the semester as one picture. Before, the 13 teaching weeks with the marking weeks filled in and support under all of them, after
+    const mSem = j => {
+      const last = j.cols.length - 1, live = j.steps.find(s => s.live), mid = j.steps.find(s => s.bars.length > 1);
+      const row = s => `<p class="msem__row"><b>${s.t}</b><span>${s.bars[0][2]}</span></p>`;
+      const due = i => mid.bars.some(([a, z]) => i >= a && i <= z);
+      return mBox('msem', `<ol>
+            <li><h3>${j.cols[0]}</h3>${j.steps.filter(s => s.bars[0][0] === 0).map(row).join('')}</li>
+            <li class="is-term"><h3>Teaching weeks</h3>
+              <div class="msem__term">
+                <div class="msem__weeks" aria-hidden="true">${j.cols.slice(1, last).map((c, i) => `<i class="${due(i + 1) ? `is-due${due(i) && i ? ' is-next' : ''}${due(i + 2) && i + 2 < last ? ' is-first' : ''}` : ''}">${c}</i>`).join('')}</div>
+                <div class="msem__band" aria-hidden="true"></div>
+                <p class="msem__row msem__key"><b>${mid.t}</b></p>
+                ${mid.bars.map(([a, z, l]) => `<p class="msem__row msem__sub"><span>${l}</span><span>${mWhen(j, a, z)}</span></p>`).join('')}
+                <p class="msem__row msem__key msem__key--live"><b>${live.t}</b><span>${live.bars[0][2]}</span></p>
+              </div></li>
+            <li><h3>${j.cols[last]}</h3>${j.steps.filter(s => s.bars.length === 1 && s.bars[0][0] === last).map(row).join('')}</li>
+          </ol>`);
+    };
+    // HospitalityPulse, Fitness CRM (12/29, user): same look as the LMS. Each stage lists what starts there; the wide rail is the step that keeps running
+    const mTerm = j => {
+      if (j.phone === 'term') return mSem(j);
+      const last = j.cols.length - 1, live = j.steps.find(s => s.live), at = j.cols.map(() => []);
+      j.steps.forEach(s => s.bars.forEach(([a, z, l]) => { const own = j.cols.indexOf(s.t); at[own < 0 ? a : own].push({ s, a, z, l, own: own >= 0 }); }));
+      const stages = at.map((rows, c) => ({ c, rows: rows.sort((x, y) => !!y.s.live - !!x.s.live) })).filter(g => g.rows.length);
+      return mBox('msem', `<ol>${stages.map(({ c, rows }, n) => {
+        const on = c >= live.bars[0][0], end = n === stages.length - 1, r = rows[0];
+        return `
+            <li class="${on ? `is-on${rows.some(x => x.s.live) ? ' is-start' : ''}` : ''}"><h3>${end && !r.own && r.z === last ? mWhen(j, r.a, r.z) : j.cols[c]}</h3>
+              ${rows.map(x => x.own ? `<p class="msem__item"><b>${x.l}</b></p>` : `<p class="msem__item${x.s.live ? ' msem__item--live' : ''}"><b>${x.s.t}</b><span>${x.l}</span>${x.s.live ? `<em>${mWhen(j, x.a, x.z)}</em>` : ''}</p>`).join('')}</li>`;
+      }).join('')}
+          </ol>`);
+    };
+    const mRec = j => mBox('mrec', `<div class="mrec__top"><span>${S.I('user', 20)}</span><span><b>${j.base}</b>${j.sub ? `<small>${j.sub}</small>` : ''}</span></div>
+          <ol>${j.steps.map(st => `<li><div class="mrec__head"><b>${st.t}</b><small>${st.who}</small></div>
+            <dl>${st.fields.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl></li>`).join('')}</ol>`);
+    // steps in their real order, joined into one card while the same side holds them
+    // Lumina (12/29, user): the children's part is the picture, a book read aloud. Grown-ups sit before and after it as short rows
+    const mKids = j => {
+      const g = j.steps.filter(s => s.lane === 0), [read, ask] = j.steps.filter(s => s.lane === 1);
+      const head = l => `<h3>${S.I(j.lanes[l][2], 20)}${j.lanes[l][0]}</h3>`;
+      const row = (s, on) => `<p class="mkid__row"><b>${s.t}</b><span>${s.m}${on ? '<i class="mkid__on" aria-hidden="true"></i>' : ''}</span></p>`;
+      return mBox('mkid', `
+          <div class="mkid__band">${head(0)}${row(g[0])}${row(g[1], true)}</div>
+          <div class="mkid__band mkid__band--play">${head(1)}
+            <div class="mkid__book" aria-hidden="true">
+              <svg viewBox="0 0 140 112" preserveAspectRatio="xMidYMid slice"><rect class="k-sky" width="140" height="112"/><circle class="k-sun" cx="112" cy="26" r="11"/><path class="k-hill" d="M0 88Q40 66 84 84T140 78V112H0Z"/><path class="k-trunk" d="M55 94V58h8v36z"/><circle class="k-leaf" cx="59" cy="42" r="22"/><circle class="k-leaf2" cx="43" cy="52" r="13"/><circle class="k-leaf3" cx="75" cy="51" r="14"/><path class="k-leaf2" d="M92 74q6-6 10 0-6 6-10 0ZM22 84q6-6 10 0-6 6-10 0Z"/><path class="k-leaf" d="M82 95q6-6 10 0-6 6-10 0Z"/></svg>
+              <div class="mkid__page"><i></i><i class="is-read"></i><i></i><i></i><span>${S.I('volume-2', 14)}Read to me</span></div>
+            </div>
+            <b>${read.t}</b><p>${read.d}</p>
+            <b>${ask.t}</b><p>${ask.d}</p></div>
+          <div class="mkid__band">${head(0)}${g.slice(2).map(s => row(s)).join('')}</div>`);
+    };
+    const mTurn = j => {
+      if (j.phone === 'kids') return mKids(j);
+      const groups = [];
+      j.steps.forEach(st => { const g = groups[groups.length - 1]; if (g && g.lane === st.lane) g.steps.push(st); else groups.push({ lane: st.lane, steps: [st] }); });
+      return mBox('mturn', groups.map(g => { const [nm, , ic] = j.lanes[g.lane]; return `
+          <div class="mturn__card${j.you === g.lane ? ' is-you' : j.play === g.lane ? ' is-play' : ''}"><span class="mturn__ico">${S.I(ic === 'sparkles' ? 'bot' : ic, 20)}</span>
+            <div>${g.steps[0].t.startsWith(nm + ' ') ? '' : `<small>${nm}</small>`}${g.steps.map(st => `<b>${st.t}</b><p>${st.d}</p>`).join('')}</div></div>`; }).join(''));
+    };
+    // Watchdog (12/29, user): the switch works. The same three actions of one agent are only recorded, or the risky ones are held
+    const mSwitch = j => {
+      const [set, off, on] = j.segments, steps = sg => `<ul>${sg.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ul>`;
+      const pane = (sg, live) => `<div class="mwd__pane${live ? '' : ' is-on'}" data-mode="${live ? 1 : 0}">
+              <div class="mwd__log"><header>${S.I('bot', 20)}<b>${j.demo.who}</b><small>${sg.sub}</small></header>
+                ${j.demo.rows.map(([t, risky]) => `<p><span>${t}</span><em class="${live && risky ? 'is-held' : ''}">${S.I(live && risky ? 'pause' : 'check', 16)}${live ? (risky ? 'Held' : 'Allowed') : 'Recorded'}</em></p>`).join('')}</div>
+              ${steps(sg)}</div>`;
+      return mBox('mwd', `<div class="mwd__set"><header><b>${set.t}</b><small>${set.sub}</small></header>${steps(set)}</div>
+          <div class="mwd__card">
+            <button class="mwd__switch" type="button" role="switch" aria-checked="false" aria-label="${on.t}"><b>${off.t}</b><i></i><b>${on.t}</b><small>${j.switchLabel}</small></button>
+            <div class="mwd__stack">${pane(off, 0)}${pane(on, 1)}</div>
+          </div>`);
+    };
+    const mModes = j => j.demo ? mSwitch(j) : mBox('mmode', j.segments.map((sg, i) => `
+          ${i === j.switchAt ? `<div class="mmode__switch"><span class="modes__toggle"><i></i></span><b>${j.switchLabel}</b></div>` : ''}
+          <div class="mmode__card is-${sg.tone}"><header><b>${sg.t}</b><small>${sg.sub}</small></header>
+            <ul>${sg.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ul></div>`).join(''));
+    const M_FLOW = {
+      baton: j => mFlow(j.steps.map(st => ({ ic: st.icon, t: st.t, d: st.draft, draft: true, who: st.who, ok: st.ok }))),
+      signoff: j => j.rail ? '' : mFlow(j.steps.map(st => ({ t: st.t, d: st.d, who: st.who, ok: 'Signed off' }))), // the rail (Defence) keeps its cards and slides
+      close: mClose, semester: mTerm, record: mRec, lanes: mTurn, modes: mModes
+    };
+    // LegalCRM: one matter, tap a person to see their screen
+    const mDesk = st => mBox('mdesk', `<div class="mdesk__matter">${S.I(st.matter[0], 20)}<span><b>${st.matter[1].replace(' · ', '<br>')}</b><small>${st.matter[2]}</small></span></div>
+          <div class="mdesk__tabs" role="tablist" aria-label="People on this matter">${st.desks.map((d, i) => `<button type="button" role="tab" id="mdesk-t${i}" aria-controls="mdesk-p${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" aria-label="${d.who}, ${d.role}"><span class="ui-avatar ui-avatar--${d.av}">${d.ini}</span></button>`).join('')}</div>
+          <div class="mdesk__stage">${st.desks.map((d, i) => `<div class="mdesk__screen${i ? '' : ' is-on'}" role="tabpanel" id="mdesk-p${i}" aria-labelledby="mdesk-t${i}">
+            <div class="mdesk__who"><span><b>${d.who}</b><small>${d.role}</small></span><em>${d.lang}</em></div>
+            <p>${d.head}</p>
+            <ul>${d.items.map(([ic, t, act]) => `<li>${S.I(ic, 18)}<span>${t}</span>${act ? `<em>${act}</em>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>`);
     const SEC = {
       journey: pg.journey ? `
     <section class="tp-sec">
       <div class="container">
         <h2 class="tp-title r up">${pg.journey.title}</h2>
-        ${pg.journey.text ? `<p class="tp-sub r up">${pg.journey.text}</p>` : ''}
+        ${pg.journey.text ? `<p class="tp-sub r up${pg.journey.textM ? ' m-hide' : ''}">${pg.journey.text}</p>${pg.journey.textM ? `<p class="tp-sub r up m-only">${pg.journey.textM}</p>` : ''}` : ''}
         ${pg.journey.type === 'joins' ? joins(pg.journey) : pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? (pg.journey.look === 'cards' ? baton2(pg.journey) : baton(pg.journey)) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
         ${/* Step icon only when the third item is an icon name (ClinicOS). HR Module and others keep product-menu names there (an array), which drew an empty tile (fixed 12/22). */ ''}<ol class="tp-flow r up${pg.journey.steps.some(x => typeof x[2] === 'string') ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
           <li style="--i:${i}">${typeof ic === 'string' ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
@@ -1423,6 +1584,7 @@
         <div class="tp-inside">${pg.journey.steps.map(([t, d], i) => `
           <article class="tp-inside__card r up" style="--rd:${i * .06}s"><h3>${t}</h3><p>${d}</p></article>`).join('')}
         </div>`}
+        ${M_FLOW[pg.journey.type] ? M_FLOW[pg.journey.type](pg.journey) : ''}
       </div>
     </section>` : '',
       features: `
@@ -1430,7 +1592,7 @@
       <div class="container">
         ${pg.features ? '' : `<h2 class="tp-title r up">What ${p.name} brings</h2>`}
         ${features.some(f => isScene(f.visual) || isShot(f.visual)) ? `<div class="tp-rows">${features.map((f, i) => `
-          <article class="tp-row r up${i % 2 ? ' tp-row--flip' : ''}">
+          <article class="tp-row r up${i % 2 ? ' tp-row--flip' : ''}${features.length > 5 && i >= IND_FOLD.show ? ' is-extra' : ''}">
             <div class="tp-row__copy">
               <h2>${f.title}</h2>
               <p>${f.text}</p>
@@ -1438,7 +1600,8 @@
             </div>
             ${isScene(f.visual) ? `<div class="tp-row__stage${f.photo || f.photoBrief ? ' tp-row__stage--photo' : ''}" style="${vars(cb)}">${f.photo ? `<img class="tp-row__photo" src="${f.photo}" alt="" loading="lazy">` : f.photoBrief ? ph(f.photoBrief, 'ph-visual--photo') : ''}<div class="scene is-active scene--still${f.still ? ' scene--free' : ''}" aria-hidden="true">${SCENES[f.visual.slice(6)]()}</div></div>` : isShot(f.visual) ? shot(f.visual.slice(5), f.alt || `${p.name}: ${f.title}`, f.fit) : ph(f.visual || f.title)}
           </article>`).join('')}
-        </div>` : `<div class="tp-cards">${features.map((f, i) => `
+        </div>${features.length > 5 ? `
+        <button class="ind-tools__all tp-rows__all" type="button">Show all ${features.length} features ${S.I('chevron-down', 18)}</button>` : ''}` : `<div class="tp-cards">${features.map((f, i) => `
           <article class="tp-card r up" style="--rd:${i * .06}s">
             <h2>${f.title}</h2>
             <p>${f.text}</p>
@@ -1472,7 +1635,7 @@
             <h3>${t}</h3><p>${d}</p>
           </article>`).join('')}
         </div>` : pg.extra.type === 'handoff' ? `
-        <div class="hand r up">
+        <div class="hand r up m-hide">
           <div class="hand__row hand__row--head"><span>${pg.extra.cols[0]}</span><span>${S.I('sparkles', 14)}${pg.extra.cols[1]}</span><span>${S.I('circle-check', 14)}${pg.extra.cols[2]}</span></div>${pg.extra.items.map(([t, ai, ok]) => `
           <div class="hand__row">
             <h3 class="hand__team">${t}</h3>
@@ -1480,7 +1643,16 @@
             <span class="hand__arrow" aria-hidden="true">${S.I('arrow-right', 18)}</span>
             <p class="hand__ok"><span class="hand__tag">${S.I('check', 12)}${pg.extra.cols[2]}</span>${ok}</p>
           </div>`).join('')}
-        </div>` : pg.extra.type === 'roles' ? `<div class="tp-roles">${pg.extra.items.map(([ic, t, d], i) => `
+        </div>
+        <ul class="mhand m-only r up">${pg.extra.items.map(([t, ai, ok], i) => `
+          <li class="mhand__item${i ? '' : ' is-open'}">
+            <h3><button type="button" aria-expanded="${!i}" aria-controls="mhand-${i}">${t}${S.I('chevron-down', 20)}</button></h3>
+            <div class="mhand__body" id="mhand-${i}"><div>
+              <p class="mhand__draft">${S.I('file-text', 16)}<span><small>${pg.extra.cols[1]}</small>${ai}</span></p>
+              <p class="mhand__ok">${S.I('check', 16)}<span><small>${pg.extra.cols[2]}</small>${ok}</span></p>
+            </div></div>
+          </li>`).join('')}
+        </ul>` : pg.extra.type === 'roles' ? `<div class="tp-roles">${pg.extra.items.map(([ic, t, d], i) => `
           <article class="tp-role r up" style="--rd:${(i % 3) * .06}s"><span class="tp-role__ico">${S.I(ic, 22)}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}
         </div>` : `<div class="tp-photos">${pg.extra.items.map(([ic, t, d, v, img], i) => `
           <article class="tp-photo r up" style="--rd:${i * .06}s">
@@ -1532,11 +1704,7 @@
           <button class="tool-chip" type="button" data-g="${g}" aria-pressed="false">${g}<span>${list.length}</span></button>`).join('')}
         </div>
         <ul class="ed-list${ED_DESC ? '' : ' ed-list--short'} r up">${CRM_EDITIONS.slice().sort((x, y) => x.name.localeCompare(y.name)).map(e => `
-          <li data-g="${edGroup(e.slug)}"><a class="ed-row" href="${e.page ? U.tool(e) : U.demo(b.id, e.name)}">
-            <span class="ed-row__ico">${S.I(e.icon, 24)}</span>
-            <span class="ed-row__txt"><b>${e.name}</b><small>${ED_DESC ? e.ind : (ED_FOR[e.slug] || e.ind)}</small>${ED_DESC ? `<span>${e.summary}</span>` : ''}</span>
-            <span class="ed-row__go" aria-hidden="true">${ARROW}</span>
-          </a></li>`).join('')}
+          ${edItem(e)}`).join('')}
         </ul>`}
       </div>
     </section>` : '',
@@ -1602,12 +1770,21 @@
     <section class="tp-sec tp-sec--more">
       <div class="container">
         ${crmParent ? `<div class="tp-more-head r up"><h2 class="tp-title">Other AI CRM editions</h2><a class="btn btn--md btn--outline" href="${U.tool(crmParent)}"><span>See all editions</span>${ARROW}</a></div>` : `<h2 class="tp-title r up">More for ${b.name}</h2>`}
-        <ul class="tp-more r up">${others.map(o => `
-          <li><a class="ind-big__tool" href="${U.tool(o)}"${o.external ? ' target="_blank" rel="noopener"' : ''}>
+        <ul class="tp-more r up${crmParent ? ' m-hide' : ''}">${others.map(o => `
+          <li${shown.includes(o) ? '' : ' class="m-hide"'}><a class="ind-big__tool" href="${U.tool(o)}"${o.external ? ' target="_blank" rel="noopener"' : ''}>
             <span class="ind-big__tool-text"><b>${o.name}${tag(o)}</b><small>${o.summary}</small></span>
             <span class="ind-big__tool-go${o.external ? ' is-ext' : ''}">${o.external ? EXT : ARROW}</span>
           </a></li>`).join('')}
-        </ul>
+        </ul>${crmParent ? `
+        <div class="ed-more m-only">
+          <div class="ed-chips r up" role="group" aria-label="Filter editions">
+            <button class="tool-chip is-on" type="button" data-g="" aria-pressed="true">All<span>${others.length}</span></button>${ED_GROUPS.map(([g, list]) => [g, others.filter(o => list.includes(o.slug)).length]).filter(x => x[1]).map(([g, n]) => `
+            <button class="tool-chip" type="button" data-g="${g}" aria-pressed="false">${g}<span>${n}</span></button>`).join('')}
+          </div>
+          <ul class="ed-list ed-list--short r up">${others.map(o => edItem(o, !shown.includes(o))).join('')}</ul>
+          <button class="ind-tools__all ed-more__all" type="button">Show all ${others.length} editions ${S.I('chevron-down', 18)}</button>
+        </div>` : shown.length < others.length ? `
+        <a class="btn btn--md btn--outline tp-more__all m-only" href="${U.industry(b.id)}"><span>See all ${b.name} tools</span>${ARROW}</a>` : ''}
       </div>
     </section>` : ''}
     ${S.ctaBand(`Interested in ${p.name}?`, 'Book a walkthrough with the Formee team, or send us a question.', b.id, p.name)}`;
@@ -1760,7 +1937,7 @@
         <aside class="legal2__side">
           <div class="legal2__head"><h1 class="legal2__title">${title}</h1>
           <p class="legal2__meta">Draft for legal review · Last updated: [date]</p></div>
-          <nav class="legal2__toc" aria-label="On this page"><b>On this page</b>${sections.map(([id, h], i) => `<a href="#${id}"${i ? '' : ' class="is-on"'}>${h}</a>`).join('')}</nav>
+          <nav class="legal2__toc" aria-label="On this page"><button class="legal2__toggle m-only" type="button" aria-expanded="false">On this page${S.I('chevron-down', 24)}</button><b>On this page</b>${sections.map(([id, h], i) => `<a href="#${id}"${i ? '' : ' class="is-on"'}>${h}</a>`).join('')}</nav>
           <p class="legal2__note">Text in [square brackets] must be completed by Formee, and the whole document should be reviewed by a qualified lawyer before launch.</p>
         </aside>
         <div class="legal2__sections">${sections.map(([id, h, body]) => `
@@ -1869,11 +2046,31 @@
   // AI CRM page (12/10): industry filter on the "Pick your edition" grid
   const edInd = $('#edInd', main);
   if (edInd) edInd.addEventListener('change', () => $$('.crm-eds > li', main).forEach(li => { li.hidden = !!edInd.value && li.dataset.edInd !== edInd.value; }));
-  const edChips = $('.ed-chips', main);
+  // Phones: "Show all N ..." opens the rest of a list and turns into "Show less". set(open) shows or hides the extra items and returns the first of them.
+  const foldList = (bt, set) => {
+    const label = bt.firstChild, all = label.textContent;
+    bt.setAttribute('aria-expanded', 'false');
+    bt.addEventListener('click', () => {
+      const open = bt.getAttribute('aria-expanded') !== 'true', y = bt.getBoundingClientRect().top;
+      const first = set(open);
+      bt.setAttribute('aria-expanded', String(open)); label.textContent = open ? 'Show less ' : all;
+      if (open) { const a = first && $('a', first); if (a) a.focus({ preventScroll: true }); }
+      // Folding: the button stays under the finger, with the short list right above it
+      else scrollBy({ top: bt.getBoundingClientRect().top - y, behavior: 'instant' });
+    });
+  };
+  const edChips = $('.ed-chips', main), edAll = $('.ed-more__all', main);
   if (edChips) edChips.addEventListener('click', ev => {
     const c = ev.target.closest('.tool-chip'); if (!c) return;
     $$('.tool-chip', edChips).forEach(x => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
-    $$('.ed-list > li', main).forEach(li => { li.hidden = !!c.dataset.g && li.dataset.g !== c.dataset.g; });
+    // Edition pages on phones: "All" keeps the short list until "Show all" is pressed, a group shows every one of its editions
+    $$('.ed-list > li', main).forEach(li => { li.hidden = c.dataset.g ? li.dataset.g !== c.dataset.g : 'fold' in li.dataset && edAll.getAttribute('aria-expanded') !== 'true'; });
+    if (edAll) edAll.hidden = !!c.dataset.g;
+  });
+  if (edAll) foldList(edAll, open => {
+    const more = $$('.ed-list > li[data-fold]', main);
+    more.forEach(li => { li.hidden = !open; });
+    return more[0];
   });
   // Plan cards: the lead line can wrap to two lines on some cards, which pushed their buttons lower (Primeform, Plotara).
   // Give every lead in a row the height of the tallest so prices and buttons line up (2026-12-03, same as Figma).
@@ -1911,9 +2108,34 @@
       setTimeout(() => showOn(v), 1600);
     });
   }
+  // LegalCRM on phones: tap a person (or use the arrow keys) to see their screen. Moves on by itself while in view until touched.
+  // Phones: who signs off what (LMS, Course Design, Crew OS). One team is open at a time
+  $$('.mhand button').forEach(bt => bt.addEventListener('click', () => {
+    const li = bt.closest('li');
+    [...li.parentElement.children].forEach(x => { x.classList.toggle('is-open', x === li); x.querySelector('button').setAttribute('aria-expanded', x === li); });
+  }));
+  const desk = main.querySelector('.mdesk');
+  if (desk) {
+    const tabs = [...desk.querySelectorAll('[role="tab"]')], screens = [...desk.querySelectorAll('.mdesk__screen')];
+    let at = 0, timer = 0, touched = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = n => { at = (n + tabs.length) % tabs.length; tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === at)); t.tabIndex = i === at ? 0 : -1; }); screens.forEach((s, i) => s.classList.toggle('is-on', i === at)); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    desk.addEventListener('pointerdown', () => { touched = true; stop(); });
+    tabs.forEach((t, i) => {
+      t.addEventListener('focus', () => { touched = true; stop(); });
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(at + d); tabs[at].focus(); } });
+    });
+    new IntersectionObserver(es => { stop(); if (es[0].isIntersecting && !touched) timer = setInterval(() => show(at + 1), 3500); }, { threshold: .6 }).observe(desk);
+  }
   // Legal pages: highlight the section in view in the "On this page" list
   if (main.querySelector('.legal2')) {
     const links = [...main.querySelectorAll('.legal2__toc a')];
+    // Phones (12/29): the list starts folded; picking a section folds it again before the page jumps
+    const toc = main.querySelector('.legal2__toc'), tog = toc.querySelector('.legal2__toggle');
+    const fold = open => { toc.classList.toggle('is-open', open); tog.setAttribute('aria-expanded', String(open)); };
+    tog.addEventListener('click', () => fold(!toc.classList.contains('is-open')));
+    links.forEach(a => a.addEventListener('click', () => fold(false)));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
     main.querySelectorAll('.legal2__sec').forEach(s => io.observe(s));
   }
@@ -1923,15 +2145,37 @@
   S.initToolExplore(); // Products page explorer (no-op elsewhere)
 
   /* ---------- Page behaviours ---------- */
-  // Industries page on phones: open a folded tool list
-  $$('.ind-tools__all').forEach(bt => bt.addEventListener('click', () => {
-    bt.previousElementSibling.classList.add('is-open'); bt.hidden = true;
-    dispatchEvent(new Event('resize')); // the drawings of the new cards get their scale
-  }));
-  $$('.ind-big__all').forEach(bt => bt.addEventListener('click', () => {
-    const ul = bt.previousElementSibling;
-    ul.classList.add('is-open'); bt.hidden = true;
-    const first = ul.querySelector('.is-extra a'); if (first) first.focus({ preventScroll: true });
+  // Picker on phones: tap a place on the line to read its steps
+  const mrt = $('.mrt');
+  if (mrt) mrt.addEventListener('click', e => {
+    const bt = e.target.closest('[data-stop]'); if (!bt) return;
+    mrt.style.setProperty('--at', bt.dataset.stop);
+    $$('[data-stop]', mrt).forEach(x => { x.classList.toggle('is-on', x === bt); x.setAttribute('aria-pressed', String(x === bt)); });
+    $$('[data-steps]', mrt).forEach(x => x.classList.toggle('is-on', x.dataset.steps === bt.dataset.stop));
+  });
+  // Watchdog on phones: the switch between shadow and enforce mode
+  const mwd = $('.mwd__switch');
+  if (mwd) mwd.addEventListener('click', () => {
+    const on = mwd.getAttribute('aria-checked') !== 'true';
+    mwd.setAttribute('aria-checked', String(on));
+    $$('.mwd__pane').forEach(p => p.classList.toggle('is-on', (p.dataset.mode === '1') === on));
+  });
+  // HomeReel on phones: tap a join on the film strip to see the two clips it connects
+  const mjn = $('.mjn');
+  if (mjn) mjn.addEventListener('click', e => {
+    const bt = e.target.closest('[data-join]'); if (!bt) return;
+    const n = +bt.dataset.join;
+    mjn.style.setProperty('--at', n);
+    $$('[data-join]', mjn).forEach(x => { x.classList.toggle('is-on', x === bt); x.setAttribute('aria-pressed', String(x === bt)); });
+    $$('.mjn__strip img', mjn).forEach((im, i) => im.classList.toggle('is-on', i === n || i === n - 1));
+    $$('[data-pair]', mjn).forEach(x => { x.hidden = +x.dataset.pair !== n; });
+  });
+  // Folded lists on phones: tool cards and product features, then the cards on the Industries page
+  $$('.ind-tools__all:not(.ed-more__all), .ind-big__all').forEach(bt => foldList(bt, open => {
+    const list = bt.previousElementSibling;
+    list.classList.toggle('is-open', open);
+    if (open) dispatchEvent(new Event('resize')); // the drawings of the new cards get their scale
+    return list.querySelector('.is-extra');
   }));
   S.initBilling($('#billingTool') || $('#billingPage'));
   // Industry pages: one billing toggle for the bundle table
@@ -2116,6 +2360,8 @@
     });
     fitThumbs(); addEventListener('resize', fitThumbs);
   }
+  // Phones: a sparkle next to words is dropped (mobile.css). In a set of icon tiles, or alone in a tile, it stays.
+  $$('main .lc-spark').forEach(s => { if (s.parentElement.textContent.trim() && !s.closest('.lcl__card, .lu-tiles, .zrt__ladder')) s.classList.add('lc-spark--extra'); });
   if (page === 'tool' && 'mtool' in document.body.dataset) {
     // Phones: section titles do not break inside a hyphenated word (mobile.css .m-nb)
     $$('.tp-title, .tp-statement__title').forEach(h => [...h.childNodes].filter(n => n.nodeType === 3 && /\w-\w/.test(n.data)).forEach(n => {
@@ -2166,5 +2412,8 @@
     // Cards fade in (about 1s); measure again once they have settled
     setTimeout(() => { lastW = 0; fit(); }, 1500);
     addEventListener('resize', fit);
+    // "Show all 6 features": the drawings were hidden when the page was measured, so measure them now and after they fade in
+    const allRows = $('.tp-rows__all');
+    if (allRows) allRows.addEventListener('click', () => [0, 1200].forEach(ms => setTimeout(() => { lastW = 0; fit(); }, ms)));
   }
 })();

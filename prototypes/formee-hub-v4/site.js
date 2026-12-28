@@ -662,7 +662,7 @@ window.FSite = (() => {
   const TOOL_ICON = {
     'hr-module': 'id-card', 'crew-os': 'network',
     lms: 'book-open', sms: 'school', 'lumina-for-kids': 'lightbulb', grading: 'clipboard-check', 'course-design': 'pencil-ruler',
-    bigbrother: 'cctv', 'security-watchdog': 'radar', aegis: 'shield',
+    bigbrother: 'cctv', 'security-watchdog': 'radar', aegis: 'shield-check',
     'childcare-humanoid-robotics': 'bot',
     'aged-care-platform': 'hand-heart', 'ai-human-rights-stack': 'scale',
     plotara: 'building-2', primeform: 'activity',

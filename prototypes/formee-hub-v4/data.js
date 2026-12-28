@@ -703,6 +703,7 @@ window.FD = (() => {
         "page": {
           "journey": {
             "type": "semester",
+            "phone": "term",
             "title": "One semester, start to finish.",
             "text": "Each part of the LMS has its moment in the term, and student support runs the whole way through.",
             "cols": [
@@ -1291,29 +1292,28 @@ window.FD = (() => {
             ]
           },
           "extra": {
-            "type": "views",
             "title": "One record, three views.",
             "text": "Admissions, teaching staff and students each see the part of the same record they need.",
             "items": [
               [
+                "network",
                 "Admissions teams",
                 "Work agent and direct leads from first contact to accepted offer.",
-                "Photo: admissions officer with an applicant",
-                "Offer sent · Arjun Patel",
-                "assets/tools/sms-photo-1.jpg"
-              ],
-              [
-                "Teaching staff",
-                "See your timetable and mark attendance for each class.",
                 "Photo: lecturer in a classroom",
-                "ICT101 · attendance marked",
                 "assets/tools/sms-photo-2.jpg"
               ],
               [
+                "users",
+                "Teaching staff",
+                "See your timetable and mark attendance for each class.",
+                "Photo: admissions officer with an applicant",
+                "assets/tools/sms-photo-1.jpg"
+              ],
+              [
+                "graduation-cap",
                 "Students",
                 "Check classes, attendance, fees and requests in their own portal.",
                 "Photo: student with a laptop on campus",
-                "Next class · Thu 13:00",
                 "assets/tools/sms-photo-3.jpg"
               ]
             ]
@@ -1426,6 +1426,7 @@ window.FD = (() => {
             "page.journey": {
               "type": "flow",
               "title": "Grown-ups set up, children explore.",
+              "play": 1,
               "steps": [
                 [
                   "Set up",
@@ -1556,6 +1557,8 @@ window.FD = (() => {
           "journey": {
             "type": "lanes",
             "title": "Grown-ups set up, children explore.",
+            "phone": "kids",
+            "play": 1,
             "text": "Parents and teachers do the setting up and checking. Children just read, listen and ask.",
             "lanes": [
               [
@@ -1573,11 +1576,13 @@ window.FD = (() => {
               {
                 "t": "Set up",
                 "d": "A parent or school creates each child’s profile. Children never set a password.",
+                "m": "Each child’s profile",
                 "lane": 0
               },
               {
                 "t": "Choose what is on",
                 "d": "Grown-ups give consent, including a separate opt-in for AI questions.",
+                "m": "AI questions",
                 "lane": 0
               },
               {
@@ -1593,11 +1598,13 @@ window.FD = (() => {
               {
                 "t": "Set a task",
                 "d": "Teachers assign a book or a question to the class.",
+                "m": "A book or a question",
                 "lane": 0
               },
               {
                 "t": "Review",
                 "d": "Grown-ups see progress and the questions children asked.",
+                "m": "Progress and questions",
                 "lane": 0
               }
             ]
@@ -2152,6 +2159,7 @@ window.FD = (() => {
           "salesNote": "BigBrother is set up for each site with its cameras and on-site AI box, so the Formee team prices it with you.",
           "journey": {
             "type": "zones",
+            "phone": "route",
             "title": "From camera to the right person.",
             "text": "Video is analysed in the store. Only events and short clips leave the site, and each one reaches the person who should act.",
             "links": [
@@ -2286,19 +2294,22 @@ window.FD = (() => {
                 "building-2",
                 "Owners and directors",
                 "One view of risk across the network, and the features each site runs.",
-                "Photo: owner at a dashboard"
+                "Photo: owner with a tablet by the forecourt window",
+                "assets/tools/bigbrother-photo-1.jpg"
               ],
               [
                 "users",
                 "Store and area managers",
                 "Alerts on the phone for the issues their sites need to act on.",
-                "Photo: night shift at the counter"
+                "Photo: two managers checking an alert on a phone in the shop",
+                "assets/tools/bigbrother-photo-2.jpg"
               ],
               [
                 "headset",
                 "Monitoring centres",
                 "Verified P1 events with live context, ready for a call to police.",
-                "Photo: monitoring centre"
+                "Photo: monitoring centre operator with a headset at a desk",
+                "assets/tools/bigbrother-photo-3.jpg"
               ]
             ]
           },
@@ -2338,7 +2349,7 @@ window.FD = (() => {
             "title": "Rules BigBrother always keeps.",
             "items": [
               [
-                "shield",
+                "shield-check",
                 "No face recognition.",
                 "Detections use movement and appearance, never identity."
               ],
@@ -2666,7 +2677,7 @@ window.FD = (() => {
               "title": "Rules BigBrother always keeps.",
               "items": [
                 [
-                  "shield",
+                  "shield-check",
                   "No face recognition",
                   "Detections use movement and appearance, never identity."
                 ],
@@ -2735,6 +2746,14 @@ window.FD = (() => {
             "text": "Nothing is blocked on day one. Watchdog records first, and holds risky actions only once you switch a rule on.",
             "switchAt": 2,
             "switchLabel": "Switch on when ready",
+            "demo": {
+              "who": "Invoice bot",
+              "rows": [
+                ["Read invoices", 0],
+                ["Pay over $5,000", 1],
+                ["Change supplier details", 1]
+              ]
+            },
             "segments": [
               {
                 "t": "Set up",
@@ -3372,7 +3391,7 @@ window.FD = (() => {
                 "The incident timeline is drafted for an operator to approve."
               ],
               [
-                "shield",
+                "shield-check",
                 "Privacy first",
                 "Faces are blurred by default, and facial recognition is off."
               ]
@@ -4248,7 +4267,7 @@ window.FD = (() => {
                 "It does not supervise, settle, change, feed or give first aid."
               ],
               [
-                "shield",
+                "shield-check",
                 "Never alone with children",
                 "An educator is always present while it works."
               ]
@@ -6164,7 +6183,7 @@ window.FD = (() => {
             "title": "How Sportsman behaves on the field.",
             "items": [
               [
-                "shield",
+                "shield-check",
                 "No robots in live play",
                 "During play, humanoids stay at their stations or on the sideline. Cameras do the watching."
               ],
@@ -7423,6 +7442,8 @@ window.FD = (() => {
           },
           "journey": {
             "type": "zones",
+            "phone": "route",
+            "split": true,
             "title": "From a list to your door.",
             "text": "Write your shopping list the way you already do. Picker checks it and splits it, and each supplier delivers its own part.",
             "links": [
@@ -7535,19 +7556,22 @@ window.FD = (() => {
                 "users",
                 "Families",
                 "Children build the list, and parents approve the payment.",
-                "Photo: family writing a shopping list"
+                "Photo: family writing a shopping list",
+                "assets/tools/picker-families.jpg"
               ],
               [
                 "store",
                 "Suppliers",
                 "Upload a catalogue by spreadsheet, receive orders and get paid after delivery.",
-                "Photo: supplier packing orders"
+                "Photo: supplier packing orders",
+                "assets/tools/picker-suppliers.jpg"
               ],
               [
                 "shield-check",
                 "The Picker team",
                 "Checks new listings, approvals and payouts.",
-                "Photo: operations team at work"
+                "Photo: operations team at work",
+                "assets/tools/picker-team.jpg"
               ]
             ]
           },
@@ -7695,6 +7719,7 @@ window.FD = (() => {
           "journey": {
             "type": "lanes",
             "title": "You touch each deal three times.",
+            "you": 2,
             "text": "SoloPilot does the work in between. You approve the content, take the call and approve the quote.",
             "lanes": [
               [
@@ -11004,6 +11029,7 @@ window.FD = (() => {
         "journey": {
           "type": "lanes",
           "title": "Who does what, from enquiry to offer.",
+          "you": 1,
           "text": "AI agents reply and follow up. Counsellors take fees, applications and offers.",
           "lanes": [
             [
@@ -11277,6 +11303,7 @@ window.FD = (() => {
           "journey": {
             "type": "lanes",
             "title": "Who does what, from enquiry to offer.",
+            "you": 1,
             "text": "AI agents prepare the work. Counsellors make the calls that matter.",
             "lanes": [
               [
@@ -13758,7 +13785,7 @@ window.FD = (() => {
         [
           "Need-to-know first",
           "Records above a user's clearance or outside their programmes never reach the screen.",
-          "shield"
+          "shield-check"
         ],
         [
           "Every party screened",
@@ -13889,7 +13916,7 @@ window.FD = (() => {
               "Anything that binds the company, releases controlled information or affects safety needs an approver."
             ],
             [
-              "shield",
+              "shield-check",
               "Need-to-know before AI.",
               "Clearance, nationality and programme are checked before the AI searches any record."
             ],
@@ -14100,7 +14127,7 @@ window.FD = (() => {
                 "Anything that binds the company, releases controlled information or affects safety needs an approver."
               ],
               [
-                "shield",
+                "shield-check",
                 "Need-to-know before AI.",
                 "Clearance, nationality and programme are checked before the AI searches any record."
               ],
@@ -17757,6 +17784,7 @@ window.FD = (() => {
           "type": "close",
           "title": "One month-end close, day by day.",
           "text": "An example July close for one company. Tinted steps are prepared by agents, dark ones are done by a person, and the right column shows who approves each one.",
+          "textM": "An example July close for one company. Tinted steps are prepared by agents, dark ones are done by a person, and each one names who approves it.",
           "months": [["July", 1], ["August", 6]],
           "days": ["27", "28", "29", "30", "31", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
           "periodEnd": 5,

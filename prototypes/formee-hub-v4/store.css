@@ -11762,3 +11762,11 @@ body[data-page="tool"][data-tool="closebird"] .cb-gate__mark { background: var(-
 .hrm2__arrow { flex: none; display: grid; color: var(--color-neutral-500); }
 .hrm2__video { position: relative; flex: none; width: 96px; height: 164px; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-md); }
 .hrm2__video small { top: 6px; bottom: auto; right: 6px; }
+
+/* Course Design phases (12/29, user, Figma 258:118291): phase label left in blue, light icon right, no drafts count, no lock between cards */
+@media (min-width: 768px) {
+  body[data-tool="course-design"] .phz__top { flex-direction: row-reverse; align-items: flex-start; margin-bottom: calc(var(--spacing-lg) + var(--spacing-md)); }
+  body[data-tool="course-design"] .phz__num { font-size: var(--font-size-text-17); line-height: var(--line-height-text-xl); letter-spacing: 0; text-transform: none; color: var(--color-brand-primary); }
+  body[data-tool="course-design"] .phz__ico { background: var(--color-brand-primary-light); color: var(--color-neutral-700); box-shadow: none; }
+  body[data-tool="course-design"] :is(.phz__count, .phz__gate) { display: none; }
+}
