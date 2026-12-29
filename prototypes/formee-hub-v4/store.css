@@ -12535,3 +12535,13 @@ body .auth-code__again .auth-code__resend.auth-code__resend { color: var(--color
 body .auth-code__again .auth__alt { color: var(--color-neutral-700); }
 /* 12/30 (user: HTML follows the Figma mobile product pages): films are 16:9 on phones too, like PC (the files are 16:10, so a thin strip is cut at the top and bottom). Zira keeps 16:10 as in Figma */
 @media (max-width: 767px) { body[data-page="tool"]:not([data-tool="zira"]) .tool-hero__grid--film .tp-filmvid { aspect-ratio: 16 / 9; } }
+
+/* 12/30 industry page review: card drawings and the Security photo follow Figma PC */
+body[data-page="industry"] :is(.pkm2-tag svg, .pkm2-orders > span > svg, .bb3m-h svg) { color: var(--color-brand-primary); }
+body[data-page="industry"] .rcm2-ev:not(.is-warn, .is-ok) > i { color: var(--color-brand-primary); }
+body[data-page="industry"] .phm2-tl i { background: var(--fig-blue-text); }
+body[data-page="industry"] .phm2-tl b, body[data-page="industry"] .icm2-roles i.is-on { background: var(--fig-red-text); }
+body[data-page="industry"] .esm-pin svg { color: var(--color-neutral-700); }
+body[data-page="industry"] .ep-mini__btn { border-radius: var(--radius-md); }
+body[data-page="industry"] .ep-mini__btn svg { display: none; }
+@media (max-width: 767px) { body[data-page="industry"] .ind-hero-photo img[src*="security-banner"] { object-position: 75% 30%; } }

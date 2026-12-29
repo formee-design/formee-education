@@ -92,9 +92,16 @@ html {
   /* the page no longer shows through behind the header while the menu is open */
   .is-mobile-open .hub-header { background: var(--color-neutral-0); }
   .is-mobile-open .hub-header::before { box-shadow: none; }
-  /* "All ..." closes the list as one grey bar, arrow at the right end; the whole bar is the link (12/23 user, after decagon.ai) */
-  .mobile-menu__all { display: flex; align-self: stretch; align-items: center; justify-content: space-between; min-height: var(--spacing-6xl); margin-top: var(--spacing-lg); padding: var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-100); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
-  .mobile-menu__note a { color: var(--color-neutral-900); text-decoration: underline; }
+  /* "All ..." closes both lists as one outlined bar, arrow at the right end; the whole bar is the link (12/30 user: same in both, apart from the filled product buttons) */
+  .mobile-menu__all { display: flex; align-self: stretch; align-items: center; justify-content: space-between; min-height: var(--spacing-6xl); margin-top: var(--spacing-sm); padding: var(--spacing-md) var(--spacing-lg); border: var(--border-width-1) solid var(--color-neutral-300); border-radius: var(--radius-xl); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  .mobile-menu__all:active { background: var(--color-neutral-100); }
+  /* Products (12/30, user): filled buttons as wide as their names, side by side, so the list is shorter; Industries stays one to a row */
+  .mobile-menu__panel--tiles { flex-flow: row wrap; gap: var(--spacing-sm); }
+  .mobile-menu__panel--tiles :is(.mobile-menu__cat, .mobile-menu__all) { flex: 0 0 100%; }
+  .mobile-menu__panel--tiles .mobile-menu__cat, .mobile-menu__panel--tiles .mobile-menu__row + .mobile-menu__cat { margin-top: var(--spacing-md); padding-top: 0; border-top: 0; }
+  .mobile-menu__panel--tiles .mobile-menu__row { padding: var(--spacing-xs) var(--spacing-lg); border-radius: var(--radius-xl); background: var(--color-neutral-100); }
+  .mobile-menu__panel--tiles .mobile-menu__row:active { background: var(--color-neutral-200); }
+  .mobile-menu__note a { color: var(--color-neutral-900); font-weight: var(--font-weight-semibold); text-decoration: underline; }
   .mobile-menu .container > .btn { width: 100%; margin-top: var(--spacing-xl); }
 
   /* ---------- Home ---------- */
