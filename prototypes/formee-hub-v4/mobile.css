@@ -1797,6 +1797,20 @@ html {
   body[data-page="pricing"] .v2-row__name small { margin-left: 0; }
   /* No single word left alone on the last line */
   body :is(.mobile-menu__text small, .faq-q button > span, .contact-form__done p, .pr-card__checks li) { text-wrap: pretty; }
+  /* Check of home, industries and the other tools (12/29, third pass) */
+  /* Bottom bar: these names fit on one line when each button is as wide as its own label */
+  body:is([data-tool="lumina-for-kids"], [data-tool="hospitalitypulse"], [data-tool="kinderpulse"]) .m-actbar { gap: var(--spacing-sm); }
+  body:is([data-tool="lumina-for-kids"], [data-tool="hospitalitypulse"], [data-tool="kinderpulse"]) .m-actbar > .btn { flex: 1 1 auto; white-space: nowrap; }
+  /* Grey text dark enough to read */
+  body[data-page="home"] .gs-row__num, .tool-explore__ind:not(.is-on) .tool-explore__ind-count, body[data-page="tool"] :is(.signoff__who--rail, .cx-log time) { color: var(--color-neutral-600); }
+  /* LegalCRM: the dropped source is a small two-line note, not a squeezed pill */
+  body[data-page="tool"] .ask__src .ask__drop { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--spacing-sm); margin-top: var(--spacing-xs); padding: var(--spacing-sm) var(--spacing-lg); border-radius: var(--radius-lg); color: var(--color-neutral-600); }
+  body[data-page="tool"] .ask__src .ask__drop > svg { grid-row: span 2; }
+  body[data-page="tool"] .ask__src .ask__drop > :is(s, em) { grid-column: 2; }
+  /* No single word left alone on the last line */
+  body :is(.page-hero__title, .tp-title) { text-wrap: balance; }
+  body[data-page="home"] main h2 { text-wrap: balance; }
+  body :is(.hero__sub, .page-hero__sub, .price-sum__card, .ind-tile__tag, .ed-row__txt, .ind-pr-ed__txt, .ask__a, .rules, .spec__a, .spec__notes, .oc__note, .phz__card, .signoff__card, .faq-q, .pr-card, .footer__brand) :is(p, small, span, dd, li), body :is(.hero__sub, .page-hero__sub, .ask__a, .spec__a, .oc__note, .ind-tile__tag) { text-wrap: pretty; }
 }
 
 /* PC: phone-only line breaks are off */
