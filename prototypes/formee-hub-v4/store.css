@@ -3922,7 +3922,7 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .wd-mask { max-width: 90%; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-lg); background: var(--color-neutral-0); box-shadow: var(--shadow-popover); font-size: var(--font-size-text-xs); line-height: var(--line-height-text-md); color: var(--color-neutral-700); }
 .wd-mask b { padding: 0 var(--spacing-xs); border-radius: var(--radius-sm); background: var(--color-neutral-100); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); white-space: nowrap; }
 .wd-base { width: 86%; height: auto; }
-.wd-base__band { fill: color-mix(in srgb, var(--color-badge-green-text) 14%, transparent); }
+.wd-base__band { fill: var(--color-neutral-950); }
 .wd-base__line { fill: none; stroke: var(--color-neutral-700); stroke-width: 2; stroke-linejoin: round; }
 .wd-base__out { fill: var(--color-badge-red-text); }
 .wd-rev { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-xs); }
@@ -5096,7 +5096,7 @@ body[data-page="tool"] .scene, body[data-page="tool"] .scene * { animation: none
 .acct-menu { position: relative; }
 .acct-menu__btn { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-2) var(--spacing-sm) var(--spacing-2) var(--spacing-2); border: 0; border-radius: var(--radius-full); background: none; font: inherit; font-size: var(--font-size-text-lg); line-height: var(--line-height-text-lg); font-weight: var(--font-weight-medium); color: var(--color-neutral-800); cursor: pointer; transition: background-color .2s, color .25s; }
 .acct-menu__btn:hover, .acct-menu.is-open .acct-menu__btn { background: var(--color-neutral-100); }
-.acct-menu__avatar { display: grid; place-items: center; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); background: var(--hub-brand-gradient); font-size: var(--font-size-text-sm); font-weight: var(--font-weight-semibold); color: var(--color-neutral-0); }
+.acct-menu__avatar { display: grid; place-items: center; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); background: var(--color-brand-primary-mid); font-size: var(--font-size-text-sm); font-weight: var(--font-weight-semibold); color: var(--color-avatar-blue-fg); }
 .acct-menu__chev { transition: transform .2s; }
 .acct-menu.is-open .acct-menu__chev { transform: rotate(180deg); }
 .hub-header:not(.is-solid) .acct-menu__btn { color: var(--color-neutral-0); }
@@ -5572,6 +5572,7 @@ body .pricing__toggle.segment[role="tablist"] .save-pill { margin-left: var(--sp
 body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-type:nth-child(2),
 body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-type:nth-child(3) { background: color-mix(in srgb, var(--color-badge-purple-bg) 70%, var(--color-neutral-0)); }
 body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-type__ico { color: var(--color-badge-purple-text); }
+body[data-page="tool"] .tp-sec--band .tp-bento--type[data-tool="hr-module"] .tp-type p { color: var(--color-neutral-700); } /* 12/29: as on the Figma PC screen */
 
 /* Industry page tool cards (2026-12-04): replaces the big alternating rows (kept in pages.js toolRowsLegacy).
    1 tool = one wide card, 2 = two columns, 3+ = three columns. Tokens only. */
@@ -10149,13 +10150,13 @@ body[data-tool="kinderpulse"] .kd-offer > svg, body[data-tool="kinderpulse"] .kd
 
 /* EstatePulse colours from the Figma frame (12/13): warmer film, rose-500 for icons and warnings (badge red bg behind them),
    Calling on automation in brand blue, no outline on the top offer, flipped stages mirror the gradient. */
-:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light { --film: var(--color-badge-orange-text); }
-:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__side i { background: color-mix(in srgb, var(--film) 20%, transparent); }
-:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__side i.is-accent { background: color-mix(in srgb, var(--film) 50%, transparent); }
-:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__play { background: color-mix(in srgb, var(--color-scale-orange-600) 85%, var(--color-scale-orange-200)); }
-:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__chart i,
-:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-film__chart i:nth-child(n+4) { background: linear-gradient(to bottom, transparent, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 50%, var(--color-scale-orange-500)) 32%, transparent) 40%); }
-:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-frame--light .tp-frame__body--film { background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 80%, var(--color-neutral-380)) 28%, transparent), transparent 100%), radial-gradient(70% 80% at 0% 100%, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 50%, var(--color-scale-orange-500)) 10%, transparent), transparent 100%), var(--color-neutral-50); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="plotara"]) .tp-frame--light { --film: var(--color-badge-orange-text); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="plotara"]) .tp-frame--light .tp-film__side i { background: color-mix(in srgb, var(--film) 20%, transparent); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="plotara"]) .tp-frame--light .tp-film__side i.is-accent { background: color-mix(in srgb, var(--film) 50%, transparent); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="plotara"]) .tp-frame--light .tp-film__play { background: color-mix(in srgb, var(--color-scale-orange-600) 85%, var(--color-scale-orange-200)); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="plotara"]) .tp-frame--light .tp-film__chart i,
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="plotara"]) .tp-frame--light .tp-film__chart i:nth-child(n+4) { background: linear-gradient(to bottom, transparent, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 50%, var(--color-scale-orange-500)) 32%, transparent) 40%); }
+:is(body[data-tool="estatepulse"], body[data-tool="buildpulse"], body[data-tool="plotara"]) .tp-frame--light .tp-frame__body--film { background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 80%, var(--color-neutral-380)) 28%, transparent), transparent 100%), radial-gradient(70% 80% at 0% 100%, color-mix(in srgb, color-mix(in srgb, var(--color-scale-orange-300) 50%, var(--color-scale-orange-500)) 10%, transparent), transparent 100%), var(--color-neutral-50); }
 :is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-statement__pills li { background: var(--color-badge-red-bg); }
 :is(body[data-tool="estatepulse"], body[data-tool="buildpulse"]) .tp-statement__pills svg { color: var(--color-scale-rose-500); }
 body[data-tool="estatepulse"] .tp-row--flip .tp-row__stage { background: linear-gradient(340deg, var(--color-neutral-50) 30%, color-mix(in srgb, var(--c1) 22%, var(--color-neutral-100)) 100%); }
@@ -11767,3 +11768,770 @@ body[data-page="tool"][data-tool="closebird"] .cb-gate__mark { background: var(-
   body[data-tool="course-design"] .phz__ico { background: var(--color-brand-primary-light); color: var(--color-neutral-700); box-shadow: none; }
   body[data-tool="course-design"] :is(.phz__count, .phz__gate) { display: none; }
 }
+
+/* ---------- Product page colours from the Figma PC frames (12/29, user: when Figma PC and the site differ, the site follows Figma) ----------
+   Figma's badge set is newer than tokens.css for teal, red and blue, so those live here under their Figma names.
+   Phone layouts agreed in mobile.css load later and keep their own colours. */
+:root {
+  --fig-teal-text: #0a6c77; /* badge/teal/text */
+  --fig-teal-bg: #e6faf8;   /* badge/teal/bg */
+  --fig-red-text: #c4271b;  /* badge/red/text */
+  --fig-red-bg: #fbe3e5;    /* badge/red/bg */
+  --fig-blue-text: #155eef; /* badge/blue/text */
+  --fig-blue-bg: #e8f0ff;   /* badge/blue/bg */
+  --fig-error-text: #ad1519; /* status/error-text */
+  --fig-cyan-tint: color-mix(in srgb, var(--color-scale-cyan-300) 40%, var(--color-neutral-0)); /* cyan-300 at 40% */
+}
+/* pale red and teal badges */
+:is(body[data-tool="security-watchdog"], body[data-tool="aegis"], body[data-tool="ai-human-rights-stack"], body[data-tool="childcare-humanoid-robotics"], body[data-tool="primeform"], body[data-tool="buildpulse"], body[data-tool="estatepulse"], body[data-tool="logistics-crm"], body[data-tool="sports-crm"], body[data-tool="tessera"], body[data-tool="fitness-crm"]) { --color-badge-red-bg: var(--fig-red-bg); }
+body[data-tool="ai-human-rights-stack"] { --color-badge-teal-text: var(--fig-teal-text); --color-badge-teal-bg: var(--fig-teal-bg); }
+:is(body[data-tool="posthub"], body[data-tool="ai-crm"], body[data-tool="tessera"]) { --color-badge-teal-text: var(--fig-teal-text); }
+body[data-tool="logistics-crm"] { --color-badge-teal-bg: var(--fig-teal-bg); }
+/* pills under the statement */
+:is(body[data-tool="security-watchdog"], body[data-tool="aegis"], body[data-tool="iceman"], body[data-tool="sports-crm"], body[data-tool="fitness-crm"]) .tp-statement__pills li { background: var(--fig-red-bg); }
+:is(body[data-tool="security-watchdog"], body[data-tool="aegis"], body[data-tool="iceman"]) .tp-statement__pills svg { color: var(--fig-red-text); }
+:is(body[data-tool="sports-crm"], body[data-tool="fitness-crm"]) .tp-statement__pills svg { color: var(--color-scale-rose-500); }
+body[data-tool="sportsman"] .tp-statement__pills svg { color: var(--fig-error-text); }
+body[data-tool="ai-human-rights-stack"] .tp-statement__pills li { background: var(--fig-teal-bg); }
+:is(body[data-tool="ai-human-rights-stack"], body[data-tool="picker"], body[data-tool="autopulse"]) .tp-statement__pills svg { color: var(--fig-teal-text); }
+:is(body[data-tool="picker"], body[data-tool="autopulse"]) .tp-statement__pills li { background: color-mix(in srgb, var(--color-scale-cyan-300) 20%, var(--color-neutral-0)); }
+:is(body[data-tool="childcare-humanoid-robotics"], body[data-tool="hospitalitypulse"], body[data-tool="buildpulse"]) .tp-statement__pills li { background: var(--color-badge-orange-bg); }
+:is(body[data-tool="childcare-humanoid-robotics"], body[data-tool="hospitalitypulse"], body[data-tool="buildpulse"]) .tp-statement__pills svg { color: var(--color-badge-orange-text); }
+body[data-tool="lumina-for-kids"] .tp-statement__pills li { background: var(--color-badge-blue-bg); }
+body[data-tool="lumina-for-kids"] .tp-statement__pills svg { color: var(--color-badge-blue-text); }
+/* AI cards */
+body[data-page="tool"][data-tool="aegis"] .tp-sec--band .tp-type__ico { color: var(--fig-red-text); }
+body[data-page="tool"][data-tool="aegis"] .tp-sec--band .tp-type:not(.is-wide) { background: color-mix(in srgb, var(--fig-red-bg) 63%, var(--color-neutral-0)); }
+body[data-page="tool"][data-tool="lms"] .tp-sec--band .tp-type__ico { color: var(--color-brand-primary); }
+body[data-page="tool"][data-tool="lms"] .tp-sec--band .tp-type:not(.is-wide) { background: var(--color-brand-primary-light); }
+body[data-page="tool"][data-tool="bluegen"] .tp-sec--band .tp-type:not(.is-wide) { background: color-mix(in srgb, color-mix(in srgb, var(--color-scale-cyan-300) 60%, var(--color-scale-blue-300)) 25%, var(--color-neutral-0)); }
+/* Aegis, Crew OS, LMS, Lumina, SMS, Plotara */
+body[data-tool="aegis"] .ag-op__alert b { color: var(--fig-red-text); }
+body[data-tool="crew-os"] .oc__role .oc__ico { background: var(--color-badge-purple-bg); color: var(--color-badge-purple-text); }
+body[data-tool="crew-os"] .oc__prompt { background: var(--color-neutral-100); }
+body[data-tool="crew-os"] .oc__lead::before, body[data-tool="crew-os"] .oc__lead::after { border-left-color: var(--color-neutral-500); } /* 12/29: as on the Figma PC screen */
+body[data-tool="crew-os"] .cr-kill { background: var(--color-neutral-900); color: var(--color-neutral-0); }
+body[data-tool="crew-os"] .cr-kill > svg { color: var(--color-neutral-0); }
+body[data-tool="crew-os"] .cr-kill small { color: var(--color-neutral-400); }
+body[data-tool="lms"] .lx-bub--me { background: var(--color-brand-primary-light); color: var(--color-neutral-900); }
+body[data-tool="lms"] .lx-src { background: var(--color-brand-primary); color: var(--color-neutral-0); }
+body[data-tool="lms"] .lx-src svg { color: var(--color-neutral-0); }
+body[data-tool="lumina-for-kids"] .spec__book { background: var(--color-neutral-300); }
+body[data-tool="lumina-for-kids"] .spec__book svg { color: var(--color-neutral-700); }
+body[data-tool="lumina-for-kids"] .lu-arrow svg { color: var(--color-neutral-700); }
+body[data-tool="sms"] .rec__fields div { background: var(--color-brand-primary-light); }
+body[data-tool="plotara"] :is(.hr2-mc__out, .pl3-mr) { background: var(--fig-red-bg); }
+/* teal icons on a light cyan tile */
+:is(body[data-tool="picker"], body[data-tool="reception-24-7"], body[data-tool="solopilot"]) :is(.pk-ico, .rc-ico) { background: var(--fig-cyan-tint); color: var(--fig-teal-text); }
+body[data-tool="picker"] .pk-ways li:not(.is-on) .pk-ico, body[data-tool="reception-24-7"] .rc-seq__list li:not(.is-done) .rc-ico { background: var(--color-neutral-100); color: var(--color-neutral-500); }
+body[data-tool="picker"] .pk-rules svg, body[data-tool="reception-24-7"] .rc-call .ed-h > svg, body[data-tool="solopilot"] .so-rep .ed-h > svg { color: var(--fig-teal-text); }
+body[data-tool="marketpulse"] .mp-ag__ico { background: var(--fig-cyan-tint); color: var(--fig-teal-text); }
+body[data-tool="agricore"] :is(.hub__ico, .acy-ico) { background: var(--fig-cyan-tint); color: var(--fig-teal-text); }
+body[data-tool="clinicos"] :is(.ci-tag > svg, .ci-grid .ed-h > svg, .ci-desk .ed-h > svg) { color: var(--fig-teal-text); }
+body[data-tool="clinicos"] .ask__ico { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+body[data-tool="clinicos"] :is(.ci-ladder li.is-ok, .ci-say--out) { background: var(--fig-teal-bg); }
+body[data-tool="carepulse"] :is(.hc-form .ed-h > svg, .hc-queue .ed-h > svg, .hc-row .hc-ico, .pz__ico) { color: var(--fig-teal-text); }
+body[data-tool="hospitalitypulse"] :is(.hy-hold, .hy-rooms, .hy-plan, .hy-floor) .ed-h > svg, body[data-tool="hospitalitypulse"] .hy-tag > svg { color: var(--fig-teal-text); }
+body[data-tool="homereel"] .hrt__head > svg { background: var(--fig-teal-bg); color: var(--fig-teal-text); }
+/* CloseBird, PostHub, AgriCore, AutoPulse, Marine, MarketPulse: brand blue in the graphics */
+body[data-tool="closebird"] .cb-gate__in svg { color: var(--color-brand-primary); }
+body[data-tool="closebird"] .cb-rule__arr svg { color: var(--color-neutral-500); }
+body[data-tool="closebird"] .cb-draft__h .cb-dot { background: color-mix(in srgb, var(--color-scale-cyan-300) 30%, var(--color-neutral-0)); color: var(--fig-teal-text); }
+body[data-tool="closebird"] :is(.cb-bub.is-out, .cb-thr li.is-out .cb-bub), body[data-tool="closebird"] .cb-thr .cb-bub.is-out { background: var(--fig-cyan-tint); }
+body[data-tool="posthub"] .phb-step { background: var(--fig-cyan-tint); }
+body[data-tool="posthub"] .phb-step svg { color: var(--fig-teal-text); }
+body[data-tool="posthub"] .phb-down svg { color: var(--color-neutral-500); }
+body[data-tool="posthub"] .spec__q { background: var(--color-brand-primary); }
+body[data-tool="posthub"] :is(.spec__book, .spec__book svg) { color: var(--color-brand-primary); }
+body[data-tool="agricore"] :is(.acy-map__lbl.is-on svg, .acy-ph__draft small, .acy-ph__draft small svg, .acy-tk__i small svg, .acx-chip--ai svg, .acx-spark) { color: var(--color-brand-primary); }
+body[data-tool="agricore"] .acy-wh__band.is-esi { background: var(--fig-cyan-tint); }
+body[data-tool="autopulse"] :is(.vh3-team svg, .vh3-ev svg, .vh3-svc__lbl svg, .vh3-b--ai > span, .vh3-b--ai > span svg, .vh3-rec__bands .is-s) { color: var(--color-brand-primary); }
+body[data-tool="autopulse"] .vh3-lim__route li.is-on small { color: var(--color-brand-primary); }
+body[data-tool="autopulse"] .vh3-chat__in li svg { color: var(--color-neutral-700); }
+body[data-tool="autopulse"] .vh3-lim__arr svg { color: var(--color-neutral-700); }
+body[data-tool="autopulse"] .vh3-lim__route .ui-avatar--blue { background: var(--color-avatar-teal-bg); color: var(--color-avatar-teal-fg); }
+body[data-tool="autopulse"] .vh3-svc .vh-gauge > small { color: var(--color-brand-primary); }
+body[data-tool="autopulse"] :is(.day__item.is-kids, .day__item.is-kids small) { color: var(--color-brand-primary); }
+body[data-tool="marine-crm"] :is(.pst__mods li.is-on .pst__ico, .mr-wo li.is-now small, .pst li.is-on > svg) { color: var(--color-brand-primary); }
+body[data-tool="marine-crm"] .pst__mods li.is-on .pst__ico { background: var(--color-brand-primary-light); }
+body[data-tool="marine-crm"] :is(.mr-wo li.is-done .mr-wo__mark, .mr-ap__top .mr-dot) { background: var(--fig-cyan-tint); color: var(--fig-teal-text); }
+body[data-tool="marine-crm"] .mr-wo-card__parts em { color: var(--fig-teal-text); }
+body[data-tool="marketpulse"] .stages__out b { color: var(--color-brand-primary); }
+body[data-tool="marketpulse"] .mp-lang { background: var(--color-neutral-900); }
+body[data-tool="marketpulse"] .mp-lang p { color: var(--color-neutral-100); }
+/* RetailPulse: teal for what AI wrote and what is set here, brand blue for actions */
+body[data-tool="retailpulse"] :is(.rp-basket, .rp-queue, .rp-log) .ed-h > svg,
+body[data-tool="retailpulse"] :is(.rp-sum > small:first-child, .rp-sum > small:first-child svg, .rp-block--ai small, .rp-block--ai small svg, .rp-pts b, .rp-undo, .rp-from.is-here, .rp-lv.is-on > svg) { color: var(--fig-teal-text); }
+body[data-tool="retailpulse"] :is(.rp-sum, .rp-block--ai, .rp-lv.is-on) { background: var(--fig-cyan-tint); }
+body[data-tool="retailpulse"] .rp-from.is-here { background: var(--fig-teal-bg); }
+body[data-tool="retailpulse"] :is(.rp-dup > svg, .rp-sw .ed-h > svg, .rp-ask > svg, .rp-ans i, .rp-cl i, .rp-note small:first-child, .rp-note small:first-child svg, .rp-st__s svg) { color: var(--color-brand-primary); }
+body[data-tool="retailpulse"] .rp-lv:not(.is-on) > svg:first-child { color: var(--color-neutral-700); }
+body[data-tool="retailpulse"] .rec__fields div { background: var(--color-brand-primary-light); }
+/* Defence CRM: red text and pale red, forecast and mapping in brand blue */
+body[data-tool="defence-crm"] .dn .ed-h > svg, body[data-tool="defence-crm"] :is(.dn-lic > svg, .dn .dn-phone__sync, .dn .dn-phone__sync svg, .dn-off__r b, .dn-sug.is-top > b, .dfst-meter b, .dn-cl .ui-chip--red) { color: var(--fig-red-text); }
+body[data-tool="defence-crm"] :is(.dn-paper__l, .dn-sug.is-top, .dn-cl .ui-chip--red) { background: var(--fig-red-bg); }
+body[data-tool="defence-crm"] .dn-fc { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+body[data-tool="defence-crm"] :is(.dn-fc svg, .dn-mx .dn-foot, .dn-mx .dn-foot svg) { color: var(--color-brand-primary); }
+/* LegalCRM: calm purple, dark chip under the account */
+body[data-tool="legalcrm"] .lw { --c2: var(--color-badge-purple-text); }
+body[data-tool="legalcrm"] :is(.lw-dot, .lw-cal__g > span.is-rem, .lw-led__row.is-rev, .lw li.is-on.is-agent) { background: var(--color-badge-purple-bg); }
+body[data-tool="legalcrm"] .lw li.is-on.is-agent small { color: var(--color-badge-purple-text); }
+body[data-tool="legalcrm"] .lw-tr .lw-flag--red { background: var(--color-neutral-900); color: var(--color-neutral-0); box-shadow: none; }
+body[data-tool="legalcrm"] .lw-tr .lw-flag--red svg { color: var(--color-neutral-0); }
+/* Tessera, Pulse Ledger */
+body[data-tool="tessera"] .tx2 { --c2: var(--color-badge-purple-text); }
+body[data-tool="tessera"] .tx2-ic { background: var(--color-badge-purple-bg); }
+body[data-tool="tessera"] .phz__count { background: var(--color-badge-purple-bg); }
+body[data-tool="tessera"] .phz__count svg { color: var(--color-badge-purple-text); }
+body[data-tool="tessera"] .tx2-bill__inv li.is-new { background: var(--color-badge-purple-bg); }
+body[data-tool="tessera"] .mos__ico--blue { color: var(--fig-blue-text); }
+body[data-tool="pulse-ledger"] :is(.twin__l svg, .pld-ring b) { color: var(--color-badge-purple-text); }
+/* Sports CRM, Fitness CRM, Kinetic, BuildPulse, KinderPulse, EstatePulse */
+body[data-tool="sports-crm"] .ssn__phase { background: var(--fig-red-bg); color: var(--color-scale-rose-500); }
+body[data-tool="sports-crm"] .ssn__agent { background: var(--color-brand-primary-light); color: var(--color-brand-primary); }
+body[data-tool="sports-crm"] .ssn__agent svg { color: var(--color-brand-primary); }
+body[data-tool="sports-crm"] .sc-tag:not(.is-rules) { background: var(--fig-red-bg); color: var(--color-scale-rose-500); }
+body[data-tool="sports-crm"] .sc-m__arrow svg { color: var(--color-neutral-700); }
+body[data-tool="fitness-crm"] .gy-meta svg { color: var(--color-scale-rose-500); }
+body[data-tool="fitness-crm"] .gy-bud .ed-h > svg { color: var(--color-brand-primary); }
+body[data-tool="fitness-crm"] .gy-brand .gy-foot svg { color: var(--color-neutral-700); }
+body[data-tool="fitness-crm"] .gy-msg { background: var(--fig-red-bg); }
+body[data-tool="kinetic"] :is(.kz-pin.is-note, .kz-pin.is-note > svg) { color: var(--color-scale-rose-500); }
+body[data-tool="buildpulse"] :is(.bd-late > svg, .bd-late b) { color: var(--color-scale-rose-500); }
+body[data-tool="kinderpulse"] .kd-photo .kd-res > svg { color: var(--color-badge-orange-text); }
+@media (min-width: 768px) {
+  /* three zones step from light to dark */
+  :is(body[data-tool="bigbrother"], body[data-tool="logistics-crm"]) .zones__zone--1 { background: var(--color-neutral-100); box-shadow: none; }
+  body[data-tool="bigbrother"] .zones__zone--2 { background: var(--color-neutral-150); }
+  :is(body[data-tool="lms"], body[data-tool="crew-os"], body[data-tool="course-design"]) .hand__ok { background: var(--color-neutral-100); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-200); }
+  body[data-tool="lumina-for-kids"] .lanes__row--1 .lanes__step { background: var(--color-brand-primary); }
+  body[data-tool="lumina-for-kids"] .lanes__row--1 { background: var(--color-neutral-150); }
+  body[data-tool="ai-human-rights-stack"] .gates__ask { background: var(--color-brand-primary-light); border-color: transparent; }
+  body[data-tool="ai-human-rights-stack"] .gates__ask > svg { color: var(--color-brand-primary); }
+  body[data-tool="estatepulse"] .gates__ask > svg { color: var(--fig-teal-text); }
+  body[data-tool="estatepulse"] .gates__head svg { color: var(--color-neutral-700); }
+}
+/* last ones from the second comparison */
+body[data-tool="ai-human-rights-stack"] .hr2-mc__in small .lc-spark { color: var(--color-neutral-500); }
+body[data-tool="bigbrother"] .bs-mini__chip.is-off, body[data-tool="security-watchdog"] .wd-rev__out.is-off, body[data-tool="sportsman"] .sp4__from span { background: var(--color-neutral-200); }
+body[data-tool="posthub"] .lcl__card > svg { color: var(--color-brand-primary); }
+body[data-tool="clinicos"] .ci-opts li.is-ok { background: var(--fig-teal-bg); }
+body[data-tool="zira"] .zr2-q__row > svg { color: var(--color-neutral-500); }
+body[data-tool="homereel"] :is(.hrt > svg, .hst__out:first-child > svg) { color: var(--color-neutral-500); }
+body[data-tool="agricore"] :is(.acy-ph__say > svg, .acx-tag > svg) { color: var(--color-brand-primary); }
+body[data-tool="autopulse"] .vh3-svc__day li.is-on { background: var(--color-brand-primary); }
+body[data-tool="closebird"] :is(.cb-facts li > span, .cb mark sup) { background: var(--color-brand-primary); }
+body[data-tool="closebird"] .rly2__steps b { color: var(--color-neutral-800); }
+body[data-tool="defence-crm"] .dn { --c2: var(--fig-red-text); }
+body[data-tool="defence-crm"] .dn-win { background: var(--fig-red-bg); }
+body[data-tool="defence-crm"] :is(.dn-win__n b, .dn-hold > svg) { color: var(--fig-red-text); }
+body[data-tool="logistics-crm"] .lo-rem .is-on > svg { color: var(--color-badge-purple-text); }
+body[data-tool="tessera"] .tx2-disp__lane i { background: var(--color-neutral-200); }
+/* Tessera on a phone: the bare icons take the colours of the Figma frame */
+@media (max-width: 767px) {
+  body[data-tool="tessera"][data-mtool] .mos__ico.mos__ico--blue { color: var(--fig-blue-text); }
+  body[data-tool="tessera"][data-mtool] .mos__ico.mos__ico--teal { color: var(--fig-teal-text); }
+  body[data-tool="tessera"][data-mtool] .mos__ico.mos__ico--green { color: var(--color-badge-green-text); }
+  body[data-tool="tessera"][data-mtool] .mos__ico.mos__ico--orange { color: var(--color-badge-orange-text); }
+  body[data-tool="tessera"][data-mtool] .mos__ico.mos__ico--pink { color: var(--color-badge-pink-text); }
+}
+body[data-tool="primeform"] .pf3-arrow { background: var(--color-neutral-700); }
+body[data-tool="primeform"] .pf3-arrow svg { color: var(--color-neutral-0); }
+
+/* ---------- Industry page colours from the Figma PC frames (12/29, user: if Figma PC and this page differ, this page follows) ---------- */
+/* Explore other industries: icon tiles */
+body[data-page="industry"] .ind-slide__icon[data-ind="hr"] { --ic-bg: #ded2f4; --ic-fg: #6e40ae; } /* industry/hr */
+body[data-page="industry"] .ind-slide__icon[data-ind="sales-marketing"] { --ic-bg: #d1eff5; --ic-fg: var(--color-scale-cyan-600); }
+body[data-page="industry"] .ind-slide__icon[data-ind="security"] { --ic-bg: #f7cfcf; --ic-fg: var(--color-scale-red-500); }
+body[data-page="industry"] .ind-slide__icon[data-ind="health"] { --ic-bg: #d4f2ed; --ic-fg: var(--color-scale-teal-600); }
+body[data-page="industry"] .ind-slide__icon[data-ind="childcare"] { --ic-bg: #f9eecd; --ic-fg: var(--color-scale-yellow-600); }
+body[data-page="industry"] .ind-slide__icon[data-ind="real-estate"] { --ic-bg: #f9e0cd; --ic-fg: var(--color-scale-orange-500); }
+body[data-page="industry"] .ind-slide__icon[data-ind="sports"] { --ic-bg: #f8cedc; --ic-fg: var(--color-scale-rose-500); }
+body[data-page="industry"] .crumbs i { color: var(--color-neutral-400); }
+body[data-page="industry"] .ind-tool__btns .btn--outline svg { color: var(--color-neutral-500); }
+/* Tool pictures */
+body[data-page="industry"] :is(.hrm-fit, .hrm-leave) { --c1: var(--fig-teal-bg); --c2: var(--fig-teal-text); }
+body[data-page="industry"] .agm-op .ui-avatar { background: var(--color-avatar-teal-bg); color: var(--color-avatar-teal-fg); }
+body[data-page="industry"] .icm2-stop { background: var(--fig-red-text); }
+body[data-page="industry"] :is(.wdm-rule, .grx-row, .ep-mini__ai, .smsx-path) { --c2: var(--color-brand-primary); }
+body[data-page="industry"] .grx-row b .lc-spark { color: var(--color-brand-primary); }
+body[data-page="industry"] .smsx-path li.is-done i { background: var(--color-brand-primary); }
+body[data-page="industry"] .smsx-path li:not(.is-done, .is-now) i { color: var(--color-neutral-500); }
+body[data-page="industry"] .hs-room--off { background: var(--color-neutral-100); }
+body[data-page="industry"] .ci-x { color: var(--fig-red-text); }
+body[data-page="industry"] .sp2-st.is-alert { background: var(--fig-red-text); box-shadow: 0 0 0 4px var(--fig-red-bg); }
+body[data-page="industry"] .sp2-alert__ic { background: var(--fig-red-bg); color: var(--fig-red-text); }
+body[data-page="industry"] :is(.pf2-card .ui-chip--blue, .scm2-pill.is-auto) { background: var(--fig-blue-bg); color: var(--fig-blue-text); }
+body[data-page="industry"] .pf2-path::after { border-top-color: var(--fig-blue-text); }
+body[data-page="industry"] .pf2-st.is-done i { background: var(--fig-blue-text); }
+body[data-page="industry"] .pf2-st.is-now i { box-shadow: inset 0 0 0 3px var(--fig-blue-text); }
+body[data-page="industry"] :is(.pf2-row, .scm2-pill, .krm2-row) .ui-avatar--amber { background: #ffd9a8; color: #5c3300; } /* avatar/amber */
+body[data-page="industry"] .bgm4-row.is-dup em { background: var(--fig-blue-bg); color: var(--fig-blue-text); }
+body[data-page="industry"] :is(.cbm2, .som2, .crm2, .phm2) { --c2: var(--color-brand-primary); }
+body[data-page="industry"] .crm2 { --c1: var(--fig-blue-bg); }
+body[data-page="industry"] .cbm2-row.is-no .cbm2-out { background: var(--fig-red-bg); color: var(--fig-red-text); }
+body[data-page="industry"] .cp-mini .rc-tgl.is-on { background: var(--color-brand-primary); }
+/* Dark buttons of the tool and note cards are the gradient ones in Figma */
+body[data-page="industry"] :is(.ind-tool__btns .btn:not(.btn--outline), .pr-note-card .btn:not(.btn--outline)) {
+  background: linear-gradient(180deg, var(--color-action-primary-dark-gradient-start), var(--color-action-primary-dark-gradient-end)); box-shadow: var(--shadow-action-primary-dark-inset);
+}
+/* Price cards, every page: one-line description neutral-700, Recommended on black */
+body .pr-cards--plans .pr-card > p:not(.pr-card__today, .pr-card__note) { color: var(--color-neutral-700); }
+body .pr-card__badge { background: var(--color-neutral-950); }
+/* Pulse picture: the round "G" keeps its shape, the long name is cut short like in Figma */
+body[data-page="industry"] .pu2-post__head .pu2-av { flex: none; }
+body[data-page="industry"] .pu2-post__head b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body[data-page="industry"] .pu2-post__head svg { flex: none; }
+
+/* Shared page colours from the Figma PC frames (12/29, user: HTML follows Figma PC): Home, Industries, Products, Pricing, Contact, Log in.
+   Home hero buttons stay (12/04, CEO). Contrast rules in mobile.css still win where they are set for phones. */
+body .ind-big__icon[data-ind="sales-marketing"] { background: var(--fig-teal-bg); color: var(--fig-teal-text); }
+body .ind-big__icon[data-ind="security"] { background: var(--fig-red-bg); color: var(--fig-red-text); }
+body .eyebrow { text-transform: none; }
+body .btn.btn--white:not(:hover) > span { color: var(--color-neutral-700); }
+body .faq-q__chev { color: var(--color-neutral-500); }
+body .tool-card__go > span, body a.tool-card .tool-card__go { color: var(--color-neutral-700); }
+body .tool-explore__ind:not(.is-on) .tool-explore__ind-name { color: var(--color-neutral-700); }
+body .tool-explore__tool-text small, body .price-sum__card > p, body .price-sum__foot > p { color: var(--color-neutral-700); }
+body .v2-std2__head > p, body .v2-std2__name, body .v2-row__head .v2-tag { color: var(--color-neutral-700); }
+body:is([data-page="login"], [data-page="signup"]) :is(.field > label, .auth__alt) { color: var(--color-neutral-700); }
+body[data-page="pricing"] .v2-row .v2-row__head .v2-tag.v2-tag { color: var(--color-neutral-700); }
+body .contact-phones li > span { color: var(--color-neutral-900); }
+body .legal2__head .legal2__meta { color: var(--color-neutral-700); }
+body .pl-soon__icon { color: var(--color-neutral-700); }
+body .tool-card .tool-card__go .arrow { color: var(--color-neutral-500); }
+/* Lighter greys on PC only: phones keep the darker, easier to read grey */
+@media (min-width: 768px) {
+  body .gs-row__num { color: var(--color-neutral-400); }
+  body .gs-row__copy > p { color: var(--color-neutral-500); }
+  body[data-page="pricing"] .ind-select > span { color: var(--color-neutral-500); }
+  body .contact-phones li > em { color: var(--color-neutral-500); }
+  body .tool-card .tool-card__go .arrow { color: var(--color-neutral-900); }
+  body .pl-soon.tool-card .tool-card__go .arrow { color: var(--color-neutral-700); }
+}
+body .rcm2-ev.is-warn > i { background: var(--fig-red-bg); color: var(--fig-red-text); }
+body[data-page="industry"] .phm2-fr > span { color: var(--color-neutral-700); }
+
+/* 12/29 HR Module, Crew OS, BlueGen graphics: as on the Figma PC screens */
+body[data-tool="hr-module"] .bx-win__foot--end { display: flex; align-items: center; justify-content: flex-end; }
+body[data-tool="crew-os"] :is(.cr-week, .cr-day__gauge) { display: none; }
+body[data-tool="crew-os"] :is(.cr-train__score, .cr-day__bars) { left: 50%; right: auto; top: 50%; transform: translate(-50%, -50%); }
+body[data-tool="crew-os"] .cr-big { font-weight: var(--font-weight-regular); }
+body[data-tool="crew-os"] :is(.cr-bars__track i, .cr-stack i, .cr-legend i) { background: var(--color-brand-primary); }
+body[data-tool="crew-os"] :is(.cr-bars li.is-low .cr-bars__track i, .cr-stack i.is-h, .cr-legend i.is-h) { background: var(--color-brand-primary-mid); }
+body[data-tool="crew-os"] .cr-q__list { left: 9%; top: 19%; }
+body[data-tool="crew-os"] .cr-kill { right: 4%; bottom: 15%; }
+body[data-tool="crew-os"] .cr-kill > svg { fill: currentColor; }
+body:is([data-tool="crew-os"], [data-tool="lms"], [data-tool="course-design"]) :is(.hand__row--head span:nth-child(3), .mhand__ok small) { color: var(--color-neutral-900); }
+body:is([data-tool="crew-os"], [data-tool="lms"], [data-tool="course-design"]) .hand__row--head span:nth-child(3) svg { display: none; }
+body:is([data-tool="crew-os"], [data-tool="lms"], [data-tool="course-design"]) .hand__draft { outline: 0; }
+body[data-tool="bluegen"] .bx-decide { box-shadow: var(--shadow-popover); }
+body[data-page="tool"][data-tool="crew-os"] .feed__tag.feed__tag { box-shadow: none; }
+
+/* 12/29 BigBrother, Watchdog, Aegis, Iceman graphics: as on the Figma PC screens */
+body[data-page="tool"][data-tool="bigbrother"] .zones__ico { background: var(--color-neutral-300); box-shadow: none; }
+body[data-page="tool"][data-tool="bigbrother"] .zones__steps li { background: var(--color-neutral-0); box-shadow: none; }
+body[data-tool="bigbrother"] :is(.bs-rung--1, .bs-frame--1) { box-shadow: var(--shadow-popover); }
+body[data-tool="bigbrother"] .bs-ladder::after { top: 15%; bottom: 29%; }
+body[data-tool="bigbrother"] .bs-up { top: 65%; right: 5.9%; padding: 0; }
+body[data-tool="bigbrother"] .bs-up > svg { box-shadow: none; }
+body[data-tool="bigbrother"] .bs-person { bottom: 16%; }
+body[data-tool="bigbrother"] .bs-fig, body[data-tool="bigbrother"] .bs-fig::before { background: color-mix(in srgb, var(--color-neutral-400), var(--color-neutral-500)); }
+body[data-tool="bigbrother"] .bs-sw.is-on { background: var(--color-neutral-700); }
+body[data-tool="bigbrother"] .bs-grid { top: 24%; }
+body[data-tool="bigbrother"] .bs-warn { left: 55.3%; top: 68.3%; bottom: auto; }
+body[data-tool="bigbrother"] .bs-lot { left: 6.5%; top: 12.1%; height: 76%; }
+body[data-tool="bigbrother"] .bs-shop { height: 12.5%; }
+body[data-tool="bigbrother"] .bs-island { top: 53%; height: 9%; }
+body[data-tool="bigbrother"] .bs-car { height: 16%; box-shadow: none; }
+body[data-tool="bigbrother"] .bs-car.is-flag { box-shadow: inset 0 0 0 2px var(--color-badge-red-text), 0 0 0 4px color-mix(in srgb, var(--color-badge-red-text) 30%, transparent); }
+body[data-tool="bigbrother"] .bs-watch { right: 6.7%; top: 42.8%; bottom: auto; }
+body[data-tool="bigbrother"] .bs-c1 { width: 100%; background: var(--color-badge-green-text); clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%); }
+body[data-tool="bigbrother"] .bs-c2 { display: none; }
+body[data-tool="bigbrother"] .bs-gap { background: var(--fig-red-text); }
+body[data-tool="security-watchdog"] .wd-col--no span { text-decoration: none; }
+body[data-tool="security-watchdog"] .wd-limits > span { background: var(--color-neutral-0); }
+body[data-tool="security-watchdog"] .wd-pauseall { right: 13.9%; top: 17.8%; }
+body[data-tool="security-watchdog"] .wd-pauseall svg { fill: currentColor; }
+body[data-tool="security-watchdog"] :is(.wd-ladder, .wd-steps) { gap: var(--spacing-2xl); }
+body[data-tool="security-watchdog"] .wd-steps::before { left: 73px; }
+body[data-tool="security-watchdog"] .wd-steps__card > span:not(.ui-chip) { display: flex; align-items: baseline; gap: var(--spacing-sm); }
+body[data-tool="security-watchdog"] .wd-gate__lines { height: 1px; background: var(--color-neutral-300); }
+body[data-tool="security-watchdog"] .wd-rev__out.is-off { color: var(--color-neutral-500); }
+body[data-tool="security-watchdog"] .modes__seg--live .modes__band small { color: var(--color-neutral-0); }
+@media (min-width: 768px) { body[data-tool="security-watchdog"] .modes__seg { gap: calc(var(--spacing-3xl) + var(--spacing-xs)); } }
+body[data-tool="aegis"] .ag-route polyline { stroke: var(--fig-red-text); stroke-width: 1.2; }
+body[data-tool="aegis"] .ag-cp:not(.is-alert) { display: none; }
+body[data-tool="aegis"] .ag-cp.is-alert { background: var(--fig-red-text); }
+body[data-tool="aegis"] .ag-desk { background: var(--fig-red-bg); color: var(--fig-red-text); }
+body[data-tool="aegis"] :is(.ag-desk svg, .ag-door, .ag-op__head svg) { color: var(--color-neutral-900); }
+body[data-tool="iceman"] .ic-pad--slow { box-shadow: none; }
+body[data-tool="iceman"] .ic-lane__work { background: var(--color-badge-orange-bg); }
+body[data-tool="iceman"] .ic-ramp__grid i, body[data-tool="iceman"] .ic-ramp__key li::before { box-shadow: none; }
+body[data-tool="iceman"] .ic-map__plant { box-shadow: none; }
+
+/* 12/29 AI Human Rights Stack, Childcare Humanoid Robotics, LMS, SMS graphics: as on the Figma PC screens */
+body[data-tool="ai-human-rights-stack"] .hr2-con { left: 20%; top: 23.5%; }
+body[data-tool="ai-human-rights-stack"] .hr2-rev { top: 27.3%; }
+body[data-tool="ai-human-rights-stack"] .hr2-kill { top: 30.4%; align-items: flex-start; text-align: left; }
+body[data-tool="ai-human-rights-stack"] .hr2-kill__log { align-self: stretch; text-align: center; }
+body[data-tool="ai-human-rights-stack"] .hr2-v { top: 26.8%; }
+body[data-tool="ai-human-rights-stack"] .hr2-mc__out small svg { display: none; }
+body[data-tool="ai-human-rights-stack"] .hr2-mc__in ins { background: none; padding: 0; }
+body[data-tool="ai-human-rights-stack"] .hr2-mc:has(> .hr2-mc__tr) { justify-content: center; }
+@media (min-width: 768px) {
+  body[data-tool="ai-human-rights-stack"] .gates__head svg { display: none; }
+  body[data-tool="ai-human-rights-stack"] .gates__head span:is(:first-child, :last-child) { color: var(--color-neutral-900); }
+  body[data-tool="ai-human-rights-stack"] :is(.gates__ask, .gates__chk) { align-items: center; }
+  body[data-tool="ai-human-rights-stack"] :is(.gates__ask, .gates__chk) > :is(svg, i) { margin-top: 0; }
+  body[data-tool="ai-human-rights-stack"] .gates__chk.is-skip { border-color: var(--color-neutral-400); color: var(--color-neutral-500); }
+}
+body[data-tool="ai-human-rights-stack"] .gates__chk.is-skip { color: var(--color-neutral-500); }
+body[data-tool="ai-human-rights-stack"] .gates__chk.is-skip i { background: var(--color-neutral-400); }
+body[data-tool="childcare-humanoid-robotics"] .cc3-stops { top: 29.5%; }
+body[data-tool="childcare-humanoid-robotics"] .cc3-wire:not(.cc3-wire--data) { top: 50%; }
+body[data-tool="childcare-humanoid-robotics"] .cc3-ctrl { top: 34%; }
+body[data-tool="childcare-humanoid-robotics"] .cc3-screen { left: 8%; border-color: var(--color-neutral-700); }
+body[data-tool="childcare-humanoid-robotics"] .cc3-rec { left: 52%; right: auto; }
+body[data-tool="childcare-humanoid-robotics"] :is(.cc3-proc, .cc3-log) { border: var(--border-width-1) solid var(--color-neutral-300); }
+body[data-tool="childcare-humanoid-robotics"] .signoff__step { background: var(--color-neutral-50); border-color: transparent; }
+body[data-tool="childcare-humanoid-robotics"] .day__item { align-items: center; text-align: center; }
+@media (max-width: 767px) {
+  body[data-tool="childcare-humanoid-robotics"] .mday__item.is-kids { color: var(--color-badge-blue-text); }
+  body[data-tool="childcare-humanoid-robotics"] .mday__item.is-bot { background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); }
+  body[data-tool="childcare-humanoid-robotics"] .mday__item.is-park { background: var(--color-neutral-50); border-color: var(--color-neutral-300); color: var(--color-neutral-500); }
+  body[data-tool="childcare-humanoid-robotics"] .mday__grid > small { color: var(--color-neutral-500); }
+}
+body[data-tool="lms"] .lx-doc { top: 27%; }
+body[data-tool="lms"] .lx-weeks { top: 25.2%; }
+body[data-tool="lms"] .lx-draft__arrow { top: 49.2%; }
+body[data-tool="lms"] .lx-weeks__grid .is-rev { box-shadow: none; }
+body[data-tool="lms"] :is(.lx-weeks__grid .is-draft, .lx-rub__c.is-ai) { outline: 0; }
+body[data-tool="lms"] .lx-legend .is-draft::before, body[data-tool="lms"] .lx-legend--mark .is-ai::before { outline: 0; }
+body[data-tool="lms"] .lx-sheet { top: 12.4%; }
+body[data-tool="lms"] .lx-sheet__head > span { display: flex; align-items: baseline; gap: var(--spacing-xs); }
+body[data-tool="lms"] .lx-rub__c .ui-spark { color: var(--color-badge-purple-text); }
+body[data-tool="lms"] .lx-queue { bottom: 12.6%; }
+body[data-tool="lms"] .lx-queue small { color: var(--color-neutral-0); }
+body[data-tool="lms"] .lx-signal__head { top: 21.7%; }
+body[data-tool="lms"] .lx-chart { top: 33.5%; }
+body[data-tool="lms"] .lx-chart__area { fill: color-mix(in srgb, var(--c2) 40%, transparent); }
+body[data-tool="lms"] .lx-chart__future { fill: var(--color-neutral-0); }
+body[data-tool="lms"] .lx-chart__pin { box-shadow: none; }
+body[data-tool="lms"] .lx-phone { background: var(--color-neutral-50); }
+body[data-tool="lms"] .lx-bub--ai { border-color: var(--color-neutral-300); }
+body:is([data-tool="lms"], [data-tool="sms"]) .sem__who svg { display: none; }
+body[data-tool="sms"] .rec__top { background: var(--color-neutral-150); }
+body[data-tool="sms"] .rec__cols::before { border-top-color: var(--c2); }
+body[data-tool="sms"] .rec__dot { background: var(--c2); }
+body[data-tool="sms"] .rec__fields { gap: var(--spacing-sm); }
+body[data-tool="sms"] .sx-lead.is-note { box-shadow: var(--shadow-popover); }
+body[data-tool="sms"] .sx-paper { left: 13%; top: 14.4%; }
+body[data-tool="sms"] .sx-track { right: 11.2%; top: 22%; }
+body[data-tool="sms"] .sx-track li:not(:last-child) i::after { background: var(--c2); }
+body[data-tool="sms"] .sx-cal { top: 8%; }
+body[data-tool="sms"] .sx-att { right: 5.2%; bottom: 7.8%; }
+body[data-tool="sms"] .sx-fees2 { inset: 14.5% 5% 14.7%; grid-template-rows: auto 1fr; }
+body[data-tool="sms"] .sx-f--stmt { grid-row: 1 / 3; }
+body[data-tool="sms"] .sx-f--docs { grid-row: 1; }
+body[data-tool="sms"] .sx-f--place { grid-row: 2; }
+body[data-page="tool"][data-tool="sms"] .feed__tag.feed__tag { box-shadow: none; }
+@media (min-width: 768px) { body[data-tool="sms"] .feed__ico svg { width: var(--spacing-2xl); height: var(--spacing-2xl); } }
+body[data-tool="ai-human-rights-stack"] .gates__ask > svg { color: var(--color-brand-primary); }
+@media (min-width: 768px) { body[data-tool="ai-human-rights-stack"] .gates__ask > svg { width: 22px; height: 22px; } }
+body[data-tool="sms"] .sx-stamp { left: 46.5%; bottom: 17%; }
+body[data-tool="sms"] .sx-f__plan { margin-top: var(--spacing-sm); }
+@media (max-width: 767px) { body[data-tool="ai-human-rights-stack"] .gates__ask b { text-wrap: balance; } }
+/* 12/29 Lumina, Course Design, Marking & Grading, Plotara graphics: as on the Figma PC screens */
+body[data-tool="lumina-for-kids"] .lu-bands { padding: 0 4% 12.7%; }
+body[data-tool="lumina-for-kids"] .lu-scr__body { border-color: var(--color-neutral-700); }
+body[data-tool="lumina-for-kids"] .lu-scr:not(:last-child) > b, body[data-tool="lumina-for-kids"] .lu-tiles small, body[data-tool="lumina-for-kids"] .lu-scr--3 .lu-list li { color: var(--color-neutral-700); }
+body[data-tool="lumina-for-kids"] .lu-say { width: var(--spacing-3xl); height: var(--spacing-3xl); }
+body[data-tool="lumina-for-kids"] .lu-ask { box-shadow: none; }
+body[data-tool="lumina-for-kids"] .lu-safe2 { grid-template-rows: 1fr; padding: 0 5% 6.4%; }
+body[data-tool="lumina-for-kids"] .lu-spread { top: 12.4%; }
+body[data-tool="lumina-for-kids"] .lu-art__hill { border-radius: var(--radius-full); }
+body[data-tool="lumina-for-kids"] .lu-read { left: auto; right: 7%; bottom: 8.5%; }
+body[data-tool="lumina-for-kids"] .lu-parent__btns span { flex: 1; justify-content: center; padding: 5px 0; box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); }
+body[data-tool="lumina-for-kids"] .spec__ico { background: var(--color-neutral-200); }
+body[data-tool="lumina-for-kids"] .spec__ico svg { width: 20px; height: 20px; }
+body[data-tool="lumina-for-kids"] .spec__lumi { background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-accent)); }
+body[data-tool="lumina-for-kids"] .spec__lumi svg { width: 20px; height: 20px; }
+body[data-tool="lumina-for-kids"] .spec__chat { box-shadow: none; }
+body[data-tool="lumina-for-kids"] .spec__notes li::after { border-top-style: solid; border-color: var(--color-neutral-400); }
+body[data-tool="lumina-for-kids"] .spec__book { box-shadow: none; color: var(--color-neutral-700); }
+body[data-tool="course-design"] .cd-scan__chart { left: 22%; top: 21.6%; }
+body[data-tool="course-design"] .cd-page__mark { width: 92%; background: var(--color-badge-yellow-bg); box-shadow: inset 0 calc(var(--border-width-1) * -2) 0 var(--color-badge-orange-text); }
+body[data-tool="course-design"] .cd-page__mark mark { padding: 0; background: none; box-shadow: none; }
+body[data-tool="course-design"] .cd-log { top: 48.2%; bottom: auto; }
+body[data-tool="course-design"] .cd-mx__n.is-gap ~ .cd-mx__c:not(.is-on) { box-shadow: none; }
+body[data-tool="course-design"] .cd-bench { padding-top: 9.2%; }
+@media (min-width: 992px) { body[data-tool="course-design"] .ask { grid-template-columns: 632px minmax(0, 1fr); column-gap: var(--spacing-6xl); } body[data-tool="course-design"] .ask__side { padding-top: var(--spacing-3xl); } }
+.tp-card__ico { display: grid; place-items: center; width: var(--spacing-5xl); height: var(--spacing-5xl); margin-bottom: var(--spacing-sm); border-radius: var(--radius-xl); background: var(--color-brand-primary-light); color: var(--color-neutral-700); }
+body[data-tool="plotara"] .pl4-file { left: 21.6%; top: 17.6%; }
+body[data-tool="plotara"] .pl3-val { left: 6.4%; top: 18.5%; }
+body[data-tool="plotara"] .pl3-band { background: var(--fig-red-bg); }
+body[data-tool="plotara"] .pl3-cost { right: 6.5%; top: 39.4%; }
+body[data-tool="plotara"] .pl3-port { top: 20%; }
+body[data-tool="plotara"] .pl3-port__bar { height: 10px; }
+body[data-tool="plotara"] .pl3-quotes { top: 37.5%; }
+/* 12/29 price cards on tool pages: blue checks and the soft shadow on the recommended card, as on the Figma PC screens */
+@media (min-width: 768px) {
+  body[data-page="tool"] .pr-cards--plans .pr-card__checks svg { color: var(--color-brand-primary); }
+  body[data-page="tool"] .pr-cards--plans .pr-card.is-rec { box-shadow: inset 0 0 0 1.5px var(--color-brand-primary), 0 12px 32px color-mix(in srgb, var(--color-brand-primary) 12%, transparent); }
+}
+body[data-page="tool"][data-tool="plotara"] .pr-cards--plans .pr-card > p.pr-card__note.pr-card__note.pr-card__note { margin-top: calc(var(--spacing-md) * -1); font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+body[data-page="tool"][data-tool="lumina-for-kids"] .pr-cards--plans .pr-card > p.pr-card__note { padding: var(--spacing-md) var(--spacing-lg); border-radius: var(--radius-lg); background: var(--color-neutral-50); }
+@media (min-width: 768px) { body[data-page="tool"][data-tool="plotara"] .pr-cards--plans .pr-card > p.pr-card__note.pr-card__note.pr-card__note { margin-top: calc(var(--spacing-2xl) * -1); } }
+
+/* ---------- 12/29 detail review, batch 5: Primeform, Sportsman, Picker, SoloPilot matched to the Figma PC screens ---------- */
+:root {
+  --fig-pitch: #c3ecd4; /* pitch green */
+  --fig-film-pink: #972b85; /* film play, sports */
+}
+/* Primeform */
+.pf3-week { left: 8.8%; top: 14.7%; }
+.pf3-cap { right: 8.9%; top: 50.6%; }
+.pf3-pitch { left: 6%; top: 12.8%; background: var(--fig-pitch); }
+.pf3-why { right: 6.2%; top: 50.4%; }
+body[data-tool="primeform"] .lanes__row { background: color-mix(in srgb, var(--color-neutral-50) 80%, var(--color-neutral-100)); }
+body[data-tool="primeform"] .lanes__row--1 { background: color-mix(in srgb, var(--color-brand-accent) 15%, var(--color-neutral-0)); }
+body[data-tool="primeform"] .lanes__track::before { background: repeating-linear-gradient(90deg, var(--color-neutral-500) 0 4px, transparent 4px 6px); }
+body[data-tool="primeform"] .lanes__row--1 .lanes__track::before { background: repeating-linear-gradient(90deg, var(--color-brand-accent) 0 4px, transparent 4px 6px); }
+body[data-tool="primeform"] .mturn__ico { color: var(--color-neutral-700); }
+body[data-tool="primeform"] .mturn__card[data-lane="1"] .mturn__ico { background: linear-gradient(135deg, var(--color-scale-rose-300), var(--color-brand-accent)); color: var(--color-neutral-0); }
+@media (min-width: 992px) { body[data-tool="primeform"] .ask { grid-template-columns: 632px minmax(0, 1fr); column-gap: var(--spacing-6xl); } body[data-tool="primeform"] .ask__side { padding-top: var(--spacing-3xl); } }
+/* Sportsman */
+.sp3-station { left: 8.5%; top: 12.8%; }
+.sp3-prog { right: 8.4%; top: 33.7%; }
+.sp3-ev { left: 15.1%; top: 50%; translate: 0 -50%; }
+.sp3-ang i { background: var(--fig-pitch); }
+body[data-tool="sportsman"] .day { border-color: var(--color-neutral-300); }
+body[data-tool="sportsman"] .day__track { border-color: var(--color-neutral-300); }
+body[data-tool="sportsman"] .day__item { align-items: center; text-align: center; }
+/* Picker */
+body[data-tool="picker"] .zones__zone { box-shadow: none; }
+body[data-tool="picker"] .zones__zone--2 { background: var(--color-neutral-150); }
+body[data-tool="picker"] .zones__zone:not(.zones__zone--1) .zones__ico { background: var(--color-neutral-300); box-shadow: none; }
+body[data-tool="picker"] .zones__zone:not(.zones__zone--1) .zones__steps li { box-shadow: 0 1px 2px color-mix(in srgb, var(--color-neutral-900) 6%, transparent); }
+.pk-ways li.is-on { box-shadow: var(--shadow-popover); }
+.pk-note__lines li.is-unsure span { text-decoration: none; }
+body[data-tool="picker"] .pk-cart .ed-h > svg { color: var(--fig-teal-text); }
+.pk-cart__note { white-space: nowrap; }
+.pk-phone { box-shadow: var(--shadow-popover); }
+.pk-btn--ghost { box-shadow: none; }
+/* SoloPilot */
+.so-tile__img { position: relative; overflow: hidden; }
+.so-tile__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.so-tile__img svg { position: relative; width: var(--spacing-3xl); height: var(--spacing-3xl); padding: var(--spacing-sm); border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-neutral-0) 22%, transparent); color: var(--color-neutral-0); fill: currentColor; }
+.so .rc-btn:not(.rc-btn--dark) { box-shadow: none; }
+.so-rule { background: var(--color-brand-primary-light); }
+.so-meter i { background: var(--color-brand-primary); }
+/* film placeholder and small price notes */
+body[data-tool="sportsman"] .tp-frame--light .tp-film__play { background: var(--fig-film-pink); }
+:is(body[data-tool="picker"], body[data-tool="solopilot"]) .tp-frame--light .tp-film__play { background: var(--color-scale-blue-400); }
+body[data-page="tool"]:is([data-tool="primeform"], [data-tool="picker"]) .pr-cards--plans .pr-card > p.pr-card__note.pr-card__note.pr-card__note { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
+body[data-tool="picker"] .zones__ico svg { width: 24px; height: 24px; }
+.so-tile__img svg { padding: 6px; }
+body[data-tool="sportsman"] .tp-frame--light .tp-film__chart i,
+body[data-tool="sportsman"] .tp-frame--light .tp-film__chart i:nth-child(n+4) { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-badge-pink-text) 20%, transparent) 40%); }
+@media (max-width: 767px) { body[data-page="tool"][data-tool="sportsman"] .mlane li.is-you b { color: var(--color-badge-orange-text); } }
+
+/* ---------- 12/29 detail review, batch 6: CloseBird, PostHub, ClinicOS, Reception 24/7 matched to the Figma PC screens ---------- */
+/* CloseBird */
+body[data-tool="closebird"] .cb-draft { padding: var(--spacing-xl) var(--spacing-lg); border: 0; border-radius: var(--radius-2xl); box-shadow: var(--shadow-popover); }
+body[data-tool="closebird"] .cb-draft p { margin: 0; font-size: var(--font-size-text-xl); line-height: var(--line-height-display-xs); }
+body[data-tool="closebird"] .cb-thr__ch { background: var(--color-brand-primary); box-shadow: 0 0 0 var(--spacing-xs) var(--color-neutral-0); }
+body[data-tool="closebird"] .cb-gate__wall .cb-dot { background: var(--color-neutral-0); color: var(--color-neutral-900); }
+body[data-page="tool"][data-tool="closebird"] .cb-gate__mark { border-width: var(--border-width-1); }
+body[data-page="tool"][data-tool="closebird"] .cb-gate__out.is-ok .cb-gate__mark { background: var(--color-badge-green-bg) !important; }
+body[data-page="tool"][data-tool="closebird"] .cb-gate__out.is-hold .cb-gate__mark { background: var(--color-badge-orange-bg) !important; }
+body[data-page="tool"][data-tool="closebird"] .cb-gate__out.is-no .cb-gate__mark { background: var(--color-badge-red-bg) !important; }
+body[data-tool="closebird"] .cb-gate__in::after { width: var(--spacing-5xl); height: 1px; border: 0; background: repeating-linear-gradient(90deg, var(--color-neutral-500) 0 4px, transparent 4px 6px); }
+body[data-tool="closebird"] .cb-gate__out::before { border-top-width: var(--border-width-1); }
+body[data-tool="closebird"] :is(.cb-rule__h small, .cb-rule__scale) { color: var(--color-neutral-600); }
+body[data-tool="closebird"] .cb-slot.is-k { background: var(--color-brand-primary); }
+/* PostHub */
+body[data-page="tool"][data-tool="posthub"] .lcl__ratios em span { background: var(--color-neutral-900); color: var(--color-neutral-0); }
+@media (min-width: 768px) { body[data-tool="posthub"] .lcl__ratios em:not([data-r="9:16"]) > span { left: auto; right: var(--spacing-xs); } }
+body[data-tool="posthub"] .lcl__flow > svg { color: var(--color-neutral-500); }
+body[data-tool="posthub"] .lcl__wire { border-color: var(--color-neutral-500); border-top-width: var(--border-width-1); }
+body[data-tool="posthub"] .phb-mic { margin-left: var(--spacing-2xl); }
+body[data-tool="posthub"] :is(.phb-down, .phb-voice__arr) { color: var(--color-neutral-500); }
+body[data-tool="posthub"] .phb-wave__cut { border: var(--border-width-1) solid var(--color-badge-red-text); background: repeating-linear-gradient(135deg, var(--color-badge-red-text) 0 4px, transparent 4px 8px); }
+body[data-tool="posthub"] .phb-subs__lines span { background: var(--color-neutral-950); }
+body[data-tool="posthub"] .phb-mic { background: var(--color-brand-primary); }
+body[data-tool="posthub"] .spec__ico { background: var(--color-neutral-200); }
+body[data-tool="posthub"] :is(.spec__lumi, .spec__ava) { background: var(--color-brand-primary); }
+body[data-tool="posthub"] .spec__notes li::after { border-color: var(--color-neutral-300); }
+/* ClinicOS */
+body[data-tool="clinicos"] .ci-opts li.is-no b { text-decoration: none; }
+body[data-tool="clinicos"] .ci-grid__cells > i.is-b { background: var(--fig-teal-bg); }
+body[data-tool="clinicos"] .ci-grid__cells > i.is-h { box-shadow: none; }
+body[data-tool="clinicos"] .ci-grid__cells > i.is-c { box-shadow: none; text-decoration: none; }
+body[data-tool="clinicos"] .ci-grid__cells > i.is-own { background: none; }
+body[data-tool="clinicos"] .tp-frame--light .tp-film__play { background: color-mix(in srgb, var(--fig-teal-text) 65%, var(--color-scale-cyan-300)); }
+body[data-tool="clinicos"] .tp-frame--light .tp-film__chart i,
+body[data-tool="clinicos"] .tp-frame--light .tp-film__chart i:nth-child(n+4) { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-scale-cyan-300) 32%, transparent) 40%); }
+@media (min-width: 992px) { body[data-tool="clinicos"] .ask { grid-template-columns: 632px minmax(0, 1fr); column-gap: var(--spacing-6xl); } body[data-tool="clinicos"] .ask__side { padding-top: var(--spacing-3xl); } }
+/* Reception 24/7 */
+.rc-f--one { justify-content: center; }
+.rc-f--one > .rc-call { flex: 0 0 62%; }
+body[data-tool="reception-24-7"] .rc-seq__list li:not(.is-done) b { text-decoration: none; }
+body[data-tool="reception-24-7"] .rc-seq__list li:not(.is-done) .rc-ico { color: var(--color-neutral-400); }
+body[data-tool="reception-24-7"] .day__item { align-items: center; text-align: center; }
+body[data-page="tool"][data-tool="reception-24-7"] .feed__tag.feed__tag { box-shadow: none; }
+body[data-tool="reception-24-7"] .tp-frame--light .tp-film__play { background: var(--color-scale-blue-400); }
+@media (min-width: 768px) { body[data-tool="reception-24-7"] :is(.rc-f > .rc-cmd, .rc-f > .rc-test) { align-self: center; width: 81%; } }
+@media (max-width: 767px) {
+  body[data-page="tool"][data-tool="reception-24-7"] .rc-f--one > .rc-call { flex: 0 0 62%; }
+  body[data-page="tool"][data-tool="reception-24-7"] .mday--three .mday__item.is-report { padding-block: var(--pad); background: var(--color-neutral-900); color: var(--color-neutral-0); }
+  body[data-page="tool"][data-tool="reception-24-7"] .mday--three .mday__item.is-kids { color: var(--color-badge-blue-text); }
+  body[data-page="tool"][data-tool="reception-24-7"] .mday--three .mday__item.is-bot { border: var(--border-width-1) dashed var(--color-badge-orange-text); background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); }
+}
+/* 12/30 detail review, batch 7: colours and icons as in the Figma PC pages */
+/* Zira */
+body[data-tool="zira"] .zr2-tg.is-off span { color: var(--color-neutral-500); }
+body[data-tool="zira"] .zr2-themes em.is-on { background: var(--color-neutral-150); box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-500); }
+body[data-tool="zira"] .zra-ag__win.is-blue { --ws: var(--color-brand-primary); }
+body[data-tool="zira"] .zra-ag__win.is-blue .zra-ag__bar { background: var(--color-brand-primary-light); }
+body[data-tool="zira"] .zr2-search, body[data-tool="zira"] .zr2-tile.is-on { box-shadow: inset 0 0 0 var(--border-width-1) var(--c2); }
+/* HomeReel */
+body[data-tool="homereel"] .hrt__clip i { border-radius: var(--radius-sm); }
+body[data-tool="homereel"] .hrl-fld.is-say > span { box-shadow: inset 0 0 0 var(--border-width-1) var(--c2); }
+body[data-tool="homereel"] .hra-shop__langs em.is-on { box-shadow: var(--shadow-popover), inset 0 0 0 var(--border-width-1) var(--c2); }
+body[data-tool="homereel"] .hra-pod__clips svg { fill: currentColor; }
+body[data-tool="homereel"] .hst__out:not(.is-no) > svg { color: var(--color-neutral-500); }
+body[data-tool="homereel"] .hrl-steps li:not(:last-child)::after { border-left: var(--border-width-1) dashed var(--color-neutral-500); }
+/* AI CRM */
+body[data-tool="ai-crm"] .cbt-tag svg { color: var(--color-neutral-950); }
+@media (max-width: 767px) {
+  body[data-tool="homereel"] .mst__no b { color: var(--color-neutral-500); text-decoration: line-through; }
+  body[data-tool="homereel"] .mst__no small { color: var(--color-neutral-500); }
+  body[data-tool="homereel"] .mst__no svg { color: var(--color-neutral-400); }
+  body[data-tool="homereel"] .mjn__checks svg { color: var(--color-brand-primary); }
+}
+@media (max-width: 767px) { body[data-tool="homereel"] .mst__pc li > i { background: color-mix(in srgb, var(--c1) 22%, var(--color-neutral-0)); } }
+body[data-tool="ai-crm"] .cx__stem, body[data-tool="ai-crm"] .cx__wire i::after, body[data-tool="ai-crm"] .cx__wire i::before { border-color: color-mix(in srgb, var(--color-scale-blue-400) 45%, var(--color-neutral-300)); }
+body[data-tool="homereel"] .hrl-clip.is-new { box-shadow: inset 0 0 0 var(--border-width-1) var(--c2); }
+body[data-tool="homereel"] .hrl-steps li:not(:last-child)::after { top: calc(50% + 10px); height: calc(100% + var(--spacing-md) - 20px); }
+@media (min-width: 768px) {
+  body[data-tool="ai-crm"] .ind-pr-head :is(.tp-title, .tp-sub) { margin-inline: auto; text-align: center; }
+}
+@media (max-width: 767px) {
+  body[data-tool="homereel"][data-mtool] :is(.hrt__clip small, .hrt__clip em, .hrt__head small, .hrt__row small, .mst small),
+  body[data-tool="zira"][data-mtool] :is(.zrt__ladder li:not(.is-on) em),
+  body[data-tool="ai-crm"][data-mtool] :is(.cbt-fig figcaption, .ed-row__txt small, .cx__label, .cx-mods__ui small) { color: var(--color-neutral-500); }
+  body[data-tool="zira"][data-mtool] .zrt__ladder li small { color: var(--color-neutral-400); }
+  body[data-tool="homereel"] .mst__outs em { background: var(--color-neutral-100); }
+  body[data-tool="ai-crm"][data-mtool] .cbt-draft { width: 100%; }
+}
+@media (max-width: 767px) { body[data-tool="zira"][data-mtool] :is(.lk__head, .lk__row) small { color: var(--color-neutral-500); } }
+/* 12/30 detail review, batch 8: colours and lines as in the Figma PC pages */
+/* AgriCore */
+body[data-tool="agricore"] .acy { --c2: var(--color-brand-primary); }
+body[data-tool="agricore"] .acy-map__blk, body[data-tool="agricore"] .acy-map__blk.is-b { fill: var(--fig-cyan-tint); }
+body[data-tool="agricore"] .acy-map__blk.is-on { fill: color-mix(in srgb, var(--color-scale-blue-400) 40%, var(--color-neutral-0)); }
+body[data-tool="agricore"] .acy-map__track { stroke-dasharray: 12 9; stroke-linecap: butt; }
+body[data-tool="agricore"] .acy-ico { color: var(--fig-teal-text); }
+body[data-tool="agricore"] .acy-ph { border-color: var(--color-neutral-700); }
+body[data-tool="agricore"] :is(.acy-ph__draft, .acy-inv) { border-color: var(--color-scale-cyan-300); }
+body[data-tool="agricore"] .acy-inv__k { color: var(--color-neutral-500); }
+body[data-tool="agricore"] .acy-clip { background: var(--color-neutral-500); }
+body[data-tool="agricore"] .acy-ct__bar i + i { background: var(--color-scale-cyan-300); }
+body[data-tool="agricore"] .acy-tk__i:nth-child(n) { transform: none; }
+/* AutoPulse */
+body[data-tool="autopulse"] .vh { --c2: var(--color-brand-primary) !important; }
+body[data-tool="autopulse"] .vh3-phone { box-shadow: var(--shadow-popover); }
+body[data-tool="autopulse"] .vh3-b--ai { box-shadow: none; }
+body[data-tool="autopulse"] .vh3-lim__route { border-top-color: var(--color-brand-primary); }
+body[data-tool="autopulse"] .vh3-lim__route li.is-log > svg { display: none; }
+body[data-tool="autopulse"] .vh3-lim__route li.is-log small { color: var(--color-neutral-700); }
+body[data-tool="autopulse"] .vh3-fin__path i, body[data-tool="autopulse"] .vh3-fin__path i:last-child { border-top: var(--border-width-1) dashed var(--color-neutral-500); }
+body[data-tool="autopulse"] .vh3-fin__path i:last-child::after { border-top-color: var(--color-neutral-450); border-right-color: var(--color-neutral-450); border-width: var(--border-width-1) var(--border-width-1) 0 0; }
+body[data-tool="autopulse"] .vh3-fin__gate { box-shadow: none; }
+body[data-tool="autopulse"] .vh3-svc__day li { box-shadow: inset 0 0 0 var(--border-width-1) var(--color-neutral-300); }
+body[data-tool="autopulse"] .vh3-svc__day li.is-on { box-shadow: var(--shadow-popover), inset 0 0 0 var(--border-width-1) var(--color-badge-blue-text); }
+body[data-tool="autopulse"] .vh3-svc__day li.is-free { box-shadow: none; outline: var(--border-width-1) dashed var(--color-neutral-300); outline-offset: calc(var(--border-width-1) * -1); }
+/* BuildPulse */
+body[data-tool="buildpulse"] .bd-rec { background: var(--c2); }
+body[data-tool="buildpulse"] .bd-appr .ed-h b { font-family: var(--font-family-mono); font-weight: var(--font-weight-regular); }
+/* CarePulse */
+body[data-tool="carepulse"] .hc-ap:not(.hc-ap--open) { border-left-width: var(--border-width-1); }
+body[data-tool="carepulse"] :is(.hc-card, .hc-fields, .hc-way) { box-shadow: none; }
+body[data-tool="carepulse"] .hc-tl__i + .hc-tl__i::before { content: none; }
+body[data-page="tool"][data-tool="carepulse"] .feed__tag.feed__tag { box-shadow: none; }
+/* Defence CRM */
+body[data-page="tool"][data-tool="defence-crm"] .dfst .dfst-meter b { color: var(--color-neutral-900); }
+body[data-tool="defence-crm"] .dn-arrow { background: var(--color-brand-primary); }
+body[data-tool="defence-crm"] .dn-mx__r.is-gap .dn-pin { background: var(--c2); }
+body[data-tool="defence-crm"] .dn-hit > span + span { border-top-color: var(--color-badge-orange-text); }
+body[data-tool="defence-crm"] .dn-pair { align-items: center; }
+@media (max-width: 767px) {
+  body[data-tool="agricore"][data-mtool] .hub__foot,
+  body[data-tool="autopulse"][data-mtool] .magt__hour,
+  body[data-tool="buildpulse"][data-mtool] :is(.ask__head small, .lk__head small, .lk__row small),
+  body[data-tool="carepulse"][data-mtool] :is(.lk__head small, .lk__row small, .pz__row--head > span:first-child) { color: var(--color-neutral-500); }
+  body[data-tool="autopulse"][data-mtool] .mflow li p, body[data-tool="buildpulse"][data-mtool] .phz__count { color: var(--color-neutral-700); }
+  body[data-tool="autopulse"][data-mtool] .mflow__sign small { color: var(--color-badge-green-text); }
+  body[data-tool="autopulse"][data-mtool] .mflow__sign .ui-avatar { background: var(--color-neutral-100); color: var(--color-neutral-700); }
+  body[data-tool="autopulse"][data-mtool] .magt__row > p > span { color: var(--color-brand-primary); }
+}
+/* 12/30 detail review, batch 9: colours and lines as in the Figma PC pages */
+/* EduPulse */
+body[data-page="tool"]:is([data-tool="edupulse"], [data-tool="estatepulse"], [data-tool="kinetic"]) .feed__tag.feed__tag { box-shadow: none; }
+body[data-tool="edupulse"] .lanes__track::before, body[data-tool="edupulse"] .lanes__row--1 .lanes__track::before { content: none; }
+body[data-tool="edupulse"] .lanes__row:not(.lanes__row--1) :is(.lanes__step, .lanes__ico) { box-shadow: none; }
+/* EstatePulse */
+body[data-tool="estatepulse"] .et3-consent span { background: var(--color-neutral-0); }
+body[data-tool="estatepulse"] .et3-consent svg:last-child { color: var(--color-neutral-700); }
+body[data-tool="estatepulse"] .et3-stop.is-miss { background: var(--color-neutral-0); }
+body[data-tool="estatepulse"] .gates__chk.is-skip { border-color: var(--color-neutral-300); }
+/* HospitalityPulse */
+body[data-tool="hospitalitypulse"] .hy-f .ed-card:not(.hy-allergy) > .ed-h > svg { color: var(--fig-teal-text); }
+body[data-tool="hospitalitypulse"] .hy-search { box-shadow: none; }
+body[data-tool="hospitalitypulse"] .hy-table:not(.is-on) { box-shadow: none; }
+body[data-tool="hospitalitypulse"] .hy-grid .is-x { background: var(--color-neutral-50); box-shadow: none; }
+body[data-tool="hospitalitypulse"] :is(.sem__grid, .sem__grid:last-of-type) { border-style: solid; }
+/* KinderPulse */
+body[data-tool="kinderpulse"] .rec__top { background: var(--color-neutral-150); }
+body[data-tool="kinderpulse"] .rec__cols::before { border-top-color: var(--color-brand-primary); }
+body[data-tool="kinderpulse"] .rec__col .sem__who svg { display: none; }
+body[data-tool="kinderpulse"] .rec__fields { gap: var(--spacing-sm); }
+body[data-tool="kinderpulse"] .kd :is(.rc-btn, .kd-slot) { box-shadow: none; }
+body[data-tool="kinderpulse"] .kd-row.is-top .kd-n { background: var(--color-badge-orange-text); }
+/* Kinetic */
+body[data-page="tool"][data-tool="kinetic"] .kz-tag.kz-tag { color: var(--color-neutral-700); }
+@media (max-width: 767px) {
+  body[data-tool="hospitalitypulse"][data-mtool] :is(.gc__head small, .tm__label),
+  body[data-tool="kinderpulse"][data-mtool] :is(.mrec__top small, .ask__head small) { color: var(--color-neutral-500); }
+  body[data-tool="hospitalitypulse"][data-mtool] .mlane__at span,
+  body[data-tool="kinderpulse"][data-mtool] .mrec__head small { color: var(--color-neutral-700); }
+  body[data-tool="hospitalitypulse"][data-mtool] .mlane li.is-you p { color: color-mix(in srgb, var(--color-brand-accent) 80%, var(--color-neutral-900)); }
+  body[data-tool="kinderpulse"][data-mtool] .mrec__top { background: var(--color-neutral-150); }
+  body[data-tool="estatepulse"][data-mtool] .gates__chk:is(.is-ok, .is-skip) span { color: var(--color-neutral-700); }
+  body[data-tool="estatepulse"][data-mtool] .gates__chk.is-skip span { color: var(--color-neutral-500); }
+  /* Kinetic day schedule: the same colours as the PC schedule */
+  body[data-tool="kinetic"][data-mtool] .mday__head svg { color: var(--color-neutral-700); }
+  body[data-tool="kinetic"][data-mtool] .mday__grid > small { color: var(--color-neutral-500); }
+  body[data-page="tool"][data-tool="kinetic"] .mday--three .mday__item.is-kids { color: var(--color-badge-blue-text); }
+  body[data-page="tool"][data-tool="kinetic"] .mday--three .mday__item.is-bot { border: var(--border-width-1) dashed var(--color-badge-orange-text); background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); }
+  body[data-page="tool"][data-tool="kinetic"] .mday--three .mday__item.is-park { background: var(--color-neutral-50); border-color: var(--color-neutral-300); color: var(--color-neutral-500); }
+  body[data-page="tool"][data-tool="kinetic"] .mday--three .mday__item.is-report { background: var(--color-neutral-900); color: var(--color-neutral-0); }
+}
+/* 12/30 detail review, batch 10: colours and lines as in the Figma PC pages */
+/* LegalCRM */
+body[data-tool="legalcrm"] .bat__draft > svg { display: none; }
+body[data-tool="legalcrm"] .lw-due__ic { background: var(--color-brand-violet); }
+body[data-tool="legalcrm"] .lw-sw__pdpa .lw-sw__h svg { color: var(--color-brand-violet); }
+body[data-tool="legalcrm"] .lw-sw__mods li.is-on .lw-sw__tog { background: var(--color-brand-primary); }
+body[data-tool="legalcrm"] .lw-led__row.is-block { border-color: transparent; }
+body[data-tool="legalcrm"] .lw-lang em.is-on { background: var(--color-neutral-500); }
+body[data-tool="legalcrm"] .lw-cf2__in { width: calc(var(--spacing-7xl) * 4.969); }
+body[data-tool="legalcrm"] .lw-cf2__m { width: calc(var(--spacing-7xl) * 3.438); }
+body[data-tool="legalcrm"] .ask__src .ask__drop s { text-decoration-color: currentColor; }
+/* the bracket ends at the middle of the first and last pill (pill 48 + gap 16, twice) */
+body[data-tool="legalcrm"] .lw-inv__wire { height: calc((var(--spacing-5xl) + var(--spacing-lg)) * 2); }
+/* Logistics CRM */
+body[data-tool="logistics-crm"] .lo-stops i { position: relative; z-index: 1; }
+body[data-tool="logistics-crm"] .lo-paper { rotate: none; }
+body[data-tool="logistics-crm"] :is(.lo-paper__l:nth-of-type(4) b, .lo-fld.is-bad b) { font-family: var(--font-family-mono); font-weight: var(--font-weight-regular); }
+body[data-tool="logistics-crm"] .lo-who .ui-avatar { flex: none; width: var(--spacing-xl); height: var(--spacing-xl); }
+body[data-tool="logistics-crm"] .lo-co__r.is-sub { padding-left: 0; }
+body[data-tool="logistics-crm"] .lo-m__ask:not(.lo-m__ask--warn) { box-shadow: none; }
+@media (min-width: 768px) {
+  body[data-tool="logistics-crm"] .zones .zones__zone { background: var(--color-neutral-100); box-shadow: none; }
+  body[data-tool="logistics-crm"] .zones .zones__zone:first-child { background: var(--color-neutral-50); }
+  body[data-tool="logistics-crm"] .zones .zones__zone:last-child { background: var(--color-neutral-150); }
+  body[data-tool="logistics-crm"] .zones .zones__ico { background: var(--color-neutral-300); box-shadow: none; }
+  body[data-tool="logistics-crm"] .zones .zones__steps li { background: var(--color-neutral-0); box-shadow: none; }
+}
+/* Marine and Aquatic CRM: brand blue, white rings */
+body[data-tool="marine-crm"] :is(.mr, .pst) { --c2: var(--color-brand-primary); }
+body[data-tool="marine-crm"] .mr-ves__links .mr-dot { box-shadow: 0 0 0 var(--spacing-xs) var(--color-neutral-0); }
+body[data-tool="marine-crm"] .mr-wo li.is-now .mr-wo__mark { box-shadow: 0 0 0 var(--spacing-xs) var(--color-brand-primary-light); }
+body[data-tool="marine-crm"] .mr-slip.is-fit { background: var(--color-badge-green-bg); }
+@media (min-width: 768px) { body[data-tool="marine-crm"] .pst__pick li { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); } }
+/* MarketPulse */
+body[data-tool="marketpulse"] .mp-ch > span.is-on { background: color-mix(in srgb, var(--color-scale-cyan-300) 40%, var(--color-neutral-0)); }
+body[data-tool="marketpulse"] .mp-col.is-won > span { box-shadow: none; }
+body[data-tool="marketpulse"] .mp-budget { display: none; }
+body[data-tool="marketpulse"] .mp-ag { left: 10.5%; right: 10.5%; top: 50%; translate: 0 -50%; }
+body[data-tool="marketpulse"] .mp-pipe { top: 16%; }
+body[data-tool="marketpulse"] .mp-fc { bottom: 16%; }
+body[data-tool="marketpulse"] .mp-q { left: 10.5%; right: 14.5%; top: 19.5%; }
+body[data-tool="marketpulse"] .mp-lang { bottom: 14%; }
+body[data-tool="marketpulse"] :is(.mp-ch, .mp-conv) { top: 22%; }
+/* Pulse Ledger */
+body[data-tool="pulse-ledger"] .cls__end small { left: 0; translate: -50% 0; }
+body[data-tool="pulse-ledger"] .pld-stamp { box-shadow: inset 0 0 0 calc(var(--border-width-1) * 2) var(--color-badge-green-text); }
+body[data-tool="pulse-ledger"] .pld-track { flex: none; }
+@media (max-width: 767px) {
+  body[data-tool="legalcrm"][data-mtool] :is(.ask__head small, .ask__src span, .mflow__sign small, .lk__head small),
+  body[data-tool="marine-crm"][data-mtool] :is(.pst__pick > small, .pst__head small, .pst__mods li:not(.is-on)),
+  body[data-tool="marketpulse"][data-mtool] .stages__num,
+  body[data-tool="pulse-ledger"][data-mtool] .ask__head small { color: var(--color-neutral-500); }
+  body[data-tool="legalcrm"][data-mtool] .mflow li p { color: var(--color-neutral-700); }
+  body[data-tool="legalcrm"][data-mtool] .mflow__sign small { color: var(--color-badge-green-text); }
+  body[data-tool="legalcrm"][data-mtool] .mflow__sign .ui-avatar { background: var(--color-neutral-100); color: var(--color-neutral-700); }
+}
+/* 12/30 detail review, batch 11: colours and lines as in the Figma PC pages */
+/* RetailPulse */
+body[data-tool="retailpulse"] .rec__top { background: var(--color-neutral-150); }
+body[data-tool="retailpulse"] .rec__cols::before { border-top-color: var(--color-brand-primary); }
+body[data-tool="retailpulse"] .rec__dot { background: var(--color-brand-primary); }
+body[data-tool="retailpulse"] .rec__col .sem__who svg { display: none; }
+body[data-tool="retailpulse"] .rec__fields { gap: var(--spacing-sm); }
+body[data-tool="retailpulse"] .rec__fields div { box-shadow: inset 3px 0 0 var(--color-brand-primary); }
+body[data-tool="retailpulse"] .rp-log__i { border-left-color: var(--fig-teal-text); }
+body[data-tool="retailpulse"] .rp-undo { text-decoration: none; }
+body[data-tool="retailpulse"] .rp-lv.is-on { background: var(--color-scale-cyan-300); }
+body[data-tool="retailpulse"] .rp-down { color: var(--color-neutral-700); }
+body[data-tool="retailpulse"] .rp-tgl.is-on { background: var(--color-brand-primary); }
+body[data-tool="retailpulse"] .rp-ask { box-shadow: var(--shadow-cell-action); }
+/* Sports CRM */
+body[data-tool="sports-crm"] .ssn__num { background: var(--color-neutral-900); }
+body[data-tool="sports-crm"] .sc-board { box-shadow: 0 var(--spacing-sm) 0 calc(var(--spacing-xs) * -1) var(--color-brand-primary-mid); }
+body[data-tool="sports-crm"] .sc-yt .sc-flag { box-shadow: inset 0 0 0 var(--border-width-1) var(--color-badge-orange-text); }
+/* Tessera */
+body[data-tool="tessera"] .mos__ico--blue { background: var(--fig-blue-bg); }
+body[data-tool="tessera"] .mos__ico--teal { background: var(--fig-teal-bg); }
+body[data-tool="tessera"] .tx2-disp__gap { border-color: var(--color-brand-violet); color: var(--color-brand-violet); }
+body[data-tool="tessera"] .tx2-sla__meter { background: var(--color-neutral-200); }
+/* Fitness CRM */
+body[data-tool="fitness-crm"] .gy-seg i.is-on { background: var(--color-neutral-150); color: inherit; font-weight: var(--font-weight-regular); }
+body[data-tool="fitness-crm"] .gy-seg { color: var(--color-neutral-600); }
+body[data-tool="fitness-crm"] .gy-next b { color: var(--color-neutral-700); }
+body[data-tool="fitness-crm"] .gy .gy-brand .gy-foot { color: var(--color-neutral-500); }
+@media (min-width: 768px) {
+  body[data-tool="tessera"] .mos__logo { background: linear-gradient(135deg, var(--color-scale-purple-300), var(--color-brand-violet)); box-shadow: 0 6px 14px color-mix(in srgb, var(--color-brand-violet) 22%, transparent); }
+}
+@media (max-width: 767px) {
+  body[data-tool="retailpulse"][data-mtool] .mlane__at span { color: var(--color-neutral-700); }
+  body[data-tool="sports-crm"][data-mtool] :is(.ssn__when, .ssn__label),
+  body[data-tool="tessera"][data-mtool] .mos__tile > small { color: var(--color-neutral-500); }
+  body[data-tool="tessera"][data-mtool] .phz__count { color: var(--color-neutral-700); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday__head svg { color: var(--color-neutral-700); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday--three .mday__item.is-kids { color: var(--color-badge-blue-text); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday--three .mday__item.is-bot { border: var(--border-width-1) dashed var(--color-badge-orange-text); background: var(--color-badge-orange-bg); color: var(--color-badge-orange-text); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday--three .mday__item.is-park { border-color: var(--color-neutral-300); background: var(--color-neutral-50); color: var(--color-neutral-500); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday--three .mday__item.is-report { background: var(--color-neutral-900); color: var(--color-neutral-0); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday__key { color: var(--color-badge-orange-text); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday__key::before { border: var(--border-width-1) dashed var(--color-badge-orange-text); background: var(--color-badge-orange-bg); }
+  body[data-page="tool"][data-tool="fitness-crm"] .mday__grid > small { color: var(--color-neutral-500); }
+  body[data-tool="fitness-crm"][data-mtool] .msem__item b { color: var(--color-neutral-900); }
+  body[data-tool="fitness-crm"][data-mtool] .msem__item--live span { color: color-mix(in srgb, var(--c2) 80%, var(--color-neutral-900)); }
+  body[data-tool="retailpulse"][data-mtool] .mlane li:first-child p { color: var(--color-neutral-500); }
+}
+
+/* 12/30 detail review, batch 12: AI CRM pricing and the Try modal follow Figma PC */
+body[data-page="tool"][data-tool="ai-crm"] .ind-select > span { color: var(--color-neutral-500); }
+body[data-page="tool"] .auth-modal .auth__sub { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+body[data-page="tool"] .auth-modal .auth__alt, body:is([data-page="tool"], [data-page="signup"]) .auth-code__back { color: var(--color-neutral-700); }
+body:is([data-page="tool"], [data-page="login"], [data-page="signup"]) .auth__form .check { gap: var(--spacing-sm); }
+.auth-code__again { display: grid; gap: var(--spacing-sm); width: 100%; justify-items: center; }
+.auth-code__wait { text-align: center; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-500); }
+body .auth-code__again .auth-code__resend.auth-code__resend { color: var(--color-neutral-800); font-weight: var(--font-weight-semibold); text-decoration: underline; }
+body .auth-code__again .auth__alt { color: var(--color-neutral-700); }
+/* 12/30 (user: HTML follows the Figma mobile product pages): films are 16:9 on phones too, like PC (the files are 16:10, so a thin strip is cut at the top and bottom). Zira keeps 16:10 as in Figma */
+@media (max-width: 767px) { body[data-page="tool"]:not([data-tool="zira"]) .tool-hero__grid--film .tp-filmvid { aspect-ratio: 16 / 9; } }

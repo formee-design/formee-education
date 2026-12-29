@@ -391,7 +391,7 @@
       </li>`).join('');
   }
   $('#faqList').innerHTML = S.faqHTML(FAQ);
-  $('#closingCta').outerHTML = S.ctaBand('Interested in a tool?', 'Book a walkthrough with the Formee team, or send us a question.', null, null);
+  $('#closingCta').outerHTML = S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.', null, null);
 
   /* ---------- Why Formee statement: words fill in on scroll, *wrapped* words get the brand gradient ---------- */
   const statement = $('#statement');

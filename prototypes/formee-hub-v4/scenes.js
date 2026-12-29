@@ -1770,7 +1770,7 @@ window.FS = (() => {
       const all = [['Simulator support', 'Larkspur', 1], ['Spares framework', 'Larkspur', 1], ['Training centre fit-out', 'Corrib', 0], ['Workshop tooling', 'Corrib', 0]];
       const view = (ini, av, who, sub, rows, hidden) => `
         <div class="ed-card dn-view">
-          <div class="dn-band">${I('shield-check', 11)}Commercial in confidence</div>
+          <div class="dn-band">${I('shield', 11)}Commercial in confidence</div>
           <div class="dn-user"><span class="ui-avatar ui-avatar--${av}">${ini}</span><span class="dn-t"><b>${who}</b><small>${sub}</small></span></div>
           ${rows.map(([t, p]) => `<div class="dn-row"><span class="dn-t"><b>${t}</b><small>Programme ${p}</small></span><span class="ui-chip">Open</span></div>`).join('')}
           ${hidden ? `<div class="dn-hid">${I('eye-off', 12)}${hidden} records not shown</div>` : ''}
@@ -2342,12 +2342,12 @@ window.FS = (() => {
     // SoloPilot: the 8:00 am batch, three previews in a row, checked against the owner's voice and rules files
     soBatch: () => {
       const I = window.FI.icon;
-      const tiles = [['pen-line', 'Post', 'Three signs a quote is missing something'], ['image', 'Post', 'Before and after: a kitchen in five days'], ['video', 'Short video', '30 seconds on choosing a benchtop']];
+      const tiles = [['solopilot-quote', 'Post', 'Three signs a quote is missing something'], ['solopilot-before-after', 'Post', 'Before and after: a kitchen in five days'], ['solopilot-video', 'Short video', '30 seconds on choosing a benchtop', 1]];
       return `
       <div class="lx so so-f">
         <div class="ed-card so-batch">
           <div class="so-card__h"><span class="so-app">${I('sparkles', 12)}</span><span><b>Today's batch · 8:00 am</b><small>2 posts and 1 short video, in your voice</small></span><span class="ui-chip ui-chip--orange">Waiting for you</span></div>
-          <div class="so-tiles">${tiles.map(([ic, k, t], i) => `<span class="so-tile"><span class="so-tile__img so-tile__img--${i + 1}">${I(ic === 'video' ? 'play' : ic, i === 2 ? 16 : 18)}</span><small>${k}</small><b>${t}</b></span>`).join('')}</div>
+          <div class="so-tiles">${tiles.map(([src, k, t, play]) => `<span class="so-tile"><span class="so-tile__img"><img src="assets/tools/${src}.jpg" alt="" decoding="async">${play ? I('play', 16) : ''}</span><small>${k}</small><b>${t}</b></span>`).join('')}</div>
           <div class="so-ok"><span>${I('check', 12)}Matches your voice file</span><span>${I('check', 12)}Passes your rules file</span></div>
           <div class="so-acts"><span class="rc-btn rc-btn--dark">Approve all</span><span class="rc-btn">Edit</span><span class="rc-btn">Reject</span><small class="so-acts__note">${I('clock', 12)}Reminder at 10:00 am if not answered</small></div>
         </div>
@@ -2920,20 +2920,16 @@ window.FS = (() => {
       </div>`;
     },
     // Bookings: the call in words on the left, the slot it holds and confirms on the right
+    // 12/29: one centred call card, as on the Figma PC screen
     rcBooking: () => {
       const I = window.FI.icon;
       return `
-      <div class="lx rc rc-f">
+      <div class="lx rc rc-f rc-f--one">
         <div class="ed-card rc-call">
-          <div class="ed-h">${I('phone-call', 16)}<span><b>Incoming call · 7:42 pm</b><small>After hours</small></span><span class="ui-chip ui-chip--violet">AI assistant</span></div>
+          <div class="ed-h">${I('phone-call', 16)}<span><b>Incoming call · 7:42 pm</b></span><span class="ui-chip ui-chip--violet">AI assistant</span></div>
           <p class="rc-say rc-say--ai">Harbour Dental, this is the practice's AI assistant. This call may be recorded.</p>
           <p class="rc-say">Can I book a cleaning this week?</p>
           <p class="rc-say rc-say--ai">Thursday at 9:30 am is free. Shall I hold it for you?</p>
-        </div>
-        <div class="ed-card rc-slot">
-          <div class="ed-h">${I('calendar-check', 16)}<span><b>Thursday 9:30 am</b><small>Cleaning · 30 minutes</small></span></div>
-          <span class="ui-chip ui-chip--green">Confirmed</span>
-          <ol class="rc-slot__steps"><li class="is-done">${I('check', 12)}Slot held while the caller decides</li><li class="is-done">${I('check', 12)}Booked in your calendar</li><li class="is-done">${I('check', 12)}Confirmation sent by WhatsApp</li><li>${I('clock', 12)}Reminder the day before</li></ol>
         </div>
       </div>`;
     },
@@ -3201,7 +3197,7 @@ window.FS = (() => {
         <div class="bx-win__row"><small>To</small><span class="bx-to">${avatar('AM', 'blue')}Ava Martin</span></div>
         <div class="bx-win__row"><small>Subject</small><b>Second interview</b></div>
         <div class="bx-win__body"><p>Hi Ava,</p><p>Thank you for your time last week. We would like to invite you to a second interview on Tuesday at 10am.<span class="bx-caret"></span></p></div>
-        <div class="bx-win__foot bx-win__foot--split"><span class="bx-btn bx-btn--ai">${SPARK}Write with AI</span><small>Draft · Not sent</small></div>
+        <div class="bx-win__foot bx-win__foot--end"><span class="bx-btn bx-btn--ai">${window.FI.icon('wand-sparkles', 14)}Write with AI</span></div>
       </div>`,
     // AI-suggested workshop plan: sessions with learning outcomes, attendees and documents tracked, summary document (2026-11-26, from the user's reference)
     hrAiSessions: () => `
@@ -3601,7 +3597,6 @@ window.FS = (() => {
           <div class="wd-diff"><span><small>Now</small>BSB ••• 214 · Acct ••••• 8810</span>${I('arrow-right', 14)}<span class="is-new"><small>Requested</small>BSB ••• 067 · Acct ••••• 3392</span></div>
           <div class="wd-req__btns"><span class="wd-b">Approve once</span><span class="wd-b wd-b--line">Keep paused</span><span class="wd-b wd-b--kill">${I('octagon-x', 14)}Kill</span></div>
         </div>
-        <small class="wd-note">Kill revokes all of the agent’s access</small>
       </div>`;
     },
     // Alerts that move up the chain: who hears first, and who next if nobody answers.
@@ -3614,7 +3609,6 @@ window.FS = (() => {
         <ol class="wd-steps">${steps.map(([t, who, ch, ic, k]) => `
           <li class="${k}"><span class="wd-steps__t">${t}</span><span class="wd-steps__dot"></span><span class="wd-steps__card">${I(ic, 14)}<span><b>${who}</b><small>${ch}</small></span>${k ? '<span class="ui-chip ui-chip--orange">No answer</span>' : ''}</span></li>`).join('')}
         </ol>
-        <span class="wd-quiet">${I('bell', 14)}P1 alerts ignore quiet hours</span>
       </div>`;
     },
     // Daily report and audit log: linked blocks, each holding the fingerprint of the one before, and the morning summary.
@@ -3748,7 +3742,6 @@ window.FS = (() => {
           ${rows.map(([f, v], r) => `<span class="bs-grid__f">${f}</span>${v.map((on, c) => `<span class="bs-grid__c${!r && c === 2 ? ' is-warn' : ''}"><i class="bs-sw${on ? ' is-on' : ''}"></i></span>`).join('')}`).join('')}
         </div>
         <div class="bs-warn">${window.FI.icon('triangle-alert', 14)}<span><b>Code word at Site C</b><small>Needs staff notice and signs first</small></span></div>
-        <span class="bs-audit">${window.FI.icon('file-text', 12)}Every change saved to the audit log</span>
       </div>`;
     },
     // Forecourt and vehicle watch: a top-down forecourt with plate reads over each car, one with no plate flagged.
@@ -3760,8 +3753,8 @@ window.FS = (() => {
           <span class="bs-shop">${I('store', 16)}<small>Store</small></span>
           ${[0, 1, 2].map(i => `<span class="bs-island" style="--i:${i}"><i></i><i></i></span>`).join('')}
           <span class="bs-car" style="--x:15%;--y:28%"><b>ABC 123</b></span>
-          <span class="bs-car" style="--x:45%;--y:66%"><b>XYZ 789</b></span>
-          <span class="bs-car is-flag" style="--x:75%;--y:28%"><b>No plate</b></span>
+          <span class="bs-car" style="--x:45%;--y:71%"><b>XYZ 789</b></span>
+          <span class="bs-car is-flag" style="--x:75%;--y:28%"></span>
           <span class="bs-cam" style="--x:8%;--y:22%">${I('cctv', 14)}</span>
           <span class="bs-cam" style="--x:92%;--y:22%">${I('cctv', 14)}</span>
         </div>
@@ -3857,13 +3850,13 @@ window.FS = (() => {
       </div>
       <div class="bx bx-say" style="--k:1;--l:40%;--t:82%">${window.FI.icon('file-check', 14)}Every checkpoint saved to the patrol log</div>`,
     agVisitor: () => `
-      <div class="bx bx-win bx-win--draft" style="--k:0;--l:5%;--t:6%;--wd:70%">
+      <div class="bx bx-win bx-win--draft" style="--k:0;--l:19%;--t:37.8%;--wd:61.6%">
         <div class="bx-win__title">${window.FI.icon('id-card', 18)}<b>Visitor check-in</b><span class="ui-chip ui-chip--green">Pre-registered</span></div>
         <div class="bx-win__row"><small>Visitor</small><b>Jordan Lee</b></div>
         <div class="bx-win__row"><small>Meeting</small><b>Finance office · 10:00</b></div>
         <div class="bx-win__foot bx-win__foot--split"><small>QR code scanned</small><small>Badge printed</small></div>
       </div>
-      <div class="bx bx-say" style="--k:1;--l:38%;--t:80%">${window.FI.icon('mail', 14)}Host told that Jordan has arrived</div>`,
+      <div class="bx bx-say" style="--k:1;--l:41.3%;--t:25.4%">${window.FI.icon('mail', 14)}Host told that Jordan has arrived</div>`,
     agConsole: () => `
       <div class="bx bx-wall" style="--k:0;--l:4%;--t:5%;--wd:58%">
         <div class="bx-docs__head">${window.FI.icon('cctv', 18)}<span><b>Live view</b><small>Robots and site cameras</small></span></div>
@@ -3874,13 +3867,13 @@ window.FS = (() => {
         <ul><li><span class="ui-chip ui-chip--red">High</span><span>Door held open</span></li><li><span class="ui-chip ui-chip--orange">Medium</span><span>Person after hours</span></li></ul>
       </div>`,
     agExam: () => `
-      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:5%;--t:6%;--wd:74%">
+      <div class="bx bx-docs bx-docs--table" style="--k:0;--l:17.3%;--t:32.3%;--wd:65.2%">
         <div class="bx-docs__head">${window.FI.icon('school', 18)}<span><b>Exam hall B · 120 seats</b><small>Rounds follow the seat plan</small></span></div>
         <ul>${[['Seat 14', 'Phone on the desk', 'Flag'], ['Seat 52', 'Left the seat for 6 minutes', 'Flag'], ['Row F', 'Round complete', 'Clear']].map(([n, d, c]) => `
           <li>${window.FI.icon('map-pin', 16)}<span>${n}<small> · ${d}</small></span><span class="ui-chip${c === 'Flag' ? ' ui-chip--orange' : ' ui-chip--green'}">${c}</span></li>`).join('')}
         </ul>
       </div>
-      <div class="bx bx-say" style="--k:1;--l:30%;--t:82%">${window.FI.icon('users', 14)}Clips sent to the chief invigilator, who decides</div>`,
+      <div class="bx bx-say" style="--k:1;--l:30.2%;--t:20%">${window.FI.icon('users', 14)}Clips sent to the chief invigilator, who decides</div>`,
     // Education visuals (2026-11-28), from the CEO's LMS, SMS and Kids builds. Names, units and books are made up.
     // Industry row visuals (HR, 2026-11-30): still drawings in the tool-page style. Names and numbers are made up.
     // HR Module (v2): one person's path through the portal, from applicant to staff member. Names are made up.
@@ -4673,11 +4666,6 @@ window.FS = (() => {
           <p class="hr2-con__by">${I('hand-heart', 12)}Decided by Anna, her daughter and substitute decision-maker</p>
           <ul class="hr2-con__list">${rows.map(([p, v, k, d]) => `<li><span>${p}</span><span class="ui-chip ui-chip--${k}">${v}</span><small>${d}</small></li>`).join('')}</ul>
         </div>
-        <div class="ed-card hr2-stop">
-          <small>12 Nov · 9:40 am</small>
-          <b>Translation withdrawn</b>
-          <span class="ed-check">${CHECK}Related AI processing stopped</span>
-        </div>
       </div>`;
     },
     // Every suggestion reviewed: an AI suggestion with its plain-language reason, the staff decision with a required reason, and the stop button any staff member can press.
@@ -4698,7 +4686,6 @@ window.FS = (() => {
           <small>Any staff member, any time</small>
           <span class="hr2-kill__log">Stopped by Lee · 3:12 am · recorded</span>
         </div>
-        <span class="hr2-risk">${I('bell', 12)}High risk goes to the nurse on duty</span>
       </div>`;
     },
     // One rights dashboard, three views: the same page seen by a manager, a regulator and a family member.
@@ -4777,7 +4764,6 @@ window.FS = (() => {
           <b>Safety controller</b><small>Separate from the robot’s software</small>
           <span class="cc3-ctrl__off">${I('power', 14)}Motor power off</span>
         </div>
-        <div class="cc3-lock">${I('lock', 14)}<span><b>Restart only on site</b><small>Never remotely</small></span></div>
       </div>`;
     },
     // Learning prompts: a picture card on the robot's screen with no names or scores, guardian consent first, and the educator records how the child went.
@@ -4898,7 +4884,6 @@ window.FS = (() => {
           <div class="ed-h"><span><b>Your portfolio</b><small>3 homes · totals in AUD</small></span></div>
           <ul>${homes.map(([c, cur, v, eq, ln]) => `<li><span class="pl3-port__c"><b>${c}</b><small>${cur} · ${v}</small></span><span class="pl3-port__bar"><i style="width:${eq}%"></i></span><small>${ln}</small></li>`).join('')}</ul>
           <div class="pl3-port__tot"><span>Estimated equity</span><b>A$2.04M</b></div>
-          <span class="pl3-legend"><i></i>Equity<i class="is-loan"></i>Loan</span>
         </div>
       </div>`;
     },
@@ -4908,21 +4893,18 @@ window.FS = (() => {
       const q = [['Harbour Builds', '$38,400', '3 weeks', '4.8', 12], ['North Line Co', '$41,900', '2 weeks', '4.6', 8], ['Oak and Iron', '$36,750', '5 weeks', '4.9', 21]];
       return `
       <div class="lx pl3">
-        <div class="pl3-share">${I('eye', 12)}Shared: floor area, age and plans <span>${I('eye-off', 12)}Not shared: name and phone</span></div>
         <div class="pl3-quotes">${q.map(([n, p, w, r, j], i) => `<div class="ed-card pl3-q${i === 2 ? ' is-pick' : ''}"><b>${n}</b><span class="pl3-q__p">${p}</span><span class="pl3-q__row"><small>Start</small>${w}</span><span class="pl3-q__row"><small>Reviews</small>${I('star', 11)} ${r} · ${j} jobs</span></div>`).join('')}</div>
-        <small class="pl3-quotes__foot">Reviews only from finished jobs</small>
       </div>`;
     },
     pl3MiniSearch: () => `
       <div class="lx pl3 hr2-mini"><div class="hr2-mc">
         <div class="hr2-mc__in"><small>${window.FI.icon('search', 11)}You type</small><span>“3 bedrooms near a good school, under $1.4M”</span></div>
-        <div class="hr2-mc__out"><small>${SPARK}12 matching homes</small><span>Sorted by fit, each with its property file</span></div>
+        <div class="hr2-mc__out"><small>12 matching homes</small><span>Sorted by fit, each with its property file</span></div>
       </div></div>`,
     pl3MiniForm: () => `
       <div class="lx pl3 hr2-mini"><div class="hr2-mc">
         <small>${window.FI.icon('file-check', 11)}Loan application · filled in for you</small>
         ${[['Property', '14 Banksia Street'], ['Purchase price', '$1,310,000'], ['Deposit', '20%']].map(([k, v]) => `<span class="pl3-mf"><span>${k}</span><b>${v}</b><i>${CHECK}</i></span>`).join('')}
-        <span class="pl3-mf__note">You confirm every field</span>
       </div></div>`,
     pl3MiniDraft: () => `
       <div class="lx pl3 hr2-mini"><div class="hr2-mc">
@@ -4943,7 +4925,7 @@ window.FS = (() => {
       <div class="lx pf3">
         <div class="ed-card pf3-week">
           <div class="ed-h"><span class="ui-avatar ui-avatar--rose">LP</span><span><b>Leo Park · U14</b><small>School, club and academy</small></span><span class="ui-chip ui-chip--orange">Growth phase</span></div>
-          <div class="pf3-days">${days.map(([d, s]) => `<div class="pf3-day"><small>${d}</small>${s.map(([t, k]) => `<span class="pf3-ses is-${k}">${k === 'x' ? `<s>${t}</s><em>Over cap</em>` : t}</span>`).join('') || '<span class="pf3-rest">Rest</span>'}</div>`).join('')}</div>
+          <div class="pf3-days">${days.map(([d, s]) => `<div class="pf3-day"><small>${d}</small>${s.map(([t, k]) => `<span class="pf3-ses is-${k}">${k === 'x' ? `${t}<em>Over cap</em>` : t}</span>`).join('') || '<span class="pf3-rest">Rest</span>'}</div>`).join('')}</div>
           <span class="ed-legend pf3-legend"><i class="k-s"></i>School<i class="k-c"></i>Club<i class="k-a"></i>Academy</span>
         </div>
         <div class="ed-card pf3-cap">
@@ -4970,7 +4952,6 @@ window.FS = (() => {
           <b>Ava Ross · midfield</b>
           <ul>${['Full week of training', 'No injury flags', 'Readiness 92'].map(t => `<li>${CHECK}${t}</li>`).join('')}</ul>
         </div>
-        <div class="pf3-bench">${I('users', 14)}<span><b>Bench</b> Leo Park (load cap) · Sam Ortiz</span><span class="pf3-bench__swap">${I('rotate-ccw', 12)}Coach can swap any pick</span></div>
       </div>`;
     },
     // Load, readiness and return to play: a calm panel, one row per athlete with a suggestion for staff to review.
@@ -5018,10 +4999,6 @@ window.FS = (() => {
           <div class="pl4-photo"><img src="assets/real-estate/house.jpg" alt=""><span class="pl4-photo__tag"><b>14 Banksia Street</b><small>Property file</small></span></div>
           <div class="pl4-tabs"><span class="is-on">Facts</span><span>Sales history</span><span>Permits</span></div>
           <ul class="pl4-facts">${rows.map(([f, v, s]) => `<li><small>${f}</small><b>${v}</b><span class="pl4-src">${I('file-text', 11)}${s}</span></li>`).join('')}</ul>
-        </div>
-        <div class="ed-card pl4-docs">
-          <b>Permits and drawings</b>
-          ${[['Deck extension permit', '2015 · PDF'], ['Floor plan', '1962 · PDF']].map(([t, m]) => `<span class="pl4-doc"><span class="pl4-doc__ico">${I('file-text', 14)}</span><span><b>${t}</b><small>${m}</small></span></span>`).join('')}
         </div>
       </div>`;
     },
@@ -5084,11 +5061,6 @@ window.FS = (() => {
           <div class="ed-h"><span><b>Review pack · Close call</b><small>Evening match · 72 min</small></span><span class="ui-chip ui-chip--green">Sensors agree</span></div>
           <div class="sp3-angles">${['Goal line', 'Behind goal', 'Side'].map((t, i) => `<span class="sp3-ang sp3-ang--${i}"><i></i><small>${t}</small></span>`).join('')}</div>
           <span class="sp3-sync">${I('clock', 12)}All three angles in sync · 20:15:42</span>
-        </div>
-        <div class="ed-card sp3-call">
-          <b>Official decides</b>
-          <span class="ed-btns"><i class="is-dark">Goal</i><i>No goal</i></span>
-          <small>${I('file-text', 11)}Written to the decision log</small>
         </div>
       </div>`;
     },
@@ -5167,11 +5139,6 @@ window.FS = (() => {
           <ol class="lx-weeks__grid">${Array.from({ length: 13 }, (_, i) => `<li class="is-${st(i + 1)}"><b>${i + 1}</b></li>`).join('')}</ol>
           <ul class="lx-legend"><li class="is-pub">Published</li><li class="is-ok">Approved</li><li class="is-rev">In review</li><li class="is-draft">Draft</li></ul>
         </div>
-        <div class="lx-plain">
-          <span class="lx-plain__tag">${window.FI.icon('pencil-ruler', 14)}Plain-language check · Week 6</span>
-          <p class="lx-plain__old">Students are expected to demonstrate an ability to critically evaluate the appropriateness of statistical methods.</p>
-          <p class="lx-plain__new">${SPARK}<span>You will judge which statistical method fits the question.</span></p>
-        </div>
       </div>`;
     },
     // Marking assist: the rubric itself. Dashed cell = AI draft, dark cell = the marker's mark.
@@ -5181,7 +5148,7 @@ window.FS = (() => {
       return `
       <div class="lx lx-mark">
         <div class="lx-sheet">
-          <div class="lx-sheet__head"><span><b>Report 1 · Rubric</b><small>Student 4821 · marked by J. Ortiz</small></span><span class="ui-chip ui-chip--violet">${SPARK}AI draft per criterion</span></div>
+          <div class="lx-sheet__head"><span><b>Report 1 · Rubric</b><small>Student 4821 · marked by J. Ortiz</small></span></div>
           <div class="lx-rub" style="--lv:${lv.length}">
             <span class="lx-rub__h">Criterion</span>${lv.map(l => `<span class="lx-rub__h is-c">${l}</span>`).join('')}<span class="lx-rub__h">Status</span>
             ${rows.map(([n, ai, pick, s, k]) => `
@@ -5190,7 +5157,6 @@ window.FS = (() => {
           <ul class="lx-legend lx-legend--mark"><li class="is-ai">AI draft</li><li class="is-pick">Marker’s mark</li></ul>
         </div>
         <div class="lx-queue">${window.FI.icon('list-checks', 16)}<span><b>Low-confidence drafts first</b><small>Referencing moved to the top of the queue</small></span></div>
-        <div class="lx-lock">${window.FI.icon('lock', 14)}Results stay locked until the unit coordinator releases them</div>
       </div>`;
     },
     // Student support signals: a term chart drawn straight on the stage, a flag with its reasons and a drafted check-in.
@@ -5198,7 +5164,6 @@ window.FS = (() => {
       const W = 520, H = 150, n = 13, x = i => (i + .5) * W / n;
       const v = [8, 9, 7, 8, 4, 2, 0], y = a => H - 14 - a * 12;
       const pts = v.map((a, i) => `${x(i).toFixed(1)},${y(a)}`).join(' ');
-      const att = [1, 1, 1, 1, 0, 0, 0];
       return `
       <div class="lx lx-signal">
         <div class="lx-signal__head">${window.FI.icon('activity', 16)}<b>Mei Lin · Business Analytics</b><small>Log-ins per week · dots show class attendance</small></div>
@@ -5212,16 +5177,7 @@ window.FS = (() => {
             <line class="lx-chart__flag" x1="${x(6)}" x2="${x(6)}" y1="6" y2="${H}"/>
           </svg>
           <span class="lx-chart__pin" style="--x:${(x(6) / W * 100).toFixed(2)}%">${window.FI.icon('flag', 14)}Flagged in week 7</span>
-          <div class="lx-chart__att">${Array.from({ length: n }, (_, i) => `<i class="${i < 7 ? (att[i] ? 'is-in' : 'is-miss') : ''}"></i>`).join('')}</div>
           <div class="lx-chart__x">${Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join('')}</div>
-        </div>
-        <div class="lx-why">
-          <b>Why this flag</b>
-          <ul><li>No log-in for 9 days</li><li>Missed 3 classes in a row</li><li>Quiz 2 not attempted</li></ul>
-        </div>
-        <div class="lx-msg">
-          <span class="lx-msg__tag">${window.FI.icon('mail', 14)}Check-in drafted · edit and send</span>
-          <p>Hi Mei, we noticed you have not been in class lately. Is there anything we can help with?</p>
         </div>
       </div>`;
     },
@@ -5287,7 +5243,6 @@ window.FS = (() => {
         </div>
         <span class="sx-stamp">${window.FI.icon('check', 16)}Accepted</span>
         <ol class="sx-track">${[['Drafted', '1 Mar'], ['Sent', '2 Mar'], ['Viewed', '2 Mar'], ['Signed', '4 Mar'], ['Accepted', '4 Mar']].map(([t, d]) => `<li><i></i><span>${t}<small>${d}</small></span></li>`).join('')}</ol>
-        <span class="sx-remind">${window.FI.icon('clock', 14)}Reminder sent 3 days before expiry</span>
       </div>`,
     // Timetables and attendance: a week grid with a clash caught, and a class attendance list with one student under 80%.
     smWeek: () => {
@@ -5311,7 +5266,6 @@ window.FS = (() => {
     // Fees, documents and placements (v2): one tidy grid. Statement on the left; documents and placement hours stacked on the right.
     smLedger: () => `
       <div class="lx sx-fees2">
-        <div class="sx-f__who">${avatar('AP', 'mint')}<span><b>Arjun Patel</b><small>Bachelor of Information Technology</small></span><span class="sx-f__tag">Student record</span></div>
         <div class="sx-f sx-f--stmt">
           <div class="sx-f__head">${window.FI.icon('receipt', 16)}<b>Statement</b><small>Semester 1</small></div>
           ${[['Tuition · 4 units', '$9,600', ''], ['Scholarship 10%', '−$960', 'is-minus'], ['Instalment 1', '$4,320', 'paid'], ['Instalment 2 · 14 Apr', '$4,320', 'due']].map(([t, v, k]) => `
@@ -5329,7 +5283,6 @@ window.FS = (() => {
           <div class="sx-f__hours"><b>120</b><span>of 160 hours</span></div>
           <span class="sx-f__bar" style="--w:75%"></span>
           <div class="sx-f__weeks">${[16, 24, 20, 24, 16, 20].map((h, i) => `<span><i style="height:${Math.round(h / 24 * 36)}px"></i><small>W${i + 1}</small></span>`).join('')}</div>
-          <small class="sx-f__in">${window.FI.icon('clock', 12)} Checked in today at 9:02</small>
         </div>
       </div>`,
     // One record, three views: the same student as each team sees it.
@@ -5411,20 +5364,20 @@ window.FS = (() => {
       <div class="lx lu-bands">
         <div class="lu-scr lu-scr--1"><div class="lu-scr__body">
           <div class="lu-tiles lu-tiles--2">${[['sun', 'is-y'], ['apple', 'is-r'], ['fish', 'is-b'], ['star', 'is-v']].map(([ic, k]) => `<span class="${k}">${I(ic, 26)}</span>`).join('')}</div>
-          <span class="lu-say">${I('volume-2', 18)}</span>
-        </div><b>Ages 3 to 7</b><small>Pictures and read-aloud</small></div>
+          <span class="lu-say">${I('volume-2', 14)}</span>
+        </div><b>Ages 3 to 7</b></div>
         <div class="lu-scr lu-scr--2"><div class="lu-scr__body">
           <div class="lu-tiles lu-tiles--3">${[['book-open', 'Read', 'is-v'], ['sparkles', 'Ask', 'is-b'], ['sun', 'Science', 'is-y'], ['apple', 'Maths', 'is-r'], ['fish', 'World', 'is-b'], ['star', 'Stars', 'is-v']].map(([ic, t, k]) => `<span class="${k}">${I(ic, 16)}<small>${t}</small></span>`).join('')}</div>
-        </div><b>Ages 8 to 11</b><small>Words join the pictures</small></div>
+        </div><b>Ages 8 to 11</b></div>
         <div class="lu-scr lu-scr--3"><div class="lu-scr__body">
-          <span class="lu-search">${I('search', 12)}Search the library</span>
+          <span class="lu-search">${I('search', 12)}Search</span>
           <ul class="lu-list">${['Maths', 'Science', 'Languages', 'Arts'].map(t => `<li><i></i>${t}</li>`).join('')}</ul>
-        </div><b>Ages 12 to 14</b><small>Lists and search</small></div>
+        </div><b>Ages 12 to 14</b></div>
         <div class="lu-scr lu-scr--4"><div class="lu-scr__body">
           <ul class="lu-list lu-list--tasks">${['Read chapter 3', 'Science question', 'Practice set'].map((t, i) => `<li class="${i ? '' : 'is-done'}"><i></i>${t}</li>`).join('')}</ul>
           <span class="lu-ask">Ask anything<i></i></span>
           <span class="lu-keys">${Array.from({ length: 20 }, () => '<i></i>').join('')}</span>
-        </div><b>Ages 15 to 18</b><small>Full keyboard and tasks</small></div>
+        </div><b>Ages 15 to 18</b></div>
       </div>`;
     },
     // Ask Lumi (v2): read left to right. The question, the four steps it passes before Mia sees anything, the answer; the grown-ups' log underneath.
@@ -5441,11 +5394,6 @@ window.FS = (() => {
         </div>
         <span class="lu-arrow lu-arrow--2">${I('arrow-right', 16)}</span>
         <p class="lu-bub lu-bub--a"><small><b>Lumi</b> · I am an AI</small>Sunlight has every colour. The air bends blue light the most, so we see blue everywhere.</p>
-        <div class="lu-log2">
-          <span class="lu-log2__head">${I('users', 14)}<b>Grown-ups area</b><small>Questions Mia asked</small></span>
-          <span class="lu-log2__row">Why is the sky blue?<i>${I('trash-2', 12)}</i></span>
-          <span class="lu-log2__row">How do fish breathe?<i>${I('trash-2', 12)}</i></span>
-        </div>
       </div>`;
     },
     // Library and reader: an open picture book with read-along highlighting.
@@ -5462,8 +5410,6 @@ window.FS = (() => {
           </div>
         </div>
         <span class="lu-read">${I('volume-2', 16)}Read to me</span>
-        <span class="lu-stars">${[1, 1, 0].map(on => `<i class="${on ? 'is-on' : ''}">${I('star', 16)}</i>`).join('')}<small>A star for each book finished</small></span>
-        <span class="lu-credit">Lumina Original · open licence, credits on every book</span>
       </div>`;
     },
     // Teacher and parent views: class code with picture sign-in, a class task board, and the parent's controls.
@@ -5712,13 +5658,6 @@ window.FS = (() => {
           <div class="cd-h">${I('trending-up', 16)}<span><b>Skills in OT job ads</b><small>Last 12 months · job boards and workforce reports</small></span></div>
           <ul class="cd-bars">${bars.map(([t, v]) => `<li><span>${t}</span><span class="cd-bars__track"><i style="width:${v}%"></i></span><b>${v}%</b></li>`).join('')}</ul>
         </div>
-        <span class="cd-scan__arrow">${I('arrow-right', 16)}</span>
-        <div class="cd-scan__attr">
-          <span class="ui-chip ui-chip--violet">${SPARK}Grouped by AI</span>
-          <b>Graduate attributes</b>
-          <ol>${['Client-centred practice', 'Safe, ethical practice', 'Evidence-based practice'].map((t, i) => `<li><i>GA${i + 1}</i>${t}</li>`).join('')}</ol>
-          <small>Feeds Phase 2 · Course Builder</small>
-        </div>
       </div>`;
     },
     // Business proposal: the draft document with a highlighted line, a reviewer comment, and the consultation log beside it.
@@ -5734,7 +5673,6 @@ window.FS = (() => {
           <p class="cd-page__mark"><mark>The program directly addresses the structural undersupply identified in the National Allied Health Workforce Strategy 2024.</mark></p>
           <div class="cd-page__p">${line(94)}${line(88)}${line(60)}</div>
         </div>
-        <div class="cd-comment"><span class="cd-av">AB</span><span><b>Academic board</b><small>Name the partner organisations. It strengthens the workforce demand argument.</small></span></div>
         <div class="cd-log">
           <div class="cd-h">${I('users', 14)}<span><b>Consultation log</b></span></div>
           <ul>
@@ -5773,7 +5711,6 @@ window.FS = (() => {
             <span class="cd-bench__note">${note}</span>
           </div>`).join('')}
         </div>
-        <ul class="cd-bench__legend"><li><i class="cd-dot is-me"></i>This course</li><li><i class="cd-dot"></i>Comparable programs</li><li><i class="cd-med"></i>Sector median</li></ul>
       </div>`;
     },
     // Crew OS tool page v2 (2026-12-02), from the Crew OS proposal (AI workforce platform). Names and figures are made up.
@@ -6436,7 +6373,7 @@ window.FS = (() => {
         </div>
         <div class="vh3-svc__day">
           <span class="vh3-svc__lbl">${I('wrench', 14)}Workshop · Tue</span>
-          <ol>${day.map(([t, w, k]) => `<li class="${k ? 'is-' + k : ''}"><small>${t}</small><span>${w}</span>${k === 'on' ? `<em>${I('package', 12)}Oil filter held</em>` : ''}</li>`).join('')}</ol>
+          <ol>${day.map(([t, w, k]) => `<li class="${k ? 'is-' + k : ''}"><small>${t}</small><span>${w}</span></li>`).join('')}</ol>
         </div>
       </div>`;
     },
@@ -6690,7 +6627,7 @@ window.FS = (() => {
         </div>
         <div class="hrl-win hrl-clips">
           <b class="hrl-h">Your clips</b>
-          ${clips.map(([f, l, s], i) => `<span class="hrl-clip${s === 'Arriving' ? ' is-new' : ''}"><img src="assets/tools/homereel-clip-${i + 1}.jpg" alt=""><span><b>${f}</b><small>${I('smartphone', 12)}from phone</small></span>${s ? `<em class="${s === 'Arriving' ? 'is-busy' : ''}">${s}</em>` : ''}<u>${l}</u></span>`).join('')}
+          ${clips.map(([f, l, s], i) => `<span class="hrl-clip${s === 'Arriving' ? ' is-new' : ''}"><img src="assets/tools/homereel-clip-${i + 1}.jpg" alt=""><span><b>${f}</b><small>from phone</small></span>${s ? `<em class="${s === 'Arriving' ? 'is-busy' : ''}">${s}</em>` : ''}<u>${l}</u></span>`).join('')}
         </div>
       </div>`;
     },
@@ -7468,7 +7405,7 @@ window.FS = (() => {
         <span class="cb-bub is-in cb-meet__reply"><span class="ui-avatar ui-avatar--amber">NR</span><b>Thursday at 10 works.</b></span>
         <div class="cb-cal">
           <span></span>${days.map(d => `<span class="cb-cal__d">${d}</span>`).join('')}
-          ${rows.map(([t, cells]) => `<span class="cb-cal__t">${t}</span>${cells.map(c => `<span class="cb-slot${c ? ` is-${c}` : ''}">${c === 'k' ? `${I('calendar-check', 14)}Nadia R.` : ''}</span>`).join('')}`).join('')}
+          ${rows.map(([t, cells]) => `<span class="cb-cal__t">${t}</span>${cells.map(c => `<span class="cb-slot${c ? ` is-${c}` : ''}">${c === 'k' ? I('calendar-check', 18) : ''}</span>`).join('')}`).join('')}
         </div>
         <div class="cb-crm">
           <span class="cb-crm__src">${I('database', 16)}Your CRM</span>
@@ -7807,7 +7744,7 @@ window.FS = (() => {
         <div class="phb-ok__stack"><i></i><i></i>
           <div class="phb-card phb-ok__card">
             <div class="phb-ok__h"><span class="phb-fr phb-fr--photo is-thumb" style="aspect-ratio:9 / 16"><img src="assets/tools/posthub-approve.jpg" alt="" decoding="async"></span><span><b>Open day reel</b><span class="phb-sug">${I('calendar-clock', 14)}Thu 6:30 pm · Suggested</span>
-              <span class="phb-ok__dest">${v.map(([r, t, k]) => `<span class="phb-dest${k === 'Assisted' ? ' is-as' : ''}"><span class="phb-dest__fr" style="aspect-ratio:${r}"></span><b>${t}</b><small>${k === 'Assisted' ? I('external-link', 11) : ''}${k}</small></span>`).join('')}</span></span></div>
+              <span class="phb-ok__dest">${v.map(([r, t, k]) => `<span class="phb-dest${k === 'Assisted' ? ' is-as' : ''}"><span class="phb-dest__fr" style="aspect-ratio:${r}"></span><b>${t}</b><small>${k}</small></span>`).join('')}</span></span></div>
             <div class="phb-ok__foot"><span class="phb-post">${I('lock', 15)}Post</span><span class="phb-yes">${I('check', 15)}Yes</span></div>
           </div>
         </div>
@@ -7906,7 +7843,7 @@ window.FS = (() => {
           <span class="pld-stamp">${I('badge-check', 18)}Validated</span>
         </div>
         <div class="pld-track">
-          <span class="pld-track__h">${I('send', 14)}MyInvois e-invoice</span>
+          <span class="pld-track__h">${I('send', 14)}<span>MyInvois e-invoice</span></span>
           <ol>${steps.map(([t, d]) => `<li><span class="pld-track__dot">${I('check', 12)}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol>
         </div>
       </div>`;

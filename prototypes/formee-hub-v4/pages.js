@@ -524,7 +524,7 @@
         </div>
       </div>
     </section>
-    ${S.ctaBand('Interested in a tool?', 'Book a walkthrough with the Formee team, or send us a question.')}`;
+    ${S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.')}`;
   };
 
   // Industry page tool list (2026-12-04, user): compact cards so prices are a short scroll away (Education pricing was ~3,800px down).
@@ -806,7 +806,7 @@
     const ph = (label, cls = '') => `<div class="ph-visual ${cls}" role="img" aria-label="${label} (placeholder)">${S.I('image', 20)}<span>${label}</span></div>`;
     const iconItems = items => items.map(([ic, t, d], i) => `
           <article class="tp-item r up" style="--rd:${i * .06}s"><span class="tool-row__ico">${S.I(ic, 18)}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
-    const features = pg.features || p.highlights.map(([t, d]) => ({ title: t, text: d, points: [] }));
+    const features = pg.features || (p.brings || p.highlights).map(([t, d, ic]) => ({ title: t, text: d, points: [], icon: p.brings && ic }));
     const isScene = v => !!(v && v.startsWith('scene:') && SCENES[v.slice(6)]);
     // Real product screens (2026-11-28): visual "shot:<path>" shows a capture from the product's own build, peeking out of the stage.
     const isShot = v => !!(v && v.startsWith('shot:'));
@@ -956,7 +956,7 @@
         <div class="gates r up" style="--n:${j.cols.length};${vars(cb)}">
           <div class="gates__head"><span>${j.askLabel || 'AI wants to'}</span>${j.cols.map(([ic, t]) => `<span>${S.I(ic, 16)}${t}</span>`).join('')}<span>Result</span></div>
           <div class="gates__rail">${j.cases.map(c => `<div class="gates__case gates__case--${c.out[0]}">
-            <div class="gates__ask" data-l="${j.askLabel || 'AI wants to'}">${S.I('sparkles', 16)}<span><b>${c.ask}</b><small>${c.sub}</small></span></div>
+            <div class="gates__ask" data-l="${j.askLabel || 'AI wants to'}">${S.I(p.slug === 'ai-human-rights-stack' ? 'bot' : 'sparkles', 16)}<span><b>${c.ask}</b><small>${c.sub}</small></span></div>
             ${c.checks.map(([st, t], ci) => `<div class="gates__chk is-${st}" data-l="${j.cols[ci][1]}">${st === 'ok' ? S.I('circle-check', 18) : st === 'no' ? S.I('circle-x', 18) : '<i></i>'}<span>${t}</span></div>`).join('')}
             <div class="gates__out" data-l="Result">${S.I(c.out[0] === 'ok' ? 'arrow-right' : 'octagon-x', 18)}<span><b>${c.out[1]}</b><small>${c.out[2]}</small></span></div>
           </div>`).join('')}</div>
@@ -1065,7 +1065,7 @@
     // j.prompt, j.lead: [title, sub], j.roles: [[icon, title, status, tone]], j.note
     const orgchart = j => `
         <div class="oc r up" style="${vars(cb)}">
-          <div class="oc__prompt"><span class="oc__label">${S.I('sparkles', 14)}Your description</span><p>${j.prompt}</p></div>
+          <div class="oc__prompt"><span class="oc__label">${S.I('pencil', 14)}Your description</span><p>${j.prompt}</p></div>
           <span class="oc__arrow">${S.I('arrow-right', 20)}</span>
           <div class="oc__tree">
             <div class="oc__you"><span class="ui-avatar ui-avatar--blue">You</span><span><b>Owner</b><small>Gets the daily summary and every exception</small></span></div>
@@ -1315,7 +1315,7 @@
       <div class="hrt r up">
         <div class="hrt__clips">
           <span class="hrt__label">Your clips</span>
-          ${st.clips.map(([f, l]) => `<span class="hrt__clip"><i>${S.I('check', 12)}</i><b>${f}</b><small>${S.I('smartphone', 12)}from phone</small><em>${l}</em></span>`).join('')}
+          ${st.clips.map(([f, l]) => `<span class="hrt__clip"><i>${S.I('check', 12)}</i><b>${f}</b><small>from phone</small><em>${l}</em></span>`).join('')}
         </div>
         ${S.I('arrow-right', 18)}
         <div class="hrt__plan">
@@ -1360,9 +1360,9 @@
         <div class="hst r up" style="${vars(cb)}">
           <ol class="lk__rules">${pr.items.map(([ic, t, d], i) => `<li><span class="lk__n">${i + 1}</span><span><b>${t}</b><p>${d}</p></span></li>`).join('')}</ol>
           <div class="hst__map m-hide">
-            <div class="hst__box"><span class="hst__title"><span class="lk__n lk__n--sm">${pr.box.n}</span>${S.I('monitor', 16)}${pr.box.title}</span>
+            <div class="hst__box"><span class="hst__title"><span class="lk__n lk__n--sm">${pr.box.n}</span>${pr.box.title}</span>
               <span class="hst__items">${pr.box.items.map(([ic, t]) => `<em>${S.I(ic, 14)}${t}</em>`).join('')}</span>
-              <span class="hst__lock">${S.I('lock', 12)}${pr.box.lock}</span>
+              <span class="hst__lock">${pr.box.lock}</span>
             </div>
             <div class="hst__outs">${pr.outs.map(([n, ic, t, sub, tags]) => `<div class="hst__out">${S.I('arrow-right', 16)}<span class="hst__card">${n ? `<span class="lk__n lk__n--sm">${n}</span>` : ''}<span><b>${S.I(ic, 14)}${t}</b><small>${sub}</small>${tags ? `<span class="hst__tags">${tags.map(x => `<em>${x}</em>`).join('')}</span>` : ''}</span></span></div>`).join('')}
               <div class="hst__out is-no">${S.I('x', 16)}<span class="hst__card"><span class="lk__n lk__n--sm">${pr.no[0]}</span><span><b>${S.I(pr.no[1], 14)}${pr.no[2]}</b><small>${pr.no[3]}</small></span></span></div>
@@ -1372,9 +1372,9 @@
             <div class="mst__no">${S.I(pr.no[1], 18)}<p><b>${pr.no[2]}</b><small>${pr.no[3]}</small></p></div>
             <div class="mst__stop"><i>${S.I('x', 14)}</i></div>
             <div class="mst__pc">
-              <p class="mst__name">${S.I('monitor', 18)}${pr.box.title}</p>
+              <p class="mst__name">${pr.box.title}</p>
               <ul>${pr.box.items.map(([ic, t]) => `<li><i>${S.I(ic, 20)}</i>${t}</li>`).join('')}</ul>
-              <p class="mst__lock">${S.I('lock', 16)}${pr.box.lock}</p>
+              <p class="mst__lock">${pr.box.lock}</p>
             </div>
             <ul class="mst__outs">${pr.outs.map(([n, ic, t, sub, tags]) => `<li><i>${S.I(ic, 18)}</i><div><b>${t}</b><small>${sub}</small>${tags ? `<span>${tags.map(x => `<em>${x}</em>`).join('')}</span>` : ''}</div></li>`).join('')}</ul>
           </div>
@@ -1472,7 +1472,7 @@
       return mBox(`mday${tracks.length > 2 ? ' mday--three' : ''}${a.end - a.start > 12 ? ' mday--long' : ''}`, `
           <div class="mday__head"><span></span>${tracks.map(t => `<b>${S.I(t.icon, 20)}${t.name}</b>`).join('')}</div>
           <div class="mday__grid" style="--rows:${(a.end - a.start) * 2}">${hrs.map(h => `<small style="grid-row:${row(h)} / span 4">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</small>`).join('')}
-            ${tracks.map((t, c) => t.items.map(([f, to, l, , k]) => `<span class="mday__item is-${k}" style="grid-area:${row(f)} / ${c + 2} / ${row(to)}">${k === 'park' ? S.I('pause', 16) : ''}${l}</span>`).join('')).join('')}
+            ${tracks.map((t, c) => t.items.map(([f, to, l, , k]) => `<span class="mday__item is-${k}" style="grid-area:${row(f)} / ${c + 2} / ${row(to)}">${k === 'park' ? S.I('pause', 16) : ''}${l.replace(/(\w+-(?:ups|ins))\b/, '<span style="white-space:nowrap">$1</span>')}</span>`).join('')).join('')}
           </div>${a.phoneKey ? `<p class="mday__key">${a.phoneKey}</p>` : ''}`);
     };
     // Sportsman (12/29, user): seven moments in four teams' hands, so one line in time order. The live signals are the blue ones
@@ -1588,12 +1588,12 @@
       j.steps.forEach(st => { const g = groups[groups.length - 1]; if (g && g.lane === st.lane) g.steps.push(st); else groups.push({ lane: st.lane, steps: [st] }); });
       // EduPulse (12/29, user: the black cards shouted): one panel, one line. The team's turns are white cards with a blue mark, the agents' turns sit on the panel
       if (j.phone === 'rail') {
-        const ico = l => `<i class="${l === j.you ? 'is-you' : ''}">${S.I(j.lanes[l][2] === 'sparkles' ? 'bot' : j.lanes[l][2], 16)}</i>`;
+        const ico = l => `<i class="${l === j.you ? 'is-you' : ''}">${S.I(j.lanes[l][2] === 'sparkles' && !j.phoneSparkles ? 'bot' : j.lanes[l][2], 16)}</i>`;
         return mBox('mlane', `<p class="mlane__key">${j.lanes.map((l, n) => `<span>${ico(n)}${l[0]}</span>`).join('')}</p>
           <ol>${groups.map(g => `<li class="${g.lane === j.you ? 'is-you' : ''}">${ico(g.lane)}<div>${g.steps.map(st => `<b>${st.t}</b><p>${st.d}</p>`).join('')}</div></li>`).join('')}</ol>`);
       }
       return mBox('mturn', groups.map(g => { const [nm, , ic] = j.lanes[g.lane]; return `
-          <div class="mturn__card${j.you === g.lane ? ' is-you' : j.play === g.lane ? ' is-play' : ''}"><span class="mturn__ico">${S.I(ic === 'sparkles' ? 'bot' : ic, 20)}</span>
+          <div class="mturn__card${j.you === g.lane ? ' is-you' : j.play === g.lane ? ' is-play' : ''}" data-lane="${g.lane}"><span class="mturn__ico">${S.I(ic === 'sparkles' ? 'bot' : ic, 20)}</span>
             <div>${g.steps[0].t.startsWith(nm + ' ') ? '' : `<small>${nm}</small>`}${g.steps.map(st => `<b>${st.t}</b><p>${st.d}</p>`).join('')}</div></div>`; }).join(''));
     };
     // Watchdog (12/29, user): the switch works. The same three actions of one agent are only recorded, or the risky ones are held
@@ -1666,7 +1666,8 @@
           </article>`).join('')}
         </div>${features.length > 5 ? `
         <button class="ind-tools__all tp-rows__all" type="button">Show all ${features.length} features ${S.I('chevron-down', 18)}</button>` : ''}` : `<div class="tp-cards">${features.map((f, i) => `
-          <article class="tp-card r up" style="--rd:${i * .06}s">
+          <article class="tp-card r up" style="--rd:${i * .06}s">${f.icon ? `
+            <span class="tp-card__ico">${S.I(f.icon, 22)}</span>` : ''}
             <h2>${f.title}</h2>
             <p>${f.text}</p>
             ${f.points && f.points.length ? `<ul class="tp-points">${f.points.map(x => `<li>${S.I('check', 16)}<span>${x}</span></li>`).join('')}</ul>` : ''}
@@ -1700,7 +1701,7 @@
           </article>`).join('')}
         </div>` : pg.extra.type === 'handoff' ? `
         <div class="hand r up m-hide">
-          <div class="hand__row hand__row--head"><span>${pg.extra.cols[0]}</span><span>${S.I('sparkles', 14)}${pg.extra.cols[1]}</span><span>${S.I('circle-check', 14)}${pg.extra.cols[2]}</span></div>${pg.extra.items.map(([t, ai, ok]) => `
+          <div class="hand__row hand__row--head"><span>${pg.extra.cols[0]}</span><span>${S.I(['crew-os', 'lms', 'course-design'].includes(p.slug) ? 'wand-sparkles' : 'sparkles', 14)}${pg.extra.cols[1]}</span><span>${S.I('circle-check', 14)}${pg.extra.cols[2]}</span></div>${pg.extra.items.map(([t, ai, ok]) => `
           <div class="hand__row">
             <h3 class="hand__team">${t}</h3>
             <p class="hand__draft"><span class="hand__tag">${S.I('sparkles', 12)}${pg.extra.cols[1]}</span>${ai}</p>
@@ -1712,7 +1713,7 @@
           <li class="mhand__item${i ? '' : ' is-open'}">
             <h3><button type="button" aria-expanded="${!i}" aria-controls="mhand-${i}">${t}${S.I('chevron-down', 20)}</button></h3>
             <div class="mhand__body" id="mhand-${i}"><div>
-              <p class="mhand__draft">${S.I('file-text', 16)}<span><small>${pg.extra.cols[1]}</small>${ai}</span></p>
+              <p class="mhand__draft">${S.I(['crew-os', 'lms', 'course-design'].includes(p.slug) ? 'wand-sparkles' : 'file-text', 16)}<span><small>${pg.extra.cols[1]}</small>${ai}</span></p>
               <p class="mhand__ok">${S.I('check', 16)}<span><small>${pg.extra.cols[2]}</small>${ok}</span></p>
             </div></div>
           </li>`).join('')}
@@ -1730,7 +1731,7 @@
       faq: pg.faq ? `
     <section class="faq">
       <div class="container faq__grid">
-        <div class="faq__head"><h2 class="r up">${p.short} questions</h2></div>
+        <div class="faq__head"><h2 class="r up">${p.faqName || p.short} questions</h2></div>
         <div class="faq__list r up" style="--rd:.1s">${S.faqHTML(pg.faq)}</div>
       </div>
     </section>` : '',
@@ -2000,7 +2001,7 @@
       <div class="container legal2__grid">
         <aside class="legal2__side">
           <div class="legal2__head"><h1 class="legal2__title">${title}</h1>
-          <p class="legal2__meta">Draft for legal review · Last updated: [date]</p></div>
+          <p class="legal2__meta">Last updated: 3 December 2026</p></div>
           <nav class="legal2__toc" aria-label="On this page"><button class="legal2__toggle m-only" type="button" aria-expanded="false">On this page${S.I('chevron-down', 24)}</button><b>On this page</b>${sections.map(([id, h], i) => `<a href="#${id}"${i ? '' : ' class="is-on"'}>${h}</a>`).join('')}</nav>
           <p class="legal2__note">Text in [square brackets] must be completed by Formee, and the whole document should be reviewed by a qualified lawyer before launch.</p>
         </aside>
@@ -2466,6 +2467,7 @@
       const s0 = parseFloat(st.style.getPropertyValue('--fit')) || 1, R = sc.getBoundingClientRect();
       let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
       sc.querySelectorAll('*').forEach(el => {
+        if (el.matches('.lu-art__hill')) return; // cut off by the page of the book
         const r = el.getBoundingClientRect(); if (!r.width || !r.height || !drawn(el)) return;
         x1 = Math.min(x1, (r.left - R.left) / s0); y1 = Math.min(y1, (r.top - R.top) / s0);
         x2 = Math.max(x2, (r.right - R.left) / s0); y2 = Math.max(y2, (r.bottom - R.top) / s0);

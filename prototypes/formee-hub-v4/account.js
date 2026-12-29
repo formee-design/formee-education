@@ -137,22 +137,25 @@ window.FAccount = (() => {
     </div>`;
   const next = q.get('next') === 'checkout' ? '&next=checkout' : '';
   // Email check after sign-up (12/07): a 6-digit code like the Pulse sign-up, email only (no WhatsApp). Any 6 digits pass in the prototype.
-  const codeHTML = (id, H, label) => `
+  // 12/30 (Figma PC): log in, sign up and the Try modal put the resend row above the button; the cart modal keeps it below
+  const codeHTML = (id, H, label, rowFirst) => `
     <form class="auth__done auth-code" id="${id}" novalidate hidden>
       <button class="auth-code__back" type="button" data-code-back>${I('arrow-left', 16)}<span>Back</span></button>
       <${H}>Check your email</${H}>
       <p class="auth__sub">Enter the 6-digit code we sent to <b data-code-email></b>.</p>
       <div class="auth-code__boxes" role="group" aria-label="6-digit code">${[1, 2, 3, 4, 5, 6].map(n => `<input type="text" inputmode="numeric" maxlength="1" autocomplete="${n === 1 ? 'one-time-code' : 'off'}" aria-label="Digit ${n}">`).join('')}</div>
       <p class="auth__error" role="alert" hidden>Enter the 6-digit code from the email.</p>
+      ${rowFirst ? `<div class="auth-code__again"><p class="auth__alt">Didn't receive the code?<button class="auth-code__resend" type="button" data-code-resend disabled>Resend</button></p>
+      <p class="auth-code__wait" data-code-wait>You can request a new code in 30s</p></div>` : ''}
       <button class="btn btn--md auth__submit" type="submit"><span>${label}</span></button>
-      <p class="auth__alt">Didn't get it?<button class="auth-code__resend" type="button" data-code-resend disabled>Resend in 30s</button></p>
+      ${rowFirst ? '' : `<p class="auth__alt">Didn't get it?<button class="auth-code__resend" type="button" data-code-resend disabled>Resend in 30s</button></p>`}
     </form>`;
   // Wires one code form: typing moves on, paste fills all, Backspace goes back; done() runs once 6 digits are in
   const initCode = (f, onBack, done) => {
-    const boxes = [...f.querySelectorAll('.auth-code__boxes input')], err = $('.auth__error', f), rs = $('[data-code-resend]', f);
+    const boxes = [...f.querySelectorAll('.auth-code__boxes input')], err = $('.auth__error', f), rs = $('[data-code-resend]', f), wt = $('[data-code-wait]', f);
     let tm;
-    const countdown = () => { let n = 30; rs.disabled = true; rs.textContent = `Resend in ${n}s`; clearInterval(tm);
-      tm = setInterval(() => { n -= 1; if (n > 0) rs.textContent = `Resend in ${n}s`; else { clearInterval(tm); rs.disabled = false; rs.textContent = 'Send it again'; } }, 1000); };
+    const countdown = () => { let n = 30; const say = () => { if (wt) wt.textContent = `You can request a new code in ${n}s`; else rs.textContent = `Resend in ${n}s`; }; rs.disabled = true; if (wt) wt.style.visibility = ''; say(); clearInterval(tm);
+      tm = setInterval(() => { n -= 1; if (n > 0) say(); else { clearInterval(tm); rs.disabled = false; if (wt) wt.style.visibility = 'hidden'; else rs.textContent = 'Send it again'; } }, 1000); };
     const fill = (from, txt) => { [...txt.replace(/\D/g, '')].slice(0, 6 - from).forEach((d, k) => { boxes[from + k].value = d; }); const i = boxes.findIndex(b => !b.value); (boxes[i] || boxes[5]).focus(); if (i < 0) f.requestSubmit(); };
     boxes.forEach((b, i) => {
       b.addEventListener('input', () => { const v = b.value; b.value = ''; fill(i, v); err.hidden = true; f.classList.remove('is-error'); });
@@ -243,7 +246,7 @@ window.FAccount = (() => {
       ${ssoHTML('Sign up')}
       <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
       <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
-      <div class="field"><label for="su-org">Organisation <span class="field__opt">optional</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
+      <div class="field"><label for="su-org">Organisation <span class="field__opt">(optional)</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
       ${pw('su-pass', 'Password', '<span class="field__hint">At least 10 characters.</span>')}
       <label class="check auth__terms"><input type="checkbox" name="terms" required><span class="check__box">${I('check', 14)}</span><span>I agree to the <a href="${S.URL.terms}" target="_blank" rel="noopener">Terms of use</a> and the <a href="${S.URL.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
       <p class="auth__error" role="alert" hidden>Fill in the required fields and agree to the terms.</p>
@@ -251,7 +254,7 @@ window.FAccount = (() => {
       <p class="auth__alt">Already have an account? <a href="login.html${next ? '?' + next.slice(1) : ''}">Log in</a></p>
       ${pulseNote()}
     </form>
-    ${codeHTML('signupCode', 'h1', next ? 'Verify and continue to payment' : 'Verify and go to your account')}`, next ? recapHTML() : !SIGNUP_PERKS ? '' : `
+    ${codeHTML('signupCode', 'h1', next ? 'Verify and continue to payment' : 'Verify and go to your account', true)}`, next ? recapHTML() : !SIGNUP_PERKS ? '' : `
     <aside class="auth__perks fade-in">
       <h3>With one Formee account</h3>
       <ul>
@@ -284,14 +287,14 @@ window.FAccount = (() => {
         <p class="auth__sub">One account for every Formee tool.</p>
         <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
         <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
-        <div class="field"><label for="su-org">Organisation <span class="field__opt">optional</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
+        <div class="field"><label for="su-org">Organisation <span class="field__opt">(optional)</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
         ${pw('su-pass', 'Password', '<span class="field__hint">At least 10 characters.</span>')}
         <label class="check auth__terms"><input type="checkbox" name="terms" required><span class="check__box">${I('check', 14)}</span><span>I agree to the <a href="${S.URL.terms}" target="_blank" rel="noopener">Terms of use</a> and the <a href="${S.URL.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
         <p class="auth__error" role="alert" hidden>Fill in the required fields and agree to the terms.</p>
         <button class="btn btn--md auth__submit" type="submit"><span>Create account</span></button>
         <p class="auth__alt">Already have an account?<a href="#" data-am-view="login">Log in</a></p>
       </form>
-      ${codeHTML('amCode', 'h2', t.code || 'Verify and continue to payment')}
+      ${codeHTML('amCode', 'h2', t.code || 'Verify and continue to payment', !!t.code)}
     </dialog>`;
 
   /* ---------- Cart ---------- */
@@ -576,7 +579,7 @@ window.FAccount = (() => {
       ${t.ls.map(card).join('')}
       <div class="acct-plan__foot">
         <span>Total <b>${recurring(t)}</b> for ${count} tool${count > 1 ? 's' : ''}</span>
-        <a class="btn btn--md btn--outline" href="${S.URL.pricing}">${I('plus', 16)}<span>Add tools</span></a>
+        <a class="btn btn--md" href="${S.URL.pricing}">${I('plus', 16)}<span>Add tools</span></a>
       </div>
       ${d.st === 'cancelled' ? '' : '<a class="acct-link acct-plan__cancel" href="#" data-placeholder="Cancel a subscription (Stripe)">Cancel a subscription</a>'}`;
   };
@@ -595,12 +598,12 @@ window.FAccount = (() => {
     const all = mine.map(x => ({ ...x, mine: true })).concat(inds.flatMap(b => b.products.filter(p => !p.status && !owned.has(p.slug)).map(p => ({ p, b }))));
     const viewBtn = p => `<a class="btn btn--md btn--outline acct-tool__open" href="${S.URL.tool(p)}"${p.external ? ' target="_blank" rel="noopener"' : ''}>${p.external ? `<span>Try free</span>${I('arrow-up-right', 16)}` : `<span>View tool</span>${S.ARROW}`}</a>`;
     const mineActs = x => x.pulse || x.p.app
-      ? `<a class="btn btn--md btn--outline acct-tool__open" href="${x.pulse ? x.p.href : x.p.app}" target="_blank" rel="noopener"${x.pulse ? '' : ` data-app-open data-name="${x.p.name}"`}><span>Open</span>${I('arrow-up-right', 16)}</a>`
+      ? `<a class="btn btn--md acct-tool__open" href="${x.pulse ? x.p.href : x.p.app}" target="_blank" rel="noopener"${x.pulse ? '' : ` data-app-open data-name="${x.p.name}"`}><span>Open</span></a>`
       : `<span class="btn btn--md btn--inactive acct-tool__open" aria-disabled="true" title="${x.p.name} opens here when it launches"><span>Opens at launch</span></span>`; // no app to open yet (12/07): Pulse keeps its real Open link // Open only (12/07): plans are managed in Subscriptions
     const exploreRow = (x, extra = '') => { const { p, b } = x; return `
           <div class="acct-tool acct-tool--explore${x.mine ? ' acct-tool--mine' : ''}"${extra} data-ind="${b.id}" data-href="${S.URL.tool(p)}"${p.external ? ' data-ext' : ''}>
             ${acctIcon(p, b)}
-            <span class="buy-item__text"><b>${p.name}${x.mine ? (x.pulse ? '<span class="acct-badge acct-badge--green">Pulse plan</span>' : badge(d.st === 'trial' ? (x.onTrial ? 'trial' : 'active') : d.st)) : ''}</b><small>${b.name} · ${p.summary}</small></span>
+            <span class="buy-item__text"><b>${p.name}${x.mine ? (x.pulse ? '<span class="acct-badge acct-badge--green">Pulse plan</span>' : badge(d.st === 'trial' ? (x.onTrial ? 'trial' : 'active') : d.st)) : ''}</b><small>${b.name} · ${p.summary.replace(/ (\S+)$/, '\u00a0$1')}</small></span>
             ${x.mine ? mineActs(x) : viewBtn(p)}
           </div>`; };
     return `
@@ -614,6 +617,9 @@ window.FAccount = (() => {
           <div class="acct-group acct-group--mine"><p class="acct-group__label">Your tools</p>${all.filter(x => x.mine).map(x => exploreRow(x)).join('')}</div>
           <div class="acct-group"><p class="acct-group__label">More tools</p>${all.filter(x => !x.mine).map(x => exploreRow(x)).join('')}</div>` : all.map(x => exploreRow(x)).join('')}
         </div>
+        ${/* Phones (12/29): only your tools here; every other tool is on All products (mobile.css hides the chips and More tools) */ ''}
+        ${mine.length ? '' : `<div class="buy-empty acct-empty acct-tools__none">${I('layers', 28)}<b>You don't have any tools yet</b><span>Browse Formee tools and add the ones you need to your cart.</span></div>`}
+        <a class="btn btn--md btn--outline acct-tools__all" href="${S.URL.products || 'products.html'}"><span>All products</span></a>
       </section>`;
   };
 
@@ -658,8 +664,9 @@ window.FAccount = (() => {
         ${inv.length ? `
         <div class="acct-table" role="table" aria-label="Billing history">
           <div class="acct-table__row acct-table__row--head" role="row"><span role="columnheader">Date</span><span role="columnheader">Description</span><span role="columnheader">Amount</span><span role="columnheader">Status</span></div>
-          ${inv.map(r => `<div class="acct-table__row" role="row"><span role="cell">${fmt(r.t)}</span><span role="cell">${r.what}</span><span role="cell">${usd(r.amt, r.cur)}</span><span role="cell"><span class="acct-badge acct-badge--${stClass[r.st]}">${r.st}</span></span></div>`).join('')}
-        </div>` : '<p class="acct-muted">No invoices yet.</p>'}
+          ${inv.map((r, i) => `<div class="acct-table__row${i > 2 ? ' acct-table__row--fold' : ''}" role="row"><span role="cell">${fmt(r.t)}</span><span role="cell">${r.what}</span><span role="cell">${usd(r.amt, r.cur)}</span><span role="cell"><span class="acct-badge acct-badge--${stClass[r.st]}">${r.st}</span></span></div>`).join('')}
+        </div>${inv.length > 3 ? `
+        <button class="btn btn--md btn--outline acct-table__more" type="button" aria-expanded="false">Show all ${inv.length}</button>` : ''}` : '<p class="acct-muted">No invoices yet.</p>'}
         <p class="buy-card__foot acct-foot">${I('lock', 14)}<span>Payments and invoices are handled by Stripe. Tax is shown on each invoice.</span></p>
       </section>`;
   };
@@ -711,15 +718,14 @@ window.FAccount = (() => {
       <div class="container">
         <div class="acct__head fade-in">
           <span class="acct__avatar">${(u.name || u.email || '?').trim().charAt(0).toUpperCase()}</span>
-          <div class="acct__who"><h1>Your account</h1><p>${u.name ? `${u.name} · ` : ''}${u.email}</p></div>
+          <div class="acct__who"><h1>Your account</h1><p>${u.name ? `${u.name} · ` : ''}${u.email}</p>${/* Phones (12/29, user): the title sits over the avatar, name and email beside it */ ''}<b class="acct__name">${u.name || u.email}</b>${u.name ? `<span class="acct__email">${u.email}</span>` : ''}</div>
           ${/* Add tools + Log out buttons removed 12/07 (user): Log out stays in the Profile tab and the header menu */ ''}
         </div>
         <div class="acct__grid">
           <nav class="acct-nav fade-in" aria-label="Account">${acctNav.map(([k, l, ic]) => `<a href="#${k}" data-tab="${k}">${I(ic, 18)}<span>${l}</span>${k === 'billing' && d.st === 'failed' ? '<i class="acct-nav__dot" aria-label="Needs attention"></i>' : ''}</a>`).join('')}</nav>
           <div class="acct__main fade-in">
-            ${/* Mobile (12/22): the tab row becomes an accordion. Each pane gets a heading row (hidden on desktop) */ ''}
-            ${acctNav.map(([k, l, ic]) => `<a class="acct-acc" href="#${k}" data-acc="${k}">${I(ic, 18)}<span>${l}</span>${k === 'billing' && d.st === 'failed' ? '<i class="acct-nav__dot" aria-label="Needs attention"></i>' : ''}${I('chevron-down', 20, 'acct-acc__chev')}</a>
-            <div class="acct-pane" data-pane="${k}"${k === 'tools' ? '' : ' hidden'}>${k === 'tools' ? toolsHTML(d) : k === 'subscriptions' ? subsHTML(d) : k === 'billing' ? billingHTML(d) : profileHTML()}</div>`).join('')}
+            ${/* Phones (12/29, user): the same nav is a tab row on top (mobile.css), it replaced the accordion */ ''}
+            ${acctNav.map(([k]) => `<div class="acct-pane" data-pane="${k}"${k === 'tools' ? '' : ' hidden'}>${k === 'tools' ? toolsHTML(d) : k === 'subscriptions' ? subsHTML(d) : k === 'billing' ? billingHTML(d) : profileHTML()}</div>`).join('')}
             ${/* Prototype note removed from the account page (2026-12-04, user): "Stripe is not connected yet. Buttons that change your plan, card or invoices will open the Stripe customer portal." */ ''}
           </div>
         </div>
@@ -747,14 +753,21 @@ window.FAccount = (() => {
     const tabs = $$('.acct-nav [data-tab]');
     const mq = matchMedia('(max-width: 767px)'), mobile = () => mq.matches;
     const show = () => {
-      const k = location.hash.slice(1), key = acctNav.some(x => x[0] === k) ? k : mobile() ? '' : 'tools'; // phones: every row starts closed (12/23)
+      const k = location.hash.slice(1), key = acctNav.some(x => x[0] === k) ? k : 'tools';
       tabs.forEach(t => t.toggleAttribute('aria-current', t.dataset.tab === key));
-      $$('.acct-acc').forEach(a => a.setAttribute('aria-expanded', String(a.dataset.acc === key)));
       $$('.acct-pane').forEach(p => { p.hidden = p.dataset.pane !== key; });
+      if (mobile() && filter !== 'all') { filter = 'all'; applyFilter(); } // the chips are hidden on phones
     };
-    addEventListener('hashchange', () => { show(); const a = $('.acct-acc[aria-expanded="true"]'); if (mobile() && a) a.scrollIntoView({ block: 'start' }); else if (!mobile()) scrollTo({ top: 0 }); });
-    // Phones: a second tap on the open row closes it, so the long tool list does not push the other rows away
-    $$('.acct-acc').forEach(x => x.addEventListener('click', e => { if (x.getAttribute('aria-expanded') !== 'true') return; e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); show(); }));
+    // Phones: the tab you tap stays where it is; from the header menu (tabs scrolled away) go back to the top
+    addEventListener('hashchange', () => { show(); if (!mobile() || $('.acct-nav').getBoundingClientRect().top < 64) scrollTo({ top: 0 }); });
+    // Phones: the latest three invoices first, Show all opens the rest and turns into Show less
+    const more = $('.acct-table__more');
+    if (more) more.addEventListener('click', () => {
+      const open = more.getAttribute('aria-expanded') !== 'true', y = more.getBoundingClientRect().top, all = more.dataset.all || (more.dataset.all = more.textContent);
+      $('.acct-table').classList.toggle('is-open', open);
+      more.setAttribute('aria-expanded', String(open)); more.textContent = open ? 'Show less' : all;
+      if (!open) scrollBy({ top: more.getBoundingClientRect().top - y, behavior: 'instant' });
+    });
     mq.addEventListener('change', show);
     show();
     const pf = $('#profileForm');

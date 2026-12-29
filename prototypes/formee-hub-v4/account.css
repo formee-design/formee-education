@@ -207,7 +207,7 @@
    Account page (2026-12-01): Subscriptions / Billing / Profile, from the CEO's account page. Tokens only.
    ===================================================================== */
 .acct__head { display: flex; align-items: center; gap: var(--spacing-xl); margin-bottom: var(--spacing-3xl); }
-.acct__avatar { display: grid; place-items: center; flex: none; width: var(--spacing-6xl); height: var(--spacing-6xl); border-radius: var(--radius-full); background: var(--hub-brand-gradient); font-size: var(--font-size-display-xs); font-weight: var(--font-weight-semibold); color: var(--color-neutral-0); }
+.acct__avatar { display: grid; place-items: center; flex: none; width: var(--spacing-6xl); height: var(--spacing-6xl); border-radius: var(--radius-full); background: var(--color-brand-primary-mid); font-size: var(--font-size-display-xs); font-weight: var(--font-weight-semibold); color: var(--color-avatar-blue-fg); }
 .acct__who { flex: 1; min-width: 0; }
 .acct__who h1 { font-size: var(--font-size-display-lg); line-height: var(--line-height-display-lg); font-weight: var(--font-weight-medium); letter-spacing: -0.015em; color: var(--color-neutral-900); }
 .acct__who p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-600); }

@@ -24,8 +24,8 @@ html {
   --pc-font-size-badge-xs: var(--font-size-badge-xs);
 }
 
-/* Desktop: the account accordion heads only exist on mobile */
-.acct-acc { display: none; }
+/* Desktop: these account parts only exist on mobile */
+.acct__name, .acct__email, .acct-tools__none, .acct-tools__all, .acct-table__more { display: none; }
 .m-actbar { display: none; }
 
 @media (max-width: 767px) {
@@ -126,12 +126,6 @@ html {
 
   /* ---------- Account: tab row becomes an accordion ---------- */
   .acct__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .acct-nav { display: none; }
-  .acct-acc { display: flex; align-items: center; gap: var(--spacing-lg); min-height: var(--m-tap); padding: var(--spacing-lg) 0; border-bottom: var(--border-width-1) solid var(--color-neutral-200); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
-  .acct-acc svg { color: var(--color-neutral-500); }
-  .acct-acc .acct-acc__chev { margin-left: auto; transition: transform .25s var(--hub-ease); }
-  .acct-acc[aria-expanded="true"] .acct-acc__chev { transform: rotate(180deg); }
-  .acct-acc[aria-expanded="true"] { border-bottom: 0; }
   .acct-pane { padding-bottom: var(--spacing-xl); }
   .acct-plan__box { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-lg); padding: var(--spacing-xl); }
   .acct-plan__foot { flex-direction: column; align-items: stretch; }
@@ -284,7 +278,7 @@ html {
   body[data-page="home"] main .eyebrow { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
   body[data-page="home"] main .eyebrow + h2 { margin-top: var(--spacing-sm); }
   /* Why Formee: the statement was 40, bigger than the section titles, and ran to 6 lines */
-  body[data-page="home"] #why .statement, body[data-page="home"] .together b { font-size: var(--hub-font-size-d3); line-height: 1.15; }
+  body[data-page="home"] #why .statement, body[data-page="home"] .together b { font-size: var(--hub-font-size-d3); line-height: 1.06; }
   body[data-page="home"] .together { gap: var(--spacing-sm); }
   /* no single word left alone on the last line */
   body[data-page="home"] #why .statement, body[data-page="home"] .together span, body[data-page="home"] main .section-head > p, body[data-page="home"] .problem-card p, body[data-page="home"] .trust-art p { text-wrap: balance; }
@@ -384,7 +378,7 @@ html {
   body[data-page="industry"] .ind-hero-photo { margin-top: var(--spacing-4xl); aspect-ratio: 4 / 3; border-radius: var(--radius-xl); } /* 12/23 user: bigger photo, smaller corners */
   /* The wide PC photos lose their sides here: keep the people in view */
   body[data-page="industry"] .ind-hero-photo img[src*="hr-banner"] { object-position: 25% 30%; }
-  body[data-page="industry"] .ind-hero-photo img[src*="sales-marketing-banner"] { object-position: 8% 30%; }
+  body[data-page="industry"] .ind-hero-photo img[src*="sales-marketing-banner"] { object-position: 50% 30%; } /* 12/29: new photo from Figma */
   body[data-page="industry"] .crumbs a { color: var(--color-neutral-600); }
   body[data-page="industry"] .page-hero + .section { padding: var(--spacing-6xl) 0; }
   body[data-page="industry"] .page-hero + .section .section-head { margin-bottom: 0; }
@@ -500,7 +494,7 @@ html {
   body[data-page="industry"] .ind-pricing.ind-pricing { margin-top: 0; padding: var(--spacing-6xl) 0; }
   body[data-page="industry"] .ind-pr-head .tp-sub { margin-top: var(--spacing-sm); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); text-wrap: pretty; }
   body[data-page="industry"] .ind-pr-controls { margin-top: var(--spacing-xl); }
-  body[data-page="industry"] .ind-pr-bill[style*="hidden"] { display: none; } /* no billing choice for this tool: no empty row */
+  body:is([data-page="industry"], [data-mtool]) .ind-pr-bill[style*="hidden"] { display: none; } /* no billing choice for this tool: no empty row */
   body[data-page="industry"] .ind-select { gap: var(--spacing-sm); }
   body[data-page="industry"] .ind-select select { font-size: var(--font-size-text-xl); }
   body[data-page="industry"] .ind-pr-pane.ind-pr-pane { margin-top: var(--spacing-2xl); }
@@ -1629,17 +1623,32 @@ html {
   .auth__recap li small { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
   .auth__recap-edit { display: inline-flex; align-items: center; min-height: var(--m-tap); margin: var(--spacing-xs) 0 calc(var(--spacing-md) * -1); }
 
-  /* Account: four rows that open and close (all closed at first, account.js); cards inside hold plain lists, no box in a box */
+  /* Account: a tab row under the name (Tools first); cards inside hold plain lists, no box in a box */
   body[data-page="account"] .buy { min-height: 0; padding: calc(var(--hub-nav-h) + var(--spacing-4xl)) 0 var(--spacing-6xl); }
-  body[data-page="account"] .acct__head { flex-wrap: nowrap; gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl); }
+  body[data-page="account"] .acct__head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spacing-lg); row-gap: 0; align-items: center; margin-bottom: var(--spacing-xl); }
   body[data-page="account"] :is(.acct__who h1, .buy-card--center h1) { font-size: var(--hub-font-size-d3); line-height: 1.06; text-wrap: balance; }
-  body[data-page="account"] .acct__who p { margin-top: var(--spacing-xs); overflow-wrap: anywhere; }
+  /* "Your account" sits on its own row over the avatar, the name and email stay beside it (user) */
+  body[data-page="account"] .acct__who { display: contents; }
+  body[data-page="account"] .acct__who h1 { grid-column: 1 / -1; margin-bottom: var(--spacing-lg); font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); }
+  body[data-page="account"] .acct__avatar { grid-row: 2 / span 2; width: var(--spacing-5xl); height: var(--spacing-5xl); font-size: var(--font-size-text-2xl); }
+  body[data-page="account"] .acct__who p { display: none; }
+  body[data-page="account"] :is(.acct__name, .acct__email) { display: block; overflow-wrap: anywhere; }
+  body[data-page="account"] .acct__name { grid-area: 2 / 2; align-self: end; font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); }
+  body[data-page="account"] .acct__name:last-child { grid-row: 2 / span 2; align-self: center; }
+  body[data-page="account"] .acct__email { grid-area: 3 / 2; align-self: start; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
   body[data-page="account"] .acct__main { gap: 0; }
-  body[data-page="account"] .acct-acc { scroll-margin-top: calc(var(--hub-nav-h) + var(--spacing-sm)); }
-  body[data-page="account"] .acct-acc:first-child { border-top: var(--border-width-1) solid var(--color-neutral-200); }
-  body[data-page="account"] .acct-acc .acct-nav__dot { margin-left: calc(var(--spacing-sm) * -1); }
-  body[data-page="account"] .acct-pane { gap: var(--spacing-lg); padding-bottom: var(--spacing-3xl); }
-  body[data-page="account"] .acct-pane:not([hidden]) + .acct-acc { border-top: var(--border-width-1) solid var(--color-neutral-200); }
+  body[data-page="account"] .acct-pane { gap: var(--spacing-lg); padding-bottom: 0; }
+  body[data-page="account"] .acct-nav { position: static; flex-direction: row; gap: var(--spacing-2xl); margin-bottom: var(--spacing-2xl); overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 calc(var(--border-width-1) * -1) 0 var(--color-neutral-200); }
+  body[data-page="account"] .acct-nav::-webkit-scrollbar { display: none; }
+  body[data-page="account"] .acct-nav a { flex: none; gap: var(--spacing-xs); min-height: var(--m-tap); padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
+  body[data-page="account"] .acct-nav a[aria-current] { box-shadow: inset 0 calc(var(--spacing-2) * -1) 0 var(--color-neutral-900); }
+  body[data-page="account"] .acct-nav a svg { display: none; }
+  body[data-page="account"] .acct-nav__dot { margin-left: 0; }
+  /* Tools: your tools only, the rest is on All products */
+  body[data-page="account"] :is(.acct-filter, .acct-group:not(.acct-group--mine), .acct-group__label, .acct-all > .acct-tool.acct-tool--explore) { display: none; }
+  body[data-page="account"] .acct-tools__none { display: flex; }
+  body[data-page="account"] :is(.acct-tools__all, .acct-table__more) { display: flex; width: 100%; margin-top: var(--spacing-lg); }
+  body[data-page="account"] .acct-table:not(.is-open) .acct-table__row--fold { display: none; }
   body[data-page="account"] .buy-card { padding: var(--spacing-xl); border-radius: var(--radius-2xl); }
   body[data-page="account"] .buy-card--center { padding: var(--spacing-4xl) var(--spacing-xl); }
   body[data-page="account"] .buy-card--center > p { text-wrap: balance; }
@@ -1659,16 +1668,19 @@ html {
   body[data-page="account"] .acct-filter .tool-chip { flex: none; white-space: nowrap; }
   body[data-page="account"] .acct-filter .tool-chip:not(.is-on) span { color: var(--color-neutral-600); }
   body[data-page="account"] .acct-tool { gap: var(--spacing-md); padding: var(--spacing-md) 0; }
-  body[data-page="account"] .acct-tool .buy-item__text b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs) var(--spacing-sm); }
+  /* The badge always has its own line under the name, whatever the name length (user) */
+  body[data-page="account"] .acct-tool .buy-item__text b { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-xs); }
   body[data-page="account"] .acct-tool .acct-badge { margin-left: 0; }
-  body[data-page="account"] .acct-tool .buy-item__text small { white-space: normal; }
+  body[data-page="account"] .acct-tool .buy-item__text small { white-space: normal; text-wrap: pretty; }
   /* Your tools and Pulse: name and status over the full width, the button beside the line under them */
   body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-xs) var(--spacing-md); }
   body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext])[hidden] { display: none; }
   body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) > .buy-item__text { display: contents; }
-  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) > .buy-item__text b { grid-column: 1 / -1; }
+  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) > .buy-item__text b { grid-area: 1 / 1 / auto / -1; }
+  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) > .buy-item__text small { grid-area: 2 / 1; }
   body[data-page="account"] .acct-tool--mine > .btn--inactive { grid-column: 1 / -1; margin-top: var(--spacing-sm); }
   body[data-page="account"] .acct-tool > .btn:not(.btn--inactive) { flex: none; }
+  body[data-page="account"] :is(.acct-tool--mine, .acct-tool[data-ext]) > .btn:not(.btn--inactive) { grid-area: 1 / 2 / span 2; align-self: end; padding-inline: var(--spacing-md); }
   body[data-page="account"] .acct-tool:not(.acct-tool--mine, [data-ext]) > .acct-tool__open { width: var(--m-tap); padding: 0; justify-content: flex-end; border-color: transparent; background: none; box-shadow: none; color: var(--color-neutral-500); }
   /* "View tool" stays for screen readers */
   body[data-page="account"] .acct-tool:not(.acct-tool--mine, [data-ext]) > .acct-tool__open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -1810,6 +1822,9 @@ html {
   /* No single word left alone on the last line */
   body :is(.page-hero__title, .tp-title) { text-wrap: balance; }
   body[data-page="home"] main h2 { text-wrap: balance; }
+  /* Same sizes as the Figma mobile screens (12/30) */
+  body[data-page="pricing"] .faq__head .eyebrow { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+  body[data-page="industry"] .ind-pricing :is(.pr-foot > span, .pr-note-card p, .pr-note-card li, .pr-note-card li span) { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
   body :is(.hero__sub, .page-hero__sub, .price-sum__card, .ind-tile__tag, .ed-row__txt, .ind-pr-ed__txt, .ask__a, .rules, .spec__a, .spec__notes, .oc__note, .phz__card, .signoff__card, .faq-q, .pr-card, .footer__brand) :is(p, small, span, dd, li), body :is(.hero__sub, .page-hero__sub, .ask__a, .spec__a, .oc__note, .ind-tile__tag) { text-wrap: pretty; }
 }
 

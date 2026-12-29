@@ -149,7 +149,7 @@ window.FD = (() => {
             "title": "AI where it saves time.",
             "items": [
               [
-                "sparkles",
+                "sparkle",
                 "Match score on every application",
                 "Applications are scored and summarised before anyone opens them."
               ],
@@ -459,7 +459,7 @@ window.FD = (() => {
     "name": "Education",
     "headline": "AI tools for Education.",
     "tagline": "From young learners to higher education.",
-    "desc": "From a kids learning app to the systems that run a higher education provider: tools for learning, teaching and student administration.",
+    "desc": "From a kids learning app to the systems that run a higher education provider: five AI tools for learning, teaching and student administration.",
     "comingSoon": false,
     "products": [
       {
@@ -852,7 +852,7 @@ window.FD = (() => {
             "title": "Drafts that save staff hours.",
             "items": [
               [
-                "sparkles",
+                "wand-sparkles",
                 "Draft units and assessments",
                 "Outlines become editable drafts for review."
               ],
@@ -1266,7 +1266,7 @@ window.FD = (() => {
                 "Expiry alerts",
                 "A passport due to expire in 60 days is flagged to student services.",
                 "Documents",
-                "shield-alert"
+                "shield-check"
               ],
               [
                 "On every record",
@@ -1659,6 +1659,7 @@ window.FD = (() => {
             "type": "specimen",
             "title": "AI made for children.",
             "text": "One question from a Year 2 child, and what happens around it.",
+            "icon": "sparkle",
             "who": "Mia · Year 2",
             "q": "Hi, I am <mark>[name removed]</mark>. Why do leaves change colour?",
             "a": "Good question! In autumn, trees stop making their green colour, so the yellow and orange that were hiding can show.",
@@ -1680,12 +1681,12 @@ window.FD = (() => {
                 "Worrying messages show helpline details and alert a grown-up."
               ],
               [
-                "sparkles",
+                "sparkle",
                 "Age-fit answers",
                 "Reply length and words match the child’s year."
               ],
               [
-                "message-circle",
+                "bot",
                 "Always says it is an AI",
                 "Lumi never pretends to be a person."
               ],
@@ -1701,14 +1702,14 @@ window.FD = (() => {
             "text": "At home and in the classroom.",
             "items": [
               [
-                "house",
+                "network",
                 "Families",
                 "One plan for several children, with each child’s settings in one place.",
                 "Photo: parent and children with a tablet",
                 "assets/tools/lumina-photo-1.jpg"
               ],
               [
-                "school",
+                "users",
                 "Schools",
                 "Classroom sign-in without emails or passwords for students.",
                 "Photo: school building",
@@ -1791,6 +1792,19 @@ window.FD = (() => {
             "foot": "Prices in US dollars per year, before tax. Launch prices, reviewed after the first quarter.",
             "items": [
               {
+                "name": "Teacher",
+                "buy": "teacher",
+                "lead": "For one teacher and their class.",
+                "price": "Free",
+                "note": "Teacher Pro is $79 a year.",
+                "ctaLabel": "Start free",
+                "checks": [
+                  "Class code sign-in for students",
+                  "Tasks and class progress",
+                  "Pro adds more classes"
+                ]
+              },
+              {
                 "name": "Family",
                 "buy": "family",
                 "lead": "For parents with up to five children at home.",
@@ -1802,19 +1816,6 @@ window.FD = (() => {
                   "Up to five child profiles",
                   "Parent dashboard and controls",
                   "Read-aloud and library"
-                ]
-              },
-              {
-                "name": "Teacher",
-                "buy": "teacher",
-                "lead": "For one teacher and their class.",
-                "price": "Free",
-                "note": "Teacher Pro is $79 a year.",
-                "ctaLabel": "Start free",
-                "checks": [
-                  "Class code sign-in for students",
-                  "Tasks and class progress",
-                  "Pro adds more classes"
                 ]
               },
               {
@@ -2075,6 +2076,10 @@ window.FD = (() => {
         "scene": "marking",
         "summary": "AI marking drafts, checked by teachers.",
         "desc": "AI drafts a mark and feedback for every rubric criterion. Markers make the call.",
+        "brings": [
+          ["AI-assisted grading", "AI support for the grading work educators do every week.", "wand-sparkles"],
+          ["Part of the education range", "Sits alongside LMS and Course Design in one place.", "blocks"]
+        ],
         "highlights": [
           [
             "Marked by criterion",
@@ -2199,7 +2204,7 @@ window.FD = (() => {
               },
               {
                 "t": "People",
-                "sub": "Store, area, owner and monitoring centre",
+                "sub": "Store, owner and monitoring centre",
                 "icon": "users",
                 "steps": [
                   [
@@ -2291,7 +2296,7 @@ window.FD = (() => {
             "text": "One platform, from the forecourt to head office.",
             "items": [
               [
-                "building-2",
+                "network",
                 "Owners and directors",
                 "One view of risk across the network, and the features each site runs.",
                 "Photo: owner with a tablet by the forecourt window",
@@ -2305,7 +2310,7 @@ window.FD = (() => {
                 "assets/tools/bigbrother-photo-2.jpg"
               ],
               [
-                "headset",
+                "graduation-cap",
                 "Monitoring centres",
                 "Verified P1 events with live context, ready for a call to police.",
                 "Photo: monitoring centre operator with a headset at a desk",
@@ -2666,7 +2671,7 @@ window.FD = (() => {
                   "Photo: night shift at the counter"
                 ],
                 [
-                  "headset",
+                  "graduation-cap",
                   "Monitoring centres",
                   "Verified P1 events with live context, ready for a call to police.",
                   "Photo: monitoring centre"
@@ -4676,7 +4681,7 @@ window.FD = (() => {
                   ],
                   [
                     "ok",
-                    "Lounge is a shared area"
+                    "Lounge"
                   ],
                   [
                     "ok",
@@ -4720,8 +4725,7 @@ window.FD = (() => {
                   "Staff help the usual way"
                 ]
               }
-            ],
-            "foot": "Each setting starts from a ready-made profile, and every check and staff decision is written to a record that shows any change."
+            ]
           },
           "features": [
             {
@@ -4800,7 +4804,7 @@ window.FD = (() => {
             "text": "One platform, with a ready-made profile for each setting.",
             "items": [
               [
-                "house",
+                "house-heart",
                 "Aged care",
                 "Ongoing consent with substitute decision-makers, family views, and larger text and easy-read notices by default.",
                 "Photo: carer with a resident in an aged care lounge",
@@ -5004,17 +5008,17 @@ window.FD = (() => {
             ],
             "side": [
               [
-                "calendar-clock",
+                "activity",
                 "Fills gaps",
                 "Offers cancelled slots to patients on the waitlist."
               ],
               [
-                "bell",
+                "video",
                 "Reminds patients",
                 "Sends reminders and handles \"I can't make it\" replies."
               ],
               [
-                "circle-alert",
+                "megaphone",
                 "Flags urgent cases",
                 "Flags urgent symptoms and hands over to staff."
               ]
@@ -6258,7 +6262,7 @@ window.FD = (() => {
                 "assets/tools/sportsman-photo-2.jpg"
               ],
               [
-                "scale",
+                "map",
                 "Leagues and officials",
                 "Consistent review evidence for community competitions.",
                 "Photo: official with a tablet",
@@ -6527,7 +6531,7 @@ window.FD = (() => {
             "title": "AI where it saves time.",
             "items": [
               [
-                "sparkles",
+                "wand-sparkles",
                 "Missing details filled in",
                 "AI works out details such as job function from a job title, using only what is on the record."
               ],
@@ -6560,14 +6564,14 @@ window.FD = (() => {
                 "assets/tools/bluegen-photo-1.jpg"
               ],
               [
-                "heart-pulse",
+                "house-heart",
                 "Aged care and health",
                 "Reach families and referrers in the regions you serve.",
                 "Photo: health worker with a tablet",
                 "assets/tools/bluegen-photo-2.jpg"
               ],
               [
-                "graduation-cap",
+                "school",
                 "Colleges and education",
                 "Reach prospective students by course interest and area.",
                 "Photo: college building",
@@ -7034,9 +7038,9 @@ window.FD = (() => {
             "type": "day",
             "phone": "sync",
           "phoneTracks": [
-            { "name": "Your team", "icon": "users", "items": [[6, 8, "Morning digest", "", "report"], [9, 17, "Open hours", "", "report"], [19.5, 22, "Urgent call", "", "bot"]] },
-            { "name": "Phone", "icon": "phone", "items": [[6, 9, "Answers before you open", "", "kids"], [12, 14, "Lunch rush", "", "kids"], [17, 22, "Answers after hours", "", "kids"]] },
-            { "name": "Messages", "icon": "message-circle", "items": [[6.5, 9, "WhatsApp booking", "", "kids"], [19, 21.5, "Comment to DM", "", "kids"]] }
+            { "name": "Your team", "icon": "users", "items": [[6, 8, "Morning digest", "", "report"], [9, 17, "Open hours", "", "kids"], [19.5, 22, "Urgent call", "", "report"]] },
+            { "name": "Phone", "icon": "phone", "items": [[6, 9, "Answers before you open", "", "bot"], [12, 14, "Lunch rush", "", "bot"], [17, 22, "Answers after hours", "", "bot"]] },
+            { "name": "Messages", "icon": "message-circle", "items": [[6.5, 9, "WhatsApp booking", "", "bot"], [19, 21.5, "Comment to DM", "", "bot"]] }
           ],
           "title": "A day at the front desk.",
             "text": "Your team takes the calls they can while you are open. The assistant covers the rest, and you see everything in the morning.",
@@ -7245,24 +7249,29 @@ window.FD = (() => {
             ]
           },
           "extra": {
-            "type": "roles",
             "title": "Built for businesses that cannot miss a call.",
             "text": "Owner-run and multi-site service businesses.",
             "items": [
               [
                 "stethoscope",
                 "Clinics and dental practices",
-                "Bookings and reminders handled while you are with patients."
+                "Bookings and reminders handled while you are with patients.",
+                "Photo: clinic front desk",
+                "assets/tools/reception-clinic.jpg"
               ],
               [
                 "wrench",
                 "Trades and field services",
-                "Jobs captured and booked while you are on site."
+                "Jobs captured and booked while you are on site.",
+                "Photo: tradesperson on a call",
+                "assets/tools/reception-trades.jpg"
               ],
               [
                 "scissors",
                 "Salons and professional services",
-                "Enquiries from every channel answered in one place."
+                "Enquiries from every channel answered in one place.",
+                "Photo: salon reception",
+                "assets/tools/reception-salon.jpg"
               ]
             ]
           },
@@ -7721,6 +7730,7 @@ window.FD = (() => {
           "journey": {
             "type": "lanes",
             "phone": "rail",
+            "phoneSparkles": true,
             "title": "You touch each deal three times.",
             "you": 2,
             "text": "SoloPilot does the work in between. You approve the content, take the call and approve the quote.",
@@ -7876,7 +7886,8 @@ window.FD = (() => {
                 "m": 97,
                 "a": 78,
                 "cta": "demo",
-                "buy": "starter"
+                "buy": "starter",
+                "checks": ["Secure payment by Stripe", "30-day money-back guarantee"]
               },
               {
                 "name": "Pro",
@@ -7885,7 +7896,8 @@ window.FD = (() => {
                 "m": 297,
                 "a": 238,
                 "cta": "demo",
-                "buy": "pro"
+                "buy": "pro",
+                "checks": ["Secure payment by Stripe", "30-day money-back guarantee"]
               }
             ],
             "buy": {
@@ -16214,6 +16226,7 @@ window.FD = (() => {
       "app": "https://itcrm-dev.203-129-28-124.sslip.io/app/",
       "appName": "Tessera",
       "name": "Tessera IT CRM",
+      "faqName": "Tessera IT CRM",
       "short": "IT services",
       "parent": "ai-crm",
       "ind": "IT services",
