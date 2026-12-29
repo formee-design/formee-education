@@ -2337,8 +2337,11 @@
       $$('.v2-group', list).forEach(g => { g.hidden = !!(ind && g.dataset.ind !== ind) || !$$('.v2-row', g).some(r => !r.hidden); });
     };
     $$('.v2-chip').forEach(c => c.addEventListener('click', () => { kind = c.dataset.kind; $$('.v2-chip').forEach(x => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); }); apply(); }));
-    const sel = $('#priceIndustry2'); if (sel) { const pre = q.get('industry'); if (pre) sel.value = pre; ind = sel.value; sel.addEventListener('change', () => { ind = sel.value; apply(); }); }
-    apply();
+    // Phones (12/29): a chip with no tool in the chosen industry is hidden (mobile.css), so the list is never empty. PC is unchanged
+    const chips = () => $$('.v2-chip').forEach(c => c.classList.toggle('is-none', c.dataset.kind !== 'all' && !$$('.v2-row', list).some(r => r.dataset.kind === c.dataset.kind && (ind ? r.closest('.v2-group').dataset.ind === ind : !r.classList.contains('v2-row--ed')))));
+    const pick = () => { chips(); if (matchMedia('(max-width: 767px)').matches && $('.v2-chip.is-on.is-none')) $('.v2-chip[data-kind="all"]').click(); else apply(); };
+    const sel = $('#priceIndustry2'); if (sel) { const pre = q.get('industry'); if (pre) sel.value = pre; ind = sel.value; sel.addEventListener('change', () => { ind = sel.value; pick(); }); }
+    pick();
   } }
   // Pricing tabs
   const tabs = $('#priceTabs');
@@ -2406,6 +2409,17 @@
       bar.innerHTML = acts.innerHTML;
       document.body.appendChild(bar);
       document.body.classList.add('has-actbar');
+      // The copied Try button does what the hero's Try button does: the log in window, or the app once logged in (12/29)
+      const tryBtn = $('[data-app-try]', bar);
+      if (tryBtn) { tryBtn.removeAttribute('data-app-try'); tryBtn.addEventListener('click', () => $('[data-app-try]', acts).click()); }
+      // Pulse: the copied Get notified button opens the email form in the hero, and turns into "You will be notified" with it
+      const go = $('#notifyOpen', bar), done = $('#notifyOn', bar);
+      if (go) {
+        go.removeAttribute('id'); done.removeAttribute('id');
+        const open = $('#notifyOpen', acts), form = $('#notifyForm');
+        go.addEventListener('click', () => { if (form.hidden) open.click(); else $('#notifyEmail').focus(); form.scrollIntoView({ block: 'center' }); });
+        new MutationObserver(() => { go.hidden = open.hidden; done.hidden = !open.hidden; }).observe(open, { attributes: true, attributeFilter: ['hidden'] });
+      }
     }
   }
 

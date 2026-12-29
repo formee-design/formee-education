@@ -1613,7 +1613,7 @@ html {
   body[data-page="cart"] .buy-stripe__steps li { text-wrap: pretty; }
 
   /* Log in, Create account, email code, Forgot password */
-  .auth { min-height: 100svh; padding: calc(var(--hub-nav-h) + var(--spacing-2xl)) 0 var(--spacing-6xl); }
+  .auth { min-height: 100svh; align-items: flex-start; padding: calc(var(--hub-nav-h) + var(--spacing-2xl)) 0 var(--spacing-6xl); } /* 12/29, user: too much air above the card; it starts 24 under the header instead of in the middle */
   .auth__card { padding: var(--spacing-2xl) var(--spacing-xl); border-radius: var(--radius-2xl); }
   .auth__card .auth__row { flex-wrap: wrap; gap: 0 var(--spacing-md); }
   .auth__card .auth__row > * { white-space: nowrap; }
@@ -1729,6 +1729,74 @@ html {
   body[data-page="contact"] .contact-form.is-sent .contact-form__body { display: none; }
   body[data-page="contact"] .contact-form.is-sent .contact-form__done { position: static; }
   body[data-page="contact"] .contact-form__done h3 { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); letter-spacing: 0; }
+
+  /* ===== 12/29 check of every screen the user had not reviewed yet ===== */
+  /* Small grey text at neutral-600, like the other pages */
+  body .segment .segment__btn:not([aria-selected="true"]), body .pricing__toggle.segment[role="tablist"] .segment__btn:not([aria-selected="true"]) { color: var(--color-neutral-600); }
+  body :is(.field__opt, .notify__hint, .buy-item__fixed, .buy-item__trial.is-paid, .buy-summary__hint, .site-search__h, .site-search__txt small, .site-search__none p) { color: var(--color-neutral-600); }
+  body[data-page="pricing"] main .eyebrow, body[data-page="tool"] .crumbs span.crumbs__group, body .tool-chip[aria-pressed="false"] span { color: var(--color-neutral-600); }
+  /* No single word left alone on the last line */
+  body :is(.ind-big .ind-big__desc, .buy-summary__hint), body[data-page="cart"] .buy-summary__hint, body[data-page="industry"] main h2, body[data-tool="ai-human-rights-stack"] :is(.page-hero__title, .tp-sub), body[data-tool="reception-24-7"] main h3, body[data-page="industries"] .ind-big .ind-big__desc { text-wrap: balance; }
+  body :is(.cta-band__box h2, .auth h1, .auth h2, dialog h2, .ind-tool__name, .ind-tools__head h2, .tp-title, .more-tools h2, .pl-end h2) { text-wrap: balance; }
+  body :is(.cta-band__box p, .buy-summary__then, .faq__a p, .ask__q, .pr-card p, .page-hero__lead) { text-wrap: pretty; }
+  /* Cart: the Save badge stays in one piece, and the "already have this" line reads as one sentence */
+  body[data-page="cart"] .buy-item:has(.buy-item__opts) .buy-item__text > b { grid-column: 2 / -1; padding-right: var(--m-tap); }
+  body .buy-item__text .save-pill { display: inline-block; white-space: nowrap; }
+  body[data-page="cart"] .buy-item__owned { display: block; grid-column: 1 / -1; white-space: normal; }
+  body[data-page="cart"] .buy-item__owned svg { display: inline-block; margin-right: var(--spacing-xs); vertical-align: -2px; }
+  /* Pricing rows: a space between "/mo" and "on launch plans" */
+  body[data-page="pricing"] .v2-row__head small + small { margin-left: var(--spacing-xs); }
+  /* Sticky chips tuck 2px under the header, so no sliver of the list shows between them */
+  body[data-page="pricing"] .v2-filter, body[data-page="products"] .pl-filter { top: calc(var(--hub-nav-h) - var(--spacing-2)); padding-top: calc(var(--spacing-sm) + var(--spacing-2)); }
+  /* Search: no Esc key on a phone, tool lines wrap instead of being cut, industry chips are tall enough to tap */
+  .site-search { max-height: calc(100svh - var(--hub-nav-h) - var(--spacing-lg)); margin-top: var(--hub-nav-h); }
+  .site-search__bar kbd { display: none; }
+  .site-search__txt small { white-space: normal; text-wrap: pretty; }
+  .site-search__h { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+  .site-search__chip { display: inline-flex; align-items: center; min-height: var(--m-tap); padding: 0 var(--spacing-lg); }
+  /* Pulse: "You will be notified" only shows after signing up. Its bar and the Human Rights Stack bar keep long labels on one line */
+  .m-actbar > [hidden] { display: none; }
+  .notify { width: 100%; max-width: none; }
+  /* The short message at the bottom sits above the fixed buttons instead of on them */
+  body .toast { width: max-content; max-width: calc(100% - var(--hub-gutter) * 2); border-radius: var(--radius-2xl); text-align: center; text-wrap: balance; }
+  body.has-actbar .toast { bottom: calc(var(--m-tap) + var(--spacing-lg) * 3); }
+  .notify__field { flex: none; width: 100%; }
+  .notify__row input { height: var(--m-tap); font-size: var(--font-size-text-xl); }
+  body:is([data-tool="ai-human-rights-stack"], [data-tool="pulse"]) .m-actbar { gap: var(--spacing-sm); }
+  body:is([data-tool="ai-human-rights-stack"], [data-tool="pulse"]) .m-actbar > .btn { flex: 1 1 auto; white-space: nowrap; }
+  /* PostHub and AgriCore: calm tint instead of a loud black block; PostHub without the sparkle next to "AI requests" */
+  body[data-mtool] :is(.lcl__gate, .hub__rec) { background: var(--color-badge-purple-bg); color: var(--color-badge-purple-text); }
+  body[data-mtool] :is(.lcl__gate, .hub__rec) b { color: var(--color-neutral-900); }
+  body[data-mtool] :is(.lcl__gate, .hub__rec) small { color: var(--color-neutral-600); }
+  body[data-mtool] .lcl__card { grid-template-columns: 1fr; }
+  body[data-mtool] .lcl__card > svg { display: none; }
+  /* Empty, error and long-text states (12/29, second pass) */
+  /* A long email or name wraps inside its card */
+  body :is(.auth__sub, .buy-done > p, .buy-account > span:last-child, .acct__who, .notify__hint, .site-search__none, .buy-done__rows dd) { min-width: 0; overflow-wrap: anywhere; }
+  body :is(.auth__sub, .buy-done > p) { max-width: 100%; }
+  .buy-account__avatar { flex: none; }
+  /* Account menu under the photo: a long name wraps instead of pushing the menu off the screen; rows are 48 tall */
+  .acct-menu__pop { width: 240px; }
+  .acct-menu__who { min-width: 0; overflow-wrap: anywhere; }
+  .acct-menu__who small { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
+  .acct-menu__pop a, .acct-menu__pop button { min-height: var(--m-tap); }
+  /* The error box is as wide as the button under it */
+  body .auth__error { width: 100%; }
+  body[data-page="tool"] .notify:has(.notify__error:not(:empty)) .notify__row input { border-color: var(--color-error-text); }
+  .notify__error { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
+  /* Pricing: a chip with no tool in the chosen industry is not shown, so the list is never empty */
+  .v2-chip.is-none { display: none; }
+  /* Grey text dark enough to read: cancelled banner and badge, crossed-out bundle price */
+  body :is(.acct-banner--gray, .acct-badge--gray), body .pr-card__price s { color: var(--color-neutral-600); }
+  /* Same space above "More for" on Pulse as on the other tools */
+  body[data-tool="pulse"] main > .tp-sec.tp-sec--more { padding-top: 0; }
+  /* The Save badge lines up with the name when it drops to its own line; "AI CRM edition" stays in one piece */
+  body .buy-item__text > b:has(.save-pill) { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-sm); }
+  body .buy-item__text > b .save-pill { margin-left: 0; }
+  body[data-page="pricing"] .v2-row__name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--spacing-sm); }
+  body[data-page="pricing"] .v2-row__name small { margin-left: 0; }
+  /* No single word left alone on the last line */
+  body :is(.mobile-menu__text small, .faq-q button > span, .contact-form__done p, .pr-card__checks li) { text-wrap: pretty; }
 }
 
 /* PC: phone-only line breaks are off */
