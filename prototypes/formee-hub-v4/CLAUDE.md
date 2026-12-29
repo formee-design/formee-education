@@ -54,6 +54,30 @@
 - 12/29 LMS 'One semester' 모바일: Prep, 13주(채점 주 채움 + 아래 학생 지원 띠), After를 한 줄로 이은 그림(.msem, journey.phone 'term'; 글자는 시기 18, 할 일 16, 결과·주차 14 오른쪽, 이름 앞 네모 = 주차 표의 색). AI 카드 4장(.tp-bento--type: LMS, HR Module, Aegis, Aged Care, BlueGen)은 모바일에서 세 번째 카드를 맨 아래로 보내 두 색이 번갈아 보임.
 - 12/29 HospitalityPulse, Fitness CRM 단계 그림(모바일)도 LMS와 같은 위계(.msem): 단계 이름 18, 할 일 16, 결과 14. 계속 이어지는 일(live)은 연한 카드 + 굵은 세로 띠. 예전 막대 목록(.mterm)은 삭제.
 - 12/29 Lumina 'Grown-ups set up, children explore.' 모바일(.mkid, journey.phone 'kids'): 한 카드 안 세 띠(어른, 아이, 어른). 아이 띠만 그림책 그림과 설명을 두고, 어른 쪽은 할 일 + 짧은 결과(step.m)만.
+- 12/29 ClinicOS 6단계 카드의 아이콘 타일 삭제(사용자, Figma 1096:518477). 번호만 크게, 다른 flow 제품과 같음. 모바일은 번호 목록.
+- 12/29 Childcare Robotics 모바일: 'AI that stays…'는 아이 일정과 로봇 일을 나란히 둔 하루 시간표(.mday, ai.phone 'sync'), 'From walk-through to review.'는 번호 + 단계 이름 + 담당자 카드(아바타, 초록 체크)만(.mgate), 설명 글은 PC에만.
+- 12/29 AutoPulse 'A Saturday with the agents.' 모바일(.magt, ai.phone 'agents'): 위에 시간 눈금(8 am~8 pm), 세로 점선이 에이전트 막대 3개를 지나감. 사람을 기다리는 구간만 brand-primary 파랑 + 흰 시각(사용자 테스트 중, 전에는 연한 주황), 아래 'Waiting for you'에 같은 시각 이름표. 글 목록과 색 상자는 둘 다 사용자가 별로라고 함.
+- 12/29 제품, 산업 페이지 모바일: 맨 위 영상/사진(히어로) 아래 여백 0 → 56. 다음 제목까지 112로 다른 영역과 같음.
+- 12/29 BuildPulse 'From enquiry to handover…' 모바일: 카드 4장 → 판 하나, 아이콘을 선으로 연결. Phase 번호는 PC에만. Company settings 판(.lk__panel)은 번호 빼고 설정마다 흰 카드, 스위치는 오른쪽. Zira, CarePulse도 같음.
+- 12/29 CarePulse 'From first enquiry…' 모바일: Watchdog과 같은 스위치(.mwd, journey.phone 'switch'). 끄면 Front desk 3단계, 켜면 Clinical team 2단계. Figma에는 두 상태 모두 그리기.
+- 12/29 Plotara 'Find, finance, insure and improve.' 모바일: 카드 5장 → 판 하나(번호를 선으로 연결, 결과 숫자는 오른쪽). 숫자 아래 작은 설명은 PC에만.
+- 12/29 EduPulse 'Who does what…' 모바일(.mlane, journey.phone 'rail'): 검정 카드 삭제. 판 하나에 선으로 잇고, 사람 차례만 흰 카드 + 파란 표시. SoloPilot 'You touch each deal three times.'도 같음.
+- 12/29 EstatePulse 'Checked before anything goes out.' 모바일: 카드 3장을 옆으로 넘김(.gates__rail). Iceman, AI Human Rights Stack도 같음.
+- 12/29 HospitalityPulse 'One stay…' 모바일(.mlane--stay, journey.phone 'stay'): 선 하나에 아이콘, 합류하는 시점은 오른쪽. 7칸 막대안은 뜻이 안 읽혀서 폐기(사용자). Fitness CRM은 아직 .msem.
+- 12/29 KinderPulse 'One child's record…' 모바일(.mrec--short, journey.phone 문구 5개): 단계마다 3칸 대신 한 줄. SMS는 이전 그대로.
+- 12/29 RetailPulse 'One shopper record…' 모바일: HospitalityPulse와 같은 .mlane--stay(phone 문구 + phoneIcons), 맨 위 파란 표시는 고객 기록.
+- 12/29 Kinetic 'One Saturday across every space.' 모바일: Childcare와 같은 시간표(.mday, phone 'sync'), 3열(.mday--three).
+- 12/29 LegalCRM 'Built for Malaysian law firms.' 모바일: PC 그림(.dsk)을 그대로 쓰고 사람 카드만 옆으로 넘김(statement.phone 'slide'). 이 값을 지우면 이전 누르는 방식(.mdesk)으로 돌아감. 색은 Figma 1096:528188에 맞춤(PC, 모바일 공통): 아이콘과 언어 표시 badge-purple, 안쪽 판 neutral-100, 카드 선 neutral-300.
+- 12/29 AI CRM 'One core' 모바일: 테두리 상자를 빼고 다섯 기능을 옆으로 넘김(그림 위, 글 아래), Shared core는 선 끝의 알약.
+- 12/29 Tessera 상단(.mos) 모바일: 검정 카드와 색색 타일 대신 고객 기록 한 장. 위는 badge-purple 연한 바탕, 아래 8칸은 구분선만, 막대는 모바일에서 숨김.
+- 12/29 Tessera 'From first call to monthly bill' 모바일: BuildPulse처럼 한 판의 선으로, 바탕과 아이콘은 badge-purple. 큰 번호는 모바일에서만 숨김.
+- 12/29 Sports CRM 'One club, one season.' 모바일: 카드 다섯 장을 한 판의 선으로, 오른쪽에 달, 아래에 에이전트가 준비하는 것. 설명(.ssn__card p)과 번호는 모바일에서만 숨김. 위쪽 판은 제품색을 연하게, All season은 바탕 없이(사용자: 회색 판이 연달아 있음).
+- 12/29 Pulse Ledger 마감 달력 모바일(.mclose): 날짜 칸, 'Period ends' 글자와 점선을 제품 보라에서 badge-purple로.
+- 12/29 MarketPulse 단계 카드 모바일: 그림이 있어 옆으로 넘김(86% 폭), 번호와 이름 한 줄, .stages__out small은 모바일에서만 숨김.
+- 12/29 PC는 개발자에게 핸드오프 완료(사용자). 직접 요청이 없으면 PC는 바꾸지 않음.
+- 12/29 Marine CRM 프리셋 모바일: 업종 여섯 개를 3열 아이콘과 이름으로(누를 수 없어서 선택 표시와 바탕 없음, 사용자 결정), 스위치 줄 간격 줄임. CSS만 바뀜.
+- 12/29 Logistics CRM 'From the sales desk to the last invoice.' 모바일: 세 곳을 한 판의 세로선으로(journey.phone 'line', .mlane--hand). 넘어가는 순간의 체크와 글자는 badge-purple(사용자: 파랑 말고 차분한 보라). 단계 설명과 작은 글은 모바일에서만 뺌.
+- 12/29 하루 일정 모바일: Fitness CRM, Reception 24/7은 3열 시간표(.mday--three.mday--long, Reception은 phoneTracks로 Owner를 Your team에 합침), Sportsman은 시간순 선(.mlane--stay, phone 'moments').
 - 12/23 BlueGen 'What BlueGen never does.'를 Figma 258:120675에 맞춤(사용자): 세 번째 카드 No sensitive targeting 복구(11/30 카피 감사 때 뺐던 것), 아이콘 36 회색 상자 없음, 여백 36/40, teal #0a6c77(Figma badge/teal/text, BlueGen 페이지에서만 토큰 값 덮어씀; 사이트 토큰은 #007484 그대로).
 - 해결됨(12/23, 제품 페이지 45개 적용 때): 모바일에서 옆으로 넘치던 제품 페이지 14개(agricore, autopulse, buildpulse, carepulse, closebird, homereel, hospitalitypulse, legalcrm, marine-crm, posthub, pulse-ledger, sports-crm, zira, defence-crm).
 - 남은 일: AI CRM 19개 접을지 여부, 다른 페이지 섹션 여백, HR Module과 Crew OS 외 툴 그림, CloseBird / PostHub / AI CRM 도식.

@@ -899,14 +899,16 @@
             <div class="${i ? '' : 'is-on'}" data-steps="${i}"><p>${z.sub}</p><dl>${z.steps.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>`).join('')}
           </div>
         </div>`;
+    // Logistics CRM (12/29, user: too long): the three places on one line, and what is handed over between them in blue
+    const zonesLine = j => mBox('mlane mlane--stay mlane--hand', `<ol>${j.zones.map((z, i) => `${i ? `<li class="is-link"><i>${S.I('check', 14)}</i><div><em>${j.links[i - 1]}</em></div></li>` : ''}<li><i>${S.I(z.icon, 20)}</i><div><b>${z.t}</b><p>${z.steps.map(s => s[0]).join(', ')}</p></div></li>`).join('')}</ol>`);
     const zones = j => `
-        <div class="zones${j.phone === 'route' ? ' m-hide' : ''} r up" style="${vars(cb)}">${j.zones.map((z, i) => `
+        <div class="zones${j.phone ? ' m-hide' : ''} r up" style="${vars(cb)}">${j.zones.map((z, i) => `
           ${i ? `<div class="zones__link"><span>${S.I('arrow-right', 18)}</span><small>${j.links[i - 1]}</small></div>` : ''}
           <div class="zones__zone zones__zone--${i}">
             <div class="zones__head"><span class="zones__ico">${S.I(z.icon, 20)}</span><span><b>${z.t}</b><small>${z.sub}</small></span></div>
             <ol class="zones__steps">${z.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
           </div>`).join('')}
-        </div>${j.phone === 'route' ? zonesRoute(j) : ''}`;
+        </div>${j.phone === 'route' ? zonesRoute(j) : j.phone === 'line' ? zonesLine(j) : ''}`;
     // 12/10 (CarePulse): rules beside a site settings panel; the rows the rules lock carry the rule number. panel.rows: [label, sub, 'on' | 'off' | 'sign' | 'lock', rule number or 0]
     const locks = pr => `
         <div class="lk r up" style="${vars(cb)}">
@@ -953,11 +955,11 @@
     const gates = j => `
         <div class="gates r up" style="--n:${j.cols.length};${vars(cb)}">
           <div class="gates__head"><span>${j.askLabel || 'AI wants to'}</span>${j.cols.map(([ic, t]) => `<span>${S.I(ic, 16)}${t}</span>`).join('')}<span>Result</span></div>
-          ${j.cases.map(c => `<div class="gates__case gates__case--${c.out[0]}">
+          <div class="gates__rail">${j.cases.map(c => `<div class="gates__case gates__case--${c.out[0]}">
             <div class="gates__ask" data-l="${j.askLabel || 'AI wants to'}">${S.I('sparkles', 16)}<span><b>${c.ask}</b><small>${c.sub}</small></span></div>
             ${c.checks.map(([st, t], ci) => `<div class="gates__chk is-${st}" data-l="${j.cols[ci][1]}">${st === 'ok' ? S.I('circle-check', 18) : st === 'no' ? S.I('circle-x', 18) : '<i></i>'}<span>${t}</span></div>`).join('')}
             <div class="gates__out" data-l="Result">${S.I(c.out[0] === 'ok' ? 'arrow-right' : 'octagon-x', 18)}<span><b>${c.out[1]}</b><small>${c.out[2]}</small></span></div>
-          </div>`).join('')}
+          </div>`).join('')}</div>
           ${j.foot ? `<p class="gates__foot">${S.I('file-check', 16)}${j.foot}</p>` : ''}
         </div>`;
     // Sign-off steps (Childcare robotics, 2026-12-01): each rollout step is a short checklist, with who signs it off. steps: { t, d, checks: [], who }
@@ -1012,7 +1014,7 @@
       const span = a.end - a.start; const pos = h => `${((h - a.start) / span * 100).toFixed(2)}%`;
       const hrs = []; for (let h = a.start; h <= a.end; h += 2) hrs.push(h);
       return `
-        <div class="day r up" style="${vars(cb)}">
+        ${a.phone === 'sync' ? mDay(a) : a.phone === 'agents' ? mAgents(a) : a.phone === 'moments' ? mMoments(a) : ''}<div class="day r up${a.phone ? ' m-hide' : ''}" style="${vars(cb)}">
           <div class="day__hours"><i></i><div>${hrs.map(h => `<span style="left:${pos(h)}">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</span>`).join('')}</div></div>
           ${a.tracks.map(t => `<div class="day__track"><div class="day__name"><span class="day__ico">${S.I(t.icon, 18)}</span><span><b>${t.name}</b><small>${t.sub}</small></span></div>
             <div class="day__lane">${t.items.map(([f, to, l, sub, k]) => `<span class="day__item is-${k}" data-t="${clock(f)} to ${clock(to)}" style="left:${pos(f)};width:calc(${pos(to)} - ${pos(f)} - 4px)">${l}${sub ? `<small>${sub}</small>` : ''}</span>`).join('')}</div></div>`).join('')}
@@ -1388,7 +1390,7 @@
       <div class="mos r up">
         <div class="mos__core"><span class="mos__logo">${st.center[0]}</span><b>${st.center[1]}</b><small>${st.center[2]}</small>
           <ul>${st.center[3].map(t => `<li>${S.I('check', 14)}${t}</li>`).join('')}</ul></div>
-        ${st.tiles.map(([ic, t, v, m], ti) => `<div class="mos__tile"><span class="mos__ico${st.tones ? ` mos__ico--${st.tones[ti]}` : ''}">${S.I(ic, 18)}</span><small>${t}</small><b>${v}</b>${m != null ? `<span class="mos__meter"><i style="--w:${m}%"></i></span>` : ''}</div>`).join('')}
+        ${st.tiles.map(([ic, t, v, m], ti) => `<div class="mos__tile"><span class="mos__ico${st.tones ? ` mos__ico--${st.tones[ti]}` : ''}">${S.I(ic, 18)}</span><small>${t}</small><b>${v.replace(/ · (.*)$/, '<span class="mos__dot"> · </span><span class="mos__more">$1</span>')}</b>${m != null ? `<span class="mos__meter"><i style="--w:${m}%"></i></span>` : ''}</div>`).join('')}
       </div>
       ${st.foot ? `<p class="hub__foot r up">${st.foot}</p>` : ''}
     </div>
@@ -1401,7 +1403,7 @@
       <h2 class="tp-statement__title r up">${st.title}</h2>
       ${st.text ? `<p class="tp-sub r up">${st.text}</p>` : ''}
       ${mDesk(st)}
-      <div class="dsk r up m-hide">
+      <div class="dsk r up${st.phone === 'slide' ? '' : ' m-hide'}">
         <div class="dsk__matter">${S.I(st.matter[0], 18)}<b>${st.matter[1]}</b><small>${st.matter[2]}</small></div>
         <ul class="dsk__row">${st.desks.map(d => `
           <li class="dsk__card"><div class="dsk__who"><span class="ui-avatar ui-avatar--${d.av}">${d.ini}</span><span><b>${d.who}</b><small>${d.role}</small></span><em class="dsk__lang">${d.lang}</em></div>
@@ -1463,6 +1465,40 @@
     const mIni = w => w.split(' ').filter(x => /^[a-z]/i.test(x)).map(x => x[0].toUpperCase()).join('').slice(0, 2);
     const mAv = ['amber', 'blue', 'mint', 'rose', 'teal'];
     // steps on one line, each closed by the person who signs it
+    // Childcare robotics (12/29, user): one day as a calendar, the children's day and the robot's jobs side by side, a row per half hour
+    const mDay = a => {
+      const row = h => Math.round((h - a.start) * 2) + 1, hrs = [], tracks = a.phoneTracks || a.tracks;
+      for (let h = a.start; h < a.end; h += 2) hrs.push(h);
+      return mBox(`mday${tracks.length > 2 ? ' mday--three' : ''}${a.end - a.start > 12 ? ' mday--long' : ''}`, `
+          <div class="mday__head"><span></span>${tracks.map(t => `<b>${S.I(t.icon, 20)}${t.name}</b>`).join('')}</div>
+          <div class="mday__grid" style="--rows:${(a.end - a.start) * 2}">${hrs.map(h => `<small style="grid-row:${row(h)} / span 4">${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}</small>`).join('')}
+            ${tracks.map((t, c) => t.items.map(([f, to, l, , k]) => `<span class="mday__item is-${k}" style="grid-area:${row(f)} / ${c + 2} / ${row(to)}">${k === 'park' ? S.I('pause', 16) : ''}${l}</span>`).join('')).join('')}
+          </div>${a.phoneKey ? `<p class="mday__key">${a.phoneKey}</p>` : ''}`);
+    };
+    // Sportsman (12/29, user): seven moments in four teams' hands, so one line in time order. The live signals are the blue ones
+    const mMoments = a => {
+      const at = x => { const h = Math.round(x * 2) / 2, H = Math.floor(h); return `${H > 12 ? H - 12 : H}${h % 1 ? ':30' : ''} ${H >= 12 ? 'pm' : 'am'}`; };
+      const rows = a.tracks.flatMap(t => t.items.map(([f, , l, , k]) => ({ f, l, k, t }))).sort((x, y) => x.f - y.f);
+      return mBox('mlane mlane--stay', `<ol>${rows.map(({ f, l, k, t }) => { const [nm, more] = l.split(' · '), on = k === 'bot' ? ' class="is-you"' : ''; return `<li${on}><i${on}>${S.I(t.icon, 16)}</i><div><div class="mlane__at"><b>${nm}</b><span>${at(f)}</span></div><p>${t.name}${more ? `, ${more}` : ''}</p></div></li>`; }).join('')}</ol>`);
+    };
+    // AutoPulse (12/29, user): the agents' day against a clock. Hours on top, lines down through every bar; the parts that wait for a person carry their time, and the same time tag opens the list below
+    const mAgents = a => {
+      const at = h => `${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}`, len = a.end - a.start, hrs = [];
+      for (let h = a.start; h <= a.end; h += 4) hrs.push(h);
+      const wait = a.tracks.flatMap(t => t.items.filter(x => x[4] === 'bot')).sort((p, q) => p[0] - q[0]);
+      return mBox('magt', `
+          <div class="magt__day">
+            ${hrs.map(h => `<span class="magt__hour" style="--x:${(h - a.start) / len}">${at(h)}</span>`).join('')}
+            ${a.tracks.map(t => `<div class="magt__row"><p><b>${S.I(t.icon, 20)}${t.name}</b><span>${(t.items.find(x => x[4] === 'kids' && /^\d/.test(x[2])) || t.items[0])[2]}</span></p>
+              <div class="magt__bar" style="--n:${len}">${t.items.filter(x => x[4] === 'bot').map(([f, to]) => `<i style="grid-column:${f - a.start + 1} / ${to - a.start + 1}">${at(f)}</i>`).join('')}</div></div>`).join('')}
+          </div>
+          <div class="magt__wait"><h3>${wait[0][3]}</h3>${wait.map(x => `<p><i>${at(x[0])}</i><b>${x[2]}</b></p>`).join('')}</div>`);
+    };
+    // Sign-off steps (12/29, user): only the step and who signs it, so the people and the green checks carry the picture. Two people = two avatars
+    const mGate = steps => mBox('mflow mgate', `<ol>${steps.map((x, i) => `
+          <li><span class="mflow__node">${i + 1}</span>
+            <div><b>${x.t}</b>
+              <div class="mflow__sign"><span class="mgate__who">${x.who.split(' and ').map((w, k) => `<span class="ui-avatar ui-avatar--${mAv[(i + k * 2) % 5]}">${mIni(w)}</span>`).join('')}</span><span>${x.who}</span>${S.I('circle-check', 20)}</div></div></li>`).join('')}</ol>`);
     const mFlow = steps => mBox('mflow', `<ol>${steps.map((x, i) => `
           <li><span class="mflow__node">${x.ic ? S.I(x.ic, 20) : i + 1}</span>
             <div><b>${x.t}</b><p><span>${x.d}</span></p>
@@ -1500,9 +1536,16 @@
             <li><h3>${j.cols[last]}</h3>${j.steps.filter(s => s.bars.length === 1 && s.bars[0][0] === last).map(row).join('')}</li>
           </ol>`);
     };
+    // HospitalityPulse (12/29, user): the guest's stay as one line. The inbox opens it and runs through, then each part joins at its moment
+    const mStay = j => {
+      const rows = j.steps.map((s, i) => ({ s, ic: j.phoneIcons[i] })).sort((x, y) => !!y.s.live - !!x.s.live || x.s.bars[0][0] - y.s.bars[0][0]);
+      return mBox('mlane mlane--stay', `<ol>${rows.map(({ s, ic }) => `<li class="${s.live ? 'is-you' : ''}"><i class="${s.live ? 'is-you' : ''}">${S.I(ic, 16)}</i><div>
+              ${s.live ? `<b>${s.t}</b>` : `<div class="mlane__at"><b>${s.t}</b><span>${j.cols[s.bars[0][0]]}</span></div>`}<p>${s.bars.map((b, k) => k ? b[2][0].toLowerCase() + b[2].slice(1) : b[2]).join(', ')}</p>${s.live ? `<em>${mWhen(j, ...s.bars[0])}</em>` : ''}</div></li>`).join('')}</ol>`);
+    };
     // HospitalityPulse, Fitness CRM (12/29, user): same look as the LMS. Each stage lists what starts there; the wide rail is the step that keeps running
     const mTerm = j => {
       if (j.phone === 'term') return mSem(j);
+      if (j.phone === 'stay') return mStay(j);
       const last = j.cols.length - 1, live = j.steps.find(s => s.live), at = j.cols.map(() => []);
       j.steps.forEach(s => s.bars.forEach(([a, z, l]) => { const own = j.cols.indexOf(s.t); at[own < 0 ? a : own].push({ s, a, z, l, own: own >= 0 }); }));
       const stages = at.map((rows, c) => ({ c, rows: rows.sort((x, y) => !!y.s.live - !!x.s.live) })).filter(g => g.rows.length);
@@ -1514,7 +1557,12 @@
       }).join('')}
           </ol>`);
     };
-    const mRec = j => mBox('mrec', `<div class="mrec__top"><span>${S.I('user', 20)}</span><span><b>${j.base}</b>${j.sub ? `<small>${j.sub}</small>` : ''}</span></div>
+    // KinderPulse (12/29, user: far too long): one line per step instead of three fields, ticked as the record fills up
+    const mRecShort = j => mBox('mrec mrec--short', `<div class="mrec__top"><span>${S.I('user', 20)}</span><span><b>${j.base}</b><small>${j.sub}</small></span></div>
+          <ol>${j.steps.map((st, i) => `<li>${S.I('circle-check', 20)}<div><div class="mrec__head"><b>${st.t}</b><small>${st.who}</small></div><p>${j.phone[i]}</p></div></li>`).join('')}</ol>`);
+    // RetailPulse (12/29, user): the HospitalityPulse line. The shopper's record opens it, each place adds to it, who serves is on the right
+    const mRecLine = j => mBox('mlane mlane--stay', `<ol><li class="is-you"><i class="is-you">${S.I('user', 16)}</i><div><b>${j.base}</b><p>${j.sub}</p></div></li>${j.steps.map((st, i) => `<li><i>${S.I(j.phoneIcons[i], 16)}</i><div><div class="mlane__at"><b>${st.t}</b><span>${st.who}</span></div><p>${j.phone[i]}</p></div></li>`).join('')}</ol>`);
+    const mRec = j => j.phoneIcons ? mRecLine(j) : j.phone ? mRecShort(j) : mBox('mrec', `<div class="mrec__top"><span>${S.I('user', 20)}</span><span><b>${j.base}</b>${j.sub ? `<small>${j.sub}</small>` : ''}</span></div>
           <ol>${j.steps.map(st => `<li><div class="mrec__head"><b>${st.t}</b><small>${st.who}</small></div>
             <dl>${st.fields.map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl></li>`).join('')}</ol>`);
     // steps in their real order, joined into one card while the same side holds them
@@ -1538,6 +1586,12 @@
       if (j.phone === 'kids') return mKids(j);
       const groups = [];
       j.steps.forEach(st => { const g = groups[groups.length - 1]; if (g && g.lane === st.lane) g.steps.push(st); else groups.push({ lane: st.lane, steps: [st] }); });
+      // EduPulse (12/29, user: the black cards shouted): one panel, one line. The team's turns are white cards with a blue mark, the agents' turns sit on the panel
+      if (j.phone === 'rail') {
+        const ico = l => `<i class="${l === j.you ? 'is-you' : ''}">${S.I(j.lanes[l][2] === 'sparkles' ? 'bot' : j.lanes[l][2], 16)}</i>`;
+        return mBox('mlane', `<p class="mlane__key">${j.lanes.map((l, n) => `<span>${ico(n)}${l[0]}</span>`).join('')}</p>
+          <ol>${groups.map(g => `<li class="${g.lane === j.you ? 'is-you' : ''}">${ico(g.lane)}<div>${g.steps.map(st => `<b>${st.t}</b><p>${st.d}</p>`).join('')}</div></li>`).join('')}</ol>`);
+      }
       return mBox('mturn', groups.map(g => { const [nm, , ic] = j.lanes[g.lane]; return `
           <div class="mturn__card${j.you === g.lane ? ' is-you' : j.play === g.lane ? ' is-play' : ''}"><span class="mturn__ico">${S.I(ic === 'sparkles' ? 'bot' : ic, 20)}</span>
             <div>${g.steps[0].t.startsWith(nm + ' ') ? '' : `<small>${nm}</small>`}${g.steps.map(st => `<b>${st.t}</b><p>${st.d}</p>`).join('')}</div></div>`; }).join(''));
@@ -1555,17 +1609,27 @@
             <div class="mwd__stack">${pane(off, 0)}${pane(on, 1)}</div>
           </div>`);
     };
-    const mModes = j => j.demo ? mSwitch(j) : mBox('mmode', j.segments.map((sg, i) => `
+    // CarePulse (12/29, user): the same switch as Watchdog. Front desk on one side, clinical team on the other, one list at a time
+    const mHandover = j => {
+      const [off, on] = j.segments;
+      return mBox('mwd', `<div class="mwd__card">
+            <button class="mwd__switch" type="button" role="switch" aria-checked="false" aria-label="${on.t}"><b>${off.t}</b><i></i><b>${on.t}</b><small>${j.switchLabel}</small></button>
+            <div class="mwd__stack">${[off, on].map((sg, i) => `<div class="mwd__pane${i ? '' : ' is-on'}" data-mode="${i}">
+              <div class="mwd__log mwd__log--steps"><header>${S.I(i ? 'users' : 'bot', 20)}<b>${sg.sub}</b></header>
+                <ul>${sg.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ul></div></div>`).join('')}</div>
+          </div>`);
+    };
+    const mModes = j => j.demo ? mSwitch(j) : j.phone === 'switch' ? mHandover(j) : mBox('mmode', j.segments.map((sg, i) => `
           ${i === j.switchAt ? `<div class="mmode__switch"><span class="modes__toggle"><i></i></span><b>${j.switchLabel}</b></div>` : ''}
           <div class="mmode__card is-${sg.tone}"><header><b>${sg.t}</b><small>${sg.sub}</small></header>
             <ul>${sg.steps.map(([t, d]) => `<li><b>${t}</b><p>${d}</p></li>`).join('')}</ul></div>`).join(''));
     const M_FLOW = {
       baton: j => mFlow(j.steps.map(st => ({ ic: st.icon, t: st.t, d: st.draft, draft: true, who: st.who, ok: st.ok }))),
-      signoff: j => j.rail ? '' : mFlow(j.steps.map(st => ({ t: st.t, d: st.d, who: st.who, ok: 'Signed off' }))), // the rail (Defence) keeps its cards and slides
+      signoff: j => j.rail ? '' : mGate(j.steps), // the rail (Defence) keeps its cards and slides
       close: mClose, semester: mTerm, record: mRec, lanes: mTurn, modes: mModes
     };
     // LegalCRM: one matter, tap a person to see their screen
-    const mDesk = st => mBox('mdesk', `<div class="mdesk__matter">${S.I(st.matter[0], 20)}<span><b>${st.matter[1].replace(' · ', '<br>')}</b><small>${st.matter[2]}</small></span></div>
+    const mDesk = st => st.phone === 'slide' ? '' : mBox('mdesk', `<div class="mdesk__matter">${S.I(st.matter[0], 20)}<span><b>${st.matter[1].replace(' · ', '<br>')}</b><small>${st.matter[2]}</small></span></div>
           <div class="mdesk__tabs" role="tablist" aria-label="People on this matter">${st.desks.map((d, i) => `<button type="button" role="tab" id="mdesk-t${i}" aria-controls="mdesk-p${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" aria-label="${d.who}, ${d.role}"><span class="ui-avatar ui-avatar--${d.av}">${d.ini}</span></button>`).join('')}</div>
           <div class="mdesk__stage">${st.desks.map((d, i) => `<div class="mdesk__screen${i ? '' : ' is-on'}" role="tabpanel" id="mdesk-p${i}" aria-labelledby="mdesk-t${i}">
             <div class="mdesk__who"><span><b>${d.who}</b><small>${d.role}</small></span><em>${d.lang}</em></div>
@@ -1578,8 +1642,8 @@
         <h2 class="tp-title r up">${pg.journey.title}</h2>
         ${pg.journey.text ? `<p class="tp-sub r up${pg.journey.textM ? ' m-hide' : ''}">${pg.journey.text}</p>${pg.journey.textM ? `<p class="tp-sub r up m-only">${pg.journey.textM}</p>` : ''}` : ''}
         ${pg.journey.type === 'joins' ? joins(pg.journey) : pg.journey.type === 'close' ? close(pg.journey) : pg.journey.type === 'season' ? season(pg.journey) : pg.journey.type === 'orgchart' ? orgchart(pg.journey) : pg.journey.type === 'phases' ? phases(pg.journey) : pg.journey.type === 'day' ? day(pg.journey) : pg.journey.type === 'stages' ? stages(pg.journey) : pg.journey.type === 'signoff' ? signoff(pg.journey) : pg.journey.type === 'baton' ? (pg.journey.look === 'cards' ? baton2(pg.journey) : baton(pg.journey)) : pg.journey.type === 'gates' ? gates(pg.journey) : pg.journey.type === 'modes' ? modes(pg.journey) : pg.journey.type === 'zones' ? zones(pg.journey) : pg.journey.type === 'lanes' ? lanes(pg.journey) : pg.journey.type === 'record' ? record(pg.journey) : pg.journey.type === 'semester' ? semester(pg.journey) : pg.journey.type === 'flow' ? `
-        ${/* Step icon only when the third item is an icon name (ClinicOS). HR Module and others keep product-menu names there (an array), which drew an empty tile (fixed 12/22). */ ''}<ol class="tp-flow r up${pg.journey.steps.some(x => typeof x[2] === 'string') ? ' tp-flow--icons' : ''}" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d, ic], i) => `
-          <li style="--i:${i}">${typeof ic === 'string' ? `<span class="tp-flow__top"><span class="tp-flow__ico">${S.I(ic, 22)}</span><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span></span>` : `<span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span>`}<h3>${t}</h3><p>${d}</p></li>`).join('')}
+        <ol class="tp-flow r up" style="--n:${pg.journey.steps.length};${vars(cb)}">${pg.journey.steps.map(([t, d], i) => `
+          <li style="--i:${i}"><span class="tp-flow__num">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
         </ol>` : `
         <div class="tp-inside">${pg.journey.steps.map(([t, d], i) => `
           <article class="tp-inside__card r up" style="--rd:${i * .06}s"><h3>${t}</h3><p>${d}</p></article>`).join('')}

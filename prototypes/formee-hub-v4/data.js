@@ -4324,6 +4324,7 @@ window.FD = (() => {
           ],
           "ai": {
             "type": "day",
+            "phone": "sync",
             "title": "AI that stays in your team’s hands.",
             "text": "One day in the Wombat Room. The robot does the support jobs around the children, and parks during rest time.",
             "start": 7,
@@ -4918,33 +4919,27 @@ window.FD = (() => {
             "steps": [
               [
                 "Contact",
-                "A patient calls, messages on WhatsApp, emails or texts, at any hour.",
-                "message-circle"
+                "A patient calls, messages on WhatsApp, emails or texts, at any hour."
               ],
               [
                 "Identify",
-                "Name and date of birth are checked before any booking details are shared.",
-                "id-card"
+                "Name and date of birth are checked before any booking details are shared."
               ],
               [
                 "Understand",
-                "The reason for the visit is matched to the right appointment type. Urgent symptoms are flagged.",
-                "stethoscope"
+                "The reason for the visit is matched to the right appointment type. Urgent symptoms are flagged."
               ],
               [
                 "Find a time",
-                "If the first offer does not suit, it offers other times, another doctor, telehealth or the waitlist.",
-                "calendar-clock"
+                "If the first offer does not suit, it offers other times, another doctor, telehealth or the waitlist."
               ],
               [
                 "Book",
-                "The time is held while the patient decides, then booked into the calendar.",
-                "calendar-check"
+                "The time is held while the patient decides, then booked into the calendar."
               ],
               [
                 "Follow up",
-                "Confirmation, reminders, and a waitlist offer if a slot opens up.",
-                "bell-ring"
+                "Confirmation, reminders, and a waitlist offer if a slot opens up."
               ]
             ]
           },
@@ -6048,7 +6043,8 @@ window.FD = (() => {
           },
           "journey": {
             "type": "day",
-            "title": "A day at the venue.",
+            "phone": "moments",
+          "title": "A day at the venue.",
             "text": "One weekday at a community ground: junior sessions in the afternoon, a match in the evening, and people in charge at every step.",
             "start": 15,
             "end": 22,
@@ -7036,7 +7032,13 @@ window.FD = (() => {
           ],
           "journey": {
             "type": "day",
-            "title": "A day at the front desk.",
+            "phone": "sync",
+          "phoneTracks": [
+            { "name": "Your team", "icon": "users", "items": [[6, 8, "Morning digest", "", "report"], [9, 17, "Open hours", "", "report"], [19.5, 22, "Urgent call", "", "bot"]] },
+            { "name": "Phone", "icon": "phone", "items": [[6, 9, "Answers before you open", "", "kids"], [12, 14, "Lunch rush", "", "kids"], [17, 22, "Answers after hours", "", "kids"]] },
+            { "name": "Messages", "icon": "message-circle", "items": [[6.5, 9, "WhatsApp booking", "", "kids"], [19, 21.5, "Comment to DM", "", "kids"]] }
+          ],
+          "title": "A day at the front desk.",
             "text": "Your team takes the calls they can while you are open. The assistant covers the rest, and you see everything in the morning.",
             "start": 6,
             "end": 22,
@@ -7718,6 +7720,7 @@ window.FD = (() => {
           ],
           "journey": {
             "type": "lanes",
+            "phone": "rail",
             "title": "You touch each deal three times.",
             "you": 2,
             "text": "SoloPilot does the work in between. You approve the content, take the call and approve the quote.",
@@ -9456,7 +9459,9 @@ window.FD = (() => {
         },
         "journey": {
           "type": "semester",
-          "title": "One stay, from the first message to the next visit.",
+          "phone": "stay",
+          "phoneIcons": ["message-square", "calendar-check", "smartphone", "bed", "shield-check", "star"],
+            "title": "One stay, from the first message to the next visit.",
           "text": "Each part of HospitalityPulse has its moment in a guest's stay, and the guest inbox runs the whole way through.",
           "cols": [
             "Enquiry",
@@ -10026,6 +10031,8 @@ window.FD = (() => {
         },
         "journey": {
           "type": "record",
+          "phone": ["Linen shirt bought, points added", "Browsed wide-leg trousers, wishlist saved", "Return for running small, exchanged", "Agreed to email and WhatsApp, win-back journey", "In-stock picks, reward ready to redeem"],
+          "phoneIcons": ["shopping-bag", "globe", "undo-2", "megaphone", "store"],
           "title": "One shopper record, from the till to the inbox.",
           "text": "Every visit, order, return and message adds to the same record, so the next person who serves the shopper starts with the full picture.",
           "base": "Nadia A.",
@@ -10481,6 +10488,7 @@ window.FD = (() => {
         ],
         "journey": {
           "type": "modes",
+          "phone": "switch",
           "title": "From first enquiry to follow-up.",
           "text": "Agents and the front desk handle the work before the visit. From the visit on, clinical work stays with your team: AI drafts wait for a clinician to check.",
           "switchAt": 1,
@@ -11028,6 +11036,7 @@ window.FD = (() => {
         ],
         "journey": {
           "type": "lanes",
+          "phone": "rail",
           "title": "Who does what, from enquiry to offer.",
           "you": 1,
           "text": "AI agents reply and follow up. Counsellors take fees, applications and offers.",
@@ -11551,6 +11560,7 @@ window.FD = (() => {
         },
         "journey": {
           "type": "record",
+          "phone": ["Ava, 2 years, for Mon, Wed and Thu", "Tue 10:00, summary sent after", "1 of 6, likely start in March", "Forms pre-filled, immunisation uploaded", "Toddlers, 2 authorised collectors"],
           "title": "One child's record, from the first enquiry to the first day.",
           "text": "Each step adds to the same record, so nobody asks a family the same question twice.",
           "base": "Ava · Toddler room",
@@ -13277,6 +13287,7 @@ window.FD = (() => {
         },
         "journey": {
           "type": "zones",
+          "phone": "line",
           "title": "From the sales desk to the last invoice.",
           "text": "One shipment record moves between the office, the road and the back office, so nobody keys the same details twice.",
           "links": [
@@ -14236,6 +14247,7 @@ window.FD = (() => {
         },
         "journey": {
           "type": "day",
+          "phone": "sync",
           "title": "One Saturday across every space.",
           "text": "Courts, trails and tours run on one calendar, so a change in one place reaches everyone it affects.",
           "start": 7,
@@ -15216,6 +15228,8 @@ window.FD = (() => {
         },
         "ai": {
           "type": "day",
+          "phone": "sync",
+          "phoneKey": "Waiting for you",
           "title": "A Monday with the agents.",
           "text": "Agents work within your switches and limits. Messages wait outside quiet hours, and rules keep things running when AI is off.",
           "start": 6,
@@ -15961,6 +15975,7 @@ window.FD = (() => {
         ],
         "ai": {
           "type": "day",
+          "phone": "agents",
           "title": "A Saturday with the agents.",
           "text": "Agents draft, check and remind. Anything outside your limits waits for a person.",
           "start": 8,
@@ -16620,6 +16635,7 @@ window.FD = (() => {
           ],
           "statement": {
             "type": "desk",
+            "phone": "slide",
             "title": "Built for Malaysian law firms.",
             "text": "One matter, five people. Each one sees the work that is theirs, in English, Bahasa Malaysia or Chinese.",
             "matter": [
