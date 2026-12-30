@@ -135,9 +135,10 @@ window.FAccount = (() => {
       return `
       <li class="${i < at ? 'is-done' : i === at ? 'is-on' : ''}"${i === at ? ' aria-current="step"' : ''}>${back ? `<a class="buy-steps__link" href="${back}">${inner}</a>` : inner}</li>`; }).join('')}
     </ol>`;
+  const NEW_PW = ['su-pass', 'np-pass'];
   const pw = (id, label, extra = '') => `
     <div class="field"><label for="${id}">${label}</label>
-      <div class="pw"><input id="${id}" name="password" type="password" autocomplete="${id === 'su-pass' ? 'new-password' : 'current-password'}" placeholder="${id === 'su-pass' ? 'At least 10 characters' : 'Your password'}" required${id === 'su-pass' ? ' minlength="10"' : ''}><button class="pw__toggle" type="button" aria-label="Show password">${I('eye', 20)}</button></div>
+      <div class="pw"><input id="${id}" name="password" type="password" autocomplete="${NEW_PW.includes(id) ? 'new-password' : 'current-password'}" placeholder="${NEW_PW.includes(id) ? 'At least 10 characters' : 'Your password'}" required${NEW_PW.includes(id) ? ' minlength="10"' : ''}><button class="pw__toggle" type="button" aria-label="Show password">${I('eye', 20)}</button></div>
       ${extra}
     </div>`;
   const next = q.get('next') === 'checkout' ? '&next=checkout' : '';
@@ -226,8 +227,24 @@ window.FAccount = (() => {
       <p class="auth__alt">Didn't get it? <a href="#" data-placeholder="Resend reset link">Send it again</a></p>
     </div>`);
 
+  /* ---------- New password (12/30, as on formee.com): login.html?step=new, opened from the link in the reset email; &done shows the end state ---------- */
+  const newPassHTML = () => authShell(`
+    <form class="auth__form" id="newPassForm" novalidate>
+      <h1>Choose a new password</h1>
+      <p class="auth__sub">Pick a new password for your Formee account.</p>
+      ${pw('np-pass', 'New password', '<span class="field__hint">At least 10 characters.</span>')}
+      <p class="auth__error" role="alert" hidden>Check the highlighted fields and try again.</p>
+      <button class="btn btn--md auth__submit" type="submit"><span>Save new password</span></button>
+      <p class="auth__alt auth__alt--plain"><a href="login.html">Back to log in</a></p>
+    </form>
+    <div class="auth__done" id="newPassDone" hidden>
+      <span class="auth__done-icon auth__done-icon--ok">${I('check', 26)}</span>
+      <h1>Password changed.</h1>
+      <a class="btn btn--md auth__submit" href="login.html"><span>Log in</span></a>
+    </div>`);
+
   /* ---------- Log in ---------- */
-  const login = () => q.get('step') === 'reset' ? resetHTML() : authShell(`
+  const login = () => q.get('step') === 'reset' ? resetHTML() : q.get('step') === 'new' ? newPassHTML() : authShell(`
     <form class="auth__form" id="loginForm" novalidate>
       <h1>Log in to Formee</h1>
       <p class="auth__sub">One account for every Formee tool.</p>
@@ -798,13 +815,13 @@ window.FAccount = (() => {
     const bad = [...form.querySelectorAll('input[required]')].filter(i => i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.minLength > 0 && i.value.length < i.minLength) || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
     form.querySelectorAll('.field').forEach(f => f.classList.toggle('is-error', bad.some(i => f.contains(i))));
     // One line under each field that needs fixing on the log in, reset and account forms; sign-up and the modal have the form message only (formee.com, 12/30)
-    const lines = ['loginForm', 'resetForm'].includes(form.id) || !!form.closest('.acct');
+    const lines = ['loginForm', 'resetForm', 'newPassForm'].includes(form.id) || !!form.closest('.acct');
     form.querySelectorAll('.field').forEach(f => {
       const i = bad.find(b => f.contains(b)); let m = $('.field__error', f);
       if (!i || !lines) { if (m) m.remove(); return; }
       if (!m) { m = document.createElement('span'); m.className = 'field__error'; (i.closest('.pw') || i).after(m); }
       m.textContent = i.type === 'email' ? 'Enter a valid email address, like name@company.com.'
-        : i.minLength > 0 ? 'Use at least 10 characters.' : i.closest('.pw') || i.type === 'password' ? (form.closest('.acct') ? 'Enter your current password.' : 'Enter a password.') : 'Enter your full name.';
+        : i.minLength > 0 && (i.value || form.closest('.acct')) ? 'Use at least 10 characters.' : i.closest('.pw') || i.type === 'password' ? (form.closest('.acct') ? 'Enter your current password.' : 'Enter a password.') : 'Enter your full name.';
     });
     err.hidden = !bad.length;
     if (bad.length) bad[0].focus();
@@ -855,6 +872,11 @@ window.FAccount = (() => {
   const init = page => {
     initPw();
     if (page === 'account') initAccount();
+    if (page === 'login' && $('#newPassForm')) {
+      const f = $('#newPassForm'), done = () => { f.hidden = true; $('#newPassDone').hidden = false; };
+      f.addEventListener('submit', e => { e.preventDefault(); if (validate(f, $('.auth__error', f))) done(); });
+      if (q.has('done')) done(); // handoff deep link
+    }
     if (page === 'login' && $('#resetForm')) {
       const f = $('#resetForm');
       f.addEventListener('submit', e => { e.preventDefault(); if (!validate(f, $('.auth__error', f))) return;

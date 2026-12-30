@@ -1808,7 +1808,7 @@ html {
   .acct-menu__who small { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-600); }
   .acct-menu__pop a, .acct-menu__pop button { min-height: var(--m-tap); }
   /* The error box is as wide as the button under it */
-  body .auth__error { width: 100%; }
+  body .auth__error { width: 100%; text-wrap: balance; }
   body[data-page="tool"] .notify:has(.notify__error:not(:empty)) .notify__row input { border-color: var(--color-error-text); }
   .notify__error { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
   /* Pricing: a chip with no tool in the chosen industry is not shown, so the list is never empty */

@@ -37,7 +37,7 @@
 .pw__toggle svg { display: block; }
 .auth__row .auth__link { text-decoration: none; }
 .pw__toggle:hover { background: var(--color-neutral-100); color: var(--color-neutral-900); }
-:is(.auth, .auth-modal) .field.is-error:has(.field__error) .field__hint { display: none; }
+:is(.auth, .auth-modal) .field.is-error:has(.field__error):not(:has(input:placeholder-shown)) .field__hint { display: none; } /* an empty new password keeps its hint */
 .field__hint { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
 .auth__row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
 .auth__link { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); text-decoration: underline; text-underline-offset: 3px; }
@@ -184,7 +184,7 @@
 .buy-done, .buy-card--center { max-width: 640px; margin: 0 auto; padding: var(--spacing-5xl); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); }
 .buy-done > p, .buy-card--center > p { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); color: var(--color-neutral-600); }
 .buy-done > p b { color: var(--color-neutral-900); font-weight: var(--font-weight-semibold); }
-.buy-done__icon { background: var(--color-badge-green-bg); color: var(--color-badge-green-text); }
+.auth__done-icon--ok, .buy-done__icon { background: var(--color-badge-green-bg); color: var(--color-badge-green-text); }
 .buy-done__rows { width: 100%; margin: var(--spacing-md) 0 0; padding: var(--spacing-xl); border-radius: var(--radius-2xl); background: var(--color-neutral-50); text-align: left; display: flex; flex-direction: column; gap: var(--spacing-md); }
 .buy-done__rows div { display: flex; justify-content: space-between; gap: var(--spacing-lg); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
 .buy-done__rows dt { color: var(--color-neutral-500); }
