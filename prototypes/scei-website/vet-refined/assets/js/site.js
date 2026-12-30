@@ -11,7 +11,10 @@ var sb=$('[data-staff]');function staff(o){sb.parentNode.classList.toggle('open'
 sb.onclick=function(e){e.stopPropagation();mega(null);staff(!sb.parentNode.classList.contains('open'))};
 /* menus */
 var tr=$$('[data-mega-trigger]');
-function mega(b){tr.forEach(function(t){var o=t===b&&t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);$('.mega',t.parentNode).classList.toggle('open',o)})}
+function mega(b){tr.forEach(function(t){var o=t===b&&t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o);var m=$('.mega',t.parentNode);m.classList.toggle('open',o);if(o)place(t,m)})}
+/* the card opens under its menu item and stays inside the page margins */
+function place(t,m){var p=m.offsetParent.getBoundingClientRect(),c=$('.header-inner').getBoundingClientRect(),s=getComputedStyle($('.header-inner')),l=c.left+parseFloat(s.paddingLeft),r=c.right-parseFloat(s.paddingRight);m.style.left=Math.max(l,Math.min(t.getBoundingClientRect().left-24,r-m.offsetWidth))-p.left+'px'}
+window.addEventListener('resize',function(){mega(null)});
 tr.forEach(function(t){t.onclick=function(e){e.stopPropagation();staff(false);mega(t)}});
 $$('.mega').forEach(function(m){m.onclick=function(e){e.stopPropagation()}});
 d.addEventListener('click',function(){mega(null);staff(false)});
