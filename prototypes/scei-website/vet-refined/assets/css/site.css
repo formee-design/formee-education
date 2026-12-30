@@ -1661,3 +1661,6 @@ body{padding-bottom:0!important}
 @media (max-width:680px){img[src$="photos/eap.jpg"]{object-position:50% 0!important}}
 @media (max-width:380px){.pill-tabs{flex-wrap:wrap}}
 .home-hero h1 .hl{color:#13478A}
+.city-intro .block-h{margin-top:0}
+.proof-grid .stat-label{padding-top:0}
+@media (max-width:680px){.finder-card input{font-size:16px}.finder-card input::-webkit-search-cancel-button{display:none}}
