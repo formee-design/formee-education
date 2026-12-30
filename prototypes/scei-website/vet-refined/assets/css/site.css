@@ -1660,3 +1660,4 @@ body{padding-bottom:0!important}
 @media (max-width:680px){.hub-32{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:680px){img[src$="photos/eap.jpg"]{object-position:50% 0!important}}
 @media (max-width:380px){.pill-tabs{flex-wrap:wrap}}
+.home-hero h1 .hl{color:#B83A22}
