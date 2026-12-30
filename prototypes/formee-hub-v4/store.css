@@ -12528,9 +12528,8 @@ body[data-tool="fitness-crm"] .gy .gy-brand .gy-foot { color: var(--color-neutra
 body[data-page="tool"][data-tool="ai-crm"] .ind-select > span { color: var(--color-neutral-500); }
 body[data-page="tool"] .auth-modal .auth__sub { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
 body[data-page="tool"] .auth-modal .auth__alt, body:is([data-page="tool"], [data-page="signup"]) .auth-code__back { color: var(--color-neutral-700); }
-body:is([data-page="tool"], [data-page="login"], [data-page="signup"]) .auth__form .check { gap: var(--spacing-sm); }
+body:is([data-page="tool"], [data-page="login"], [data-page="signup"], [data-page="cart"]) .auth__form .check { gap: var(--spacing-sm); }
 .auth-code__again { display: grid; gap: var(--spacing-sm); width: 100%; justify-items: center; }
-.auth-code__wait { text-align: center; font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); color: var(--color-neutral-500); }
 body .auth-code__again .auth-code__resend.auth-code__resend { color: var(--color-neutral-800); font-weight: var(--font-weight-semibold); text-decoration: underline; }
 body .auth-code__again .auth__alt { color: var(--color-neutral-700); }
 /* 12/30 (user: HTML follows the Figma mobile product pages): films are 16:9 on phones too, like PC (the files are 16:10, so a thin strip is cut at the top and bottom). Zira keeps 16:10 as in Figma */
@@ -12545,3 +12544,5 @@ body[data-page="industry"] .esm-pin svg { color: var(--color-neutral-700); }
 body[data-page="industry"] .ep-mini__btn { border-radius: var(--radius-md); }
 body[data-page="industry"] .ep-mini__btn svg { display: none; }
 @media (max-width: 767px) { body[data-page="industry"] .ind-hero-photo img[src*="security-banner"] { object-position: 75% 30%; } }
+/* AI CRM film (12/30, as on formee.com): title, line and the film across the container */
+.tp-hubfilm__vid { display: block; width: 100%; height: auto; margin-top: var(--spacing-4xl); aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-2xl); background: var(--color-neutral-50); }

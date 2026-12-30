@@ -259,7 +259,7 @@ html {
   .tool-explore__ind.is-on .tool-explore__ind-count { color: var(--color-neutral-300); }
   /* 12/23 user: no box around the panel; its colour band runs edge to edge, tool cards stay white boxes */
   .tool-explore__panel { margin: 0 calc(var(--hub-gutter) * -1); padding: var(--spacing-4xl) var(--hub-gutter); border: 0; border-radius: 0; }
-  body[data-page="home"] .tool-explore__panel { padding-top: var(--spacing-6xl); padding-bottom: var(--spacing-6xl); } /* home: 56 like the other sections (12/23 user) */
+  body[data-page="home"] .tool-explore__panel { min-height: 0; padding-top: var(--spacing-6xl); padding-bottom: var(--spacing-6xl); } /* home: 56 like the other sections (12/23 user) */
   /* the colour band meets the next section with no white strip in between */
   body[data-page="home"] main > #toolsExplore { padding-bottom: 0; }
   /* home section heads (12/23 user, after comparing with decagon.ai): title stays 36 for emphasis; the line under it
@@ -347,7 +347,7 @@ html {
 
   /* Long tool lists: first 4, then "Show all N tools" */
   .ind-big__tools:not(.is-open) .is-extra { display: none; }
-  button.ind-big__all:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: var(--spacing-xs); min-height: var(--m-tap); margin: calc(var(--spacing-lg) * -1) 0 var(--spacing-sm); padding: 0; border: 0; border-top: var(--border-width-1) solid var(--color-neutral-150); background: none; color: var(--color-neutral-900); font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-semibold); }
+  button.ind-big__all:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: var(--spacing-xs); min-height: var(--m-tap); margin: calc(var(--spacing-lg) * -1) 0 var(--spacing-sm); padding: 0; border: 0; border-top: var(--border-width-1) solid var(--color-neutral-150); background: none; color: var(--color-neutral-900); font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); font-weight: var(--font-weight-medium); }
 
   /* ---------- All tools page (12/23, user): same rules as the home and Industries ---------- */
   body[data-page="products"] .page-hero { padding-bottom: var(--spacing-3xl); } /* 32 + 8 in the chip strip = 40 to the chips; under them 8 + 24 = 32 (12/23 user: 20 felt tight) */
@@ -1564,6 +1564,7 @@ html {
   body[data-page="cart"] .buy-steps { flex-wrap: nowrap; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-2xl); }
   body[data-page="cart"] .buy-steps li { color: var(--color-neutral-600); }
   body[data-page="cart"] .buy-steps li.is-on { color: var(--color-neutral-900); }
+  body[data-page="cart"] .buy-steps li.is-done { color: var(--color-neutral-700); }
   body[data-page="cart"] .buy-steps__link { min-height: var(--m-tap); margin: calc(var(--spacing-md) * -1) 0; }
   body[data-page="cart"] .buy__head { margin-bottom: var(--spacing-2xl); }
   body[data-page="cart"] :is(.buy__head, .buy-card--center, .buy-done) h1 { font-size: var(--hub-font-size-d3); line-height: 1.06; text-wrap: balance; }
@@ -1577,6 +1578,7 @@ html {
   body[data-page="cart"] .buy-pick__btn { font-size: var(--font-size-text-xl); line-height: var(--line-height-text-xl); }
   body[data-page="cart"] .buy-pick__item { min-height: var(--m-tap); }
   body[data-page="cart"] .buy-add__msg:empty { display: none; }
+  body[data-page="cart"] .buy-add__msg { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
   /* Cart line: icon, name and remove on one row; plan and billing under them at the full card width; trial left, price right */
   body[data-page="cart"] .buy-group h3 { margin: var(--spacing-xl) 0 var(--spacing-md); }
   body[data-page="cart"] .buy-group + .buy-group { margin-top: 0; }
@@ -1620,6 +1622,12 @@ html {
   .auth__card .auth__row > * { white-space: nowrap; }
   :is(.auth__card, .auth-modal .auth__row) .auth__link { display: inline-flex; align-items: center; min-height: var(--m-tap); }
   .auth__sub { text-wrap: pretty; }
+  /* Email code: the 48 tap areas stay, without the empty space they added around Back and Resend */
+  body .auth-code .auth-code__back { margin-block: calc(var(--spacing-md) * -1); }
+  body .auth-code .auth-code__again { margin-block: calc(var(--spacing-sm) * -1) 0; }
+  body .auth-code .auth-code__resend { margin-block: calc(var(--spacing-md) * -1); }
+  body .auth-code .auth__error { margin-top: calc(var(--spacing-sm) * -1); }
+  :is(.auth, .auth-modal, .acct) .field__error { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); }
   :is(.auth, .auth-modal, .acct) .field__hint, .auth-code__resend:disabled, .auth__recap li small, .auth__recap li span small { color: var(--color-neutral-600); }
   .auth__grid { gap: var(--spacing-lg); }
   .auth__recap { padding: var(--spacing-xl); border-radius: var(--radius-2xl); }
@@ -1747,7 +1755,6 @@ html {
   /* After sending: the short message takes the form's place instead of floating in the tall form */
   body[data-page="contact"] .contact-form.is-sent .contact-form__body { display: none; }
   body[data-page="contact"] .contact-form.is-sent .contact-form__done { position: static; }
-  body[data-page="contact"] .contact-form__done h3 { font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); letter-spacing: 0; }
 
   /* ===== 12/29 check of every screen the user had not reviewed yet ===== */
   /* Small grey text at neutral-600, like the other pages */
@@ -1762,6 +1769,7 @@ html {
   body[data-page="cart"] .buy-item:has(.buy-item__opts) .buy-item__text > b { grid-column: 2 / -1; padding-right: var(--m-tap); }
   body .buy-item__text .save-pill { display: inline-block; white-space: nowrap; }
   body[data-page="cart"] .buy-item__owned { display: block; grid-column: 1 / -1; white-space: normal; }
+  body[data-page="cart"] .buy-item .buy-item__owned.buy-item__owned { color: var(--color-error-text); }
   body[data-page="cart"] .buy-item__owned svg { display: inline-block; margin-right: var(--spacing-xs); vertical-align: -2px; }
   /* Pricing rows: a space between "/mo" and "on launch plans" */
   body[data-page="pricing"] .v2-row__head small + small { margin-left: var(--spacing-xs); }

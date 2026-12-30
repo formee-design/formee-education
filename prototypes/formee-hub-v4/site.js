@@ -212,7 +212,7 @@ window.FSite = (() => {
         <div class="footer__brand">
           <a class="hub-logo" href="${URL_.home}" aria-label="Formee home">${LOGO_FOOT}</a>
           <p>AI tools for every industry. Practical AI, private by design.</p>
-          <a class="footer__email" href="mailto:contact@formeeeducation.com">contact@formeeeducation.com</a>
+          <a class="footer__email" href="mailto:info@formee.com">info@formee.com</a>
         </div>
         <div class="footer__col"><h5>Industries</h5>${byOrder().map(b => `<a href="${URL_.industry(b.id)}">${b.name}</a>`).join('')}</div>
         <div class="footer__col"><h5>Explore</h5><a href="${URL_.products}">All products</a><a href="${URL_.pricing}">Pricing</a>${USER ? `<a href="${URL_.account()}">Account</a><a href="#" data-logout>Log out</a>` : AUTH ? `<a href="${URL_.login}">Log in</a>` : ''}</div>
@@ -269,7 +269,7 @@ window.FSite = (() => {
         <div class="field"><label for="cf-company">Company</label><input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Company or organisation" required></div>
         <div class="field"><label for="cf-industry">Industry</label><select id="cf-industry" name="industry" required><option value="" selected disabled>Choose your industry</option>${BUSINESSES.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select></div>
         <div class="field field--full"><label for="cf-tool">Tool <span class="field__opt">optional</span></label><select id="cf-tool" name="tool"><option value="">Any tool in this industry</option></select></div>
-        <div class="field field--full"><label for="cf-enquiry">Message</label><textarea id="cf-enquiry" name="message" rows="4" placeholder="Tell us a little about your team and what you need"></textarea></div>
+        <div class="field field--full"><label for="cf-enquiry">Message</label><textarea id="cf-enquiry" name="message" rows="4" placeholder="Tell us a little about your team and what you need" required></textarea></div>
         <div class="field field--full field--check">
           <label class="check"><input id="cf-consent" name="consent" type="checkbox" required><span class="check__box">${I('check', 14)}</span><span>I agree that Formee may use these details to respond to me, as described in the <a href="${URL_.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
         </div>
@@ -660,10 +660,10 @@ window.FSite = (() => {
   const TOOL_ICON = {
     'hr-module': 'id-card', 'crew-os': 'network',
     lms: 'book-open', sms: 'school', 'lumina-for-kids': 'lightbulb', grading: 'clipboard-check', 'course-design': 'pencil-ruler',
-    bigbrother: 'cctv', 'security-watchdog': 'radar', aegis: 'shield-check',
+    bigbrother: 'cctv', 'security-watchdog': 'radar', aegis: 'shield',
     'childcare-humanoid-robotics': 'bot',
     'aged-care-platform': 'hand-heart', 'ai-human-rights-stack': 'scale',
-    plotara: 'building-2', primeform: 'activity',
+    plotara: 'building-2', primeform: 'activity', sportsman: 'activity',
     bluegen: 'list-checks', pulse: 'megaphone', 'reception-24-7': 'headset', picker: 'shopping-cart', solopilot: 'send', closebird: 'bird', posthub: 'clapperboard', homereel: 'film', 'pulse-ledger': 'book-open-check', clinicos: 'stethoscope', iceman: 'traffic-cone', 'ai-crm': 'layers', zira: 'audio-lines'
   };
   const appIcon = (p, b, size = 24, cls = '') => `<span class="app-icon${cls ? ' ' + cls : ''}" style="--c1:${b.c1};--c2:${b.c2}">${I(TOOL_ICON[p.slug] || (p.parent && p.icon) || b.icon, size)}</span>`;

@@ -459,7 +459,7 @@ window.FD = (() => {
     "name": "Education",
     "headline": "AI tools for Education.",
     "tagline": "From young learners to higher education.",
-    "desc": "From a kids learning app to the systems that run a higher education provider: five AI tools for learning, teaching and student administration.",
+    "desc": "From a kids learning app to the systems that run a higher education provider: tools for learning, teaching and student administration.",
     "comingSoon": false,
     "products": [
       {
@@ -1792,19 +1792,6 @@ window.FD = (() => {
             "foot": "Prices in US dollars per year, before tax. Launch prices, reviewed after the first quarter.",
             "items": [
               {
-                "name": "Teacher",
-                "buy": "teacher",
-                "lead": "For one teacher and their class.",
-                "price": "Free",
-                "note": "Teacher Pro is $79 a year.",
-                "ctaLabel": "Start free",
-                "checks": [
-                  "Class code sign-in for students",
-                  "Tasks and class progress",
-                  "Pro adds more classes"
-                ]
-              },
-              {
                 "name": "Family",
                 "buy": "family",
                 "lead": "For parents with up to five children at home.",
@@ -1816,6 +1803,19 @@ window.FD = (() => {
                   "Up to five child profiles",
                   "Parent dashboard and controls",
                   "Read-aloud and library"
+                ]
+              },
+              {
+                "name": "Teacher",
+                "buy": "teacher",
+                "lead": "For one teacher and their class.",
+                "price": "Free",
+                "note": "Teacher Pro is $79 a year.",
+                "ctaLabel": "Start free",
+                "checks": [
+                  "Class code sign-in for students",
+                  "Tasks and class progress",
+                  "Pro adds more classes"
                 ]
               },
               {
@@ -2076,10 +2076,6 @@ window.FD = (() => {
         "scene": "marking",
         "summary": "AI marking drafts, checked by teachers.",
         "desc": "AI drafts a mark and feedback for every rubric criterion. Markers make the call.",
-        "brings": [
-          ["AI-assisted grading", "AI support for the grading work educators do every week.", "wand-sparkles"],
-          ["Part of the education range", "Sits alongside LMS and Course Design in one place.", "blocks"]
-        ],
         "highlights": [
           [
             "Marked by criterion",
@@ -2119,7 +2115,7 @@ window.FD = (() => {
       {
         "date": "2026-11-30",
         "reason": "Copy audit fixes (docs/2026-11-30-copy-audit.md); every product assumed launched.",
-        "desc": "From a kids learning app to the systems that run a higher education provider: five AI tools for learning, teaching and student administration."
+        "desc": "From a kids learning app to the systems that run a higher education provider: tools for learning, teaching and student administration."
       }
     ]
   },
@@ -8804,12 +8800,18 @@ window.FD = (() => {
         ],
         "page": {
           "order": [
+            "film",
             "basics",
             "statement",
             "editions",
             "pricing",
             "faq"
           ],
+          "film": {
+            "title": "See AI CRM in action",
+            "text": "A short tour of the shared CRM and a few of its industry editions.",
+            "src": "assets/films/ai-crm"
+          },
           "basics": {
             "type": "tour",
             "title": "What AI CRM does for your team.",
@@ -16226,7 +16228,6 @@ window.FD = (() => {
       "app": "https://itcrm-dev.203-129-28-124.sslip.io/app/",
       "appName": "Tessera",
       "name": "Tessera IT CRM",
-      "faqName": "Tessera IT CRM",
       "short": "IT services",
       "parent": "ai-crm",
       "ind": "IT services",

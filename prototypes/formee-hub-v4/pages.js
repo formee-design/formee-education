@@ -524,7 +524,7 @@
         </div>
       </div>
     </section>
-    ${S.ctaBand('Interested in a tool?', 'Contact us and the Formee team will help you get started.')}`;
+    ${S.ctaBand('Interested in a tool?', 'Book a walkthrough with the Formee team, or send us a question.')}`;
   };
 
   // Industry page tool list (2026-12-04, user): compact cards so prices are a short scroll away (Education pricing was ~3,800px down).
@@ -1636,6 +1636,15 @@
             <p>${d.head}</p>
             <ul>${d.items.map(([ic, t, act]) => `<li>${S.I(ic, 18)}<span>${t}</span>${act ? `<em>${act}</em>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>`);
     const SEC = {
+      // Film section under the photo hero (AI CRM, 12/30, as on formee.com)
+      film: pg.film ? `
+    <section class="tp-sec tp-hubfilm">
+      <div class="container">
+        <h2 class="tp-title r up">${pg.film.title}</h2>
+        <p class="tp-sub r up">${pg.film.text}</p>
+        <video class="tp-hubfilm__vid" src="${pg.film.src}.mp4" poster="${pg.film.src}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${p.name} product film"></video>
+      </div>
+    </section>` : '',
       journey: pg.journey ? `
     <section class="tp-sec">
       <div class="container">
@@ -1972,11 +1981,9 @@
   const OFFICES = [
     ['Australia (Melbourne)', '+61 430 156 150'],
     ['USA', '+1 (847) 650-7505'],
-    ['UK', ''],
     ['Japan', '+1 786-591-1494'],
     ['China', '+86 186 1862 6141'],
-    ['India', '+91 81479 99137'],
-    ['Malaysia', '']
+    ['India', '+91 81479 99137']
   ];
   R.contact = () => `
     <section class="hero page-hero contact-hero">
@@ -1986,7 +1993,7 @@
           <h1 class="page-hero__title fade-in">${q.get('topic') === 'demo' ? 'Request a demo.' : 'Contact Formee.'}</h1>
           <p class="page-hero__sub fade-in">${q.get('topic') === 'demo' ? 'Tell us which tools you would like to see. The Formee team will walk you through them with your own use in mind.' : 'Questions about a tool, pricing or your industry? Send us a message and we will get back to you by email.'}</p>
           <div class="contact-info fade-in">
-            <div class="contact-info__row"><h3>Email</h3><a href="mailto:contact@formeeeducation.com">contact@formeeeducation.com</a></div>
+            <div class="contact-info__row"><h3>Email</h3>${(m => `<a href="mailto:${m}">${m}</a>`)(q.get('topic') === 'demo' ? 'sales@formee.com' : 'info@formee.com')}</div>
             <div class="contact-info__row"><h3>Phone</h3><ul class="contact-phones">${OFFICES.map(([c, n]) => `<li><span>${c}</span>${n ? `<a href="tel:${n.replace(/[^+\d]/g, '')}">${n}</a>` : '<em>Number coming soon</em>'}</li>`).join('')}</ul></div>
           </div>
         </div>
@@ -1996,14 +2003,14 @@
 
   /* ---------- Legal pages (2026-12-02): title and "On this page" list on the left, sections with dividers on the right.
      Same structure as the Pulse Terms of Use frame; plain background. Text from the CEO site, draft for legal review. ---------- */
-  const legalPage = (title, sections) => `
+  const legalPage = (title, sections, date = '3 December 2026', draft = '') => `
     <section class="legal2">
       <div class="container legal2__grid">
         <aside class="legal2__side">
           <div class="legal2__head"><h1 class="legal2__title">${title}</h1>
-          <p class="legal2__meta">Last updated: 3 December 2026</p></div>
+          <p class="legal2__meta">Last updated: ${date}</p></div>
           <nav class="legal2__toc" aria-label="On this page"><button class="legal2__toggle m-only" type="button" aria-expanded="false">On this page${S.I('chevron-down', 24)}</button><b>On this page</b>${sections.map(([id, h], i) => `<a href="#${id}"${i ? '' : ' class="is-on"'}>${h}</a>`).join('')}</nav>
-          <p class="legal2__note">Text in [square brackets] must be completed by Formee, and the whole document should be reviewed by a qualified lawyer before launch.</p>
+          <p class="legal2__note">${draft}Text in [square brackets] must be completed by Formee, and the whole document should be reviewed by a qualified lawyer before launch.</p>
         </aside>
         <div class="legal2__sections">${sections.map(([id, h, body]) => `
           <section class="legal2__sec" id="${id}"><h2>${h}</h2>${body}</section>`).join('')}
@@ -2018,32 +2025,32 @@
           <p>This website is operated by [legal company name], [registered address] (“Formee”, “we”, “us”). You can reach us through the ${contactLink}.</p>`],
       ['what-we-collect', 'What we collect', `
           <ul>
-          <li><b>Enquiries:</b> your name, email address, organisation, job title, country, industry, the tool you are interested in, your message, and your agreement to this notice.</li>
+          <li><b>Demo requests and enquiries:</b> your name, email address, organisation, job title, country, industry, the tool you are interested in, your message, and your agreement to this notice.</li>
           <li><b>Your Formee account:</b> your name, email address, organisation and a securely hashed version of your password. We never store your password itself.</li>
           <li><b>Orders and billing:</b> the tools, plan, billing period and Azure data region you choose; your company name, billing address and tax ID; your subscriptions, invoices and refunds.</li>
-          <li><b>Payments:</b> card and wallet payments (Apple Pay, Google Pay) are handled by Stripe. We never receive or store your card details. We keep the references Stripe gives us so we can match payments to your account.</li>
+          <li><b>Payments:</b> card and wallet payments are handled by Stripe, and PayPal payments by PayPal. We never receive or store your card details. We keep the references Stripe and PayPal give us so we can match payments to your account.</li>
           </ul>`],
       ['how-we-use-it', 'How we use it', `
           <ul>
-          <li>To respond to your enquiry.</li>
+          <li>To respond to your demo request or enquiry.</li>
           <li>To create and secure your account, verify your email address and let you reset your password.</li>
           <li>To provide the tools you buy, bill you, send invoices, and handle trials, cancellations and refunds.</li>
           <li>To keep the website secure, for example by limiting repeated sign-in attempts and form submissions.</li>
           </ul>
           <p>We do not sell your details. [Describe any marketing use, and the opt-in that applies, if Formee intends to send marketing emails.]</p>`],
       ['who-we-share-it-with', 'Who we share it with', `
-          <p>Stripe, to take payments and calculate tax; Microsoft Azure, which hosts this website and its database; and our email provider, to send account and billing emails. [List any other processors.]</p>`],
+          <p>Stripe and PayPal, to take payments and calculate tax; Microsoft Azure, which hosts this website and its database; and our email provider, to send account and billing emails. [List any other processors.]</p>`],
       ['where-it-is-stored', 'Where it is stored', `
           <p>formee.com is hosted on Microsoft Azure. Account and billing records are stored in Azure Database for PostgreSQL in [Azure region]. Data from the tools you buy is kept in the Azure data region you choose at checkout. Data is encrypted in transit and at rest.</p>`],
       ['how-long-we-keep-it', 'How long we keep it', `
-          <p>Enquiry records: [retention period]. Account data: while your account is open, then [retention period]. Invoices and billing records: as long as tax law requires, [period].</p>`],
+          <p>Enquiry and demo request records: [retention period]. Account data: while your account is open, then [retention period]. Invoices and billing records: as long as tax law requires, [period].</p>`],
       ['cookies', 'Cookies', `
           <p>When you log in we set two strictly necessary cookies: one keeps you signed in securely, and one tells the page to show “Account” instead of “Log in”. Your cart is kept in your browser’s storage. We do not use analytics or advertising cookies. If that changes, we will ask for your consent before any non-essential cookies load, and update this notice.</p>`],
       ['your-rights', 'Your rights', `
           <p>Depending on where you live, data protection laws such as Malaysia’s Personal Data Protection Act 2010 and the EU General Data Protection Regulation give you rights to access, correct and request deletion of your personal data, and to withdraw consent. To use these rights, contact us through the ${contactLink}. [Add the name or role of the data protection officer, if required.]</p>`],
       ['changes', 'Changes', `
           <p>We will post any changes to this notice on this page and update the date above.</p>`]
-    ]);
+    ], '[date of publication]', 'Draft for legal review. ');
   };
 
   R.terms = () => legalPage('Terms of Use', [

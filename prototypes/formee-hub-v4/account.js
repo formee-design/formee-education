@@ -105,6 +105,11 @@ window.FAccount = (() => {
   const trialText = l => !l.price ? 'Free plan, nothing to pay' : l.trial ? `${l.trial}-day free trial` : 'Paid today, no trial';
   const dueLine = t => `<div class="buy-summary__total"><span>Due today</span><b>${amt(t.today)}</b></div>
       <p class="buy-summary__then">${t.trials.length ? `Tools with a free trial are charged when it ends (${t.trials.join(' or ')} days). ` : ''}Then ${recurring(t)} in total. Prices before tax.</p>`;
+  // Stripe charges tools with the same billing period and trial together (formee.com, 12/30)
+  const payStepsLine = t => {
+    const g = {}; t.ls.filter(l => l.price).forEach(l => { const k = [l.period, l.trial || 0, l.cur || '$'].join(); (g[k] = g[k] || { n: 0, l }).n += l.price; });
+    const s = Object.values(g); return s.length > 1 ? `<p class="buy-summary__then">You'll pay in ${s.length} steps: ${s.map(v => `${usd(v.n, v.l.cur)}/${v.l.period === 'year' ? 'year' : 'month'}`).join(', ')}.</p>` : '';
+  };
   const addItem = (id, plan, period) => {
     const bu = BUNDLES.find(x => x.bd.id === id);
     if (bu) cart.items = cart.items.filter(i => !bu.bd.tools.includes(i.id)); // a bundle replaces its own tools
@@ -137,25 +142,23 @@ window.FAccount = (() => {
     </div>`;
   const next = q.get('next') === 'checkout' ? '&next=checkout' : '';
   // Email check after sign-up (12/07): a 6-digit code like the Pulse sign-up, email only (no WhatsApp). Any 6 digits pass in the prototype.
-  // 12/30 (Figma PC): log in, sign up and the Try modal put the resend row above the button; the cart modal keeps it below
-  const codeHTML = (id, H, label, rowFirst) => `
+  // 12/30 (Figma PC): the resend row sits above the button everywhere; the countdown runs inside the link, as on formee.com
+  const codeHTML = (id, H, label) => `
     <form class="auth__done auth-code" id="${id}" novalidate hidden>
       <button class="auth-code__back" type="button" data-code-back>${I('arrow-left', 16)}<span>Back</span></button>
       <${H}>Check your email</${H}>
       <p class="auth__sub">Enter the 6-digit code we sent to <b data-code-email></b>.</p>
       <div class="auth-code__boxes" role="group" aria-label="6-digit code">${[1, 2, 3, 4, 5, 6].map(n => `<input type="text" inputmode="numeric" maxlength="1" autocomplete="${n === 1 ? 'one-time-code' : 'off'}" aria-label="Digit ${n}">`).join('')}</div>
       <p class="auth__error" role="alert" hidden>Enter the 6-digit code from the email.</p>
-      ${rowFirst ? `<div class="auth-code__again"><p class="auth__alt">Didn't receive the code?<button class="auth-code__resend" type="button" data-code-resend disabled>Resend</button></p>
-      <p class="auth-code__wait" data-code-wait>You can request a new code in 30s</p></div>` : ''}
+      <div class="auth-code__again"><p class="auth__alt">Didn't get it?<button class="auth-code__resend" type="button" data-code-resend disabled>Resend in 30s</button></p></div>
       <button class="btn btn--md auth__submit" type="submit"><span>${label}</span></button>
-      ${rowFirst ? '' : `<p class="auth__alt">Didn't get it?<button class="auth-code__resend" type="button" data-code-resend disabled>Resend in 30s</button></p>`}
     </form>`;
   // Wires one code form: typing moves on, paste fills all, Backspace goes back; done() runs once 6 digits are in
   const initCode = (f, onBack, done) => {
-    const boxes = [...f.querySelectorAll('.auth-code__boxes input')], err = $('.auth__error', f), rs = $('[data-code-resend]', f), wt = $('[data-code-wait]', f);
+    const boxes = [...f.querySelectorAll('.auth-code__boxes input')], err = $('.auth__error', f), rs = $('[data-code-resend]', f);
     let tm;
-    const countdown = () => { let n = 30; const say = () => { if (wt) wt.textContent = `You can request a new code in ${n}s`; else rs.textContent = `Resend in ${n}s`; }; rs.disabled = true; if (wt) wt.style.visibility = ''; say(); clearInterval(tm);
-      tm = setInterval(() => { n -= 1; if (n > 0) say(); else { clearInterval(tm); rs.disabled = false; if (wt) wt.style.visibility = 'hidden'; else rs.textContent = 'Send it again'; } }, 1000); };
+    const countdown = () => { let n = 30; const say = () => { rs.textContent = `Resend in ${n}s`; }; rs.disabled = true; say(); clearInterval(tm);
+      tm = setInterval(() => { n -= 1; if (n > 0) say(); else { clearInterval(tm); rs.disabled = false; rs.textContent = 'Send it again'; } }, 1000); };
     const fill = (from, txt) => { [...txt.replace(/\D/g, '')].slice(0, 6 - from).forEach((d, k) => { boxes[from + k].value = d; }); const i = boxes.findIndex(b => !b.value); (boxes[i] || boxes[5]).focus(); if (i < 0) f.requestSubmit(); };
     boxes.forEach((b, i) => {
       b.addEventListener('input', () => { const v = b.value; b.value = ''; fill(i, v); err.hidden = true; f.classList.remove('is-error'); });
@@ -208,10 +211,10 @@ window.FAccount = (() => {
   /* ---------- Forgot password (2026-12-07): login.html?step=reset, then a check-your-email state ---------- */
   const resetHTML = () => authShell(`
     <form class="auth__form" id="resetForm" novalidate>
-      <h1>Forgot password</h1>
-      <p class="auth__sub">Enter your email and we'll send you a reset link.</p>
+      <h1>Reset your password</h1>
+      <p class="auth__sub">Enter your email and we will send you a link to choose a new password.</p>
       <div class="field"><label for="rs-email">Email</label><input id="rs-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
-      <p class="auth__error" role="alert" hidden>Enter the email you use for Formee.</p>
+      <p class="auth__error" role="alert" hidden>Check the highlighted fields and try again.</p>
       <button class="btn btn--md auth__submit" type="submit"><span>Send reset link</span></button>
       <p class="auth__alt auth__alt--plain"><a href="login.html">Back to log in</a></p>
     </form>
@@ -232,7 +235,7 @@ window.FAccount = (() => {
       <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
       ${pw('li-pass', 'Password')}
       <div class="auth__row"><label class="check"><input type="checkbox" name="remember" checked><span class="check__box">${I('check', 14)}</span><span>Keep me logged in</span></label><a class="auth__link" href="login.html?step=reset">Forgot your password?</a></div>
-      <p class="auth__error" role="alert" hidden>Enter your email and password.</p>
+      <p class="auth__error" role="alert" hidden>Check the highlighted fields and try again.</p>
       <button class="btn btn--md auth__submit" type="submit"><span>Log in</span></button>
       <p class="auth__alt">New to Formee? <a href="signup.html${next ? '?' + next.slice(1) : ''}">Create an account</a></p>
       ${pulseNote()}
@@ -246,7 +249,7 @@ window.FAccount = (() => {
       ${ssoHTML('Sign up')}
       <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
       <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
-      <div class="field"><label for="su-org">Organisation <span class="field__opt">(optional)</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
+      <div class="field"><label for="su-org">Organisation <span class="field__opt">optional</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
       ${pw('su-pass', 'Password', '<span class="field__hint">At least 10 characters.</span>')}
       <label class="check auth__terms"><input type="checkbox" name="terms" required><span class="check__box">${I('check', 14)}</span><span>I agree to the <a href="${S.URL.terms}" target="_blank" rel="noopener">Terms of use</a> and the <a href="${S.URL.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
       <p class="auth__error" role="alert" hidden>Fill in the required fields and agree to the terms.</p>
@@ -254,7 +257,7 @@ window.FAccount = (() => {
       <p class="auth__alt">Already have an account? <a href="login.html${next ? '?' + next.slice(1) : ''}">Log in</a></p>
       ${pulseNote()}
     </form>
-    ${codeHTML('signupCode', 'h1', next ? 'Verify and continue to payment' : 'Verify and go to your account', true)}`, next ? recapHTML() : !SIGNUP_PERKS ? '' : `
+    ${codeHTML('signupCode', 'h1', next ? 'Verify and continue to payment' : 'Verify email')}`, next ? recapHTML() : !SIGNUP_PERKS ? '' : `
     <aside class="auth__perks fade-in">
       <h3>With one Formee account</h3>
       <ul>
@@ -287,14 +290,14 @@ window.FAccount = (() => {
         <p class="auth__sub">One account for every Formee tool.</p>
         <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
         <div class="field"><label for="su-email">Work email</label><input id="su-email" name="email" type="email" autocomplete="email" placeholder="email@address.com" required></div>
-        <div class="field"><label for="su-org">Organisation <span class="field__opt">(optional)</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
+        <div class="field"><label for="su-org">Organisation <span class="field__opt">optional</span></label><input id="su-org" name="company" type="text" autocomplete="organization" placeholder="Company or organisation"></div>
         ${pw('su-pass', 'Password', '<span class="field__hint">At least 10 characters.</span>')}
         <label class="check auth__terms"><input type="checkbox" name="terms" required><span class="check__box">${I('check', 14)}</span><span>I agree to the <a href="${S.URL.terms}" target="_blank" rel="noopener">Terms of use</a> and the <a href="${S.URL.privacy}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
         <p class="auth__error" role="alert" hidden>Fill in the required fields and agree to the terms.</p>
         <button class="btn btn--md auth__submit" type="submit"><span>Create account</span></button>
         <p class="auth__alt">Already have an account?<a href="#" data-am-view="login">Log in</a></p>
       </form>
-      ${codeHTML('amCode', 'h2', t.code || 'Verify and continue to payment', !!t.code)}
+      ${codeHTML('amCode', 'h2', t.code || 'Verify and continue to payment')}
     </dialog>`;
 
   /* ---------- Cart ---------- */
@@ -461,7 +464,7 @@ window.FAccount = (() => {
               <h2>Order summary</h2>
               <ul class="buy-summary__lines">${t.ls.map(l => `<li><span>${l.name}<small>${l.planName}</small></span><b>${l.price ? `${usd(l.price, l.cur)}<small>${l.per}</small>` : 'Free'}</b></li>`).join('')}</ul>
               <dl class="buy-summary__rows">${t.needsRegion ? `<div><dt>Data region</dt><dd>${cart.region || '<em>Not chosen yet</em>'}</dd></div>` : ''}</dl>
-              ${dueLine(t).replace('Prices before tax.', 'Tax is calculated by Stripe.')}
+              ${dueLine(t).replace('Prices before tax.', 'Tax is calculated by Stripe.')}${payStepsLine(t)}
               <button class="btn btn--md buy-summary__cta buy-summary__cta--stripe" type="button" id="toStripe"${u ? '' : ' disabled'}><span>Check out</span>${I('lock', 16)}</button>
               ${u ? '' : '<p class="buy-summary__hint">Log in or create an account first.</p>'}
               ${/* Prototype note hidden 2026-12-07: "Stripe is not connected yet. Continue to Stripe shows the confirmation screen." */ ''}
@@ -794,6 +797,15 @@ window.FAccount = (() => {
   const validate = (form, err) => {
     const bad = [...form.querySelectorAll('input[required]')].filter(i => i.type === 'checkbox' ? !i.checked : !i.value.trim() || (i.minLength > 0 && i.value.length < i.minLength) || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
     form.querySelectorAll('.field').forEach(f => f.classList.toggle('is-error', bad.some(i => f.contains(i))));
+    // One line under each field that needs fixing on the log in, reset and account forms; sign-up and the modal have the form message only (formee.com, 12/30)
+    const lines = ['loginForm', 'resetForm'].includes(form.id) || !!form.closest('.acct');
+    form.querySelectorAll('.field').forEach(f => {
+      const i = bad.find(b => f.contains(b)); let m = $('.field__error', f);
+      if (!i || !lines) { if (m) m.remove(); return; }
+      if (!m) { m = document.createElement('span'); m.className = 'field__error'; (i.closest('.pw') || i).after(m); }
+      m.textContent = i.type === 'email' ? 'Enter a valid email address, like name@company.com.'
+        : i.minLength > 0 ? 'Use at least 10 characters.' : i.closest('.pw') || i.type === 'password' ? (form.closest('.acct') ? 'Enter your current password.' : 'Enter a password.') : 'Enter your full name.';
+    });
     err.hidden = !bad.length;
     if (bad.length) bad[0].focus();
     return !bad.length;

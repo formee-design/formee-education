@@ -37,6 +37,7 @@
 .pw__toggle svg { display: block; }
 .auth__row .auth__link { text-decoration: none; }
 .pw__toggle:hover { background: var(--color-neutral-100); color: var(--color-neutral-900); }
+:is(.auth, .auth-modal) .field.is-error:has(.field__error) .field__hint { display: none; }
 .field__hint { font-size: var(--font-size-text-sm); line-height: var(--line-height-text-sm); color: var(--color-neutral-500); }
 .auth__row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
 .auth__link { font-size: var(--font-size-text-md); line-height: var(--line-height-text-md); font-weight: var(--font-weight-medium); color: var(--color-neutral-900); text-decoration: underline; text-underline-offset: 3px; }
@@ -353,7 +354,8 @@ a.acct-tool--explore:hover .acct-tool__open { box-shadow: inset 0 0 0 var(--bord
 .acct .acct-tool .app-icon { background: var(--color-neutral-100); color: var(--color-neutral-700); box-shadow: none; }
 .acct a.acct-tool--explore:hover .app-icon { background: var(--color-neutral-150); }
 /* Forgot password: the back link sits alone under the button (2026-12-07) */
-.auth__alt--plain a { margin-left: 0; font-weight: var(--font-weight-medium); color: var(--color-neutral-600); }
+.auth .auth__alt { font-weight: var(--font-weight-medium); color: var(--color-neutral-700); }
+.auth__alt--plain a { margin-left: 0; font-weight: var(--font-weight-medium); color: var(--color-neutral-700); }
 .auth__alt--plain a:hover { color: var(--color-neutral-900); }
 
 /* Cart lines with their own plan and billing (2026-12-07) */
@@ -386,6 +388,8 @@ button.auth__link { padding: 0; border: 0; background: none; cursor: pointer; fo
 .auth-code__boxes input { width: 100%; height: var(--spacing-6xl); padding: 0; border-radius: var(--radius-lg); border: var(--border-width-1) solid var(--color-neutral-400); background: var(--color-neutral-0); text-align: center; font: inherit; font-size: var(--font-size-display-sm); line-height: var(--line-height-display-sm); font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); outline: none; transition: border-color .2s, box-shadow .2s; }
 .auth-code__boxes input:hover { border-color: var(--color-neutral-500); }
 .auth-code__boxes input:focus { border-color: var(--color-brand-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-primary) 15%, transparent); }
+/* 12/30 (Figma PC): the code error is one centred line under the boxes, not a red box */
+.auth-code .auth__error { padding: 0; background: none; text-align: center; }
 .auth-code.is-error .auth-code__boxes input { border-color: var(--color-error-text); }
 .auth-code__resend { margin-left: var(--spacing-xs); padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: var(--font-weight-semibold); color: var(--color-neutral-900); text-decoration: underline; text-underline-offset: 3px; }
 .auth-code__resend:disabled { cursor: default; text-decoration: none; font-weight: var(--font-weight-medium); color: var(--color-neutral-500); }
