@@ -71,4 +71,12 @@ $$('.enquiry-form').forEach(function(f){var M={name:'Please enter your name.',em
  Object.keys(M).forEach(function(k){var i=$('[name='+k+']',f);if(!i)return;var p=d.createElement('p');p.className='err';p.id=i.id+'-err';p.textContent=M[k];i.parentNode.appendChild(p);i.setAttribute('aria-describedby',p.id);i.addEventListener('input',function(){if(i.checkValidity()){i.parentNode.classList.remove('bad');i.removeAttribute('aria-invalid')}})});
  f.addEventListener('submit',function(e){e.preventDefault();var first;Object.keys(M).forEach(function(k){var i=$('[name='+k+']',f);if(!i)return;var bad=!i.checkValidity();i.parentNode.classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&!first)first=i});
   if(first){first.focus();return}var s=f.closest('.form-section');f.hidden=true;$$('.required-note,.privacy-note,.more-info',s).forEach(function(x){x.hidden=true});var ok=$('.enquiry-confirmation',s);ok.hidden=false;ok.scrollIntoView({block:'center'})})});
+/* Count-up on the statistics. Runs once when a number scrolls into view. "#1" is a rank, so it stays still. */
+function countUp(el){var m=el._n,t0;function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1400),q=1-Math.pow(1-k,3);el.firstChild.textContent=k<1?(m.n*q).toFixed(m.f)+m.u:m.s;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);countUp(e.target)}})},{threshold:0.6});
+ $$('.stat-value').forEach(function(el){var s=el.textContent.trim(),m=/^([0-9]+(?:[.]([0-9]+))?)([^0-9]*)$/.exec(s);if(!m)return;
+  el._n={n:+m[1],f:(m[2]||'').length,u:m[3],s:s};
+  var a=d.createElement('span'),b=d.createElement('span');a.setAttribute('aria-hidden','true');a.textContent=(0).toFixed(el._n.f)+m[3];b.className='sr-count';b.textContent=s;
+  el.textContent='';el.appendChild(a);el.appendChild(b);io.observe(el)})}
 })();
