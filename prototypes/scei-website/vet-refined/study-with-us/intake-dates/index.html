@@ -1236,6 +1236,47 @@
     </div>
   </footer>
 
+<!-- assistant -->
+<button class="assistant-launcher" type="button" data-assistant-open aria-haspopup="dialog" aria-controls="scei-assistant">
+  <span class="launcher-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+  <span class="launcher-text"><strong>Ask SCEI</strong><span>Courses, fees &amp; entry</span></span>
+</button>
+
+<section class="assistant" id="scei-assistant" data-assistant role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden>
+  <header class="assistant-head">
+    <span class="assistant-avatar" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <div class="assistant-titles">
+      <h2 id="assistant-title">SCEI course assistant</h2>
+      <p>Answers from SCEI's published courses, fees and entry requirements</p>
+    </div>
+    <button class="assistant-close" type="button" data-assistant-close aria-label="Close course assistant">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="assistant-audience" role="group" aria-label="I am a...">
+    <span>I am a...</span>
+    <button type="button" data-assistant-audience="domestic" aria-pressed="true">Domestic</button>
+    <button type="button" data-assistant-audience="international" aria-pressed="false">International</button>
+  </div>
+  <div class="assistant-log" data-assistant-log aria-live="polite" aria-relevant="additions">
+    <div class="msg msg-bot">
+      <p>Hi! I can answer questions about SCEI's courses, fees, entry requirements, intake dates and how to apply.</p>
+    </div>
+  </div>
+  <div class="assistant-suggest" data-assistant-suggest>
+    <button type="button" class="suggest-chip">What are the fees for the Diploma of Nursing?</button><button type="button" class="suggest-chip">What are the entry requirements for international students?</button><button type="button" class="suggest-chip">When does the next intake start?</button><button type="button" class="suggest-chip">Which courses offer VET Student Loans?</button>
+  </div>
+  <form class="assistant-form" data-assistant-form>
+    <label class="visually-hidden" for="assistant-input">Your question</label>
+    <input id="assistant-input" name="message" type="text" maxlength="500" autocomplete="off" placeholder="Ask about a course, fees or entry…">
+    <button class="assistant-send" type="submit" aria-label="Send question">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </form>
+  <p class="assistant-note">Answers come only from SCEI's published information. For advice about your situation, <a href="../../enquire/index.html">send an enquiry</a> or call <a href="tel:+61396024110">(03) 9602 4110</a>.</p>
+</section>
+<!-- /assistant -->
   <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/assistant.js" defer></script>
 </body>
 </html>

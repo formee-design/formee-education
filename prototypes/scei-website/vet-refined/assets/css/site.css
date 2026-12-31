@@ -1664,3 +1664,38 @@ body{padding-bottom:0!important}
 @media (max-width:680px){.finder-card input{font-size:16px}.finder-card input::-webkit-search-cancel-button{display:none}}
 .mega .mega-group a{padding:4px 10px;margin:-4px -10px;border-radius:8px}.mega .mega-group a:hover,.mega .mega-group a:focus-visible{background:var(--accent-soft);color:var(--link)}
 .sr-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* assistant on phones: a round button, because there is no action bar */
+@media (max-width: 960px) {
+  .assistant-launcher { display: inline-flex; right: 16px; bottom: 16px; padding: 6px; gap: 0; }
+  .assistant-launcher .launcher-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body { padding-bottom: 0; }
+}
+/* Home search card: popular courses and course assistant */
+.finder-card { position: relative; }
+.popular-head { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 12px; }
+.popular-head h2 { margin: 0; font-size: 15px; line-height: 1.4; letter-spacing: 0; font-weight: 700; color: var(--ink); }
+.popular-head .arrow-link { font-size: 15px; }
+.popular-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.popular-card { display: flex; align-items: center; gap: 14px; padding: 10px 16px 10px 10px; border: 1.5px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; transition: background-color .2s, border-color .2s; }
+.popular-card img { width: 72px; height: 72px; object-fit: cover; border-radius: 9px; flex: none; }
+.popular-text { flex: 1; min-width: 0; }
+.popular-text b { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.popular-text small { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); }
+.popular-card .i { flex: none; color: var(--link); transition: transform .2s; }
+.popular-card:hover { border-color: var(--link); background: var(--accent-soft); text-decoration: none; }
+.popular-card:hover .i { transform: translateX(3px); }
+.popular-card:active { background: #DCE9FB; }
+.finder-ask { position: absolute; top: 32px; right: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--link); font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color .2s; }
+.finder-ask:hover { background: #DCE9FB; }
+/* the search card already has the assistant button */
+.assistant-launcher.is-compact { display: none; }
+@media (max-width: 960px) { .popular-grid { grid-template-columns: 1fr; gap: 10px; } }
+@media (max-width: 680px) {
+  .popular-card { gap: 12px; padding-right: 14px; }
+  .popular-card img { width: 60px; height: 60px; }
+  .popular-text b { font-size: 14.5px; }
+  .finder-ask { position: static; width: 100%; height: 48px; margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .popular-card, .popular-card .i, .finder-ask { transition: none; } }
+.assistant-note a[href^="tel"] { white-space: nowrap; }
